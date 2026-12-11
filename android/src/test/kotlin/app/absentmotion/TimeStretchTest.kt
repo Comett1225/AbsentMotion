@@ -68,4 +68,17 @@ class TimeStretchTest {
         assertTrue(layer.timeStretchedTo(500) === layer)
         assertTrue(layer.timeStretchedTo(4000) === layer)
     }
+
+    @Test fun zeroLengthStretchAndRetimeDoNotProduceNonFiniteSpeed() {
+        val zero = layer("""<embedScene id="1" startTime="500" endTime="500" inTime="100"><scene fps="30" totalTime="1000" retime="off"/></embedScene>""")
+        assertTrue(zero.timeStretchedTo(1000) === zero)
+        val normal = layer("""<shape id="1" startTime="0" endTime="1000" fillType="media" fillVideo="clip"/>""")
+        assertTrue(normal.retimedVideo(500, 500) === normal)
+    }
+
+    @Test fun framePairWithEmptyStampsReturnsZeroPair() {
+        val scene = Scene(XmlNode("scene", linkedMapOf("width" to "1080", "height" to "1920", "fps" to "30", "totalTime" to "1000")))
+        val video = layer("""<shape id="1" startTime="0" endTime="1000" fillType="media" fillVideo="clip"/>""")
+        assertEquals(FramePair(0L, 0L, 0f), video.framePair(0.0, scene, LongArray(0)))
+    }
 }

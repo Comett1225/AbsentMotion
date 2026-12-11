@@ -30,6 +30,18 @@ private fun svg(data: String): Path = PathParser().parsePathString(data).toPath(
 private const val REVERSE_ARROWS = "M16 3L20 7L16 11M20 7L4 7M8 21L4 17L8 13M4 17L20 17"
 private const val CHEVRON_LEFT = "M15 18L9 12L15 6"
 private const val CHEVRON_RIGHT = "M9 18L15 12L9 6"
+private const val LOOP_CHECK = "M5 13L9.5 17.5L19 7"
+private const val LOOP_EDIT = "M12 20H21M16.5 3.5A2.1 2.1 0 0 1 19.5 6.5L7 19L3 20L4 16L16.5 3.5Z"
+
+@Composable
+internal fun LoopStepIcon(showingControls: Boolean, tint: Color, modifier: Modifier = Modifier) {
+    Canvas(modifier.size(85.px, 70.px)) {
+        val k = size.height / 24f
+        withTransform({ translate((size.width - size.height) / 2f, 0f); scale(k, k, Offset.Zero) }) {
+            drawPath(svg(if (showingControls) LOOP_EDIT else LOOP_CHECK), tint, style = Stroke(2f, cap = StrokeCap.Round, join = StrokeJoin.Round))
+        }
+    }
+}
 
 @Composable
 internal fun ReverseIcon(tint: Color, modifier: Modifier = Modifier) {

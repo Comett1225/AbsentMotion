@@ -1,6 +1,7 @@
 package app.absentmotion.ui.editor.panels
 
 import android.content.Context
+import app.absentmotion.ui.AppDialog
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Environment
@@ -24,7 +25,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -120,7 +120,7 @@ private val SortLabels = mapOf(PaletteSort.Hue to R.string.palette_sort_hue, Pal
 
 internal fun readPaletteFile(context: Context, uri: Uri, picture: Boolean): Pair<String, List<Int>>? = runCatching {
     val (name, bytes) = paletteSource(context, uri, if (picture) MaxPalettePictureBytes else MaxPaletteBytes) ?: return null
-    val colors = (if (picture) null else Palettes.fromFile(name, bytes)) ?: pictureColors(bytes, Palettes.MAIN_COLORS)
+    val colors = (if (picture) null else Palettes.fromFile(name, bytes)) ?: pictureColors(bytes, Palettes.MAX_PICTURE_COLORS, if (picture) Palettes.MAIN_COLORS else Palettes.MAX_PICTURE_COLORS)
     colors?.let { name.substringBeforeLast('.').ifBlank { name } to it }
 }.getOrNull()
 
@@ -284,7 +284,7 @@ private fun PaletteEditor(library: PaletteLibrary, palette: ColourPalette, curre
         Text(stringResource(R.string.palette_lock), Modifier.weight(1f), color = Am.OnDark, fontSize = 14.sp, maxLines = 1)
         PanelSwitch(palette.locked) { change(palette.locking(it)) }
     }
-    if (askDelete) AlertDialog(
+    if (askDelete) AppDialog(
         onDismissRequest = { askDelete = false }, containerColor = Am.Panel,
         title = { Text(stringResource(R.string.palette_delete_ask), color = Am.OnDark) },
         confirmButton = { DialogPill(stringResource(R.string.delete)) { askDelete = false; if (library.remove(palette.id)) onBack() } },

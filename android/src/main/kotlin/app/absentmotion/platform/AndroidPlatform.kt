@@ -29,6 +29,7 @@ import androidx.compose.ui.input.pointer.isMetaPressed
 import androidx.compose.ui.input.pointer.isShiftPressed
 import androidx.compose.ui.input.pointer.pointerInput
 import app.absentmotion.library.openableUri
+import kotlinx.coroutines.flow.collectLatest
 
 typealias Context = android.content.Context
 typealias Uri = android.net.Uri
@@ -82,14 +83,27 @@ fun SceneSurface(engine: app.absentmotion.engine.EngineThread, divisor: Int, siz
         })
         val presented by engine.presented.collectAsState()
         val mine = surfaceView?.holder?.surface
-        val rendered by engine.rendered.collectAsState()
-        androidx.compose.runtime.LaunchedEffect(rendered, mine, presented === mine) {
-            val view = surfaceView ?: return@LaunchedEffect
-            if (stillKey == null || mine == null || presented !== mine) return@LaunchedEffect
+        SceneStillCapture(engine, surfaceView, mine, presented, stillKey)
+        SceneStillOverlay(engine, mine, presented, divisor, stillKey, createdAt)
+    }
+}
+
+@androidx.compose.runtime.Composable
+private fun SceneStillCapture(
+    engine: app.absentmotion.engine.EngineThread,
+    surfaceView: android.view.SurfaceView?,
+    mine: android.view.Surface?,
+    presented: android.view.Surface?,
+    stillKey: Any?,
+) {
+    androidx.compose.runtime.LaunchedEffect(engine, surfaceView, mine, presented === mine, stillKey) {
+        val view = surfaceView ?: return@LaunchedEffect
+        if (stillKey == null || mine == null || presented !== mine) return@LaunchedEffect
+        engine.rendered.collectLatest {
             kotlinx.coroutines.delay(300)
-            val shot = engine.shownView ?: return@LaunchedEffect
+            val shot = engine.shownView ?: return@collectLatest
             val frame = view.holder.surfaceFrame
-            if (frame.width() <= 0 || frame.height() <= 0 || mine.isValid.not()) return@LaunchedEffect
+            if (frame.width() <= 0 || frame.height() <= 0 || mine.isValid.not()) return@collectLatest
             val bitmap = android.graphics.Bitmap.createBitmap(frame.width(), frame.height(), android.graphics.Bitmap.Config.ARGB_8888)
             runCatching {
                 android.view.PixelCopy.request(view, bitmap, { result ->
@@ -97,21 +111,32 @@ fun SceneSurface(engine: app.absentmotion.engine.EngineThread, divisor: Int, siz
                 }, android.os.Handler(android.os.Looper.getMainLooper()))
             }
         }
-        val still = engine.still?.takeIf { stillKey != null && it.owner == stillKey }
-        val requested by engine.requested.collectAsState()
-        val next = requested.second.takeIf { requested.first > createdAt } ?: still?.view
-        if (still != null && next != null && presented !== mine) {
-            val image = androidx.compose.runtime.remember(still) { still.bitmap.asImageBitmap() }
-            val background = app.absentmotion.ui.theme.Am.PreviewBg
-            androidx.compose.foundation.Canvas(androidx.compose.ui.Modifier.fillMaxSize()) {
-                val k = next.scale / still.view.scale
-                val f = if (divisor > 1) divisor.toFloat() else 1f
-                drawRect(background)
-                drawImage(image,
-                    dstOffset = androidx.compose.ui.unit.IntOffset(((next.dx - still.view.dx * k) * f).roundToInt(), ((next.dy - still.view.dy * k) * f).roundToInt()),
-                    dstSize = androidx.compose.ui.unit.IntSize((image.width * k * f).roundToInt().coerceAtLeast(1), (image.height * k * f).roundToInt().coerceAtLeast(1)),
-                    filterQuality = androidx.compose.ui.graphics.FilterQuality.Low)
-            }
+    }
+}
+
+@androidx.compose.runtime.Composable
+private fun SceneStillOverlay(
+    engine: app.absentmotion.engine.EngineThread,
+    mine: android.view.Surface?,
+    presented: android.view.Surface?,
+    divisor: Int,
+    stillKey: Any?,
+    createdAt: Long,
+) {
+    val still = engine.still?.takeIf { stillKey != null && it.owner == stillKey }
+    val requested by engine.requested.collectAsState()
+    val next = requested.second.takeIf { requested.first > createdAt } ?: still?.view
+    if (still != null && next != null && presented !== mine) {
+        val image = androidx.compose.runtime.remember(still) { still.bitmap.asImageBitmap() }
+        val background = app.absentmotion.ui.theme.Am.PreviewBg
+        androidx.compose.foundation.Canvas(androidx.compose.ui.Modifier.fillMaxSize()) {
+            val k = next.scale / still.view.scale
+            val f = if (divisor > 1) divisor.toFloat() else 1f
+            drawRect(background)
+            drawImage(image,
+                dstOffset = androidx.compose.ui.unit.IntOffset(((next.dx - still.view.dx * k) * f).roundToInt(), ((next.dy - still.view.dy * k) * f).roundToInt()),
+                dstSize = androidx.compose.ui.unit.IntSize((image.width * k * f).roundToInt().coerceAtLeast(1), (image.height * k * f).roundToInt().coerceAtLeast(1)),
+                filterQuality = androidx.compose.ui.graphics.FilterQuality.Low)
         }
     }
 }
@@ -288,21 +313,35 @@ suspend fun mergeOnDesktop(uris: List<String>, clips: List<app.absentmotion.tool
 val platformSdk: Int get() = android.os.Build.VERSION.SDK_INT
 
 object PlatformFeatures {
+    const val proxies = true
     const val desktop = false
+    const val desktopAi = false
     const val ai = true
     const val aiFaces = true
     const val dragPastEdge = false
+    const val nativeSideButtons = true
     const val camera = true
     const val tools = true
     const val userFiles = false
     const val linkFolders = true
+    const val deviceSend = true
     val ffamp = android.os.Process.is64Bit()
     const val opticalFlow = false
 }
 
 fun textFieldFocused(): Boolean = app.absentmotion.desk.DeskTyping.active > 0
 
-fun weakComputer(): Boolean = false
+private val weakMemory: Boolean by lazy {
+    val totalMb = runCatching { java.io.File("/proc/meminfo").useLines { lines -> lines.first { it.startsWith("MemTotal:") }.filter(Char::isDigit).toLong() shr 10 } }.getOrDefault(0L)
+    weakPhone(totalMb, Runtime.getRuntime().maxMemory() shr 20, "")
+}
+
+internal fun weakPhone(totalMb: Long, heapMb: Long, gpu: String): Boolean =
+    totalMb in 1 until 5000 || heapMb < 500 || WeakGpu.containsMatchIn(gpu)
+
+private val WeakGpu = Regex("""^(?:Mali-(?:G31|G51|G52|G57|G68|T\d+)\b|PowerVR|Adreno\s*(?:\(TM\)\s*)?(?:[345]\d\d|6[01]\d)\b)""")
+
+fun weakComputer(): Boolean = weakMemory || weakPhone(0, Long.MAX_VALUE, app.absentmotion.library.CrashLogs.gpu)
 
 fun systemDark(context: Context): Boolean =
     context.resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK == android.content.res.Configuration.UI_MODE_NIGHT_YES
@@ -572,6 +611,8 @@ internal suspend fun desktopRewriteVideo(context: android.content.Context, job: 
 
 internal suspend fun desktopClipSmooth(context: android.content.Context, engine: app.absentmotion.engine.EngineThread, layer: app.absentmotion.model.Layer, media: app.absentmotion.model.MediaDeclaration, fps: Int, smoothing: app.absentmotion.export.Smoothing, progress: app.absentmotion.ai.AiProgress): app.absentmotion.ai.AiMedia = error("Desktop only")
 
+internal suspend fun desktopSlowmo(context: android.content.Context, engine: app.absentmotion.engine.EngineThread?, uri: String, media: app.absentmotion.model.MediaDeclaration, fromMs: Int, spanMs: Int, options: app.absentmotion.ai.SlowmoOptions, upright: Boolean, progress: app.absentmotion.ai.AiProgress): app.absentmotion.ai.AiMedia = error("Desktop only")
+
 internal fun desktopFaces(argb: IntArray, width: Int, height: Int, turn: Int): List<app.absentmotion.ai.FaceBox> = error("Desktop only")
 
 internal fun systemSubjects(argb: IntArray, width: Int, height: Int, orientation: Int): ByteArray? = null
@@ -706,12 +747,35 @@ fun mediaInbox(context: Context): java.io.File = java.io.File(context.cacheDir, 
 fun addToLibrary(uris: List<android.net.Uri>) = Unit
 
 internal suspend fun copyPictureToClipboard(context: Context, picture: java.io.File): Boolean = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-    val folder = java.io.File(context.getExternalFilesDir(null) ?: return@withContext false, "clipboard").apply { mkdirs() }
-    folder.listFiles()?.forEach { it.delete() }
-    val kept = java.io.File(folder, "picture-${System.currentTimeMillis()}.${picture.extension.ifEmpty { "png" }}")
-    picture.copyTo(kept, overwrite = true)
-    val uri = androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.files", kept)
+    val uri = runCatching {
+        val folder = java.io.File(context.getExternalFilesDir(null) ?: return@withContext false, "clipboard").apply { mkdirs() }
+        folder.listFiles()?.forEach { it.delete() }
+        val kept = java.io.File(folder, "picture-${System.currentTimeMillis()}.${picture.extension.ifEmpty { "png" }}")
+        picture.copyTo(kept, overwrite = true)
+        androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.files", kept)
+    }.getOrElse { return@withContext false }
     kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
         runCatching { context.getSystemService(android.content.ClipboardManager::class.java)!!.setPrimaryClip(android.content.ClipData.newUri(context.contentResolver, "AbsentMotion", uri)); true }.getOrDefault(false)
     }
+}
+
+fun takeQrPhoto(onPhoto: (android.net.Uri) -> Unit): Boolean = false
+
+fun clipboardPicture(context: android.content.Context): android.net.Uri? = runCatching {
+    val clip = context.getSystemService(android.content.ClipboardManager::class.java)?.primaryClip ?: return null
+    val images = clip.description.hasMimeType("image/*")
+    (0 until clip.itemCount).firstNotNullOfOrNull { i ->
+        clip.getItemAt(i).uri?.takeIf { images || context.contentResolver.getType(it)?.startsWith("image/") == true }
+    }
+}.getOrNull()
+
+internal fun encodeFrames(context: android.content.Context, out: java.io.File, width: Int, height: Int, fps: Float, count: Int, stopped: () -> Boolean, frame: (Int) -> IntArray): Boolean {
+    app.absentmotion.ai.FrameEncoder.open(context, out, width, height, fps, 0, null).use { encoder ->
+        for (i in 0 until count) {
+            if (stopped()) return false
+            encoder.write((i * 1_000_000.0 / fps).toLong(), frame(i))
+        }
+        encoder.finish(0L)
+    }
+    return true
 }

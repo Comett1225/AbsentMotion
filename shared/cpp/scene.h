@@ -214,7 +214,13 @@ struct Layer {
 
     const Property* prop(const char* name) const;
     const LayerEffect* effect(const char* id) const;
-    bool activeAt(double timeMs) const { return !hidden && timeMs >= startTime && timeMs < endTime + 1.0; }
+    bool activeAt(double timeMs) const {
+        if (hidden) return false;
+        if (!alight || endTime <= startTime) return timeMs >= startTime && timeMs < endTime + 1.0;
+        const double perMs = std::max(1, retiming.hostFps) / 1000.0;
+        const double middle = std::floor(timeMs * perMs + 0.1) + 0.5;
+        return startTime * perMs < middle && middle <= endTime * perMs;
+    }
     float stepRate(double timeMs) const {
         if (steps.empty() || endTime <= startTime) return 0;
         return steps.get(0, (float)((timeMs - startTime) / (endTime - startTime)), 0);
@@ -331,7 +337,13 @@ struct Scene {
 };
 
 bool PropertyNumbers(const Layer& layer, int effect, const std::string& name, double timeMs, float values[3]);
+struct SceneKeys {
+    std::vector<uint64_t> layers;
+    int fps = 0;
+};
+
 bool ParseScene(const std::string& xml, Scene* scene, std::string* error);
+bool ParseScene(const std::string& xml, Scene* scene, std::string* error, SceneKeys* keys);
 bool ParseScene(std::istream& source, Scene* scene, std::string* error);
 Anim ParseAnimNode(const XmlNode* node);
 void ParseStyle(const XmlNode& node, Layer* layer);
@@ -400,7 +412,7 @@ struct LayerEffects {
     std::function<float(const Layer&, double)> reach;
     std::function<bool(const Layer&)> wraps;
     std::function<bool(SkCanvas*, const Scene&, const Layer&, double, const SkRect&, const SkMatrix&, const std::function<void(SkCanvas*)>&,
-                       const std::function<void(SkCanvas*)>&)> draw;
+                       const std::function<void(SkCanvas*)>&, const std::function<void(SkCanvas*)>&)> draw;
     std::function<bool(const Layer&, float, float)> steady;
     std::function<sk_sp<SkImage>(const sk_sp<SkImage>&, bool)> upload;
     std::function<sk_sp<SkImage>(const std::string&, int64_t, int, float)> past;
@@ -420,7 +432,13 @@ private:
     const Scene* fPrevious;
 };
 void SetLayerBreak(const std::function<void()>* each);
+const std::function<void()>* LayerBreak();
+void SetMemoryTight(bool tight);
+bool MemoryTight();
+void SetPreviewSettle(const std::function<void()>* settle);
+void StopPreview();
 int64_t LayerWork();
+void NoteWork();
 void NoteOrientedEffect(const std::string& id, bool oriented = true);
 bool WorldView();
 bool InsideGroup();

@@ -10,6 +10,7 @@ import app.absentmotion.desk.Strings
 import app.absentmotion.ui.home.CustomizeQuickSheet
 import app.absentmotion.ui.home.CustomizeToolsSheet
 import app.absentmotion.ui.home.DefaultToolOrder
+import app.absentmotion.ui.home.DefaultProjectToolOrder
 import app.absentmotion.ui.home.QuickDefault
 import app.absentmotion.ui.theme.Am
 import app.absentmotion.ui.theme.Palette
@@ -75,7 +76,7 @@ class CustomizeSaveShotsTest {
         val before = Am.palette
         Am.palette = Palette.AbsentMotion
         try {
-            settings.projectToolOrder = DefaultToolOrder; settings.projectToolsHidden = emptySet()
+            settings.projectToolOrder = DefaultProjectToolOrder; settings.projectToolsHidden = emptySet()
             settings.toolOrder = DefaultToolOrder; settings.toolsHidden = emptySet()
             runSkikoComposeUiTest(size = phone, density = density) {
                 setContent { CustomizeToolsSheet(settings) {} }
@@ -88,13 +89,47 @@ class CustomizeSaveShotsTest {
                 waitForIdle()
                 onNodeWithContentDescription(Strings.get(R.string.add_tab_tools)).assertExists()
                 shot("tools-in-a-project")
-                onNodeWithText(Strings.get(R.string.tools_gif)).performScrollTo().performClick()
+                val remove = Strings.get(R.string.added_effect_remove)
+                onNodeWithContentDescription(remove + " " + Strings.get(R.string.tools_gif)).performClick()
+                onNodeWithContentDescription(remove + " " + Strings.get(R.string.tools_merge)).performClick()
                 waitForIdle()
-                assertTrue("gif" in settings.projectToolsHidden)
-                shot("tools-in-a-project-gif-hidden")
+                assertTrue(settings.projectToolsHidden.isEmpty())
+                shot("tools-in-a-project-two-hidden")
+                onNodeWithText(Strings.get(R.string.tools_save)).performClick()
+                waitForIdle()
+                assertEquals(setOf("gif", "merge"), settings.projectToolsHidden)
+                onNodeWithText(Strings.get(R.string.done)).assertExists()
+                fun middle(name: String) = onNodeWithContentDescription(name).fetchSemanticsNode().let { it.positionInRoot + androidx.compose.ui.geometry.Offset(it.size.width / 2f, it.size.height / 2f) }
+                val from = middle(Strings.get(R.string.tools_gif))
+                val to = middle(Strings.get(R.string.tools_compress))
+                val anchor = onNodeWithText(Strings.get(R.string.tools_customize_page))
+                val origin = anchor.fetchSemanticsNode().boundsInRoot.topLeft
+                mainClock.autoAdvance = false
+                anchor.performTouchInput { down(from - origin) }
+                mainClock.advanceTimeBy(700)
+                for (step in 1..16) {
+                    anchor.performTouchInput { moveTo(from + (to - from) * (step / 16f) - origin) }
+                    mainClock.advanceTimeBy(32)
+                }
+                shot("tools-in-a-project-dragging-in")
+                anchor.performTouchInput { up() }
+                mainClock.advanceTimeBy(1000)
+                mainClock.autoAdvance = true
+                waitForIdle()
+                shot("tools-in-a-project-dropped")
+                onNodeWithText(Strings.get(R.string.tools_save)).performClick()
+                waitForIdle()
+                assertEquals(setOf("merge"), settings.projectToolsHidden)
+                assertEquals("gif", app.absentmotion.ui.home.projectTools(settings, importer = true).first())
+                onNodeWithContentDescription(Strings.get(R.string.palette_add) + " " + Strings.get(R.string.tools_merge)).performClick()
+                waitForIdle()
+                onNodeWithText(Strings.get(R.string.discard)).performClick()
+                waitForIdle()
+                assertEquals(setOf("merge"), settings.projectToolsHidden)
+                onNodeWithContentDescription(Strings.get(R.string.palette_add) + " " + Strings.get(R.string.tools_merge)).assertExists()
             }
         } finally {
-            settings.projectToolOrder = DefaultToolOrder; settings.projectToolsHidden = emptySet()
+            settings.projectToolOrder = DefaultProjectToolOrder; settings.projectToolsHidden = emptySet()
             Am.palette = before
         }
     }

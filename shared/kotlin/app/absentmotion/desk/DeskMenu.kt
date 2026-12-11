@@ -103,6 +103,7 @@ interface DeskMenuHost {
     fun importLink()
     fun closeProject()
     fun openHelp()
+    fun checkForUpdate()
     fun openShortcuts()
     fun openAbout()
     fun openCrashLogs()
@@ -151,6 +152,7 @@ fun deskMenus(host: DeskMenuHost): List<DeskMenuItem> {
             DeskMenuItem(t(R.string.timeline_split), picked, action = Shortcut.Split) { editor?.split() },
             DeskMenuItem(t(R.string.a11y_trim_start), picked, action = Shortcut.TrimStart) { editor?.let { DeskShortcuts.run(it, Shortcut.TrimStart) {} } },
             DeskMenuItem(t(R.string.a11y_trim_end), picked, action = Shortcut.TrimEnd) { editor?.let { DeskShortcuts.run(it, Shortcut.TrimEnd) {} } },
+            DeskMenuItem(t(R.string.quick_effects_title) + "…", picked, menuKey(Shortcut.QuickEffects), action = Shortcut.QuickEffects) { editor?.let { DeskShortcuts.run(it, Shortcut.QuickEffects) {} } },
             DeskMenuItem(t(R.string.delete), picked, action = Shortcut.Delete) { editor?.let { if (MultiSelect.active) it.deleteChosen() else it.deleteSelected() } },
         )),
         if (view.isEmpty()) null else DeskMenuItem(t(R.string.desk_menu_view), children = view),
@@ -164,8 +166,9 @@ fun deskMenus(host: DeskMenuHost): List<DeskMenuItem> {
         )),
         DeskMenuItem(t(R.string.settings_help), children = listOf(
             DeskMenuItem(t(R.string.desk_menu_help)) { host.openHelp() },
+            DeskMenuItem(t(R.string.update_check_now)) { host.checkForUpdate() },
             DeskMenuItem(t(R.string.desk_shortcuts)) { host.openShortcuts() },
-            DeskMenuItem(t(R.string.desk_menu_about)) { host.openAbout() },
+            DeskMenuItem(t(R.string.settings_about)) { host.openAbout() },
             DeskMenuItem(t(R.string.desk_menu_crash_logs)) { host.openCrashLogs() },
         )),
     )

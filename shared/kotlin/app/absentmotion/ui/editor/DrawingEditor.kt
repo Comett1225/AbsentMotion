@@ -7,6 +7,13 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import app.absentmotion.ui.tutorial.tutorialGuard
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -29,7 +36,11 @@ import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
 import androidx.compose.ui.input.pointer.isPrimaryPressed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
@@ -129,7 +140,7 @@ internal fun DrawingEditor(state: EditorState) {
                 is FreehandMode -> FreehandOverlay(state, mode, Modifier.fillMaxSize())
                 is PointMode -> PointOverlay(state, mode, Modifier.fillMaxSize())
                 is TrackMode -> TrackOverlay(state, mode, Modifier.fillMaxSize())
-                is FaceMode -> FaceOverlay(state, mode, Modifier.fillMaxSize())
+                is FaceMode -> if (mode.objects) ObjectOverlay(state, mode, Modifier.fillMaxSize()) else FaceOverlay(state, mode, Modifier.fillMaxSize())
             }
             if (mode is FreehandMode && deskLayout) ZoomGroup(state, Modifier.align(Alignment.BottomEnd).padding(12.dp))
             if (mode is FreehandMode && mode.eyedropper) Text(stringResource(R.string.draw_eyedropper_hint), Modifier.align(Alignment.TopCenter).padding(top = 10.dp)
@@ -147,7 +158,7 @@ internal fun DrawingEditor(state: EditorState) {
         }
     }
     if (mode is FreehandMode) app.absentmotion.ui.theme.Presence(mode.brushesOpen) {
-        Box(Modifier.fillMaxSize().presence(fade = false, slide = 1f)) { BrushBrowser(state.engine, mode) { mode.brushesOpen = false } }
+        Box(Modifier.fillMaxSize().presence(fade = false, slide = 1f).background(Am.PanelInset).systemBarsPadding()) { BrushBrowser(state.engine, mode) { mode.brushesOpen = false } }
     }
     }
 }
@@ -179,7 +190,7 @@ internal fun PointTopBar(state: EditorState, mode: PointMode, modifier: Modifier
     val keys = state.shapeKeyFrames(mode)
     val on = state.frame in keys
     Row(modifier.background(Am.Button), verticalAlignment = Alignment.CenterVertically) {
-        BarButton(ChromeIcons.Back, stringResource(R.string.draw_back), cell) { state.leaveDrawing() }
+        TopButton(ChromeIcons.Back, stringResource(R.string.draw_back), Am.Button, cell) { state.leaveDrawing() }
         Text(
             stringResource(if (mode.vector) R.string.add_quick_pen_tool else R.string.draw_title_edit_points),
             Modifier.weight(1f), color = Am.OnDark, fontSize = 15.sp, maxLines = 1,
@@ -203,9 +214,9 @@ private fun DrawingBar(state: EditorState, mode: DrawingMode, modifier: Modifier
     val cell = Modifier.width(40.dp).fillMaxHeight()
     val catalog by state.engine.effects.collectAsState()
     Row(modifier.background(Bar), verticalAlignment = Alignment.CenterVertically) {
-        BarButton(ChromeIcons.Back, stringResource(R.string.draw_back), cell) { onBack() }
+        TopButton(ChromeIcons.Back, stringResource(R.string.draw_back), Bar, cell, onClick = onBack)
         Text(
-            if (mode is FaceMode) catalog.find(app.absentmotion.editor.FACE_EFFECT)?.name.orEmpty() else stringResource(
+            if (mode is FaceMode) catalog.find(if (mode.objects) app.absentmotion.editor.OBJECT_EFFECT else app.absentmotion.editor.FACE_EFFECT)?.name.orEmpty() else stringResource(
                 when {
                     mode is TrackMode -> R.string.draw_title_track_motion; mode is PointMode && mode.vector -> R.string.add_quick_pen_tool; mode is PointMode -> R.string.draw_title_edit_points
                     mode is FreehandMode && mode.target == StrokeTarget.Paint -> R.string.layer_tool_draw_on_layer
@@ -234,9 +245,9 @@ private fun DrawingTimeBar(state: EditorState, mode: DrawingMode, modifier: Modi
         if (point != null) BarButton(ChromeIcons.SkipBack, stringResource(R.string.draw_previous_shape_keyframe), cell, enabled = keys.any { it < state.frame }) {
             keys.lastOrNull { it < state.frame }?.let { if (first <= last) state.frame = it.coerceIn(first, last) }
         }
-        BarButton(DrawingIcons.Prev, stringResource(R.string.draw_previous_frame), cell, enabled = !locked && state.frame > first) { state.frame = (state.frame - 1).coerceAtLeast(first) }
+        FrameStepButton(state, DrawingIcons.Prev, stringResource(R.string.draw_previous_frame), cell, !locked && state.frame > first, -1, first..last)
         Text(TimelineMath.timecode(state.frame, state.scene.fps), Modifier.weight(1f), color = Am.OnDark, fontSize = 13.sp, maxLines = 1, textAlign = TextAlign.Center)
-        BarButton(DrawingIcons.Next, stringResource(R.string.draw_next_frame), cell, enabled = !locked && state.frame < last) { state.frame = (state.frame + 1).coerceAtMost(last) }
+        FrameStepButton(state, DrawingIcons.Next, stringResource(R.string.draw_next_frame), cell, !locked && state.frame < last, 1, first..last)
         if (point != null) {
             BarButton(ChromeIcons.SkipForward, stringResource(R.string.draw_next_shape_keyframe), cell, enabled = keys.any { it > state.frame }) {
                 keys.firstOrNull { it > state.frame }?.let { if (first <= last) state.frame = it.coerceIn(first, last) }
@@ -250,6 +261,45 @@ private fun DrawingTimeBar(state: EditorState, mode: DrawingMode, modifier: Modi
         }
     }
 }
+
+@Composable
+private fun FrameStepButton(state: EditorState, icon: ImageVector, description: String, modifier: Modifier, enabled: Boolean, step: Int, frames: IntRange) {
+    val scope = rememberCoroutineScope()
+    val on by rememberUpdatedState(enabled)
+    val range by rememberUpdatedState(frames)
+    fun go(frame: Int): Boolean {
+        if (range.isEmpty()) return false
+        state.frame = frame.coerceIn(range)
+        return frame in range
+    }
+    Box(
+        modifier.tutorialGuard().alpha(if (enabled) 1f else DimAlpha)
+            .semantics { role = Role.Button; contentDescription = description; if (enabled) onClick { go(state.frame + step); true } }
+            .pointerInput(step) {
+                awaitEachGesture {
+                    awaitFirstDown()
+                    if (!on) return@awaitEachGesture
+                    go(state.frame + step)
+                    val from = state.frame
+                    val play = scope.launch {
+                        delay(HoldToPlayMs)
+                        val start = withFrameNanos { it }
+                        while (true) {
+                            val passed = (withFrameNanos { it } - start) * state.scene.fps / 1_000_000_000L
+                            if (!go(from + step * (passed.toInt() + 1))) break
+                        }
+                    }
+                    try { waitForUpOrCancellation() } finally { play.cancel() }
+                }
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        if (app.absentmotion.ui.adaptive.deskLayout) app.absentmotion.platform.Hint(description) { Icon(icon, null, Modifier.size(24.dp), tint = Am.OnDark) }
+        else Icon(icon, null, Modifier.size(24.dp), tint = Am.OnDark)
+    }
+}
+
+private const val HoldToPlayMs = 350L
 
 private const val StraightenMs = 550L
 
@@ -317,9 +367,27 @@ private fun FreehandOverlay(state: EditorState, mode: FreehandMode, modifier: Mo
     DisposableEffect(edges) { onDispose { edges?.cancel() } }
     val edgesNow by rememberUpdatedState(edges)
     val highlight = Am.Accent.copy(alpha = 0.75f).toArgb()
+    val view = LocalView.current
+    val density = LocalDensity.current.density
+    var origin by remember { mutableStateOf(Offset.Zero) }
     DisposableEffect(Unit) { onDispose { DrawingKeys.space = false } }
+    DisposableEffect(view, size, origin) {
+        if (android.os.Build.VERSION.SDK_INT >= 29 && size.width > 0 && size.height > 0 && view.width > 0) {
+            val zone = (GestureEdges.ZONE_DP * density).toInt()
+            val limit = (GestureEdges.LIMIT_DP * density).toInt()
+            val top = origin.y.toInt().coerceAtLeast(0)
+            val height = minOf(size.height, limit)
+            val bandTop = top + (size.height - height) / 2
+            val bandBottom = bandTop + height
+            view.systemGestureExclusionRects = listOf(
+                android.graphics.Rect(0, bandTop, zone, bandBottom),
+                android.graphics.Rect((view.width - zone).coerceAtLeast(0), bandTop, view.width, bandBottom),
+            )
+        }
+        onDispose { if (android.os.Build.VERSION.SDK_INT >= 29) view.systemGestureExclusionRects = emptyList() }
+    }
     Canvas(
-        modifier.onSizeChanged { size = it }
+        modifier.onSizeChanged { size = it }.onGloballyPositioned { origin = it.positionInWindow() }
             .canvasNavigation(state, frame) { fingers -> if (fingers == 2 && state.canUndo) state.undo() else if (fingers == 3 && state.canRedo) state.redo() }
             .then(if (deskLayout) Modifier.pointerHoverIcon(if (DrawingKeys.space) PointerIcon.Hand else PointerIcon.Crosshair) else Modifier)
             .pointerInput(Unit) {
@@ -355,7 +423,8 @@ private fun FreehandOverlay(state: EditorState, mode: FreehandMode, modifier: Mo
                     val layer = state.scene.layerAt(mode.layerId, state.timeMs) ?: return@awaitEachGesture
                     val (s, ox, oy) = frame()
                     val toScene = mode.screenMatrix(state.scene, state.timeMs) ?: return@awaitEachGesture
-                    val toLayer = app.absentmotion.platform.Matrix().also { toScene.invert(it) }
+                    val toLayer = app.absentmotion.platform.Matrix()
+                    if (!toScene.invert(toLayer)) return@awaitEachGesture
                     val toScreen = app.absentmotion.platform.Matrix().apply { setTranslate(ox, oy); preScale(s, s); preConcat(toScene) }
                     fun local(p: Offset): FloatArray = floatArrayOf((p.x - ox) / s, (p.y - oy) / s).also { toLayer.mapPoints(it) }
                     val whole = mode.tool == DrawTool.Eraser && mode.wholeStrokes
@@ -401,6 +470,9 @@ private fun FreehandOverlay(state: EditorState, mode: FreehandMode, modifier: Mo
                                 add(change.position)
                                 change.consume()
                             }
+                        } catch (e: kotlinx.coroutines.CancellationException) {
+                            dropped = true
+                            throw e
                         } finally {
                             scope.launch {
                                 val areas = smart.finish()

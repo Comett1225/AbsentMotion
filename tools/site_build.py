@@ -81,6 +81,7 @@ RTL_CSS = (
     "[dir=rtl] .sw{margin-right:0;margin-left:.4em}\n"
     "[dir=rtl] pre,[dir=rtl] code{direction:ltr;unicode-bidi:isolate}\n"
     "[dir=rtl] .keys{direction:ltr;unicode-bidi:isolate}\n"
+    "@media (min-width:900px){[dir=rtl] body.app figure,[dir=rtl] body.app .fx-thumb{float:left;clear:left;margin:.4rem 2rem 1rem 0}}\n"
 )
 OTHER_EDITORS = ("alight", "capcut", "kinemaster", "premiere pro", "davinci", "filmora", "inshot")
 LINE = 'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"'
@@ -127,6 +128,8 @@ def load_shortcuts(tag=None):
     groups = {}
     everywhere = []
     for line in body.strip().split("\n"):
+        if re.match(r"\s*\w+\(R\.string\.\w+, R\.string\.\w+, emptyList\(\)", line):
+            continue
         m = re.match(r"\s*(\w+)\(R\.string\.(\w+), R\.string\.(\w+), listOf\(", line)
         chords = re.findall(r"(cmd|plain)\(Key\.(\w+)((?:, \w+ = true)*)\)", line)
         if not m or not chords or any(k not in strings for k in m.group(2, 3)):
@@ -805,6 +808,8 @@ class Site:
         rows = []
         names = [self.t(n) for n in ("Setting", "Type", "Range", "Default")]
         for p in e["params"]:
+            if p.get("hidden"):
+                continue
             kind, rng, default = self.describe(p)
             rows.append('<tr><td data-label="%s"><strong>%s</strong></td><td data-label="%s">%s</td><td data-label="%s">%s</td><td data-label="%s">%s</td></tr>' % (
                 names[0], escape(p["label"]), names[1], kind, names[2], rng, names[3], default))

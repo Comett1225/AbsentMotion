@@ -35,6 +35,7 @@ internal object TextBlips {
     @Volatile var context: android.content.Context? = null
     val listeners = java.util.concurrent.CopyOnWriteArraySet<() -> Unit>()
     private val pending = LinkedHashMap<Long, () -> Unit>()
+    private val blipCache = BlipCache()
     private val worker = java.util.concurrent.Executors.newSingleThreadExecutor { Thread(it, "text-blips").apply { isDaemon = true } }
 
     private fun drain() {
@@ -54,7 +55,9 @@ internal object TextBlips {
         val length = (layer.endTime - layer.startTime) / 1000f
         val delay = value("delay", 0f)
         val times = runCatching {
-            NativeEngine.blipTimes(layer.content, value("speed", 30f), value("pause", 0.25f), value("every", 1f).roundToInt())
+            blipCache.get(layer.node, effect) ?: NativeEngine.blipTimes(
+                layer.content, value("speed", 30f), value("pause", 0.25f), value("every", 1f).roundToInt(),
+            ).also { made -> blipCache.put(layer.node, effect, made) }
         }.getOrNull()?.map { it + delay }?.filter { it >= 0f && it < length } ?: return null
         if (times.isEmpty()) return null
         val voice = value("voice", 0f).roundToInt()
@@ -232,4 +235,21 @@ internal object TextBlips {
 
     fun wav(times: List<Float>, voice: Int, volume: Float, pitch: Float, variation: Float, seed: Int, sound: FloatArray? = null): ByteArray =
         ByteArrayOutputStream().also { write(it, times, voice, volume, pitch, variation, seed, sound) }.toByteArray()
+}
+
+internal class BlipCache(private val max: Int = 64) {
+    private class Key(val layer: XmlNode, val effect: XmlNode) {
+        override fun equals(other: Any?): Boolean = other is Key && other.layer === layer && other.effect === effect
+        override fun hashCode(): Int = System.identityHashCode(layer) * 31 + System.identityHashCode(effect)
+    }
+
+    private val values = object : LinkedHashMap<Key, FloatArray>(max, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Key, FloatArray>): Boolean = size > max
+    }
+
+    @Synchronized fun get(layer: XmlNode, effect: XmlNode): FloatArray? = values[Key(layer, effect)]
+
+    @Synchronized fun put(layer: XmlNode, effect: XmlNode, times: FloatArray) {
+        values[Key(layer, effect)] = times
+    }
 }

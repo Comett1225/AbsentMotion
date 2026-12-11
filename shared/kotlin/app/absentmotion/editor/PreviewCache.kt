@@ -116,6 +116,8 @@ class FrameStore(val first: Int, val budget: Long, private val file: java.io.Fil
         private set
     @Volatile var count = 0
         private set
+    private var runsDirty = true
+    private var runsCache: List<IntRange> = emptyList()
     val last: Int get() = synchronized(this) { records.lastKeyOrNull() ?: first - 1 }
     val onDisk: Boolean get() = disk != null
 
@@ -134,6 +136,7 @@ class FrameStore(val first: Int, val budget: Long, private val file: java.io.Fil
         records[index] = Record(if (target == null) frame else null, offset, frame.size)
         bytes += frame.size
         count = records.size
+        runsDirty = true
         return true
     }
 
@@ -144,6 +147,7 @@ class FrameStore(val first: Int, val budget: Long, private val file: java.io.Fil
             if (remove(record.key)) { bytes -= record.value.size; iterator.remove() }
         }
         count = records.size
+        runsDirty = true
     }
 
     @Synchronized fun evictFarther(at: Int, frame: Int): Boolean {
@@ -153,10 +157,12 @@ class FrameStore(val first: Int, val budget: Long, private val file: java.io.Fil
         if (distance(victim) <= distance(frame)) return false
         bytes -= records.remove(victim)!!.size
         count = records.size
+        runsDirty = true
         return true
     }
 
     @Synchronized fun runs(): List<IntRange> {
+        if (!runsDirty) return runsCache
         val out = ArrayList<IntRange>()
         var start = -1
         var end = -2
@@ -165,6 +171,8 @@ class FrameStore(val first: Int, val budget: Long, private val file: java.io.Fil
             end = k
         }
         if (start >= 0) out += start..end
+        runsCache = out
+        runsDirty = false
         return out
     }
 
@@ -186,6 +194,7 @@ class FrameStore(val first: Int, val budget: Long, private val file: java.io.Fil
         records.clear()
         bytes = 0L
         count = 0
+        runsDirty = true
         file?.delete()
     }
 
@@ -253,7 +262,9 @@ class FramePlayer internal constructor(private val store: FrameStore, val width:
 
     private fun decode(frame: Int, version: Long): Decoded? {
         synchronized(this) { decoded[frame] }?.let { return it }
+        if (!current(frame, version)) return null
         val bytes = store[frame] ?: return null
+        if (!current(frame, version)) return null
         val reuse = synchronized(this) { victim() }
         val made = if (store.raw) {
             Decoded(null, (try { rawFrameImage(bytes, width, height) } catch (_: OutOfMemoryError) { null }) ?: return null)
@@ -262,10 +273,19 @@ class FramePlayer internal constructor(private val store: FrameStore, val width:
             Decoded(bitmap, bitmap.asImageBitmap())
         }
         synchronized(this) {
-            if (closed || version != epoch.get()) return null
+            if (closed || version != epoch.get()) {
+                made.bitmap?.recycle()
+                return null
+            }
             decoded[frame] = made
         }
         return made
+    }
+
+    private fun current(frame: Int, version: Long): Boolean {
+        if (closed || version != epoch.get()) return false
+        val now = wanted
+        return frame == now || (ahead && frame in now..now + AHEAD)
     }
 
     private fun decodeEncoded(bytes: ByteArray, reuse: Bitmap?): Bitmap? {

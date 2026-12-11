@@ -112,11 +112,14 @@ class Importer(
     private val fonts: File? = null,
     private val asElement: Boolean? = null,
 ) {
-    fun import(open: () -> InputStream?): List<ImportReport> = try {
+    fun import(open: () -> InputStream?): List<ImportReport> = import({}, open)
+
+    fun import(onProgress: (Float) -> Unit, open: () -> InputStream?): List<ImportReport> = try {
         CrashLogs.note("import")
+        onProgress(0.05f)
         fun stream() = open() ?: throw ImportFailed(txt(R.string.library_err_no_data))
         val head = stream().use { it.readAtMost(4096) }
-        if (head.size >= 2 && head[0] == 'P'.code.toByte() && head[1] == 'K'.code.toByte()) fromPackage(::stream)
+        if (head.size >= 2 && head[0] == 'P'.code.toByte() && head[1] == 'K'.code.toByte()) fromPackage(::stream, onProgress)
         else if (head.size >= 4 && head.copyOf(4).contentEquals(byteArrayOf(0xD0.toByte(), 0xCF.toByte(), 0x11, 0xE0.toByte()))) throw ImportFailed(txt(R.string.fla_err_old))
         else {
             if (isModel(head)) throw ImportFailed(txt(R.string.library_err_is_model))
@@ -126,13 +129,16 @@ class Importer(
             val text = stream().use { readText(it, if (own) OwnXml else MaxXml) }.removePrefix("\uFEFF")
             if (text.startsWith("PROXY-CS5")) throw ImportFailed(txt(R.string.fla_err_xfl_alone))
             if (!text.trimStart().startsWith("<")) throw ImportFailed(txt(R.string.library_err_unsupported_type))
-            listOf(add(store.newId(), check(text, own), emptyMap()))
+            onProgress(0.35f)
+            val checked = check(text, own)
+            onProgress(0.65f)
+            listOf(add(store.newId(), checked, emptyMap())).also { onProgress(1f) }
         }
     } catch (e: OutOfMemoryError) {
         throw ImportFailed(txt(R.string.crash_reason_memory))
     }
 
-    private fun fromPackage(open: () -> InputStream): List<ImportReport> {
+    private fun fromPackage(open: () -> InputStream, onProgress: (Float) -> Unit): List<ImportReport> {
         val scenes = ArrayList<String>()
         val files = LinkedHashSet<String>()
         var sigs: Map<String, String>? = null
@@ -152,6 +158,7 @@ class Importer(
         val ids = ArrayList<String>()
         val saved = ArrayList<ImportReport>()
         try {
+            onProgress(0.10f)
             eachEntry(open, limits) { name, input ->
                 files += name
                 when {
@@ -174,10 +181,11 @@ class Importer(
                 }
             }
             if (sigs == null && links == null) {
-                if (files.any { leaf(it) == "DOMDocument.xml" }) return fromFla(open, files)
+                if (files.any { leaf(it) == "DOMDocument.xml" }) return fromFla(open, files, onProgress)
                 if (files.none { it.endsWith(".xml", ignoreCase = true) }) throw ImportFailed(txt(R.string.library_err_missing_manifest))
                 bare = true
             }
+            onProgress(0.25f)
             val declaredProject = projectEntry?.let { find(it, files) ?: throw ImportFailed(txt(R.string.library_err_package_project_missing)) }
             val mediaEntries = (links.orEmpty().values + sigs.orEmpty().values).mapNotNull { find(it, files) }.toSet()
             eachEntry(open, limits) { name, input ->
@@ -230,17 +238,30 @@ class Importer(
             }
             val fontEntries = if (fonts == null) emptyMap() else packedFonts.mapNotNull { (entry, font) -> find(entry, files)?.takeIf { font in used }?.let { it to font } }.toMap()
             val localFonts = HashMap<String, String>()
+            onProgress(0.45f)
             if (copies.isNotEmpty() || fontEntries.isNotEmpty()) {
                 copies.values.flatten().forEach { it.parentFile?.mkdirs() }
+                val copyTotal = (copies.size + fontEntries.size).coerceAtLeast(1)
+                var copiedDone = 0
                 eachEntry(open, limits) { name, input ->
-                    fontEntries[name]?.let { font -> installFont(input, font, fonts!!, fontFiles)?.let { localFonts[font] = it } }
+                    fontEntries[name]?.let { font ->
+                        installFont(input, font, fonts!!, fontFiles)?.let { localFonts[font] = it }
+                        copiedDone++
+                        onProgress(0.45f + 0.40f * copiedDone.toFloat() / copyTotal)
+                    }
                     val targets = copies[name] ?: return@eachEntry
                     written -= copy(input, targets.first(), written)
                     for (other in targets.drop(1)) written -= targets.first().inputStream().use { copy(it, other, written) }
+                    copiedDone++
+                    onProgress(0.45f + 0.40f * copiedDone.toFloat() / copyTotal)
                 }
             }
+            onProgress(0.88f)
             val renamedFonts = localFonts.filter { (old, new) -> old != new }
-            scenes.indices.mapTo(saved) { add(ids[it], check(scenes[it], ours).let { root -> if (renamedFonts.isEmpty()) root else root.mapFonts(renamedFonts) }, moved[it]) }
+            scenes.indices.forEach { i ->
+                saved += add(ids[i], check(scenes[i], ours).let { root -> if (renamedFonts.isEmpty()) root else root.mapFonts(renamedFonts) }, moved[i])
+                onProgress(0.88f + 0.12f * (i + 1).toFloat() / scenes.size)
+            }
             ids.forEach { File(store.mediaDir(it), ImportMarker).delete(); store.mediaDir(it).delete() }
             val shared = community?.takeIf { saved.size == 1 }?.let { CommunityInfo.read(it, communityFiles) }
             return if (!ours) saved.map { if (asElement != null || it.element || bare) it else it.copy(template = true) }
@@ -254,10 +275,11 @@ class Importer(
         }
     }
 
-    private fun fromFla(open: () -> InputStream, files: Set<String>): List<ImportReport> {
+    private fun fromFla(open: () -> InputStream, files: Set<String>, onProgress: (Float) -> Unit): List<ImportReport> {
         val root = files.filter { leaf(it) == "DOMDocument.xml" }.minBy { path -> path.count { it == '/' } }.removeSuffix("DOMDocument.xml")
         val texts = HashMap<String, String>()
         var size = 0
+        onProgress(0.20f)
         eachEntry(open, limits) { name, input ->
             val path = name.takeIf { it.startsWith(root) }?.removePrefix(root) ?: return@eachEntry
             if (path == "DOMDocument.xml" || path.startsWith("LIBRARY/") && path.endsWith(".xml", ignoreCase = true)) {
@@ -283,8 +305,13 @@ class Importer(
             marker.createNewFile()
             var left = limits.unpacked
             val names = HashSet<String>()
+            val mediaTotal = wanted.size.coerceAtLeast(1)
+            var mediaDone = 0
+            onProgress(0.40f)
             eachEntry(open, limits) { name, input ->
                 val uris = wanted[name] ?: return@eachEntry
+                mediaDone++
+                onProgress(0.40f + 0.45f * mediaDone.toFloat() / mediaTotal)
                 val sound = records[uris.first()]?.get("type")?.startsWith("audio/") == true
                 val bytes = input.readAtMost(MaxFlaMedia + 1).takeIf { it.size <= MaxFlaMedia }
                 val decoded = bytes?.let { if (sound) flaSound(it) else flaPicture(it) }
@@ -305,7 +332,9 @@ class Importer(
             val sections = listOf(true, false).map { kept ->
                 txt(if (kept) R.string.fla_report_imported else R.string.fla_report_skipped) to parts.filter { it.key.imported == kept }.map { txt(it.key.label, it.value.toString()) }
             }.filter { it.second.isNotEmpty() }
+            onProgress(0.90f)
             val report = add(id, fla.root.with("title", title), moved, sections)
+            onProgress(1f)
             marker.delete()
             dir.delete()
             return listOf(report)

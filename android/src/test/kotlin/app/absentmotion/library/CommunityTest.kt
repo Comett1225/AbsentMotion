@@ -626,4 +626,25 @@ class CommunityTest {
         assertEquals(listOf(a, z, accent), communityMatches(listOf(z, a, accent), sort = CommunitySort.Title, locale = java.util.Locale.forLanguageTag("sv")))
     }
 
+    @Test fun corruptPicturesAreRejectedAndCommunityCacheEvictsOldestOverBudget() {
+        assertFalse(validPictureBytes("corrupt".toByteArray()))
+        val truncatedPng = byteArrayOf(0x89.toByte(), 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A) + ByteArray(24)
+        assertFalse(validPictureBytes(truncatedPng))
+        val validPng = truncatedPng + "IEND".toByteArray() + ByteArray(4)
+        assertTrue(validPictureBytes(validPng))
+
+        assertFalse(validThumbnailBytes("tools/demo/logo.svg", "corrupt".toByteArray()))
+        assertFalse(validThumbnailBytes("tools/demo/logo.svg", "<svg><path".toByteArray()))
+        assertTrue(validThumbnailBytes("tools/demo/logo.svg", "<svg xmlns=\"http://www.w3.org/2000/svg\"></svg>".toByteArray()))
+
+        val dir = tmp.newFolder()
+        val oldest = File(dir, "old.png").apply { writeBytes(ByteArray(60)); setLastModified(1_000L) }
+        val middle = File(dir, "mid.png").apply { writeBytes(ByteArray(60)); setLastModified(2_000L) }
+        val newest = File(dir, "new.png").apply { writeBytes(ByteArray(60)); setLastModified(3_000L) }
+        trimCommunityCache(dir, budget = 130L, protect = newest, now = 5_000L)
+        assertFalse(oldest.exists())
+        assertTrue(middle.exists())
+        assertTrue(newest.exists())
+    }
+
 }

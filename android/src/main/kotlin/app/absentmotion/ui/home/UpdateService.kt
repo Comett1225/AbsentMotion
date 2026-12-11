@@ -80,17 +80,23 @@ internal class UpdateService : Service() {
         }.getOrNull()
         watching = scope.launch {
             val progress = launch {
-                var shown = 0L
+                var shown = -1L
+                var shownWaiting = false
                 while (isActive) {
                     delay(TickMs)
+                    var waiting = false
                     val done = when (val step = Updater.downloadStep(id)) {
-                        is UpdateStep.Downloading -> step.done
+                        is UpdateStep.Downloading -> {
+                            waiting = step.waiting
+                            step.done
+                        }
                         is UpdateStep.Checking -> total
                         else -> break
                     }
-                    if (done != shown) {
+                    if (done != shown || waiting != shownWaiting) {
                         shown = done
-                        if (canNotify(this@UpdateService)) post(ProgressId, progressNotification(id, version, done, total))
+                        shownWaiting = waiting
+                        if (canNotify(this@UpdateService)) post(ProgressId, progressNotification(id, version, done, total, waiting))
                     }
                 }
             }
@@ -102,10 +108,10 @@ internal class UpdateService : Service() {
         return START_NOT_STICKY
     }
 
-    private fun progressNotification(id: Int, version: String, done: Long, total: Long): Notification {
+    private fun progressNotification(id: Int, version: String, done: Long, total: Long, waiting: Boolean = false): Notification {
         val unit = getString(R.string.compress_megabytes)
         val locale = resources.configuration.locales[0]
-        val text = getString(R.string.update_progress, "${updateMegabytes(done, locale)} $unit", "${updateMegabytes(total, locale)} $unit")
+        val text = if (waiting) getString(R.string.update_reconnecting) else getString(R.string.update_progress, "${updateMegabytes(done, locale)} $unit", "${updateMegabytes(total, locale)} $unit")
         return NotificationCompat.Builder(this, Channel)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(getString(R.string.update_notification_downloading, version))

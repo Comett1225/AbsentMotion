@@ -38,6 +38,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -127,6 +128,7 @@ import java.time.format.FormatStyle
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.coroutines.coroutineContext
 import kotlin.math.abs
+import kotlin.math.roundToInt
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.Dispatchers
@@ -138,7 +140,22 @@ import kotlinx.coroutines.withContext
 
 internal var sessionIndex: CommunityIndex? = null
 private val communityFiles = EffectCatalog(open = { File(it).inputStream() })
-internal var sessionAllowed by mutableStateOf(false)
+private var sessionAllowedState by mutableStateOf(false)
+private var sessionExplicitlyCleared = false
+internal var sessionAllowed: Boolean
+    get() = sessionAllowedState
+    set(value) {
+        sessionAllowedState = value
+        sessionExplicitlyCleared = !value
+    }
+private const val COMMUNITY_CONNECTED_AT_KEY = "communityConnectedAt"
+private const val COMMUNITY_CONNECTED_TTL_MS = 24L * 60 * 60 * 1000L
+
+private fun bundledPackLogoBytes(context: android.content.Context, item: CommunityItem): ByteArray? {
+    if (item.kind != CommunityKind.Effect) return null
+    val name = item.name.takeIf { it == "toji-motion" || it == "ultra-motion" } ?: return null
+    return runCatching { context.assets.open("effect-packs/$name.png").use { it.readBytes() } }.getOrNull()
+}
 
 internal class CommunityBrowseState {
     var query by mutableStateOf("")
@@ -305,7 +322,13 @@ fun CommunityTab(modifier: Modifier, engine: (() -> EngineThread)? = null, onImp
     val thumbs = remember { mutableStateMapOf<String, ImageBitmap?>() }
     val files = remember { mutableStateMapOf<String, String>() }
     val keeper = remember { ThumbKeeper(thumbs, files) }
-    val allowed = sessionAllowed
+    val prefs = remember { context.getSharedPreferences("settings", android.content.Context.MODE_PRIVATE) }
+    var connectedAt by remember { androidx.compose.runtime.mutableLongStateOf(prefs.getLong(COMMUNITY_CONNECTED_AT_KEY, 0L)) }
+    val persistedAllowed = connectedAt > 0L && System.currentTimeMillis() - connectedAt < COMMUNITY_CONNECTED_TTL_MS
+    LaunchedEffect(persistedAllowed) {
+        if (persistedAllowed && !sessionExplicitlyCleared && !sessionAllowedState) sessionAllowedState = true
+    }
+    val allowed = sessionAllowed || (persistedAllowed && !sessionExplicitlyCleared)
     var refused by remember { mutableStateOf(false) }
 
     LaunchedEffect(attempt, allowed) {
@@ -378,6 +401,9 @@ fun CommunityTab(modifier: Modifier, engine: (() -> EngineThread)? = null, onImp
     }
     when {
         !allowed -> CommunityErrorState(modifier, R.string.community_ask_title, R.string.community_ask_note, R.string.community_ask_button) {
+            val now = System.currentTimeMillis()
+            prefs.edit().putLong(COMMUNITY_CONNECTED_AT_KEY, now).apply()
+            connectedAt = now
             sessionAllowed = true
         }
 
@@ -458,11 +484,13 @@ fun CommunityTab(modifier: Modifier, engine: (() -> EngineThread)? = null, onImp
             onTool = { file ->
                 scope.launch {
                     try {
-                        toolReview = withContext(Dispatchers.IO) { app.absentmotion.tools.custom.ToolStore(context).review(file.readBytes(), "community:" + item.name) }
+                        toolReview = withContext(Dispatchers.IO) { app.absentmotion.tools.custom.ToolStore(context).review(file, "community:" + item.name) }
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: app.absentmotion.tools.custom.ToolProblem) {
                         Toast.makeText(context, e.text.resolve(context), Toast.LENGTH_LONG).show()
+                    } catch (_: OutOfMemoryError) {
+                        Toast.makeText(context, context.getString(R.string.ctool_too_big), Toast.LENGTH_LONG).show()
                     } catch (_: Exception) {
                         Toast.makeText(context, context.getString(R.string.community_download_failed), Toast.LENGTH_LONG).show()
                     }
@@ -591,7 +619,7 @@ private fun CommunityCategoryBar(
     val onHighlightColor = Am.OnNavy
     val idleColor = Am.HomeMid
     val count = categories.size
-    val pos = pageOffset().coerceIn(0f, (count - 1).toFloat())
+    val pos by remember { derivedStateOf { (pageOffset().coerceIn(0f, (count - 1).toFloat()) * 12f).roundToInt() / 12f } }
     Row(
         modifier
             .background(Am.Card, barShape)
@@ -694,7 +722,8 @@ private fun CommunityItemsPage(
                         val loaded = withRetries(3, 2000) { withContext(Dispatchers.IO) {
                             try {
                                 val first = item.coverContent()
-                                val own = if (item.kind == CommunityKind.Effect) client.thumbnail(item) else null
+                                val packLogo = bundledPackLogoBytes(context, item)
+                                val own = if (packLogo != null) packLogo else if (item.kind == CommunityKind.Effect) client.thumbnail(item) else null
                                 val file = if (own == null) first?.let { client.effectPicture(item, it.thumbnail, hero = false) } else null
                                 val bytes = when (item.kind) {
                                     CommunityKind.Bundle -> client.thumbnail(item)
@@ -704,7 +733,13 @@ private fun CommunityItemsPage(
                                     }
                                     CommunityKind.Brush, CommunityKind.Tool -> null
                                 }
-                                Result.success(decodeCommunityThumb(bytes) to file?.path)
+                                val still = decodeCommunityThumb(bytes)
+                                if (bytes != null && still == null) {
+                                    file?.delete()
+                                    client.invalidateThumbnail(item)
+                                    throw java.io.IOException("Corrupt thumbnail")
+                                }
+                                Result.success(still to file?.path)
                             } catch (e: CancellationException) {
                                 throw e
                             } catch (e: Exception) {
@@ -984,6 +1019,11 @@ internal fun CommunityItemSheet(
     ) {
         Spacer(Modifier.height(16.dp))
         val hero by produceState<ImageBitmap?>(null, item) {
+            val packLogo = bundledPackLogoBytes(context, item)
+            if (packLogo != null) {
+                value = withContext(Dispatchers.IO) { decodeCommunityThumb(packLogo) }
+                return@produceState
+            }
             val rel = item.coverContent()?.hero
             if (item.thumbnail == null && rel == null) return@produceState
             value = withContext(Dispatchers.IO) {
@@ -994,6 +1034,7 @@ internal fun CommunityItemSheet(
             }
         }
         val picture = hero ?: thumb
+        val hasPackLogo = remember(item) { item.kind == CommunityKind.Effect && (item.name == "toji-motion" || item.name == "ultra-motion") }
         val thumbRatio = if (picture != null && picture.width > 0 && picture.height > 0) {
             (picture.width.toFloat() / picture.height.toFloat()).coerceIn(0.2f, 5f)
         } else {
@@ -1004,7 +1045,7 @@ internal fun CommunityItemSheet(
                 .fillMaxWidth()
                 .aspectRatio(thumbRatio.coerceAtLeast(1f))
                 .clip(RoundedCornerShape(12.dp))
-                .then(if (picture != null && item.kind != CommunityKind.Bundle) Modifier.checkerboard(8.dp) else Modifier.background(Am.Scrim)),
+                .then(if (picture != null && item.kind != CommunityKind.Bundle && !hasPackLogo) Modifier.checkerboard(8.dp) else Modifier.background(if (hasPackLogo) Am.HomePanel else Am.Scrim)),
             Alignment.Center
         ) {
             if (item.kind == CommunityKind.Tool) {

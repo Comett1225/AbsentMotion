@@ -21,6 +21,7 @@ internal object AudioIcons {
             "A1.4 1.4 0 0 1 6.413 14.013L9.796 17.397A0.705 0.705 0 0 0 11 16.898ZM16 6.6A5 5 0 0 1 16 12.6M19.364 15.964A9 9 0 0 0 19.364 3.236")
 
     val Beat = icon("Beat", 16.dp, 16.dp, 24f, 24f, 2f, "M5 20L5 12M12 20L12 4M19 20L19 9")
+    val BeatMarker = icon("BeatMarker", 16.dp, 16.dp, 24f, 24f, 2f, "M19 21L12 16L5 21L5 5A2 2 0 0 1 7 3L17 3A2 2 0 0 1 19 5Z")
 
     private fun icon(name: String, width: Dp, height: Dp, vw: Float, vh: Float, stroke: Float, path: String): ImageVector =
         ImageVector.Builder(name, width, height, vw, vh).apply {

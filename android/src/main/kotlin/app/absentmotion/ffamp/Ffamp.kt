@@ -416,6 +416,7 @@ internal class FfampPcm private constructor(private val source: FfampSource, pri
         val s = FfampNative.audioShape(audio)
         rate = s[0].toInt()
         channels = s[1].toInt()
+        require(rate > 0 && channels > 0) { "bad audio shape $rate Hz, $channels channels" }
         length = s[2]
         gains = if (channels > 2) downmixGains(channels, (s.getOrElse(3) { 0L } shl 2).toInt()) else null
         floats = FloatArray(CHUNK * channels)
@@ -470,10 +471,17 @@ internal class FfampPcm private constructor(private val source: FfampSource, pri
 
         fun openIfNeeded(context: Context, uri: String, rescue: Boolean = false): PcmSource? {
             val source = runCatching { FfampSource.open(context, uri) }.getOrNull() ?: return null
-            val track = source.first(2)
-            val audio = if (track >= 0 && (rescue || !source.systemDecodes(track) || source.info(track).let { pcmNeedsFfamp(it[15], it[16], it.getOrElse(20) { 0L }) })) FfampNative.audioOpen(source.handle, track) else 0L
-            if (audio == 0L) { source.close(); return null }
-            return FfampPcm(source, audio, source.info(track)[19])
+            var audio = 0L
+            try {
+                val track = source.first(2)
+                audio = if (track >= 0 && (rescue || !source.systemDecodes(track) || source.info(track).let { pcmNeedsFfamp(it[15], it[16], it.getOrElse(20) { 0L }) })) FfampNative.audioOpen(source.handle, track) else 0L
+                if (audio == 0L) { source.close(); return null }
+                return FfampPcm(source, audio, source.info(track)[19])
+            } catch (e: Exception) {
+                if (audio != 0L) FfampNative.audioClose(audio)
+                source.close()
+                throw e
+            }
         }
 
         fun frameAt(us: Long, lead: Long, rate: Int, length: Long): Long = ((us - lead).coerceAtLeast(0) * rate / 1_000_000L).coerceAtMost(length)

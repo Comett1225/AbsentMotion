@@ -59,7 +59,11 @@ class PasteBetweenProjectsTest {
             assertTrue(back.location.toList().toString(), back.location[0] in 0f..1280f && back.location[1] in 0f..720f)
             assertEquals(-260f, pasted[1].location[0] - back.location[0], 0.01f)
             assertEquals(360f, pasted[1].location[1] - back.location[1], 0.01f)
-            runOnIdle { state.selectAll() }
+            runOnIdle {
+                assertTrue(MultiSelect.active)
+                assertEquals(pasted.mapTo(HashSet()) { it.id }, MultiSelect.ids)
+                assertEquals(null, state.selectedId)
+            }
             mainClock.advanceTimeBy(300)
             val bounds = DeskPreviewBounds.bounds
             val start = Offset((bounds.left + bounds.right) / 2, (bounds.top + bounds.bottom) / 2)

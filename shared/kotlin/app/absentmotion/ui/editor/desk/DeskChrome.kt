@@ -16,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusTarget
@@ -103,7 +104,7 @@ internal fun DeskDialog(title: String?, width: Dp? = null, onDismiss: () -> Unit
     DisposableEffect(Unit) { onDispose { focus.clearFocus() } }
     LaunchedEffect(Unit) { requester.requestFocus() }
     val fade = modalFade()
-    DeskCursorHost(Modifier.fillMaxSize().background(Color.Black.copy(alpha = DeskModals.ScrimAlpha * fade)).pointerInput(outside) { detectTapGestures { if (outside) close() } }.padding(24.dp), Alignment.Center) {
+    DeskCursorHost(Modifier.fillMaxSize().background(Color.Black.copy(alpha = DeskModals.ScrimAlpha * fade)).pointerInput(outside) { detectTapGestures { if (outside && app.absentmotion.ui.theme.Scrims.closes) close() } }.padding(24.dp), Alignment.Center) {
         BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             val card = if (width == null) Modifier.size(adaptiveWindowSize(maxWidth, maxHeight))
                 else Modifier.widthIn(max = width).fillMaxWidth().let { if (height == Dp.Infinity) it.fillMaxHeight() else if (height != null) it.height(height) else it.heightIn(max = 720.dp) }
@@ -150,7 +151,7 @@ internal fun DeskSheetHost(onDismiss: () -> Unit, content: @Composable () -> Uni
     BackHandler { close() }
     DisposableEffect(Unit) { onDispose { focus.clearFocus() } }
     val fade = modalFade()
-    DeskCursorHost(Modifier.fillMaxSize().background(Color.Black.copy(alpha = DeskModals.ScrimAlpha * fade)).pointerInput(Unit) { detectTapGestures { close() } }.padding(24.dp), Alignment.Center) {
+    DeskCursorHost(Modifier.fillMaxSize().background(Color.Black.copy(alpha = DeskModals.ScrimAlpha * fade)).pointerInput(Unit) { detectTapGestures { if (app.absentmotion.ui.theme.Scrims.closes) close() } }.padding(24.dp), Alignment.Center) {
         BoxWithConstraints(Modifier.fillMaxSize(), Alignment.Center) {
             val size = adaptiveWindowSize(minOf(maxWidth, 720.dp), maxHeight)
             Box(Modifier.size(size).clip(RoundedCornerShape(12.dp))) {
@@ -209,6 +210,18 @@ internal fun Modifier.rightClick(action: () -> Unit): Modifier = if (!deskLayout
             val event = awaitPointerEvent(PointerEventPass.Initial)
             if (event.type == PointerEventType.Press && (event.buttons.isSecondaryPressed || mac && event.keyboardModifiers.isCtrlPressed)) {
                 action()
+                event.changes.forEach { it.consume() }
+            }
+        }
+    }
+}
+
+internal fun Modifier.rightClickAt(action: (Offset) -> Unit): Modifier = if (!deskLayout) this else pointerInput(action) {
+    awaitPointerEventScope {
+        while (true) {
+            val event = awaitPointerEvent(PointerEventPass.Initial)
+            if (event.type == PointerEventType.Press && (event.buttons.isSecondaryPressed || mac && event.keyboardModifiers.isCtrlPressed)) {
+                event.changes.firstOrNull()?.position?.let(action)
                 event.changes.forEach { it.consume() }
             }
         }

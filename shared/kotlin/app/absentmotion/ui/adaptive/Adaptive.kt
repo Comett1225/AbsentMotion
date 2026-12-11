@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import app.absentmotion.ui.editor.LocalWide
+import app.absentmotion.ui.theme.windowFadeIn
 
 class AdaptiveSpace(val width: Dp, val height: Dp) {
     val landscape: Boolean get() = width > height
@@ -64,13 +65,13 @@ fun AdaptiveWindow(content: @Composable () -> Unit) {
 @Composable
 internal fun Modifier.scrimTap(onTap: () -> Unit): Modifier {
     val tap by rememberUpdatedState(onTap)
-    return pointerInput(Unit) { detectTapGestures(onLongPress = {}) { tap() } }
+    return pointerInput(Unit) { detectTapGestures(onLongPress = {}) { if (app.absentmotion.ui.theme.Scrims.closes) tap() } }
 }
 
 @Composable
 fun AdaptiveWindow(maxCardWidth: Dp, maxCardHeight: Dp, heightRatio: Float? = null, corner: Dp = 16.dp, onDismiss: (() -> Unit)? = null, content: @Composable () -> Unit) {
     BoxWithConstraints(
-        Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.6f))
+        Modifier.fillMaxSize().windowFadeIn().background(Color.Black.copy(alpha = 0.6f))
             .then(if (onDismiss != null) Modifier.scrimTap(onDismiss) else Modifier.pointerInput(Unit) { detectTapGestures { } })
             .systemBarsPadding().padding(24.dp),
         contentAlignment = Alignment.Center,

@@ -17,6 +17,14 @@ class TimelineRowsTest {
 
     private fun rowBottom(row: Int, scroll: Float) = top + (row + 1) * rowH - scroll
 
+    @Test fun sideButtonsSlideAQuarterAndStopAtBothEnds() {
+        assertEquals(1250f, TimelineMath.slid(1000f, 1000f, 5000f, later = true), 0f)
+        assertEquals(750f, TimelineMath.slid(1000f, 1000f, 5000f, later = false), 0f)
+        assertEquals(0f, TimelineMath.slid(100f, 1000f, 5000f, later = false), 0f)
+        assertEquals(5000f, TimelineMath.slid(4900f, 1000f, 5000f, later = true), 0f)
+        assertEquals(0f, TimelineMath.slid(0f, 1000f, -10f, later = true), 0f)
+    }
+
     @Test fun multiSelectBarShortensTheRowArea() {
         assertEquals(height, TimelineMath.rowsBottom(height, null, 0f), 0f)
         assertEquals(height - bar, TimelineMath.rowsBottom(height, null, bar), 0f)

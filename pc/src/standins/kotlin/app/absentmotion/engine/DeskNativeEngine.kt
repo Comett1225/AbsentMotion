@@ -18,8 +18,10 @@ class NativeEngine(backend: Backend = Backend.GANESH, processor: Boolean = false
         require(error == null) { error ?: "Invalid scene" }
     }
 
+    private val sceneParts = SceneParts()
+
     internal fun setScene(node: app.absentmotion.model.XmlNode, cache: java.io.File?, keepHeld: Boolean = false) {
-        node.smallSceneBytes()?.let { bytes -> DesktopNative.setScene(handle, String(bytes, Charsets.UTF_8), keepHeld)?.let { throw IllegalArgumentException(it) }; return }
+        node.smallSceneBytes(parts = sceneParts)?.let { bytes -> DesktopNative.setScene(handle, String(bytes, Charsets.UTF_8), keepHeld)?.let { throw IllegalArgumentException(it) }; return }
         node.withSceneFile(cache) { file ->
             DesktopNative.setSceneFile(handle, file.absolutePath, keepHeld)?.let { throw IllegalArgumentException(it) }
         }
@@ -67,9 +69,13 @@ class NativeEngine(backend: Backend = Backend.GANESH, processor: Boolean = false
 
     fun renderPreview(target: org.jetbrains.skia.Bitmap, timeMs: Double, scale: Float, dx: Float, dy: Float, background: Int, selectedId: Long, handles: Int, view: PreviewView): Boolean {
         val pixels = target.peekPixels() ?: return false
-        val ok = DesktopNative.renderPreview(handle, timeMs, target.width, target.height, pixels.addr, pixels.rowBytes.toLong(), scale, dx, dy, background, selectedId, handles,
-            view.pixels, view.divisor, view.gridSpacing, view.solo, view.soloIds.takeIf { it.isNotEmpty() }?.toLongArray(),
-            view.guides.flatMap { listOf(if (it.vertical) 1f else 0f, it.at, if (it.wide) 1f else 0f) }.toFloatArray(), view.refPx)
+        val ok = try {
+            DesktopNative.renderPreview(handle, timeMs, target.width, target.height, pixels.addr, pixels.rowBytes.toLong(), scale, dx, dy, background, selectedId, handles,
+                view.pixels, view.divisor, view.gridSpacing, view.solo, view.soloIds.takeIf { it.isNotEmpty() }?.toLongArray(),
+                view.guides.flatMap { listOf(if (it.vertical) 1f else 0f, it.at, if (it.wide) 1f else 0f) }.toFloatArray(), view.refPx)
+        } finally {
+            pixels.close()
+        }
         if (ok) target.notifyPixelsChanged()
         return ok
     }

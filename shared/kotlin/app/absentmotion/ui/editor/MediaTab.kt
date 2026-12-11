@@ -8,6 +8,7 @@ import app.absentmotion.ai.withVideoMatte
 import app.absentmotion.audio.audioDeclaration
 import app.absentmotion.editor.EditorPanel
 import app.absentmotion.editor.addAudio
+import app.absentmotion.editor.audioLayer
 import app.absentmotion.editor.videoLayer
 import app.absentmotion.editor.imageLayer
 import app.absentmotion.media.GifError
@@ -107,13 +108,23 @@ internal fun app.absentmotion.model.Layer.publicKind(): String = when {
     else -> kind
 }
 
+internal fun app.absentmotion.model.Scene.frameSize(): Pair<Int, Int> {
+    val fit = minOf(1f, 4096f / maxOf(width, height, 1))
+    return maxOf(1, (width * fit).toInt()) to maxOf(1, (height * fit).toInt())
+}
+
 internal fun EditorState.toolProject(context: Context): app.absentmotion.tools.custom.ToolProject = object : app.absentmotion.tools.custom.ToolProject {
     override suspend fun frame(ms: Int?, out: java.io.File): Boolean {
         val s = scene
-        val w = s.node["exportWidth"]?.toIntOrNull()?.takeIf { it > 0 } ?: s.width
-        val h = s.node["exportHeight"]?.toIntOrNull()?.takeIf { it > 0 } ?: s.height
-        val fit = minOf(1f, 4096f / maxOf(w, h, 1))
-        return engine.stillPng(s, (ms ?: timeMs).coerceIn(0, maxOf(s.totalTime - 1, 0)), maxOf(1, (w * fit).toInt()), maxOf(1, (h * fit).toInt()), out)
+        val (w, h) = s.frameSize()
+        return engine.stillPng(s, (ms ?: timeMs).coerceIn(0, maxOf(s.totalTime - 1, 0)), w, h, out)
+    }
+
+    override fun media(): List<app.absentmotion.tools.custom.ProjectMedia> = scene.let { s ->
+        s.media.filter { it.uri.isNotEmpty() && listOf("video/", "image/", "audio/").any(it.type::startsWith) }.map { m ->
+            val users = s.layers.filter { it.node["src"] == m.uri || it.mediaFill?.uri == m.uri }.map { it.id }
+            app.absentmotion.tools.custom.ProjectMedia(Uri.parse(app.absentmotion.library.openableUri(m.uri)), m.title.ifEmpty { m.filename }, m.type, users)
+        }
     }
 
     override fun info(): Map<String, Any?> = scene.let { s ->
@@ -139,11 +150,21 @@ internal fun EditorState.toolProject(context: Context): app.absentmotion.tools.c
     override suspend fun commit(adds: List<Pair<java.io.File, Long>>, keys: List<app.absentmotion.tools.custom.KeyChange>) = oneStep {
         val made = adds.mapNotNull { (file, atMs) ->
             val uri = Uri.fromFile(file)
-            val image = file.extension.lowercase() in setOf("png", "jpg", "jpeg", "webp")
-            val media = (if (image) app.absentmotion.media.imageDeclaration(context, uri) else app.absentmotion.media.videoDeclaration(context, uri)) ?: return@mapNotNull null
+            val ext = file.extension.lowercase()
+            val image = ext in setOf("png", "jpg", "jpeg", "webp")
+            val sound = ext in setOf("mp3", "wav", "ogg", "m4a", "flac", "opus")
+            val media = when {
+                image -> app.absentmotion.media.imageDeclaration(context, uri)
+                sound -> app.absentmotion.audio.audioDeclaration(context, uri)
+                else -> app.absentmotion.media.videoDeclaration(context, uri)
+            } ?: return@mapNotNull null
             val kept = keepCopy(context, media, always = true).takeIf { store.inMediaFolder(it.uri) } ?: return@mapNotNull null
             val frame = scene.frameAt(atMs.coerceIn(0, Int.MAX_VALUE.toLong()).toInt())
-            (if (image) scene.imageLayer(kept, frame, settings.defaultLayerDuration) else scene.videoLayer(kept, frame))?.let { it to kept }
+            when {
+                image -> scene.imageLayer(kept, frame, settings.defaultLayerDuration)
+                sound -> scene.audioLayer(kept, frame)
+                else -> scene.videoLayer(kept, frame)
+            }?.let { it to kept }
         }
         if (made.isNotEmpty()) edit { s -> made.fold(s) { acc, (layer, media) -> acc.add(layer, listOf(media)) } }
         if (keys.isNotEmpty()) edit { s -> keys.fold(s) { acc, change -> acc.withToolKeys(change) } }
@@ -187,21 +208,30 @@ internal suspend fun EditorState.addToolResult(context: Context, uri: Uri) {
 }
 
 internal suspend fun EditorState.addPicked(context: Context, uri: Uri, video: Boolean? = null, svg: Boolean = false, alwaysCopy: Boolean = false, mime: String? = null) {
-    val type = mime ?: runCatching { context.contentResolver.getType(uri) }.getOrNull().orEmpty()
-    val name = uri.lastPathSegment.orEmpty()
-    when {
-        svg || type == "image/svg+xml" || name.endsWith(".svg", ignoreCase = true) -> importSvgFile(context, uri)
-        video == null && (type.startsWith("audio/") || type == "application/ogg" || type == "application/x-flac") -> {
-            val media = audioDeclaration(context, uri, mime) ?: return unsupportedPick(context, uri)
-            val kept = keepPickedCopy(context, media, alwaysCopy) ?: return
-            if (kept.duration > 0) addAudio(kept) else unsupportedPick(context, uri)
+    try {
+        val type = mime ?: runCatching { context.contentResolver.getType(uri) }.getOrNull().orEmpty()
+        val name = uri.lastPathSegment.orEmpty()
+        when {
+            svg || type == "image/svg+xml" || name.endsWith(".svg", ignoreCase = true) -> importSvgFile(context, uri)
+            video == null && (type.startsWith("audio/") || type == "application/ogg" || type == "application/x-flac") -> {
+                val media = audioDeclaration(context, uri, mime) ?: return unsupportedPick(context, uri)
+                val kept = keepPickedCopy(context, media, alwaysCopy) ?: return
+                if (kept.duration > 0) addAudio(kept) else unsupportedPick(context, uri)
+            }
+            video != true && !type.startsWith("video/") && looksLikeGif(context, uri) && addGif(context, uri, alwaysCopy) -> Unit
+            else -> {
+                val media = mediaDeclaration(context, uri, mime) ?: return unsupportedPick(context, uri)
+                val kept = keepPickedCopy(context, media, alwaysCopy) ?: return
+                if (kept.type.startsWith("video/")) { addVideo(kept); troubledPick(context, uri) } else addImage(kept)
+            }
         }
-        video != true && !type.startsWith("video/") && looksLikeGif(context, uri) && addGif(context, uri, alwaysCopy) -> Unit
-        else -> {
-            val media = mediaDeclaration(context, uri, mime) ?: return unsupportedPick(context, uri)
-            val kept = keepPickedCopy(context, media, alwaysCopy) ?: return
-            if (kept.type.startsWith("video/")) { addVideo(kept); troubledPick(context, uri) } else addImage(kept)
-        }
+    } catch (e: kotlinx.coroutines.CancellationException) {
+        throw e
+    } catch (_: OutOfMemoryError) {
+        unsupportedPick(context, uri)
+    } catch (e: Exception) {
+        app.absentmotion.platform.Log.w("AMMedia", "cannot add $uri", e)
+        unsupportedPick(context, uri)
     }
 }
 
@@ -336,6 +366,11 @@ internal fun MediaTab(state: EditorState, modifier: Modifier, library: AddLibrar
                 Column(cell.padding(6.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     MediaSquare(TextIcons.Import, stringResource(R.string.sounds_from_files), false) { MediaPicks.openFiles() }
                     if (app.absentmotion.platform.PlatformFeatures.linkFolders) MediaSquare(app.absentmotion.ui.home.HomeIcons.Folder, app.absentmotion.platform.linkFolderLabel(), false) { app.absentmotion.platform.linkMediaFolder() }
+                }
+            }
+            item(key = "paste") {
+                Column(cell.padding(6.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    MediaSquare(ChromeIcons.Paste, stringResource(R.string.downloader_paste), false) { MediaPicks.paste(state.projectId) }
                 }
             }
             if (!full) item(key = "access", span = { GridItemSpan(maxLineSpan) }) {

@@ -38,16 +38,23 @@ import java.util.UUID
 import kotlin.math.sqrt
 
 enum class AiAction(@StringRes val title: Int) {
-    Background(R.string.ai_remove_background), Noise(R.string.ai_reduce_noise), Video(R.string.ai_remove_background_video), Smooth(R.string.smooth_clip),
-    Enhance(R.string.ai_enhance), Reverse(R.string.speed_reverse), Remove(R.string.ai_remove_object);
+    Background(R.string.ai_remove_background), Noise(R.string.ai_reduce_noise), Video(R.string.ai_remove_background_video), Smooth(R.string.smooth_slowmo),
+    Enhance(R.string.ai_enhance), Reverse(R.string.speed_reverse), Remove(R.string.ai_remove_object), Split(R.string.split_layers_title);
 
     val offered: Boolean get() = when (this) {
         Noise -> true
         Enhance -> true
         Remove -> true
+        Split -> true
+        Smooth -> true
         Video -> BackgroundRemoval.AVAILABLE
         Background -> BackgroundRemoval.AVAILABLE
-        Smooth, Reverse -> false
+        Reverse -> false
+    }
+
+    val aliases: List<String> get() = when (this) {
+        Smooth -> listOf("twixtor", "slowmo", "slow mo", "slow motion", "rife", "optical flow")
+        else -> emptyList()
     }
 
     fun unavailable(layer: Layer?): UiText? = when (this) {
@@ -57,6 +64,7 @@ enum class AiAction(@StringRes val title: Int) {
             else -> null
         }
         Noise -> if (layer?.kind == "audio") null else txt(R.string.ai_select_audio_layer)
+        Split -> if (layer?.mediaFill?.video != false) txt(R.string.ai_select_image_layer) else null
         Enhance -> when {
             layer?.mediaFill == null -> txt(R.string.ai_select_media_layer)
             layer.aiBuried(AiKind.Enhance) -> txt(R.string.ai_undo_newer_first)
@@ -108,7 +116,7 @@ class AiTools(private val context: Context, private val state: EditorState, priv
     var cutoutSetup by mutableStateOf<Layer?>(null)
     var cutoutQuality by mutableStateOf(CutoutQuality.Standard)
     var removeSetup by mutableStateOf<Layer?>(null)
-    var removeQuality by mutableStateOf(RemoveQuality.Light)
+    var removeQuality by mutableStateOf(RemoveQuality.Strong)
     internal var removal by mutableStateOf(RemoveSelection())
     internal var subject by mutableStateOf<List<Tap>>(emptyList())
     internal var edge by mutableStateOf(MatteEdge())
@@ -165,8 +173,14 @@ class AiTools(private val context: Context, private val state: EditorState, priv
         }
         if (action == AiAction.Smooth && !confirmed) {
             dismiss()
-            if (risks(action, true, false).isNotEmpty()) smoothing = smoothing.copy(method = FrameInterpolation.Flow, level = SmoothLevel.Medium)
-            smoothSetup = layer
+            state.playing = false
+            state.effectBrowserOpen = false
+            state.smoothSlowmoLayer = layer.id
+            return
+        }
+        if (action == AiAction.Split) {
+            dismiss()
+            state.splitLayer = layer.id
             return
         }
         if (action == AiAction.Enhance && !confirmed) {
@@ -178,18 +192,19 @@ class AiTools(private val context: Context, private val state: EditorState, priv
         if (action == AiAction.Remove && !confirmed) {
             if (retry != action) removal = RemoveSelection()
             dismiss()
+            removeQuality = RemoveQuality.Strong
             removeSetup = layer
             return
         }
         if (action == AiAction.Background && !confirmed) {
             if (retry != action) Cutout.parse(layer.backgroundMark?.node?.get("option")).let { subject = it.keep; edge = it.edge }
             dismiss()
-            cutoutQuality = CutoutQuality.Standard
+            cutoutQuality = if (AiModel.Cutout.installed(context)) CutoutQuality.Best else CutoutQuality.Standard
             cutoutSetup = layer
             return
         }
-        if (action == AiAction.Background && cutoutSetup != null && CutoutChoice.of(context).asks(BestCutout.kept)) CutoutChoice.of(context).choose(cutoutQuality)
-        val quality = if (BestCutout.kept) CutoutChoice.of(context).quality(true) else cutoutQuality.takeIf { BestCutout.offered && cutoutSetup != null } ?: CutoutQuality.Standard
+        if (action == AiAction.Background && cutoutSetup != null && BestCutout.offered) CutoutChoice.of(context).choose(cutoutQuality)
+        val quality = if (BestCutout.offered && cutoutSetup != null) cutoutQuality else if (BestCutout.kept) CutoutChoice.of(context).quality(true) else CutoutQuality.Standard
         unlock.spend()
         cutoutSetup = null
         videoSetup = null
@@ -310,7 +325,16 @@ class AiTools(private val context: Context, private val state: EditorState, priv
                                         BestCutout.install(context) { fraction -> progress = fraction.coerceIn(0f, 1f) }
                                     },
                                     best = { BestCutout.run(context, source, original, limit, cutout, report) },
-                                    standard = { BackgroundRemoval.run(context, source, original, limit, cutout, report) },
+                                    standard = {
+                                        smallOrStandard(
+                                            install = {
+                                                if (!AiModel.CutoutSmall.installed(context)) report(0f, AppText.get(R.string.ai_downloading_model))
+                                                BestCutout.installSmall(context) { fraction -> progress = fraction.coerceIn(0f, 1f) }
+                                            },
+                                            small = { BestCutout.runSmall(context, source, original, limit, cutout, report) },
+                                            standard = { BackgroundRemoval.run(context, source, original, limit, cutout, report) },
+                                        )
+                                    },
                                 ).also { note = it.note }.value
                             }
                             else -> {
@@ -320,12 +344,14 @@ class AiTools(private val context: Context, private val state: EditorState, priv
                                         AiModel.Noise.download(context) { fraction -> progress = fraction.coerceIn(0f, 1f) }
                                     }
                                     AiModel.Noise.verify(context)
-                                    AiModel.Noise.file(context, NOISE_MODEL)
+                                    AiModel.Noise.file(context, AiModel.Noise.param!!)
                                 } catch (e: CancellationException) {
                                     throw e
                                 } catch (_: Exception) {
-                                    note = R.string.ai_noise_fallback_download
-                                    null
+                                    AiModel.Noise.file(context, NOISE_MODEL).takeIf { it.isFile } ?: run {
+                                        note = R.string.ai_noise_fallback_download
+                                        null
+                                    }
                                 }
                                 NoiseReduction.run(context, source, noiseSource, noiseAmount / 100.0, model, report)
                             }

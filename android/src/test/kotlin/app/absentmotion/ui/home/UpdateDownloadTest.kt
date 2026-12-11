@@ -487,11 +487,17 @@ class UpdateDownloadTest {
         files().clear()
         requests.set(0)
         waits.clear()
-        handler = { serveRange(it, 10_000) }
+        handler = { serveRange(it, 5_000) }
         assertEquals(UpdateFailure.Connection, patientFailure { patientDownload() })
-        assertEquals(RETRY_LIMIT, requests.get())
-        assertEquals(RETRY_LIMIT - 1, waits.size)
-        assertTrue(files().part.length() in 1..RETRY_LIMIT * 10_000L)
+        assertEquals(RETRY_CAP, requests.get())
+        assertEquals(RETRY_CAP - 1, waits.size)
+        assertTrue(files().part.length() in 1..RETRY_CAP * 5_000L)
+    }
+
+    @Test fun aLongDownloadThatDropsOftenButKeepsMovingFinishesPastTheUsualLimit() {
+        handler = { serveRange(it, 25_000) }
+        assertArrayEquals(payload, patientDownload().readBytes())
+        assertTrue("${requests.get()} requests", requests.get() in RETRY_LIMIT + 1..RETRY_CAP)
     }
 
     @Test fun failuresThatCannotHealAreNeverRetried() {

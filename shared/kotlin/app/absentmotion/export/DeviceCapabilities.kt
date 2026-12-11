@@ -412,7 +412,8 @@ private fun encoderCaps(info: MediaCodecInfo, mime: String): EncoderCaps? {
     val caps = info.getCapabilitiesForType(mime)
     caps.videoCapabilities?.let { v ->
         val probes = if (mime == Codec.H264.mime) ProbeSizes.map { (w, h) -> alignedAvc540p(w, h, v.widthAlignment, v.heightAlignment) }.distinct() else ProbeSizes
-        val sizes = probes.filter { (w, h) -> v.isSizeSupported(w, h) }.map { (w, h) -> SizePoint(w, h, v.getSupportedFrameRatesFor(w, h).upper) }
+        val sizes = probes.filter { (w, h) -> runCatching { v.isSizeSupported(w, h) }.getOrDefault(false) }
+            .map { (w, h) -> SizePoint(w, h, runCatching { v.getSupportedFrameRatesFor(w, h).upper }.getOrDefault(0.0)) }
         return EncoderCaps(
             info.name, mime, info.hardware,
             v.supportedWidths.lower..v.supportedWidths.upper, v.supportedHeights.lower..v.supportedHeights.upper,

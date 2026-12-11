@@ -41,7 +41,27 @@
    "max": 4,
    "step": 0.01,
    "percent": true
+  },
+  {
+   "id": "speed",
+   "label": "Speed",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 10,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "position",
+   "label": "Position",
+   "type": "float",
+   "default": 0,
+   "min": -10,
+   "max": 10,
+   "step": 0.001,
+   "percent": true
   }
  ],
- "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float angle;\nuniform float width;\nuniform float softness;\nuniform float intensity;\nhalf4 main(float2 p) {\n    float a = radians(angle);\n    float2 dir = float2(cos(a), sin(a));\n    float span = abs(size.x * dir.x) + abs(size.y * dir.y);\n    float travel = mod(time * 0.22 * span, span * 1.6) - span * 0.3;\n    float x = dot(p - size * 0.5, dir);\n    float d = abs(x - travel);\n    float w = max(width, 1.0);\n    float band = 1.0 - smoothstep(w, w + max(softness, 0.1), d);\n    half4 src = image.eval(p);\n    if (src.a <= 0.0) return src;\n    float add = band * intensity * (0.7 + 0.3 * cos(x * 0.08 + time * 2.0));\n    float3 lit = min(max(float3(src.rgb) + add * float(src.a), 0.0), float3(src.a));\n    return half4(half3(lit), src.a);\n}\n"
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float angle;\nuniform float width;\nuniform float softness;\nuniform float intensity;\nuniform float speed;\nuniform float position;\nhalf4 main(float2 p) {\n    float a = radians(angle);\n    float2 dir = float2(cos(a), sin(a));\n    float span = abs(size.x * dir.x) + abs(size.y * dir.y);\n    float travel = mod(time * 0.22 * speed * span + position * span * 1.6, span * 1.6) - span * 0.3;\n    float x = dot(p - size * 0.5, dir);\n    float d = abs(x - travel);\n    float w = max(width, 1.0);\n    float band = 1.0 - smoothstep(w, w + max(softness, 0.1), d);\n    half4 src = image.eval(p);\n    if (src.a <= 0.0) return src;\n    float add = band * intensity * (0.7 + 0.3 * cos(x * 0.08 + time * 2.0));\n    float3 lit = min(max(float3(src.rgb) + add * float(src.a), 0.0), float3(src.a));\n    return half4(half3(lit), src.a);\n}\n"
 }

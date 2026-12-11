@@ -111,6 +111,13 @@ class ExportTimeTest {
         assertEquals(records, recordsFromJson(JSONArray(recordsToJson(records).toString())))
     }
 
+    @Test fun underAMinuteLeftHasNoClock() {
+        assertEquals(null, leftClock(0))
+        assertEquals(null, leftClock(59))
+        assertEquals("1:00", leftClock(60))
+        assertEquals("12:05", leftClock(725))
+    }
+
     @Test fun labelsRound() {
         assertEquals(txt(R.string.export_time_few_seconds), timeLabel(4_000))
         assertEquals(UiText.plural(R.plurals.export_time_seconds, 45, "45"), timeLabel(44_000))

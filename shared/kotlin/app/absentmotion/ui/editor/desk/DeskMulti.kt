@@ -56,6 +56,7 @@ import app.absentmotion.editor.selectedCuts
 import app.absentmotion.editor.split
 import app.absentmotion.model.canAnimate
 import app.absentmotion.model.canSplitAt
+import app.absentmotion.model.effects
 import app.absentmotion.model.cutBetween
 import app.absentmotion.platform.LocalContext
 import app.absentmotion.platform.Toast
@@ -111,6 +112,7 @@ internal fun DeskMulti(state: EditorState, modifier: Modifier) {
     val splits by remember(state, layers) { derivedStateOf { layers.any { state.scene.canSplitAt(it, state.frame) } } }
     val copied = EffectClipboard.effects.isNotEmpty()
     val style = copiedLayerForStyle != null
+    val styleEffects = copiedLayerForStyle?.effects?.isNotEmpty() == true
     val noStyle = stringResource(R.string.desk_style_not_copied)
     val noEffects = stringResource(R.string.effects_none_copied)
     val noSound = stringResource(R.string.desk_no_video_sound)
@@ -153,7 +155,9 @@ internal fun DeskMulti(state: EditorState, modifier: Modifier) {
         MultiTile(PanelIcons.PaintBucket, R.string.structure_paste_fill_color, some && style, if (style) null else noStyle) { paste(setOf(StylePart.ColorFill)) },
         MultiTile(PanelIcons.BorderShadow, R.string.structure_paste_border_shadow, some && style, if (style) null else noStyle) { paste(setOf(StylePart.BorderShadow)) },
         MultiTile(PanelIcons.Blending, R.string.structure_paste_blending, some && style, if (style) null else noStyle) { paste(setOf(StylePart.Blending)) },
-        MultiTile(PanelIcons.Effects, R.string.effects_paste_effects, some && style, if (style) null else noStyle) { paste(setOf(StylePart.Effects)) },
+        MultiTile(PanelIcons.Effects, R.string.effects_paste_effects, some && (copied || styleEffects), if (copied || styleEffects) null else noEffects) {
+            if (copied) pasteEffectsOnSelection(state, context) else paste(setOf(StylePart.Effects))
+        },
         MultiTile(PanelIcons.Animate, R.string.structure_paste_motions, some && style, if (style) null else noStyle) { paste(setOf(StylePart.Motions)) },
         MultiTile(PanelIcons.MoveTransform, R.string.structure_paste_transform, some && style, if (style) null else noStyle) { paste(setOf(StylePart.Transform)) },
         MultiTile(ChromeIcons.CopyPaste, R.string.structure_paste_style, some && style, if (style) null else noStyle) { paste(StyleAll) },

@@ -94,6 +94,10 @@ internal val TilePalettes = listOf(
     0xFF85A776 to 0xFF8C7968, 0xFFE9B96A to 0xFF895060, 0xFFD26E72 to 0xFF772F54, 0xFFB1BD93 to 0xFF4F8F7A,
 )
 
+object MusicLibrary {
+    var open: (() -> Unit)? = null
+}
+
 internal val AudioPermission get() = if (android.os.Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_AUDIO else Manifest.permission.READ_EXTERNAL_STORAGE
 
 @Composable
@@ -149,6 +153,7 @@ internal fun AudioTab(state: EditorState, modifier: Modifier, library: AddLibrar
         val cells: androidx.compose.foundation.lazy.grid.LazyGridScope.() -> Unit = {
             item(key = "viewAll") { ActionTile(cell, stringResource(R.string.view_all), { MediaGridIcon(Modifier.size(20.dp)) }) { browsing = true } }
             item(key = "files") { ActionTile(cell, stringResource(R.string.sounds_from_files), { Icon(TextIcons.Import, null, Modifier.size(20.dp), tint = Am.OnDark) }, ::fromFiles) }
+            MusicLibrary.open?.let { open -> item(key = "music") { ActionTile(cell, stringResource(R.string.sounds_tab_songs), { Icon(ChromeIcons.AudioTab, null, Modifier.size(20.dp), tint = Am.OnDark) }) { preview.stop(); open() } } }
             if (app.absentmotion.platform.PlatformFeatures.linkFolders) item(key = "folder") { ActionTile(cell, app.absentmotion.platform.linkFolderLabel(), { Icon(app.absentmotion.ui.home.HomeIcons.Folder, null, Modifier.size(20.dp), tint = Am.OnDark) }) { app.absentmotion.platform.linkMediaFolder() } }
             item(key = "record") { ActionTile(cell, stringResource(R.string.audio_record), { Icon(PanelIcons.Mic, null, Modifier.size(20.dp), tint = Am.OnDark) }) { preview.stop(); state.recordOpen = true } }
             if (!allowed) item(key = "access", span = { GridItemSpan(maxLineSpan) }) {

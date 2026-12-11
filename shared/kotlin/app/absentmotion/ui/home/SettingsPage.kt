@@ -1,6 +1,7 @@
 package app.absentmotion.ui.home
 
 import androidx.annotation.StringRes
+import app.absentmotion.ui.AppDialog
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -36,7 +37,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -70,6 +70,7 @@ import app.absentmotion.platform.BackHandler
 import app.absentmotion.platform.LocalContext
 import app.absentmotion.ui.adaptive.AppLogo
 import app.absentmotion.ui.theme.Am
+import app.absentmotion.ui.theme.presence
 import kotlinx.coroutines.delay
 
 private val iconPaths = mapOf(
@@ -94,7 +95,7 @@ private val iconPaths = mapOf(
 private val icons = HashMap<String, ImageVector>()
 
 private fun icon(name: String): ImageVector = icons.getOrPut(name) {
-    ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f).addPath(
+    ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f, autoMirror = name == "chev" || name == "back").addPath(
         pathData = addPathNodes(iconPaths.getValue(name)), fill = null, stroke = SolidColor(Color.White),
         strokeLineWidth = 1.9f, strokeLineCap = StrokeCap.Round, strokeLineJoin = StrokeJoin.Round,
     ).build()
@@ -117,7 +118,10 @@ private val Ease = tween<Float>(280, easing = FastOutSlowInEasing)
 
 @Composable
 internal fun SettingsPage(settings: AppSettings, onRestored: () -> Unit, onClose: () -> Unit) {
-    var open by remember { mutableStateOf<SettingsSection?>(null) }
+    var open by remember { mutableStateOf<SettingsSection?>(HomeChrome.settingsSection) }
+    LaunchedEffect(HomeChrome.settingsSection) {
+        HomeChrome.settingsSection?.let { open = it; HomeChrome.settingsSection = null }
+    }
     var about by remember { mutableStateOf(false) }
     var help by remember { mutableStateOf(false) }
     var crashLogs by remember { mutableStateOf(false) }
@@ -134,45 +138,52 @@ internal fun SettingsPage(settings: AppSettings, onRestored: () -> Unit, onClose
             else -> open = section
         }
     }
-    Box(Modifier.fillMaxSize().background(Am.HomeBg).clickable(interactionSource = null, indication = null) {}.systemBarsPadding(), contentAlignment = Alignment.TopCenter) {
-        Box(Modifier.widthIn(max = 640.dp).fillMaxSize()) {
-            AnimatedContent(open, transitionSpec = {
-                val forward = targetState != null
-                (slideInHorizontally(tween(300, easing = FastOutSlowInEasing)) { if (forward) it / 5 else -it / 5 } + fadeIn(tween(240, 60))) togetherWith
-                    (slideOutHorizontally(tween(300, easing = FastOutSlowInEasing)) { if (forward) -it / 5 else it / 5 } + fadeOut(tween(160)))
-            }, label = "settings") { page ->
-                if (page == null) Main(settings, mainScroll, ::choose, { whatsNew = true }, { about = true }, { crashLogs = true }, onClose)
-                else Page(page, settings, onRestored, { help = true }, { demoNote = it }) { open = null }
+    app.absentmotion.ui.editor.panels.NativeOverlayLayer {
+        Box(Modifier.fillMaxSize().presence(slideX = 0.22f).background(Am.HomeBg).clickable(interactionSource = null, indication = null) {}.systemBarsPadding(), contentAlignment = Alignment.TopCenter) {
+            androidx.compose.runtime.CompositionLocalProvider(LocalSettingsBubble provides true) {
+                Box(Modifier.widthIn(max = 640.dp).fillMaxSize()) {
+                    AnimatedContent(open, transitionSpec = {
+                        val forward = targetState != null
+                        (slideInHorizontally(tween(300, easing = FastOutSlowInEasing)) { if (forward) it / 5 else -it / 5 } + fadeIn(tween(240, 60))) togetherWith
+                            (slideOutHorizontally(tween(300, easing = FastOutSlowInEasing)) { if (forward) -it / 5 else it / 5 } + fadeOut(tween(160)))
+                    }, label = "settings") { page ->
+                        if (page == null) Main(settings, mainScroll, ::choose, { whatsNew = true }, { about = true }, { crashLogs = true }, onClose)
+                        else Page(page, settings, onRestored, { help = true }, { demoNote = it }) { open = null }
+                    }
+                }
             }
         }
+        if (language) app.absentmotion.ui.editor.panels.NativeOverlayLayer { app.absentmotion.ui.onboarding.LanguageDialog { language = false } }
+        if (tools) app.absentmotion.ui.editor.panels.NativeOverlayLayer { CustomizeToolsSheet(settings) { tools = false } }
+        if (help) app.absentmotion.ui.editor.panels.NativeOverlayLayer { HelpScreen { help = false } }
+        if (about) app.absentmotion.ui.editor.panels.NativeOverlayLayer { AboutScreen(settings) { about = false } }
+        if (crashLogs) app.absentmotion.ui.editor.panels.NativeOverlayLayer { CrashLogsScreen { crashLogs = false } }
+        if (whatsNew) CurrentWhatsNew(settings) { whatsNew = false }
+        if (demoNote) AppDialog(
+            onDismissRequest = { demoNote = false },
+            title = { Text(stringResource(R.string.demo_mode_is_on), color = Am.Navy) },
+            text = { Text(stringResource(R.string.the_media_picker_lists_only_albums), color = Am.Navy) },
+            confirmButton = { DialogPill(stringResource(R.string.ok)) { demoNote = false } },
+            containerColor = Am.Card,
+        )
     }
-    if (language) app.absentmotion.ui.onboarding.LanguageDialog { language = false }
-    if (tools) CustomizeToolsSheet(settings) { tools = false }
-    if (help) HelpScreen { help = false }
-    if (about) AboutScreen(settings) { about = false }
-    if (crashLogs) CrashLogsScreen { crashLogs = false }
-    if (whatsNew) CurrentWhatsNew(settings) { whatsNew = false }
-    if (demoNote) AlertDialog(
-        onDismissRequest = { demoNote = false },
-        title = { Text(stringResource(R.string.demo_mode_is_on), color = Am.Navy) },
-        text = { Text(stringResource(R.string.the_media_picker_lists_only_albums), color = Am.Navy) },
-        confirmButton = { DialogPill(stringResource(R.string.ok)) { demoNote = false } },
-        containerColor = Am.Card,
-    )
 }
 
 @Composable
 private fun Header(title: String, scroll: ScrollState, onBack: () -> Unit) {
     val lined by animateFloatAsState(if (scroll.value > 4) 1f else 0f, Ease, label = "line")
     Column {
-        Row(Modifier.fillMaxWidth().height(60.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(48.dp).clip(CircleShape).clickable(onClick = onBack), contentAlignment = Alignment.Center) {
-                Icon(icon("back"), stringResource(R.string.home_back), Modifier.size(24.dp), tint = Am.HomeInk)
+        Box(Modifier.fillMaxWidth().height(60.dp).padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
+            Box(
+                Modifier.align(Alignment.CenterStart).size(40.dp).clip(CircleShape).background(Am.Card)
+                    .border(1.dp, Am.HomeLine.copy(alpha = 0.55f), CircleShape).clickable(onClick = onBack),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(icon("back"), stringResource(R.string.home_back), Modifier.size(20.dp), tint = Am.HomeInk)
             }
-            Spacer(Modifier.width(4.dp))
-            Text(title, color = Am.HomeInk, fontSize = 22.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+            Text(title, Modifier.padding(horizontal = 56.dp), color = Am.HomeInk, fontSize = 19.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        Box(Modifier.fillMaxWidth().height(1.dp).graphicsLayer { alpha = lined }.background(Am.HomeLine))
+        Box(Modifier.fillMaxWidth().height(1.dp).graphicsLayer { alpha = lined }.background(Am.HomeLine.copy(alpha = 0.6f)))
     }
 }
 
@@ -203,38 +214,43 @@ private fun summary(section: SettingsSection): String =
     if (section == SettingsSection.Language) currentLanguage(LocalContext.current).nativeName else stringResource(section.summary)
 
 @Composable
+private fun SettingsBubble(content: @Composable () -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Am.Card)
+            .border(1.dp, Am.HomeLine.copy(alpha = 0.45f), RoundedCornerShape(22.dp)),
+    ) { content() }
+}
+
+@Composable
+private fun BubbleDivider() {
+    Box(Modifier.fillMaxWidth().padding(start = 66.dp, end = 16.dp).height(1.dp).background(Am.HomeLine.copy(alpha = 0.65f)))
+}
+
+@Composable
 private fun Main(
     settings: AppSettings, scroll: ScrollState, onOpen: (SettingsSection) -> Unit, onWhatsNew: () -> Unit,
     onAbout: () -> Unit, onCrashLogs: () -> Unit, onClose: () -> Unit,
 ) {
+    val primarySections = listOf(
+        SettingsSection.Editor, SettingsSection.Playback, SettingsSection.Projects, SettingsSection.Ai,
+        SettingsSection.Backup, SettingsSection.Tools, SettingsSection.Language, SettingsSection.Help,
+        SettingsSection.Advanced,
+    )
     Column(Modifier.fillMaxSize()) {
         Header(stringResource(R.string.settings), scroll, onClose)
-        Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 16.dp).padding(top = 8.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            var i = 0
-            Appear(i++) { AppCard(settings, onWhatsNew) }
-            Appear(i++) { WideTile(SettingsSection.Customization, swatches = true) { onOpen(SettingsSection.Customization) } }
-            listOf(SettingsSection.Editor, SettingsSection.Playback, SettingsSection.Projects, SettingsSection.Ai, SettingsSection.Backup,
-                SettingsSection.Tools, SettingsSection.Language, SettingsSection.Help).chunked(2).forEach { pair ->
-                Appear(i++) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        pair.forEach { section -> Tile(section, Modifier.weight(1f)) { onOpen(section) } }
+        Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 16.dp).padding(top = 8.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Appear(0) { AppCard(settings, onWhatsNew) }
+            Appear(1) { WideTile(SettingsSection.Customization, swatches = true) { onOpen(SettingsSection.Customization) } }
+            Appear(2) {
+                SettingsBubble {
+                    primarySections.forEachIndexed { idx, section ->
+                        if (idx > 0) BubbleDivider()
+                        SectionRow(section) { onOpen(section) }
                     }
                 }
             }
-            Appear(i++) { WideTile(SettingsSection.Advanced) { onOpen(SettingsSection.Advanced) } }
-            Appear(i++) { Text(stringResource(R.string.settings_section_support), Modifier.padding(start = 4.dp, top = 8.dp), color = Am.HomeDim, fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
-            Appear(i++) { SupportCard(onCrashLogs) }
-            Appear(i) {
-                Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Am.Card).pressable(onAbout).padding(horizontal = 16.dp, vertical = 14.dp),
-                    verticalAlignment = Alignment.CenterVertically) {
-                    Badge("info", Color(0xFF8A8F98), 36)
-                    Spacer(Modifier.width(14.dp))
-                    Text(stringResource(R.string.settings_about), Modifier.weight(1f), color = Am.HomeInk, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-                    Text(app.absentmotion.platform.appVersion().trim(), color = Am.HomeDim, fontSize = 14.sp)
-                    Spacer(Modifier.width(6.dp))
-                    Icon(icon("chev"), null, Modifier.size(18.dp), tint = Am.HomeMid)
-                }
-            }
+            Appear(3) { Text(stringResource(R.string.settings_section_support), Modifier.padding(start = 8.dp, top = 4.dp), color = Am.HomeDim, fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
+            Appear(4) { SupportCard(onCrashLogs, onAbout) }
         }
     }
 }
@@ -250,7 +266,7 @@ private fun AppCard(settings: AppSettings, onWhatsNew: () -> Unit) {
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
                 Text("AbsentMotion", color = Am.HomeInk, fontSize = 19.sp, fontWeight = FontWeight.SemiBold)
-                if (version.isNotEmpty()) Text(stringResource(R.string.about_version, version), color = Am.HomeDim, fontSize = 14.sp)
+                if (version.isNotEmpty()) Text(stringResource(R.string.about_version, version.keptLeftToRight()), color = Am.HomeDim, fontSize = 14.sp)
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -273,31 +289,42 @@ private fun CardButton(label: String, modifier: Modifier, primary: Boolean, busy
 
 @Composable
 private fun WideTile(section: SettingsSection, swatches: Boolean = false, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Am.Card).pressable(onClick).padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-        Badge(section.icon, section.tint, 44)
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Am.Card)
+            .border(1.dp, Am.HomeLine.copy(alpha = 0.45f), RoundedCornerShape(22.dp)).pressable(onClick).padding(horizontal = 16.dp, vertical = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Badge(section.icon, section.tint, 40)
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Text(stringResource(section.title), color = Am.HomeInk, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
-            Text(summary(section), color = Am.HomeDim, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(summary(section), color = Am.HomeDim, fontSize = 13.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
-        if (swatches) Row(horizontalArrangement = Arrangement.spacedBy((-6).dp)) {
-            listOf(Am.Accent, Am.HomeAccent, Am.Navy, Am.TopBar).forEach { Box(Modifier.size(20.dp).clip(CircleShape).border(2.dp, Am.Card, CircleShape).background(it)) }
-        } else Icon(icon("chev"), null, Modifier.size(18.dp), tint = Am.HomeMid)
+        if (swatches) Row(Modifier.padding(end = 6.dp), horizontalArrangement = Arrangement.spacedBy((-6).dp)) {
+            listOf(Am.Accent, Am.HomeAccent, Am.Navy, Am.TopBar).forEach { Box(Modifier.size(18.dp).clip(CircleShape).border(2.dp, Am.Card, CircleShape).background(it)) }
+        }
+        Icon(icon("chev"), null, Modifier.size(18.dp), tint = Am.HomeMid)
     }
 }
 
 @Composable
-private fun Tile(section: SettingsSection, modifier: Modifier, onClick: () -> Unit) {
-    Column(modifier.height(132.dp).clip(RoundedCornerShape(20.dp)).background(Am.Card).pressable(onClick).padding(14.dp)) {
-        Badge(section.icon, section.tint, 38)
-        Spacer(Modifier.weight(1f))
-        Text(stringResource(section.title), color = Am.HomeInk, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Text(summary(section), color = Am.HomeDim, fontSize = 12.sp, lineHeight = 15.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+private fun SectionRow(section: SettingsSection, onClick: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 56.dp).clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Badge(section.icon, section.tint, 34)
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(section.title), color = Am.HomeInk, fontSize = 15.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (section == SettingsSection.Language) Text(summary(section), color = Am.HomeDim, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        Icon(icon("chev"), null, Modifier.size(18.dp), tint = Am.HomeMid)
     }
 }
 
 @Composable
-private fun SupportCard(onCrashLogs: () -> Unit) {
+private fun SupportCard(onCrashLogs: () -> Unit, onAbout: () -> Unit) {
     val links = LocalUriHandler.current
     val found = rememberReportLinks()
     val rows = listOf(
@@ -306,16 +333,25 @@ private fun SupportCard(onCrashLogs: () -> Unit) {
         Triple("chat", R.string.join_discord, Color(0xFF5865F2)) to { runCatching { links.openUri(found.discord) }; Unit },
         Triple("alert", R.string.crash_logs, Color(0xFF8A8F98)) to onCrashLogs,
     )
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Am.Card)) {
+    SettingsBubble {
         rows.forEachIndexed { i, (row, action) ->
             val (name, label, tint) = row
-            if (i > 0) Box(Modifier.fillMaxWidth().padding(start = 66.dp, end = 16.dp).height(1.dp).background(Am.HomeLine))
-            Row(Modifier.fillMaxWidth().clickable(onClick = action).padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                Badge(name, tint, 36)
+            if (i > 0) BubbleDivider()
+            Row(Modifier.fillMaxWidth().heightIn(min = 54.dp).clickable(onClick = action).padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Badge(name, tint, 34)
                 Spacer(Modifier.width(14.dp))
-                Text(stringResource(label), Modifier.weight(1f), color = Am.HomeInk, fontSize = 15.sp)
+                Text(stringResource(label), Modifier.weight(1f), color = Am.HomeInk, fontSize = 15.sp, fontWeight = FontWeight.Medium)
                 Icon(icon("chev"), null, Modifier.size(18.dp), tint = Am.HomeMid)
             }
+        }
+        BubbleDivider()
+        Row(Modifier.fillMaxWidth().heightIn(min = 54.dp).clickable(onClick = onAbout).padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Badge("info", Color(0xFF8A8F98), 34)
+            Spacer(Modifier.width(14.dp))
+            Text(stringResource(R.string.settings_about), Modifier.weight(1f), color = Am.HomeInk, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+            Text(app.absentmotion.platform.appVersion().trim(), color = Am.HomeDim, fontSize = 13.sp)
+            Spacer(Modifier.width(6.dp))
+            Icon(icon("chev"), null, Modifier.size(18.dp), tint = Am.HomeMid)
         }
     }
 }
@@ -327,42 +363,78 @@ private fun Page(
     val scroll = rememberScrollState()
     Column(Modifier.fillMaxSize()) {
         Header(stringResource(section.title), scroll, onBack)
-        Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 16.dp).padding(top = 8.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 16.dp).padding(top = 8.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Appear(0) {
-                Row(Modifier.padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Badge(section.icon, section.tint, 40)
+                Row(Modifier.padding(horizontal = 6.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Badge(section.icon, section.tint, 38)
                     Spacer(Modifier.width(12.dp))
                     Text(summary(section), color = Am.HomeMid, fontSize = 14.sp)
                 }
             }
-            Appear(1) {
-                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(OpenColor).padding(vertical = 6.dp)) {
-                    when (section) {
-                        SettingsSection.Customization -> CustomizationRows(settings)
-                        SettingsSection.Editor -> EditorRows(settings)
-                        SettingsSection.Playback -> {
-                            PreviewRows(settings)
-                            Divider(10.dp)
-                            PreviewCopyRows(settings)
-                        }
-                        SettingsSection.Projects -> ProjectRows(settings)
-                        SettingsSection.Ai -> AiRows()
-                        SettingsSection.Backup -> BackupRows(settings, onRestored)
-                        SettingsSection.Help -> {
-                            LinkRow(stringResource(R.string.settings_help), onClick = onHelp)
-                            app.absentmotion.ui.tutorial.TutorialRows(settings)
-                        }
-                        SettingsSection.Advanced -> {
-                            SwitchRow(stringResource(R.string.update_check_on_open), settings.autoUpdateCheck, enabled = true) { settings.chooseUpdates(it) }
-                            Divider(10.dp)
-                            PlaybackAdvancedRows(settings)
-                            DemoModeRow(settings, onDemoMode)
-                            AiGpuRow()
-                        }
-                        SettingsSection.Tools, SettingsSection.Language -> Unit
+            when (section) {
+                SettingsSection.Customization -> {
+                    Appear(1) { SettingsBubble { Column(Modifier.padding(vertical = 4.dp)) { CustomizationAppearanceRows(settings) } } }
+                    Appear(2) { SettingsBubble { Column(Modifier.padding(vertical = 4.dp)) { CustomizationBehaviorRows(settings) } } }
+                }
+                SettingsSection.Editor -> {
+                    Appear(1) { SettingsBubble { Column(Modifier.padding(vertical = 4.dp)) { EditorBehaviorRows(settings) } } }
+                    Appear(2) { SettingsBubble { Column(Modifier.padding(vertical = 6.dp)) { EditorEmojiRow(settings) } } }
+                }
+                SettingsSection.Playback -> {
+                    Appear(1) { SettingsBubble { Column(Modifier.padding(vertical = 6.dp)) { PreviewRows(settings) } } }
+                    Appear(2) { SettingsBubble { Column(Modifier.padding(vertical = 6.dp)) { PreviewCopyRows(settings) } } }
+                }
+                SettingsSection.Projects -> {
+                    Appear(1) { SettingsBubble { Column(Modifier.padding(vertical = 4.dp)) { ProjectFileRows(settings) } } }
+                    Appear(2) { SettingsBubble { Column(Modifier.padding(vertical = 4.dp)) { ExportFolderRows(settings) } } }
+                    if (!app.absentmotion.ui.adaptive.deskLayout) {
+                        Appear(3) { SettingsBubble { Column(Modifier.padding(vertical = 4.dp)) { MobileDataRow(settings) } } }
                     }
                 }
+                SettingsSection.Ai -> Appear(1) { SettingsBubble { Column(Modifier.padding(vertical = 6.dp)) { AiRows() } } }
+                SettingsSection.Backup -> Appear(1) { SettingsBubble { Column(Modifier.padding(vertical = 6.dp)) { BackupRows(settings, onRestored) } } }
+                SettingsSection.Help -> Appear(1) {
+                    SettingsBubble {
+                        Column(Modifier.padding(vertical = 4.dp)) {
+                            ActionRow(stringResource(R.string.settings_help), chevron = true, onClick = onHelp)
+                            Divider(16.dp)
+                            app.absentmotion.ui.tutorial.TutorialRows(settings)
+                        }
+                    }
+                }
+                SettingsSection.Advanced -> {
+                    Appear(1) {
+                        SettingsBubble {
+                            Column(Modifier.padding(vertical = 4.dp)) {
+                                SwitchRow(stringResource(R.string.update_check_on_open), settings.autoUpdateCheck, enabled = true) { settings.chooseUpdates(it) }
+                            }
+                        }
+                    }
+                    Appear(2) {
+                        SettingsBubble {
+                            Column(Modifier.padding(vertical = 6.dp)) {
+                                PlaybackAdvancedRows(settings)
+                            }
+                        }
+                    }
+                    if (settings.demoModeShown || app.absentmotion.Tier.has(app.absentmotion.Feature.AiSmooth) || app.absentmotion.Tier.has(app.absentmotion.Feature.AiEnhance)) {
+                        Appear(3) {
+                            SettingsBubble {
+                                Column(Modifier.padding(vertical = 4.dp)) {
+                                    DemoModeRow(settings, onDemoMode)
+                                    if (settings.demoModeShown) Divider(16.dp)
+                                    AiGpuRow()
+                                }
+                            }
+                        }
+                    }
+                }
+                SettingsSection.Tools, SettingsSection.Language -> Unit
             }
         }
     }
 }
+
+@Composable
+internal fun String.keptLeftToRight(): String =
+    if (androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl) "\u2066$this\u2069" else this

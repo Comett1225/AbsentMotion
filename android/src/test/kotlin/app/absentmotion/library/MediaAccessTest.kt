@@ -33,7 +33,7 @@ class MediaAccessTest {
     @Test fun filesInTheMediaFoldersAreAllowedInEveryFormOfFileUri() {
         val picture = file("media/p1/a.jpg")
         assertTrue(access.allows(picture.toURI().toString()))
-        assertTrue(access.allows("file://" + picture.path))
+        if (File.separatorChar == '/') assertTrue(access.allows("file://" + picture.path))
         assertTrue(access.allows(file("templates/t1/media/1_a.png").toURI().toString()))
         assertTrue(access.allows(File(files, "media/not-yet-copied/b.mp4").toURI().toString()))
     }
@@ -88,6 +88,11 @@ class MediaAccessTest {
         assertEquals("blocked-$secret", access.defused(secret))
         assertEquals("blocked-FILE:///etc/hosts", access.defused("FILE:///etc/hosts"))
         assertFalse(access.allows(access.defused(secret)))
+        assertTrue(access.defused("$secret#x", userFiles = true).startsWith("blocked-"))
+        assertTrue(access.defused("$secret?x=1", userFiles = true).startsWith("blocked-"))
+        assertTrue(access.defused("file://evil.example${files.path}/projects/p1.xml", userFiles = true).startsWith("blocked-"))
+        val outside = File(files.parentFile, "outside.mp4").apply { writeText("x") }.toURI().toString()
+        assertEquals(outside, access.defused(outside, userFiles = true))
     }
 
     @Test fun ownFoldersAreAllowedButNothingAboveThem() {

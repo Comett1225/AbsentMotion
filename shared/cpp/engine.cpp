@@ -27,6 +27,7 @@
 #include <string>
 #include <thread>
 #include <vector>
+#include <unistd.h>
 
 #include "include/android/SkImageAndroid.h"
 #include "include/android/SkSurfaceAndroid.h"
@@ -204,10 +205,11 @@ public:
     std::string timing(Target* target) override;
     bool setScene(const std::string& xml, std::string* error, bool keepHeld) override {
         if (!keepHeld) fEffects.forgetHeld();
-        return ParseScene(xml, &fScene, error);
+        return ParseScene(xml, &fScene, error, &fSceneKeys);
     }
     bool setScene(std::istream& source, std::string* error, bool keepHeld) override {
         if (!keepHeld) fEffects.forgetHeld();
+        fSceneKeys.layers.clear();
         return ParseScene(source, &fScene, error);
     }
     std::string loadEffect(const std::string& xml) override { return fEffects.load(xml); }
@@ -233,7 +235,8 @@ public:
     void releaseBuffers() override;
     void trim() override;
     void syncPipelines();
-    void flushPartial();
+    void flushPartial(bool force = false);
+    void waitGpu();
     int fPartialFlushes = 0;
     bool layerQuad(int64_t layerId, double timeMs, float xy[8]) override;
     bool propertyNumbers(int64_t layerId, int effect, const std::string& name, double timeMs, float values[3]) override;
@@ -272,7 +275,7 @@ private:
             return found == fMasks.end() ? nullptr : found->second;
         };
     }
-    int frame(Target*, int64_t presentTimeNs, bool sync, const std::function<void(SkCanvas*)>& paint);
+    int frame(Target*, int64_t presentTimeNs, bool sync, const std::function<void(SkCanvas*)>& paint, double timeMs = 0);
     bool grab(int width, int height, const std::function<void(SkCanvas*)>& paint, std::vector<uint8_t>* rgba);
     bool readSurface(SkSurface* surface, const SkImageInfo& out, bool tidy, std::vector<uint8_t>* rgba);
     bool offscreen(int width, int height, bool premultiplied, const std::function<void(SkCanvas*)>& paint,
@@ -303,11 +306,11 @@ private:
         fx.upload = [this](const sk_sp<SkImage>& image, bool mipmapped) { return this->upload(image, mipmapped); };
         fx.past = [this](const std::string& uri, int64_t id, int copy, float gain) { return fTrails.at(uri, id, copy, gain); };
         fx.draw = [this](SkCanvas* canvas, const Scene& scene, const Layer& layer, double time, const SkRect& area, const SkMatrix& placed,
-                         const std::function<void(SkCanvas*)>& source, const std::function<void(SkCanvas*)>& below) {
+                         const std::function<void(SkCanvas*)>& source, const std::function<void(SkCanvas*)>& below, const std::function<void(SkCanvas*)>& over) {
             return fEffects.draw(canvas, scene, layer, time, area, placed, source, below,
                                  [this](int w, int h, const std::function<void(SkCanvas*)>& paint, std::vector<uint8_t>* rgba) {
                                      return this->grab(w, h, paint, rgba);
-                                 }, [this](const sk_sp<SkImage>& image) { return this->upload(image, false); });
+                                 }, [this](const sk_sp<SkImage>& image) { return this->upload(image, false); }, 0, over);
         };
         return fx;
     }
@@ -359,6 +362,7 @@ private:
 
     std::vector<std::unique_ptr<Target>> fTargets;
     Scene fScene;
+    SceneKeys fSceneKeys;
     std::map<std::pair<std::string, int64_t>, sk_sp<SkImage>> fPictures;
     std::map<std::pair<std::string, int64_t>, sk_sp<SkImage>> fMasks;
     struct VideoFrames {
@@ -525,6 +529,11 @@ bool EngineImpl::initVulkan(std::string* error) {
     return true;
 }
 
+static size_t LowRamGpuBudget() {
+    const long pages = sysconf(_SC_PHYS_PAGES), page = sysconf(_SC_PAGE_SIZE);
+    return pages > 0 && page > 0 && (uint64_t)pages * (uint64_t)page < (5ull << 30) ? (size_t(128) << 20) : 0;
+}
+
 static std::string Printable(const char* text) {
     std::string out = text ? text : "unknown";
     std::replace_if(out.begin(), out.end(), [](char c) { return c == '"' || c == '\\' || (unsigned char)c < 0x20; }, ' ');
@@ -565,6 +574,7 @@ bool EngineImpl::initGl(std::string* error) {
     if (!PipelineDir().empty()) glOptions.fPersistentCache = &gDiskPipelines;
     fGanesh = GrDirectContexts::MakeGL(gl, glOptions);
     if (!fGanesh) { *error = "Ganesh OpenGL context creation failed"; return false; }
+    if (const size_t budget = LowRamGpuBudget()) fGanesh->setResourceCacheLimit(budget);
     fInfo = std::string("{\"backend\":\"gl\",\"device\":\"") + Printable((const char*)glGetString(GL_RENDERER)) +
             "\",\"vendor\":\"" + Printable((const char*)glGetString(GL_VENDOR)) + "\",\"api\":\"" +
             Printable((const char*)glGetString(GL_VERSION)) + "\",\"displayTiming\":" + (fPresentationTime && recordable ? "true" : "false") +
@@ -599,7 +609,9 @@ bool EngineImpl::init(std::string* error) {
             skgpu::graphite::ContextOptions options;
             if (!PipelineDir().empty()) options.fPersistentPipelineStorage = &gDiskPipelines;
             fGraphite = skgpu::graphite::ContextFactory::MakeVulkan(bc, options);
-            if (fGraphite) fRecorder = fGraphite->makeRecorder();
+            skgpu::graphite::RecorderOptions recorderOptions;
+            if (const size_t budget = LowRamGpuBudget()) recorderOptions.fGpuBudgetInBytes = budget;
+            if (fGraphite) fRecorder = fGraphite->makeRecorder(recorderOptions);
             ready = fRecorder != nullptr;
             if (!ready) {
                 fRecorder.reset();
@@ -611,6 +623,7 @@ bool EngineImpl::init(std::string* error) {
             if (!PipelineDir().empty()) vkOptions.fPersistentCache = &gDiskPipelines;
             fGanesh = GrDirectContexts::MakeVulkan(bc, vkOptions);
             ready = fGanesh != nullptr;
+            if (ready) if (const size_t budget = LowRamGpuBudget()) fGanesh->setResourceCacheLimit(budget);
             if (!ready) *error = "Ganesh context creation failed";
         }
         if (ready) {
@@ -1312,11 +1325,14 @@ int EngineImpl::renderScene(Target* target, double timeMs, float scale, float dx
                             uint32_t background, int64_t selectedId, int handles, const PreviewOptions& view) {
     return this->frame(target, 0, false, [&](SkCanvas* canvas) {
         const LayerEffects fx = this->layerEffects();
+        const std::function<void()> settle = [this] { this->flushPartial(true); };
         SetFastShutterBlur(!fAccurateBlur);
+        SetPreviewSettle(fAccurateBlur ? &settle : nullptr);
         RenderPreview(canvas, target->width, target->height, fScene, timeMs, scale, dx, dy, background,
                       selectedId, handles, view, fCameraView, this->pictures(), fx);
+        SetPreviewSettle(nullptr);
         SetFastShutterBlur(false);
-    });
+    }, timeMs);
 }
 
 int EngineImpl::renderFrame(Target* target, double timeMs, uint32_t background, int64_t presentTimeNs) {
@@ -1327,7 +1343,7 @@ int EngineImpl::renderFrame(Target* target, double timeMs, uint32_t background, 
         canvas->scale((float)target->width / fScene.width, (float)target->height / fScene.height);
         const LayerEffects fx = this->layerEffects();
         DrawScene(canvas, fScene, timeMs, this->pictures(), &fx);
-    });
+    }, timeMs);
 }
 
 SkSurface* EngineImpl::bufferSurface(AHardwareBuffer* buffer) {
@@ -1410,12 +1426,36 @@ int EngineImpl::renderBuffer(AHardwareBuffer* buffer, double timeMs, uint32_t ba
         recording.reset();
         return this->failGpu(nullptr);
     }
-    if (!fGraphite->submit(skgpu::graphite::SyncToCpu::kYes)) {
+    if (!fGraphite->submit(skgpu::graphite::SyncToCpu::kNo)) {
         LOGE("buffer submit failed");
         recording.reset();
         return this->failGpu(nullptr);
     }
+    this->waitGpu();
     return 0;
+}
+
+void EngineImpl::waitGpu() {
+    using Clock = std::chrono::steady_clock;
+    const auto start = Clock::now();
+    auto noted = start;
+    auto pause = std::chrono::microseconds(50);
+    while (fGraphite->hasUnfinishedGpuWork()) {
+        fGraphite->checkAsyncWorkCompletion();
+        if (!fGraphite->hasUnfinishedGpuWork()) break;
+        const auto now = Clock::now();
+        if (now - start > std::chrono::minutes(10)) {
+            fGraphite->submit(skgpu::graphite::SyncToCpu::kYes);
+            break;
+        }
+        if (now - noted > std::chrono::seconds(1)) {
+            NoteWork();
+            noted = now;
+        }
+        std::this_thread::sleep_for(pause);
+        pause = std::min(pause * 2, std::chrono::microseconds(2000));
+    }
+    fGraphite->checkAsyncWorkCompletion();
 }
 
 void EngineImpl::releaseBuffers() {
@@ -1425,20 +1465,24 @@ void EngineImpl::releaseBuffers() {
     this->syncGpu();
 }
 
-void EngineImpl::flushPartial() {
+void EngineImpl::flushPartial(bool force) {
     if (fGpuFailed) return;
-    const bool wait = ++fPartialFlushes % 4 == 0;
     if (fGanesh) {
-        if (wait) fGanesh->flushAndSubmit(GrSyncCpu::kYes);
+        if (force || ++fPartialFlushes % 4 == 0) fGanesh->flushAndSubmit(GrSyncCpu::kYes);
         return;
     }
     if (!fGraphite) return;
+    const size_t budget = std::max<size_t>(fRecorder->maxBudgetedBytes(), 64u << 20);
+    const size_t held = fRecorder->currentBudgetedBytes() - std::min(fRecorder->currentBudgetedBytes(), fRecorder->currentPurgeableBytes());
+    const bool wait = force || ++fPartialFlushes % 4 == 0 || held >= budget / 2;
     std::unique_ptr<skgpu::graphite::Recording> recording = fRecorder->snap();
     if (!recording) return;
-    if (!fGraphite->insertRecording({recording.get()}) || !fGraphite->submit(wait ? skgpu::graphite::SyncToCpu::kYes : skgpu::graphite::SyncToCpu::kNo)) {
+    if (!fGraphite->insertRecording({recording.get()}) || !fGraphite->submit(skgpu::graphite::SyncToCpu::kNo)) {
         LOGE("partial submit failed");
         this->failGpu(nullptr);
+        return;
     }
+    if (wait) this->waitGpu();
 }
 
 void EngineImpl::syncPipelines() {
@@ -1452,6 +1496,7 @@ void EngineImpl::trim() {
     fEffects.forgetHeld();
     fUploads.clear();
     for (auto& [key, video] : fVideoFrames) video.flows.clear();
+    for (auto& [key, mosh] : fMosh) mosh.marks.clear();
     while (!fImported.empty()) this->forgetImported(fImported.begin()->first);
     this->syncPipelines();
     if (fGanesh && !fGpuFailed) {
@@ -1693,7 +1738,7 @@ int EngineImpl::failGpu(Target* target) {
 }
 
 int EngineImpl::frame(Target* target, int64_t presentTimeNs, bool sync,
-                      const std::function<void(SkCanvas*)>& paint) {
+                      const std::function<void(SkCanvas*)>& paint, double timeMs) {
     if (fGpuFailed || !target || std::none_of(fTargets.begin(), fTargets.end(),
             [&](const auto& t) { return t.get() == target; }) || (this->gl() ? target->eglSurface == EGL_NO_SURFACE : !target->swapchain)) return -1000;
     if (presentTimeNs > 0 && !(this->gl() ? fPresentationTime != nullptr : fDisplayTiming)) {
@@ -1729,9 +1774,13 @@ int EngineImpl::frame(Target* target, int64_t presentTimeNs, bool sync,
     if (fBackend == Backend::kGraphite) {
         {
             SkAutoCanvasRestore restore(surface->getCanvas(), true);
-            const bool grabbing = fEffects.grabs(fScene.layers);
-            sk_sp<SkSurface> layer = target->encoder || grabbing || fAccurateBlur ? SkSurfaces::RenderTarget(fRecorder.get(), surface->imageInfo()) : nullptr;
+            const bool grabbing = fEffects.grabs(fScene.layers, timeMs);
+            const bool needsBreak = target->encoder && std::any_of(fScene.layers.begin(), fScene.layers.end(), [&](const Layer& l) {
+                return l.activeAt(timeMs) && (l.kind == "embedScene" || fEffects.active(l));
+            });
+            sk_sp<SkSurface> layer = needsBreak || grabbing || fAccurateBlur ? SkSurfaces::RenderTarget(fRecorder.get(), surface->imageInfo()) : nullptr;
             if (layer) {
+                layer->getCanvas()->clear(SK_ColorTRANSPARENT);
                 const std::function<void()> flush = [this] { this->flushPartial(); };
                 SetLayerBreak(&flush);
                 paint(layer->getCanvas());
@@ -1745,6 +1794,7 @@ int EngineImpl::frame(Target* target, int64_t presentTimeNs, bool sync,
                 fNoGrab = false;
             }
         }
+        if (fGpuFailed) return this->failGpu(target);
         std::unique_ptr<skgpu::graphite::Recording> recording = fRecorder->snap();
         auto waitSem = skgpu::graphite::BackendSemaphores::MakeVulkan(acquired);
         auto signalSem = skgpu::graphite::BackendSemaphores::MakeVulkan(renderDone);

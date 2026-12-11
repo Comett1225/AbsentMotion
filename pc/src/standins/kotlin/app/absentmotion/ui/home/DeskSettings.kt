@@ -231,11 +231,21 @@ private fun DeskTutorialPage(settings: AppSettings, onClose: () -> Unit) {
     Column(Modifier.fillMaxSize().deskVerticalScroll(color = Am.Navy).padding(24.dp)) {
         Text(stringResource(R.string.desk_tutorial_page), color = Am.Navy, fontSize = 20.sp, fontWeight = FontWeight.Bold)
         Text(stringResource(R.string.desk_tutorial_page_note), Modifier.padding(top = 6.dp, bottom = 16.dp), color = Am.HomeMid, fontSize = 13.sp)
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            if (running) {
-                DeskButton(stringResource(R.string.tutorial_settings_continue), { onClose(); app.absentmotion.ui.tutorial.Tutorial.start(resume = true) }, primary = true)
-                DeskButton(stringResource(R.string.tutorial_settings_restart), { onClose(); app.absentmotion.ui.tutorial.Tutorial.start(resume = false) })
-            } else DeskButton(stringResource(R.string.tutorial_settings_start), { onClose(); app.absentmotion.ui.tutorial.Tutorial.start(resume = false) }, primary = true)
+        if (running) DeskButton(stringResource(R.string.tutorial_settings_continue), { onClose(); app.absentmotion.ui.tutorial.Tutorial.start(resume = true) }, primary = true)
+        Column(Modifier.padding(top = if (running) 16.dp else 0.dp).widthIn(max = 520.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            app.absentmotion.ui.tutorial.Tutorial.courses.forEach { course ->
+                Row(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(Am.Card).border(1.dp, Am.HomeLine, RoundedCornerShape(10.dp))
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text(stringResource(app.absentmotion.ui.tutorial.courseTitle(course)), color = Am.Navy, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                        Text(stringResource(app.absentmotion.ui.tutorial.courseAbout(course)), Modifier.padding(top = 2.dp), color = Am.HomeMid, fontSize = 13.sp)
+                    }
+                    DeskButton(stringResource(R.string.tutorial_start), { onClose(); app.absentmotion.ui.tutorial.Tutorial.start(resume = false, course = course) }, primary = !running && course == app.absentmotion.ui.tutorial.Tutorial.BASICS)
+                }
+            }
         }
     }
 }

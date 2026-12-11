@@ -23,7 +23,11 @@ class MediaAccess private constructor(private val filesDir: File?, private val o
         if (filesDir == null) return true
         return when (uri.substringBefore(':', "").lowercase()) {
             "content" -> uri.startsWith("content://", ignoreCase = true) && uri.substring("content://".length).substringBefore('/').isNotEmpty()
-            "file" -> inMediaFolder(filesDir, uri) || own.any { inside(it, uri) } || userFiles && !inside(filesDir, uri)
+            "file" -> {
+                val target = resolvedPath(uri) ?: return false
+                val base = canonicalPath(filesDir) ?: return false
+                inMediaFolder(base, target) || own.any { canonicalPath(it)?.let { dir -> inside(dir, target) } == true } || userFiles && !inside(base, target) && target != base
+            }
             else -> false
         }
     }
@@ -48,25 +52,28 @@ class MediaAccess private constructor(private val filesDir: File?, private val o
 
         fun forApp(context: Context): MediaAccess = forPhone(context.filesDir)
 
-        private fun inside(dir: File, uri: String): Boolean = try {
-            val base = dir.canonicalFile.toPath()
-            val path = File(URI(uri)).canonicalFile.toPath()
-            path.startsWith(base) && path != base
+        private fun canonicalPath(file: File): java.nio.file.Path? = try {
+            file.canonicalFile.toPath()
         } catch (e: Exception) {
-            false
+            null
         }
 
-        private fun inMediaFolder(filesDir: File, uri: String): Boolean = try {
-            val base = filesDir.canonicalFile.toPath()
-            val path = File(URI(uri)).canonicalFile.toPath()
+        private fun resolvedPath(uri: String): java.nio.file.Path? = try {
+            File(URI(uri)).canonicalFile.toPath()
+        } catch (e: Exception) {
+            null
+        }
+
+        private fun inside(base: java.nio.file.Path, path: java.nio.file.Path): Boolean =
+            path.startsWith(base) && path != base
+
+        private fun inMediaFolder(base: java.nio.file.Path, path: java.nio.file.Path): Boolean {
             val inside = if (path.startsWith(base) && path != base) base.relativize(path) else null
-            when (inside?.getName(0)?.toString()) {
+            return when (inside?.getName(0)?.toString()) {
                 "media" -> inside.nameCount > 1
                 "templates" -> inside.nameCount > 3 && inside.getName(2).toString() == "media"
                 else -> false
             }
-        } catch (e: Exception) {
-            false
         }
     }
 }

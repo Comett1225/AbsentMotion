@@ -16,7 +16,7 @@ The card at the top shows the version you have and three buttons.
 - **What's new** opens the notes of the version you have: the new features and every fix, in groups. See [What's new](@home#what-s-new).
 - **Auto-check: On** or **Auto-check: Off** shows whether the app looks for a new version each time it opens. Tap it to switch. The app asks you once whether it may do this. If it is on, the app makes one request to GitHub for the latest version number when it opens. It sends nothing else and never downloads or installs anything by itself.
 
-On a computer, Settings is a window with its pages listed on the left. There the **Updates** page has the switch **Check for a new version each time the app opens**, **Check for Update** and the version, and the notes of the version open from the **About** page.
+On a computer, Settings is a window with its pages listed on the left. There the **Updates** page has the switch **Check for a new version each time the app opens**, **Check for Update** and the version, and the notes of the version open from the **About** page. The **Help** menu at the top left also has **Check for Update** and **About**.
 
 ## Editor
 
@@ -24,7 +24,7 @@ On a computer, Settings is a window with its pages listed on the left. There the
 - **New Layer Length.** How long new layers last: 1 to 10, 15, 20, 25, 30, 45 or 60 seconds. The default is 2.
 - **Vibration.** Small vibrations on the timeline for snaps, long presses and reordering. On by default.
 - **Playhead sticks to bookmarks.** Phones and tablets, off by default. Turn it on and the playhead stops on each bookmark it passes while you drag the timeline.
-- **Drag past the screen edge.** Computers (Mac and Windows), on by default. While you drag a value, such as an effect slider or the Move pad, the pointer comes back on the other side of the screen when it reaches an edge, so the value keeps changing.
+- **Drag past the screen edge.** Computers (Mac and Windows), off by default. While you drag a value, such as an effect slider or the Move pad, the pointer comes back on the other side of the screen when it reaches an edge, so the value keeps changing.
 - **Transition button in preview.** Off by default. The round button that adds a transition normally sits at the bottom right of the timeline area. Turn this on to have it at the bottom left of the preview instead. See [Transitions and animations](@animations).
 - **Emoji Style.** **SYSTEM** (your phone's emoji, the default) or **ANDROID** (the emoji font that comes with the app, the same on every phone).
 
@@ -70,7 +70,7 @@ The **Language** row shows the current language and opens the list of the 26 lan
 ## About, Help and other rows
 
 - **Help** opens this guide inside the app, without a connection.
-- **Start the tutorial** starts a 5-minute tour. You make a short animation in a practice project, so your own projects stay untouched. If you leave the tour half way, the row becomes **Continue the tutorial** and a second row, **Start the tutorial again**, appears. The home screen also offers the tour until you choose **Don't ask again**.
+- **Tutorials** lists three short tours, each in a practice project, so your own projects stay untouched: the **Beginner tutorial** (about 5 minutes: you make a short animation), the **Keyframes tutorial** (make a picture move with keyframes) and the **Shakes tutorial** (add a shake to a picture). If you leave a tour half way, **Continue the tutorial** appears at the top of the list. The home screen also offers the beginner tour until you choose **Don't ask again**.
 - **About** shows the version, a button that opens the notes of this version, the license (Apache License 2.0), a note that AbsentMotion is an independent project, **Open source licenses** (the full license text of every library the app uses) and two links that open in your web browser: **Project home page** (the GitHub repository) and **Website and guide** (the AbsentMotion website with this guide).
 - **Report issue** and **Suggest a feature**, the two buttons under **About**, open the bug report form and the form for ideas in your web browser. **Join Discord** under them opens the invitation to the AbsentMotion Discord server.
 - **Crash logs** lists the crashes the app recorded. Tap one to read it and use **Copy** to copy it, for example to send with a bug report. See [Troubleshooting](@troubleshooting).

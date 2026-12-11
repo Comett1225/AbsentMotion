@@ -106,7 +106,10 @@ class ProjectSaver(
 
     fun draft(scene: Scene) = drafts.submit(scene)
 
-    fun flush(): Future<*> = project.flush().also { drafts.flush() }
+    fun flush(): Future<*> {
+        drafts.flush()
+        return project.flush()
+    }
 
     fun snapshot(scene: Scene): Future<*> = executor.submit { runCatching { store.versions.snapshot(id, scene) } }
 

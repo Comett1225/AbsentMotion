@@ -1,0 +1,6 @@
+New: Smooth Slowmo, Split into layers, Object Tracking, Bass Boost and dozens of animations and transitions.
+New AI models for Remove Background and Reduce Noise.
+Heavy projects export up to 2x faster and play more smoothly on weak phones.
+210 Alight effects now look the same.
+Fix: video clips no longer freeze while playing.
+Fix: fewer crashes and export failures.

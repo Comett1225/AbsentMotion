@@ -29,6 +29,7 @@ open class MediaPlayer {
     @Volatile private var runner: Runner? = null
     @Volatile private var positionMs = 0L
     @Volatile private var warm: Playback? = null
+    @Volatile private var generation = 0
 
     var isLooping = false
 
@@ -50,11 +51,12 @@ open class MediaPlayer {
 
     fun prepareAsync() {
         val source = file ?: throw IllegalStateException("No data source")
+        val mine = ++generation
         Thread({
             val found = runCatching { DeskProbe.of(source) }.getOrNull()?.takeIf { it.streams.isNotEmpty() }
             val ready = if (DeskOs.windows && found?.audio != null) runCatching { Playback.open(source, 0) }.getOrNull() else null
             main.post {
-                if (released) { ready?.close(); return@post }
+                if (released || generation != mine) { ready?.close(); return@post }
                 if (found == null) { if (failed?.onError(this, MEDIA_ERROR_UNKNOWN, 0) != true) completed?.onCompletion(this) }
                 else { probe = found; warm?.close(); warm = ready; prepared?.onPrepared(this) }
             }
@@ -81,7 +83,7 @@ open class MediaPlayer {
         if (playing) start()
     }
 
-    fun reset() { halt(); warm?.close(); warm = null; positionMs = 0; probe = null; file = null }
+    fun reset() { generation++; halt(); warm?.close(); warm = null; positionMs = 0; probe = null; file = null }
 
     fun release() {
         released = true
@@ -134,6 +136,7 @@ open class MediaPlayer {
         fun finish(): Long {
             val at = positionMs()
             done = true
+            line?.let { runCatching { it.stop(); it.flush() } }
             stream?.close()
             interrupt()
             return at

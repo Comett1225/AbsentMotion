@@ -17,12 +17,45 @@ internal const val MAX_WASM_BYTES = 1 shl 20
 internal const val MAX_WASM_FILES = 4
 internal const val MAX_LOGO_BYTES = 16 shl 10
 internal const val MAX_FILES = 16
+internal const val MAX_SIGNED_PACKAGE_BYTES = 100L shl 20
+internal const val MAX_SIGNED_UNPACKED_BYTES = 160L shl 20
+internal const val MAX_SIGNED_FILES = 400
+internal const val MAX_SIGNED_WASM_BYTES = 16 shl 20
+internal const val MAX_TEXT_FILE_BYTES = 256 shl 10
+private const val MAX_RATIO = 100L
 internal const val SIGNATURE_FILE = "signature.json"
 internal const val LISTING_PREFIX = "AbsentMotion tool v2\n"
 private val FixedFiles = setOf("tool.json", "main.js", "logo.svg", "README.md", "LICENSE", "LICENSE.txt", SIGNATURE_FILE)
 internal val WasmName = Regex("[A-Za-z0-9_-][A-Za-z0-9._-]{0,58}\\.wasm")
+internal val AudioName = Regex("[A-Za-z0-9_-][A-Za-z0-9._ -]{0,58}\\.(mp3|wav|ogg|m4a|flac|opus)", RegexOption.IGNORE_CASE)
 
-internal fun allowedFile(name: String) = name in FixedFiles || WasmName.matches(name)
+internal fun allowedFile(name: String) = name in FixedFiles || WasmName.matches(name) || audioAsset(name)
+
+internal fun audioAsset(name: String) = AudioName.matches(name) && !DeviceName.matches(name)
+
+internal class ToolLimits(val packed: Long, val unpacked: Long, val files: Int, val wasm: Int) {
+    companion object {
+        val Unsigned = ToolLimits(MAX_PACKAGE_BYTES.toLong(), MAX_UNPACKED_BYTES.toLong(), MAX_FILES, MAX_WASM_BYTES)
+        val Signed = ToolLimits(MAX_SIGNED_PACKAGE_BYTES, MAX_SIGNED_UNPACKED_BYTES, MAX_SIGNED_FILES, MAX_SIGNED_WASM_BYTES)
+        fun of(signed: Boolean) = if (signed) Signed else Unsigned
+    }
+}
+
+class ToolBlob(val size: Long, val sha256: String, val file: java.io.File? = null, val bytes: ByteArray? = null) {
+    fun open(): java.io.InputStream = bytes?.inputStream() ?: file!!.inputStream()
+}
+
+internal fun audioHeaderOk(name: String, head: ByteArray): Boolean {
+    fun at(i: Int, text: String) = head.size >= i + text.length && text.indices.all { head[i + it] == text[it].code.toByte() }
+    return when (name.substringAfterLast('.').lowercase()) {
+        "mp3" -> at(0, "ID3") || head.size >= 2 && head[0] == 0xFF.toByte() && head[1].toInt() and 0xE0 == 0xE0
+        "wav" -> at(0, "RIFF") && at(8, "WAVE")
+        "ogg", "opus" -> at(0, "OggS")
+        "m4a" -> at(4, "ftyp")
+        "flac" -> at(0, "fLaC") || at(0, "ID3")
+        else -> false
+    }
+}
 
 class ToolProblem(val text: UiText) : Exception(text.id.toString() + " " + text.args.joinToString(" "))
 
@@ -43,7 +76,7 @@ data class ToolButton(val id: String, val label: String, val place: String, val 
 data class ToolManifest(
     val id: String, val name: String, val version: Long, val versionName: String, val api: Int, val minVersion: Int, val creator: String,
     val description: String, val where: Set<String>, val inputs: List<ToolInput>, val settings: List<ToolInput>, val buttons: List<ToolButton>,
-    val badge: Boolean, val ticks: Boolean, val perms: Set<Perm>, val hosts: List<String>, val downloadMb: Int,
+    val badge: Boolean, val ticks: Boolean, val perms: Set<Perm>, val hosts: List<String>, val downloadMb: Int, val panel: Boolean = false,
 )
 
 internal val FileTypes = setOf("video", "image", "audio", "media", "videos")
@@ -154,86 +187,205 @@ internal fun parseManifest(text: String, appVersion: Int): ToolManifest {
     val ticks = json.optBoolean("ticks", false)
     if (where.isEmpty() && buttons.isEmpty() && !ticks) problem(R.string.ctool_missing_field, "where")
     if (json.optString("main", "main.js") != "main.js") problem(R.string.ctool_missing_field, "main")
+    val window = json.opt("window") ?: "page"
+    if (window !in setOf("page", "panel")) problem(R.string.ctool_missing_field, "window")
     return ToolManifest(
         id, str("name", 40), version, str("versionName", 16, required = false).ifEmpty { version.toString() }, api, minVersion, str("creator", 40),
         str("description", 300, required = false), where, inputs, fields(json, "settings", SettingTypes), buttons, badge, ticks, perms, hosts, downloadMb,
+        panel = window == "panel",
     )
 }
 
 internal class ZipEntryInfo(val name: String, val method: Int, val flags: Int, val crc: Long, val packed: Long, val size: Long, val mode: Int, val offset: Long)
 
+internal interface ZipData {
+    val size: Long
+    fun bytes(at: Long, count: Int): ByteArray
+    fun stream(at: Long, count: Long): java.io.InputStream
+}
+
+internal class ZipBytes(private val zip: ByteArray) : ZipData {
+    override val size: Long get() = zip.size.toLong()
+    override fun bytes(at: Long, count: Int): ByteArray = if (at < 0 || count < 0 || at + count > zip.size) problem(R.string.ctool_bad_zip) else zip.copyOfRange(at.toInt(), at.toInt() + count)
+    override fun stream(at: Long, count: Long): java.io.InputStream = if (at < 0 || count < 0 || at + count > zip.size) problem(R.string.ctool_bad_zip) else java.io.ByteArrayInputStream(zip, at.toInt(), count.toInt())
+}
+
+internal class ZipFile(private val file: java.io.File) : ZipData, java.io.Closeable {
+    private val raf = java.io.RandomAccessFile(file, "r")
+    override val size: Long = raf.length()
+    override fun bytes(at: Long, count: Int): ByteArray {
+        if (at < 0 || count < 0 || at + count > size) problem(R.string.ctool_bad_zip)
+        return ByteArray(count).also { raf.seek(at); raf.readFully(it) }
+    }
+    override fun stream(at: Long, count: Long): java.io.InputStream {
+        if (at < 0 || count < 0 || at + count > size) problem(R.string.ctool_bad_zip)
+        val reader = java.io.RandomAccessFile(file, "r").apply { seek(at) }
+        return object : java.io.InputStream() {
+            private var left = count
+            override fun read(): Int = if (left <= 0) -1 else reader.read().also { if (it >= 0) left-- }
+            override fun read(b: ByteArray, off: Int, len: Int): Int {
+                if (left <= 0) return -1
+                val n = reader.read(b, off, minOf(len.toLong(), left).toInt())
+                if (n > 0) left -= n
+                return n
+            }
+            override fun close() = reader.close()
+        }
+    }
+    override fun close() = raf.close()
+}
+
 private fun ByteArray.u16(at: Int) = (this[at].toInt() and 0xFF) or ((this[at + 1].toInt() and 0xFF) shl 8)
 private fun ByteArray.u32(at: Int) = u16(at).toLong() or (u16(at + 2).toLong() shl 16)
 
-internal fun zipEntries(zip: ByteArray): List<ZipEntryInfo> {
+internal fun zipEntries(zip: ByteArray): List<ZipEntryInfo> = zipEntries(ZipBytes(zip), ToolLimits.Unsigned)
+
+internal fun zipEntries(zip: ZipData, limits: ToolLimits): List<ZipEntryInfo> {
     val bad = { problem(R.string.ctool_bad_zip) }
-    if (zip.size < 22 || zip.size > MAX_PACKAGE_BYTES) bad()
+    if (zip.size < 22 || zip.size > limits.packed) bad()
+    val tailStart = maxOf(0L, zip.size - 22 - 0xFFFF)
+    val tail = zip.bytes(tailStart, (zip.size - tailStart).toInt())
     var end = -1
-    for (i in zip.size - 22 downTo maxOf(0, zip.size - 22 - 0xFFFF)) {
-        if (zip.u32(i) == 0x06054b50L && i + 22 + zip.u16(i + 20) == zip.size) { end = i; break }
+    for (i in tail.size - 22 downTo 0) {
+        if (tail.u32(i) == 0x06054b50L && i + 22 + tail.u16(i + 20) == tail.size) { end = i; break }
     }
     if (end < 0) bad()
-    val count = zip.u16(end + 10)
-    if (zip.u16(end + 4) != 0 || zip.u16(end + 6) != 0 || zip.u16(end + 8) != count || count == 0 || count > MAX_FILES) bad()
-    val cenSize = zip.u32(end + 12)
-    var at = zip.u32(end + 16)
-    if (at + cenSize != end.toLong()) bad()
+    val count = tail.u16(end + 10)
+    if (tail.u16(end + 4) != 0 || tail.u16(end + 6) != 0 || tail.u16(end + 8) != count || count == 0 || count > limits.files) bad()
+    val cenSize = tail.u32(end + 12)
+    val cenAt = tail.u32(end + 16)
+    val endAt = tailStart + end
+    if (cenAt + cenSize != endAt || cenSize > (4 shl 20)) bad()
+    val cen = zip.bytes(cenAt, cenSize.toInt())
+    var at = 0
     return List(count) {
-        if (at + 46 > end || zip.u32(at.toInt()) != 0x02014b50L) bad()
-        val p = at.toInt()
-        val nameLength = zip.u16(p + 28)
-        val extra = zip.u16(p + 30)
-        val comment = zip.u16(p + 32)
-        if (p + 46 + nameLength + extra + comment > end) bad()
-        val raw = zip.copyOfRange(p + 46, p + 46 + nameLength)
+        if (at + 46 > cen.size || cen.u32(at) != 0x02014b50L) bad()
+        val nameLength = cen.u16(at + 28)
+        val extra = cen.u16(at + 30)
+        val comment = cen.u16(at + 32)
+        if (at + 46 + nameLength + extra + comment > cen.size) bad()
+        val raw = cen.copyOfRange(at + 46, at + 46 + nameLength)
         val name = runCatching { Charsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(raw)).toString() }.getOrNull() ?: bad()
-        val entry = ZipEntryInfo(name, zip.u16(p + 10), zip.u16(p + 8), zip.u32(p + 16), zip.u32(p + 20), zip.u32(p + 24), (zip.u32(p + 38) ushr 16).toInt(), zip.u32(p + 42))
-        at += 46L + nameLength + extra + comment
+        val entry = ZipEntryInfo(name, cen.u16(at + 10), cen.u16(at + 8), cen.u32(at + 16), cen.u32(at + 20), cen.u32(at + 24), (cen.u32(at + 38) ushr 16).toInt(), cen.u32(at + 42))
+        at += 46 + nameLength + extra + comment
         entry
     }
 }
 
+internal class Unpacked(val files: Map<String, ByteArray>, val assets: Map<String, ToolBlob>, val packedBytes: Long)
+
 internal fun unzipTool(zip: ByteArray): Map<String, ByteArray> {
-    val entries = zipEntries(zip)
-    val files = LinkedHashMap<String, ByteArray>()
-    var total = 0L
-    val lower = HashSet<String>()
-    for (e in entries) {
-        val type = e.mode and 0xF000
-        when {
-            e.name.isEmpty() || e.name.length > 64 || e.name.contains('/') || e.name.contains('\\') || e.name.contains(':') || e.name.startsWith(".") || e.name.contains("..") ->
-                problem(R.string.ctool_bad_name, e.name)
-            type == 0xA000 -> problem(R.string.ctool_link, e.name)
-            type != 0 && type != 0x8000 -> problem(R.string.ctool_bad_name, e.name)
-            !allowedFile(e.name) -> problem(R.string.ctool_extra_file, e.name)
-            !lower.add(e.name.lowercase()) -> problem(R.string.ctool_duplicate, e.name)
-            e.flags and 1 != 0 || e.method !in setOf(0, 8) || e.size > MAX_UNPACKED_BYTES || e.packed > MAX_PACKAGE_BYTES -> problem(R.string.ctool_bad_zip)
-        }
-        val local = e.offset.toInt()
-        if (e.offset + 30 > zip.size || zip.u32(local) != 0x04034b50L) problem(R.string.ctool_bad_zip)
-        val nameLength = zip.u16(local + 26)
-        val start = local + 30 + nameLength + zip.u16(local + 28)
-        val described = zip.u16(local + 6) and 8 != 0
-        if (zip.u16(local + 6) != e.flags || zip.u16(local + 8) != e.method ||
-            !described && (zip.u32(local + 14) != e.crc || zip.u32(local + 18) != e.packed || zip.u32(local + 22) != e.size)) problem(R.string.ctool_bad_zip)
-        if (local + 30 + nameLength > zip.size || !zip.copyOfRange(local + 30, local + 30 + nameLength).contentEquals(e.name.toByteArray(Charsets.UTF_8))) problem(R.string.ctool_bad_zip)
-        if (start + e.packed > zip.size) problem(R.string.ctool_bad_zip)
-        total += e.size
-        if (total > MAX_UNPACKED_BYTES) problem(R.string.ctool_too_big)
-        val bytes = if (e.method == 0) zip.copyOfRange(start, start + e.packed.toInt()) else inflate(zip, start, e.packed.toInt(), e.size.toInt())
-        if (bytes.size.toLong() != e.size || CRC32().apply { update(bytes) }.value != e.crc) problem(R.string.ctool_bad_zip)
-        files[e.name] = bytes
-    }
+    val unpacked = unpackTool(ZipBytes(zip), null, ToolLimits.Unsigned)
+    val files = LinkedHashMap(unpacked.files)
+    unpacked.assets.forEach { (name, blob) -> files[name] = blob.bytes!! }
     checkFiles(files)
     return files
 }
 
-internal fun checkFiles(files: Map<String, ByteArray>) {
+private fun codeLimit(name: String, limits: ToolLimits): Long = when {
+    name == "main.js" -> MAX_SOURCE_BYTES.toLong()
+    name == "logo.svg" -> MAX_LOGO_BYTES.toLong()
+    WasmName.matches(name) -> limits.wasm.toLong()
+    else -> MAX_TEXT_FILE_BYTES.toLong()
+}
+
+internal fun unpackTool(zip: ZipData, staging: java.io.File?, limits: ToolLimits): Unpacked {
+    val entries = zipEntries(zip, limits)
+    val held = entries.filter { !audioAsset(it.name) }
+    if (held.count { WasmName.matches(it.name) } > MAX_WASM_FILES ||
+        held.sumOf { it.size } > MAX_SOURCE_BYTES + MAX_LOGO_BYTES + MAX_WASM_FILES.toLong() * limits.wasm + 4L * MAX_TEXT_FILE_BYTES) problem(R.string.ctool_too_big)
+    val files = LinkedHashMap<String, ByteArray>()
+    val assets = LinkedHashMap<String, ToolBlob>()
+    var total = 0L
+    val lower = HashSet<String>()
+    try {
+        for (e in entries) {
+            val type = e.mode and 0xF000
+            when {
+                e.name.isEmpty() || e.name.length > 64 || e.name.contains('/') || e.name.contains('\\') || e.name.contains(':') || e.name.startsWith(".") || e.name.contains("..") ->
+                    problem(R.string.ctool_bad_name, e.name)
+                type == 0xA000 -> problem(R.string.ctool_link, e.name)
+                type != 0 && type != 0x8000 -> problem(R.string.ctool_bad_name, e.name)
+                !allowedFile(e.name) -> problem(R.string.ctool_extra_file, e.name)
+                !lower.add(e.name.lowercase()) -> problem(R.string.ctool_duplicate, e.name)
+                e.flags and 1 != 0 || e.method !in setOf(0, 8) || e.size > limits.unpacked || e.packed > limits.packed -> problem(R.string.ctool_bad_zip)
+                !audioAsset(e.name) && e.size > codeLimit(e.name, limits) -> problem(R.string.ctool_too_big)
+                e.method == 8 && e.size > e.packed * MAX_RATIO + 4096 -> problem(R.string.ctool_bad_zip)
+            }
+            val head = zip.bytes(e.offset, 30)
+            if (head.u32(0) != 0x04034b50L) problem(R.string.ctool_bad_zip)
+            val nameLength = head.u16(26)
+            val start = e.offset + 30 + nameLength + head.u16(28)
+            val described = head.u16(6) and 8 != 0
+            if (head.u16(6) != e.flags || head.u16(8) != e.method ||
+                !described && (head.u32(14) != e.crc || head.u32(18) != e.packed || head.u32(22) != e.size)) problem(R.string.ctool_bad_zip)
+            if (!zip.bytes(e.offset + 30, nameLength).contentEquals(e.name.toByteArray(Charsets.UTF_8))) problem(R.string.ctool_bad_zip)
+            if (start + e.packed > zip.size) problem(R.string.ctool_bad_zip)
+            total += e.size
+            if (total > limits.unpacked) problem(R.string.ctool_too_big)
+            if (audioAsset(e.name)) assets[e.name] = extractAsset(zip, e, start, staging)
+            else {
+                val bytes = if (e.method == 0) zip.bytes(start, e.packed.toInt()) else inflate(zip.bytes(start, e.packed.toInt()), 0, e.packed.toInt(), e.size.toInt())
+                if (bytes.size.toLong() != e.size || CRC32().apply { update(bytes) }.value != e.crc) problem(R.string.ctool_bad_zip)
+                files[e.name] = bytes
+            }
+        }
+    } catch (t: Throwable) {
+        assets.values.forEach { it.file?.delete() }
+        throw t
+    }
+    return Unpacked(files, assets, zip.size)
+}
+
+private fun extractAsset(zip: ZipData, e: ZipEntryInfo, start: Long, staging: java.io.File?): ToolBlob {
+    val crc = CRC32()
+    val digest = MessageDigest.getInstance("SHA-256")
+    val head = java.io.ByteArrayOutputStream()
+    val target = staging?.let { java.io.File(it, e.name) }
+    val memory = if (target == null) java.io.ByteArrayOutputStream() else null
+    var written = 0L
+    try {
+        (target?.outputStream() ?: memory!!).use { out ->
+            val raw = zip.stream(start, e.packed)
+            val inflater = if (e.method == 8) Inflater(true) else null
+            val input = if (inflater != null) java.util.zip.InflaterInputStream(raw, inflater, 64 shl 10) else raw
+            try {
+                input.use {
+                    val buffer = ByteArray(64 shl 10)
+                    while (true) {
+                        val n = it.read(buffer)
+                        if (n < 0) break
+                        written += n
+                        if (written > e.size) problem(R.string.ctool_bad_zip)
+                        if (head.size() < 16) head.write(buffer, 0, minOf(n, 16 - head.size()))
+                        crc.update(buffer, 0, n)
+                        digest.update(buffer, 0, n)
+                        out.write(buffer, 0, n)
+                    }
+                }
+            } finally {
+                inflater?.end()
+            }
+        }
+        if (written != e.size || crc.value != e.crc) problem(R.string.ctool_bad_zip)
+        if (!audioHeaderOk(e.name, head.toByteArray())) problem(R.string.ctool_bad_audio, e.name)
+    } catch (t: Throwable) {
+        target?.delete()
+        if (t is java.util.zip.ZipException || t is java.io.EOFException) problem(R.string.ctool_bad_zip)
+        throw t
+    }
+    val sha = digest.digest().joinToString("") { "%02x".format(it) }
+    return ToolBlob(written, sha, target, memory?.toByteArray())
+}
+
+internal fun checkFiles(files: Map<String, ByteArray>, assets: Map<String, ToolBlob> = emptyMap(), limits: ToolLimits = ToolLimits.Unsigned, packed: Long = 0) {
     if ("tool.json" !in files || "main.js" !in files || "logo.svg" !in files) problem(R.string.ctool_missing_file)
-    if (files.keys.any { !allowedFile(it) }) problem(R.string.ctool_extra_file, files.keys.first { !allowedFile(it) })
+    (files.keys + assets.keys).firstOrNull { !allowedFile(it) }?.let { problem(R.string.ctool_extra_file, it) }
+    if (assets.keys.any { !audioAsset(it) } || assets.keys.any { it in files }) problem(R.string.ctool_bad_zip)
     if (files.getValue("main.js").size > MAX_SOURCE_BYTES || files.getValue("logo.svg").size > MAX_LOGO_BYTES) problem(R.string.ctool_too_big)
     val wasm = files.filterKeys { WasmName.matches(it) }
-    if (wasm.size > MAX_WASM_FILES || wasm.values.any { it.size > MAX_WASM_BYTES } || files.values.sumOf { it.size.toLong() } > MAX_UNPACKED_BYTES) problem(R.string.ctool_too_big)
+    val total = files.values.sumOf { it.size.toLong() } + assets.values.sumOf { it.size }
+    if (wasm.size > MAX_WASM_FILES || wasm.values.any { it.size > limits.wasm } || total > limits.unpacked || packed > limits.packed || files.size + assets.size > limits.files) problem(R.string.ctool_too_big)
 }
 
 private fun inflate(zip: ByteArray, start: Int, packed: Int, size: Int): ByteArray {
@@ -256,11 +408,12 @@ private fun inflate(zip: ByteArray, start: Int, packed: Int, size: Int): ByteArr
 
 internal fun sha256Hex(bytes: ByteArray): String = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
 
-internal fun canonicalListing(files: Map<String, ByteArray>): String = buildString {
+internal fun canonicalListing(files: Map<String, ByteArray>, assets: Map<String, ToolBlob> = emptyMap()): String = buildString {
     append(LISTING_PREFIX)
-    files.keys.filter { it != SIGNATURE_FILE }.sortedWith { a, b -> compareBytes(a.toByteArray(), b.toByteArray()) }.forEach { name ->
-        val bytes = files.getValue(name)
-        append(name).append('\t').append(bytes.size).append('\t').append(sha256Hex(bytes)).append('\n')
+    val rows = files.filterKeys { it != SIGNATURE_FILE }.mapValues { (_, bytes) -> bytes.size.toLong() to sha256Hex(bytes) } + assets.mapValues { (_, blob) -> blob.size to blob.sha256 }
+    rows.keys.sortedWith { a, b -> compareBytes(a.toByteArray(), b.toByteArray()) }.forEach { name ->
+        val (size, sha) = rows.getValue(name)
+        append(name).append('\t').append(size).append('\t').append(sha).append('\n')
     }
 }
 
@@ -272,4 +425,4 @@ private fun compareBytes(a: ByteArray, b: ByteArray): Int {
     return a.size - b.size
 }
 
-internal fun packageHash(files: Map<String, ByteArray>): String = sha256Hex(canonicalListing(files).toByteArray(Charsets.UTF_8))
+internal fun packageHash(files: Map<String, ByteArray>, assets: Map<String, ToolBlob> = emptyMap()): String = sha256Hex(canonicalListing(files, assets).toByteArray(Charsets.UTF_8))

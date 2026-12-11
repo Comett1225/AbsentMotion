@@ -87,13 +87,13 @@ class AudioFxTest {
 
     @Test fun parameterLayoutMatchesTheNativeBridge() {
         val counts = mapOf(FxKind.Eq to 13, FxKind.LowPass to 3, FxKind.HighPass to 3, FxKind.Reverb to 6, FxKind.Echo to 5, FxKind.Compressor to 6, FxKind.Gate to 5,
-            FxKind.HighPitch to 1, FxKind.LowPitch to 1, FxKind.Voice to 9, FxKind.Vibrato to 2, FxKind.RingModulator to 1)
+            FxKind.HighPitch to 1, FxKind.LowPitch to 1, FxKind.Voice to 9, FxKind.Vibrato to 2, FxKind.RingModulator to 1, FxKind.BassBoost to 2)
         assertEquals(FxKind.entries.toSet(), counts.keys)
         for ((kind, count) in counts) {
             assertEquals(kind.xml, count, kind.params.size)
             for (p in kind.params) assertTrue("${kind.xml} ${p.key}", p.default in p.min..p.max && (!p.log || p.min > 0f))
         }
-        for (kind in FxKind.entries.filter { it.units == 1 && it != FxKind.HighPitch && it != FxKind.LowPitch })
+        for (kind in FxKind.entries.filter { it.units == 1 && it.id >= 0 && it != FxKind.HighPitch && it != FxKind.LowPitch })
             assertEquals(kind, FxKind.entries.single { it.id == kind.id })
         for (kinds in FxKind.entries.partition { it != FxKind.Voice }.toList()) {
             val spec = kinds.map { AudioFx.of(it) }.spec()!!
@@ -101,6 +101,17 @@ class AudioFxTest {
             assertEquals(kinds.sumOf { it.units }, spec.kinds.size)
         }
         assertTrue((List(MAX_AUDIO_FX + 3) { AudioFx.of(FxKind.Eq) }).spec()!!.kinds.size == MAX_AUDIO_FX)
+    }
+
+    @Test fun bassBoostIsALowShelfWithAnUpperBassLiftOnTheEqualizer() {
+        val spec = listOf(AudioFx.of(FxKind.BassBoost, "amount" to 12f, "freq" to 90f)).spec()!!
+        assertArrayEquals(intArrayOf(FxKind.Eq.id), spec.kinds)
+        assertEquals(0f, spec.values[1])
+        assertEquals(90f, spec.values[2])
+        assertEquals(12f, spec.values[3])
+        assertEquals(144f, spec.values[4], 1e-3f)
+        assertEquals(7.2f, spec.values[5], 1e-3f)
+        assertEquals(1f, listOf(AudioFx.of(FxKind.BassBoost, "amount" to 0f)).spec()!!.values[1])
     }
 
     @Test fun pitchEffectsAndVoiceFiltersBecomeNativeUnits() {

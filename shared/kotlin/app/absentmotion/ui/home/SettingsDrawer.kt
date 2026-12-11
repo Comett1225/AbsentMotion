@@ -1,6 +1,7 @@
 package app.absentmotion.ui.home
 
 import app.absentmotion.media.MODEL_HIGH_DETAIL_BUDGET
+import app.absentmotion.ui.AppDialog
 import app.absentmotion.media.MODEL_TRIANGLE_BUDGET
 import app.absentmotion.media.triangles
 import androidx.compose.foundation.layout.union
@@ -57,7 +58,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalDrawerSheet
@@ -109,6 +109,7 @@ import app.absentmotion.i18n.currentLanguage
 import app.absentmotion.ui.onboarding.LanguageDialog
 import androidx.compose.ui.res.stringResource
 
+internal val LocalSettingsBubble = androidx.compose.runtime.compositionLocalOf { false }
 internal val PanelColor get() = Am.HomePanel
 internal val OpenColor get() = androidx.compose.ui.graphics.lerp(Am.HomePanel, Am.HomeInk, 0.06f)
 private val PanelShape = RoundedCornerShape(7.dp)
@@ -216,7 +217,7 @@ internal fun quickLabel(id: String): String = when (id) {
     "theme" -> stringResource(R.string.theme_select)
     "language" -> stringResource(R.string.settings_language)
     "help" -> stringResource(R.string.settings_help)
-    "tutorial" -> stringResource(R.string.tutorial_settings_start)
+    "tutorial" -> stringResource(R.string.tutorials_title)
     "about" -> stringResource(R.string.settings_about)
     "report" -> stringResource(R.string.settings_report_issue) + " · " + stringResource(R.string.settings_suggest_feature)
     "discord" -> stringResource(R.string.join_discord)
@@ -242,7 +243,7 @@ private fun AppCard(settings: AppSettings, onWhatsNew: () -> Unit) {
         Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
             Column(Modifier.widthIn(max = 140.dp).padding(end = 8.dp)) {
                 Text("AbsentMotion", color = Am.HomeInk, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1)
-                if (version.isNotEmpty()) Text(stringResource(R.string.about_version, version), color = Am.HomeMid, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                if (version.isNotEmpty()) Text(stringResource(R.string.about_version, version.keptLeftToRight()), color = Am.HomeMid, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             Pill(stringResource(R.string.update_check_now), Am.Navy, Am.OnNavy, Modifier.weight(1f, fill = false), pad = 12.dp, busy = Updates.checking) { Updates.check(context, settings, manual = true) }
         }
@@ -279,26 +280,77 @@ internal fun EditorSettings(settings: AppSettings) {
 
 @Composable
 internal fun CustomizationRows(settings: AppSettings) {
+    CustomizationAppearanceRows(settings)
+    Divider(16.dp)
+    CustomizationBehaviorRows(settings)
+}
+
+@Composable
+internal fun CustomizationAppearanceRows(settings: AppSettings) {
     ThemeRow(settings)
-    if (DESK) HomePictureRows(settings)
+    if (DESK) {
+        Divider(16.dp)
+        HomePictureRows(settings)
+    }
+    Divider(16.dp)
     AccentRow(settings)
+    Divider(16.dp)
     FontRow(settings)
+}
+
+@Composable
+internal fun CustomizationBehaviorRows(settings: AppSettings) {
+    SwitchRow(stringResource(R.string.settings_scrim_closes), settings.scrimCloses, enabled = true) { settings.scrimCloses = it }
+    if (!DESK && !app.absentmotion.ui.editor.LocalTablet.current) {
+        Divider(16.dp)
+        SwitchRow(stringResource(R.string.settings_allow_landscape), settings.allowLandscape, enabled = true) { settings.allowLandscape = it }
+    }
     if (!app.absentmotion.ui.adaptive.deskLayout) {
+        Divider(16.dp)
         var quick by remember { mutableStateOf(false) }
         ActionRow(stringResource(R.string.settings_quick_customize)) { quick = true }
         if (quick) CustomizeQuickSheet(settings) { quick = false }
     }
+    Divider(16.dp)
+    var tools by remember { mutableStateOf(false) }
+    ActionRow(stringResource(R.string.tools_customize)) { tools = true }
+    if (tools) CustomizeToolsSheet(settings) { tools = false }
 }
 
 @Composable
 internal fun EditorRows(settings: AppSettings) {
-    DurationRow(settings)
-    if (!DESK) SwitchRow(stringResource(R.string.settings_vibration), settings.vibration, enabled = true) { settings.vibration = it }
-    if (!DESK) SwitchRow(stringResource(R.string.settings_scrub_snap), settings.scrubSnap, enabled = true) { settings.scrubSnap = it }
-    SwitchRow(stringResource(R.string.settings_transition_in_preview), settings.transitionInPreview, enabled = true) { settings.transitionInPreview = it }
-    if (DESK && app.absentmotion.platform.PlatformFeatures.dragPastEdge) SwitchRow(stringResource(R.string.settings_drag_past_edge), settings.dragPastEdge, enabled = true) { settings.dragPastEdge = it }
-    if (DESK) SwitchRow(stringResource(R.string.settings_discord_status), settings.discordStatus, enabled = true) { settings.discordStatus = it }
+    EditorBehaviorRows(settings)
     Divider(10.dp)
+    EditorEmojiRow(settings)
+}
+
+@Composable
+internal fun EditorBehaviorRows(settings: AppSettings) {
+    DurationRow(settings)
+    Divider(16.dp)
+    SwitchRow(stringResource(R.string.settings_timeline_snap), settings.timelineSnap, enabled = true) { settings.timelineSnap = it }
+    if (!DESK) {
+        Divider(16.dp)
+        SwitchRow(stringResource(R.string.settings_vibration), settings.vibration, enabled = true) { settings.vibration = it }
+    }
+    if (!DESK) {
+        Divider(16.dp)
+        SwitchRow(stringResource(R.string.settings_scrub_snap), settings.scrubSnap, enabled = true) { settings.scrubSnap = it }
+    }
+    Divider(16.dp)
+    SwitchRow(stringResource(R.string.settings_transition_in_preview), settings.transitionInPreview, enabled = true) { settings.transitionInPreview = it }
+    if (DESK && app.absentmotion.platform.PlatformFeatures.dragPastEdge) {
+        Divider(16.dp)
+        SwitchRow(stringResource(R.string.settings_drag_past_edge), settings.dragPastEdge, enabled = true) { settings.dragPastEdge = it }
+    }
+    if (DESK) {
+        Divider(16.dp)
+        SwitchRow(stringResource(R.string.settings_discord_status), settings.discordStatus, enabled = true) { settings.discordStatus = it }
+    }
+}
+
+@Composable
+internal fun EditorEmojiRow(settings: AppSettings) {
     ChoicesBlock(R.string.settings_emoji) {
         Choices(listOf(R.string.settings_emoji_system, R.string.settings_emoji_android), if (settings.androidEmoji) 1 else 0) { settings.androidEmoji = it == 1 }
     }
@@ -328,15 +380,18 @@ internal fun PreviewRows(settings: AppSettings) {
 @Composable
 internal fun PreviewCopyRows(settings: AppSettings) {
     SwitchRow(stringResource(R.string.settings_auto_proxies), settings.previewCopies, enabled = true) { settings.previewCopies = it }
+    Divider(16.dp)
     ChoicesBlock(R.string.settings_proxy_size) {
         Choices(listOf(R.string.settings_proxy_360, R.string.settings_proxy_540, R.string.settings_proxy_720), ProxyRules.SHORT_SIDES.indexOf(settings.proxySize)) {
             settings.proxySize = ProxyRules.SHORT_SIDES[it]
         }
     }
+    Divider(16.dp)
     ChoicesBlock(R.string.settings_proxy_limit) {
         Choices(listOf(R.string.settings_proxy_1gb, R.string.settings_proxy_2gb, R.string.settings_proxy_5gb, R.string.settings_proxy_10gb, R.string.settings_proxy_20gb),
             VideoProxies.LIMITS_GB.indexOf(settings.proxyLimitGb)) { settings.proxyLimitGb = VideoProxies.LIMITS_GB[it] }
     }
+    Divider(16.dp)
     PreviewCopiesRow()
 }
 
@@ -385,9 +440,26 @@ internal fun ProjectsSettings(settings: AppSettings, onDemoMode: (Boolean) -> Un
 
 @Composable
 internal fun ProjectRows(settings: AppSettings) {
-    if (!DESK) SwitchRow(stringResource(R.string.settings_open_xml), settings.xmlUpload, enabled = true) { settings.xmlUpload = it }
-    SwitchRow(stringResource(R.string.settings_keep_media_copies), settings.keepMediaCopies, enabled = true) { settings.keepMediaCopies = it }
+    ProjectFileRows(settings)
+    Divider(16.dp)
     ExportFolderRows(settings)
+    if (!DESK) {
+        Divider(16.dp)
+        MobileDataRow(settings)
+    }
+}
+
+@Composable
+internal fun ProjectFileRows(settings: AppSettings) {
+    if (!DESK) {
+        SwitchRow(stringResource(R.string.settings_open_xml), settings.xmlUpload, enabled = true) { settings.xmlUpload = it }
+        Divider(16.dp)
+    }
+    SwitchRow(stringResource(R.string.settings_keep_media_copies), settings.keepMediaCopies, enabled = true) { settings.keepMediaCopies = it }
+}
+
+@Composable
+internal fun MobileDataRow(settings: AppSettings) {
     if (!DESK) SwitchRow(stringResource(R.string.settings_ask_mobile_data), settings.askMobileData, enabled = true) { settings.askMobileData = it }
 }
 
@@ -438,7 +510,7 @@ private fun PreviewCopiesRow() {
     LaunchedEffect(made) { bytes = withContext(Dispatchers.IO) { VideoProxies.bytes(context) } }
     var ask by remember { mutableStateOf(false) }
     ActionRow(stringResource(R.string.settings_delete_proxies), formatBytes(bytes), chevron = false) { ask = true }
-    if (ask) AlertDialog(
+    if (ask) AppDialog(
         onDismissRequest = { ask = false },
         title = { Text(stringResource(R.string.settings_delete_proxies_title), color = Am.Navy) },
         confirmButton = { DialogPill(stringResource(R.string.delete)) { ask = false; VideoProxies.clear(context) } },
@@ -455,7 +527,7 @@ private fun CaptionModelRow() {
     if (!downloaded) return
     var ask by remember { mutableStateOf(false) }
     ActionRow(stringResource(R.string.remove_caption_model), formatBytes(bytes), chevron = false) { ask = true }
-    if (ask) AlertDialog(
+    if (ask) AppDialog(
         onDismissRequest = { ask = false },
         title = { Text(stringResource(R.string.settings_delete_model_title, stringResource(R.string.caption_model)), color = Am.Navy) },
         text = { Text(stringResource(R.string.settings_delete_model_text), color = Am.Navy) },
@@ -479,9 +551,11 @@ private fun FolderRows(settings: AppSettings, @StringRes title: Int, @StringRes 
 }
 
 @Composable
-private fun ExportFolderRows(settings: AppSettings) {
+internal fun ExportFolderRows(settings: AppSettings) {
     FolderRows(settings, R.string.settings_bundles_folder, R.string.settings_bundles_default, R.string.bundle_folder_lost, settings.bundlesFolder, defaultBundles()) { settings.bundlesFolder = it }
+    Divider(16.dp)
     FolderRows(settings, R.string.settings_video_folder, R.string.settings_folder_default, R.string.export_folder_lost, settings.videoFolder, defaultFolder("Movies")) { settings.videoFolder = it }
+    Divider(16.dp)
     FolderRows(settings, R.string.settings_sound_folder, R.string.settings_folder_default, R.string.export_folder_lost, settings.soundFolder, defaultFolder("Music")) { settings.soundFolder = it }
 }
 
@@ -537,7 +611,7 @@ private fun DownloaderRow() {
     var ask by remember { mutableStateOf(false) }
     val name = stringResource(R.string.downloader_engine_name)
     ActionRow(stringResource(R.string.ai_delete_model, name), if (bytes > 0L) formatBytes(bytes) else "", chevron = false) { ask = true }
-    if (ask) AlertDialog(
+    if (ask) AppDialog(
         onDismissRequest = { ask = false },
         title = { Text(stringResource(R.string.settings_delete_model_title, name), color = Am.Navy) },
         text = { Text(stringResource(R.string.settings_delete_model_text), color = Am.Navy) },
@@ -556,24 +630,29 @@ private fun DownloaderRow() {
 @Composable
 private fun AiModelRows() {
     val context = LocalContext.current
-    fun deletable() = app.absentmotion.ai.AiModel.downloaded(context).filter { it != app.absentmotion.ai.AiModel.Cutout || !app.absentmotion.ai.BestCutout.kept }
+    fun deletable() = app.absentmotion.ai.AiModel.downloaded(context).filter { it != app.absentmotion.ai.AiModel.CutoutSmall && (it != app.absentmotion.ai.AiModel.Cutout || !app.absentmotion.ai.BestCutout.kept) }
     var models by remember { mutableStateOf(deletable()) }
+    var sizes by remember { mutableStateOf(emptyMap<app.absentmotion.ai.AiModel, Long>()) }
     var askFor by remember { mutableStateOf<app.absentmotion.ai.AiModel?>(null) }
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(models) { sizes = withContext(Dispatchers.IO) { models.associateWith { it.onDisk(context) } } }
     for (model in models) {
-        ActionRow(stringResource(R.string.ai_delete_model, stringResource(model.title)), formatBytes(model.onDisk(context)), chevron = false) {
+        ActionRow(stringResource(R.string.ai_delete_model, stringResource(model.title)), sizes[model]?.let(::formatBytes).orEmpty(), chevron = false) {
             askFor = model
         }
     }
     askFor?.let { target ->
-        AlertDialog(
+        AppDialog(
             onDismissRequest = { askFor = null },
             title = { Text(stringResource(R.string.settings_delete_model_title, stringResource(target.title)), color = Am.Navy) },
             text = { Text(stringResource(R.string.settings_delete_model_text), color = Am.Navy) },
             confirmButton = {
                 DialogPill(stringResource(R.string.delete)) {
                     askFor = null
-                    target.delete(context)
-                    models = deletable()
+                    scope.launch {
+                        withContext(Dispatchers.IO) { target.delete(context) }
+                        models = deletable()
+                    }
                 }
             },
             dismissButton = { DialogPill(stringResource(R.string.cancel), primary = false) { askFor = null } },
@@ -602,7 +681,7 @@ private fun CutoutRows() {
     if (bytes > 0L) ActionRow(stringResource(R.string.ai_delete_model, stringResource(model.title)), formatBytes(bytes), chevron = false) {
         ask = true
     }
-    if (ask) AlertDialog(
+    if (ask) AppDialog(
         onDismissRequest = { ask = false },
         title = { Text(stringResource(R.string.settings_delete_model_title, stringResource(model.title)), color = Am.Navy) },
         text = { Text(stringResource(R.string.settings_delete_model_text), color = Am.Navy) },
@@ -644,7 +723,7 @@ internal fun AiGpuRow() {
         state = value to risky
     }
     SwitchRow(stringResource(R.string.settings_ai_gpu), on, enabled = true) { if (it && risky) ask = true else choose(it) }
-    if (ask) AlertDialog(
+    if (ask) AppDialog(
         onDismissRequest = { ask = false },
         title = { Text(stringResource(R.string.settings_ai_gpu), color = Am.Navy) },
         text = { Text(stringResource(R.string.ai_gpu_warning), color = Am.Navy) },
@@ -656,7 +735,8 @@ internal fun AiGpuRow() {
 
 @Composable
 internal fun Divider(inset: androidx.compose.ui.unit.Dp) {
-    Box(Modifier.padding(horizontal = inset).fillMaxWidth().height(1.dp).background(DividerColor))
+    val bubble = LocalSettingsBubble.current
+    Box(Modifier.padding(horizontal = if (bubble) 18.dp else inset).fillMaxWidth().height(1.dp).background(if (bubble) Am.HomeLine.copy(alpha = 0.65f) else DividerColor))
 }
 
 @Composable
@@ -684,26 +764,30 @@ internal fun LinkRow(label: String, value: String? = null, onClick: () -> Unit) 
 
 @Composable
 internal fun ActionRow(label: String, value: String? = null, chevron: Boolean = true, busy: Boolean = false, onClick: () -> Unit) {
+    val bubble = LocalSettingsBubble.current
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 44.dp).deskPress().clickable(onClick = onClick).padding(start = 15.dp, end = if (chevron) 7.dp else 15.dp, top = 4.dp, bottom = 4.dp),
+        Modifier.fillMaxWidth().heightIn(min = if (bubble) 52.dp else 44.dp).deskPress().clickable(onClick = onClick)
+            .padding(start = if (bubble) 18.dp else 15.dp, end = if (chevron) 12.dp else if (bubble) 18.dp else 15.dp, top = if (bubble) 8.dp else 4.dp, bottom = if (bubble) 8.dp else 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(label, Modifier.weight(1f), color = Am.HomeInk, fontSize = if (DESK) 14.sp else 13.sp)
-        if (value != null) Text(value, color = Am.HomeMid, fontSize = if (DESK) 14.sp else 13.sp, maxLines = 1)
+        Text(label, Modifier.weight(1f), color = Am.HomeInk, fontSize = if (bubble || DESK) 15.sp else 13.sp, fontWeight = if (bubble) FontWeight.Medium else FontWeight.Normal)
+        if (value != null) Text(value, color = Am.HomeMid, fontSize = if (bubble || DESK) 14.sp else 13.sp, maxLines = 1)
         if (busy) Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) {
             CircularProgressIndicator(Modifier.size(16.dp), color = Am.HomeMid, strokeWidth = 2.dp)
-        } else if (chevron) Icon(HomeIcons.ChevronRight, null, Modifier.size(24.dp), tint = Am.HomeMid)
+        } else if (chevron) Icon(HomeIcons.ChevronRight, null, Modifier.size(22.dp), tint = Am.HomeMid)
     }
 }
 
 @Composable
 internal fun SwitchRow(label: String, checked: Boolean, enabled: Boolean, onChange: (Boolean) -> Unit) {
+    val bubble = LocalSettingsBubble.current
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 44.dp).alpha(if (enabled) 1f else 0.35f).deskPress()
-            .toggleable(value = checked, enabled = enabled, role = androidx.compose.ui.semantics.Role.Switch, onValueChange = onChange).padding(horizontal = 15.dp, vertical = 4.dp),
+        Modifier.fillMaxWidth().heightIn(min = if (bubble) 52.dp else 44.dp).alpha(if (enabled) 1f else 0.35f).deskPress()
+            .toggleable(value = checked, enabled = enabled, role = androidx.compose.ui.semantics.Role.Switch, onValueChange = onChange)
+            .padding(horizontal = if (bubble) 18.dp else 15.dp, vertical = if (bubble) 8.dp else 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(label, Modifier.weight(1f), color = Am.HomeInk, fontSize = if (DESK) 14.sp else 12.sp, fontWeight = if (DESK) FontWeight.Normal else FontWeight.Bold)
+        Text(label, Modifier.weight(1f), color = Am.HomeInk, fontSize = if (bubble) 15.sp else if (DESK) 14.sp else 12.sp, fontWeight = if (bubble) FontWeight.Medium else if (DESK) FontWeight.Normal else FontWeight.Bold)
         ThinSwitch(checked, Modifier.clearAndSetSemantics {}, enabled = enabled, offTrack = Am.SwitchOff, onTrack = Am.HomeAccent.copy(alpha = 0.5f), onThumb = Am.HomeAccent, onChange = onChange)
     }
 }
@@ -715,9 +799,10 @@ internal fun RefSwitch(checked: Boolean, enabled: Boolean, onChange: (Boolean) -
 @Composable
 private fun DurationRow(settings: AppSettings) {
     var open by remember { mutableStateOf(false) }
+    val bubble = LocalSettingsBubble.current
     val shape = RoundedCornerShape(10.dp)
-    Row(Modifier.fillMaxWidth().heightIn(min = 44.dp).padding(horizontal = 15.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(stringResource(R.string.new_layer_length), Modifier.weight(1f), color = Am.HomeInk, fontSize = if (DESK) 14.sp else 12.sp, fontWeight = if (DESK) FontWeight.Normal else FontWeight.Bold)
+    Row(Modifier.fillMaxWidth().heightIn(min = if (bubble) 52.dp else 44.dp).padding(horizontal = if (bubble) 18.dp else 15.dp, vertical = if (bubble) 8.dp else 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(stringResource(R.string.new_layer_length), Modifier.weight(1f), color = Am.HomeInk, fontSize = if (bubble) 15.sp else if (DESK) 14.sp else 12.sp, fontWeight = if (bubble) FontWeight.Medium else if (DESK) FontWeight.Normal else FontWeight.Bold)
         Box(Modifier.size(90.dp, if (DESK) 34.dp else 37.dp)) {
             Row(
                 Modifier.fillMaxSize().clip(shape).background(Am.Card).deskPress(10.dp).clickable { open = true }.padding(start = 10.dp, end = 4.dp),

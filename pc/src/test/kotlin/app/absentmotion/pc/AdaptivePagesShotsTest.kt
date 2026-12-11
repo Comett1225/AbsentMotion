@@ -329,10 +329,6 @@ class AdaptivePagesShotsTest {
                     "fonts" -> onNodeWithText("All Fonts").assertExists()
                 }
                 shot("editor-$page", w, h)
-                if (page == "captions") {
-                    onNodeWithText("Appearance").performClick()
-                    shot("editor-captions-appearance", w, h)
-                }
                 if (page == "colour") {
                     onNodeWithContentDescription("Color sliders").performClick()
                     shot("editor-colour-sliders", w, h)

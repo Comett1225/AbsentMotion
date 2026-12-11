@@ -50,7 +50,7 @@ private class EffectRulerView(context: Context, private val scope: CoroutineScop
     private val needleWidth = (1.5f * density).toInt().coerceAtLeast(1).toFloat()
     private val inset = 8f * density
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { strokeCap = Paint.Cap.ROUND }
-    private val scroller = OverScroller(context)
+    private val scroller = OverScroller(context).apply { setFriction(android.view.ViewConfiguration.getScrollFriction() * 0.55f) }
     private var fling: Job? = null
     private var tracking = false
     private var position = 0f
@@ -98,7 +98,7 @@ private class EffectRulerView(context: Context, private val scope: CoroutineScop
         }
 
         override fun onFling(e1: MotionEvent?, e2: MotionEvent, vx: Float, vy: Float): Boolean {
-            if (abs(vx) <= 300f) return false
+            if (abs(vx) <= 120f * density) return false
             begin()
             scroller.fling(position.toInt(), 0, -vx.toInt(), 0, Int.MIN_VALUE, Int.MAX_VALUE, 0, 0)
             val job = scope.launch(start = CoroutineStart.LAZY) {

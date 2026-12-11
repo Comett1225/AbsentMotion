@@ -143,7 +143,12 @@ fun Desk.mime(name: String): String? = when (name.substringAfterLast('.', "").lo
 }
 
 class SharedPreferences private constructor(private val file: File) {
-    private val props = Properties().apply { if (file.isFile) runCatching { file.inputStream().use(::load) } }
+    private val backup = File(file.parentFile, file.name + ".bak")
+    private val loaded: Boolean
+    private val props = Properties().apply {
+        val candidate = listOf(file, backup).firstOrNull { it.isFile && it.length() > 0 }
+        loaded = candidate == null || runCatching { candidate.inputStream().use(::load) }.isSuccess
+    }
 
     fun getString(key: String, default: String?): String? = synchronized(props) { props.getProperty(key) ?: default }
     fun getInt(key: String, default: Int): Int = getString(key, null)?.toIntOrNull() ?: default
@@ -169,13 +174,28 @@ class SharedPreferences private constructor(private val file: File) {
         fun remove(key: String) = apply { puts[key] = null }
         fun clear() = apply { clear = true }
         fun commit(): Boolean = synchronized(props) {
+            if (!loaded && file.isFile && file.length() > 0 && puts.isEmpty()) return@synchronized false
             if (clear) props.clear()
             puts.forEach { (k, v) -> if (v == null) props.remove(k) else props.setProperty(k, v) }
             runCatching {
                 file.parentFile.mkdirs()
                 val temp = File(file.parentFile, file.name + ".tmp")
                 temp.outputStream().use { props.store(it, null) }
-                java.nio.file.Files.move(temp.toPath(), file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE)
+                var moved = false
+                for (attempt in 0..2) {
+                    moved = runCatching {
+                        java.nio.file.Files.move(temp.toPath(), file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE)
+                    }.isSuccess
+                    if (moved) break
+                    Thread.sleep(15)
+                }
+                if (!moved) {
+                    moved = runCatching {
+                        java.nio.file.Files.move(temp.toPath(), file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+                    }.isSuccess
+                }
+                if (!moved) file.outputStream().use { props.store(it, null) }
+                runCatching { file.copyTo(backup, overwrite = true) }
             }.isSuccess
         }
         fun apply() { commit() }

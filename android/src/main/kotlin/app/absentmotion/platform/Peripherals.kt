@@ -11,7 +11,7 @@ object Peripherals {
     @Volatile var mouse = false
         private set
 
-    fun landscapeFree(multiWindow: Boolean, tablet: Boolean, keyboard: Boolean, mouse: Boolean): Boolean = true
+    fun landscapeFree(multiWindow: Boolean, tablet: Boolean, allowLandscape: Boolean): Boolean = multiWindow || tablet || allowLandscape
 
     fun refresh(context: Context) {
         val manager = context.getSystemService(InputManager::class.java) ?: return

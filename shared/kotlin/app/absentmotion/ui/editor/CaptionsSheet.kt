@@ -1,5 +1,10 @@
 package app.absentmotion.ui.editor
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import app.absentmotion.ui.adaptive.deskLayout
 import androidx.compose.foundation.border
@@ -29,6 +34,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -48,8 +54,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -59,6 +67,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import app.absentmotion.R
+import app.absentmotion.ai.CAPTION_LANGUAGES
 import app.absentmotion.ai.CaptionModel
 import app.absentmotion.ai.CaptionPosition
 import app.absentmotion.ai.CaptionStyle
@@ -91,7 +100,10 @@ import app.absentmotion.editor.KeypadField
 import app.absentmotion.ui.editor.panels.buttonLabel
 import app.absentmotion.ui.editor.panels.colourText
 import app.absentmotion.ui.theme.Am
+import app.absentmotion.ui.theme.Motion
 import app.absentmotion.ui.theme.Presence
+import app.absentmotion.ui.theme.animatedColor
+import app.absentmotion.ui.theme.withUiFont
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -181,7 +193,8 @@ internal fun CaptionsSheet(state: EditorState, clipId: Long? = null, onClose: ()
     var job by remember { mutableStateOf<Job?>(null) }
     app.absentmotion.ui.theme.ThemeFade.Hold(phase == Phase.Work || phase == Phase.Download)
     var browsing by remember { mutableStateOf(false) }
-    var appearanceOpen by remember { mutableStateOf(false) }
+    var choosingLanguage by remember { mutableStateOf(false) }
+    var advancedOpen by remember { mutableStateOf(false) }
     var phaseStart by remember { mutableLongStateOf(0L) }
     fun update(next: CaptionStyle) { style = next; lastStyle = next }
 
@@ -235,12 +248,14 @@ internal fun CaptionsSheet(state: EditorState, clipId: Long? = null, onClose: ()
         when {
             running != null -> running.cancel()
             browsing -> browsing = false
+            choosingLanguage -> choosingLanguage = false
             else -> onClose()
         }
     }
 
     val working = phase == Phase.Download || phase == Phase.Work
-    val scrimTap by rememberUpdatedState { if (!working && !browsing) dismiss() }
+    val subSheet = browsing || choosingLanguage
+    val scrimTap by rememberUpdatedState { if (!working && !subSheet) dismiss() }
     if (state.sourcePick == null) Dialog(::dismiss, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false, dismissOnClickOutside = false)) {
         val wide = app.absentmotion.ui.adaptive.adaptiveWindowIsWide()
         val content: @Composable () -> Unit = {
@@ -248,14 +263,15 @@ internal fun CaptionsSheet(state: EditorState, clipId: Long? = null, onClose: ()
             Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { scrimTap() } }.windowInsetsPadding(WindowInsets.safeDrawing),
             if (deskLayout) Alignment.Center else Alignment.BottomCenter,
         ) {
-            val sheetMax = captionSheetHeight(maxWidth.value, maxHeight.value, browsing).dp
-            val sheetSize = if (wide) Modifier.fillMaxSize() else if (browsing) Modifier.height(sheetMax) else Modifier.heightIn(max = sheetMax)
+            val sheetMax = captionSheetHeight(maxWidth.value, maxHeight.value, subSheet).dp
+            val sheetSize = if (wide) Modifier.fillMaxSize() else if (subSheet) Modifier.height(sheetMax) else Modifier.heightIn(max = sheetMax)
             Column(
                 Modifier.then(if (wide) Modifier else Modifier.widthIn(max = 560.dp)).fillMaxWidth().then(sheetSize).clip(SheetShape).background(Am.Panel)
                     .pointerInput(Unit) { detectTapGestures { } },
             ) {
                 when {
                     browsing -> FontBrowser(fonts, onSelect = { name -> fonts.remember(name); update(style.copy(font = name)); browsing = false }, onClose = { browsing = false })
+                    choosingLanguage -> LanguageBrowser(style.effectiveLanguage, onSelect = { code -> update(style.copy(language = code, english = code == "en")); choosingLanguage = false }, onClose = { choosingLanguage = false })
                     phase == Phase.Confirm -> ConfirmScreen(
                         highPrecision = style.highPrecision,
                         minHeight = minOf(sheetMax, 300.dp),
@@ -279,9 +295,10 @@ internal fun CaptionsSheet(state: EditorState, clipId: Long? = null, onClose: ()
                         installed = installed,
                         style = style,
                         onStyle = ::update,
-                        appearanceOpen = appearanceOpen,
-                        onAppearance = { appearanceOpen = it },
+                        advancedOpen = advancedOpen,
+                        onAdvanced = { advancedOpen = it },
                         message = message,
+                        onBrowseLanguage = { choosingLanguage = true },
                         onBrowse = { browsing = true },
                         onGenerate = ::generate,
                         onImport = { srt.launch(arrayOf("*/*")) },
@@ -310,9 +327,10 @@ private fun SetupScreen(
     installed: List<Boolean>,
     style: CaptionStyle,
     onStyle: (CaptionStyle) -> Unit,
-    appearanceOpen: Boolean,
-    onAppearance: (Boolean) -> Unit,
+    advancedOpen: Boolean,
+    onAdvanced: (Boolean) -> Unit,
     message: String,
+    onBrowseLanguage: () -> Unit,
     onBrowse: () -> Unit,
     onGenerate: () -> Unit,
     onImport: () -> Unit,
@@ -325,58 +343,70 @@ private fun SetupScreen(
         }
         Column(Modifier.weight(1f, fill = app.absentmotion.ui.adaptive.LocalAdaptiveSpace.current?.wide == true).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
             val sourceContent: @Composable () -> Unit = {
-            Text(stringResource(if (locked) R.string.caption_scope_clip else R.string.caption_intro), Modifier.fillMaxWidth().padding(bottom = 16.dp), color = Am.OnDarkDim, fontSize = 13.sp, lineHeight = 18.sp)
-            GroupTitle(stringResource(R.string.caption_source))
-            val title = if (chosen.isEmpty()) stringResource(R.string.caption_whole_project) else chosen.mapNotNull { id -> sources.firstOrNull { it.id == id } }
-                .joinToString(", ") { layer -> layer.label.ifEmpty { layer.soundUri?.let(state.scene::media)?.title.orEmpty() }.ifEmpty { layer.shownName() } }
-            Line(stringResource(R.string.caption_source)) {
-                Text(title, Modifier.widthIn(max = 220.dp), color = Am.OnDark, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
-            if (!locked) Action(stringResource(R.string.caption_select_source), Modifier.fillMaxWidth().padding(top = 4.dp), onClick = onPick)
-            Spacer(Modifier.height(8.dp))
+                Text(stringResource(if (locked) R.string.caption_scope_clip else R.string.caption_intro), Modifier.fillMaxWidth().padding(bottom = 12.dp), color = Am.OnDarkDim, fontSize = 13.sp, lineHeight = 18.sp)
+                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Am.Field).padding(12.dp)) {
+                    GroupTitle(stringResource(R.string.caption_source))
+                    val title = if (chosen.isEmpty()) stringResource(R.string.caption_whole_project) else chosen.mapNotNull { id -> sources.firstOrNull { it.id == id } }
+                        .joinToString(", ") { layer -> layer.label.ifEmpty { layer.soundUri?.let(state.scene::media)?.title.orEmpty() }.ifEmpty { layer.shownName() } }
+                    Text(title, Modifier.fillMaxWidth().padding(top = 2.dp, bottom = 6.dp), color = Am.OnDark, fontSize = 15.sp, fontWeight = FontWeight.Medium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    if (!locked) Action(stringResource(R.string.caption_select_source), Modifier.fillMaxWidth().padding(top = 4.dp), onClick = onPick)
+                }
+                Spacer(Modifier.height(10.dp))
             }
             val optionsContent: @Composable () -> Unit = {
-            PreviewSample(style, state.engine.fonts)
-            Line(stringResource(R.string.settings_language)) { Choices(listOf(stringResource(R.string.caption_language_auto), stringResource(R.string.caption_language_english)), if (style.english) 1 else 0) { onStyle(style.copy(english = it == 1)) } }
-            Line(stringResource(R.string.caption_words_per_caption)) {
-                Steps(style.maxWords, 1..10, 1, "${style.maxWords}") { onStyle(style.copy(maxWords = it)) }
-            }
-            Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
-                Text(stringResource(R.string.caption_model), color = Am.OnDark, fontSize = 14.sp)
-                Spacer(Modifier.height(8.dp))
-                Row(Modifier.horizontalScroll(rememberScrollState())) {
-                    Choices(listOf(stringResource(R.string.caption_model_standard), stringResource(R.string.caption_model_precision)).mapIndexed { i, text -> if (installed[i]) modelName(text) else text },
-                        if (style.highPrecision) 1 else 0) { onStyle(style.copy(highPrecision = it == 1)) }
+                PreviewSample(style, state.engine.fonts)
+                Spacer(Modifier.height(10.dp))
+                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Am.Field).padding(horizontal = 12.dp, vertical = 4.dp)) {
+                    val langLabel = CAPTION_LANGUAGES.firstOrNull { it.first == style.effectiveLanguage }?.second ?: stringResource(R.string.caption_language_auto)
+                    Line(stringResource(R.string.settings_language), Modifier.clickable { onBrowseLanguage() }) {
+                        Text(if (style.effectiveLanguage == "auto") stringResource(R.string.caption_language_auto) else langLabel, color = Am.Accent, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                        Icon(ChromeIcons.ChevronRight, null, Modifier.padding(start = 4.dp).size(22.dp), tint = Am.OnDarkDim)
+                    }
+                    Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+                        Text(stringResource(R.string.caption_model), color = Am.OnDark, fontSize = 14.sp)
+                        Spacer(Modifier.height(8.dp))
+                        Row(Modifier.horizontalScroll(rememberScrollState())) {
+                            Choices(listOf(stringResource(R.string.caption_model_standard), stringResource(R.string.caption_model_precision)).mapIndexed { i, text -> if (installed[i]) modelName(text) else text },
+                                if (style.highPrecision) 1 else 0) { onStyle(style.copy(highPrecision = it == 1)) }
+                        }
+                    }
                 }
-            }
-            Line(stringResource(R.string.caption_appearance), Modifier.clickable { onAppearance(!appearanceOpen) }) {
-                Icon(if (appearanceOpen) ChromeIcons.ChevronDown else ChromeIcons.ChevronRight, null, Modifier.size(24.dp), tint = Am.OnDark)
-            }
-            if (appearanceOpen) {
-            Line(stringResource(R.string.caption_font), Modifier.clickable { onBrowse() }) {
-                Text(FontName.parse(style.font).label, Modifier.widthIn(max = 220.dp), color = Am.OnDark, fontSize = 14.sp, maxLines = 1,
-                    overflow = TextOverflow.Ellipsis)
-                Icon(ChromeIcons.ChevronRight, null, Modifier.size(24.dp), tint = Am.OnDark)
-            }
-            Line(stringResource(R.string.caption_size)) {
-                Steps(style.sizePercent, 50..200, 10, "${style.sizePercent}%", "%") { onStyle(style.copy(sizePercent = it)) }
-            }
-            CaptionColours(stringResource(R.string.color), style.color, { onStyle(style.copy(color = it)) }) {
-                state.fullColor = FullColor(style.color) { color, _ -> onStyle(style.copy(color = color)) }
-            }
-            Line(stringResource(R.string.caption_position)) {
-                Choices(CaptionPosition.entries.map { stringResource(it.labelRes()) }, style.position.ordinal) { onStyle(style.copy(position = CaptionPosition.entries[it])) }
-            }
-            Line(stringResource(R.string.caption_outline)) { ThinSwitch(style.outline) { onStyle(style.copy(outline = it)) } }
-            if (style.outline) {
-                Line(stringResource(R.string.caption_outline_thickness)) {
-                    Steps(style.outlineThickness, 0..50, 1, "${style.outlineThickness}") { onStyle(style.copy(outlineThickness = it)) }
+                Spacer(Modifier.height(10.dp))
+                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Am.Field).padding(horizontal = 12.dp)) {
+                    Line(stringResource(R.string.caption_advanced), Modifier.clickable { onAdvanced(!advancedOpen) }) {
+                        Icon(if (advancedOpen) ChromeIcons.ChevronDown else ChromeIcons.ChevronRight, null, Modifier.size(22.dp), tint = Am.OnDark)
+                    }
+                    AnimatedVisibility(advancedOpen, enter = expandVertically(androidx.compose.animation.core.tween(220, easing = Motion.EaseOut)) + fadeIn(), exit = shrinkVertically(androidx.compose.animation.core.tween(180)) + fadeOut()) {
+                        Column(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
+                            Line(stringResource(R.string.caption_words_per_caption)) {
+                                Steps(style.maxWords, 1..10, 1, "${style.maxWords}") { onStyle(style.copy(maxWords = it)) }
+                            }
+                            Line(stringResource(R.string.caption_font), Modifier.clickable { onBrowse() }) {
+                                Text(FontName.parse(style.font).label, Modifier.widthIn(max = 200.dp), color = Am.OnDark, fontSize = 14.sp, maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis)
+                                Icon(ChromeIcons.ChevronRight, null, Modifier.size(22.dp), tint = Am.OnDark)
+                            }
+                            Line(stringResource(R.string.caption_size)) {
+                                Steps(style.sizePercent, 50..200, 10, "${style.sizePercent}%", "%") { onStyle(style.copy(sizePercent = it)) }
+                            }
+                            CaptionColours(stringResource(R.string.color), style.color, { onStyle(style.copy(color = it)) }) {
+                                state.fullColor = FullColor(style.color) { color, _ -> onStyle(style.copy(color = color)) }
+                            }
+                            Line(stringResource(R.string.caption_position)) {
+                                Choices(CaptionPosition.entries.map { stringResource(it.labelRes()) }, style.position.ordinal) { onStyle(style.copy(position = CaptionPosition.entries[it])) }
+                            }
+                            Line(stringResource(R.string.caption_outline)) { ThinSwitch(style.outline) { onStyle(style.copy(outline = it)) } }
+                            if (style.outline) {
+                                Line(stringResource(R.string.caption_outline_thickness)) {
+                                    Steps(style.outlineThickness, 0..50, 1, "${style.outlineThickness}") { onStyle(style.copy(outlineThickness = it)) }
+                                }
+                                CaptionColours(stringResource(R.string.caption_outline_color), style.outlineColor, { onStyle(style.copy(outlineColor = it)) }) {
+                                    state.fullColor = FullColor(style.outlineColor) { color, _ -> onStyle(style.copy(outlineColor = color)) }
+                                }
+                            }
+                        }
+                    }
                 }
-                CaptionColours(stringResource(R.string.caption_outline_color), style.outlineColor, { onStyle(style.copy(outlineColor = it)) }) {
-                    state.fullColor = FullColor(style.outlineColor) { color, _ -> onStyle(style.copy(outlineColor = color)) }
-                }
-            }
-            }
             }
             if (app.absentmotion.ui.adaptive.LocalAdaptiveSpace.current?.wide == true) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
@@ -396,6 +426,35 @@ private fun SetupScreen(
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Action(stringResource(R.string.caption_import_srt), Modifier.weight(1f), onClick = onImport)
                 Action(stringResource(R.string.caption_generate), Modifier.weight(1f), primary = true, onClick = onGenerate)
+            }
+        }
+    }
+}
+
+@Composable
+private fun LanguageBrowser(selected: String, onSelect: (String) -> Unit, onClose: () -> Unit) {
+    var query by remember { mutableStateOf("") }
+    val shown = remember(query) {
+        val q = query.trim().lowercase()
+        if (q.isEmpty()) CAPTION_LANGUAGES
+        else CAPTION_LANGUAGES.filter { (code, name) -> code.contains(q) || name.lowercase().contains(q) }
+    }
+    Column(Modifier.fillMaxSize()) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            BarButton(ChromeIcons.Back, stringResource(R.string.topbar_back), Modifier.size(40.dp), onClick = onClose)
+            Text(stringResource(R.string.settings_language), Modifier.weight(1f).padding(start = 6.dp), color = Am.OnDark, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+        }
+        Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp).clip(RoundedCornerShape(10.dp)).background(Am.Field).padding(horizontal = 12.dp, vertical = 10.dp)) {
+            if (query.isEmpty()) Text(stringResource(R.string.caption_language_search), color = Am.OnDarkDim, fontSize = 14.sp)
+            BasicTextField(query, { query = it }, Modifier.fillMaxWidth(), singleLine = true, textStyle = TextStyle(color = Am.OnDark, fontSize = 14.sp).withUiFont(), cursorBrush = SolidColor(Am.Accent))
+        }
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            for ((code, name) in shown) {
+                val active = code == selected
+                Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(if (active) Am.Accent.copy(alpha = 0.18f) else Am.Field).clickable { onSelect(code) }.padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(if (code == "auto") stringResource(R.string.caption_language_auto) else name, Modifier.weight(1f), color = if (active) Am.Accent else Am.OnDark, fontSize = 14.sp, fontWeight = if (active) FontWeight.Bold else FontWeight.Normal)
+                    if (active) Text("✓", color = Am.Accent, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                }
             }
         }
     }
@@ -519,14 +578,16 @@ internal fun Line(label: String, modifier: Modifier = Modifier, control: @Compos
 
 @Composable
 internal fun Choices(options: List<String>, chosen: Int, onChoose: (Int) -> Unit) {
-    Row(Modifier.height(32.dp).background(Am.Field, ChoiceShape).padding(2.dp)) {
+    Row(Modifier.height(32.dp).background(Am.PanelInset, ChoiceShape).padding(2.dp)) {
         options.forEachIndexed { i, label ->
+            val bg = animatedColor(if (i == chosen) Am.Accent else Color.Transparent)
+            val fg = animatedColor(if (i == chosen) Am.OnAccent else Am.OnDark)
             Box(
-                Modifier.fillMaxHeight().clip(ChoiceShape).background(if (i == chosen) Am.Accent else Color.Transparent)
+                Modifier.fillMaxHeight().clip(ChoiceShape).background(bg)
                     .clickable { onChoose(i) }.padding(horizontal = 10.dp),
                 Alignment.Center,
             ) {
-                Text(label, color = if (i == chosen) Am.OnAccent else Am.OnDark, fontSize = 13.sp, maxLines = 1)
+                Text(label, color = fg, fontSize = 13.sp, maxLines = 1)
             }
         }
     }

@@ -22,6 +22,7 @@ data class TourFacts(
     val effects: Int = 0,
     val tune: Int = 0,
     val motions: Int = 0,
+    val shakes: Int = 0,
     val undoMark: Long = 0,
     val exporting: Boolean = false,
     val browsing: Boolean = false,
@@ -49,7 +50,7 @@ data class TourFacts(
     }
 }
 
-enum class TourAction { Pause, Unselect, SamplePicture, SampleText, SampleSound, Move, Scrub, Split, Keyframes, Ease, Effect, Animation, Export }
+enum class TourAction { Pause, Unselect, SamplePicture, SampleText, SampleSound, Move, Scrub, Split, Keyframes, Ease, Effect, Animation, Shake, Rewind, Play, Export }
 
 class TourStep(
     val id: String,
@@ -191,6 +192,40 @@ class Tour(val steps: List<TourStep> = TourSteps.current, startAt: String? = nul
 
 object TourSteps {
     val current: List<TourStep> get() = if (deskLayout) DeskTourSteps.all else all
+
+    fun of(course: String?): List<TourStep> {
+        val base = current
+        fun pick(vararg ids: String) = ids.map { id -> base.first { it.id == id } }
+        val shaking = if (deskLayout) DeskTourSteps.shake else shake
+        return when (course) {
+            Tutorial.KEYFRAMES -> listOf(keyframesWelcome) + pick("picture", "keyframes", "easing") + listOf(play, keyframesFinish)
+            Tutorial.SHAKES -> listOf(shakesWelcome) + pick("picture") + listOf(shaking, play, shakesFinish)
+            else -> base
+        }
+    }
+
+    private val keyframesWelcome = TourStep("keyframes_welcome", R.string.tutorial_kf_welcome_title, R.string.tutorial_kf_welcome_body, 10, centred = true)
+    private val keyframesFinish = TourStep("keyframes_finish", R.string.tutorial_kf_finish_title, R.string.tutorial_kf_finish_body, 8, centred = true, moving = true)
+    private val shakesWelcome = TourStep("shakes_welcome", R.string.tutorial_shakes_welcome_title, R.string.tutorial_shakes_welcome_body, 10, centred = true)
+    private val shakesFinish = TourStep("shakes_finish", R.string.tutorial_shakes_finish_title, R.string.tutorial_shakes_finish_body, 8, centred = true, moving = true)
+
+    private val play = TourStep(
+        "play", R.string.tutorial_play_title, R.string.tutorial_play_body, 10,
+        targets = { _, _ -> listOf("play") },
+        moving = true,
+        done = { _, n -> n.frame >= WATCH_FRAMES || (n.frame > 0 && !n.playing) },
+        doIt = listOf(TourAction.Play),
+        prepare = listOf(TourAction.Rewind),
+    )
+
+    private val shake = TourStep(
+        "shake", R.string.tutorial_shake_title, R.string.tutorial_shake_body, 20,
+        targets = { _, n -> if (n.visualSelected && n.panel == TourFacts.TOOLS) listOf("animate") else if (n.visualSelected) listOf("back") else listOf("clip") },
+        hint = { _, n -> selectHint(n) },
+        done = { s, n -> n.shakes > s.shakes },
+        doIt = listOf(TourAction.Shake),
+        needs = { if (it.visual == 0) listOf(TourAction.SamplePicture) else emptyList() },
+    )
 
     private fun pick(now: TourFacts, adding: List<String>): List<String> = when {
         now.adding -> adding
@@ -425,3 +460,5 @@ object CardPlacement {
         }
     }
 }
+
+private const val WATCH_FRAMES = 60

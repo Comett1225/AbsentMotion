@@ -75,10 +75,11 @@ class DeskUpdateRoundTest {
         assertFalse(log.exists())
     }
 
-    @Test fun aPatchWithoutNotesDoesNotRepeatTheReleaseNotesWithinTheSameLine() {
-        val files = setOf("5.0.0")
-        assertNull(WhatsNewNotes.notesFor("5.0.4", "5.0.3") { it in files })
-        assertEquals("5.0.0", WhatsNewNotes.notesFor("5.0.4", "4.4.1") { it in files })
-        assertEquals("5.0.0", WhatsNewNotes.notesFor("5.0.4", null) { it in files })
+    @Test fun aVersionWithoutNotesUsesNewestInLineOrOlderNotes() {
+        val files = setOf("5.0.0", "5.0.2", "5.0.3")
+        assertEquals("5.0.3", WhatsNewNotes.notesFor("5.0.4", "5.0.3") { it in files })
+        assertEquals("5.0.3", WhatsNewNotes.notesFor("5.1.0", "5.0.3") { it in files })
+        assertEquals("5.0.0", WhatsNewNotes.notesFor("5.0.4", "4.4.1") { it == "5.0.0" })
+        assertEquals("5.0.0", WhatsNewNotes.notesFor("5.0.4", null) { it == "5.0.0" })
     }
 }

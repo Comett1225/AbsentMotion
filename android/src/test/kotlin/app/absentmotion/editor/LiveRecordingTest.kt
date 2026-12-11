@@ -73,6 +73,13 @@ class LiveRecordingTest {
         assertFalse(LiveRecording(onKey, null, true).capture(onKey, removed, 15))
     }
 
+    @Test fun aPropertyWithoutKeyframesGetsNoneWhilePlaying() {
+        val plain = Scene.parse("""<scene width="100" height="100" fps="30" totalTime="1000"><shape id="1" startTime="0" endTime="1000" s=".rect">
+            <transform><scale value="1,1" /></transform></shape></scene>""")
+        val moved = plain.edited(15, "scale") { n, l -> n.withValueAt(l.t, "3,3", l.snap) }
+        assertFalse(LiveRecording(plain, "drag", true).capture(plain, moved, 15))
+    }
+
     private fun circle(normalized: Boolean): Int {
         val recording = LiveRecording(keyed, "point", true) { _, _ -> normalized }
         var scene = keyed

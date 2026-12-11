@@ -14,6 +14,8 @@ val appAbi = providers.gradleProperty("amAbi").getOrElse("arm64-v8a")
 require(appAbi in setOf("arm64-v8a", "x86_64")) { "amAbi must be arm64-v8a or x86_64, not $appAbi" }
 val toolVerificationOff = providers.gradleProperty("toolVerificationOff").orNull == "true"
 val testCopy = providers.gradleProperty("amTest").orNull == "true"
+val testModels = providers.gradleProperty("amTestModels").orNull?.takeIf { testCopy }
+val testModelAssets = layout.buildDirectory.dir("generated/testModels")
 if (toolVerificationOff && gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) || it.contains("bundle", ignoreCase = true) || it == "build" || it == "assemble" }) {
     throw GradleException("toolVerificationOff is for debug builds only: release builds always check tool signatures")
 }
@@ -131,6 +133,7 @@ android {
         named("main") {
             kotlin.directories += "../shared/kotlin"
             res.directories += "../shared/res"
+            if (testModels != null) assets.directories += testModelAssets.get().asFile.path
         }
         named("compat") {
             kotlin.directories += "src/foss/kotlin"
@@ -239,4 +242,12 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     testImplementation("net.sf.kxml:kxml2:2.3.0")
     testImplementation("org.json:json:20260814")
+}
+
+if (testModels != null) {
+    val copyTestModels = tasks.register<Sync>("copyTestModels") {
+        from(testModels) { include("*.param", "*.bin") }
+        into(testModelAssets.map { it.dir("ai-bundled/mobilesam-1") })
+    }
+    tasks.named("preBuild") { dependsOn(copyTestModels) }
 }

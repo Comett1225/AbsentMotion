@@ -90,6 +90,7 @@ internal fun previewDirtyRanges(before: Scene, after: Scene): List<IntRange> {
     while (queue.isNotEmpty()) users[queue.removeFirst()]?.forEach { if (dirty.add(it)) queue.addLast(it) }
     if (dirty.any { id -> listOfNotNull(previous[id], current[id]).any { it.drivesEverything() } }) return whole
     val last = maxOf(before.lastFrame, after.lastFrame)
+    if (last < 0) return emptyList()
     return dirty.flatMap { id ->
         listOfNotNull(previous[id]?.let { before to it }, current[id]?.let { after to it }).map { (scene, layer) ->
             (scene.frameAt(layer.startTime) - 1).coerceIn(0, last)..(scene.frameAt(layer.endTime) + 1).coerceIn(0, last)

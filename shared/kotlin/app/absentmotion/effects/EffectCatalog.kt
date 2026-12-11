@@ -22,11 +22,13 @@ data class EffectCatalog(
     private val shownAddedEffects: Set<String> = emptySet(),
     internal val shownAddedCreators: Set<String> = emptySet(),
 ) {
-    fun find(id: String): EffectDefinition? = definitions.firstOrNull { it.id == id }
+    private val byId by lazy(LazyThreadSafetyMode.PUBLICATION) { definitions.associateBy { it.id } }
+
+    fun find(id: String): EffectDefinition? = byId[id]
 
     fun isNew(effect: EffectDefinition): Boolean = effect.since in newest
 
-    private val tiles: List<EffectDefinition> get() = definitions + definitions.flatMap { it.shortcutTiles() }
+    private val tiles: List<EffectDefinition> by lazy(LazyThreadSafetyMode.PUBLICATION) { definitions + definitions.flatMap { it.shortcutTiles() } }
 
     fun listed(category: String? = null): List<EffectDefinition> = tiles.filter {
         when {
@@ -69,9 +71,10 @@ data class EffectCatalog(
         return byName + rest.filter { matchesSearch(query, it.name, it.description, *it.aliases.toTypedArray()) }.sortedBy { it.name.lowercase() }
     }
 
-    val categories: List<Pair<String, String>> get() =
+    val categories: List<Pair<String, String>> by lazy(LazyThreadSafetyMode.PUBLICATION) {
         (EffectCategories.take(Categories.size) + (if (definitions.any(::isNew)) listOf("new" to "New") else emptyList()) + EffectCategories.drop(Categories.size))
             .map { (k, v) -> k to (categoryNames[k] ?: v) }
+    }
 
     internal fun withAdded(store: AddedEffectStore): EffectCatalog {
         val pictures = mutableMapOf<String, java.io.File>()

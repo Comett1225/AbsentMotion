@@ -77,8 +77,8 @@ internal class PcmDecoder(private val context: Context, private val uri: String)
         Log.w("AMAudio", "the system decoder failed on $uri, FFamp decodes it: $failed")
         runCatching { codec?.release() }
         codec = null
-        found.seek(resumeUs)
         soft = found
+        found.seek(resumeUs)
         return found
     }
 
@@ -141,8 +141,9 @@ internal class PcmDecoder(private val context: Context, private val uri: String)
     private fun readFormat(format: MediaFormat) {
         chunk.rate = format.getInteger(MediaFormat.KEY_SAMPLE_RATE)
         channels = format.getInteger(MediaFormat.KEY_CHANNEL_COUNT).coerceAtLeast(1)
-        float = format.containsKey(MediaFormat.KEY_PCM_ENCODING) &&
-            format.getInteger(MediaFormat.KEY_PCM_ENCODING) == AudioFormat.ENCODING_PCM_FLOAT
+        val encoding = format.intOr(MediaFormat.KEY_PCM_ENCODING, AudioFormat.ENCODING_PCM_16BIT)
+        if (encoding != AudioFormat.ENCODING_PCM_16BIT && encoding != AudioFormat.ENCODING_PCM_FLOAT) throw java.io.IOException("unsupported pcm encoding $encoding")
+        float = encoding == AudioFormat.ENCODING_PCM_FLOAT
         mix = if (channels > 2) downmixGains(channels, format.intOr(MediaFormat.KEY_CHANNEL_MASK, 0)) else null
     }
 

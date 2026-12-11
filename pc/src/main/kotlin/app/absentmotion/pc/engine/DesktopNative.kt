@@ -86,6 +86,7 @@ object DesktopNative {
     external fun dropPicture(handle: Long, uri: String)
     external fun setCameraView(handle: Long, on: Boolean)
     external fun setAccurateBlur(handle: Long, on: Boolean)
+    external fun stopPreview()
     external fun propertyNumbers(handle: Long, layerId: Long, effect: Int, name: String, timeMs: Double): FloatArray?
     external fun layerMatrix(handle: Long, id: Long, timeMs: Double): FloatArray?
     external fun layerBounds(handle: Long, id: Long, timeMs: Double): FloatArray?
@@ -103,6 +104,7 @@ object DesktopNative {
     external fun ffampVideoClose(video: Long)
     external fun ffampVideoRest(video: Long): Int
     external fun ffampFewerFrames(on: Boolean)
+    external fun ffampFullFrames(on: Boolean)
     external fun blipTimes(text: String, speed: Float, pause: Float, every: Int): FloatArray
     external fun pickFiles(owner: Long, mode: Int, multiple: Boolean, title: String, name: String, filters: Array<String>): Array<String>?
     external fun exportFolder(root: String): String?

@@ -6,6 +6,8 @@ import app.absentmotion.model.XmlNode
 import app.absentmotion.model.exifOrientation
 import app.absentmotion.model.fpsText
 import app.absentmotion.model.imageUris
+import app.absentmotion.model.mapMediaUris
+import app.absentmotion.model.replaceMedia
 import app.absentmotion.model.mediaUris
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -43,5 +45,22 @@ class MediaDeclarationTest {
             scene.node.mediaUris(),
         )
         assertEquals(setOf("amproj:used.png", "amproj:img.png"), scene.node.imageUris())
+    }
+
+    @Test fun stabilizerSamplesAreNotMediaAndFollowTheirClip() {
+        val samples = "0,0.000000,0.000000,0.000000 33,0.010000,0.020000,0.000000"
+        val scene = Scene.parse(
+            """<scene width="100" height="100">
+                <media uri="amproj:clip.mp4" filename="clip.mp4" type="video/mp4"/>
+                <shape id="1" fillType="media" fillVideo="amproj:clip.mp4"><effect id="absent.stabilizer"><stabpath uri="amproj:clip.mp4" w="100" h="100" from="0" to="33" src="$samples"/></effect></shape>
+            </scene>""",
+        )
+        assertEquals(setOf("amproj:clip.mp4"), scene.node.mediaUris())
+        val moved = scene.node.mapMediaUris { if (it == "amproj:clip.mp4") "amproj:moved.mp4" else "blocked-$it" }
+        val stab = moved.children.first { it.name == "shape" }.children.first().children.first()
+        assertEquals("amproj:moved.mp4", stab["uri"])
+        assertEquals(samples, stab["src"])
+        val swapped = scene.replaceMedia("amproj:clip.mp4", MediaDeclaration(XmlNode("media", mapOf("uri" to "amproj:other.mp4", "type" to "video/mp4"))), dropMarks = true)
+        assertEquals(null, swapped.node.children.first { it.name == "shape" }.children.first().children.firstOrNull { it.name == "stabpath" })
     }
 }

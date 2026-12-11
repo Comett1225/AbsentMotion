@@ -132,7 +132,7 @@ internal val MatteFollowedEffects = setOf(
     "absent.gridrepeat", "absent.heart", "absent.hexagontilerotate", "absent.hexagontileshift",
     "absent.hexagontiling", "absent.hexprism", "absent.hollowbox", "absent.innerbulge",
     "absent.kaleidoscope", "absent.linearrepeat", "absent.liquidglass", "absent.magnifybackground", "absent.mirror",
-    "absent.movealongpath", "absent.noisedisplace", "absent.octahedron", "absent.offset",
+    "absent.movealongpath", "absent.noisedisplace", "absent.objecttrack", "absent.octahedron", "absent.offset",
     "absent.ominoglass", "absent.oscillate", "absent.parenthelper", "absent.polar", "absent.polardisplacement",
     "absent.pulsesize", "absent.pyramid", "absent.radialrepeat",
     "absent.randomdisplace", "absent.randomjitter", "absent.rasterextrude", "absent.rastertransform", "absent.reorient360", "absent.ring",
@@ -369,7 +369,7 @@ internal fun storedIndex(upright: Int, width: Int, height: Int, turn: Int): Int 
 
 internal object VideoBackground {
     suspend fun run(context: Context, layer: Layer, media: MediaDeclaration, side: Int, keep: List<Tap>, progress: AiProgress): VideoMatte {
-        if (app.absentmotion.platform.PlatformFeatures.desktop) return app.absentmotion.platform.desktopVideoMatte(context, layer, media, side, keep, progress)
+        if (app.absentmotion.platform.PlatformFeatures.desktopAi) return app.absentmotion.platform.desktopVideoMatte(context, layer, media, side, keep, progress)
         val fill = checkNotNull(layer.mediaFill?.takeIf { it.video }) { AppText.get(R.string.ai_select_video_layer) }
         check(media.width > 0 && media.height > 0) { AppText.get(R.string.ai_video_no_size) }
         val seconds = layer.matteSeconds(media)

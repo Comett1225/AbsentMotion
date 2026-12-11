@@ -19,6 +19,7 @@ public class ToolPack {
     static final String KEY_ID = "tools-2026-12";
     static final String PUBLIC_KEY = "MCowBQYDK2VwAyEASw7UWbXUrSPk9uK6fL2A/O+ENZLjbQ+ZRlFf0jXPOz8=";
     static final Pattern WASM = Pattern.compile("[A-Za-z0-9_-][A-Za-z0-9._-]{0,58}\\.wasm");
+    static final Pattern AUDIO = Pattern.compile("[A-Za-z0-9_-][A-Za-z0-9._ -]{0,58}\\.(mp3|wav|ogg|m4a|flac|opus)", Pattern.CASE_INSENSITIVE);
     static final java.util.Set<String> FIXED = java.util.Set.of("tool.json", "main.js", "logo.svg", "README.md", "LICENSE", "LICENSE.txt");
 
     public static void main(String[] a) throws Exception {
@@ -34,7 +35,7 @@ public class ToolPack {
     }
 
     static boolean allowed(String name) {
-        return FIXED.contains(name) || WASM.matcher(name).matches();
+        return FIXED.contains(name) || WASM.matcher(name).matches() || AUDIO.matcher(name).matches();
     }
 
     static void pack(Path folder, Path out) throws Exception {

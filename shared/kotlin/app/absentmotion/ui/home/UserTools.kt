@@ -1,8 +1,21 @@
 package app.absentmotion.ui.home
 
 import androidx.compose.foundation.background
+import app.absentmotion.ui.AppDialog
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.layout.fillMaxSize
+import app.absentmotion.ui.theme.windowFadeIn
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,7 +34,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
@@ -194,8 +206,8 @@ internal fun ToolReviewDialog(review: Review, onDone: (InstalledTool?) -> Unit) 
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf(false) }
     val logo = remember(review) { review.files["logo.svg"]?.decodeToString()?.let(ToolLogo::parse) }
-    AlertDialog(
-        onDismissRequest = { if (!busy) onDone(null) },
+    AppDialog(
+        onDismissRequest = { if (!busy) { review.discard(); onDone(null) } },
         title = { Text(stringResource(if (review.previous != null) R.string.ctool_update_title else R.string.ctool_add_title), color = Am.Navy) },
         text = {
             Column(Modifier.heightIn(max = 460.dp).verticalScroll(rememberScrollState())) {
@@ -224,7 +236,7 @@ internal fun ToolReviewDialog(review: Review, onDone: (InstalledTool?) -> Unit) 
                 }
             }
         },
-        dismissButton = { DialogPill(stringResource(R.string.cancel), primary = false, enabled = !busy) { onDone(null) } },
+        dismissButton = { DialogPill(stringResource(R.string.cancel), primary = false, enabled = !busy) { review.discard(); onDone(null) } },
         containerColor = Am.Card,
     )
 }
@@ -334,7 +346,8 @@ internal fun ToolPage(tool: InstalledTool, onClose: () -> Unit) {
             tool.manifest.settings.forEach { field ->
                 ToolField(field, values[field.id], true) { v ->
                     values[field.id] = v
-                    scope.launch(Dispatchers.IO) { ToolSettings.save(context, tool, values.toMap()) }
+                    val saved = values.toMap()
+                    scope.launch(SettingsWriter) { ToolSettings.save(context, tool, saved) }
                 }
             }
         }
@@ -345,7 +358,7 @@ internal fun ToolPage(tool: InstalledTool, onClose: () -> Unit) {
         }
         Spacer(Modifier.height(24.dp))
     }
-    if (removing) AlertDialog(
+    if (removing) AppDialog(
         onDismissRequest = { removing = false },
         title = { Text(tool.manifest.name, color = Am.Navy) },
         text = { Text(stringResource(R.string.ctool_remove_note), color = Am.Navy) },
@@ -366,14 +379,14 @@ internal fun ToolPage(tool: InstalledTool, onClose: () -> Unit) {
 }
 
 @Composable
-internal fun UserToolOpener(tool: InstalledTool?, project: ToolProject? = null, onAdd: ((List<File>) -> Unit)? = null, onClose: () -> Unit) {
+internal fun UserToolOpener(tool: InstalledTool?, project: ToolProject? = null, onAdd: ((List<File>) -> Unit)? = null, panel: Boolean = false, onClose: () -> Unit) {
     if (tool == null) return
     val context = LocalContext.current
     val status = toolStatus(tool)
     if (status != null) LaunchedEffect(tool) {
         Toast.makeText(context, status, Toast.LENGTH_LONG).show()
         onClose()
-    } else UserToolScreen(tool, project, onAdd, onClose)
+    } else UserToolScreen(tool, project, onAdd, panel, onClose)
 }
 
 private sealed interface RunStep {
@@ -384,7 +397,7 @@ private sealed interface RunStep {
 }
 
 @Composable
-private fun UserToolScreen(tool: InstalledTool, project: ToolProject?, onAdd: ((List<File>) -> Unit)?, onClose: () -> Unit) {
+private fun UserToolScreen(tool: InstalledTool, project: ToolProject?, onAdd: ((List<File>) -> Unit)?, panel: Boolean, onClose: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val values = remember(tool) { mutableStateMapOf<String, Any?>().apply { tool.manifest.inputs.forEach { put(it.id, it.default) } } }
@@ -414,7 +427,10 @@ private fun UserToolScreen(tool: InstalledTool, project: ToolProject?, onAdd: ((
         }
     }
     val back = { if (running) job?.cancel() ?: Unit else onClose() }
-    ToolSheet(tool.manifest.name, back, bottom = {
+    val frame: @Composable (@Composable ColumnScope.() -> Unit, @Composable ColumnScope.() -> Unit) -> Unit = { bottom, content ->
+        if (panel) ToolPanel(tool.manifest.name, back, bottom, content) else ToolSheet(tool.manifest.name, back, bottom = bottom, content = content)
+    }
+    frame({
         val view = LocalView.current
         DisposableEffect(running) {
             view.keepScreenOn = running
@@ -450,7 +466,7 @@ private fun UserToolScreen(tool: InstalledTool, project: ToolProject?, onAdd: ((
             }
         }
     }) {
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(if (panel) 4.dp else 16.dp))
         if (tool.manifest.description.isNotEmpty()) Text(tool.manifest.description, color = Am.HomeDim, fontSize = 15.sp, lineHeight = 20.sp)
         tool.manifest.inputs.forEach { input -> ToolField(input, values[input.id], !running) { v -> values[input.id] = v; if (step !is RunStep.Running) step = RunStep.Ready } }
         val done = step as? RunStep.Done
@@ -465,6 +481,47 @@ private fun UserToolScreen(tool: InstalledTool, project: ToolProject?, onAdd: ((
             }
         }
         Spacer(Modifier.height(24.dp))
+    }
+}
+
+@Composable
+internal fun ToolPanel(title: String, onClose: () -> Unit, bottom: @Composable ColumnScope.() -> Unit, content: @Composable ColumnScope.() -> Unit) {
+    app.absentmotion.platform.BackHandler(true, onClose)
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize().systemBarsPadding().imePadding()) {
+        val wide = maxWidth >= 600.dp && maxHeight >= 420.dp
+        val density = androidx.compose.ui.platform.LocalDensity.current
+        var offset by remember { mutableStateOf(androidx.compose.ui.geometry.Offset.Zero) }
+        val width = if (wide) 380.dp else maxWidth
+        val height = if (wide) minOf(560.dp, maxHeight - 32.dp) else maxHeight * 0.5f
+        val roomX = with(density) { (maxWidth - width - 32.dp).toPx().coerceAtLeast(0f) }
+        val roomY = with(density) { (maxHeight - height - 32.dp).toPx().coerceAtLeast(0f) }
+        val shape = if (wide) RoundedCornerShape(20.dp) else RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)
+        Column(
+            Modifier.align(if (wide) Alignment.TopEnd else Alignment.BottomCenter)
+                .then(if (wide) Modifier.padding(16.dp).offset { androidx.compose.ui.unit.IntOffset(offset.x.roundToInt(), offset.y.roundToInt()) } else Modifier)
+                .width(width).heightIn(max = height)
+                .windowFadeIn()
+                .shadow(18.dp, shape).clip(shape).background(Am.SheetBg)
+                .pointerInput(Unit) {}
+                .semantics { paneTitle = title },
+        ) {
+            Row(
+                Modifier.fillMaxWidth().height(52.dp).then(if (wide) Modifier.pointerInput(roomX, roomY) {
+                    detectDragGestures { change, drag ->
+                        change.consume()
+                        offset = androidx.compose.ui.geometry.Offset((offset.x + drag.x).coerceIn(-roomX, 0f), (offset.y + drag.y).coerceIn(0f, roomY))
+                    }
+                } else Modifier).padding(start = 18.dp, end = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(title, Modifier.weight(1f), color = Am.Navy, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Box(Modifier.size(44.dp).clip(CircleShape).clickable(role = Role.Button, onClick = onClose), Alignment.Center) {
+                    Icon(HomeIcons.Close, stringResource(R.string.action_close), Modifier.size(20.dp), tint = Am.Navy)
+                }
+            }
+            Column(Modifier.weight(1f, fill = false).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), content = content)
+            bottom()
+        }
     }
 }
 
@@ -575,7 +632,7 @@ private fun FileField(value: Pair<*, *>?, enabled: Boolean, onChange: (Any?) -> 
 internal fun ToolVerificationWarning() {
     if (!ToolVerification.off) return
     var shown by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(!ToolWarningSeen.seen) }
-    if (shown) AlertDialog(
+    if (shown) AppDialog(
         onDismissRequest = { ToolWarningSeen.seen = true; shown = false },
         title = { Text(stringResource(R.string.ctool_verification_off_title), color = Danger) },
         text = { Text(stringResource(R.string.ctool_verification_off), color = Am.Navy) },
@@ -607,3 +664,5 @@ fun ToolHost() {
     LaunchedEffect(haptics) { ToolEffects.haptics.collect { haptics.performHapticFeedback(it) } }
     ToolVerificationWarning()
 }
+
+private val SettingsWriter = Dispatchers.IO.limitedParallelism(1)

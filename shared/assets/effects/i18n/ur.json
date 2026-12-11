@@ -638,14 +638,64 @@
    "description": "لیئر کو ایسے باکس پر لپیٹتا ہے جس کی چوڑائی، اونچائی اور گہرائی آپ منتخب کرتے ہیں۔",
    "name": "باکس",
    "params": {
+    "alElev": {
+     "label": "بلندی"
+    },
+    "alLight": {
+     "label": "ڈائریکشن"
+    },
+    "alZ": {
+     "label": "پوزیشن Z"
+    },
+    "alight": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
+    "ambient": {
+     "label": "ایمبیئنٹ"
+    },
     "depth": {
      "label": "گہرائی"
+    },
+    "faceStyle": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
+    "glossiness": {
+     "label": "چمک کی تیزی"
     },
     "height": {
      "label": "اونچائی"
     },
     "light": {
      "label": "روشنی کا زاویہ"
+    },
+    "lightColor": {
+     "label": "روشنی کا رنگ"
+    },
+    "lightHeight": {
+     "label": "روشنی کی اونچائی"
+    },
+    "lightStyle": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
+    "lighting": {
+     "label": "لائٹنگ",
+     "options": [
+      "کلاسک",
+      "نرم",
+      "براہِ راست"
+     ]
     },
     "perspective": {
      "label": "پرسپیکٹیو"
@@ -674,28 +724,21 @@
     "smoothing": {
      "label": "اسموتھنگ"
     },
-    "width": {
-     "label": "چوڑائی"
-    },
-    "lighting": {
-     "label": "لائٹنگ",
+    "texAnchor": {
+     "label": "ٹیکسچر اینکر",
      "options": [
-      "کلاسک",
-      "نرم",
-      "براہِ راست"
+      "مرکز",
+      "کونا"
      ]
     },
-    "ambient": {
-     "label": "ایمبیئنٹ"
+    "texAngle": {
+     "label": "ٹیکسچر اینگل"
     },
-    "lightHeight": {
-     "label": "روشنی کی اونچائی"
+    "texCrop": {
+     "label": "ٹیکسچر کروپ"
     },
-    "lightColor": {
-     "label": "روشنی کا رنگ"
-    },
-    "glossiness": {
-     "label": "چمک کی تیزی"
+    "texMirror": {
+     "label": "مرر"
     },
     "texMode": {
      "label": "ٹیکسچر",
@@ -705,60 +748,17 @@
       "اسٹریچ"
      ]
     },
+    "texOffset": {
+     "label": "ٹیکسچر آفسیٹ"
+    },
     "texRepeatX": {
      "label": "ریپیٹ X"
     },
     "texRepeatY": {
      "label": "ریپیٹ Y"
     },
-    "texMirror": {
-     "label": "مرر"
-    },
-    "texAngle": {
-     "label": "ٹیکسچر اینگل"
-    },
-    "texOffset": {
-     "label": "ٹیکسچر آفسیٹ"
-    },
-    "texCrop": {
-     "label": "ٹیکسچر کروپ"
-    },
-    "texAnchor": {
-     "label": "ٹیکسچر اینکر",
-     "options": [
-      "مرکز",
-      "کونا"
-     ]
-    },
-    "alight": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
-    },
-    "alZ": {
-     "label": "پوزیشن Z"
-    },
-    "alLight": {
-     "label": "ڈائریکشن"
-    },
-    "alElev": {
-     "label": "بلندی"
-    },
-    "faceStyle": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
-    },
-    "lightStyle": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
+    "width": {
+     "label": "چوڑائی"
     }
    }
   },
@@ -814,6 +814,58 @@
     }
    }
   },
+  "brokenglass": {
+   "description": "تصویر کو اس شیشے کی طرح توڑتا ہے جسے ٹکر کے مقام پر مارا گیا ہو: وہاں سے دراڑیں پھیلتی ہیں، پھر ٹکڑے الگ ہو کر بکھر جاتے ہیں، 3D میں گھومتے اور گرتے ہوئے۔ سالم شیشے سے اڑتے ٹکڑوں تک جانے کے لیے پیش رفت کو 0 سے 100% تک اینیمیٹ کریں۔ محفوظ کیے گئے پروجیکٹ کلاسک انداز برقرار رکھتے ہیں۔",
+   "name": "ٹوٹا ہوا شیشہ",
+   "params": {
+    "crackBright": {
+     "label": "دراڑ کی چمک"
+    },
+    "crackWidth": {
+     "label": "دراڑ کی چوڑائی"
+    },
+    "cracks": {
+     "label": "دراڑ کی لکیریں"
+    },
+    "debris": {
+     "label": "ٹکڑے"
+    },
+    "edges": {
+     "label": "کنارے کی ہائی لائٹ"
+    },
+    "force": {
+     "label": "قوت"
+    },
+    "gravity": {
+     "label": "گریویٹی"
+    },
+    "impact": {
+     "label": "ٹکر کا مقام"
+    },
+    "pieces": {
+     "label": "ٹکڑے"
+    },
+    "progress": {
+     "label": "پروگریس"
+    },
+    "seed": {
+     "label": "سیڈ"
+    },
+    "spin": {
+     "label": "اسپن"
+    },
+    "style": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "بکھرنا"
+     ]
+    },
+    "tilt": {
+     "label": "3D جھکاؤ"
+    }
+   }
+  },
   "bulge": {
    "description": "ریڈیس کے دائرے کے اندر، جو لیئر کے سائز کا حصہ ہے، لیئر کو لینس کی طرح باہر ابھارتا ہے (مثبت اسٹرینتھ) یا سینٹر کی طرف اندر کھینچتا ہے (منفی)۔ پیمائش کی بنیاد «اسکرین» پر ریڈیس اسکرین کا حصہ ہوتا ہے۔ فال آف «ہموار» پر لینس لیئر کے باقی حصے میں زیادہ نرمی سے گھل جاتا ہے۔",
    "name": "پنچ/بلج",
@@ -824,6 +876,13 @@
     "center": {
      "label": "سینٹر"
     },
+    "curve": {
+     "label": "فال آف",
+     "options": [
+      "کلاسک",
+      "ہموار"
+     ]
+    },
     "radius": {
      "label": "ریڈیس"
     },
@@ -832,13 +891,6 @@
      "options": [
       "لیئر",
       "اسکرین"
-     ]
-    },
-    "curve": {
-     "label": "فال آف",
-     "options": [
-      "کلاسک",
-      "ہموار"
      ]
     }
    }
@@ -881,6 +933,9 @@
     },
     "height": {
      "label": "اونچائی"
+    },
+    "legacy": {
+     "label": "پرانے محددات"
     },
     "lightColor": {
      "label": "لائٹ کلر"
@@ -950,11 +1005,11 @@
    "description": "رنگوں کو چند درجوں میں ہموار کرتا ہے اور جہاں تصویر اچانک بدلتی ہے وہاں آؤٹ لائن بناتا ہے۔ شدت طے کرتی ہے کہ کتنے کناروں پر آؤٹ لائن بنے۔",
    "name": "کارٹون",
    "params": {
-    "strength": {
-     "label": "شدت"
-    },
     "color": {
      "label": "آؤٹ لائن کا رنگ"
+    },
+    "strength": {
+     "label": "شدت"
     }
    }
   },
@@ -962,26 +1017,26 @@
    "description": "تصویر کو اس کے سرخ، سبز اور نیلے چینلز سے دوبارہ بناتا ہے: ہر چینل اپنا رنگ شامل کرتا ہے، پھر گاما ہر چینل کو موڑتا ہے اور آفسیٹ سب کو اوپر یا نیچے کرتا ہے۔",
    "name": "چینل مکسر",
    "params": {
-    "red": {
-     "label": "سرخ"
-    },
-    "green": {
-     "label": "سبز"
-    },
     "blue": {
      "label": "نیلا"
-    },
-    "gammaRed": {
-     "label": "سرخ گاما"
-    },
-    "gammaGreen": {
-     "label": "سبز گاما"
     },
     "gammaBlue": {
      "label": "نیلا گاما"
     },
+    "gammaGreen": {
+     "label": "سبز گاما"
+    },
+    "gammaRed": {
+     "label": "سرخ گاما"
+    },
+    "green": {
+     "label": "سبز"
+    },
     "offset": {
      "label": "آفسیٹ"
+    },
+    "red": {
+     "label": "سرخ"
     }
    }
   },
@@ -1100,11 +1155,11 @@
     "angle": {
      "label": "اینگل"
     },
-    "color": {
-     "label": "رنگ"
-    },
     "cells": {
      "label": "تعداد"
+    },
+    "color": {
+     "label": "رنگ"
     },
     "offset": {
      "label": "آفسیٹ"
@@ -1133,14 +1188,14 @@
     "key": {
      "label": "کی رنگ"
     },
-    "softness": {
-     "label": "نرمی"
-    },
-    "tolerance": {
-     "label": "ٹالرینس"
-    },
     "luma": {
      "label": "لوما وزن"
+    },
+    "neutralLuma": {
+     "label": "نیوٹرل لومیننس"
+    },
+    "softness": {
+     "label": "نرمی"
     },
     "style": {
      "label": "اسٹائل",
@@ -1149,8 +1204,8 @@
       "اسٹینڈرڈ"
      ]
     },
-    "neutralLuma": {
-     "label": "نیوٹرل لومیننس"
+    "tolerance": {
+     "label": "ٹالرینس"
     }
    }
   },
@@ -1199,15 +1254,15 @@
     "radius": {
      "label": "رداس"
     },
-    "strength": {
-     "label": "شدت"
-    },
     "reach": {
      "label": "پیمائش کی بنیاد",
      "options": [
       "لیئر",
       "اسکرین"
      ]
+    },
+    "strength": {
+     "label": "شدت"
     },
     "style": {
      "label": "اسٹائل",
@@ -1231,8 +1286,14 @@
     "contrast": {
      "label": "کنٹراسٹ"
     },
+    "gain": {
+     "label": "شدت"
+    },
     "intensity": {
      "label": "شدت"
+    },
+    "legacy": {
+     "label": "پرانے محددات"
     },
     "octaves": {
      "label": "اوکٹیوز"
@@ -1258,6 +1319,13 @@
    "description": "لیئر کو میگزین پرنٹ کی طرح دوبارہ بناتا ہے: چار گھومتی اسکرینوں پر سیان، میجنٹا، پیلا اور سیاہ ڈاٹس۔",
    "name": "‏CMYK ہاف ٹون ڈاٹس",
    "params": {
+    "alight": {
+     "label": "ترتیب",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
     "amount": {
      "label": "مقدار"
     },
@@ -1278,13 +1346,6 @@
      "options": [
       "کلاسک",
       "سخت"
-     ]
-    },
-    "alight": {
-     "label": "ترتیب",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
      ]
     }
    }
@@ -1320,11 +1381,11 @@
     "midtones": {
      "label": "مڈ ٹونز"
     },
-    "shadows": {
-     "label": "شیڈوز"
-    },
     "preserve": {
      "label": "چمک برقرار رکھیں"
+    },
+    "shadows": {
+     "label": "شیڈوز"
     },
     "style": {
      "label": "اسٹائل",
@@ -1429,15 +1490,15 @@
     "fill": {
      "label": "فل"
     },
+    "offset": {
+     "label": "آفسیٹ"
+    },
     "spread": {
      "label": "پھیلاؤ",
      "options": [
       "بلر",
       "فاصلہ"
      ]
-    },
-    "offset": {
-     "label": "آفسیٹ"
     }
    }
   },
@@ -1460,11 +1521,11 @@
     "fill": {
      "label": "فل"
     },
+    "offset": {
+     "label": "آفسیٹ"
+    },
     "phase": {
      "label": "فیز"
-    },
-    "width": {
-     "label": "چوڑائی"
     },
     "spread": {
      "label": "پھیلاؤ",
@@ -1473,8 +1534,8 @@
       "فاصلہ"
      ]
     },
-    "offset": {
-     "label": "آفسیٹ"
+    "width": {
+     "label": "چوڑائی"
     }
    }
   },
@@ -1482,6 +1543,13 @@
    "description": "اسٹیک شدہ کاغذی اسٹرپس بناتا ہے جن کی اونچائی لیئر کی چمک یا اوپیسٹی کے مطابق ہوتی ہے، جیسے پہاڑی سلسلے کا منظر۔",
    "name": "کنٹور اسٹرپس",
    "params": {
+    "alight": {
+     "label": "ترتیب",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
     "angle": {
      "label": "زاویہ"
     },
@@ -1522,9 +1590,6 @@
     "phase": {
      "label": "فیز"
     },
-    "thickness": {
-     "label": "موٹائی"
-    },
     "style": {
      "label": "اسٹائل",
      "options": [
@@ -1532,12 +1597,8 @@
       "تہہ دار"
      ]
     },
-    "alight": {
-     "label": "ترتیب",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
+    "thickness": {
+     "label": "موٹائی"
     }
    }
   },
@@ -1603,8 +1664,47 @@
    "description": "لیئر کو تین بارز پر رکھتا ہے جو درمیان میں ایک دوسرے کو کراس کرتے ہیں۔",
    "name": "تھری ایکسس کراس",
    "params": {
+    "alElev": {
+     "label": "بلندی"
+    },
+    "alLight": {
+     "label": "ڈائریکشن"
+    },
+    "alZ": {
+     "label": "پوزیشن Z"
+    },
+    "alight": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
+    "ambient": {
+     "label": "ایمبیئنٹ"
+    },
+    "glossiness": {
+     "label": "چمک کی تیزی"
+    },
+    "keep": {
+     "label": "لیئر رکھیں"
+    },
     "light": {
      "label": "لائٹ اینگل"
+    },
+    "lightColor": {
+     "label": "روشنی کا رنگ"
+    },
+    "lightHeight": {
+     "label": "روشنی کی اونچائی"
+    },
+    "lighting": {
+     "label": "لائٹنگ",
+     "options": [
+      "کلاسک",
+      "نرم",
+      "براہِ راست"
+     ]
     },
     "perspective": {
      "label": "پرسپیکٹو"
@@ -1636,31 +1736,28 @@
     "smoothing": {
      "label": "اسموتھنگ"
     },
-    "thickness": {
-     "label": "موٹائی"
-    },
-    "keep": {
-     "label": "لیئر رکھیں"
-    },
-    "lighting": {
-     "label": "لائٹنگ",
+    "style": {
+     "label": "اسٹائل",
      "options": [
       "کلاسک",
-      "نرم",
-      "براہِ راست"
+      "اسٹینڈرڈ"
      ]
     },
-    "ambient": {
-     "label": "ایمبیئنٹ"
+    "texAnchor": {
+     "label": "ٹیکسچر اینکر",
+     "options": [
+      "مرکز",
+      "کونا"
+     ]
     },
-    "lightHeight": {
-     "label": "روشنی کی اونچائی"
+    "texAngle": {
+     "label": "ٹیکسچر اینگل"
     },
-    "lightColor": {
-     "label": "روشنی کا رنگ"
+    "texCrop": {
+     "label": "ٹیکسچر کروپ"
     },
-    "glossiness": {
-     "label": "چمک کی تیزی"
+    "texMirror": {
+     "label": "مرر"
     },
     "texMode": {
      "label": "ٹیکسچر",
@@ -1670,37 +1767,46 @@
       "اسٹریچ"
      ]
     },
+    "texOffset": {
+     "label": "ٹیکسچر آفسیٹ"
+    },
     "texRepeatX": {
      "label": "ریپیٹ X"
     },
     "texRepeatY": {
      "label": "ریپیٹ Y"
     },
-    "texMirror": {
-     "label": "مرر"
+    "thickness": {
+     "label": "موٹائی"
+    }
+   }
+  },
+  "cube": {
+   "description": "لیئر کو ایک ڈبے کے ہر رخ پر لپیٹتا ہے جسے آپ 3D میں گھما سکتے ہیں، روشنی اور گہرائی کے ساتھ۔",
+   "name": "کیوب",
+   "params": {
+    "alDepth": {
+     "label": "گہرائی"
     },
-    "texAngle": {
-     "label": "ٹیکسچر اینگل"
+    "alElev": {
+     "label": "بلندی"
     },
-    "texOffset": {
-     "label": "ٹیکسچر آفسیٹ"
+    "alHeight": {
+     "label": "اونچائی"
     },
-    "texCrop": {
-     "label": "ٹیکسچر کروپ"
+    "alLight": {
+     "label": "ڈائریکشن"
     },
-    "texAnchor": {
-     "label": "ٹیکسچر اینکر",
+    "alShading": {
+     "label": "شیڈنگ",
      "options": [
-      "مرکز",
-      "کونا"
+      "چپٹا",
+      "پوائنٹ لائٹ",
+      "ڈائریکشنل لائٹ"
      ]
     },
-    "style": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
+    "alZ": {
+     "label": "پوزیشن Z"
     },
     "alight": {
      "label": "اسٹائل",
@@ -1709,26 +1815,40 @@
       "اسٹینڈرڈ"
      ]
     },
-    "alZ": {
-     "label": "پوزیشن Z"
+    "ambient": {
+     "label": "ایمبیئنٹ"
     },
-    "alLight": {
-     "label": "ڈائریکشن"
-    },
-    "alElev": {
-     "label": "بلندی"
-    }
-   }
-  },
-  "cube": {
-   "description": "لیئر کو گول کناروں اور لائٹنگ والے گھومتے کیوب کے ہر چہرے پر لپیٹتا ہے۔",
-   "name": "کیوب",
-   "params": {
     "edge": {
-     "label": "سائز"
+     "label": "چوڑائی"
+    },
+    "glossiness": {
+     "label": "چمک"
     },
     "light": {
      "label": "لائٹ اینگل"
+    },
+    "lightColor": {
+     "label": "رنگ"
+    },
+    "lightHeight": {
+     "label": "روشنی کی اونچائی"
+    },
+    "lighting": {
+     "label": "لائٹنگ",
+     "options": [
+      "کلاسک",
+      "نرم",
+      "براہِ راست"
+     ]
+    },
+    "orientA": {
+     "label": "اورینٹیشن α"
+    },
+    "orientB": {
+     "label": "اورینٹیشن β"
+    },
+    "orientG": {
+     "label": "اورینٹیشن γ"
     },
     "perspective": {
      "label": "پرسپیکٹو"
@@ -1749,7 +1869,7 @@
      "label": "اسکیل"
     },
     "shading": {
-     "label": "شیڈنگ"
+     "label": "روشنی کی شدت"
     },
     "shine": {
      "label": "شائن"
@@ -1757,25 +1877,28 @@
     "smoothing": {
      "label": "سموتھنگ"
     },
-    "lighting": {
-     "label": "لائٹنگ",
+    "style": {
+     "label": "اسٹائل",
      "options": [
       "کلاسک",
-      "نرم",
-      "براہِ راست"
+      "اسٹینڈرڈ"
      ]
     },
-    "ambient": {
-     "label": "ایمبیئنٹ"
+    "texAnchor": {
+     "label": "ٹیکسچر اینکر",
+     "options": [
+      "مرکز",
+      "کونا"
+     ]
     },
-    "lightHeight": {
-     "label": "روشنی کی اونچائی"
+    "texAngle": {
+     "label": "ٹیکسچر اینگل"
     },
-    "lightColor": {
-     "label": "روشنی کا رنگ"
+    "texCrop": {
+     "label": "کراپ"
     },
-    "glossiness": {
-     "label": "چمک کی تیزی"
+    "texMirror": {
+     "label": "مرر"
     },
     "texMode": {
      "label": "ٹیکسچر",
@@ -1785,62 +1908,14 @@
       "اسٹریچ"
      ]
     },
+    "texOffset": {
+     "label": "ٹیکسچر آفسیٹ"
+    },
     "texRepeatX": {
      "label": "ریپیٹ X"
     },
     "texRepeatY": {
      "label": "ریپیٹ Y"
-    },
-    "texMirror": {
-     "label": "مرر"
-    },
-    "texAngle": {
-     "label": "ٹیکسچر اینگل"
-    },
-    "texOffset": {
-     "label": "ٹیکسچر آفسیٹ"
-    },
-    "texCrop": {
-     "label": "ٹیکسچر کروپ"
-    },
-    "texAnchor": {
-     "label": "ٹیکسچر اینکر",
-     "options": [
-      "مرکز",
-      "کونا"
-     ]
-    },
-    "style": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
-    },
-    "alight": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
-    },
-    "alZ": {
-     "label": "پوزیشن Z"
-    },
-    "alLight": {
-     "label": "ڈائریکشن"
-    },
-    "alElev": {
-     "label": "بلندی"
-    },
-    "alHeight": {
-     "label": "اونچائی"
-    },
-    "alDepth": {
-     "label": "گہرائی"
-    },
-    "alShading": {
-     "label": "شیڈنگ"
     }
    }
   },
@@ -1862,6 +1937,13 @@
       "نیچے"
      ]
     },
+    "edgeStyle": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
     "offset": {
      "label": "آفسیٹ"
     },
@@ -1870,13 +1952,6 @@
     },
     "stretch": {
      "label": "اسٹریچ"
-    },
-    "edgeStyle": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
     }
    }
   },
@@ -1884,11 +1959,47 @@
    "description": "لیئر کو سلنڈر کے گرد اور اس کے گول سروں پر لپیٹتا ہے۔",
    "name": "سلنڈر",
    "params": {
+    "alElev": {
+     "label": "بلندی"
+    },
+    "alLight": {
+     "label": "ڈائریکشن"
+    },
+    "alZ": {
+     "label": "پوزیشن Z"
+    },
+    "alight": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
+    "ambient": {
+     "label": "ایمبیئنٹ"
+    },
+    "glossiness": {
+     "label": "چمک کی تیزی"
+    },
     "height": {
      "label": "ہائٹ"
     },
     "light": {
      "label": "لائٹ اینگل"
+    },
+    "lightColor": {
+     "label": "روشنی کا رنگ"
+    },
+    "lightHeight": {
+     "label": "روشنی کی اونچائی"
+    },
+    "lighting": {
+     "label": "لائٹنگ",
+     "options": [
+      "کلاسک",
+      "نرم",
+      "براہِ راست"
+     ]
     },
     "perspective": {
      "label": "پرسپیکٹو"
@@ -1920,25 +2031,21 @@
     "smoothing": {
      "label": "سموتھنگ"
     },
-    "lighting": {
-     "label": "لائٹنگ",
+    "texAnchor": {
+     "label": "ٹیکسچر اینکر",
      "options": [
-      "کلاسک",
-      "نرم",
-      "براہِ راست"
+      "مرکز",
+      "کونا"
      ]
     },
-    "ambient": {
-     "label": "ایمبیئنٹ"
+    "texAngle": {
+     "label": "ٹیکسچر اینگل"
     },
-    "lightHeight": {
-     "label": "روشنی کی اونچائی"
+    "texCrop": {
+     "label": "ٹیکسچر کروپ"
     },
-    "lightColor": {
-     "label": "روشنی کا رنگ"
-    },
-    "glossiness": {
-     "label": "چمک کی تیزی"
+    "texMirror": {
+     "label": "مرر"
     },
     "texMode": {
      "label": "ٹیکسچر",
@@ -1948,46 +2055,14 @@
       "اسٹریچ"
      ]
     },
+    "texOffset": {
+     "label": "ٹیکسچر آفسیٹ"
+    },
     "texRepeatX": {
      "label": "ریپیٹ X"
     },
     "texRepeatY": {
      "label": "ریپیٹ Y"
-    },
-    "texMirror": {
-     "label": "مرر"
-    },
-    "texAngle": {
-     "label": "ٹیکسچر اینگل"
-    },
-    "texOffset": {
-     "label": "ٹیکسچر آفسیٹ"
-    },
-    "texCrop": {
-     "label": "ٹیکسچر کروپ"
-    },
-    "texAnchor": {
-     "label": "ٹیکسچر اینکر",
-     "options": [
-      "مرکز",
-      "کونا"
-     ]
-    },
-    "alight": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
-    },
-    "alZ": {
-     "label": "پوزیشن Z"
-    },
-    "alLight": {
-     "label": "ڈائریکشن"
-    },
-    "alElev": {
-     "label": "بلندی"
     }
    }
   },
@@ -2007,15 +2082,15 @@
     "color": {
      "label": "رنگ"
     },
-    "threshold": {
-     "label": "تھریش ہولڈ"
-    },
     "style": {
      "label": "اسٹائل",
      "options": [
       "کلاسک",
       "اسٹینڈرڈ"
      ]
+    },
+    "threshold": {
+     "label": "تھریش ہولڈ"
     }
    }
   },
@@ -2053,6 +2128,9 @@
     "blur": {
      "label": "ریڈیس"
     },
+    "exposure": {
+     "label": "ایکسپوژر"
+    },
     "falloff": {
      "label": "فال آف"
     },
@@ -2064,6 +2142,9 @@
     },
     "intensity": {
      "label": "شدت"
+    },
+    "knee": {
+     "label": "تھریشولڈ کی نرمی"
     },
     "limit": {
      "label": "تھریشولڈ"
@@ -2086,6 +2167,16 @@
     "softness": {
      "label": "تھریشولڈ کی نرمی"
     },
+    "style": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
     "tint": {
      "label": "ٹنٹ رنگ"
     },
@@ -2094,22 +2185,6 @@
     },
     "vibrance": {
      "label": "وائبرنس"
-    },
-    "exposure": {
-     "label": "ایکسپوژر"
-    },
-    "threshold": {
-     "label": "تھریشولڈ"
-    },
-    "knee": {
-     "label": "تھریشولڈ کی نرمی"
-    },
-    "style": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
     }
    }
   },
@@ -2141,11 +2216,11 @@
    "description": "لیئر کے وہ حصے چھپا دیتا ہے جو پیچھے کی لیئرز جیسے دکھتے ہیں، تاکہ صرف مختلف حصہ باقی رہے۔ تھریشولڈ طے کرتا ہے کہ کسی جگہ کو باقی رہنے کے لیے کتنا مختلف ہونا چاہیے اور فیدر کنارے کو نرم کرتا ہے۔",
    "name": "فرق میٹ",
    "params": {
-    "threshold": {
-     "label": "تھریشولڈ"
-    },
     "feather": {
      "label": "فیدر"
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
     }
    }
   },
@@ -2197,6 +2272,13 @@
     "offset": {
      "label": "آفسیٹ"
     },
+    "style": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
     "xchannel": {
      "label": "X",
      "options": [
@@ -2213,13 +2295,6 @@
       "G",
       "B",
       "لومیننس"
-     ]
-    },
-    "style": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
      ]
     }
    }
@@ -2263,6 +2338,9 @@
     "density": {
      "label": "ڈینسٹی"
     },
+    "dotRadius": {
+     "label": "ریڈیس"
+    },
     "feather": {
      "label": "فیدر"
     },
@@ -2275,17 +2353,14 @@
     "phase": {
      "label": "فیز"
     },
-    "dotRadius": {
-     "label": "ریڈیس"
-    },
-    "zoom": {
-     "label": "اسکیل"
-    },
     "seed": {
      "label": "سیڈ"
     },
     "slack": {
      "label": "سلیک"
+    },
+    "zoom": {
+     "label": "اسکیل"
     }
    }
   },
@@ -2321,14 +2396,14 @@
     "opacity": {
      "label": "اوپیسٹی"
     },
+    "spread": {
+     "label": "پھیلاؤ"
+    },
     "x": {
      "label": "آفسیٹ X"
     },
     "y": {
      "label": "آفسیٹ Y"
-    },
-    "spread": {
-     "label": "پھیلاؤ"
     }
    }
   },
@@ -2357,15 +2432,15 @@
     "alpha": {
      "label": "الفا"
     },
+    "count": {
+     "label": "تعداد"
+    },
     "mode": {
      "label": "کمپوزٹ",
      "options": [
       "اوپر",
       "پیچھے"
      ]
-    },
-    "count": {
-     "label": "تعداد"
     },
     "seconds": {
      "label": "سیکنڈ"
@@ -2386,6 +2461,12 @@
    "description": "جہاں تصویر بدلتی ہے وہاں روشن لکیریں، باقی جگہ گہری۔ سیاہی سفید پر گہری لکیریں بناتی ہے؛ رنگ کناروں پر تصویر کے اپنے رنگ رکھتا ہے۔",
    "name": "فائنڈ ایجز",
    "params": {
+    "invert": {
+     "label": "انورٹ"
+    },
+    "spacing": {
+     "label": "اسموتھنگ"
+    },
     "strength": {
      "label": "شدت"
     },
@@ -2397,14 +2478,8 @@
       "رنگ"
      ]
     },
-    "spacing": {
-     "label": "اسموتھنگ"
-    },
     "threshold": {
      "label": "تھریشولڈ"
-    },
-    "invert": {
-     "label": "انورٹ"
     }
    }
   },
@@ -2430,29 +2505,23 @@
     "gamma": {
      "label": "گاما"
     },
+    "hardEdges": {
+     "label": "ہارڈ ایج مکس"
+    },
     "invert": {
      "label": "اِنورٹ"
-    },
-    "own": {
-     "label": "تصویر کا رنگ"
-    },
-    "spread": {
-     "label": "پھیلاؤ"
-    },
-    "threshold": {
-     "label": "تھریشولڈ"
-    },
-    "tint": {
-     "label": "ٹنٹ"
-    },
-    "tintColor": {
-     "label": "ٹنٹ رنگ"
     },
     "mask": {
      "label": "لیئر پر ماسک"
     },
+    "own": {
+     "label": "تصویر کا رنگ"
+    },
     "smoothing": {
      "label": "اسموتھنگ"
+    },
+    "spread": {
+     "label": "پھیلاؤ"
     },
     "strength": {
      "label": "شدت"
@@ -2464,8 +2533,14 @@
       "اسٹینڈرڈ"
      ]
     },
-    "hardEdges": {
-     "label": "ہارڈ ایج مکس"
+    "threshold": {
+     "label": "تھریشولڈ"
+    },
+    "tint": {
+     "label": "ٹنٹ"
+    },
+    "tintColor": {
+     "label": "ٹنٹ رنگ"
     }
    }
   },
@@ -2484,6 +2559,13 @@
     },
     "contourAngle": {
      "label": "کونٹور اینگل"
+    },
+    "contourStyle": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "باریک لکیریں"
+     ]
     },
     "contours": {
      "label": "کونٹور رینڈر کریں"
@@ -2535,13 +2617,6 @@
     },
     "thickness": {
      "label": "موٹائی"
-    },
-    "contourStyle": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "باریک لکیریں"
-     ]
     }
    }
   },
@@ -2549,11 +2624,47 @@
    "description": "لیئر کو ایک کرے کے گرد لپیٹتا ہے جسے آپ سکیوز اور فلیٹن کر سکتے ہیں۔",
    "name": "ایلیپسائیڈ",
    "params": {
+    "alElev": {
+     "label": "بلندی"
+    },
+    "alLight": {
+     "label": "ڈائریکشن"
+    },
+    "alZ": {
+     "label": "پوزیشن Z"
+    },
+    "alight": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
+    "ambient": {
+     "label": "ایمبیئنٹ"
+    },
     "flattenRatio": {
      "label": "فلیٹن"
     },
+    "glossiness": {
+     "label": "چمک کی تیزی"
+    },
     "light": {
      "label": "لائٹ اینگل"
+    },
+    "lightColor": {
+     "label": "روشنی کا رنگ"
+    },
+    "lightHeight": {
+     "label": "روشنی کی اونچائی"
+    },
+    "lighting": {
+     "label": "لائٹنگ",
+     "options": [
+      "کلاسک",
+      "نرم",
+      "براہِ راست"
+     ]
     },
     "perspective": {
      "label": "پرسپیکٹو"
@@ -2585,25 +2696,21 @@
     "squeezeRatio": {
      "label": "سکیوز"
     },
-    "lighting": {
-     "label": "لائٹنگ",
+    "texAnchor": {
+     "label": "ٹیکسچر اینکر",
      "options": [
-      "کلاسک",
-      "نرم",
-      "براہِ راست"
+      "مرکز",
+      "کونا"
      ]
     },
-    "ambient": {
-     "label": "ایمبیئنٹ"
+    "texAngle": {
+     "label": "ٹیکسچر اینگل"
     },
-    "lightHeight": {
-     "label": "روشنی کی اونچائی"
+    "texCrop": {
+     "label": "ٹیکسچر کروپ"
     },
-    "lightColor": {
-     "label": "روشنی کا رنگ"
-    },
-    "glossiness": {
-     "label": "چمک کی تیزی"
+    "texMirror": {
+     "label": "مرر"
     },
     "texMode": {
      "label": "ٹیکسچر",
@@ -2613,46 +2720,14 @@
       "اسٹریچ"
      ]
     },
+    "texOffset": {
+     "label": "ٹیکسچر آفسیٹ"
+    },
     "texRepeatX": {
      "label": "ریپیٹ X"
     },
     "texRepeatY": {
      "label": "ریپیٹ Y"
-    },
-    "texMirror": {
-     "label": "مرر"
-    },
-    "texAngle": {
-     "label": "ٹیکسچر اینگل"
-    },
-    "texOffset": {
-     "label": "ٹیکسچر آفسیٹ"
-    },
-    "texCrop": {
-     "label": "ٹیکسچر کروپ"
-    },
-    "texAnchor": {
-     "label": "ٹیکسچر اینکر",
-     "options": [
-      "مرکز",
-      "کونا"
-     ]
-    },
-    "alight": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
-    },
-    "alZ": {
-     "label": "پوزیشن Z"
-    },
-    "alLight": {
-     "label": "ڈائریکشن"
-    },
-    "alElev": {
-     "label": "بلندی"
     }
    }
   },
@@ -2796,8 +2871,8 @@
    "description": "لیئر کے الفا کناروں کو نرم کرتا ہے اور انہیں آؤٹ لائن سے آہستہ آہستہ فیڈ کرتا ہے۔ تکرار کی تعداد زیادہ ہو تو فیڈ زیادہ ہموار اور گہرا ہوتا ہے۔ کلاسک اسٹائل میں: 'اندر کی طرف' موجودہ آؤٹ لائن میں فیڈ ہوتا ہے؛ 'الفا بلر' نرم کنارے کو اس سے باہر بھی پھیلا دیتا ہے۔",
    "name": "فیدر",
    "params": {
-    "strength": {
-     "label": "شدت"
+    "iter": {
+     "label": "تکرار کی تعداد"
     },
     "mode": {
      "label": "کنارے",
@@ -2806,8 +2881,8 @@
       "الفا بلر"
      ]
     },
-    "iter": {
-     "label": "تکرار کی تعداد"
+    "strength": {
+     "label": "شدت"
     },
     "style": {
      "label": "اسٹائل",
@@ -2937,6 +3012,12 @@
    "description": "لیئر کو 3D میں کارڈ کی طرح پلٹاتا ہے، جس کا پچھلا حصہ شفاف، تصویر یا رنگ ہو سکتا ہے۔",
    "name": "لیئر فلپ",
    "params": {
+    "alZ": {
+     "label": "پوزیشن Z"
+    },
+    "ambient": {
+     "label": "ایمبیئنٹ"
+    },
     "axis": {
      "label": "اکسس"
     },
@@ -2951,11 +3032,37 @@
     "backColor": {
      "label": "پچھلے حصے کا رنگ"
     },
+    "depthTravel": {
+     "label": "ڈیپتھ ٹریول"
+    },
+    "glossiness": {
+     "label": "چمک کی تیزی"
+    },
     "light": {
      "label": "لائٹ اینگل"
     },
+    "lightColor": {
+     "label": "روشنی کا رنگ"
+    },
+    "lightHeight": {
+     "label": "روشنی کی اونچائی"
+    },
+    "lighting": {
+     "label": "لائٹنگ",
+     "options": [
+      "کلاسک",
+      "نرم",
+      "براہِ راست"
+     ]
+    },
     "perspective": {
      "label": "پرسپیکٹیو"
+    },
+    "pivot": {
+     "label": "پیوٹ"
+    },
+    "pivotDepth": {
+     "label": "پیوٹ کی گہرائی"
     },
     "position": {
      "label": "پوزیشن"
@@ -2978,31 +3085,28 @@
     "shine": {
      "label": "چمک"
     },
-    "lighting": {
-     "label": "لائٹنگ",
+    "style": {
+     "label": "اسٹائل",
      "options": [
       "کلاسک",
-      "نرم",
-      "براہِ راست"
+      "اسٹینڈرڈ"
      ]
     },
-    "ambient": {
-     "label": "ایمبیئنٹ"
+    "texAnchor": {
+     "label": "ٹیکسچر اینکر",
+     "options": [
+      "مرکز",
+      "کونا"
+     ]
     },
-    "lightHeight": {
-     "label": "روشنی کی اونچائی"
+    "texAngle": {
+     "label": "ٹیکسچر اینگل"
     },
-    "lightColor": {
-     "label": "روشنی کا رنگ"
+    "texCrop": {
+     "label": "ٹیکسچر کروپ"
     },
-    "glossiness": {
-     "label": "چمک کی تیزی"
-    },
-    "pivot": {
-     "label": "پیوٹ"
-    },
-    "pivotDepth": {
-     "label": "پیوٹ کی گہرائی"
+    "texMirror": {
+     "label": "مرر"
     },
     "texMode": {
      "label": "ٹیکسچر",
@@ -3012,43 +3116,14 @@
       "اسٹریچ"
      ]
     },
+    "texOffset": {
+     "label": "ٹیکسچر آفسیٹ"
+    },
     "texRepeatX": {
      "label": "ریپیٹ X"
     },
     "texRepeatY": {
      "label": "ریپیٹ Y"
-    },
-    "texMirror": {
-     "label": "مرر"
-    },
-    "texAngle": {
-     "label": "ٹیکسچر اینگل"
-    },
-    "texOffset": {
-     "label": "ٹیکسچر آفسیٹ"
-    },
-    "texCrop": {
-     "label": "ٹیکسچر کروپ"
-    },
-    "texAnchor": {
-     "label": "ٹیکسچر اینکر",
-     "options": [
-      "مرکز",
-      "کونا"
-     ]
-    },
-    "style": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
-    },
-    "alZ": {
-     "label": "پوزیشن Z"
-    },
-    "depthTravel": {
-     "label": "ڈیپتھ ٹریول"
     }
    }
   },
@@ -3100,6 +3175,13 @@
     "corner": {
      "label": "کونے کے آفسیٹس"
     },
+    "falloff": {
+     "label": "فال آف",
+     "options": [
+      "فاصلہ",
+      "ہموار"
+     ]
+    },
     "opacity": {
      "label": "اوپیسٹی"
     },
@@ -3117,13 +3199,6 @@
     },
     "softness": {
      "label": "نرمی"
-    },
-    "falloff": {
-     "label": "فال آف",
-     "options": [
-      "فاصلہ",
-      "ہموار"
-     ]
     },
     "style": {
      "label": "اسٹائل",
@@ -3205,6 +3280,13 @@
     "scale": {
      "label": "اسکیل"
     },
+    "screenSize": {
+     "label": "سائز کی بنیاد",
+     "options": [
+      "لیئر",
+      "اسکرین"
+     ]
+    },
     "screenSpace": {
      "label": "اسکرین اسپیس"
     },
@@ -3213,13 +3295,6 @@
     },
     "strength": {
      "label": "طاقت"
-    },
-    "screenSize": {
-     "label": "سائز کی بنیاد",
-     "options": [
-      "لیئر",
-      "اسکرین"
-     ]
     }
    }
   },
@@ -3290,6 +3365,13 @@
     "feather": {
      "label": "فیدر"
     },
+    "style": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
     "threshold1": {
      "label": "رینج 1"
     },
@@ -3298,13 +3380,6 @@
     },
     "threshold3": {
      "label": "رینج 3"
-    },
-    "style": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
     }
    }
   },
@@ -3498,15 +3573,15 @@
     "scaleBrightness": {
      "label": "اسکیل برائٹنس"
     },
+    "squeeze": {
+     "label": "اسکیوز"
+    },
     "style": {
      "label": "اسٹائل",
      "options": [
       "گریڈینٹ",
       "اسپیکٹرم"
      ]
-    },
-    "squeeze": {
-     "label": "اسکیوز"
     },
     "useStopAlpha": {
      "label": "اسٹاپ الفا استعمال کریں"
@@ -3543,6 +3618,13 @@
     "color2": {
      "label": "رنگ 2"
     },
+    "look": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
     "offset": {
      "label": "آفسیٹ"
     },
@@ -3566,13 +3648,6 @@
      "options": [
       "باکس",
       "اوول"
-     ]
-    },
-    "look": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
      ]
     }
    }
@@ -3604,17 +3679,14 @@
     "punch": {
      "label": "پنچ آؤٹ"
     },
-    "stretch": {
-     "label": "اسٹریچ"
-    },
-    "width": {
-     "label": "چوڑائی"
+    "smoothing": {
+     "label": "ہمواری"
     },
     "spacing": {
      "label": "اسپیسنگ"
     },
-    "smoothing": {
-     "label": "ہمواری"
+    "stretch": {
+     "label": "اسٹریچ"
     },
     "style": {
      "label": "اسٹائل",
@@ -3622,6 +3694,9 @@
       "کلاسک",
       "اسٹینڈرڈ"
      ]
+    },
+    "width": {
+     "label": "چوڑائی"
     }
    }
   },
@@ -3629,6 +3704,13 @@
    "description": "لیئر کی متعدد کاپیاں گرڈ میں ترتیب دے کر متحرک طور پر بناتا ہے۔",
    "name": "گرڈ ریپیٹ",
    "params": {
+    "alight": {
+     "label": "ترتیب",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
     "copyDelay": {
      "label": "ہر کاپی کی تاخیر"
     },
@@ -3701,13 +3783,6 @@
       "کلاسک",
       "اسٹینڈرڈ"
      ]
-    },
-    "alight": {
-     "label": "ترتیب",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
     }
    }
   },
@@ -3727,6 +3802,9 @@
     "grain": {
      "label": "دانہ"
     },
+    "legacy": {
+     "label": "پرانے محددات"
+    },
     "scale": {
      "label": "گندگی کا سائز"
     },
@@ -3735,6 +3813,60 @@
     },
     "strength": {
      "label": "شدت"
+    },
+    "t1active": {
+     "label": "ٹیکسچر"
+    },
+    "t1alpha": {
+     "label": "اوپیسٹی"
+    },
+    "t1angle": {
+     "label": "ٹیکسچر اینگل"
+    },
+    "t1blendMode": {
+     "label": "بلینڈنگ موڈ"
+    },
+    "t1burn": {
+     "label": "جلے کنارے"
+    },
+    "t1color": {
+     "label": "ساخت کا رنگ"
+    },
+    "t1grain": {
+     "label": "دانہ"
+    },
+    "t1region": {
+     "label": "کنارے"
+    },
+    "t1scale": {
+     "label": "ساخت کا پیمانہ"
+    },
+    "t2active": {
+     "label": "ٹیکسچر"
+    },
+    "t2alpha": {
+     "label": "اوپیسٹی"
+    },
+    "t2angle": {
+     "label": "ٹیکسچر اینگل"
+    },
+    "t2blendMode": {
+     "label": "بلینڈنگ موڈ"
+    },
+    "t2burn": {
+     "label": "جلے کنارے"
+    },
+    "t2color": {
+     "label": "ساخت کا رنگ"
+    },
+    "t2grain": {
+     "label": "دانہ"
+    },
+    "t2region": {
+     "label": "کنارے"
+    },
+    "t2scale": {
+     "label": "ساخت کا پیمانہ"
     },
     "tint": {
      "label": "ٹنٹ"
@@ -3802,6 +3934,13 @@
     "color2": {
      "label": "رنگ 2"
     },
+    "edgeStyle": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
     "phase": {
      "label": "فیز"
     },
@@ -3814,13 +3953,6 @@
       "کلاسک",
       "اسٹینڈرڈ"
      ]
-    },
-    "edgeStyle": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
     }
    }
   },
@@ -3828,14 +3960,50 @@
    "description": "لیئر کو پھولے ہوئے دل کی شکل میں کاٹتا ہے۔",
    "name": "دل",
    "params": {
+    "alElev": {
+     "label": "بلندی"
+    },
+    "alLight": {
+     "label": "ڈائریکشن"
+    },
+    "alZ": {
+     "label": "پوزیشن Z"
+    },
+    "alight": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
+    "ambient": {
+     "label": "ایمبیئنٹ"
+    },
     "depth": {
      "label": "گہرائی"
+    },
+    "glossiness": {
+     "label": "چمک کی تیزی"
     },
     "heartSize": {
      "label": "سائز"
     },
     "light": {
      "label": "روشنی کا زاویہ"
+    },
+    "lightColor": {
+     "label": "روشنی کا رنگ"
+    },
+    "lightHeight": {
+     "label": "روشنی کی اونچائی"
+    },
+    "lighting": {
+     "label": "لائٹنگ",
+     "options": [
+      "کلاسک",
+      "نرم",
+      "براہِ راست"
+     ]
     },
     "perspective": {
      "label": "پرسپیکٹیو"
@@ -3864,25 +4032,28 @@
     "smoothing": {
      "label": "اسموتھنگ"
     },
-    "lighting": {
-     "label": "لائٹنگ",
+    "style": {
+     "label": "اسٹائل",
      "options": [
       "کلاسک",
-      "نرم",
-      "براہِ راست"
+      "اسٹینڈرڈ"
      ]
     },
-    "ambient": {
-     "label": "ایمبیئنٹ"
+    "texAnchor": {
+     "label": "ٹیکسچر اینکر",
+     "options": [
+      "مرکز",
+      "کونا"
+     ]
     },
-    "lightHeight": {
-     "label": "روشنی کی اونچائی"
+    "texAngle": {
+     "label": "ٹیکسچر اینگل"
     },
-    "lightColor": {
-     "label": "روشنی کا رنگ"
+    "texCrop": {
+     "label": "ٹیکسچر کروپ"
     },
-    "glossiness": {
-     "label": "چمک کی تیزی"
+    "texMirror": {
+     "label": "مرر"
     },
     "texMode": {
      "label": "ٹیکسچر",
@@ -3892,53 +4063,14 @@
       "اسٹریچ"
      ]
     },
+    "texOffset": {
+     "label": "ٹیکسچر آفسیٹ"
+    },
     "texRepeatX": {
      "label": "ریپیٹ X"
     },
     "texRepeatY": {
      "label": "ریپیٹ Y"
-    },
-    "texMirror": {
-     "label": "مرر"
-    },
-    "texAngle": {
-     "label": "ٹیکسچر اینگل"
-    },
-    "texOffset": {
-     "label": "ٹیکسچر آفسیٹ"
-    },
-    "texCrop": {
-     "label": "ٹیکسچر کروپ"
-    },
-    "texAnchor": {
-     "label": "ٹیکسچر اینکر",
-     "options": [
-      "مرکز",
-      "کونا"
-     ]
-    },
-    "style": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
-    },
-    "alight": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
-    },
-    "alZ": {
-     "label": "پوزیشن Z"
-    },
-    "alLight": {
-     "label": "ڈائریکشن"
-    },
-    "alElev": {
-     "label": "بلندی"
     }
    }
   },
@@ -3949,8 +4081,18 @@
     "angle": {
      "label": "زاویہ"
     },
+    "cellSize": {
+     "label": "سیل سائز"
+    },
     "count": {
      "label": "تعداد"
+    },
+    "edgeStyle": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
     },
     "offset": {
      "label": "آفسیٹ"
@@ -3964,12 +4106,11 @@
     "seed": {
      "label": "سیڈ"
     },
-    "edgeStyle": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
+    "twirl": {
+     "label": "گھماؤ"
+    },
+    "warpAngle": {
+     "label": "وارپ اینگل"
     }
    }
   },
@@ -4004,12 +4145,25 @@
     "crop": {
      "label": "کروپ"
     },
+    "edgeStyle": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
+    "feather": {
+     "label": "فیدر"
+    },
     "fit": {
      "label": "تصویر",
      "options": [
       "پورا سائز",
       "ہر ٹائل میں"
      ]
+    },
+    "lineWidth": {
+     "label": "لائن چوڑائی"
     },
     "mask": {
      "label": "لیئر پر ماسک"
@@ -4028,19 +4182,6 @@
     },
     "stretch": {
      "label": "اسٹریچ"
-    },
-    "lineWidth": {
-     "label": "لائن چوڑائی"
-    },
-    "feather": {
-     "label": "فیدر"
-    },
-    "edgeStyle": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
     }
    }
   },
@@ -4048,6 +4189,14 @@
    "description": "لیئر کو ایک سے تین رنگوں سے بھرے ہیکساگونوں کے جال سے ڈھانپتا ہے، نرم کناروں اور درمیان میں گیپ کے ساتھ۔",
    "name": "ہیکساگون اری",
    "params": {
+    "alight": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ",
+      "تصویر"
+     ]
+    },
     "angle": {
      "label": "اینگل"
     },
@@ -4102,14 +4251,6 @@
     },
     "stretch": {
      "label": "اسٹریچ"
-    },
-    "alight": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ",
-      "تصویر"
-     ]
     }
    }
   },
@@ -4117,11 +4258,47 @@
    "description": "لیئر کو ہیکساگونل پرزم کے آگے اور پیچھے رکھتا ہے۔",
    "name": "ہیکساگونل پرزم",
    "params": {
+    "alElev": {
+     "label": "بلندی"
+    },
+    "alLight": {
+     "label": "ڈائریکشن"
+    },
+    "alZ": {
+     "label": "پوزیشن Z"
+    },
+    "alight": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
+    "ambient": {
+     "label": "ایمبیئنٹ"
+    },
     "depth": {
      "label": "ڈیپتھ"
     },
+    "glossiness": {
+     "label": "چمک کی تیزی"
+    },
     "light": {
      "label": "لائٹ اینگل"
+    },
+    "lightColor": {
+     "label": "روشنی کا رنگ"
+    },
+    "lightHeight": {
+     "label": "روشنی کی اونچائی"
+    },
+    "lighting": {
+     "label": "لائٹنگ",
+     "options": [
+      "کلاسک",
+      "نرم",
+      "براہِ راست"
+     ]
     },
     "perspective": {
      "label": "پرسپیکٹیو"
@@ -4153,25 +4330,21 @@
     "smoothing": {
      "label": "اسموتھنگ"
     },
-    "lighting": {
-     "label": "لائٹنگ",
+    "texAnchor": {
+     "label": "ٹیکسچر اینکر",
      "options": [
-      "کلاسک",
-      "نرم",
-      "براہِ راست"
+      "مرکز",
+      "کونا"
      ]
     },
-    "ambient": {
-     "label": "ایمبیئنٹ"
+    "texAngle": {
+     "label": "ٹیکسچر اینگل"
     },
-    "lightHeight": {
-     "label": "روشنی کی اونچائی"
+    "texCrop": {
+     "label": "ٹیکسچر کروپ"
     },
-    "lightColor": {
-     "label": "روشنی کا رنگ"
-    },
-    "glossiness": {
-     "label": "چمک کی تیزی"
+    "texMirror": {
+     "label": "مرر"
     },
     "texMode": {
      "label": "ٹیکسچر",
@@ -4181,46 +4354,14 @@
       "اسٹریچ"
      ]
     },
+    "texOffset": {
+     "label": "ٹیکسچر آفسیٹ"
+    },
     "texRepeatX": {
      "label": "ریپیٹ X"
     },
     "texRepeatY": {
      "label": "ریپیٹ Y"
-    },
-    "texMirror": {
-     "label": "مرر"
-    },
-    "texAngle": {
-     "label": "ٹیکسچر اینگل"
-    },
-    "texOffset": {
-     "label": "ٹیکسچر آفسیٹ"
-    },
-    "texCrop": {
-     "label": "ٹیکسچر کروپ"
-    },
-    "texAnchor": {
-     "label": "ٹیکسچر اینکر",
-     "options": [
-      "مرکز",
-      "کونا"
-     ]
-    },
-    "alight": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
-    },
-    "alZ": {
-     "label": "پوزیشن Z"
-    },
-    "alLight": {
-     "label": "ڈائریکشن"
-    },
-    "alElev": {
-     "label": "بلندی"
     }
    }
   },
@@ -4250,8 +4391,30 @@
    "description": "ایک باکس جس کا اوپر اور نیچے کھلا ہو: لیئر باہر کو ڈھانپتی ہے اور اندرونی حصہ اندرونی رنگ لے لیتا ہے۔",
    "name": "ہولو باکس",
    "params": {
+    "alElev": {
+     "label": "بلندی"
+    },
+    "alLight": {
+     "label": "ڈائریکشن"
+    },
+    "alZ": {
+     "label": "پوزیشن Z"
+    },
+    "alight": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
+    "ambient": {
+     "label": "ایمبیئنٹ"
+    },
     "depth": {
      "label": "گہرائی"
+    },
+    "glossiness": {
+     "label": "چمک کی تیزی"
     },
     "height": {
      "label": "اونچائی"
@@ -4261,6 +4424,20 @@
     },
     "light": {
      "label": "لائٹ اینگل"
+    },
+    "lightColor": {
+     "label": "روشنی کا رنگ"
+    },
+    "lightHeight": {
+     "label": "روشنی کی اونچائی"
+    },
+    "lighting": {
+     "label": "لائٹنگ",
+     "options": [
+      "کلاسک",
+      "نرم",
+      "براہِ راست"
+     ]
     },
     "perspective": {
      "label": "پرسپیکٹیو"
@@ -4289,31 +4466,28 @@
     "smoothing": {
      "label": "اسموتھنگ"
     },
-    "thickness": {
-     "label": "موٹائی"
-    },
-    "width": {
-     "label": "چوڑائی"
-    },
-    "lighting": {
-     "label": "لائٹنگ",
+    "style": {
+     "label": "اسٹائل",
      "options": [
       "کلاسک",
-      "نرم",
-      "براہِ راست"
+      "اسٹینڈرڈ"
      ]
     },
-    "ambient": {
-     "label": "ایمبیئنٹ"
+    "texAnchor": {
+     "label": "ٹیکسچر اینکر",
+     "options": [
+      "مرکز",
+      "کونا"
+     ]
     },
-    "lightHeight": {
-     "label": "روشنی کی اونچائی"
+    "texAngle": {
+     "label": "ٹیکسچر اینگل"
     },
-    "lightColor": {
-     "label": "روشنی کا رنگ"
+    "texCrop": {
+     "label": "ٹیکسچر کروپ"
     },
-    "glossiness": {
-     "label": "چمک کی تیزی"
+    "texMirror": {
+     "label": "مرر"
     },
     "texMode": {
      "label": "ٹیکسچر",
@@ -4323,53 +4497,20 @@
       "اسٹریچ"
      ]
     },
+    "texOffset": {
+     "label": "ٹیکسچر آفسیٹ"
+    },
     "texRepeatX": {
      "label": "ریپیٹ X"
     },
     "texRepeatY": {
      "label": "ریپیٹ Y"
     },
-    "texMirror": {
-     "label": "مرر"
+    "thickness": {
+     "label": "موٹائی"
     },
-    "texAngle": {
-     "label": "ٹیکسچر اینگل"
-    },
-    "texOffset": {
-     "label": "ٹیکسچر آفسیٹ"
-    },
-    "texCrop": {
-     "label": "ٹیکسچر کروپ"
-    },
-    "texAnchor": {
-     "label": "ٹیکسچر اینکر",
-     "options": [
-      "مرکز",
-      "کونا"
-     ]
-    },
-    "style": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
-    },
-    "alight": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
-    },
-    "alZ": {
-     "label": "پوزیشن Z"
-    },
-    "alLight": {
-     "label": "ڈائریکشن"
-    },
-    "alElev": {
-     "label": "بلندی"
+    "width": {
+     "label": "چوڑائی"
     }
    }
   },
@@ -4536,20 +4677,20 @@
    "description": "مرکز کے گرد ریڈیس والے دائرے کے اندر لیئر کو باہر کی طرف ابھارتا ہے یا اندر کی طرف دباتا ہے، جبکہ لیئر کے کنارے اپنی جگہ پر رہتے ہیں۔ فیدر طے کرتا ہے کہ کناروں سے کتنا اندر لیئر حرکت شروع کرے؛ گاسیئن درمیان کو یکساں بڑا رکھتا ہے اور فال آف کو چھوٹا کرتا ہے۔",
    "name": "اندرونی پنچ/بلج",
    "params": {
-    "strength": {
-     "label": "طاقت"
-    },
     "center": {
      "label": "مرکز"
-    },
-    "radius": {
-     "label": "ریڈیس"
     },
     "feather": {
      "label": "فیدر"
     },
     "gaussian": {
      "label": "گاسیئن"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "strength": {
+     "label": "طاقت"
     },
     "style": {
      "label": "اسٹائل",
@@ -4564,15 +4705,6 @@
    "description": "لیئر کے غیر شفاف حصوں کے اندرونی کناروں پر گلو شامل کرتا ہے۔",
    "name": "اندرونی گلو",
    "params": {
-    "blur": {
-     "label": "سائز"
-    },
-    "color": {
-     "label": "رنگ"
-    },
-    "intensity": {
-     "label": "شدت"
-    },
     "blend": {
      "label": "بلینڈ",
      "options": [
@@ -4580,8 +4712,11 @@
       "نارمل"
      ]
     },
-    "opacity": {
-     "label": "اوپیسٹی"
+    "blur": {
+     "label": "سائز"
+    },
+    "color": {
+     "label": "رنگ"
     },
     "corners": {
      "label": "کونے",
@@ -4589,6 +4724,12 @@
       "گول",
       "چوکور"
      ]
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "opacity": {
+     "label": "اوپیسٹی"
     },
     "style": {
      "label": "اسٹائل",
@@ -4606,17 +4747,17 @@
     "amount": {
      "label": "مقدار"
     },
+    "blue": {
+     "label": "نیلا"
+    },
+    "green": {
+     "label": "سبز"
+    },
     "invert_alpha": {
      "label": "الفا انورٹ"
     },
     "red": {
      "label": "سرخ"
-    },
-    "green": {
-     "label": "سبز"
-    },
-    "blue": {
-     "label": "نیلا"
     }
    }
   },
@@ -4678,18 +4819,18 @@
       "گھڑی کی مخالف سمت"
      ]
     },
-    "mirror": {
-     "label": "مرر"
-    },
-    "segments": {
-     "label": "سیگمنٹس"
-    },
     "edgeStyle": {
      "label": "اسٹائل",
      "options": [
       "کلاسک",
       "اسٹینڈرڈ"
      ]
+    },
+    "mirror": {
+     "label": "مرر"
+    },
+    "segments": {
+     "label": "سیگمنٹس"
     }
    }
   },
@@ -4713,15 +4854,15 @@
     "radius": {
      "label": "ریڈیس"
     },
-    "sweep": {
-     "label": "اینگل"
-    },
     "style": {
      "label": "اسٹائل",
      "options": [
       "کلاسک",
       "اسٹینڈرڈ"
      ]
+    },
+    "sweep": {
+     "label": "اینگل"
     }
    }
   },
@@ -4752,6 +4893,9 @@
     "color": {
      "label": "رنگ"
     },
+    "importProfile": {
+     "label": "درآمدی پروفائل"
+    },
     "points": {
      "label": "پوائنٹس"
     },
@@ -4767,9 +4911,6 @@
       "کلاسک",
       "اسٹینڈرڈ"
      ]
-    },
-    "importProfile": {
-     "label": "درآمدی پروفائل"
     }
    }
   },
@@ -4810,17 +4951,14 @@
     "intensity": {
      "label": "شدت"
     },
+    "mask": {
+     "label": "لیئر پر ماسک"
+    },
     "opacity": {
      "label": "اوپیسٹی"
     },
-    "threshold": {
-     "label": "تھریشولڈ"
-    },
     "soften": {
      "label": "نرمی"
-    },
-    "mask": {
-     "label": "لیئر پر ماسک"
     },
     "style": {
      "label": "اسٹائل",
@@ -4828,6 +4966,9 @@
       "کلاسک",
       "اسٹینڈرڈ"
      ]
+    },
+    "threshold": {
+     "label": "تھریشولڈ"
     }
    }
   },
@@ -4861,10 +5002,41 @@
     }
    }
   },
+  "lightsweep": {
+   "description": "Sweeps a soft band of light across the layer.",
+   "name": "Light Sweep",
+   "params": {
+    "angle": {
+     "label": "Angle"
+    },
+    "intensity": {
+     "label": "Intensity"
+    },
+    "position": {
+     "label": "Position"
+    },
+    "softness": {
+     "label": "Softness"
+    },
+    "speed": {
+     "label": "Speed"
+    },
+    "width": {
+     "label": "Width"
+    }
+   }
+  },
   "linearrepeat": {
    "description": "لیئر کی کئی کاپیاں خودکار طور پر بناتا ہے جو ایک لائن میں ترتیب پاتی ہیں۔",
    "name": "لینیئر ریپیٹ",
    "params": {
+    "alight": {
+     "label": "ترتیب",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
     "copyDelay": {
      "label": "ہر کاپی کی تاخیر"
     },
@@ -4934,13 +5106,6 @@
       "کلاسک",
       "اسٹینڈرڈ"
      ]
-    },
-    "alight": {
-     "label": "ترتیب",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
     }
    }
   },
@@ -4957,6 +5122,13 @@
     "bias": {
      "label": "بائس"
     },
+    "copies": {
+     "label": "کاپیاں",
+     "options": [
+      "وقفے سے",
+      "ہر پکسل"
+     ]
+    },
     "mode": {
      "label": "بلینڈنگ",
      "options": [
@@ -4968,13 +5140,6 @@
     },
     "reach": {
      "label": "لمبائی"
-    },
-    "copies": {
-     "label": "کاپیاں",
-     "options": [
-      "وقفے سے",
-      "ہر پکسل"
-     ]
     }
    }
   },
@@ -5024,17 +5189,17 @@
     "fade": {
      "label": "فیڈ"
     },
-    "reach": {
-     "label": "لمبائی"
-    },
-    "solidity": {
-     "label": "ٹھوس پن"
-    },
     "fill": {
      "label": "فل"
     },
+    "reach": {
+     "label": "لمبائی"
+    },
     "samples": {
      "label": "سیمپلز"
+    },
+    "solidity": {
+     "label": "ٹھوس پن"
     }
    }
   },
@@ -5042,17 +5207,14 @@
    "description": "لیئر کے گہرے حصے (یا روشن حصے) ہٹاتا ہے۔",
    "name": "لوما کی",
    "params": {
+    "high": {
+     "label": "بالائی حد"
+    },
     "invert": {
      "label": "انورٹ"
     },
     "softness": {
      "label": "نرمی"
-    },
-    "threshold": {
-     "label": "حد"
-    },
-    "high": {
-     "label": "بالائی حد"
     },
     "style": {
      "label": "اسٹائل",
@@ -5060,6 +5222,9 @@
       "کلاسک",
       "اسٹینڈرڈ"
      ]
+    },
+    "threshold": {
+     "label": "حد"
     },
     "weighting": {
      "label": "موڈ",
@@ -5078,6 +5243,13 @@
     "color": {
      "label": "رنگ"
     },
+    "compositing": {
+     "label": "کمپوزٹنگ",
+     "options": [
+      "مہر",
+      "ٹنٹ"
+     ]
+    },
     "gamma": {
      "label": "گاما"
     },
@@ -5089,13 +5261,6 @@
     },
     "low": {
      "label": "بلیک پوائنٹ"
-    },
-    "compositing": {
-     "label": "کمپوزٹنگ",
-     "options": [
-      "مہر",
-      "ٹنٹ"
-     ]
     }
    }
   },
@@ -5143,15 +5308,15 @@
     "invert": {
      "label": "انورٹ"
     },
-    "softness": {
-     "label": "نرمی"
-    },
     "method": {
      "label": "طریقہ",
      "options": [
       "تھریشولڈ",
       "کٹاؤ"
      ]
+    },
+    "softness": {
+     "label": "نرمی"
     }
    }
   },
@@ -5165,25 +5330,25 @@
     "angle": {
      "label": "زاویہ"
     },
-    "center": {
-     "label": "مرکز"
-    },
-    "style": {
-     "label": "اسٹائل",
-     "options": [
-      "فولڈ",
-      "فلپ"
-     ]
-    },
-    "offset": {
-     "label": "آفسیٹ"
-    },
     "blend": {
      "label": "بلینڈ",
      "options": [
       "نارمل",
       "ملٹی پلائی",
       "اسکرین"
+     ]
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "offset": {
+     "label": "آفسیٹ"
+    },
+    "style": {
+     "label": "اسٹائل",
+     "options": [
+      "فولڈ",
+      "فلپ"
      ]
     }
    }
@@ -5198,6 +5363,9 @@
       "خانہ",
       "کونا"
      ]
+    },
+    "cellSize": {
+     "label": "سائز"
     },
     "count": {
      "label": "تعداد"
@@ -5298,12 +5466,69 @@
     }
    }
   },
+  "objecttrack": {
+   "aliases": [
+    "آبجیکٹ موشن"
+   ],
+   "description": "ویڈیو لیئرز کے لیے آبجیکٹ موشن: ویڈیو کھسکتی اور زوم ہوتی ہے تاکہ آپ کا چنا ہوا آبجیکٹ فریم میں اسی جگہ رہے۔ یہ لوگوں، جانوروں، گاڑیوں، لوگو اور کارٹون یا اینیمے کرداروں پر کام کرتا ہے۔ آبجیکٹ چنیں پر ٹیپ کریں، پھر پری ویو میں آبجیکٹ کے گرد باکس کھینچیں۔ آبجیکٹ پوری کلپ میں ایک بار ٹریک کیا جاتا ہے اور نتیجہ محفوظ رہتا ہے، اس لیے پری ویو اور ایکسپورٹ اسے فوراً استعمال کرتے ہیں۔ زوم طے کرتا ہے کہ آبجیکٹ کتنا بڑا رہے (100% چنتے وقت کا سائز ہے)، پوزیشن بتاتی ہے کہ وہ فریم میں کہاں رہے، اور سموتھنگ حرکت کو زیادہ مستحکم بناتی ہے۔",
+   "name": "آبجیکٹ ٹریکنگ",
+   "params": {
+    "position": {
+     "label": "پوزیشن"
+    },
+    "smoothing": {
+     "label": "سموتھنگ"
+    },
+    "zoom": {
+     "label": "زوم"
+    }
+   }
+  },
   "octahedron": {
    "description": "لیئر کو آکٹا ہیڈرون کے آٹھ چہروں پر رکھتا ہے۔",
    "name": "آکٹا ہیڈرون",
    "params": {
+    "alElev": {
+     "label": "بلندی"
+    },
+    "alHeight": {
+     "label": "اونچائی"
+    },
+    "alLight": {
+     "label": "ڈائریکشن"
+    },
+    "alZ": {
+     "label": "پوزیشن Z"
+    },
+    "alight": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
+    "ambient": {
+     "label": "ایمبیئنٹ"
+    },
+    "glossiness": {
+     "label": "چمک کی تیزی"
+    },
     "light": {
      "label": "روشنی کا زاویہ"
+    },
+    "lightColor": {
+     "label": "روشنی کا رنگ"
+    },
+    "lightHeight": {
+     "label": "روشنی کی اونچائی"
+    },
+    "lighting": {
+     "label": "لائٹنگ",
+     "options": [
+      "کلاسک",
+      "نرم",
+      "براہِ راست"
+     ]
     },
     "perspective": {
      "label": "پرسپیکٹیو"
@@ -5332,25 +5557,21 @@
     "shine": {
      "label": "چمک"
     },
-    "lighting": {
-     "label": "لائٹنگ",
+    "texAnchor": {
+     "label": "ٹیکسچر اینکر",
      "options": [
-      "کلاسک",
-      "نرم",
-      "براہِ راست"
+      "مرکز",
+      "کونا"
      ]
     },
-    "ambient": {
-     "label": "ایمبیئنٹ"
+    "texAngle": {
+     "label": "ٹیکسچر اینگل"
     },
-    "lightHeight": {
-     "label": "روشنی کی اونچائی"
+    "texCrop": {
+     "label": "ٹیکسچر کروپ"
     },
-    "lightColor": {
-     "label": "روشنی کا رنگ"
-    },
-    "glossiness": {
-     "label": "چمک کی تیزی"
+    "texMirror": {
+     "label": "مرر"
     },
     "texMode": {
      "label": "ٹیکسچر",
@@ -5360,49 +5581,14 @@
       "اسٹریچ"
      ]
     },
+    "texOffset": {
+     "label": "ٹیکسچر آفسیٹ"
+    },
     "texRepeatX": {
      "label": "ریپیٹ X"
     },
     "texRepeatY": {
      "label": "ریپیٹ Y"
-    },
-    "texMirror": {
-     "label": "مرر"
-    },
-    "texAngle": {
-     "label": "ٹیکسچر اینگل"
-    },
-    "texOffset": {
-     "label": "ٹیکسچر آفسیٹ"
-    },
-    "texCrop": {
-     "label": "ٹیکسچر کروپ"
-    },
-    "texAnchor": {
-     "label": "ٹیکسچر اینکر",
-     "options": [
-      "مرکز",
-      "کونا"
-     ]
-    },
-    "alight": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
-    },
-    "alZ": {
-     "label": "پوزیشن Z"
-    },
-    "alLight": {
-     "label": "ڈائریکشن"
-    },
-    "alElev": {
-     "label": "بلندی"
-    },
-    "alHeight": {
-     "label": "اونچائی"
     }
    }
   },
@@ -5410,14 +5596,14 @@
    "description": "لیئر کی تصویر کو ہٹاتا ہے، اور لیئر کے باکس کے کناروں پر اسے لپیٹ دیتا ہے۔",
    "name": "آفسیٹ",
    "params": {
-    "seamFeather": {
-     "label": "فیدر"
-    },
     "mask": {
      "label": "لیئر پر ماسک"
     },
     "offset": {
      "label": "آفسیٹ"
+    },
+    "seamFeather": {
+     "label": "فیدر"
     },
     "style": {
      "label": "اسٹائل",
@@ -5511,11 +5697,11 @@
     "amount": {
      "label": "مقدار"
     },
-    "blend": {
-     "label": "بلینڈ"
-    },
     "bevel": {
      "label": "بیول"
+    },
+    "blend": {
+     "label": "بلینڈ"
     },
     "color": {
      "label": "رنگ"
@@ -5613,11 +5799,14 @@
    "description": "لیئر کی شکل کے باہر ایک ٹھوس آؤٹ لائن بناتا ہے: رنگ اس کا رنگ طے کرتا ہے اور چوڑائی اس کی موٹائی پکسلز میں۔",
    "name": "آؤٹ لائن",
    "params": {
+    "color": {
+     "label": "رنگ"
+    },
     "radius": {
      "label": "چوڑائی"
     },
-    "color": {
-     "label": "رنگ"
+    "rawRadius": {
+     "label": "خام ریڈیس"
     },
     "style": {
      "label": "اسٹائل",
@@ -5645,33 +5834,16 @@
     "follow": {
      "label": "شکل کی پیروی"
     },
+    "frontShadow": {
+     "label": "سامنے کا سایہ"
+    },
     "progress": {
      "label": "پیش رفت"
     },
     "radius": {
      "label": "رداس"
     },
-    "shadow": {
-     "label": "شیڈو"
-    },
-    "shine": {
-     "label": "چمک"
-    },
-    "style": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
-    },
     "roll": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
-    },
-    "space": {
      "label": "اسٹائل",
      "options": [
       "کلاسک",
@@ -5681,8 +5853,25 @@
     "rollAlpha": {
      "label": "الفا"
     },
-    "frontShadow": {
-     "label": "سامنے کا سایہ"
+    "shadow": {
+     "label": "شیڈو"
+    },
+    "shine": {
+     "label": "چمک"
+    },
+    "space": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
+    "style": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
     }
    }
   },
@@ -6014,6 +6203,16 @@
     "blockSize": {
      "label": "سائز"
     },
+    "centerCell": {
+     "label": "سینٹر سیل"
+    },
+    "edgeStyle": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
     "edges": {
      "label": "کنارے",
      "options": [
@@ -6024,17 +6223,14 @@
     "offset": {
      "label": "آفسیٹ"
     },
+    "saturation": {
+     "label": "سیچوریشن"
+    },
     "screenSpace": {
      "label": "اسکرین اسپیس"
     },
     "stretch": {
      "label": "اسٹریچ"
-    },
-    "threshold": {
-     "label": "حد"
-    },
-    "vignette": {
-     "label": "ویگنیٹ"
     },
     "style": {
      "label": "اسٹائل",
@@ -6043,18 +6239,11 @@
       "اسٹینڈرڈ"
      ]
     },
-    "edgeStyle": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
+    "threshold": {
+     "label": "حد"
     },
-    "saturation": {
-     "label": "سیچوریشن"
-    },
-    "centerCell": {
-     "label": "سینٹر سیل"
+    "vignette": {
+     "label": "ویگنیٹ"
     }
    }
   },
@@ -6150,6 +6339,9 @@
     "amount": {
      "label": "انٹرپولیشن"
     },
+    "angle": {
+     "label": "اینگل"
+    },
     "direction": {
      "label": "قسم",
      "options": [
@@ -6164,8 +6356,17 @@
       "نچلا کنارہ درمیان میں"
      ]
     },
+    "mirror": {
+     "label": "مرر"
+    },
     "radius": {
      "label": "ریڈیس"
+    },
+    "repeat": {
+     "label": "ریپیٹ"
+    },
+    "scale": {
+     "label": "اسکیل"
     },
     "style": {
      "label": "اسٹائل",
@@ -6173,18 +6374,6 @@
       "کلاسک",
       "اسٹینڈرڈ"
      ]
-    },
-    "angle": {
-     "label": "اینگل"
-    },
-    "scale": {
-     "label": "اسکیل"
-    },
-    "repeat": {
-     "label": "ریپیٹ"
-    },
-    "mirror": {
-     "label": "مرر"
     }
    }
   },
@@ -6195,28 +6384,8 @@
     "angle": {
      "label": "زاویہ"
     },
-    "phi": {
-     "label": "φ",
-     "options": [
-      "Lum",
-      "R",
-      "G",
-      "B",
-      "الفا"
-     ]
-    },
     "center": {
      "label": "مرکز"
-    },
-    "rho": {
-     "label": "ρ",
-     "options": [
-      "Lum",
-      "R",
-      "G",
-      "B",
-      "الفا"
-     ]
     },
     "edges": {
      "label": "کنارے",
@@ -6233,8 +6402,28 @@
     "invert": {
      "label": "الٹا"
     },
+    "phi": {
+     "label": "φ",
+     "options": [
+      "Lum",
+      "R",
+      "G",
+      "B",
+      "الفا"
+     ]
+    },
     "reach": {
      "label": "اندر/باہر"
+    },
+    "rho": {
+     "label": "ρ",
+     "options": [
+      "Lum",
+      "R",
+      "G",
+      "B",
+      "الفا"
+     ]
     }
    }
   },
@@ -6295,19 +6484,19 @@
     "shrink": {
      "label": "سکڑاؤ"
     },
-    "wave": {
-     "label": "ویو",
-     "options": [
-      "سائن",
-      "ٹرائی اینگل"
-     ]
-    },
     "style": {
      "label": "اسٹائل",
      "options": [
       "کلاسک",
       "اسٹینڈرڈ",
       "اسٹینڈرڈ"
+     ]
+    },
+    "wave": {
+     "label": "ویو",
+     "options": [
+      "سائن",
+      "ٹرائی اینگل"
      ]
     }
    }
@@ -6360,14 +6549,50 @@
    "description": "لیئر کو مربع پیرامڈ کے چہروں پر رکھتا ہے۔",
    "name": "پیرامڈ",
    "params": {
+    "alElev": {
+     "label": "بلندی"
+    },
+    "alLight": {
+     "label": "ڈائریکشن"
+    },
+    "alZ": {
+     "label": "پوزیشن Z"
+    },
+    "alight": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
+    "ambient": {
+     "label": "ایمبیئنٹ"
+    },
     "base": {
      "label": "بیس"
+    },
+    "glossiness": {
+     "label": "چمک کی تیزی"
     },
     "height": {
      "label": "اونچائی"
     },
     "light": {
      "label": "لائٹ اینگل"
+    },
+    "lightColor": {
+     "label": "روشنی کا رنگ"
+    },
+    "lightHeight": {
+     "label": "روشنی کی اونچائی"
+    },
+    "lighting": {
+     "label": "لائٹنگ",
+     "options": [
+      "کلاسک",
+      "نرم",
+      "براہِ راست"
+     ]
     },
     "perspective": {
      "label": "پرسپیکٹو"
@@ -6393,25 +6618,21 @@
     "shine": {
      "label": "چمک"
     },
-    "lighting": {
-     "label": "لائٹنگ",
+    "texAnchor": {
+     "label": "ٹیکسچر اینکر",
      "options": [
-      "کلاسک",
-      "نرم",
-      "براہِ راست"
+      "مرکز",
+      "کونا"
      ]
     },
-    "ambient": {
-     "label": "ایمبیئنٹ"
+    "texAngle": {
+     "label": "ٹیکسچر اینگل"
     },
-    "lightHeight": {
-     "label": "روشنی کی اونچائی"
+    "texCrop": {
+     "label": "ٹیکسچر کروپ"
     },
-    "lightColor": {
-     "label": "روشنی کا رنگ"
-    },
-    "glossiness": {
-     "label": "چمک کی تیزی"
+    "texMirror": {
+     "label": "مرر"
     },
     "texMode": {
      "label": "ٹیکسچر",
@@ -6421,46 +6642,14 @@
       "اسٹریچ"
      ]
     },
+    "texOffset": {
+     "label": "ٹیکسچر آفسیٹ"
+    },
     "texRepeatX": {
      "label": "ریپیٹ X"
     },
     "texRepeatY": {
      "label": "ریپیٹ Y"
-    },
-    "texMirror": {
-     "label": "مرر"
-    },
-    "texAngle": {
-     "label": "ٹیکسچر اینگل"
-    },
-    "texOffset": {
-     "label": "ٹیکسچر آفسیٹ"
-    },
-    "texCrop": {
-     "label": "ٹیکسچر کروپ"
-    },
-    "texAnchor": {
-     "label": "ٹیکسچر اینکر",
-     "options": [
-      "مرکز",
-      "کونا"
-     ]
-    },
-    "alight": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
-    },
-    "alZ": {
-     "label": "پوزیشن Z"
-    },
-    "alLight": {
-     "label": "ڈائریکشن"
-    },
-    "alElev": {
-     "label": "بلندی"
     }
    }
   },
@@ -6474,15 +6663,15 @@
     "center": {
      "label": "مرکز"
     },
-    "zoom": {
-     "label": "شدت"
-    },
     "style": {
      "label": "اسٹائل",
      "options": [
       "کلاسک",
       "اسٹینڈرڈ"
      ]
+    },
+    "zoom": {
+     "label": "شدت"
     }
    }
   },
@@ -6490,6 +6679,13 @@
    "description": "لیئر کے غیر شفاف حصوں پر ایک نقطے سے ٹھوس سن برسٹ شعاعیں بناتا ہے۔",
    "name": "ریڈیل ریز",
    "params": {
+    "alight": {
+     "label": "ترتیب",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
     "alpha": {
      "label": "الفا"
     },
@@ -6507,13 +6703,6 @@
     },
     "width": {
      "label": "چوڑائی"
-    },
-    "alight": {
-     "label": "ترتیب",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
     }
    }
   },
@@ -6521,6 +6710,13 @@
    "description": "ڈائنامک طور پر لیئر کی متعدد کاپیاں بنا کر انہیں دائرے کی شکل میں ترتیب دیتا ہے۔",
    "name": "ریڈیل ریپیٹ",
    "params": {
+    "alight": {
+     "label": "ترتیب",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
     "angle": {
      "label": "زاویہ"
     },
@@ -6602,13 +6798,6 @@
     },
     "sweep": {
      "label": "سویپ"
-    },
-    "alight": {
-     "label": "ترتیب",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
     }
    }
   },
@@ -6625,14 +6814,14 @@
     "fade": {
      "label": "فیڈ"
     },
+    "fill": {
+     "label": "فل"
+    },
     "light": {
      "label": "لائٹ"
     },
     "reach": {
      "label": "سائز"
-    },
-    "fill": {
-     "label": "فل"
     },
     "style": {
      "label": "اسٹائل",
@@ -6670,15 +6859,15 @@
     "start": {
      "label": "اسٹارٹ اینگل"
     },
+    "symmetricFeather": {
+     "label": "سمیٹرک فیدر"
+    },
     "wedges": {
      "label": "ویج",
      "options": [
       "مکمل",
       "درست"
      ]
-    },
-    "symmetricFeather": {
-     "label": "سمیٹرک فیدر"
     }
    }
   },
@@ -6738,14 +6927,43 @@
    "description": "لیئر کی تصویر کو ٹھوس بلاک میں باہر دھکیلتا ہے؛ اطراف اندرونی رنگ لے لیتے ہیں۔",
    "name": "راسٹر ایکسٹروڈ",
    "params": {
+    "alElev": {
+     "label": "بلندی"
+    },
+    "alLight": {
+     "label": "ڈائریکشن"
+    },
+    "alZ": {
+     "label": "پوزیشن Z"
+    },
+    "ambient": {
+     "label": "ایمبیئنٹ"
+    },
     "depth": {
      "label": "گہرائی"
+    },
+    "glossiness": {
+     "label": "چمک کی تیزی"
     },
     "interior": {
      "label": "اندرونی رنگ"
     },
     "light": {
      "label": "لائٹ اینگل"
+    },
+    "lightColor": {
+     "label": "روشنی کا رنگ"
+    },
+    "lightHeight": {
+     "label": "روشنی کی اونچائی"
+    },
+    "lighting": {
+     "label": "لائٹنگ",
+     "options": [
+      "کلاسک",
+      "نرم",
+      "براہِ راست"
+     ]
     },
     "perspective": {
      "label": "پرسپیکٹیو"
@@ -6771,38 +6989,12 @@
     "shine": {
      "label": "شائن"
     },
-    "lighting": {
-     "label": "لائٹنگ",
-     "options": [
-      "کلاسک",
-      "نرم",
-      "براہِ راست"
-     ]
-    },
-    "ambient": {
-     "label": "ایمبیئنٹ"
-    },
-    "lightHeight": {
-     "label": "روشنی کی اونچائی"
-    },
-    "lightColor": {
-     "label": "روشنی کا رنگ"
-    },
-    "glossiness": {
-     "label": "چمک کی تیزی"
-    },
     "style": {
      "label": "اسٹائل",
      "options": [
       "کلاسک",
       "اسٹینڈرڈ"
      ]
-    },
-    "alLight": {
-     "label": "ڈائریکشن"
-    },
-    "alElev": {
-     "label": "بلندی"
     }
    },
    "shortcuts": {
@@ -6866,6 +7058,13 @@
     "intensity": {
      "label": "شدت"
     },
+    "look": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
     "reach": {
      "label": "لمبائی"
     },
@@ -6881,13 +7080,6 @@
     },
     "thresholdAdd": {
      "label": "تھریشولڈ اضافہ"
-    },
-    "look": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
     }
    }
   },
@@ -6935,15 +7127,15 @@
     "scale": {
      "label": "اسکیل"
     },
-    "time": {
-     "label": "وقت"
-    },
     "style": {
      "label": "اسٹائل",
      "options": [
       "کلاسک",
       "اسٹینڈرڈ"
      ]
+    },
+    "time": {
+     "label": "وقت"
     }
    }
   },
@@ -7042,11 +7234,18 @@
     "choke": {
      "label": "چوک"
     },
-    "softness": {
-     "label": "فیدر"
-    },
     "lockLuminance": {
      "label": "لومینینس لاک"
+    },
+    "match": {
+     "label": "مماثلت",
+     "options": [
+      "RGB",
+      "کروما"
+     ]
+    },
+    "softness": {
+     "label": "فیدر"
     },
     "source": {
      "label": "رنگ تبدیل"
@@ -7056,13 +7255,6 @@
     },
     "tolerance": {
      "label": "تھریشولڈ"
-    },
-    "match": {
-     "label": "مماثلت",
-     "options": [
-      "RGB",
-      "کروما"
-     ]
     }
    }
   },
@@ -7153,20 +7345,14 @@
    "description": "لیئر کے غیر شفاف حصوں پر بدلتی چوڑائی کا مڑتا ہوا ربن بناتا ہے؛ اسے بہنے کے لیے فیز اینیمیٹ کریں یا لیئر میں سے پنچ آؤٹ کریں۔",
    "name": "ربن",
    "params": {
-    "tilt": {
-     "label": "زاویہ"
+    "amplitude": {
+     "label": "مقدار"
     },
     "color": {
      "label": "رنگ"
     },
-    "waves": {
-     "label": "فریکوئنسی"
-    },
-    "amplitude": {
-     "label": "مقدار"
-    },
-    "shift": {
-     "label": "آفسیٹ"
+    "legacy": {
+     "label": "پرانے محددات"
     },
     "phase": {
      "label": "فیز"
@@ -7174,8 +7360,14 @@
     "punch": {
      "label": "پنچ آؤٹ"
     },
+    "shift": {
+     "label": "آفسیٹ"
+    },
     "soften": {
      "label": "ہمواری"
+    },
+    "tilt": {
+     "label": "زاویہ"
     },
     "tint": {
      "label": "ٹنٹ"
@@ -7183,7 +7375,91 @@
     "tintAmount": {
      "label": "ٹنٹ کا رنگ"
     },
+    "waves": {
+     "label": "فریکوئنسی"
+    },
     "width": {
+     "label": "چوڑائی"
+    }
+   }
+  },
+  "ring": {
+   "description": "لیئر کو ہموار سطحوں والے ایک چھلے کے گرد لپیٹتا ہے، ایک چھوٹے پائپ کی طرح، روشنی اور گہرائی کے ساتھ۔",
+   "name": "چھلا",
+   "params": {
+    "alZ": {
+     "label": "پوزیشن Z"
+    },
+    "ambient": {
+     "label": "ایمبیئنٹ"
+    },
+    "height": {
+     "label": "لمبائی"
+    },
+    "intensity": {
+     "label": "روشنی کی شدت"
+    },
+    "lightColor": {
+     "label": "رنگ"
+    },
+    "lightDepth": {
+     "label": "بلندی"
+    },
+    "lightDir": {
+     "label": "ڈائریکشن"
+    },
+    "orientA": {
+     "label": "اورینٹیشن α"
+    },
+    "orientB": {
+     "label": "اورینٹیشن β"
+    },
+    "orientG": {
+     "label": "اورینٹیشن γ"
+    },
+    "position": {
+     "label": "پوزیشن"
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "rotX": {
+     "label": "روٹیشن X"
+    },
+    "rotY": {
+     "label": "روٹیشن Y"
+    },
+    "rotZ": {
+     "label": "روٹیشن Z"
+    },
+    "scale": {
+     "label": "اسکیل"
+    },
+    "shine": {
+     "label": "شائن"
+    },
+    "smoothing": {
+     "label": "سموتھنگ"
+    },
+    "spec": {
+     "label": "اسپیکیولرٹی"
+    },
+    "texAngle": {
+     "label": "ٹیکسچر اینگل"
+    },
+    "texCrop": {
+     "label": "کروپ"
+    },
+    "texMirror": {
+     "label": "مرر"
+    },
+    "texRepeatX": {
+     "label": "ریپیٹ X"
+    },
+    "texRepeatY": {
+     "label": "ریپیٹ Y"
+    },
+    "thickness": {
      "label": "چوڑائی"
     }
    }
@@ -7213,20 +7489,23 @@
     "blur": {
      "label": "بارڈر"
     },
+    "detail": {
+     "label": "تفصیل"
+    },
     "evolution": {
      "label": "ایوولوشن"
+    },
+    "inside": {
+     "label": "اندرونی حصہ برقرار رکھیں"
     },
     "octaves": {
      "label": "آکٹیوز"
     },
-    "strength": {
-     "label": "شدت"
-    },
-    "detail": {
-     "label": "تفصیل"
-    },
     "seed": {
      "label": "سیڈ"
+    },
+    "strength": {
+     "label": "شدت"
     }
    }
   },
@@ -7524,11 +7803,11 @@
    "description": "باریک تفصیلات نکھارنے کے لیے 3x3 نیبرہڈ کے ساتھ اَن شارپ ماسک لگاتا ہے۔",
    "name": "شارپن",
    "params": {
-    "sharpness": {
-     "label": "شدت"
-    },
     "radius": {
      "label": "رداس"
+    },
+    "sharpness": {
+     "label": "شدت"
     },
     "style": {
      "label": "اسٹائل",
@@ -7689,9 +7968,6 @@
     "blend": {
      "label": "بلینڈ"
     },
-    "diffusion": {
-     "label": "ڈفیوژن"
-    },
     "brightness": {
      "label": "برائٹنس"
     },
@@ -7700,6 +7976,19 @@
     },
     "contrast": {
      "label": "کنٹراسٹ"
+    },
+    "diffusion": {
+     "label": "ڈفیوژن"
+    },
+    "falloff": {
+     "label": "فال آف",
+     "options": [
+      "یکساں",
+      "لیئر"
+     ]
+    },
+    "highlightRolloff": {
+     "label": "ہائی لائٹ رول آف"
     },
     "highlights": {
      "label": "ہائی لائٹس"
@@ -7710,22 +7999,12 @@
     "outside": {
      "label": "بیرونی گلو"
     },
-    "falloff": {
-     "label": "فال آف",
-     "options": [
-      "یکساں",
-      "لیئر"
-     ]
-    },
     "style": {
      "label": "اسٹائل",
      "options": [
       "کلاسک",
       "اسٹینڈرڈ"
      ]
-    },
-    "highlightRolloff": {
-     "label": "ہائی لائٹ رول آف"
     }
    }
   },
@@ -7816,11 +8095,47 @@
    "description": "لیئر کو فرنٹ پروجیکشن یا ایکوی ریکٹینگولر ٹیکسچر کے ذریعے کرے پر لپیٹتا ہے۔",
    "name": "اسفیرائز",
    "params": {
+    "alElev": {
+     "label": "بلندی"
+    },
+    "alLight": {
+     "label": "ڈائریکشن"
+    },
+    "alZ": {
+     "label": "پوزیشن Z"
+    },
+    "alight": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
+    "ambient": {
+     "label": "ایمبیئنٹ"
+    },
     "coverage": {
      "label": "کوریج"
     },
+    "glossiness": {
+     "label": "چمک کی تیزی"
+    },
     "light": {
      "label": "لائٹ اینگل"
+    },
+    "lightColor": {
+     "label": "روشنی کا رنگ"
+    },
+    "lightHeight": {
+     "label": "روشنی کی اونچائی"
+    },
+    "lighting": {
+     "label": "لائٹنگ",
+     "options": [
+      "کلاسک",
+      "نرم",
+      "براہِ راست"
+     ]
     },
     "perspective": {
      "label": "پرسپیکٹو"
@@ -7856,25 +8171,21 @@
     "shine": {
      "label": "شائن"
     },
-    "lighting": {
-     "label": "لائٹنگ",
+    "texAnchor": {
+     "label": "ٹیکسچر اینکر",
      "options": [
-      "کلاسک",
-      "نرم",
-      "براہِ راست"
+      "مرکز",
+      "کونا"
      ]
     },
-    "ambient": {
-     "label": "ایمبیئنٹ"
+    "texAngle": {
+     "label": "ٹیکسچر اینگل"
     },
-    "lightHeight": {
-     "label": "روشنی کی اونچائی"
+    "texCrop": {
+     "label": "ٹیکسچر کروپ"
     },
-    "lightColor": {
-     "label": "روشنی کا رنگ"
-    },
-    "glossiness": {
-     "label": "چمک کی تیزی"
+    "texMirror": {
+     "label": "مرر"
     },
     "texMode": {
      "label": "ٹیکسچر",
@@ -7884,46 +8195,14 @@
       "اسٹریچ"
      ]
     },
+    "texOffset": {
+     "label": "ٹیکسچر آفسیٹ"
+    },
     "texRepeatX": {
      "label": "ریپیٹ X"
     },
     "texRepeatY": {
      "label": "ریپیٹ Y"
-    },
-    "texMirror": {
-     "label": "مرر"
-    },
-    "texAngle": {
-     "label": "ٹیکسچر اینگل"
-    },
-    "texOffset": {
-     "label": "ٹیکسچر آفسیٹ"
-    },
-    "texCrop": {
-     "label": "ٹیکسچر کروپ"
-    },
-    "texAnchor": {
-     "label": "ٹیکسچر اینکر",
-     "options": [
-      "مرکز",
-      "کونا"
-     ]
-    },
-    "alight": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
-    },
-    "alZ": {
-     "label": "پوزیشن Z"
-    },
-    "alLight": {
-     "label": "ڈائریکشن"
-    },
-    "alElev": {
-     "label": "بلندی"
     }
    }
   },
@@ -7970,15 +8249,15 @@
     "center": {
      "label": "سینٹر"
     },
-    "sweep": {
-     "label": "اینگل"
-    },
     "style": {
      "label": "اسٹائل",
      "options": [
       "کلاسک",
       "اسٹینڈرڈ"
      ]
+    },
+    "sweep": {
+     "label": "اینگل"
     }
    }
   },
@@ -8083,18 +8362,18 @@
     "feather": {
      "label": "فیدر"
     },
-    "sat": {
-     "label": "سیچوریشن"
-    },
-    "threshold": {
-     "label": "تھریش ہولڈ"
-    },
     "grey": {
      "label": "سرمئی",
      "options": [
       "HD",
       "SD"
      ]
+    },
+    "sat": {
+     "label": "سیچوریشن"
+    },
+    "threshold": {
+     "label": "تھریش ہولڈ"
     }
    }
   },
@@ -8111,6 +8390,21 @@
       "پنچ/بلج",
       "لیگیسی",
       "ریت گھڑی"
+     ]
+    }
+   }
+  },
+  "stabilizer": {
+   "description": "ہلتی ہوئی ویڈیو لیئر کو مستحکم کرتا ہے۔ کم، درمیانہ یا زیادہ چنیں؛ کلپ میں کیمرے کی حرکت ایک بار ناپی جاتی ہے اور پروجیکٹ کے ساتھ محفوظ رہتی ہے، پھر تصویر کو جھٹکوں کے الٹ سرکایا اور گھمایا جاتا ہے، کناروں کو چھپانے جتنا زوم رکھ کر۔ اونچے لیول تصویر کو زیادہ مستحکم رکھتے ہیں۔",
+   "name": "اسٹیبلائزر",
+   "params": {
+    "stabilization": {
+     "label": "اسٹیبلائزیشن",
+     "options": [
+      "بند",
+      "کم",
+      "درمیانہ",
+      "زیادہ"
      ]
     }
    }
@@ -8145,6 +8439,13 @@
     "color": {
      "label": "رنگ"
     },
+    "edgeStyle": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
     "points": {
      "label": "پوائنٹس"
     },
@@ -8156,13 +8457,6 @@
     },
     "shine": {
      "label": "شائن"
-    },
-    "edgeStyle": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
     }
    }
   },
@@ -8188,6 +8482,71 @@
    "description": "لیئر کو ایک ایسے ستارے پر رکھتا ہے جس کی نوکیں آگے اور پیچھے ایک دھار تک اٹھتی ہیں، روشنی اور گہرائی کے ساتھ۔",
    "name": "اسٹار پولی ہیڈرون",
    "params": {
+    "alAmbient": {
+     "label": "ایمبیئنٹ"
+    },
+    "alColor": {
+     "label": "رنگ"
+    },
+    "alCrop": {
+     "label": "کروپ"
+    },
+    "alMirror": {
+     "label": "مرر"
+    },
+    "alPos": {
+     "label": "پوزیشن"
+    },
+    "alRepeatX": {
+     "label": "ریپیٹ X"
+    },
+    "alRepeatY": {
+     "label": "ریپیٹ Y"
+    },
+    "alScale": {
+     "label": "اسکیل"
+    },
+    "alShine": {
+     "label": "شائن"
+    },
+    "alTexAngle": {
+     "label": "ٹیکسچر اینگل"
+    },
+    "alZ": {
+     "label": "پوزیشن Z"
+    },
+    "ambient": {
+     "label": "ایمبیئنٹ"
+    },
+    "glossiness": {
+     "label": "چمک کی تیزی"
+    },
+    "intensity": {
+     "label": "روشنی کی شدت"
+    },
+    "light": {
+     "label": "لائٹ اینگل"
+    },
+    "lightColor": {
+     "label": "روشنی کا رنگ"
+    },
+    "lightDepth": {
+     "label": "بلندی"
+    },
+    "lightDir": {
+     "label": "ڈائریکشن"
+    },
+    "lightHeight": {
+     "label": "روشنی کی اونچائی"
+    },
+    "lighting": {
+     "label": "لائٹنگ",
+     "options": [
+      "کلاسک",
+      "نرم",
+      "براہِ راست"
+     ]
+    },
     "orientA": {
      "label": "اورینٹیشن α"
     },
@@ -8196,6 +8555,21 @@
     },
     "orientG": {
      "label": "اورینٹیشن γ"
+    },
+    "perspective": {
+     "label": "پرسپیکٹیو"
+    },
+    "pointLength": {
+     "label": "نوک کی لمبائی"
+    },
+    "points": {
+     "label": "پوائنٹس"
+    },
+    "position": {
+     "label": "پوزیشن"
+    },
+    "radius": {
+     "label": "ریڈیس"
     },
     "rotX": {
      "label": "روٹیشن X"
@@ -8206,106 +8580,49 @@
     "rotZ": {
      "label": "روٹیشن Z"
     },
-    "starSize": {
-     "label": "سائز"
-    },
-    "starDepth": {
-     "label": "گہرائی"
-    },
-    "pointLength": {
-     "label": "نوک کی لمبائی"
-    },
-    "smoothing": {
-     "label": "سموتھنگ"
-    },
-    "points": {
-     "label": "پوائنٹس"
-    },
-    "alPos": {
-     "label": "پوزیشن"
-    },
-    "alZ": {
-     "label": "پوزیشن Z"
-    },
-    "alScale": {
-     "label": "اسکیل"
-    },
-    "intensity": {
-     "label": "روشنی کی شدت"
-    },
-    "alShine": {
-     "label": "شائن"
-    },
-    "spec": {
-     "label": "اسپیکیولرٹی"
-    },
-    "alAmbient": {
-     "label": "ایمبیئنٹ"
-    },
-    "alColor": {
-     "label": "رنگ"
-    },
-    "lightDir": {
-     "label": "ڈائریکشن"
-    },
-    "lightDepth": {
-     "label": "بلندی"
-    },
-    "alMirror": {
-     "label": "مرر"
-    },
-    "alRepeatX": {
-     "label": "ریپیٹ X"
-    },
-    "alRepeatY": {
-     "label": "ریپیٹ Y"
-    },
-    "alTexAngle": {
-     "label": "ٹیکسچر اینگل"
-    },
-    "alCrop": {
-     "label": "کروپ"
-    },
-    "radius": {
-     "label": "ریڈیس"
-    },
-    "position": {
-     "label": "پوزیشن"
-    },
     "scale": {
      "label": "اسکیل"
-    },
-    "perspective": {
-     "label": "پرسپیکٹیو"
     },
     "shading": {
      "label": "شیڈنگ"
     },
-    "light": {
-     "label": "لائٹ اینگل"
-    },
     "shine": {
      "label": "چمک"
     },
-    "lighting": {
-     "label": "لائٹنگ",
+    "smoothing": {
+     "label": "سموتھنگ"
+    },
+    "spec": {
+     "label": "اسپیکیولرٹی"
+    },
+    "starDepth": {
+     "label": "گہرائی"
+    },
+    "starSize": {
+     "label": "سائز"
+    },
+    "style": {
+     "label": "اسٹائل",
      "options": [
       "کلاسک",
-      "نرم",
-      "براہِ راست"
+      "اسٹینڈرڈ"
      ]
     },
-    "ambient": {
-     "label": "ایمبیئنٹ"
+    "texAnchor": {
+     "label": "ٹیکسچر اینکر",
+     "options": [
+      "مرکز",
+      "کونا"
+     ]
     },
-    "lightHeight": {
-     "label": "روشنی کی اونچائی"
+    "texAngle": {
+     "label": "ٹیکسچر اینگل"
     },
-    "lightColor": {
-     "label": "روشنی کا رنگ"
+    "texCrop": {
+     "label": "ٹیکسچر کروپ"
     },
-    "glossiness": {
-     "label": "چمک کی تیزی"
+    "texMirror": {
+     "label": "مرر"
     },
     "texMode": {
      "label": "ٹیکسچر",
@@ -8315,37 +8632,14 @@
       "اسٹریچ"
      ]
     },
+    "texOffset": {
+     "label": "ٹیکسچر آفسیٹ"
+    },
     "texRepeatX": {
      "label": "ریپیٹ X"
     },
     "texRepeatY": {
      "label": "ریپیٹ Y"
-    },
-    "texMirror": {
-     "label": "مرر"
-    },
-    "texAngle": {
-     "label": "ٹیکسچر اینگل"
-    },
-    "texOffset": {
-     "label": "ٹیکسچر آفسیٹ"
-    },
-    "texCrop": {
-     "label": "ٹیکسچر کروپ"
-    },
-    "texAnchor": {
-     "label": "ٹیکسچر اینکر",
-     "options": [
-      "مرکز",
-      "کونا"
-     ]
-    },
-    "style": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
     }
    }
   },
@@ -8353,14 +8647,50 @@
    "description": "لیئر کو ستارے کی شکل میں کاٹ کر اسے گہرائی دیتا ہے۔",
    "name": "اسٹار پرزم",
    "params": {
+    "alElev": {
+     "label": "بلندی"
+    },
+    "alLight": {
+     "label": "ڈائریکشن"
+    },
+    "alZ": {
+     "label": "پوزیشن Z"
+    },
+    "alight": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
+    "ambient": {
+     "label": "ایمبیئنٹ"
+    },
     "depth": {
      "label": "گہرائی"
+    },
+    "glossiness": {
+     "label": "چمک کی تیزی"
     },
     "inner": {
      "label": "اندرونی ریڈیس"
     },
     "light": {
      "label": "لائٹ اینگل"
+    },
+    "lightColor": {
+     "label": "روشنی کا رنگ"
+    },
+    "lightHeight": {
+     "label": "روشنی کی اونچائی"
+    },
+    "lighting": {
+     "label": "لائٹنگ",
+     "options": [
+      "کلاسک",
+      "نرم",
+      "براہِ راست"
+     ]
     },
     "perspective": {
      "label": "پرسپیکٹیو"
@@ -8402,25 +8732,28 @@
       "نوکیلا"
      ]
     },
-    "lighting": {
-     "label": "لائٹنگ",
+    "style": {
+     "label": "اسٹائل",
      "options": [
       "کلاسک",
-      "نرم",
-      "براہِ راست"
+      "اسٹینڈرڈ"
      ]
     },
-    "ambient": {
-     "label": "ایمبیئنٹ"
+    "texAnchor": {
+     "label": "ٹیکسچر اینکر",
+     "options": [
+      "مرکز",
+      "کونا"
+     ]
     },
-    "lightHeight": {
-     "label": "روشنی کی اونچائی"
+    "texAngle": {
+     "label": "ٹیکسچر اینگل"
     },
-    "lightColor": {
-     "label": "روشنی کا رنگ"
+    "texCrop": {
+     "label": "ٹیکسچر کروپ"
     },
-    "glossiness": {
-     "label": "چمک کی تیزی"
+    "texMirror": {
+     "label": "مرر"
     },
     "texMode": {
      "label": "ٹیکسچر",
@@ -8430,53 +8763,14 @@
       "اسٹریچ"
      ]
     },
+    "texOffset": {
+     "label": "ٹیکسچر آفسیٹ"
+    },
     "texRepeatX": {
      "label": "ریپیٹ X"
     },
     "texRepeatY": {
      "label": "ریپیٹ Y"
-    },
-    "texMirror": {
-     "label": "مرر"
-    },
-    "texAngle": {
-     "label": "ٹیکسچر اینگل"
-    },
-    "texOffset": {
-     "label": "ٹیکسچر آفسیٹ"
-    },
-    "texCrop": {
-     "label": "ٹیکسچر کروپ"
-    },
-    "texAnchor": {
-     "label": "ٹیکسچر اینکر",
-     "options": [
-      "مرکز",
-      "کونا"
-     ]
-    },
-    "style": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
-    },
-    "alight": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
-    },
-    "alZ": {
-     "label": "پوزیشن Z"
-    },
-    "alLight": {
-     "label": "ڈائریکشن"
-    },
-    "alElev": {
-     "label": "بلندی"
     }
    }
   },
@@ -8520,17 +8814,17 @@
     "cutAngle": {
      "label": "اینگل"
     },
-    "shift": {
-     "label": "آفسیٹ"
-    },
     "relative": {
      "label": "لیئر سائز میں پیمائش"
     },
-    "spread": {
-     "label": "پھیلاؤ"
+    "shift": {
+     "label": "آفسیٹ"
     },
     "span": {
      "label": "اسٹریچ"
+    },
+    "spread": {
+     "label": "پھیلاؤ"
     },
     "style": {
      "label": "اسٹائل",
@@ -8647,18 +8941,18 @@
     "phase": {
      "label": "فیز"
     },
-    "wave": {
-     "label": "ویو",
-     "options": [
-      "سائن",
-      "ٹرائی اینگل"
-     ]
-    },
     "style": {
      "label": "اسٹائل",
      "options": [
       "کلاسک",
       "اسٹینڈرڈ"
+     ]
+    },
+    "wave": {
+     "label": "ویو",
+     "options": [
+      "سائن",
+      "ٹرائی اینگل"
      ]
     }
    }
@@ -8824,19 +9118,19 @@
     "start": {
      "label": "شروع"
     },
+    "style": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
     "unit": {
      "label": "بنیاد",
      "options": [
       "حرف",
       "لفظ",
       "لائن"
-     ]
-    },
-    "style": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
      ]
     }
    },
@@ -8986,11 +9280,25 @@
    "description": "حروف، الفاظ یا سطروں کو رینج میں حرکت، اسکیل، گھماؤ، فیڈ اور ٹنٹ دیتا ہے۔ اینکر طے کرتا ہے کہ اسکیلنگ اور روٹیشن ہر کمپوننٹ پر ہو یا لیئر کے مرکز پر۔ فیز سے رینج کو حرکت دیں تاکہ تبدیلی ٹیکسٹ میں سفر کرے۔",
    "name": "ٹیکسٹ ٹرانسفارم",
    "params": {
+    "alpha": {
+     "label": "اوپیسٹی"
+    },
     "anchorTo": {
      "label": "اینکر",
      "options": [
       "لیئر",
       "کمپوننٹ"
+     ]
+    },
+    "curve": {
+     "label": "شکل",
+     "options": [
+      "مربع",
+      "ہموار",
+      "مثلث",
+      "ریمپ اپ",
+      "ریمپ ڈاؤن",
+      "گول"
      ]
     },
     "easeIn": {
@@ -9004,9 +9312,6 @@
     },
     "offset": {
      "label": "فیز"
-    },
-    "alpha": {
-     "label": "اوپیسٹی"
     },
     "overlap": {
      "label": "اوورلیپ"
@@ -9026,17 +9331,6 @@
     "seed": {
      "label": "سیڈ"
     },
-    "curve": {
-     "label": "شکل",
-     "options": [
-      "مربع",
-      "ہموار",
-      "مثلث",
-      "ریمپ اپ",
-      "ریمپ ڈاؤن",
-      "گول"
-     ]
-    },
     "smoothness": {
      "label": "ہمواری"
     },
@@ -9045,6 +9339,13 @@
     },
     "stretch": {
      "label": "اسٹریچ"
+    },
+    "style": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
     },
     "tint": {
      "label": "ٹنٹ"
@@ -9063,13 +9364,6 @@
      "options": [
       "پرانا",
       "معیاری"
-     ]
-    },
-    "style": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
      ]
     }
    },
@@ -9099,14 +9393,14 @@
       "کلر برن"
      ]
     },
+    "feather": {
+     "label": "فیدر"
+    },
     "invert": {
      "label": "اِنورٹ"
     },
     "level": {
      "label": "تھریشولڈ"
-    },
-    "feather": {
-     "label": "فیدر"
     }
    }
   },
@@ -9134,6 +9428,13 @@
     },
     "count": {
      "label": "تعداد"
+    },
+    "edgeStyle": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
     },
     "edges": {
      "label": "کنارے",
@@ -9166,13 +9467,6 @@
       "کلاسک",
       "اسٹینڈرڈ"
      ]
-    },
-    "edgeStyle": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
     }
    }
   },
@@ -9189,6 +9483,9 @@
     "offset": {
      "label": "آفسیٹ"
     },
+    "sampleInset": {
+     "label": "سیمپلنگ انسیٹ"
+    },
     "sizing": {
      "label": "سائزنگ",
      "options": [
@@ -9202,9 +9499,6 @@
     },
     "zoom": {
      "label": "کروپ"
-    },
-    "sampleInset": {
-     "label": "سیمپلنگ انسیٹ"
     }
    }
   },
@@ -9217,6 +9511,13 @@
     },
     "count": {
      "label": "تعداد"
+    },
+    "edgeStyle": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
     },
     "edges": {
      "label": "کنارے",
@@ -9241,13 +9542,6 @@
      "label": "اسٹریچ"
     },
     "style": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
-    },
-    "edgeStyle": {
      "label": "اسٹائل",
      "options": [
       "کلاسک",
@@ -9325,8 +9619,44 @@
    "description": "لیئر کو ایک گول چکر کے گرد لپیٹتا ہے۔",
    "name": "ٹورس",
    "params": {
+    "alElev": {
+     "label": "بلندی"
+    },
+    "alLight": {
+     "label": "ڈائریکشن"
+    },
+    "alZ": {
+     "label": "پوزیشن Z"
+    },
+    "alight": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
+    "ambient": {
+     "label": "ایمبیئنٹ"
+    },
+    "glossiness": {
+     "label": "چمک کی تیزی"
+    },
     "light": {
      "label": "لائٹ اینگل"
+    },
+    "lightColor": {
+     "label": "روشنی کا رنگ"
+    },
+    "lightHeight": {
+     "label": "روشنی کی اونچائی"
+    },
+    "lighting": {
+     "label": "لائٹنگ",
+     "options": [
+      "کلاسک",
+      "نرم",
+      "براہِ راست"
+     ]
     },
     "perspective": {
      "label": "پرسپیکٹو"
@@ -9355,28 +9685,21 @@
     "shine": {
      "label": "شائن"
     },
-    "thickness": {
-     "label": "موٹائی"
-    },
-    "lighting": {
-     "label": "لائٹنگ",
+    "texAnchor": {
+     "label": "ٹیکسچر اینکر",
      "options": [
-      "کلاسک",
-      "نرم",
-      "براہِ راست"
+      "مرکز",
+      "کونا"
      ]
     },
-    "ambient": {
-     "label": "ایمبیئنٹ"
+    "texAngle": {
+     "label": "ٹیکسچر اینگل"
     },
-    "lightHeight": {
-     "label": "روشنی کی اونچائی"
+    "texCrop": {
+     "label": "ٹیکسچر کروپ"
     },
-    "lightColor": {
-     "label": "روشنی کا رنگ"
-    },
-    "glossiness": {
-     "label": "چمک کی تیزی"
+    "texMirror": {
+     "label": "مرر"
     },
     "texMode": {
      "label": "ٹیکسچر",
@@ -9386,46 +9709,17 @@
       "اسٹریچ"
      ]
     },
+    "texOffset": {
+     "label": "ٹیکسچر آفسیٹ"
+    },
     "texRepeatX": {
      "label": "ریپیٹ X"
     },
     "texRepeatY": {
      "label": "ریپیٹ Y"
     },
-    "texMirror": {
-     "label": "مرر"
-    },
-    "texAngle": {
-     "label": "ٹیکسچر اینگل"
-    },
-    "texOffset": {
-     "label": "ٹیکسچر آفسیٹ"
-    },
-    "texCrop": {
-     "label": "ٹیکسچر کروپ"
-    },
-    "texAnchor": {
-     "label": "ٹیکسچر اینکر",
-     "options": [
-      "مرکز",
-      "کونا"
-     ]
-    },
-    "alight": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
-    },
-    "alZ": {
-     "label": "پوزیشن Z"
-    },
-    "alLight": {
-     "label": "ڈائریکشن"
-    },
-    "alElev": {
-     "label": "بلندی"
+    "thickness": {
+     "label": "موٹائی"
     }
    }
   },
@@ -9433,6 +9727,9 @@
    "description": "لیئر سے ایک لامتناہی ٹنل بناتا ہے اور اس میں سے اڑتا ہے۔ فیز ٹیکسچر کو اس کی لمبائی کے ساتھ شفٹ کرتا ہے۔",
    "name": "ٹنل",
    "params": {
+    "depth": {
+     "label": "گہرائی"
+    },
     "fog": {
      "label": "فوگ"
     },
@@ -9463,9 +9760,6 @@
     "speed": {
      "label": "اسپیڈ"
     },
-    "twist": {
-     "label": "موڑ"
-    },
     "style": {
      "label": "اسٹائل",
      "options": [
@@ -9473,15 +9767,15 @@
       "اسٹینڈرڈ"
      ]
     },
+    "twist": {
+     "label": "موڑ"
+    },
     "wrapStyle": {
      "label": "اسٹائل",
      "options": [
       "کلاسک",
       "اسٹینڈرڈ"
      ]
-    },
-    "depth": {
-     "label": "گہرائی"
     }
    }
   },
@@ -9578,6 +9872,9 @@
     "evolution": {
      "label": "ایوولوشن"
     },
+    "legacy": {
+     "label": "پرانے محددات"
+    },
     "octaves": {
      "label": "آکٹیوز"
     },
@@ -9590,8 +9887,14 @@
     "scale": {
      "label": "اسکیل"
     },
+    "screenSpace": {
+     "label": "اسکرین اسپیس"
+    },
     "seed": {
      "label": "سیڈ"
+    },
+    "singleAxis": {
+     "label": "سنگل ایکسس"
     },
     "strength": {
      "label": "اسٹرینتھ"
@@ -9599,18 +9902,12 @@
     "stretch": {
      "label": "اسٹریچ"
     },
-    "screenSpace": {
-     "label": "اسکرین اسپیس"
-    },
     "style": {
      "label": "اسٹائل",
      "options": [
       "کلاسک",
       "اسٹینڈرڈ"
      ]
-    },
-    "singleAxis": {
-     "label": "سنگل ایکسس"
     }
    }
   },
@@ -9621,11 +9918,15 @@
     "center": {
      "label": "سینٹر"
     },
+    "edgeStyle": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
     "radius": {
      "label": "ریڈیس"
-    },
-    "strength": {
-     "label": "اسٹرینتھ"
     },
     "reach": {
      "label": "پیمائش کی بنیاد",
@@ -9634,12 +9935,8 @@
       "اسکرین"
      ]
     },
-    "edgeStyle": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
+    "strength": {
+     "label": "اسٹرینتھ"
     }
    }
   },
@@ -9653,12 +9950,6 @@
     "blurRadius": {
      "label": "اسٹرینتھ"
     },
-    "showMask": {
-     "label": "ماسک دکھائیں"
-    },
-    "threshold": {
-     "label": "تھریش ہولڈ"
-    },
     "maskColor": {
      "label": "ماسک رنگ",
      "options": [
@@ -9666,12 +9957,18 @@
       "سرخ"
      ]
     },
+    "showMask": {
+     "label": "ماسک دکھائیں"
+    },
     "style": {
      "label": "اسٹائل",
      "options": [
       "کلاسک",
       "اسٹینڈرڈ"
      ]
+    },
+    "threshold": {
+     "label": "تھریش ہولڈ"
     }
    }
   },
@@ -9759,17 +10056,27 @@
    "description": "ایک 360° پینوراما لیئر کو ورچوئل کیمرے کے ذریعے دکھاتا ہے جسے آپ گھما اور زوم کر سکتے ہیں۔",
    "name": "‏360º ویور",
    "params": {
+    "alight": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
+    },
+    "eyeDistance": {
+     "label": "فاصلہ"
+    },
     "fov": {
      "label": "فیلڈ آف ویو"
     },
+    "frame": {
+     "label": "فریم کا تناسب"
+    },
+    "mirror": {
+     "label": "مرر"
+    },
     "pitch": {
      "label": "پچ"
-    },
-    "roll": {
-     "label": "رول"
-    },
-    "yaw": {
-     "label": "یاو"
     },
     "projection": {
      "label": "آؤٹ پٹ",
@@ -9778,11 +10085,14 @@
       "پینوراما"
      ]
     },
-    "eyeDistance": {
-     "label": "فاصلہ"
+    "roll": {
+     "label": "رول"
     },
-    "frame": {
-     "label": "فریم کا تناسب"
+    "scale": {
+     "label": "اسکیل"
+    },
+    "yaw": {
+     "label": "یاو"
     }
    }
   },
@@ -9824,6 +10134,9 @@
    "description": "لیئر کے غیر شفاف حصوں کو بے ترتیب مقامات کے گرد سیلز کے پیٹرن سے بھرتا ہے۔",
    "name": "وورونوئی سیلز",
    "params": {
+    "cellScale": {
+     "label": "اسکیل"
+    },
     "color1": {
      "label": "رنگ 1"
     },
@@ -9839,9 +10152,6 @@
     "phase": {
      "label": "فیز"
     },
-    "cellScale": {
-     "label": "اسکیل"
-    },
     "seed": {
      "label": "سیڈ"
     }
@@ -9851,17 +10161,11 @@
    "description": "لیئر کو مرکز کے گرد بھنور میں بلر کرتا ہے، درمیان میں سب سے تیز اور ریڈیس (اسکرین کا ایک حصہ) تک مدھم ہوتا جاتا ہے۔ کلر ایبریشن سرخ، سبز اور نیلے چینلز کو سینٹر چینل کے گرد الگ کرتا ہے۔",
    "name": "بھنور بلر",
    "params": {
-    "center": {
-     "label": "مرکز"
-    },
-    "strength": {
-     "label": "شدت"
-    },
-    "radius": {
-     "label": "ریڈیس"
-    },
     "aberration": {
      "label": "کلر ایبریشن"
+    },
+    "center": {
+     "label": "مرکز"
     },
     "centerChannel": {
      "label": "سینٹر چینل",
@@ -9870,6 +10174,45 @@
       "سبز",
       "نیلا"
      ]
+    },
+    "radius": {
+     "label": "ریڈیس"
+    },
+    "strength": {
+     "label": "شدت"
+    }
+   }
+  },
+  "warmglow": {
+   "description": "لیئر کو بلر کرتا ہے اور ہر رنگ میں بلر اور تصویر میں سے گہرا حصہ رکھتا ہے، جس سے سائے روشن حصوں میں نرمی سے پھیل جاتے ہیں۔ ماسک اثر کو مستطیل، بیضوی یا کثیر الاضلاع تک محدود کرتا ہے۔",
+   "name": "وارم گلو",
+   "params": {
+    "blur": {
+     "label": "لیول"
+    },
+    "feather": {
+     "label": "فیدر"
+    },
+    "mask": {
+     "label": "ماسک",
+     "options": [
+      "کوئی نہیں",
+      "مستطیل",
+      "بیضوی",
+      "کثیر الاضلاع"
+     ]
+    },
+    "maskCenter": {
+     "label": "ماسک کی پوزیشن"
+    },
+    "maskHeight": {
+     "label": "ماسک کی اونچائی"
+    },
+    "maskWidth": {
+     "label": "ماسک کی چوڑائی"
+    },
+    "sides": {
+     "label": "اطراف"
     }
    }
   },
@@ -9877,17 +10220,8 @@
    "description": "لیئر کو ہموار فریکٹل نوائز کے ساتھ گھسیٹ کر پھیلاتا ہے، اس لیے ہر جگہ الگ لمبائی اور الگ سمت کی لکیر بنتی ہے۔ ڈائریکشن طے کرتا ہے کہ لکیریں کس طرف جائیں، سنگل ایکسس انہیں صرف اسی سمت میں رکھتا ہے، اور بائس ہر لکیر کو ایک ہی طرف دھکیلتا ہے۔",
    "name": "وارپ بلر",
    "params": {
-    "parallax": {
-     "label": "پیرالیکس"
-    },
-    "offset": {
-     "label": "آفسیٹ"
-    },
-    "strength": {
-     "label": "اسٹرینتھ"
-    },
-    "evolution": {
-     "label": "ایوولوشن"
+    "bias": {
+     "label": "بائس"
     },
     "direction": {
      "label": "ڈائریکشن",
@@ -9900,11 +10234,23 @@
       "ٹوئسٹ"
      ]
     },
+    "evolution": {
+     "label": "ایوولوشن"
+    },
+    "octaves": {
+     "label": "آکٹیوز"
+    },
+    "offset": {
+     "label": "آفسیٹ"
+    },
+    "parallax": {
+     "label": "پیرالیکس"
+    },
     "scale": {
      "label": "اسکیل"
     },
-    "stretch": {
-     "label": "اسٹریچ"
+    "screenSpace": {
+     "label": "اسکرین اسپیس"
     },
     "seed": {
      "label": "سیڈ"
@@ -9912,14 +10258,11 @@
     "singleAxis": {
      "label": "سنگل ایکسس"
     },
-    "screenSpace": {
-     "label": "اسکرین اسپیس"
+    "strength": {
+     "label": "اسٹرینتھ"
     },
-    "octaves": {
-     "label": "آکٹیوز"
-    },
-    "bias": {
-     "label": "بائس"
+    "stretch": {
+     "label": "اسٹریچ"
     }
    }
   },
@@ -9930,29 +10273,30 @@
     "angle": {
      "label": "زاویہ"
     },
-    "magnitude": {
-     "label": "شدت"
+    "axes": {
+     "label": "اسٹائل",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ"
+     ]
     },
-    "phase": {
-     "label": "فیز"
-    },
-    "spacing": {
-     "label": "اسپیسنگ"
-    },
-    "speed": {
-     "label": "اسپیڈ"
-    },
-    "warp": {
-     "label": "وارپ اینگل"
-    },
-    "screenSpace": {
-     "label": "اسکرین اسپیس"
+    "crossMagnitude": {
+     "label": "کراس شدت"
     },
     "crossSpacing": {
      "label": "کراس اسپیسنگ"
     },
-    "crossMagnitude": {
-     "label": "کراس شدت"
+    "damping": {
+     "label": "ڈیمپنگ"
+    },
+    "dampingOrigin": {
+     "label": "ڈیمپنگ اینکر"
+    },
+    "dampingSpace": {
+     "label": "ڈیمپنگ اسپیسنگ"
+    },
+    "magnitude": {
+     "label": "شدت"
     },
     "origin": {
      "label": "اوریجن",
@@ -9961,14 +10305,17 @@
       "اسکرین نیچے بائیں"
      ]
     },
-    "damping": {
-     "label": "ڈیمپنگ"
+    "phase": {
+     "label": "فیز"
     },
-    "dampingSpace": {
-     "label": "ڈیمپنگ اسپیسنگ"
+    "screenSpace": {
+     "label": "اسکرین اسپیس"
     },
-    "dampingOrigin": {
-     "label": "ڈیمپنگ اینکر"
+    "spacing": {
+     "label": "اسپیسنگ"
+    },
+    "speed": {
+     "label": "اسپیڈ"
     },
     "style": {
      "label": "اسٹائل",
@@ -9977,12 +10324,8 @@
       "اسٹینڈرڈ"
      ]
     },
-    "axes": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ"
-     ]
+    "warp": {
+     "label": "وارپ اینگل"
     }
    }
   },
@@ -10027,6 +10370,15 @@
       "بند"
      ]
     },
+    "alight": {
+     "label": "ترتیب",
+     "options": [
+      "کلاسک",
+      "اسٹینڈرڈ",
+      "اسٹینڈرڈ",
+      "اسٹینڈرڈ"
+     ]
+    },
     "alpha": {
      "label": "الفا"
     },
@@ -10065,214 +10417,6 @@
     },
     "zoom": {
      "label": "طاقت"
-    },
-    "alight": {
-     "label": "ترتیب",
-     "options": [
-      "کلاسک",
-      "اسٹینڈرڈ",
-      "اسٹینڈرڈ",
-      "اسٹینڈرڈ"
-     ]
-    }
-   }
-  },
-  "ring": {
-   "description": "لیئر کو ہموار سطحوں والے ایک چھلے کے گرد لپیٹتا ہے، ایک چھوٹے پائپ کی طرح، روشنی اور گہرائی کے ساتھ۔",
-   "name": "چھلا",
-   "params": {
-    "orientA": {
-     "label": "اورینٹیشن α"
-    },
-    "orientB": {
-     "label": "اورینٹیشن β"
-    },
-    "orientG": {
-     "label": "اورینٹیشن γ"
-    },
-    "rotX": {
-     "label": "روٹیشن X"
-    },
-    "rotY": {
-     "label": "روٹیشن Y"
-    },
-    "rotZ": {
-     "label": "روٹیشن Z"
-    },
-    "radius": {
-     "label": "ریڈیس"
-    },
-    "thickness": {
-     "label": "چوڑائی"
-    },
-    "height": {
-     "label": "لمبائی"
-    },
-    "smoothing": {
-     "label": "سموتھنگ"
-    },
-    "position": {
-     "label": "پوزیشن"
-    },
-    "alZ": {
-     "label": "پوزیشن Z"
-    },
-    "scale": {
-     "label": "اسکیل"
-    },
-    "intensity": {
-     "label": "روشنی کی شدت"
-    },
-    "shine": {
-     "label": "شائن"
-    },
-    "spec": {
-     "label": "اسپیکیولرٹی"
-    },
-    "ambient": {
-     "label": "ایمبیئنٹ"
-    },
-    "lightColor": {
-     "label": "رنگ"
-    },
-    "lightDir": {
-     "label": "ڈائریکشن"
-    },
-    "lightDepth": {
-     "label": "بلندی"
-    },
-    "texMirror": {
-     "label": "مرر"
-    },
-    "texRepeatX": {
-     "label": "ریپیٹ X"
-    },
-    "texRepeatY": {
-     "label": "ریپیٹ Y"
-    },
-    "texAngle": {
-     "label": "ٹیکسچر اینگل"
-    },
-    "texCrop": {
-     "label": "کروپ"
-    }
-   }
-  },
-  "warmglow": {
-   "description": "لیئر کو بلر کرتا ہے اور ہر رنگ میں بلر اور تصویر میں سے گہرا حصہ رکھتا ہے، جس سے سائے روشن حصوں میں نرمی سے پھیل جاتے ہیں۔ ماسک اثر کو مستطیل، بیضوی یا کثیر الاضلاع تک محدود کرتا ہے۔",
-   "name": "وارم گلو",
-   "params": {
-    "blur": {
-     "label": "لیول"
-    },
-    "mask": {
-     "label": "ماسک",
-     "options": [
-      "کوئی نہیں",
-      "مستطیل",
-      "بیضوی",
-      "کثیر الاضلاع"
-     ]
-    },
-    "maskCenter": {
-     "label": "ماسک کی پوزیشن"
-    },
-    "maskWidth": {
-     "label": "ماسک کی چوڑائی"
-    },
-    "maskHeight": {
-     "label": "ماسک کی اونچائی"
-    },
-    "sides": {
-     "label": "اطراف"
-    },
-    "feather": {
-     "label": "فیدر"
-    }
-   }
-  },
-  "brokenglass": {
-   "description": "تصویر کو اس شیشے کی طرح توڑتا ہے جسے ٹکر کے مقام پر مارا گیا ہو: وہاں سے دراڑیں پھیلتی ہیں، پھر ٹکڑے الگ ہو کر بکھر جاتے ہیں، 3D میں گھومتے اور گرتے ہوئے۔ سالم شیشے سے اڑتے ٹکڑوں تک جانے کے لیے پیش رفت کو 0 سے 100% تک اینیمیٹ کریں۔ محفوظ کیے گئے پروجیکٹ کلاسک انداز برقرار رکھتے ہیں۔",
-   "name": "ٹوٹا ہوا شیشہ",
-   "params": {
-    "crackBright": {
-     "label": "دراڑ کی چمک"
-    },
-    "crackWidth": {
-     "label": "دراڑ کی چوڑائی"
-    },
-    "cracks": {
-     "label": "دراڑ کی لکیریں"
-    },
-    "debris": {
-     "label": "ٹکڑے"
-    },
-    "edges": {
-     "label": "کنارے کی ہائی لائٹ"
-    },
-    "force": {
-     "label": "قوت"
-    },
-    "gravity": {
-     "label": "گریویٹی"
-    },
-    "impact": {
-     "label": "ٹکر کا مقام"
-    },
-    "pieces": {
-     "label": "ٹکڑے"
-    },
-    "progress": {
-     "label": "پروگریس"
-    },
-    "seed": {
-     "label": "سیڈ"
-    },
-    "spin": {
-     "label": "اسپن"
-    },
-    "style": {
-     "label": "اسٹائل",
-     "options": [
-      "کلاسک",
-      "بکھرنا"
-     ]
-    },
-    "tilt": {
-     "label": "3D جھکاؤ"
-    }
-   }
-  },
-  "stabilizer": {
-   "description": "ہلتی ہوئی ویڈیو لیئر کو مستحکم کرتا ہے۔ کم، درمیانہ یا زیادہ چنیں؛ کلپ میں کیمرے کی حرکت ایک بار ناپی جاتی ہے اور پروجیکٹ کے ساتھ محفوظ رہتی ہے، پھر تصویر کو جھٹکوں کے الٹ سرکایا اور گھمایا جاتا ہے، کناروں کو چھپانے جتنا زوم رکھ کر۔ اونچے لیول تصویر کو زیادہ مستحکم رکھتے ہیں۔",
-   "name": "اسٹیبلائزر",
-   "params": {
-    "stabilization": {
-     "label": "اسٹیبلائزیشن",
-     "options": [
-      "بند",
-      "کم",
-      "درمیانہ",
-      "زیادہ"
-     ]
-    }
-   }
-  },
-  "lightsweep": {
-   "name": "Light Sweep",
-   "description": "Sweeps a soft band of light across the layer.",
-   "params": {
-    "angle": {
-     "label": "Angle"
-    },
-    "width": {
-     "label": "Width"
-    },
-    "softness": {
-     "label": "Softness"
-    },
-    "intensity": {
-     "label": "Intensity"
     }
    }
   }

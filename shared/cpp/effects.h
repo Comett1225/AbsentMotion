@@ -11,6 +11,7 @@
 #include <mutex>
 #include <string>
 #include <tuple>
+#include <unordered_map>
 #include <vector>
 
 class SkImage;
@@ -33,11 +34,11 @@ public:
     bool behind(const Layer& layer) const;
     float reach(const Layer& layer, double timeMs) const;
     bool steady(const Layer& layer, float from, float to) const;
-    bool grabs(const std::vector<Layer>& layers) const;
+    bool grabs(const std::vector<Layer>& layers, double timeMs) const;
     bool turnCorners(const Layer& layer, double timeMs, SkPoint corners[4]) const;
     bool draw(SkCanvas* canvas, const Scene& scene, const Layer& layer, double timeMs, const SkRect& area, const SkMatrix& placed,
               const std::function<void(SkCanvas*)>& source, const std::function<void(SkCanvas*)>& below, const Grab& grab = nullptr,
-              const Upload& upload = nullptr, float sourceInset = 0) const;
+              const Upload& upload = nullptr, float sourceInset = 0, const std::function<void(SkCanvas*)>& over = nullptr) const;
     void forgetHeld();
 
 private:
@@ -55,6 +56,7 @@ private:
     };
     struct Definition {
         sk_sp<SkRuntimeEffect> shader;
+        sk_sp<SkRuntimeEffect> colorFilter;
         std::vector<Pass> passes;
         std::map<std::string, sk_sp<SkImage>> images;
         std::string repeat, when;
@@ -80,16 +82,16 @@ private:
     int method(const LayerEffect& e, const Definition* d, float t) const;
     std::shared_ptr<const Palette> palette(const LayerEffect& e, const Definition* d, float t) const;
     int diffusing(const Layer& layer, int lift, float t) const;
-    bool mayDiffuse(const LayerEffect& e, const Definition* d) const;
     sk_sp<SkImageFilter> chain(const Scene& scene, const Layer& layer, double timeMs, const SkRect& area, const SkRect& seen,
                                const SkRect& drawn, const SkMatrix& placed, sk_sp<SkImageFilter> content, sk_sp<SkImageFilter> below,
-                               int before = -1, int from = -1, const SkRect* window = nullptr, float sourceInset = 0) const;
+                               int before = -1, int from = -1, const SkRect* window = nullptr, float sourceInset = 0,
+                               const std::vector<SkRect>* stepCrops = nullptr, const std::vector<float>* stepRadii = nullptr) const;
     sk_sp<SkImageFilter> staged(const Definition& d, const LayerEffect& e, float t, sk_sp<SkImageFilter> f, float radius, const SkRect& bounds,
                                 const std::function<void(SkRuntimeShaderBuilder&, float)>& fill) const;
     bool reaches(const Layer& layer) const;
     sk_sp<SkImage> held(SkCanvas* canvas, const Scene& scene, const Layer& layer, double timeMs, const SkRect& bounds, SkIRect* taken,
                         SkIRect* subset, SkMatrix* fromDevice) const;
-    std::map<std::string, Definition> fDefinitions;
+    std::unordered_map<std::string, Definition> fDefinitions;
     mutable std::mutex fHeldLock;
     mutable std::map<std::tuple<int64_t, int, int>, Held> fHeld;
 };

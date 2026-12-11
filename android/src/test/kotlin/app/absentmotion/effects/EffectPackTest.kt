@@ -74,17 +74,20 @@ class EffectPackTest {
         assertEquals(listOf("Black", "Layer Color", "Texture Color"), effect.params.single { it.id == "coloring" }.options)
         assertEquals(listOf("1.000000", "1.000000", "1.000000,1.000000", "0.000000", "1.000000", "false", "1.000000",
             "#ff88ccee", "1.000000", "1.000000", "0.800000", "30.000000", "0.600000", "#ffffffff", "#ffffffff",
-            "75.000000,-75.000000", "600.000000", "0.100000", "1.000000"), effect.params.map { it.default })
+            "75.000000,-75.000000", "600.000000", "0.100000", "1.000000", "false"), effect.params.map { it.default })
         val images = JSONObject(File(pack, "bumpmap2.json").readText()).getJSONObject("images")
-        assertEquals(setOf("canvasMap", "leatherMap", "earthMap", "plasterMap", "woodMap", "stuccoMap"), effect.images.keys)
+        val surfaces = setOf("canvasMap", "leatherMap", "earthMap", "plasterMap", "woodMap", "stuccoMap")
+        assertEquals(surfaces + setOf("alightCanvasA", "alightCanvasB"), effect.images.keys)
         val runtime = effect.runtimeXml()
         for ((name, encoded) in effect.images) {
             val bytes = Base64.getDecoder().decode(encoded)
             assertTrue(bytes.contentEquals(File(pack, images.getString(name)).readBytes()))
             val png = ImageIO.read(bytes.inputStream())
-            assertEquals(1024, png.width)
             assertEquals(1024, png.height)
-            assertEquals(1, png.raster.numBands)
+            if (name in surfaces) {
+                assertEquals(1024, png.width)
+                assertEquals(1, png.raster.numBands)
+            } else assertTrue(png.width <= 1024)
             assertTrue(runtime.contains(encoded))
         }
     }

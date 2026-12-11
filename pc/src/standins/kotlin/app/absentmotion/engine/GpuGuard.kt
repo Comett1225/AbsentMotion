@@ -64,10 +64,15 @@ object GpuGuard {
         return listOf(command) + options + listOf("-cp", classes, "app.absentmotion.pc.MainKt", PROBE)
     }
 
+    internal fun probeEnvironment(env: MutableMap<String, String>, extra: Map<String, String> = emptyMap()) {
+        env.remove("_JPACKAGE_LAUNCHER")
+        env.putAll(extra)
+    }
+
     fun probe(command: List<String>, dir: File, timeoutMs: Long, environment: Map<String, String> = emptyMap()): Boolean? {
         val process = try {
             ProcessBuilder(command).directory(dir.takeIf { it.isDirectory }).redirectErrorStream(true).redirectOutput(ProcessBuilder.Redirect.DISCARD)
-                .apply { environment().putAll(environment) }.start()
+                .apply { probeEnvironment(environment(), environment) }.start()
         } catch (e: Exception) {
             return null
         }

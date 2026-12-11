@@ -77,9 +77,11 @@ internal class ToolWork(private val scope: CoroutineScope, private val context: 
     var saving by mutableStateOf(false)
         private set
     val running: Boolean get() = step is ToolStep.Running
+    var download by mutableStateOf<Int?>(null)
 
     fun start(block: suspend (progress: (Float) -> Unit) -> Compressed) {
         if (running) return
+        download = null
         step = ToolStep.Running(0)
         job = scope.launch {
             try {
@@ -203,13 +205,7 @@ internal fun ToolBar(
     Column(Modifier.fillMaxWidth().background(Am.Card).padding(16.dp)) {
         Box(Modifier.fillMaxWidth().height(48.dp), contentAlignment = Alignment.CenterStart) {
             when (step) {
-                is ToolStep.Running -> Column(Modifier.fillMaxWidth()) {
-                    Text(stringResource(running, step.percent), color = Am.Navy, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    LinearProgressIndicator(
-                        progress = { step.percent / 100f }, Modifier.fillMaxWidth().padding(top = 10.dp).clip(RoundedCornerShape(4.dp)),
-                        color = Am.Accent, trackColor = Am.Navy.copy(alpha = 0.12f),
-                    )
-                }
+                is ToolStep.Running -> ToolProgress(work, stringResource(running, step.percent), step.percent)
                 is ToolStep.Done -> BarText(doneText, Am.Navy)
                 is ToolStep.Failed -> BarText(stringResource(R.string.tools_failed, step.message), Am.Accent)
                 ToolStep.Ready -> if (hint != null) BarText(hint, if (warn) Am.Accent else Am.Navy)
@@ -234,6 +230,18 @@ internal fun ToolBar(
                 else -> BigButton(startLabel, Modifier.weight(1f), startIcon, enabled = canStart, onClick = onStart)
             }
         }
+    }
+}
+
+@Composable
+internal fun ToolProgress(work: ToolWork, text: String, percent: Int) {
+    val download = work.download
+    Column(Modifier.fillMaxWidth()) {
+        Text(if (download != null) "${stringResource(R.string.ai_downloading_model)} $download%" else text, color = Am.Navy, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        LinearProgressIndicator(
+            progress = { (download ?: percent) / 100f }, Modifier.fillMaxWidth().padding(top = 10.dp).clip(RoundedCornerShape(4.dp)),
+            color = if (download != null) Am.Navy else Am.Accent, trackColor = Am.Navy.copy(alpha = 0.12f),
+        )
     }
 }
 

@@ -1,6 +1,7 @@
 package app.absentmotion.ui.home
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import app.absentmotion.ui.AppDialog
 import app.absentmotion.globalState
 import app.absentmotion.ui.theme.pressShape
 import app.absentmotion.model.finiteDouble
@@ -15,6 +16,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
+import androidx.compose.foundation.gestures.horizontalDrag
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -36,7 +39,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -391,7 +393,7 @@ fun TemplateEditor(templateId: String, engine: EngineThread, settings: AppSettin
         stringResource(R.string.template_finish_title), stringResource(R.string.template_finish_body),
         stringResource(R.string.template_keep_editing_template), { asking = 0 }, stringResource(R.string.template_go_to_timeline), { asking = 0; playing = false; onContinue(working) },
     )
-    if (frozen) AlertDialog(
+    if (frozen) AppDialog(
         onDismissRequest = { frozen = false }, title = { Text(stringResource(R.string.video_frozen)) },
         text = { Text(stringResource(R.string.your_video_ended_early_so_its)) },
         confirmButton = { DialogPill(stringResource(R.string.ok)) { frozen = false } },
@@ -426,11 +428,21 @@ private fun Track(progress: Float, lit: Pair<Float, Float>?, modifier: Modifier,
         modifier.fillMaxWidth().height(32.dp).pointerInput(Unit) {
             awaitEachGesture {
                 val down = awaitFirstDown()
-                onSeek((down.position.x / size.width).coerceIn(0f, 1f))
-                do {
-                    val event = awaitPointerEvent()
-                    event.changes.first().let { onSeek((it.position.x / size.width).coerceIn(0f, 1f)); it.consume() }
-                } while (event.changes.any { it.pressed })
+                if (size.width <= 0) return@awaitEachGesture
+                val drag = awaitHorizontalTouchSlopOrCancellation(down.id) { change, _ -> change.consume() }
+                if (drag != null) {
+                    onSeek((drag.position.x / size.width).coerceIn(0f, 1f))
+                    horizontalDrag(drag.id) { change ->
+                        onSeek((change.position.x / size.width).coerceIn(0f, 1f))
+                        change.consume()
+                    }
+                } else {
+                    val up = currentEvent.changes.firstOrNull { it.id == down.id }
+                    if (up != null && !up.pressed && !up.isConsumed && (up.position - down.position).getDistance() <= viewConfiguration.touchSlop) {
+                        up.consume()
+                        onSeek((up.position.x / size.width).coerceIn(0f, 1f))
+                    }
+                }
             }
         },
     ) {
@@ -464,7 +476,7 @@ private fun SlotCell(picture: ImageBitmap?, selected: Boolean, mode: MediaFillMo
 
 @Composable
 private fun Ask(title: String, body: String, stay: String, onStay: () -> Unit, go: String, onGo: () -> Unit) {
-    AlertDialog(
+    AppDialog(
         onDismissRequest = onStay, title = { Text(title) }, text = { Text(body) },
         confirmButton = { DialogPill(go, onClick = onGo) },
         dismissButton = { DialogPill(stay, primary = false, editor = true, onClick = onStay) },

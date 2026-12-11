@@ -181,7 +181,7 @@ private fun UpdateCard(icon: ImageVector, title: String, onDismiss: () -> Unit, 
     val wide = adaptiveWindowIsWide()
     if (wide) {
         Dialog(onDismiss, sheetDialogProperties()) {
-            AdaptiveWindow(1000.dp, 440.dp) { WideUpdateCard(icon, title, version, content) }
+            AdaptiveWindow(1000.dp, 440.dp, onDismiss = onDismiss) { WideUpdateCard(icon, title, version, content) }
         }
         return
     }

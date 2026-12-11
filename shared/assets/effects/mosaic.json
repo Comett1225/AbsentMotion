@@ -48,7 +48,21 @@
     "Cell",
     "Corner"
    ]
+  },
+  {
+   "id": "cellSize",
+   "label": "Size",
+   "type": "float",
+   "default": -1,
+   "min": -1,
+   "max": 2000,
+   "step": 0.1,
+   "when": {
+    "average": [
+     2
+    ]
+   }
   }
  ],
- "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float count;\nuniform float2 stretch;\nuniform float2 offset;\nuniform float average;\nhalf4 main(float2 coord) {\n    float2 dims = max(abs(stretch), float2(0.01)) * size.y / max(count, 1.0);\n    float2 o = size * 0.5 + offset;\n    float2 n = floor((coord - o) / dims);\n    bool clear = average > 0.5;\n    float2 start = clear ? n + float2(-0.5, 0.5) : n;\n    float4 sum = float4(0.0);\n    for (int j = 0; j < 4; j++) {\n        for (int i = 0; i < 4; i++) {\n            float2 q = o + (start + (float2(float(i), float(j)) + 0.5) / 4.0) * dims;\n            if (!clear || (q.x >= 0.0 && q.y >= 0.0 && q.x <= size.x && q.y <= size.y)) sum += float4(image.eval(q));\n        }\n    }\n    return half4(sum / 16.0);\n}\n"
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float4 screen;\nuniform float time;\nuniform float count;\nuniform float2 stretch;\nuniform float2 offset;\nuniform float average;\nuniform float cellSize;\nhalf4 main(float2 coord) {\n    bool clear = average > 0.5;\n    if (clear && cellSize >= -0.001 && cellSize <= 0.001) return half4(0.0);\n    float baseCell = clear && cellSize > 0.001 ? cellSize : size.y / max(count, 1.0);\n    float2 dims = max(abs(stretch), float2(0.01)) * baseCell;\n    float2 o = size * 0.5 + offset;\n    float2 n = floor((coord - o) / dims);\n    if (clear) {\n        float2 start = n + float2(-0.55, 0.60);\n        float2 lo = screen.xy + 0.5;\n        float2 hi = screen.xy + screen.zw - 0.5;\n        float4 sum = float4(0.0);\n        float4 vsum = float4(0.0);\n        for (int j = 0; j < 6; j++) {\n            float qy = clamp(o.y + (start.y + (float(j) + 0.5) / 6.0) * dims.y, lo.y, hi.y);\n            if (qy >= 0.0 && qy <= size.y) {\n                float cx = clamp(coord.x, lo.x, hi.x);\n                if (cx >= 0.0 && cx <= size.x) vsum += float4(image.eval(float2(cx, qy)));\n                for (int i = 0; i < 6; i++) {\n                    float qx = clamp(o.x + (start.x + (float(i) + 0.5) / 6.0) * dims.x, lo.x, hi.x);\n                    if (qx >= 0.0 && qx <= size.x) sum += float4(image.eval(float2(qx, qy)));\n                }\n            }\n        }\n        return half4(mix(sum / 36.0, vsum / 6.0, 0.08));\n    }\n    float4 sum = float4(0.0);\n    for (int j = 0; j < 4; j++) {\n        for (int i = 0; i < 4; i++) {\n            float2 q = o + (n + (float2(float(i), float(j)) + 0.5) / 4.0) * dims;\n            sum += float4(image.eval(q));\n        }\n    }\n    return half4(sum / 16.0);\n}\n"
 }

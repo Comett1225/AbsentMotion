@@ -60,7 +60,7 @@ object Palettes {
         null
     }
 
-    fun fromPixels(argb: IntArray, limit: Int = MAX_PICTURE_COLORS): List<Int> {
+    fun fromPixels(argb: IntArray, limit: Int = MAX_PICTURE_COLORS, reduced: Int = limit): List<Int> {
         val seen = LinkedHashSet<Int>()
         var last = -1
         for (p in argb) {
@@ -69,7 +69,7 @@ object Palettes {
             if (rgb == last) continue
             last = rgb
             seen.add(rgb)
-            if (seen.size > limit) return reduce(argb, limit)
+            if (seen.size > limit) return reduce(argb, reduced)
         }
         return seen.toList()
     }

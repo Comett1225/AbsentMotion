@@ -6,6 +6,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <set>
+#include <string_view>
 #include <unordered_map>
 
 #include "include/core/SkCanvas.h"
@@ -493,6 +494,7 @@ void BindLinks(std::vector<Layer>& layers) {
     if (!linked) return;
     auto context = std::make_shared<LinkContext>();
     context->layers = layers;
+    for (auto& l : context->layers) LinkAnims(l, [](Anim& a) { a.linkContext.reset(); });
     for (size_t i = 0; i < layers.size(); i++) context->ids.emplace(layers[i].id, i);
     for (auto& l : layers) LinkAnims(l, [&](Anim& a) { if (!a.links.empty()) a.linkContext = context; });
 }
@@ -606,6 +608,7 @@ bool ParseLayer(const XmlNode& node, int fps, Layer* out) {
     }
     l.startTime = IntAttr(*n, "startTime", 0);
     l.endTime = std::max(l.startTime, IntAttr(*n, "endTime", 0));
+    l.retiming.hostFps = fps;
     l.hidden = StrAttr(*n, "hidden") == "true";
     l.force3d = StrAttr(*n, "threeD") == "true";
     l.mixPieces = StrAttr(*n, "mixPieces") != "false";
@@ -753,6 +756,82 @@ bool ParseScene(const std::string& xml, Scene* scene, std::string* error) {
     Scene next;
     if (!root || !SetSceneRoot(*root, next, error)) return false;
     for (const auto& child : root->children) ReadSceneChild(*child, next);
+    return FinishScene(*root, std::move(next), scene);
+}
+
+static uint64_t SpanKey(std::string_view span) {
+    uint64_t h = 0x9E3779B97F4A7C15ull ^ span.size();
+    size_t i = 0;
+    for (; i + 8 <= span.size(); i += 8) {
+        uint64_t word;
+        memcpy(&word, span.data() + i, 8);
+        h = (h ^ word) * 0xff51afd7ed558ccdull;
+        h ^= h >> 32;
+    }
+    uint64_t tail = 0;
+    memcpy(&tail, span.data() + i, span.size() - i);
+    h = (h ^ tail) * 0xc4ceb9fe1a85ec53ull;
+    return h ^ (h >> 29);
+}
+
+bool ParseScene(const std::string& xml, Scene* scene, std::string* error, SceneKeys* keys) {
+    static constexpr std::string_view kProlog = "<?xml version='1.0' encoding='UTF-8' ?>\n<";
+    const std::string_view text(xml);
+    const auto whole = [&] {
+        if (keys) keys->layers.clear();
+        return ParseScene(xml, scene, error);
+    };
+    if (!keys || text.substr(0, kProlog.size()) != kProlog) return whole();
+    const size_t nameStart = kProlog.size();
+    const size_t headEnd = text.find('>', nameStart);
+    if (headEnd == std::string_view::npos || headEnd + 1 >= text.size() || text[headEnd - 1] == '/' || text[headEnd + 1] != '\n') return whole();
+    const size_t nameEnd = std::min(text.find_first_of(" >", nameStart), headEnd);
+    const std::string close = "</" + std::string(text.substr(nameStart, nameEnd - nameStart)) + ">\n";
+    if (text.size() < headEnd + 2 + close.size() || text.substr(text.size() - close.size()) != close) return whole();
+    const size_t bodyStart = headEnd + 2, bodyEnd = text.size() - close.size();
+    std::vector<size_t> starts;
+    for (size_t at = bodyStart; at < bodyEnd;) {
+        if (text.compare(at, 3, "  <") == 0 && at + 3 < bodyEnd && text[at + 3] != '/') starts.push_back(at);
+        const size_t eol = text.find('\n', at);
+        if (eol == std::string_view::npos || eol >= bodyEnd) break;
+        at = eol + 1;
+    }
+    if (starts.empty() || starts.front() != bodyStart) return whole();
+    CNumbers();
+    const auto root = ParseXml(std::string(text.substr(0, headEnd + 1)) + close, error);
+    Scene next;
+    if (!root || !SetSceneRoot(*root, next, error)) return false;
+    if (StrAttr(*root, "alightImport") == "true") return whole();
+    std::unordered_map<uint64_t, std::vector<size_t>> old;
+    if (keys->fps == next.fps && keys->layers.size() == scene->layers.size()) {
+        for (size_t i = 0; i < keys->layers.size(); i++) old[keys->layers[i]].push_back(i);
+    }
+    std::vector<std::pair<bool, size_t>> order;
+    std::vector<Layer> fresh;
+    std::vector<uint64_t> made;
+    for (size_t i = 0; i < starts.size(); i++) {
+        const std::string_view span = text.substr(starts[i], (i + 1 < starts.size() ? starts[i + 1] : bodyEnd) - starts[i]);
+        const uint64_t key = SpanKey(span);
+        const auto found = old.find(key);
+        if (found != old.end() && !found->second.empty()) {
+            order.emplace_back(true, found->second.back());
+            found->second.pop_back();
+            made.push_back(key);
+            continue;
+        }
+        const auto node = ParseXml(std::string(span), error);
+        if (!node) return false;
+        ReadSceneChild(*node, next);
+        if (next.layers.empty()) continue;
+        order.emplace_back(false, fresh.size());
+        fresh.push_back(std::move(next.layers.back()));
+        next.layers.pop_back();
+        made.push_back(key);
+    }
+    next.layers.reserve(order.size());
+    for (const auto& [kept, index] : order) next.layers.push_back(std::move(kept ? scene->layers[index] : fresh[index]));
+    keys->layers = std::move(made);
+    keys->fps = next.fps;
     return FinishScene(*root, std::move(next), scene);
 }
 

@@ -248,35 +248,14 @@ class DeskCustomToolsTest {
         }
     }
 
-    @Test fun frameGrabRendersTheFrameAtFullSizeAndCopiesIt() {
+    @Test fun anInstalledFrameGrabMakesWayForTheBuiltInTool() {
         val tool = example("frame-grab")
-        val rendered = ArrayList<Pair<Int?, File>>()
-        val project = object : app.absentmotion.tools.custom.ToolProject {
-            override fun info(): Map<String, Any?> = mapOf("id" to "p1", "name" to "Test", "width" to 1920, "height" to 1080, "fps" to 30, "durationMs" to 10_000, "timeMs" to 1000)
-            override fun layers() = listOf(mapOf<String, Any?>("id" to "1", "kind" to "shape"))
-            override suspend fun commit(adds: List<Pair<File, Long>>, keys: List<app.absentmotion.tools.custom.KeyChange>) {}
-            override suspend fun frame(ms: Int?, out: File): Boolean {
-                rendered += ms to out
-                val scene = app.absentmotion.model.Scene.parse("""<scene width="1920" height="1080" fps="30" totalTime="10000" bgcolor="#ff2050c0"><shape id="1" startTime="0" endTime="10000" fillType="color" s=".rect"><transform><location value="960,540,0"/></transform><property name="size" type="vec2" value="400,300"/><fillColor value="#ffff8000"/></shape></scene>""")
-                val root = File("..").canonicalFile
-                app.absentmotion.pc.engine.DesktopEngine(root.resolve("shared/assets"), root).use { engine ->
-                    engine.setScene(scene, null)
-                    javax.imageio.ImageIO.write(engine.render(ms ?: 1000, 1920, 1080), "png", out)
-                }
-                return true
-            }
-        }
-        val end = runBlocking { app.absentmotion.tools.custom.runToolEvent(context, tool, "onButton", org.json.JSONArray().put("grab").put(event(null, settingsOf(tool))), project, store) }
-        assertEquals(app.absentmotion.tools.custom.EventEnd.Done, end)
-        assertEquals(1, rendered.size)
-        assertEquals(null, rendered.single().first)
-        val toast = app.absentmotion.tools.custom.ToolEffects.takeToast(tool.key)
-        assertTrue(toast, toast == "Copied to the clipboard" || toast == "Could not copy to the clipboard")
-        if (toast == "Copied to the clipboard" && !java.awt.GraphicsEnvironment.isHeadless()) {
-            val image = java.awt.Toolkit.getDefaultToolkit().systemClipboard.getData(java.awt.datatransfer.DataFlavor.imageFlavor) as java.awt.Image
-            assertEquals(1920, image.getWidth(null))
-            assertEquals(1080, image.getHeight(null))
-        }
+        val other = example("build-timer")
+        assertTrue(tool.signed)
+        val listed = store.list().map { it.key }
+        assertTrue(tool.key !in listed)
+        assertTrue(other.key in listed)
+        assertTrue(!tool.folder.exists())
     }
 
     @Test fun clipboardAndSaveNeedTheirOwnPermissions() {

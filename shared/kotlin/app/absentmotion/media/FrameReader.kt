@@ -88,7 +88,13 @@ internal class FrameReader(private val context: Context, private val uri: String
         if (wanted.isEmpty()) return 0
         val decoder = checkNotNull(codec) { "The video reader is closed" }
         var done = 0
-        return systemOrFfamp({ decoded(decoder, wanted) { at, yuv -> consume(at, yuv); done++ } }, ::rescued) { done + it.read(wanted.drop(done), consume) }
+        var theirs: Throwable? = null
+        return systemOrFfamp({
+            decoded(decoder, wanted) { at, yuv ->
+                try { consume(at, yuv) } catch (e: Throwable) { theirs = e; throw e }
+                done++
+            }
+        }, { if (it === theirs) null else rescued(it) }) { done + it.read(wanted.drop(done), consume) }
     }
 
     private suspend fun decoded(decoder: MediaCodec, wanted: List<Long>, consume: suspend (Long, Yuv) -> Unit): Int {

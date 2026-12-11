@@ -52,7 +52,11 @@ internal object AiNative {
     external fun nativeCutout(handle: Long, bitmap: Bitmap, size: Int): Int
     external fun nativeInpaint(handle: Long, pixels: IntArray, mask: ByteArray, width: Int, height: Int, output: IntArray): Int
     external fun nativeInterpolate(handle: Long, first: IntArray, second: IntArray, width: Int, height: Int, t: Float, padding: Int, maxPixels: Int, output: IntArray): Int
+    external fun nativeOpenStrict(param: String, bin: String): Long
+    external fun nativeForward(handle: Long, input: FloatArray, shapes: IntArray, output: FloatArray, outShapes: IntArray): Int
 }
+
+internal class Tensor(val data: FloatArray, val w: Int, val h: Int = 1, val c: Int = 1)
 
 internal suspend fun <T> runCancellable(clear: () -> Unit, cancel: () -> Unit, work: () -> T): T = coroutineScope {
     clear()
@@ -80,8 +84,24 @@ internal class AiNet private constructor(private val handle: Long, private val g
         return output
     }
 
+    suspend fun forward(inputs: List<Tensor>, outputs: Int, room: Int): List<Tensor> {
+        val shapes = inputs.flatMap { listOf(it.w, it.h, it.c) }.toIntArray()
+        val flat = if (inputs.size == 1) inputs[0].data else FloatArray(inputs.sumOf { it.data.size }).also { all ->
+            var at = 0
+            for (t in inputs) { t.data.copyInto(all, at); at += t.data.size }
+        }
+        val out = FloatArray(room)
+        val outShapes = IntArray(outputs * 3)
+        checkResult(blocking { AiNative.nativeForward(handle, flat, shapes, out, outShapes) })
+        var at = 0
+        return List(outputs) { i ->
+            val size = outShapes[i * 3] * outShapes[i * 3 + 1] * outShapes[i * 3 + 2]
+            Tensor(out.copyOfRange(at, at + size), outShapes[i * 3], outShapes[i * 3 + 1], outShapes[i * 3 + 2]).also { at += size }
+        }
+    }
+
     suspend fun cutout(bitmap: Bitmap, size: Int) = checkResult(blocking {
-        if (app.absentmotion.platform.PlatformFeatures.desktop) app.absentmotion.platform.desktopCutout(handle, bitmap, size)
+        if (app.absentmotion.platform.PlatformFeatures.desktopAi) app.absentmotion.platform.desktopCutout(handle, bitmap, size)
         else AiNative.nativeCutout(handle, bitmap, size)
     })
 
@@ -108,15 +128,24 @@ internal class AiNet private constructor(private val handle: Long, private val g
 
         @Volatile var cpuOnly = false
 
+        fun openStrict(context: Context, model: AiModel, paramName: String, binName: String): AiNet {
+            check(AiNative.loaded) { AppText.get(R.string.ai_runtime_unavailable) }
+            model.verify(context)
+            val handle = AiNative.nativeOpenStrict(model.file(context, paramName).path, model.file(context, binName).path)
+            if (handle == 0L) model.verify(context, fresh = true)
+            check(handle != 0L) { AppText.get(R.string.ai_model_failed) }
+            return AiNet(handle, null)
+        }
+
         fun open(context: Context, model: AiModel, blend: AiModel? = null, weight: Float = 1f, gpu: Boolean = AiDevice.gpuProven(context, model),
-                 paramName: String? = model.param): AiNet {
+                 paramName: String? = model.param, binName: String = model.bin): AiNet {
             check(AiNative.loaded) { AppText.get(R.string.ai_runtime_unavailable) }
             model.verify(context)
             blend?.verify(context)
             val param = model.file(context, checkNotNull(paramName)).path
             val useGpu = gpu && !cpuOnly && !app.absentmotion.Tier.openGl
             if (useGpu) AiDevice.gpuRunning(context, true)
-            val bin = model.file(context, model.bin).path
+            val bin = model.file(context, binName).path
             val other = blend?.let { it.file(context, it.bin).path }
             var handle = try {
                 AiNative.nativeOpen(param, bin, other, weight, useGpu)
@@ -131,6 +160,10 @@ internal class AiNet private constructor(private val handle: Long, private val g
                     handle = AiNative.nativeOpen(param, bin, other, weight, false)
                 }
                 AiDevice.gpuRunning(context, false)
+            }
+            if (handle == 0L) {
+                model.verify(context, fresh = true)
+                blend?.verify(context, fresh = true)
             }
             check(handle != 0L) { AppText.get(R.string.ai_model_failed) }
             return AiNet(handle, if (onGpu) context.applicationContext else null)

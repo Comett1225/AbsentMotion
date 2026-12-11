@@ -10,6 +10,14 @@ class ProjectQrTest {
     private val second = "https://example.org/second.absproj"
     private val third = "alight.link/third"
 
+    @Test fun severalPicturesShareOneDeDuplicatedListAndNameTheEmptyOnes() {
+        val batch = projectQrBatch(listOf(listOf(first, second), emptyList(), listOf("plain text"), listOf(second, third), listOf(" $first ")))
+        assertEquals(listOf(first, second, "https://$third"), batch.links.map { it.toString() })
+        assertEquals(listOf(1, 2), batch.missed)
+        assertEquals(emptyList<Int>(), projectQrBatch(listOf(listOf(first))).missed)
+        assertEquals(listOf(0), projectQrBatch(listOf(emptyList())).missed)
+    }
+
     @Test fun readsOneCode() {
         val picture = picture(200, 200, 180, first)
         assertEquals(listOf(first), projectQrLinks(picture, 200, 200))
@@ -28,6 +36,12 @@ class ProjectQrTest {
         val links = projectQrLinks(picture, 600, 400)
         assertEquals(2, links.size)
         assertEquals(setOf(first, second), links.toSet())
+    }
+
+    @Test fun aWebsiteCodeNextToAnAlightCodeIsLeftOut() {
+        val picture = picture(600, 400, 200, first, "https://www.instagram.com/someone", second)
+        assertEquals(setOf(first, second), projectQrLinks(picture, 600, 400).toSet())
+        assertEquals(listOf("https://www.instagram.com/someone"), projectQrLinks(picture(200, 200, 180, "https://www.instagram.com/someone"), 200, 200))
     }
 
     @Test fun readsARotatedCode() {

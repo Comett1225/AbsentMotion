@@ -221,7 +221,7 @@ internal fun markQuickTime(fd: FileDescriptor) {
     Os.pwrite(fd, patched, 0, patched.size, 0)
 }
 
-internal const val MuxBudgetBytes = 8L shl 20
+internal const val MuxBudgetBytes = 24L shl 20
 
 internal class Mux(
     private val sink: SampleSink, private val tracks: Int, private val budget: Long = Long.MAX_VALUE,

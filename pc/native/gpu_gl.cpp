@@ -33,11 +33,14 @@ struct GlGpu : DesktopGpu {
     sk_sp<GrDirectContext> gpu;
     bool bind() { return wglGetCurrentContext() == rc || wglMakeCurrent(dc, rc); }
     GrDirectContext* context() override {
-        if (gpu) bind();
+        if (gpu && !bind()) return nullptr;
         return gpu.get();
     }
     ~GlGpu() override {
-        if (gpu && !bind()) gpu->abandonContext();
+        if (gpu) {
+            if (bind()) gpu->releaseResourcesAndAbandonContext();
+            else gpu->abandonContext();
+        }
         gpu.reset();
         if (rc) {
             if (wglGetCurrentContext() == rc) wglMakeCurrent(nullptr, nullptr);
@@ -117,11 +120,14 @@ struct GlGpu : DesktopGpu {
     sk_sp<GrDirectContext> gpu;
     bool bind() { return currentContext() == rc || makeCurrent(display, surface, surface, rc); }
     GrDirectContext* context() override {
-        if (gpu) bind();
+        if (gpu && !bind()) return nullptr;
         return gpu.get();
     }
     ~GlGpu() override {
-        if (gpu && !bind()) gpu->abandonContext();
+        if (gpu) {
+            if (bind()) gpu->releaseResourcesAndAbandonContext();
+            else gpu->abandonContext();
+        }
         gpu.reset();
         if (rc) {
             if (currentContext() == rc) makeCurrent(display, nullptr, nullptr, nullptr);

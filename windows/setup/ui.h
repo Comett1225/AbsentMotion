@@ -80,6 +80,7 @@ public:
     void Show(const Screen& s) {
         std::lock_guard<std::mutex> l(m_);
         screen_ = s;
+        choice_ = 0;
     }
     Screen Current() {
         std::lock_guard<std::mutex> l(m_);

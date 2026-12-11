@@ -96,14 +96,17 @@ SkM44 BoneLocal(const ModelSkin& s, size_t b, const SkV3& r) {
 std::vector<SkM44> ExactBoneWorlds(const ModelSkin& s, const Layer& l, float t, bool* moved) {
     const size_t count = s.parents.size();
     std::vector<SkV3> turn(count, SkV3{0, 0, 0});
+    bool posed = false;
     for (const Property& p : l.props) {
         const size_t bone = BoneIndex(s, p.name);
         if (bone == count) continue;
         const float degrees = p.anim.get(0, t, 0);
         if (!std::isfinite(degrees) || degrees == 0) continue;
         SetTurn(turn[bone], p.name.back(), degrees);
+        posed = true;
         if (moved) *moved = true;
     }
+    if (moved && !posed) return {};
     std::vector<SkM44> worlds(count);
     for (size_t b = 0; b < count; b++) {
         const SkM44 local = BoneLocal(s, b, turn[b]);
@@ -416,7 +419,8 @@ void DrawModel(SkCanvas* canvas, const Layer& l, double timeMs, float alpha, con
     const float* normalAt = shape.normals(m);
     std::vector<uint32_t> tints;
     if (!l.tints.empty() && !m.parts.empty()) {
-        const int most = *std::max_element(m.parts.begin(), m.parts.end());
+        int most = -1;
+        for (const auto& [index, tint] : l.tints) most = std::max(most, index);
         if (most >= 0) tints.assign((size_t)most + 1, 0xffffffff);
         for (const auto& [index, tint] : l.tints) if (index >= 0 && (size_t)index < tints.size()) tints[(size_t)index] = tint;
     }
@@ -456,6 +460,7 @@ void DrawModel(SkCanvas* canvas, const Layer& l, double timeMs, float alpha, con
         for (end = start + 1; end < faces.size() && imageOf(faces[end]) == image;) end++;
         SkVertices::Builder builder(SkVertices::kTriangles_VertexMode, (int)(end - start) * 3, 0,
                                     SkVertices::kHasColors_BuilderFlag | (image ? SkVertices::kHasTexCoords_BuilderFlag : 0));
+        if (!builder.isValid()) continue;
         SkPoint* positions = builder.positions();
         SkPoint* uvs = builder.texCoords();
         SkColor* colors = builder.colors();

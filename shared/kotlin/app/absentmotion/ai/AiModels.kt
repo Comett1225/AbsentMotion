@@ -23,6 +23,7 @@ import java.net.URL
 
 internal const val CUTOUT_PARAM_768 = "absent-cutout-768.param"
 internal const val CUTOUT_PARAM_1024 = "absent-cutout-1024.param"
+internal const val CUTOUT_SMALL_PARAM = "absent-cutout-s-512.param"
 
 internal class ModelFile(val name: String, val url: String, val bytes: Long, val sha256: String, val wrong: Int = R.string.ai_model_download_wrong)
 
@@ -30,8 +31,9 @@ internal const val MODEL_RELEASE = "$HOME_PAGE/releases/download/ai-models-1/"
 internal const val MODEL_RELEASE_2 = "$HOME_PAGE/releases/download/ai-models-2/"
 internal const val MODEL_RELEASE_3 = "$HOME_PAGE/releases/download/ai-models-3/"
 internal const val MODEL_RELEASE_5 = "$HOME_PAGE/releases/download/ai-models-5/"
-internal const val MODEL_RELEASE_6 = "$HOME_PAGE/releases/download/ai-models-6/"
 internal const val MODEL_RELEASE_7 = "$HOME_PAGE/releases/download/ai-models-7/"
+internal const val MODEL_RELEASE_8 = "$HOME_PAGE/releases/download/ai-models-8/"
+internal const val MODEL_RELEASE_9 = "$HOME_PAGE/releases/download/ai-models-9/"
 internal const val NOISE_MODEL = "deepfilternet3.amdf"
 
 internal object AddonRelease {
@@ -76,14 +78,23 @@ internal enum class AiModel(val folder: String, @StringRes val title: Int, val l
         hosted(CUTOUT_PARAM_768, 19_350, "f5f6b00c7d7e313590c4150252bce38d292b51a77cc46f887175afe2a8577c48", MODEL_RELEASE_3),
         hosted(CUTOUT_PARAM_1024, 19_356, "12cbc7eb86afccbee2dbcd79bee799171ee4adcf4d59f1ff0e9278341885b262", MODEL_RELEASE_3),
         hosted("absent-cutout.bin", 64_875_088, "14d86bb8fa66fc57d900dcf8bba6c823008917bcf2db4207188ba844957acff7", MODEL_RELEASE_3))),
-    Noise("deepfilternet3", R.string.ai_model_noise, "DeepFilterNet3 (MIT or Apache-2.0)", 0.35, listOf(
-        hosted(NOISE_MODEL, 4_297_222, "ed99240a1f8c60b13c6419f56762fbc86c2925dd6df98ad653553b3c316b7aa5", MODEL_RELEASE_6))),
+    CutoutSmall("cutout-s1", R.string.cutout_standard, "AbsentMotion cut-out small (Apache-2.0)", 43.0, listOf(
+        hosted(CUTOUT_SMALL_PARAM, 15_590, "90f29adf857c2c206eb139389e80907c6873a5a89dc238efdfc5e1c11ceebf8b", MODEL_RELEASE_9),
+        hosted("absent-cutout-s.bin", 16_815_884, "7f7faf281eb7e1f6e5382856f809ac9e7f082000d5d101cb553af5b3f58e51a2", MODEL_RELEASE_9))),
+    Noise("deepfilternet3", R.string.ai_model_noise, "DPDFNet (Apache-2.0)", 0.35, listOf(
+        hosted("dpdfnet2_48khz_hr.param", 34_409, "1f3b7a165ade5af678ff16617a252cd30a7a81ad0d184bd194050852277edd5c", MODEL_RELEASE_9),
+        hosted("dpdfnet2_48khz_hr.bin", 10_327_188, "fb1e77583c6e1aa4e384345c431838068f6cf55f33ada51bef5446451e756e65", MODEL_RELEASE_9))),
     RemoveLight("migan-512", R.string.ai_model_remove_light, "MI-GAN 512 (MIT)", 59.8, listOf(
         hosted("migan-512.param", 32_365, "8d19a11820581e616e61c7a94351ce71d7052cd73a644f76791b045b3f84de25", MODEL_RELEASE_7),
         hosted("migan-512.bin", 16_166_264, "0ffaf6b31639df0dc2e1fc82574a4c25d01d4473b74d496851b582f8ad4cfcdb", MODEL_RELEASE_7))),
     RemoveStrong("big-lama", R.string.ai_model_remove_strong, "LaMa big-lama (Apache-2.0)", 883.0, listOf(
         hosted("big-lama.param", 128_590, "c4e3aa29169731720e08f5768f67e2ca4fae846890d58522b4c0aabbaf5e755f", MODEL_RELEASE_7),
-        hosted("big-lama.bin", 102_172_944, "9aade5ef3043ca152e2bf2d74099c709f644c9bf088b379a66a3975d730f11e2", MODEL_RELEASE_7)));
+        hosted("big-lama.bin", 102_172_944, "9aade5ef3043ca152e2bf2d74099c709f644c9bf088b379a66a3975d730f11e2", MODEL_RELEASE_7))),
+    SplitParts("mobilesam-1", R.string.ai_model_split, "MobileSAM (Apache-2.0)", 40.0, listOf(
+        hosted(ENCODER_PARAM, 35_461, "566f71ddf61067a455790c61387fcb85e48e241bb2169c38b541d53a04296f65", MODEL_RELEASE_8),
+        hosted(ENCODER_BIN, 14_601_812, "970e5d9c9ffa1e9676b1262d6b5a17d45db14277f1fae73728158a38d9258622", MODEL_RELEASE_8),
+        hosted(DECODER_PARAM, 17_204, "b7046704fcad0d4d46186aa06e3fb137dce19e2dd50ed1e7db4e97406c28232c", MODEL_RELEASE_8),
+        hosted(DECODER_BIN, 9_951_920, "96189b4802d3927fc5555415e261105277d6d0f5c5f3444c739ebf9b0d006fa9", MODEL_RELEASE_8)));
 
     val bytes: Long get() = files.sumOf { it.bytes }
     val param: String? get() = files.firstOrNull { it.name.endsWith(".param") }?.name
@@ -91,7 +102,7 @@ internal enum class AiModel(val folder: String, @StringRes val title: Int, val l
 
     fun dir(context: Context) = File(context.filesDir, "models/ai/$folder")
     fun file(context: Context, name: String) = File(dir(context), name)
-    fun installed(context: Context) = files.all { file(context, it.name).length() == it.bytes }
+    fun installed(context: Context) = files.all { file(context, it.name).let { file -> file.isFile && file.length() == it.bytes } }
     fun onDisk(context: Context): Long = dir(context).listFiles()?.sumOf { it.length() } ?: 0L
 
     fun delete(context: Context) {
@@ -100,14 +111,21 @@ internal enum class AiModel(val folder: String, @StringRes val title: Int, val l
         revision++
     }
 
-    fun verify(context: Context) {
+    fun verify(context: Context, fresh: Boolean = false) {
         val known = stamps(context)
         for (f in files) {
             val target = file(context, f.name)
             val stamp = "${target.length()}:${target.lastModified()}"
-            if (known.getString(target.path, null) == stamp) continue
-            val intact = target.length() == f.bytes && target.inputStream().use(CaptionModel::sha256) == f.sha256
-            if (!intact) target.delete()
+            if (!fresh && known.getString(target.path, null) == stamp) continue
+            val intact = target.isFile && target.length() == f.bytes && try {
+                target.inputStream().use(CaptionModel::sha256) == f.sha256
+            } catch (_: IOException) {
+                false
+            }
+            if (!intact) {
+                target.delete()
+                known.edit().remove(target.path).apply()
+            }
             check(intact) { AppText.get(R.string.ai_model_broken) }
             known.edit().putString(target.path, stamp).apply()
         }

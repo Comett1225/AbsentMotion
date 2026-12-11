@@ -31,10 +31,15 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.layout.boundsInParent
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -62,6 +67,7 @@ import app.absentmotion.model.withBlend
 import app.absentmotion.ui.editor.PanelIcons
 import app.absentmotion.ui.theme.Am
 import app.absentmotion.ui.theme.Motion
+import app.absentmotion.ui.theme.animatedColor
 
 private class Mode(val id: String, @StringRes val name: Int)
 
@@ -87,6 +93,21 @@ internal fun BlendingPanel(state: EditorState, layer: Layer, modifier: Modifier 
     val opacity = layer.opacity
     val blend = layer.blend
     val expanded = remember { mutableStateOf(setOf(Categories.firstOrNull { c -> c.second.any { it.id == blend } }?.first ?: R.string.blend_cat_normal)) }
+    var lastExpanded by remember { mutableStateOf<Int?>(null) }
+    val scroll = rememberScrollState()
+    val cardBottoms = remember { mutableStateMapOf<Int, Float>() }
+    val bottomMarginPx = with(androidx.compose.ui.platform.LocalDensity.current) { 16.px.toPx() }
+    LaunchedEffect(lastExpanded, expanded.value) {
+        val target = lastExpanded ?: return@LaunchedEffect
+        if (target !in expanded.value) return@LaunchedEffect
+        withFrameNanos {}
+        withFrameNanos {}
+        val cardBottom = cardBottoms[target] ?: return@LaunchedEffect
+        val viewport = scroll.viewportSize
+        if (viewport > 0 && cardBottom > scroll.value + viewport) {
+            scroll.animateScrollTo((cardBottom - viewport + bottomMarginPx).toInt().coerceIn(0, scroll.maxValue))
+        }
+    }
     Box(modifier) {
         PanelIcon(PanelIcons.Opacity, IconGrey, Modifier.offset(19.px, 43.px), size = 56.px)
         OpacitySlider(state, opacity, Modifier.offset(122.px, 14.px).size(560.px, 113.px))
@@ -96,16 +117,23 @@ internal fun BlendingPanel(state: EditorState, layer: Layer, modifier: Modifier 
             contentAlignment = Alignment.Center,
         ) { Text("${Math.round(opacity * 100)}%", color = Am.OnDark, fontSize = 15.5.sp, maxLines = 1, softWrap = false) }
         Column(
-            Modifier.padding(top = 145.px).fillMaxSize().deskVerticalScroll().padding(start = 18.px, end = 18.px, bottom = 18.px),
+            Modifier.padding(top = 145.px).fillMaxSize().deskVerticalScroll(scroll).padding(start = 18.px, end = 18.px, bottom = 18.px),
             verticalArrangement = Arrangement.spacedBy(18.px),
         ) {
             Categories.forEach { (name, modes) ->
                 val open = name in expanded.value
                 val current = modes.firstOrNull { it.id == blend }
-                Column(Modifier.fillMaxWidth()) {
+                Column(Modifier.fillMaxWidth().onGloballyPositioned { coords -> cardBottoms[name] = coords.boundsInParent().bottom }) {
                     Row(
                         Modifier.fillMaxWidth().height(104.px).clip(PanelShape).background(RowFill)
-                            .clickable { if (modes.size == 1) state.editSelected { it.withBlend(modes[0].id) } else expanded.value = if (open) expanded.value - name else expanded.value + name },
+                            .clickable {
+                                if (modes.size == 1) state.editSelected { it.withBlend(modes[0].id) }
+                                else if (open) expanded.value -= name
+                                else {
+                                    expanded.value += name
+                                    lastExpanded = name
+                                }
+                            },
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Box(Modifier.width(if (modes.size > 1) 101.px else 26.px), contentAlignment = Alignment.Center) {
@@ -137,8 +165,12 @@ internal fun BlendingPanel(state: EditorState, layer: Layer, modifier: Modifier 
                                     Modifier.fillMaxWidth().height(104.px).clip(PanelShape).background(Am.Field).clickable { state.editSelected { it.withBlend(mode.id) } },
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
-                                    Text(stringResource(mode.name), Modifier.padding(start = 101.px).weight(1f), color = if (selected) Am.Accent else Am.OnDark, fontSize = 15.sp, maxLines = 1, softWrap = false)
-                                    if (selected) Tick()
+                                    Text(stringResource(mode.name), Modifier.padding(start = 101.px).weight(1f), color = animatedColor(if (selected) Am.Accent else Am.OnDark), fontSize = 15.sp, maxLines = 1, softWrap = false)
+                                    AnimatedVisibility(
+                                        selected,
+                                        enter = expandHorizontally(Motion.enter()) + fadeIn(Motion.enter()),
+                                        exit = shrinkHorizontally(Motion.exit()) + fadeOut(Motion.exit()),
+                                    ) { Tick() }
                                 }
                             }
                         }

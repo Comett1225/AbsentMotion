@@ -31,10 +31,9 @@ internal fun Yuv.luma(factor: Int): LumaFrame {
             val base = sy * yRow + left * yPixel
             for (i in 0 until w) {
                 var sum = 0
-                var at = base + i * factor * yPixel
                 for (dx in 0 until factor) {
-                    sum += y.get(at).toInt() and 0xFF
-                    at += yPixel
+                    val sx = minOf(width - 1, i * factor + dx)
+                    sum += y.get(base + sx * yPixel).toInt() and 0xFF
                 }
                 row[i] += sum
             }

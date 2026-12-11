@@ -33,6 +33,15 @@ import app.absentmotion.ui.theme.Am
 
 internal const val DimAlpha = 0.35f
 
+object NativeGlass {
+    var button: (@Composable (name: String, description: String, prominent: Boolean, background: Color, modifier: Modifier, onClick: () -> Unit) -> Boolean)? = null
+}
+
+@Composable
+internal fun TopButton(icon: ImageVector, description: String, background: Color, modifier: Modifier, onClick: () -> Unit) {
+    if (NativeGlass.button?.invoke(icon.name, description, false, background, modifier.tutorialGuard(), onClick) != true) BarButton(icon, description, modifier, onClick = onClick)
+}
+
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun BarButton(

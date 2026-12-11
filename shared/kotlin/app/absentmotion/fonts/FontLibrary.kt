@@ -230,14 +230,66 @@ class FontLibrary(context: Context) {
     suspend fun import(uri: Uri): FontName = withContext(Dispatchers.IO) { store(displayName(uri), read(uri, MAX_FONT_BYTES)) }
     suspend fun importAll(uri: Uri): Imported = withContext(Dispatchers.IO) {
         val filename = displayName(uri)
-        val raw = try { read(uri, MAX_ZIP_BYTES) } catch (e: FontImportError) { return@withContext Imported(emptyList(), listOf(filename to e.problem)) }
-        if (!isZip(raw) && !filename.endsWith(".zip", ignoreCase = true)) return@withContext try { Imported(listOf(store(filename, raw)), emptyList()) } catch (e: FontImportError) { Imported(emptyList(), listOf(filename to e.problem)) }
-        val entries = try { zipFonts(raw) } catch (e: FontImportError) { return@withContext Imported(emptyList(), listOf(filename to e.problem)) }
-        if (entries.isEmpty()) return@withContext Imported(emptyList(), listOf(filename to FontProblem.NoFonts))
+        val head = try {
+            context.contentResolver.openInputStream(uri)?.use { input ->
+                val buf = ByteArray(4)
+                var read = 0
+                while (read < 4) {
+                    val n = input.read(buf, read, 4 - read)
+                    if (n < 0) break
+                    read += n
+                }
+                buf.copyOf(read)
+            } ?: throw FontImportError(FontProblem.Unreadable)
+        } catch (e: FontImportError) {
+            return@withContext Imported(emptyList(), listOf(filename to e.problem))
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            return@withContext Imported(emptyList(), listOf(filename to FontProblem.Unreadable))
+        }
+        if (!isZip(head) && !filename.endsWith(".zip", ignoreCase = true)) {
+            return@withContext try {
+                Imported(listOf(store(filename, read(uri, MAX_FONT_BYTES))), emptyList())
+            } catch (e: FontImportError) {
+                Imported(emptyList(), listOf(filename to e.problem))
+            }
+        }
         val fonts = mutableListOf<FontName>()
         val failures = mutableListOf<Pair<String, FontProblem>>()
-        for ((name, bytes) in entries) try { fonts += store(name, bytes) } catch (e: FontImportError) { failures += name to e.problem }
+        var any = false
+        try {
+            streamZipFonts({ limitedZipStream(uri) }) { name, bytes ->
+                any = true
+                try { fonts += store(name, bytes) } catch (e: FontImportError) { failures += name to e.problem }
+            }
+        } catch (e: FontImportError) {
+            return@withContext Imported(emptyList(), listOf(filename to e.problem))
+        }
+        if (!any) return@withContext Imported(emptyList(), listOf(filename to FontProblem.NoFonts))
         Imported(fonts, failures)
+    }
+    private fun limitedZipStream(uri: Uri): java.io.InputStream {
+        val inner = try {
+            context.contentResolver.openInputStream(uri) ?: throw FontImportError(FontProblem.Unreadable)
+        } catch (e: FontImportError) {
+            throw e
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            throw FontImportError(FontProblem.Unreadable)
+        }
+        return object : java.io.FilterInputStream(inner) {
+            private var seen = 0L
+            private fun add(n: Int) {
+                if (n > 0) {
+                    seen += n
+                    if (seen > MAX_ZIP_BYTES) throw FontImportError(FontProblem.ZipTooBig)
+                }
+            }
+            override fun read(): Int = super.read().also { if (it >= 0) add(1) }
+            override fun read(b: ByteArray, off: Int, len: Int): Int = super.read(b, off, len).also(::add)
+        }
     }
     private fun displayName(uri: Uri): String = runCatching { context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
         if (it.moveToFirst()) it.getString(0) else null
@@ -257,7 +309,7 @@ class FontLibrary(context: Context) {
                 Files.createDirectories(imported.toPath())
                 val duplicate = imported.listFiles().orEmpty().any { file ->
                     file.isFile && file.extension.lowercase() in ImportableSfntExtensions && !Files.isSymbolicLink(file.toPath()) &&
-                        file.length() == bytes.size.toLong() && runCatching { file.readBytes().contentEquals(bytes) }.getOrDefault(false)
+                        file.length() == bytes.size.toLong() && matchesBytes(file, bytes)
                 }
                 if (duplicate) throw FontImportError(FontProblem.AlreadyImported)
 
@@ -289,6 +341,19 @@ class FontLibrary(context: Context) {
             }
         }
     }
+    private fun matchesBytes(file: File, expected: ByteArray): Boolean = runCatching {
+        file.inputStream().use { input ->
+            val buf = ByteArray(8192)
+            var offset = 0
+            while (offset < expected.size) {
+                val n = input.read(buf, 0, minOf(buf.size, expected.size - offset))
+                if (n <= 0) return false
+                for (i in 0 until n) if (buf[i] != expected[offset + i]) return false
+                offset += n
+            }
+            input.read() < 0
+        }
+    }.getOrDefault(false)
     private fun checkFont(file: File) = checkNotNull(Typeface.Builder(file).build()) { "Not a font." }
     suspend fun resolve(name: String, download: Boolean = false): File? = withContext(Dispatchers.IO) {
         localFile(name)?.let { found ->

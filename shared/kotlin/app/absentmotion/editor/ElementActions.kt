@@ -45,9 +45,11 @@ suspend fun EditorState.saveToMyElements(store: ProjectStore): Boolean {
     val bounds = if (group == null && layer.flatOnScreen()) lifetimeBounds(layer) else null
     val width = bounds?.let { (it[2] - it[0] + 2).toInt() } ?: host.width
     val height = bounds?.let { (it[3] - it[1] + 2).toInt() } ?: host.height
-    val element = Scene(Scene.create(layer.label.ifBlank { AppText.get(R.string.model_layer_element) }, width, height, host.fps, 0).node.with("type", "element"))
+    val nodes = host.elementNodes(layer, bounds)
+    val duration = (layer.endTime - layer.startTime).coerceAtLeast(nodes.maxOfOrNull { Layer(it).endTime } ?: 0).coerceAtLeast(1)
+    val element = Scene(Scene.create(layer.label.ifBlank { AppText.get(R.string.model_layer_element) }, width, height, host.fps, 0).node.with("totalTime", "$duration").with("type", "element").with("retime", "off"))
     withContext(Dispatchers.IO) {
-        store.createElement(host.elementNodes(layer, bounds).fold(element) { acc, node -> acc.add(Layer(node), node.mediaUris().mapNotNull { host.media(it) }) })
+        store.createElement(nodes.fold(element) { acc, node -> acc.add(Layer(node), node.mediaUris().mapNotNull { host.media(it) }) })
     }
     return true
 }
@@ -121,14 +123,16 @@ suspend fun EditorState.addElement(store: ProjectStore, id: String, link: Boolea
         return e.message ?: e.toString()
     }
     val start = timeMs
+    val total = element.totalTime.takeIf { it > 0 } ?: element.layers.maxOfOrNull { it.endTime }?.coerceAtLeast(1) ?: 1000
+    val elementNode = if (element.totalTime > 0) element.node else element.node.with("totalTime", "$total").with("retime", if (element.retime == "freeze") "off" else element.retime)
     val attrs = linkedMapOf(
         "id" to "${Layer.newId()}", "label" to element.title,
-        "startTime" to "$start", "endTime" to "${scene.frameEnd(scene.frameAt(start + element.totalTime))}",
+        "startTime" to "$start", "endTime" to "${scene.frameEnd(scene.frameAt(start + total))}",
     )
     if (link) attrs["link"] = store.linkOf(id)
     val node = XmlNode("embedScene", attrs, listOf(
         XmlNode("transform", children = listOf(XmlNode("location", mapOf("value" to formatFloats(floatArrayOf(scene.width / 2f, scene.height / 2f, 0f)))))),
-        element.node,
+        elementNode,
     ))
     var added = Layer(node).id
     edit { it.add(Layer(node), element.media.filter { m -> m.uri in node.mediaUris() }).also { next -> added = next.layers.last().id } }

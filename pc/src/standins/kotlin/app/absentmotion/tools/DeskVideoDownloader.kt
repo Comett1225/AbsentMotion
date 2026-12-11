@@ -196,7 +196,7 @@ object DeskVideoDownloader : VideoFetcher {
         args += listOf("--ignore-config", "--no-playlist", "--no-warnings", "--newline", "--no-mtime") + MediaEngine.current.downloadOptions(plan, mode, dir)
         if (entry > 0) args += listOf("--playlist-items", entry.toString())
         var stream = 0
-        val result = execute(exe, args + url) { line ->
+        val result = execute(exe, args + "--" + url) { line ->
             if (line.startsWith("[download] Destination:")) stream += 1
             Regex("""\[download\]\s+(\d+(?:\.\d+)?)%""").find(line)?.let {
                 val whole = ((stream - 1).coerceAtLeast(0) + it.groupValues[1].toFloat() / 100f) / pieces
@@ -212,7 +212,7 @@ object DeskVideoDownloader : VideoFetcher {
     internal suspend fun readInfo(exe: File, url: String): LinkInfo = counted {
         if (!exe.isFile) throw DownloadProblem(R.string.downloader_engine_blocked)
         val out = StringBuilder()
-        val result = execute(exe, listOf("--ignore-config", "--dump-single-json", "--no-warnings", "--no-playlist", url)) { out.append(it) }
+        val result = execute(exe, listOf("--ignore-config", "--dump-single-json", "--no-warnings", "--no-playlist", "--", url)) { out.append(it) }
         failIf(result)
         val json = try { JSONObject(out.toString()) } catch (e: Exception) { throw DownloadProblem(R.string.downloader_error_unknown, "bad json") }
         parseLinkInfo(toInfoJson(json).toString())

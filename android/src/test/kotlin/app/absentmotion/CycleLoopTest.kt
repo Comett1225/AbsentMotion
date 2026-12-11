@@ -10,6 +10,7 @@ import app.absentmotion.model.Layer
 import app.absentmotion.model.PropRef
 import app.absentmotion.model.XmlNode
 import app.absentmotion.model.keyframes
+import app.absentmotion.model.retimed
 import app.absentmotion.model.valueAt
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -112,5 +113,12 @@ class CycleLoopTest {
         val keys = effect.element(ref)!!.keyframes
         val looped = effect.withCycleLoop(ref, CycleSettings(mode = CycleMode.Repeat, repeats = 2))!!
         assertTrue(looped.element(ref)!!.keyframes.size > keys.size)
+    }
+
+    @Test fun trimmingOrSplittingKeepsTheLoopPauseInMilliseconds() {
+        val property = XmlNode("property", mapOf("name" to "location", "loopPause" to "0.05"))
+        assertEquals(0.1f, property.retimed(0, 10_000, 5_000, 10_000)["loopPause"]!!.toFloat(), 1e-6f)
+        assertEquals(0.025f, property.retimed(0, 10_000, 0, 20_000)["loopPause"]!!.toFloat(), 1e-6f)
+        assertEquals(0.95f, property.retimed(0, 10_000, 9_900, 10_000)["loopPause"]!!.toFloat(), 1e-6f)
     }
 }

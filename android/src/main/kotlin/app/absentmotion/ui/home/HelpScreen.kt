@@ -60,8 +60,12 @@ fun HelpScreen(page: String = "index.html", onClose: () -> Unit) {
     val context = LocalContext.current
     val configuration = LocalConfiguration.current
     val tag = remember(configuration) { currentLanguage(context).tag }
+    var prepared by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(context, tag) {
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { app.absentmotion.i18n.LanguagePacks.prepare(context, tag) }
+        prepared = tag
+    }
     val exists: (String) -> Boolean = remember(context, tag) {
-        app.absentmotion.i18n.LanguagePacks.prepare(context, tag)
         val check: (String) -> Boolean = { path -> app.absentmotion.i18n.LanguagePacks.file(context, tag, path) != null || runCatching { context.assets.open(path).close() }.isSuccess }
         check
     }
@@ -69,7 +73,8 @@ fun HelpScreen(page: String = "index.html", onClose: () -> Unit) {
     var web by remember { mutableStateOf<WebView?>(null) }
     val dark = Am.Card.luminance() < 0.5f
     DisposableEffect(Unit) { onDispose { web?.destroy() } }
-    LaunchedEffect(tag, web) {
+    LaunchedEffect(tag, web, prepared) {
+        if (prepared != tag) return@LaunchedEffect
         val view = web ?: return@LaunchedEffect
         if (client.tag == tag) return@LaunchedEffect
         client.tag = tag
@@ -81,7 +86,7 @@ fun HelpScreen(page: String = "index.html", onClose: () -> Unit) {
             DialogStatusBarIcons(darkIcons = !dark)
             Column(Modifier.fillMaxSize().background(Am.SheetBg)) {
                 TitleBar(stringResource(R.string.settings_help), HomeIcons.Close, stringResource(R.string.action_close), onClose)
-                AndroidView(
+                if (prepared != null) AndroidView(
                     factory = { base ->
                         val night = if (dark) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO
                         val themed = Configuration(base.resources.configuration).apply { uiMode = (uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or night }

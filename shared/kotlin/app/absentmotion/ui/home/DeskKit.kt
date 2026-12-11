@@ -110,7 +110,7 @@ internal fun DeskModal(
     val dismiss by rememberUpdatedState(onClose)
     Box(
         Modifier.fillMaxSize().background(Color.Black.copy(alpha = DeskModals.ScrimAlpha * fade))
-            .pointerInput(Unit) { detectTapGestures { if (dismissOnScrim) dismiss() } }
+            .pointerInput(Unit) { detectTapGestures { if (dismissOnScrim && app.absentmotion.ui.theme.Scrims.closes) dismiss() } }
             .focusRequester(focus).focusable()
             .onPreviewKeyEvent { event -> DeskTyping.active > 0 && top && confirmOnEnter(event, enter) }
             .onKeyEvent { event -> confirmOnEnter(event, enter) },

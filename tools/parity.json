@@ -452,13 +452,13 @@
     },
     {
       "id": "ai.smooth_clip",
-      "name": "AI Smooth clip",
-      "where": "ai/ClipSmooth.kt, ai/AiSmooth.kt, panels/SpeedPanel.kt",
+      "name": "Smooth Slowmo (Home tool and Effects AI feature with Standard/Pro RIFE models and Before/After preview)",
+      "where": "ai/ClipSmooth.kt, ai/AiSmooth.kt, ui/home/SmoothSlowmoScreen.kt, ui/editor/effects/EffectBrowser.kt",
       "android": "works",
       "macos": "works",
       "windows": "untested",
       "linux": "untested",
-      "note": "ncnn + RIFE on the CPU in the desktop library; Mac tested at all three levels"
+      "note": "RIFE 4.25 lite (Standard/Fast) and RIFE 4.26 large (Pro/Best) on both mobile and PC; searchable in Effects and Quick Effects via alias twixtor"
     },
     {
       "id": "ai.enhance",

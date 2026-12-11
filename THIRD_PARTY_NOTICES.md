@@ -17,7 +17,7 @@ dependency is added, removed or upgraded, update this file in the same change.
 **Contents**
 
 1. Engine libraries (C and C++): Skia and the libraries it links, whisper.cpp and ggml, RNNoise, ncnn, glslang, the RIFE warp layer, LAME, FFamp with its codec libraries (macOS app: Opus, LAME, mpg123, libvorbis, libogg, OpenAPV, libvpx, dav1d, SVT-AV1; Windows and Linux apps: the same plus libde265, vo-aacenc and OpenCORE AMR, and on Linux libjpeg-turbo and the libva headers; 64-bit Android apps: none), the AppImage runtime (Linux AppImage only), and the video downloader add-on (CPython and yt-dlp, downloaded at run time)
-2. Machine learning models: OpenAI Whisper weights, RIFE and Real-ESRGAN weights, the AI background removal 2.0 model, the DeepFilterNet3 noise reduction weights and the MI-GAN and LaMa object removal weights (all downloaded at run time), the built-in background removal model
+2. Machine learning models: OpenAI Whisper weights, RIFE and Real-ESRGAN weights, the AI background removal 2.0 model, the DPDFNet and DeepFilterNet3 noise reduction weights, the MI-GAN and LaMa object removal weights and the MobileSAM Split into layers weights (all downloaded at run time), the built-in background removal model
 3. Kotlin and Compose libraries, including those bundled in the desktop apps (OpenJDK, Compose Desktop, Skiko, kotlinx)
 4. Fonts, icons and effect thumbnails, and the effect packs downloaded from Community
 5. Appendix: licence texts
@@ -167,7 +167,7 @@ together with Skia.
   Xiph.Org Foundation; Copyright (c) 2003-2004, Mark Borgerding.
 - URL: https://gitlab.xiph.org/xiph/rnnoise
 - Used in: the engine library (the "Reduce Noise" audio action when its model is not downloaded, and the FFT of the
-  DeepFilterNet3 runner).
+  DeepFilterNet3 and DPDFNet runners).
 
 ### ncnn
 
@@ -487,6 +487,20 @@ can remove the add-on.
 - Used in: "Remove Background" on images when AI background removal 2.0 is chosen (Latest version). Downloaded once
   after that choice, checked against its SHA-256, and removable in Settings.
 
+### Background removal model (Standard)
+
+- Version: `absent-cutout-s.bin` with `absent-cutout-s-512.param` (ncnn, fp16), published as assets of this repository's
+  `ai-models-9` release.
+- Licence: Apache-2.0, including the pretrained weights it contains. The Apache-2.0 text is in appendix A.21.
+- Copyright: The AbsentMotion authors.
+- Used in: "Remove Background" on images when Standard is chosen. Downloaded the first time it is needed and checked
+  against its SHA-256. Without it the app uses the built-in model below.
+- Pretrained encoder: `timm/mobilenetv4_conv_medium.e500_r256_in1k`, revision `ad66898c045c1b5223ea3f2c0830b74cf2e75bac`,
+  Apache-2.0, by Ross Wightman and timm contributors (https://huggingface.co/timm/mobilenetv4_conv_medium.e500_r256_in1k,
+  https://github.com/huggingface/pytorch-image-models); MobileNetV4: Qin et al., "MobileNetV4: Universal Models for the
+  Mobile Ecosystem" (https://arxiv.org/abs/2404.10518). ImageNet-pretrained encoder only; classifier discarded; no
+  ImageNet images fetched. The Apache-2.0 text is in appendix A.21.
+
 ### Background removal model (built in)
 
 - Version: `android/src/foss/assets/absent_bg.abg` (2,943,735 bytes, SHA-256
@@ -496,7 +510,8 @@ can remove the add-on.
 - Licence: Apache-2.0 ("Original student architectures, training scripts and C++ runtime: Apache License 2.0."),
   subject to the source notices and the CC BY attribution below.
 - Copyright: The AbsentMotion authors.
-- Used in: "Remove Background" on images and videos. It runs on the device and nothing is downloaded.
+- Used in: "Remove Background" on videos, and on images when the Standard model above is missing or cannot run.
+  It runs on the device and nothing is downloaded.
 - Pretrained encoder: `timm/mobilenetv3_large_100.ra_in1k`, revision `96f46a1c52932f27492dff66c72378eb99b443a7`,
   Apache-2.0, by Ross Wightman and timm contributors (https://huggingface.co/timm/mobilenetv3_large_100.ra_in1k,
   https://github.com/huggingface/pytorch-image-models); MobileNetV3: Howard et al., "Searching for MobileNetV3"
@@ -519,6 +534,25 @@ can remove the add-on.
   labels: none of its weights or code are in AbsentMotion. Its card states training on DIS-TR; no DIS images were
   used.
 
+### Reduce Noise model (DPDFNet)
+
+- Version: the `dpdfnet2_48khz_hr` model of https://github.com/ceva-ip/DPDFNet (code at commit
+  `9bd9844a227bb6aa57e55588d8d0e961fcff1c46`), taken from `onnx/dpdfnet2_48khz_hr.onnx` (SHA-256
+  `7f0575a5cec0ba4ffd8f8bd657e06d007e4ccdd955d76faab922b9d3291dc14b`) of https://huggingface.co/Ceva-IP/DPDFNet at
+  revision `dd6818d00f50c836fed43a6243ebe49116de5964`. For AbsentMotion the network up to its mask and deep filter
+  coefficients was converted to ncnn as `dpdfnet2_48khz_hr.param` (34,409 bytes, SHA-256
+  `1f3b7a165ade5af678ff16617a252cd30a7a81ad0d184bd194050852277edd5c`) and `dpdfnet2_48khz_hr.bin` (10,327,188 bytes,
+  SHA-256 `fb1e77583c6e1aa4e384345c431838068f6cf55f33ada51bef5446451e756e65`), with the initial normalisation state
+  added to the weights. The files are published as assets of this repository's `ai-models-9` release. The STFT, the
+  mask and the deep filter are run by AbsentMotion's own code in `shared/cpp/dpdfnet/`; no DPDFNet code is included.
+- Licence: Apache-2.0 for the code and the weights (text in appendix A.21).
+- Copyright: Ceva, Inc.; DPDFNet by Daniel Rika, Nino Sapir and Ido Gus, "DPDFNet: Boosting DeepFilterNet2 via
+  Dual-Path RNN" (2025).
+- URL: https://github.com/ceva-ip/DPDFNet
+- Used in: Reduce Noise. The model is **not** part of the app: it is downloaded the first time Reduce Noise runs, after
+  the app has shown its size, checked against its SHA-256, and removable in Settings. Without it the app uses the
+  DeepFilterNet3 model below if an earlier version downloaded it, and otherwise RNNoise.
+
 ### Reduce Noise model (DeepFilterNet3)
 
 - Version: the DeepFilterNet3 checkpoint `models/DeepFilterNet3.zip` (`checkpoints/model_120.ckpt.best`) of
@@ -531,8 +565,8 @@ can remove the add-on.
 - Licence: MIT or Apache-2.0, at your option; AbsentMotion uses it under MIT (text in appendix A.33).
 - Copyright: Copyright (c) 2021 Hendrik Schröter.
 - URL: https://github.com/Rikorose/DeepFilterNet
-- Used in: Reduce Noise. The model is **not** part of the app: it is downloaded the first time Reduce Noise runs, after
-  the app has shown its size, checked against its SHA-256, and removable in Settings. Without it the app uses RNNoise.
+- Used in: Reduce Noise, when an earlier version of the app downloaded it and the DPDFNet model above is not on the
+  device. It is no longer downloaded.
 
 ### Remove Object models (MI-GAN and LaMa)
 
@@ -551,6 +585,24 @@ can remove the add-on.
 - Used in: Remove Object (Light and Strong). The models are **not** part of the app: each is downloaded the first time it
   is used, after the app has shown its size, checked against its SHA-256, and removable in Settings.
 
+### Split into layers model (MobileSAM)
+
+- Version: the MobileSAM `weights/mobile_sam.pt` checkpoint (40,728,226 bytes, SHA-256
+  `6dbb90523a35330fedd7f1d3dfc66f995213d81b29a5ca8108dbcdd4e37d6c2f`) of https://github.com/ChaoningZhang/MobileSAM at commit
+  `f706ad9c4eb7f219c00d9050e46328518ffb65d2`: a TinyViT image encoder with the prompt encoder and mask decoder of Segment
+  Anything. Converted to ncnn as `mobilesam_encoder.param`, `mobilesam_encoder.bin`, `mobilesam_decoder.param` and
+  `mobilesam_decoder.bin`: batch norms folded into convolutions, most weights rounded to fp16, and the prompt-encoder constants
+  for one positive point and the dense positional encoding stored in the decoder. Published as assets of this repository's
+  `ai-models-8` release.
+- Licence: MobileSAM code and weights Apache-2.0 (text in appendix A.21); the Segment Anything design and weights in it
+  Apache-2.0 (text in appendix A.21); the TinyViT code MIT (text in appendix A.38).
+- Copyright: Copyright (c) Meta Platforms, Inc. and affiliates (Segment Anything code in MobileSAM); the MobileSAM authors
+  (Chaoning Zhang and others) for the distilled weights; Copyright (c) Microsoft Corporation (TinyViT).
+- URL: https://github.com/ChaoningZhang/MobileSAM, https://github.com/facebookresearch/segment-anything and
+  https://github.com/microsoft/Cream/tree/main/TinyViT
+- Used in: Split into layers. The model is **not** part of the app: it is downloaded the first time Split into layers
+  runs, after the app has shown its size, checked against its SHA-256, and removable in Settings.
+
 ### Face detection model (built in)
 
 - Version: `shared/assets/faces/face_detection_yunet_2023mar.onnx` (232,589 bytes, SHA-256
@@ -561,6 +613,18 @@ can remove the add-on.
 - Copyright: Copyright (c) 2020 Shiqi Yu.
 - URL: https://github.com/opencv/opencv_zoo (model trained with https://github.com/ShiqiYu/libfacedetection.train)
 - Used in: the Face Tracking effect. It runs on the device and nothing is downloaded.
+
+### Object tracking model (built in)
+
+- Version: `shared/assets/tracking/nanotrack_backbone_sim.onnx` (1,056,849 bytes, SHA-256
+  `530bdd0cd00f19afab79a863e71ba71e3312395a5dc9151af675082bdaaa2fc4`) and `shared/assets/tracking/nanotrack_head_sim.onnx` (726,198 bytes, SHA-256
+  `0d8c0637be849f092cc7236cae02e55c8b9455ebe37ba50601d6115db4247cd9`), the NanoTrack V2 tracker, unchanged, from
+  https://github.com/HonglinChu/SiamTrackers/tree/248663fde6bf7c40190cf10ee396d5662919ecd3/NanoTrack/models/nanotrackv2. These are the same weights OpenCV's TrackerNano uses. They are run by AbsentMotion's own code in
+  `shared/cpp/faces/`; the tracking steps follow OpenCV's TrackerNano (Apache-2.0).
+- Licence: Apache-2.0 (text in appendix A.21), from `NanoTrack/LICENSE` of the same repository.
+- Copyright: Copyright (c) Honglin Chu and the SiamTrackers contributors (no copyright line is given upstream).
+- URL: https://github.com/HonglinChu/SiamTrackers/tree/master/NanoTrack
+- Used in: the Object Tracking effect. It runs on the device and nothing is downloaded.
 
 ---
 
@@ -897,6 +961,18 @@ the effect applied; the pictures themselves are not in the repository or the app
 - "2023-11-22 Cozy" (Pepper&Carrot) by David Revoy, www.peppercarrot.com, CC BY 4.0
   (https://creativecommons.org/licenses/by/4.0/), https://commons.wikimedia.org/wiki/File:2023-11-22_Cozy_by-David-Revoy.jpg;
   cropped and scaled; effect applied (Warm Glow).
+
+The pictures behind the animation and transition tiles (`shared/assets/motions/*.webp`, 256 x 256 pixels) are crops of
+eleven photographs and pictures, made by `tools/motion_pictures.py` with the same download and licence check. Eight are
+the ones listed above: the six CC0 photographs, and "2023-11-22 Cozy" by David Revoy, www.peppercarrot.com, CC BY 4.0, and
+"Big.Buck.Bunny.-.Landscape", (c) copyright 2008, Blender Foundation, www.bigbuckbunny.org, CC BY 3.0, each cropped and
+scaled. The other three are CC0 1.0 (checked on 2026-12-09), so no credit is required; they are listed for the record:
+
+- "Neon streets (Unsplash)" by Jindong H, CC0 1.0, https://commons.wikimedia.org/wiki/File:Neon_streets_(Unsplash).jpg
+- "Waikiki Aquarium Jellyfish" by Jackhill, own work, CC0 1.0,
+  https://commons.wikimedia.org/wiki/File:Waikiki_Aquarium_Jellyfish.jpg
+- "Hot Air Balloon over Lake" by Bonnie Moreland (ISO Republic), CC0 1.0,
+  https://commons.wikimedia.org/wiki/File:Hot_Air_Balloon_over_Lake.jpg
 
 ### Effect packs from Community (downloaded on request, not part of the app)
 
@@ -6840,4 +6916,32 @@ may consider it more useful to permit linking proprietary applications with
 the library.  If this is what you want to do, use the GNU Lesser General
 Public License instead of this License.  But first, please read
 <https://www.gnu.org/licenses/why-not-lgpl.html>.
+~~~~
+
+### A.38 TinyViT (MIT)
+
+From `LICENSE` of https://github.com/microsoft/Cream (TinyViT, used inside MobileSAM).
+
+~~~~text
+    MIT License
+    Copyright (c) Microsoft Corporation.
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+    
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE
 ~~~~

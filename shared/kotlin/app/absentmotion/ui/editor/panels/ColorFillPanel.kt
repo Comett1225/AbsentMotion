@@ -86,7 +86,7 @@ internal fun ColorFillPanel(state: EditorState, layer: Layer, mediaTab: Boolean,
     val type = layer.fillType
     val context = LocalContext.current
     val scope = LocalEditorScope.current
-    val picker = rememberMediaPicker { uri ->
+    val picker = rememberMediaPicker(imageOnly = layer.kind == "embedScene") { uri ->
         if (uri != null) {
             if (!state.settings.keepMediaCopies) runCatching { context.contentResolver.takePersistableUriPermission(uri, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION) }
             val id = layer.id
@@ -156,7 +156,7 @@ private fun FillTabs(state: EditorState, layer: Layer, media: Boolean, modifier:
             state.editSelected { l -> l.withFill("gradient").let { if (it.node.child("gradient") == null) it.withGradient(it.gradient) else it } }
         }
         val stored = layer.node["fillImage"] != null || layer.node["fillVideo"] != null
-        val pickable = layer.kind == "text" || layer.kind == "shape"
+        val pickable = layer.kind == "text" || layer.kind == "shape" || layer.kind == "embedScene"
         FillTab(PanelIcons.FillMedia, stringResource(R.string.add_tab_media), active = media, enabled = pickable || stored) {
             if (type != "media" && stored) state.editSelected { it.withFill("media") } else if (type != "media") onMediaTab(true)
         }
@@ -418,12 +418,15 @@ internal fun DragArea(modifier: Modifier, onEnd: () -> Unit, accept: (Offset) ->
                 val down = awaitFirstDown()
                 if (!accepted(down.position)) return@awaitEachGesture
                 down.consume()
-                point(down.position)
-                drag(down.id) { change ->
-                    change.consume()
-                    point(change.position)
+                try {
+                    point(down.position)
+                    drag(down.id) { change ->
+                        change.consume()
+                        point(change.position)
+                    }
+                } finally {
+                    ended()
                 }
-                ended()
             }
         },
     )

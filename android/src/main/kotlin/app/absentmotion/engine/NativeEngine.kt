@@ -24,8 +24,10 @@ class NativeEngine(internal val backend: Backend) : AutoCloseable {
         nativeSetScene(handle, xml.toByteArray(), keepHeld)?.let { throw IllegalArgumentException(it) }
     }
 
+    private val sceneParts = SceneParts()
+
     internal fun setScene(node: app.absentmotion.model.XmlNode, cache: java.io.File?, keepHeld: Boolean = false) {
-        node.smallSceneBytes()?.let { bytes -> nativeSetScene(handle, bytes, keepHeld)?.let { throw IllegalArgumentException(it) }; return }
+        node.smallSceneBytes(parts = sceneParts)?.let { bytes -> nativeSetScene(handle, bytes, keepHeld)?.let { throw IllegalArgumentException(it) }; return }
         node.withSceneFile(cache) { file ->
             nativeSetSceneFile(handle, file.absolutePath.toByteArray(), keepHeld)?.let { throw IllegalArgumentException(it) }
         }
@@ -83,7 +85,10 @@ class NativeEngine(internal val backend: Backend) : AutoCloseable {
 
     fun releaseBuffers() = nativeReleaseBuffers(handle)
 
-    fun trim() = nativeTrim(handle)
+    fun trim() {
+        sceneParts.clear()
+        nativeTrim(handle)
+    }
 
     val displayTiming: Boolean get() = org.json.JSONObject(info).optBoolean("displayTiming")
     val openGl: Boolean get() = org.json.JSONObject(info).optString("backend") == "gl"
@@ -181,6 +186,7 @@ class NativeEngine(internal val backend: Backend) : AutoCloseable {
         ): Int
         @JvmStatic private external fun nativeSetCameraView(engine: Long, on: Boolean)
         @JvmStatic private external fun nativeSetAccurateBlur(engine: Long, on: Boolean)
+        @JvmStatic external fun nativeStopPreview()
         @JvmStatic private external fun nativeRenderFrame(
             engine: Long, target: Long, timeMs: Double, background: Int, presentTimeNs: Long,
         ): Int

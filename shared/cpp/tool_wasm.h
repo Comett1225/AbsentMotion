@@ -11,8 +11,11 @@ typedef struct {
     int* instances_left;
     int (*stopped)(void* opaque);
     void (*print)(void* opaque, const char* text, size_t length);
+    char* (*exchange)(void* opaque, int kind, const char* data, size_t length, size_t* answer_length);
     void* opaque;
 } ToolWasmLimits;
+
+enum { TOOL_READ_FILE = -1, TOOL_WRITE_FILE = -2 };
 
 typedef struct WasmInstance WasmInstance;
 

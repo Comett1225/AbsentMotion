@@ -40,7 +40,7 @@ When a video or audio clip reaches the end of its file, the grip turns red and t
 
 ## Snapping
 
-Trims, clip moves and keyframe moves snap to the playhead, bookmarks, the start and end of other layers and keyframes. A colored vertical line and a small vibration tell you when a snap happens. The vibration can be turned off in [Settings](@settings).
+Trims, clip moves and keyframe moves snap to the playhead, bookmarks, the start and end of other layers and keyframes. A colored vertical line and a small vibration tell you when a snap happens. To stop snapping, turn off **Snapping in the timeline** in [Settings](@settings) > Editor; the vibration can be turned off there too.
 
 ## Bookmarks
 

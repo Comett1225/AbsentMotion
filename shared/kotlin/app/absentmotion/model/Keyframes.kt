@@ -75,7 +75,7 @@ data class Easing(val type: String, val p: List<Float> = emptyList(), val prefix
             val count = when (type) {
                 "linear" -> 0
                 "cubicBezier", "elastic" -> 4
-                "cyclic" -> 5
+                "cyclic" -> (parts.size - prefixes.size - 1).let { n -> if (n >= 7) 7 else if (n >= 6) 6 else 5 }
                 "random" -> if (parts.size - prefixes.size - 1 < 6) 3 else 6
                 "bounce", "step", "elasticStep" -> 2
                 else -> return Linear
@@ -122,10 +122,12 @@ fun XmlNode.withKeyframes(keys: List<Keyframe>): XmlNode = copy(
 fun XmlNode.valueAt(time: Float): String? {
     val keys = keyframes
     if (keys.isEmpty()) return this["value"]
+    if (!time.isFinite()) return if (time > 0f) keys.last().v else keys.first().v
     val t = loopTime(time, keys.first().t, keys.last().t)
-    if (t <= keys.first().t) return keys.first().v
+    if (!t.isFinite() || t <= keys.first().t) return keys.first().v
     if (t >= keys.last().t) return keys.last().v
     val next = keys.indexOfFirst { it.t > t }
+    if (next <= 0) return keys.last().v
     val a = keys[next - 1]
     val b = keys[next]
     val u = (t - a.t) / (b.t - a.t)
@@ -242,7 +244,10 @@ fun XmlNode.retimed(oldStart: Int, oldEnd: Int, newStart: Int, newEnd: Int): Xml
         val ms = oldStart + t * (oldEnd - oldStart)
         return with("t", String.format(Locale.US, "%.6f", (ms - newStart) / (newEnd - newStart).coerceAtLeast(1)))
     }
-    return if (children.isEmpty()) this else copy(children = children.map { it.retimed(oldStart, oldEnd, newStart, newEnd) })
+    val paused = this["loopPause"]?.finiteFloat()?.let { pause ->
+        with("loopPause", (pause * (oldEnd - oldStart) / (newEnd - newStart).coerceAtLeast(1)).coerceIn(0f, 0.95f).toString())
+    } ?: this
+    return if (children.isEmpty()) paused else paused.copy(children = children.map { it.retimed(oldStart, oldEnd, newStart, newEnd) })
 }
 
 private fun blend(a: String, b: String, u: Float): String {
@@ -399,7 +404,14 @@ private fun Easing.cyclicHandles(): List<EasingHandle> {
     val crest = param(2, 0.5f, SHORTEST, 1 - SHORTEST)
     val floor = param(3, 0f, 0f, 1f)
     val unused = p.getOrNull(4)?.takeIf { it.isFinite() } ?: 0f
-    fun curve(a: Float = period, b: Float = sharpness, c: Float = crest, d: Float = floor) = copy(p = listOf(a, b, c, d, unused))
+    val pause = p.getOrNull(5)?.takeIf { it.isFinite() }?.coerceIn(0f, 0.9f)
+    val alt = p.getOrNull(6)?.takeIf { it.isFinite() }
+    fun curve(a: Float = period, b: Float = sharpness, c: Float = crest, d: Float = floor) =
+        copy(p = when {
+            alt != null && alt >= 0.5f -> listOf(a, b, c, d, unused, pause ?: 0f, 1f)
+            pause != null && pause > 0f -> listOf(a, b, c, d, unused, pause)
+            else -> listOf(a, b, c, d, unused)
+        })
     val top = crest * period
     return listOf(
         EasingHandle(sharpness * period, 1.5f, fromX = top, fromY = 1f) { x, _ -> curve(b = legal(x / period, 0f, 1f, sharpness)) },

@@ -1,6 +1,7 @@
 package app.absentmotion.ui.home
 
 import android.app.Activity
+import app.absentmotion.ui.AppDialog
 import android.content.ContextWrapper
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -20,7 +21,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -108,7 +108,7 @@ internal fun SendPermitted(onClose: () -> Unit, content: @Composable () -> Unit)
         content()
         return
     }
-    AlertDialog(
+    AppDialog(
         onDismissRequest = onClose,
         text = { Text(stringResource(if (blocked) R.string.send_nearby_blocked else R.string.send_nearby), color = Am.HomeInk) },
         dismissButton = { DialogPill(stringResource(R.string.cancel), primary = false, onClick = onClose) },

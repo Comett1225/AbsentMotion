@@ -5,6 +5,7 @@ import app.absentmotion.R
 import app.absentmotion.i18n.AppText
 import app.absentmotion.platform.Context
 import app.absentmotion.model.MediaDeclaration
+import app.absentmotion.model.LINK_EDITED
 import app.absentmotion.model.Scene
 import app.absentmotion.model.XmlNode
 import app.absentmotion.model.mapMediaUris
@@ -42,6 +43,12 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
 
     private val index = File(root, "projects.index")
     private var indexRead = false
+    private class LinkScan(val modified: Long, val length: Long, val links: Set<String>)
+    private val linkScans = HashMap<String, LinkScan>()
+    private val linkScanLock = Any()
+    private val linkIndex = File(root, "links.index")
+    private var linkIndexRead = false
+    private var linkDirty = false
 
     @Synchronized private fun readIndex() {
         if (indexRead) return
@@ -62,6 +69,8 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
         runCatching { writeAtomically(index, all.toString(), sync = false) }
     }
 
+    fun folderStamp(): Long = dir.lastModified()
+
     fun list(includeDamaged: Boolean = false): List<ProjectInfo> {
         readIndex()
         val files = dir.listFiles { f -> f.extension == "xml" && safeSegment(f.nameWithoutExtension) }.orEmpty()
@@ -71,6 +80,21 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
         listed.keys.retainAll(present)
         if (parsed || listed.size != files.size) writeIndex(present)
         return infos
+    }
+
+    private val mediaBytes = ConcurrentHashMap<String, Pair<Long, Long>>()
+
+    private fun mediaSizeBytes(id: String): Long {
+        val dir = mediaDir(id)
+        if (!dir.isDirectory) {
+            mediaBytes.remove(id)
+            return 0L
+        }
+        val stamp = dir.lastModified()
+        mediaBytes[id]?.let { (cachedStamp, bytes) -> if (cachedStamp == stamp) return bytes }
+        val total = dir.walkTopDown().filter { it.isFile }.sumOf { it.length() }
+        mediaBytes[id] = stamp to total
+        return total
     }
 
     private fun info(file: File, includeDamaged: Boolean, onParsed: () -> Unit): ProjectInfo? {
@@ -87,7 +111,7 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
                 thumbnail = null, isElement = scene.node["type"] == "element",
             )
         }.also { listed[id] = it }
-        return if (info.damaged && !includeDamaged) null else info.copy(thumbnail = thumbnailFile(id).takeIf { it.exists() }, sizeBytes = size + mediaDir(id).walkTopDown().filter { it.isFile }.sumOf { it.length() })
+        return if (info.damaged && !includeDamaged) null else info.copy(thumbnail = thumbnailFile(id).takeIf { it.exists() }, sizeBytes = size + mediaSizeBytes(id))
     }
 
     private fun damagedTitle(text: String?): String =
@@ -111,14 +135,14 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
 
     fun load(id: String): Scene? = read(id)?.let { withLinkedElements(it, id) }?.withSlowestSpeeds()
 
-    private fun read(id: String): Scene? = sceneFile(id).projectScene()
+    private fun read(id: String): Scene? = sceneFile(id).projectScene(report = true)
 
     private fun withLinkedElements(scene: Scene, id: String): Scene {
         val media = ArrayList<MediaDeclaration>()
         var inlined = 0
         val byLink by lazy { projectIds().associateBy(::linkOf) }
         fun follow(layers: List<XmlNode>, open: Set<String>): List<XmlNode> = layers.map { layer ->
-            val linked = layer["link"]?.let(byLink::get)?.takeIf { it !in open }
+            val linked = layer["link"]?.takeIf { layer[LINK_EDITED] == null }?.let(byLink::get)?.takeIf { it !in open }
             val element = linked?.let(::read)?.takeIf { it.isElement }?.withCopiedLayerIds()
             when {
                 element != null -> {
@@ -142,9 +166,68 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
 
     private fun projectIds() = dir.listFiles { f -> f.extension == "xml" }.orEmpty().map { it.nameWithoutExtension }
 
-    fun linkedBy(id: String): List<String> {
-        val link = "link=\"${linkOf(id)}\""
-        return list().filter { it.id != id && text(it.id)?.contains(link) == true }.map { it.title }
+    private fun readLinkIndex() {
+        synchronized(linkScanLock) {
+            if (linkIndexRead) return
+            linkIndexRead = true
+            runCatching {
+                val all = org.json.JSONObject(linkIndex.readText())
+                for (id in all.keys()) {
+                    val entry = all.getJSONArray(id)
+                    val values = entry.getJSONArray(2)
+                    val links = HashSet<String>(values.length())
+                    for (i in 0 until values.length()) links += values.getString(i)
+                    linkScans.putIfAbsent(id, LinkScan(entry.getLong(0), entry.getLong(1), links))
+                }
+            }
+        }
+    }
+
+    private fun writeLinkIndex() {
+        val snapshot = synchronized(linkScanLock) {
+            if (!linkDirty) return
+            linkDirty = false
+            HashMap(linkScans)
+        }
+        val present = runCatching { projectIds().toHashSet() }.getOrDefault(emptySet())
+        val all = org.json.JSONObject()
+        for ((id, scan) in snapshot) {
+            if (present.isNotEmpty() && id !in present) continue
+            all.put(id, org.json.JSONArray().put(scan.modified).put(scan.length).put(org.json.JSONArray(scan.links.toList())))
+        }
+        runCatching { writeAtomically(linkIndex, all.toString(), sync = false) }
+    }
+
+    private fun projectLinks(file: File): Set<String> {
+        val id = file.nameWithoutExtension
+        val modified = file.lastModified()
+        val length = file.length()
+        synchronized(linkScanLock) {
+            linkScans[id]?.takeIf { it.modified == modified && it.length == length }?.let { return it.links }
+        }
+        val links = file.linkIds() ?: return emptySet()
+        synchronized(linkScanLock) {
+            if (linkScans.size > 512) linkScans.clear()
+            linkScans[id] = LinkScan(modified, length, links)
+            linkDirty = true
+        }
+        return links
+    }
+
+    fun linkedBy(id: String): List<String> = linkedBy(listOf(id)).toList()
+
+    fun linkedBy(ids: Collection<String>): Set<String> {
+        val requested = ids.toSet()
+        if (requested.isEmpty()) return emptySet()
+        readLinkIndex()
+        val parsed = requested.associateWith(::linkOf)
+        val found = LinkedHashSet<String>()
+        for (info in list()) {
+            val links = projectLinks(sceneFile(info.id))
+            if (links.isNotEmpty() && parsed.any { (id, link) -> id != info.id && link in links }) found += info.title
+        }
+        writeLinkIndex()
+        return found
     }
 
     @Synchronized
@@ -248,9 +331,16 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
             recoveryFile(id).delete()
             versions.delete(id)
         }
+        val damaged = ArrayList<String>()
+        var unreadable = false
         val others by lazy {
-            (dir.listFiles { f -> f.extension == "xml" }.orEmpty().toList() + File(root, "templates").listFiles { f -> f.isDirectory }.orEmpty().map { File(it, "scene.xml") })
-                .flatMapTo(HashSet()) { f -> runCatching { Scene.parse(f.readText()).node.keptUris().map(::fileForm) }.getOrDefault(emptyList()) }
+            (dir.listFiles { f -> f.extension == "xml" }.orEmpty().toList() + File(root, "templates").listFiles { f -> f.isDirectory }.orEmpty().map { File(it, "scene.xml") }.filter { it.exists() })
+                .flatMapTo(HashSet()) { f ->
+                    if (unreadable) return@flatMapTo emptyList()
+                    val text = try { f.readText() } catch (e: Exception) { unreadable = true; return@flatMapTo emptyList() } catch (e: OutOfMemoryError) { unreadable = true; return@flatMapTo emptyList() }
+                    val uris = runCatching { Scene.parse(text).node.keptUris() }.getOrNull()
+                    if (uris == null) { damaged += text; emptyList() } else uris.map(::fileForm)
+                }
         }
         runCatching { dropProxies(ownUris) { fileForm(it) in others } }
         val targets = owners.filter { it in ids || !sceneFile(it).exists() }
@@ -258,22 +348,13 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
             targets.forEach { mediaDir(it).delete() }
             return
         }
-        val projectFiles = dir.listFiles { f -> f.extension == "xml" }.orEmpty().toList()
-        val templateFiles = File(root, "templates").listFiles { f -> f.isDirectory }.orEmpty().map { File(it, "scene.xml") }.filter { it.exists() }
         val folders = owners.map { folderUri(mediaDir(it)) }.flatMap { listOf(it, otherFileForm(it)) }
         val used = app.absentmotion.editor.clipboardUris().mapTo(HashSet(), ::fileForm)
-        val damaged = ArrayList<String>()
-        var unreadable = false
+        used += others
         fun scan(text: String) {
             val uris = runCatching { Scene.parse(text).node.keptUris() }.getOrNull()
             if (uris != null) uris.mapTo(used, ::fileForm) else damaged += text
         }
-        fun scanFile(file: File): Boolean {
-            val text = try { file.readText() } catch (e: Exception) { return false } catch (e: OutOfMemoryError) { return false }
-            scan(text)
-            return true
-        }
-        for (file in projectFiles + templateFiles) if (!scanFile(file)) { unreadable = true; break }
         if (!unreadable) {
             val versionsAndRecovery = File(dir, "versions").listFiles { f -> f.isDirectory }.orEmpty().flatMap { it.listFiles { f -> f.extension == "xml" || f.extension == "damaged" }.orEmpty().toList() } +
                 File(root, "recovery").listFiles { f -> f.extension == "xml" }.orEmpty()
@@ -321,6 +402,32 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
     }
 }
 
+private fun File.linkIds(): Set<String>? = runCatching {
+    val out = HashSet<String>()
+    bufferedReader().use { reader ->
+        val buffer = CharArray(64 * 1024)
+        var carry = ""
+        while (true) {
+            val n = reader.read(buffer)
+            if (n < 0) break
+            val chunk = buffer.concatToString(0, n)
+            val text = if (carry.isEmpty()) chunk else carry + chunk
+            var at = 0
+            while (true) {
+                val open = text.indexOf("link=\"", at)
+                if (open < 0) break
+                val start = open + 6
+                val end = text.indexOf('"', start)
+                if (end < 0) break
+                if (end - start == 36) out += text.substring(start, end)
+                at = end + 1
+            }
+            carry = if (text.length > 43) text.takeLast(43) else text
+        }
+    }
+    out
+}.getOrNull()
+
 private fun java.io.Reader.readPrefix(): String {
     val prefix = CharArray(65536)
     var used = 0
@@ -332,8 +439,13 @@ private fun java.io.Reader.readPrefix(): String {
     return prefix.concatToString(0, used)
 }
 
-private fun File.projectScene(): Scene? =
-    runCatching { bufferedReader().use { Scene.parse(it) } }.getOrNull()?.takeIf(::validProjectScene)
+private fun File.projectScene(report: Boolean = false): Scene? =
+    runCatching { bufferedReader().use { Scene.parse(it) } }.onFailure { if (report && exists()) unreadable(name, it) }.getOrNull()?.takeIf(::validProjectScene)
+
+private fun unreadable(name: String, error: Throwable) {
+    app.absentmotion.platform.Log.w("AMProject", "cannot read $name", error)
+    CrashLogs.note("project $name could not be read: ${error::class.simpleName}: ${error.message.orEmpty().take(200)}")
+}
 
 internal fun projectScene(text: String): Scene? = runCatching { Scene.parse(text) }.getOrNull()?.takeIf(::validProjectScene)
 

@@ -1,6 +1,7 @@
 package app.absentmotion.ui.editor.effects
 
 import android.graphics.Bitmap
+import app.absentmotion.ui.AppDialog
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -17,21 +18,19 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.RadioButtonDefaults
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -49,7 +48,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
@@ -65,7 +64,6 @@ import app.absentmotion.ai.BackgroundRemoval
 import app.absentmotion.ai.MAX_MATTE_SECONDS
 import app.absentmotion.ai.MAX_REMOVE_GROW
 import app.absentmotion.ai.MAX_TAPS
-import app.absentmotion.ai.REMOVE_LIGHT_SIDE
 import app.absentmotion.ai.RemoveQuality
 import app.absentmotion.ai.RemoveSelection
 import app.absentmotion.ai.Stroke
@@ -86,6 +84,8 @@ import app.absentmotion.ui.home.DialogPill
 import app.absentmotion.ui.theme.Am
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
@@ -108,11 +108,18 @@ internal fun AiRemoveDialog(tools: AiTools, scene: Scene) {
         value = if (image) pickPicture(context, fill.uri, turn) else pickFrame(context, fill.uri, fill.inTime * 1000L)
     }
     val selection = tools.removal
-    val quality = tools.removeQuality
+    val quality = RemoveQuality.Strong
+    val scope = rememberCoroutineScope()
+    val revision = AiModel.revision
+    var installed by remember(revision) { mutableStateOf(AiModel.RemoveStrong.installed(context)) }
+    var downloadProgress by remember { mutableFloatStateOf(0f) }
+    var downloadJob by remember { mutableStateOf<Job?>(null) }
+    var downloadError by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(layer.id) { tools.removeQuality = RemoveQuality.Strong }
     var brush by remember { mutableStateOf(false) }
-    val overlay by produceState<ImageBitmap?>(null, picture, selection) {
+    val overlay by produceState<ImageBitmap?>(null, picture, selection, installed) {
         val shown = picture ?: return@produceState
-        if (selection.empty) { value = null; return@produceState }
+        if (!installed || selection.empty) { value = null; return@produceState }
         value = try {
             withContext(Dispatchers.Default) {
                 val w = shown.width
@@ -130,63 +137,91 @@ internal fun AiRemoveDialog(tools: AiTools, scene: Scene) {
     }
     val seconds = if (image) 0.0 else media?.let(layer::matteSeconds) ?: 0.0
     val tooLong = !image && seconds > MAX_MATTE_SECONDS
-    val missing = (if (AiModel.revision >= 0 && quality.model.installed(context)) 0L else quality.model.bytes) +
+    val missing = (if (AiModel.revision >= 0 && installed) 0L else AiModel.RemoveStrong.bytes) +
         (if (selection.taps.isEmpty()) 0L else BackgroundRemoval.missingBytes(context))
     var estimate by remember { mutableStateOf<String?>(null) }
     var cannot by remember { mutableStateOf(false) }
-    LaunchedEffect(quality, layer, media) {
+    LaunchedEffect(quality, layer, media, installed) {
         estimate = null
         cannot = false
         if (media == null) return@LaunchedEffect
         val phone = AiDevice.phone(context)
-        val side = if (quality == RemoveQuality.Light) REMOVE_LIGHT_SIDE else strongSide(aiRam(context), app.absentmotion.platform.PlatformFeatures.desktop)
+        val side = strongSide(aiRam(context), app.absentmotion.platform.PlatformFeatures.desktop)
         val gmac = (if (image) 1.0 else seconds * (media.fps ?: 30f)) * quality.model.gmacPerMegapixel * side * side / 1e6
         aiEstimate(phone.let { app.absentmotion.ai.AiPhone(it.runtime, it.gpu, it.ramBytes, it.speed, false) }, gmac, null).let {
             estimate = if (image) imageEstimateText(it) else it.text
             cannot = it.verdict == AiVerdict.Cannot
         }
     }
-    AlertDialog(onDismissRequest = { tools.removeSetup = null },
+    fun startDownload() {
+        if (downloadJob != null) return
+        downloadError = null
+        downloadProgress = 0f
+        downloadJob = scope.launch {
+            try {
+                AiModel.RemoveStrong.download(context) { fraction ->
+                    scope.launch { downloadProgress = fraction.coerceIn(0f, 1f) }
+                }
+                installed = AiModel.RemoveStrong.installed(context)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                downloadError = e.message ?: context.getString(R.string.ai_model_download_failed)
+            } finally {
+                downloadJob = null
+            }
+        }
+    }
+    val downloading = downloadJob != null
+    AppDialog(onDismissRequest = { if (!downloading) tools.removeSetup = null },
         title = { Text(stringResource(AiAction.Remove.title), color = Am.OnDark) },
         text = {
-            Column(Modifier.verticalScroll(rememberScrollState())) {
-                Pills(listOf(false, true), brush, true, { stringResource(if (it) R.string.remove_brush else R.string.remove_tap) }) { brush = it }
-                RemovePicker(picture, overlay, turn, selection, brush) { tools.removal = it }
-                Text(stringResource(if (brush) R.string.remove_hint_brush else R.string.remove_hint_tap), Modifier.padding(top = 6.dp).fillMaxWidth().heightIn(min = 32.dp),
-                    color = Am.Caption, fontSize = 12.sp, lineHeight = 16.sp, maxLines = 2)
-                EdgeSlider(stringResource(R.string.remove_grow), selection.grow, 0..MAX_REMOVE_GROW) { tools.removal = selection.copy(grow = it) }
-                Column(Modifier.padding(top = 8.dp).selectableGroup(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    for (option in RemoveQuality.entries) {
-                        val on = option == quality
-                        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(if (on) Am.FieldHi else Am.PanelInset)
-                            .selectable(on, role = Role.RadioButton) { tools.removeQuality = option }.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                            RadioButton(on, null, colors = RadioButtonDefaults.colors(selectedColor = Am.Accent, unselectedColor = Am.OnDark))
-                            Column(Modifier.padding(start = 10.dp)) {
-                                Text(stringResource(option.title), color = if (on) Am.Accent else Am.OnDark, fontSize = 14.sp)
-                                Text(stringResource(option.hint, formatBytes(option.model.bytes)), color = Am.Caption, fontSize = 12.sp, lineHeight = 16.sp)
-                            }
+            if (!installed) {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Am.PanelInset).padding(14.dp)) {
+                        Text(stringResource(R.string.ai_model_remove_strong), color = Am.OnDark, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                        Text(stringResource(R.string.remove_strong_hint, formatBytes(AiModel.RemoveStrong.bytes)), Modifier.padding(top = 6.dp), color = Am.Caption, fontSize = 13.sp, lineHeight = 18.sp)
+                        if (downloading) {
+                            Text(stringResource(R.string.ai_downloading_model), Modifier.padding(top = 14.dp), color = Am.OnDark, fontSize = 13.sp)
+                            LinearProgressIndicator(progress = { downloadProgress }, Modifier.fillMaxWidth().padding(top = 8.dp).clip(RoundedCornerShape(4.dp)), color = Am.Accent)
+                        }
+                        downloadError?.let { err ->
+                            Text(err, Modifier.padding(top = 10.dp), color = Am.Warning, fontSize = 12.sp, lineHeight = 16.sp)
                         }
                     }
                 }
-                val note = when {
-                    media == null -> stringResource(R.string.aibrowser_no_size)
-                    tooLong -> pluralStringResource(R.plurals.aibrowser_too_long, MAX_MATTE_SECONDS / 60, (MAX_MATTE_SECONDS / 60).toString())
-                    else -> listOfNotNull(estimate ?: stringResource(if (image) R.string.ai_checking_device else R.string.ai_checking_phone),
-                        if (missing > 0) stringResource(R.string.ai_download_once, formatBytes(missing)) else null).joinToString("\n")
-                }
-                Row(Modifier.padding(top = 12.dp).heightIn(min = 40.dp)) {
-                    if (cannot && !tooLong) Icon(ExportIcons.Warning, null, Modifier.padding(end = 6.dp).size(16.dp), tint = Am.Warning)
-                    Text(note, color = if (tooLong || cannot) Am.Warning else Am.Caption, fontSize = 12.sp, lineHeight = 17.sp)
+            } else {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    Pills(listOf(false, true), brush, true, { stringResource(if (it) R.string.remove_brush else R.string.remove_tap) }) { brush = it }
+                    RemovePicker(picture, overlay, turn, selection, brush) { tools.removal = it }
+                    Text(stringResource(if (brush) R.string.remove_hint_brush else R.string.remove_hint_tap), Modifier.padding(top = 6.dp).fillMaxWidth().heightIn(min = 32.dp),
+                        color = Am.Caption, fontSize = 12.sp, lineHeight = 16.sp, maxLines = 2)
+                    EdgeSlider(stringResource(R.string.remove_grow), selection.grow, 0..MAX_REMOVE_GROW) { tools.removal = selection.copy(grow = it) }
+                    val note = when {
+                        media == null -> stringResource(R.string.aibrowser_no_size)
+                        tooLong -> pluralStringResource(R.plurals.aibrowser_too_long, MAX_MATTE_SECONDS / 60, (MAX_MATTE_SECONDS / 60).toString())
+                        else -> listOfNotNull(estimate ?: stringResource(if (image) R.string.ai_checking_device else R.string.ai_checking_phone),
+                            if (missing > 0) stringResource(R.string.ai_download_once, formatBytes(missing)) else null).joinToString("\n")
+                    }
+                    Row(Modifier.padding(top = 12.dp).heightIn(min = 40.dp)) {
+                        if (cannot && !tooLong) Icon(ExportIcons.Warning, null, Modifier.padding(end = 6.dp).size(16.dp), tint = Am.Warning)
+                        Text(note, color = if (tooLong || cannot) Am.Warning else Am.Caption, fontSize = 12.sp, lineHeight = 17.sp)
+                    }
                 }
             }
         },
         confirmButton = {
-            DialogPill(stringResource(if (missing > 0) R.string.ai_download_and_start else R.string.start),
-                enabled = !selection.empty && media != null && !tooLong && (!cannot || AiNative.loaded)) {
-                tools.apply(AiAction.Remove, confirmed = true, struggles = cannot)
+            if (!installed) {
+                DialogPill(stringResource(if (downloading) R.string.ai_downloading_model else R.string.caption_download), enabled = !downloading) { startDownload() }
+            } else {
+                DialogPill(stringResource(R.string.start),
+                    enabled = !selection.empty && media != null && !tooLong && (!cannot || AiNative.loaded)) {
+                    tools.removeQuality = RemoveQuality.Strong
+                    tools.apply(AiAction.Remove, confirmed = true, struggles = cannot)
+                }
             }
         },
-        dismissButton = { DialogPill(stringResource(R.string.cancel), primary = false, editor = true) { tools.removeSetup = null } },
+        dismissButton = { DialogPill(stringResource(R.string.cancel), primary = false, editor = true) { if (downloading) downloadJob?.cancel() else tools.removeSetup = null } },
         containerColor = Am.Field)
 }
 

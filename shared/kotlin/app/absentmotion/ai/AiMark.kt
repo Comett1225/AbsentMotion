@@ -13,7 +13,7 @@ enum class AiKind(val xml: String, @StringRes val title: Int, val attribute: Str
     Noise("noise", R.string.ai_reduce_noise, "src"),
     Background("background", R.string.ai_remove_background, "fillImage"),
     Video("video", R.string.ai_remove_background_video, null),
-    Smooth("smooth", R.string.smooth_clip, "fillVideo", false),
+    Smooth("smooth", R.string.smooth_slowmo, "fillVideo", true),
     Enhance("enhance", R.string.ai_enhance, "fillVideo"),
     Reverse("reverse", R.string.speed_reverse, null, false),
     Remove("remove", R.string.ai_remove_object, "fillVideo"),
@@ -98,7 +98,17 @@ fun Layer.withoutAiMark(kind: AiKind): Layer {
     val mark = aiMarks.firstOrNull { it.kind == kind } ?: return this
     val key = mark.attribute
     val stack = aiStack(kind)
-    val back = if (key != null && mark.original != null && stack.isNotEmpty()) Layer(node.with(key, mark.original)).shiftedMedia(stack.sumOf { it.shift }).node else node
+    val back = if (key != null && mark.original != null && stack.isNotEmpty()) {
+        val base = Layer(node.with(key, mark.original)).shiftedMedia(stack.sumOf { it.shift }).node
+        if (kind == AiKind.Smooth && mark.node["mode"] == "slowmo") {
+            var restored = base
+            mark.node["origEnd"]?.let { restored = restored.with("endTime", it) }
+            mark.node["origIn"]?.let { restored = restored.with("inTime", it) }
+            restored = restored.with("outTime", mark.node["origOut"])
+            restored = restored.with("speed", mark.node["origSpeed"]?.takeIf { it.isNotEmpty() })
+            restored
+        } else base
+    } else node
     val gone = (stack.ifEmpty { listOf(mark) }).map { it.node }.toSet()
     return copy(node = back.copy(children = back.children.filterNot { it.name == AI_TAG && it in gone }))
 }

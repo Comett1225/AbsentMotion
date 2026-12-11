@@ -120,4 +120,160 @@ class BeatsTest {
         }
         assertEquals(Beats.detect(pcm, rate), stream.beats())
     }
+
+    @Test
+    fun sustained808BassTriggersOnlyOnTrueAttacks() {
+        val hiRate = Beats.ANALYSIS_RATE
+        val seconds = 12
+        val pcm = FloatArray(seconds * hiRate)
+        val stepMs = 60_000.0 / 140.0
+        val truth = generateSequence(300.0) { it + stepMs }.takeWhile { it < seconds * 1000 - 500 }.toList()
+        for (beat in truth) {
+            val start = (beat * hiRate / 1000).toInt()
+            val len = minOf((0.32 * hiRate).toInt(), pcm.size - start)
+            for (k in 0 until len) {
+                val t = k.toDouble() / hiRate
+                val pitch = 58.0 + 70.0 * exp(-t * 45.0)
+                pcm[start + k] += (0.85 * sin(2 * PI * pitch * t) * exp(-t * 5.0)).toFloat()
+            }
+        }
+        val analysis = Beats.analyze(pcm, hiRate)
+        val found = analysis.pick(BeatBand.Bass, BeatMode.Beats, 0.5f).map { it.atMs }
+        val missed = truth.filter { t -> found.none { abs(it - t) <= 40.0 } }
+        val extra = found.filter { f -> truth.none { abs(f - it) <= 40.0 } }
+        assertTrue("808 missed ${missed.size}/${truth.size}: found=${found.take(10)}", missed.isEmpty())
+        assertTrue("808 extra ${extra.size}: $extra", extra.isEmpty())
+    }
+
+    @Test
+    fun bandIsolationSeparatesBassKicksFromHighHats() {
+        val hiRate = Beats.ANALYSIS_RATE
+        val seconds = 12
+        val pcm = FloatArray(seconds * hiRate)
+        val kicks = generateSequence(250.0) { it + 1000.0 }.takeWhile { it < 11_000.0 }.toList()
+        val hats = generateSequence(500.0) { it + 500.0 }.takeWhile { it < 11_500.0 }.toList()
+        for (kMs in kicks) {
+            val start = (kMs * hiRate / 1000).toInt()
+            for (k in 0 until minOf((0.12 * hiRate).toInt(), pcm.size - start)) {
+                val t = k.toDouble() / hiRate
+                pcm[start + k] += (0.8 * sin(2 * PI * 75.0 * t) * exp(-t * 20.0)).toFloat()
+            }
+        }
+        for (hMs in hats) {
+            val start = (hMs * hiRate / 1000).toInt()
+            for (k in 0 until minOf((0.04 * hiRate).toInt(), pcm.size - start)) {
+                val t = k.toDouble() / hiRate
+                pcm[start + k] += (0.45 * sin(2 * PI * 6500.0 * t) * exp(-t * 70.0)).toFloat()
+            }
+        }
+        val analysis = Beats.analyze(pcm, hiRate)
+        val bassHits = analysis.pick(BeatBand.Bass, BeatMode.Hits, 0.5f).map { it.atMs }
+        val highHits = analysis.pick(BeatBand.High, BeatMode.Hits, 0.5f).map { it.atMs }
+        assertTrue("bass missed kicks: $bassHits", kicks.all { k -> bassHits.any { abs(it - k) <= 35.0 } })
+        assertTrue("bass leaked hats: $bassHits", bassHits.size <= kicks.size + 1)
+        assertTrue("high missed hats: $highHits", hats.count { h -> highHits.any { abs(it - h) <= 35.0 } } >= hats.size - 1)
+    }
+
+    @Test
+    fun shortThreeDropClipStillFindsEveryDrop() {
+        val hiRate = Beats.ANALYSIS_RATE
+        val pcm = FloatArray(3 * hiRate)
+        val drops = listOf(400.0, 1250.0, 2200.0)
+        for (d in drops) {
+            val start = (d * hiRate / 1000).toInt()
+            for (k in 0 until minOf((0.15 * hiRate).toInt(), pcm.size - start)) {
+                val t = k.toDouble() / hiRate
+                pcm[start + k] += (0.85 * sin(2 * PI * 110.0 * t) * exp(-t * 18.0)).toFloat()
+            }
+        }
+        val found = Beats.detect(pcm, hiRate)
+        assertEquals("found $found", drops.size, found.size)
+        for (i in drops.indices) assertEquals(drops[i], found[i], 35.0)
+    }
+
+    @Test
+    fun loudnessInvarianceProducesMatchingBeatsQuietOrLoud() {
+        val (loud, truth) = track(16, 300.0, 9L, 180.0, 35.0)
+        val quiet = FloatArray(loud.size) { loud[it] * 0.03f }
+        val loudBeats = Beats.detect(loud, rate)
+        val quietBeats = Beats.detect(quiet, rate)
+        assertEquals("loud=${loudBeats.size} quiet=${quietBeats.size}", loudBeats.size, quietBeats.size)
+        for (i in loudBeats.indices) assertEquals(loudBeats[i], quietBeats[i], 8.0)
+        assertTrue(truth.all { t -> quietBeats.any { abs(it - t) <= frameMs } })
+    }
+
+    @Test
+    fun fast175BpmAndSlow72BpmTracksTrackTrueTempo() {
+        val hiRate = Beats.ANALYSIS_RATE
+        for (bpm in listOf(72.0, 175.0)) {
+            val stepMs = 60_000.0 / bpm
+            val seconds = 16
+            val pcm = FloatArray(seconds * hiRate)
+            val truth = generateSequence(350.0) { it + stepMs }.takeWhile { it < seconds * 1000 - 400 }.toList()
+            for (b in truth) {
+                val start = (b * hiRate / 1000).toInt()
+                for (k in 0 until minOf((0.08 * hiRate).toInt(), pcm.size - start)) {
+                    val t = k.toDouble() / hiRate
+                    pcm[start + k] += (0.8 * sin(2 * PI * 150.0 * t) * exp(-t * 28.0)).toFloat()
+                }
+            }
+            val analysis = Beats.analyze(pcm, hiRate)
+            assertEquals("bpm $bpm got ${analysis.bpm}", bpm, analysis.bpm, 4.0)
+            val found = analysis.pick(BeatBand.All, BeatMode.Beats, 0.5f).map { it.atMs }
+            val missed = truth.filter { t -> found.none { abs(it - t) <= 35.0 } }
+            assertTrue("bpm $bpm missed ${missed.size}/${truth.size}", missed.isEmpty())
+            assertTrue(analysis.waveform.any { it > 0.5f })
+        }
+    }
+
+    @Test
+    fun brickwallMasteredTrackWithSustainedVibratoSynthStillTracksBeats() {
+        val hiRate = Beats.ANALYSIS_RATE
+        val seconds = 16
+        val pcm = FloatArray(seconds * hiRate)
+        val stepMs = 60_000.0 / 132.0
+        val truth = generateSequence(300.0) { it + stepMs }.takeWhile { it < seconds * 1000 - 400 }.toList()
+        for (i in pcm.indices) {
+            val t = i.toDouble() / hiRate
+            val phase = 2 * PI * 440.0 * t + (18.0 / 5.5) * sin(2 * PI * 5.5 * t)
+            pcm[i] = (0.35 * sin(phase) + 0.2 * sin(2 * PI * 220.0 * t)).toFloat()
+        }
+        for ((idx, b) in truth.withIndex()) {
+            val start = (b * hiRate / 1000).toInt()
+            for (k in 0 until minOf((0.14 * hiRate).toInt(), pcm.size - start)) {
+                val t = k.toDouble() / hiRate
+                val pitch = 55.0 + 95.0 * exp(-t * 50.0)
+                pcm[start + k] += (0.9 * sin(2 * PI * pitch * t) * exp(-t * 14.0)).toFloat()
+                if (idx % 2 == 1 && k < (0.06 * hiRate).toInt()) {
+                    pcm[start + k] += (0.45 * sin(2 * PI * 1800.0 * t) * exp(-t * 45.0)).toFloat()
+                }
+            }
+        }
+        for (i in pcm.indices) pcm[i] = kotlin.math.tanh(pcm[i] * 2.4).toFloat()
+        val analysis = Beats.analyze(pcm, hiRate)
+        assertEquals("brickwall bpm ${analysis.bpm}", 132.0, analysis.bpm, 4.0)
+        val found = analysis.pick(BeatBand.All, BeatMode.Beats, 0.5f).map { it.atMs }
+        val missed = truth.filter { t -> found.none { abs(it - t) <= 40.0 } }
+        val extra = found.filter { f -> truth.none { abs(f - it) <= 40.0 } }
+        assertTrue("brickwall missed ${missed.size}/${truth.size}: found=${found.take(8)}", missed.isEmpty())
+        assertTrue("brickwall extra ${extra.size}: $extra", extra.isEmpty())
+    }
+
+    @Test
+    fun irregularSyncopatedDropPatternIsCapturedInHitsMode() {
+        val hiRate = Beats.ANALYSIS_RATE
+        val pcm = FloatArray(6 * hiRate)
+        val hits = listOf(300.0, 520.0, 740.0, 1400.0, 1620.0, 1840.0, 2060.0, 3200.0, 4800.0)
+        for (h in hits) {
+            val start = (h * hiRate / 1000).toInt()
+            for (k in 0 until minOf((0.11 * hiRate).toInt(), pcm.size - start)) {
+                val t = k.toDouble() / hiRate
+                pcm[start + k] += (0.85 * sin(2 * PI * 95.0 * t) * exp(-t * 22.0)).toFloat()
+            }
+        }
+        val analysis = Beats.analyze(pcm, hiRate)
+        val found = analysis.pick(BeatBand.All, BeatMode.Hits, 0.5f).map { it.atMs }
+        assertEquals("found $found", hits.size, found.size)
+        for (i in hits.indices) assertEquals(hits[i], found[i], 35.0)
+    }
 }

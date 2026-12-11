@@ -201,7 +201,7 @@ class SettingsParityTest {
         val rough = own("roughenedges", "roughness" to "0.6", "scale" to "0.5")
         assertEquals(1.5f, rough.number("strength"), 1e-5f)
         assertEquals(2f, rough.number("detail"), 1e-5f)
-        assertEquals(listOf("Strength", "Evolution", "Detail", "Seed", "Octaves", "Border"), catalog.find("absent.roughenedges")!!.params.map { it.label })
+        assertEquals(listOf("Strength", "Evolution", "Detail", "Seed", "Octaves", "Border", "Keep the inside"), catalog.find("absent.roughenedges")!!.params.map { it.label })
         assertEquals(Triple(0f, 2.5f, 0.2f), param("roughenedges", "strength").range())
         assertEquals(0.6f, param("roughenedges", "strength").missingDefault.toFloat() * 0.4f, 1e-6f)
         assertEquals(Triple(0f, 1f, 0f), param("stroketaper", "start").range())

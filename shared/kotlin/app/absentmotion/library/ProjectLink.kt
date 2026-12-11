@@ -13,6 +13,19 @@ import java.net.URI
 
 internal class ProjectLinkImportFailure(val detail: String) : IOException(detail)
 
+internal class LinkImportUpdate(
+    val fraction: Float? = null,
+    val title: String? = null,
+    val detail: String? = null,
+    val thumbnail: File? = null,
+    val template: Boolean? = null,
+)
+
+internal class LinkProgressReporter(val report: (LinkImportUpdate) -> Unit) :
+    kotlin.coroutines.AbstractCoroutineContextElement(Key) {
+    companion object Key : kotlin.coroutines.CoroutineContext.Key<LinkProgressReporter>
+}
+
 private const val MaxProjectDownload = 256L shl 20
 internal const val AlightStorageHost = "firebasestorage.googleapis.com"
 private const val AlightStorageRoot = "/v0/b/alight-creative.appspot.com/o/"
@@ -26,6 +39,10 @@ internal fun isAlightShare(link: URI): Boolean = when (link.host?.lowercase()) {
     "alightcreative.com", "www.alightcreative.com" -> link.path?.startsWith("/am/share/") == true
     else -> false
 }
+
+internal fun alightLinkIn(text: String): String? =
+    Regex("""[^\s"'<>]+""").findAll(text).map { it.value.trimEnd('.', ',', ')', ']', '!', '?', ';') }
+        .firstOrNull { projectFileLink(it)?.let(::isAlightShare) == true }
 
 internal fun projectFileLink(text: String): URI? {
     val trimmed = text.trim { it.isWhitespace() || it.category == CharCategory.FORMAT }
@@ -95,11 +112,18 @@ private fun alightDownload(link: URI, http: TrustedHttp): URI = alightPackageUrl
 
 private fun alightUnavailable(): Nothing = throw ImportFailed(txt(R.string.project_link_alight))
 
-internal suspend fun <T> withProjectLinkFile(link: URI, cache: File, http: TrustedHttp, use: suspend (File) -> T): T {
+internal suspend fun <T> withProjectLinkFile(
+    link: URI,
+    cache: File,
+    http: TrustedHttp,
+    onProgress: (bytes: Long, totalBytes: Long) -> Unit = { _, _ -> },
+    use: suspend (File) -> T,
+): T {
     val alight = isAlightShare(link)
     var temporary: File? = null
     try {
         runInterruptible(Dispatchers.IO) {
+            onProgress(0L, -1L)
             val download = if (alight) alightDownload(link, http) else link
             http.get(download.toString()) { response ->
                 if (response.responseCode != HttpURLConnection.HTTP_OK) {
@@ -111,11 +135,14 @@ internal suspend fun <T> withProjectLinkFile(link: URI, cache: File, http: Trust
                 }
                 val expected = response.contentLengthLong
                 if (expected > MaxProjectDownload) throw ImportFailed(txt(R.string.project_link_too_large))
+                onProgress(0L, expected)
                 val target = File.createTempFile("project-link-", ".tmp", cache).also { temporary = it }
                 response.inputStream.use { input ->
                     target.outputStream().use { output ->
                         val buffer = ByteArray(64 * 1024)
                         var bytes = 0L
+                        var reported = 0L
+                        val step = if (expected > 0) maxOf(16L * 1024L, expected / 200L) else 32L * 1024L
                         while (true) {
                             if (Thread.currentThread().isInterrupted) throw InterruptedException()
                             val count = input.read(buffer)
@@ -123,8 +150,13 @@ internal suspend fun <T> withProjectLinkFile(link: URI, cache: File, http: Trust
                             bytes += count
                             if (bytes > MaxProjectDownload) throw ImportFailed(txt(R.string.project_link_too_large))
                             output.write(buffer, 0, count)
+                            if (bytes - reported >= step || expected > 0 && bytes >= expected) {
+                                reported = bytes
+                                onProgress(bytes, expected)
+                            }
                         }
                         if (bytes == 0L || expected >= 0 && bytes != expected) throw IOException()
+                        onProgress(bytes, if (expected > 0) expected else bytes)
                     }
                 }
             }

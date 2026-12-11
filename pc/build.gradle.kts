@@ -271,6 +271,7 @@ val sceneCheck = tasks.register<JavaExec>("sceneCheck") {
 
 tasks.test {
     forkEvery = 25
+    maxHeapSize = "2g"
     testLogging.quiet.events(org.gradle.api.tasks.testing.logging.TestLogEvent.FAILED)
     systemProperty("user.home", layout.buildDirectory.dir("test-home").get().asFile.absolutePath)
     systemProperty("am.onboarding", "done")

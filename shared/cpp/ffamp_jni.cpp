@@ -43,10 +43,34 @@ const Track* trackOf(jlong h, jint t) {
 }
 
 std::string text(JNIEnv* env, jstring value) {
-    const char* chars = env->GetStringUTFChars(value, nullptr);
-    std::string copy(chars ? chars : "");
-    env->ReleaseStringUTFChars(value, chars);
-    return copy;
+    if (!value) return {};
+    const jsize length = env->GetStringLength(value);
+    const jchar* chars = env->GetStringChars(value, nullptr);
+    if (!chars) return {};
+    std::string out;
+    out.reserve(size_t(length));
+    for (jsize i = 0; i < length; i++) {
+        uint32_t c = chars[i];
+        if (c >= 0xd800 && c <= 0xdbff && i + 1 < length && chars[i + 1] >= 0xdc00 && chars[i + 1] <= 0xdfff) c = 0x10000 + ((c - 0xd800) << 10) + (chars[++i] - 0xdc00);
+        else if (c >= 0xd800 && c <= 0xdfff) c = 0xfffd;
+        if (c < 0x80) {
+            out += char(c);
+        } else if (c < 0x800) {
+            out += char(0xc0 | (c >> 6));
+            out += char(0x80 | (c & 0x3f));
+        } else if (c < 0x10000) {
+            out += char(0xe0 | (c >> 12));
+            out += char(0x80 | ((c >> 6) & 0x3f));
+            out += char(0x80 | (c & 0x3f));
+        } else {
+            out += char(0xf0 | (c >> 18));
+            out += char(0x80 | ((c >> 12) & 0x3f));
+            out += char(0x80 | ((c >> 6) & 0x3f));
+            out += char(0x80 | (c & 0x3f));
+        }
+    }
+    env->ReleaseStringChars(value, chars);
+    return out;
 }
 
 jstring problem(JNIEnv* env, bool ok, const std::string& error) {
@@ -78,10 +102,8 @@ int64_t micros(const Track& t, int64_t ticks, double start) {
 extern "C" {
 
 JNIEXPORT jlong JNICALL Java_app_absentmotion_ffamp_FfampNative_open(JNIEnv* env, jobject, jstring path) {
-    const char* chars = env->GetStringUTFChars(path, nullptr);
     std::string error;
-    auto reader = Reader::open(chars, &error);
-    env->ReleaseStringUTFChars(path, chars);
+    auto reader = Reader::open(text(env, path).c_str(), &error);
     if (!reader) { lastError = error.empty() ? "cannot open" : error; return 0; }
     return reinterpret_cast<jlong>(new Opened{std::move(reader)});
 }
@@ -111,6 +133,7 @@ JNIEXPORT jlongArray JNICALL Java_app_absentmotion_ffamp_FfampNative_track(JNIEn
         jlong(k->timescale ? std::llround((TrackStart(*k) - FileStart(*opened(h)->reader)) * 1e6) : 0), jlong(k->bigEndian)};
     const jsize n = jsize(sizeof(values) / sizeof(values[0]));
     jlongArray out = env->NewLongArray(n);
+    if (!out) return nullptr;
     env->SetLongArrayRegion(out, 0, n, values);
     return out;
 }
@@ -148,15 +171,18 @@ JNIEXPORT void JNICALL Java_app_absentmotion_ffamp_FfampNative_table(JNIEnv* env
 
 JNIEXPORT jint JNICALL Java_app_absentmotion_ffamp_FfampNative_read(JNIEnv* env, jobject, jlong h, jint t, jint index, jobject buffer, jint offset) {
     const Track* k = trackOf(h, t);
-    if (!k || index < 0 || size_t(index) >= k->samples.size()) return -1;
+    if (!k || !buffer || offset < 0 || index < 0 || size_t(index) >= k->samples.size()) return -1;
     auto* base = static_cast<uint8_t*>(env->GetDirectBufferAddress(buffer));
     const jlong capacity = env->GetDirectBufferCapacity(buffer) - offset;
     const uint32_t size = k->samples[size_t(index)].size;
     if (!base || capacity < jlong(size)) { lastError = "buffer too small"; return -1; }
     uint8_t* out = base + offset;
-    if (!opened(h)->reader->read(*k, uint32_t(index), out)) { lastError = "cannot read the sample"; return -1; }
+    static thread_local std::vector<uint8_t> staging;
+    staging.resize(size);
+    if (!opened(h)->reader->read(*k, uint32_t(index), staging.data())) { lastError = "cannot read the sample"; return -1; }
+    std::memcpy(out, staging.data(), size);
     const int lengthSize = android::nalLengthSize(*k);
-    if (lengthSize == 4) return jint(android::annexB(out, size, 4, out, size_t(capacity)) ? size : 0);
+    if (lengthSize == 4) return jint(android::annexB(out, size, 4, out, size_t(capacity)));
     if (lengthSize > 0) {
         std::vector<uint8_t> copy(out, out + size);
         return jint(android::annexB(copy.data(), copy.size(), lengthSize, out, size_t(capacity)));
@@ -232,12 +258,15 @@ JNIEXPORT jlongArray JNICALL Java_app_absentmotion_ffamp_FfampNative_audioShape(
     auto& d = *reinterpret_cast<Audio*>(a)->decoder;
     const jlong values[4] = {d.sampleRate(), d.channels(), d.length(), jlong(d.layout())};
     jlongArray out = env->NewLongArray(4);
+    if (!out) return nullptr;
     env->SetLongArrayRegion(out, 0, 4, values);
     return out;
 }
 
 JNIEXPORT jboolean JNICALL Java_app_absentmotion_ffamp_FfampNative_audioRead(JNIEnv* env, jobject, jlong a, jlong start, jint frames, jfloatArray out) {
+    if (!a || !out || frames < 0) return JNI_FALSE;
     auto& d = *reinterpret_cast<Audio*>(a)->decoder;
+    if (env->GetArrayLength(out) < jlong(frames) * jlong(d.channels())) return JNI_FALSE;
     std::vector<float> pcm(size_t(frames) * size_t(d.channels()));
     if (!d.read(start, size_t(frames), pcm.data())) return JNI_FALSE;
     env->SetFloatArrayRegion(out, 0, jsize(pcm.size()), pcm.data());
@@ -248,7 +277,9 @@ JNIEXPORT jlong JNICALL Java_app_absentmotion_ffamp_FfampNative_picture(JNIEnv* 
     auto* y = static_cast<const uint8_t*>(env->GetDirectBufferAddress(yPlane));
     auto* u = static_cast<const uint8_t*>(env->GetDirectBufferAddress(uPlane));
     auto* v = static_cast<const uint8_t*>(env->GetDirectBufferAddress(vPlane));
-    if (!y || !u || !v || width <= 0 || height <= 0 || env->GetArrayLength(coefficients) != 6) return 0;
+    if (!y || !u || !v || !coefficients || width <= 0 || height <= 0 || yRow < width || uvRow < (width + 1) / 2 || env->GetArrayLength(coefficients) != 6) return 0;
+    const jlong chroma = jlong((height - 1) / 2) * uvRow + (width + 1) / 2;
+    if (env->GetDirectBufferCapacity(yPlane) < jlong(height - 1) * yRow + width || env->GetDirectBufferCapacity(uPlane) < chroma || env->GetDirectBufferCapacity(vPlane) < chroma) return 0;
     jint k[6];
     env->GetIntArrayRegion(coefficients, 0, 6, k);
     AHardwareBuffer_Desc desc{};

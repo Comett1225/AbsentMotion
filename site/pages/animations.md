@@ -10,7 +10,7 @@ Both write ordinary keyframes and effects that you can edit afterwards, so you c
 
 1. Select a visual layer (not sound, a camera or a null).
 2. Tap the round **Animate** button at the bottom right of the preview. The **Animations** sheet opens.
-3. Choose **In**, **Out** or **Loop** at the top, then a tile. **None** is first in the grid.
+3. Choose **In**, **Out** or **Loop** at the top, then a category (All, Basic, Bounce, Shake, Aggressive, Glitch, 3D, Blur, Light & Colour or Warp) and a tile. **None** is first in the grid.
 4. Set the **Duration**.
 
 ![The round Animate button (1) at the bottom right of the preview.](img/anim-button.webp)
@@ -29,7 +29,7 @@ An In animation is placed at the start of the clip, an Out animation at its end,
 A transition blends one clip into the next. They need two visual clips where the second starts and ends later than the first.
 
 1. Place the two clips so they touch or overlap. With nothing selected, a round **Transition** button appears at the bottom right of the timeline area, just above the **+** button, when the playhead is at the cut. Or select the two clips and tap **Add a transition between the two clips** in the bar at the bottom.
-2. The **Transition** sheet shows "Clip A to Clip B" and a grid of transitions with **None** first.
+2. The **Transition** sheet shows "Clip A to Clip B", the categories (All, Basic, Slide, Wipe, Zoom & Spin, Blur, Light & Colour, Shake and Glitch) and a grid of transitions with **None** first.
 3. Pick one and set the **Duration** (0.1 to 2 seconds, default 0.5).
 
 ![The Transition button (1) above the Add layer button (2), where the playhead is at the cut between two clips.](img/anim-transition-button.webp)

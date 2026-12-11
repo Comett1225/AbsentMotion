@@ -78,6 +78,8 @@ private const val STRUGGLE_SECONDS = 45 * 60.0
 private const val CPU_STRUGGLE_SECONDS = 10 * 60.0
 private const val CANNOT_SECONDS = 8 * 3600.0
 private const val BENCH_SIDE = 96
+private const val LEARN_SECONDS = 20.0
+private const val SMOOTH_BENCH_SIDE = 256
 private const val PROBE_SIDE = 16
 private const val PROBE_MS = 45_000L
 private const val GPU_OK = "ok"
@@ -220,8 +222,8 @@ internal object AiDevice {
                     val side = smooth?.padding ?: PROBE_SIDE
                     val input = IntArray(side * side) { 0xFF808080.toInt() }
                     when {
-                        model == AiModel.Cutout -> Bitmap.createBitmap(side, side, Bitmap.Config.ARGB_8888).let { probe ->
-                            try { probe.eraseColor(0xFF808080.toInt()); net.cutout(probe, CUTOUT_SIDE) } finally { probe.recycle() }
+                        model == AiModel.Cutout || model == AiModel.CutoutSmall -> Bitmap.createBitmap(side, side, Bitmap.Config.ARGB_8888).let { probe ->
+                            try { probe.eraseColor(0xFF808080.toInt()); net.cutout(probe, if (model == AiModel.Cutout) CUTOUT_SIDE else CUTOUT_SMALL_SIDE) } finally { probe.recycle() }
                         }
                         smooth != null -> net.interpolate(input, input, side, side, 0.5f, smooth.padding)
                         else -> net.upscale(input, side, side, 1)
@@ -258,10 +260,17 @@ internal object AiDevice {
 
     fun measured(model: AiModel, gpu: Boolean): Double? = rates[model to gpu]
 
+    private fun learnedRates(context: Context) = context.getSharedPreferences("ai_rates", Context.MODE_PRIVATE)
+
+    fun learn(context: Context, model: AiModel, gmac: Double, seconds: Double) {
+        if (gmac > 0 && seconds >= LEARN_SECONDS) learnedRates(context).edit().putFloat(model.folder, (gmac / seconds).toFloat()).apply()
+    }
+
     suspend fun benchmark(context: Context, model: AiModel): Double? {
         if (!model.installed(context)) return null
+        learnedRates(context).getFloat(model.folder, 0f).takeIf { it > 0f }?.let { return it.toDouble() }
         val smooth = SmoothLevel.entries.firstOrNull { it.model == model }
-        val side = smooth?.padding?.times(2) ?: BENCH_SIDE
+        val side = smooth?.let { maxOf(it.padding * 2, SMOOTH_BENCH_SIDE) } ?: BENCH_SIDE
         val input = IntArray(side * side) { 0xFF000000.toInt() or ((it * 2654435761L).toInt() and 0xFFFFFF) }
         val gpu = probeGpu(context, model)
         rates[model to gpu]?.let { return it }

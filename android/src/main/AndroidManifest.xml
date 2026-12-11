@@ -32,6 +32,7 @@
         android:label="${appLabel}"
         android:icon="@mipmap/ic_launcher"
         android:hasCode="true"
+        android:largeHeap="true"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:localeConfig="@xml/locales_config"

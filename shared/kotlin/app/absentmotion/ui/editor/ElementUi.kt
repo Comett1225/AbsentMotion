@@ -1,6 +1,7 @@
 package app.absentmotion.ui.editor
 
 import app.absentmotion.platform.BitmapFactory
+import app.absentmotion.ui.AppDialog
 import app.absentmotion.platform.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -17,7 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -160,7 +160,7 @@ internal fun ElementProperties(state: EditorState, onBack: () -> Unit, modifier:
             PropertyButton(stringResource(R.string.element_unlink), Modifier.weight(1f), enabled = link != null) { unlink() }
         }
     }
-    if (missing && link != null) AlertDialog(
+    if (missing && link != null) AppDialog(
         onDismissRequest = { missing = false },
         text = { Text(stringResource(R.string.this_asset_pointed_to_a_project)) },
         confirmButton = {

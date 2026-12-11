@@ -1,12 +1,15 @@
 package app.absentmotion.ui.home
 
 import app.absentmotion.platform.BackHandler
+import app.absentmotion.ui.AppDialog
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -35,7 +38,6 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.LayoutDirection
 import app.absentmotion.platform.PlatformFeatures
-import androidx.compose.material3.AlertDialog
 import app.absentmotion.library.SavedSize
 import app.absentmotion.library.SavedSizes
 import androidx.compose.foundation.layout.Arrangement
@@ -329,14 +331,12 @@ fun NewProjectSheet(
     }
     val presence = LocalPresence.current
     val dismiss = { if (presence?.leaving != true) onClose() }
-    BoxWithConstraints(Modifier.fillMaxSize()) {
-        if (card && maxWidth > maxHeight && maxWidth - 48.dp >= 720.dp) {
-            AdaptiveWindow(1100.dp, 500.dp, onDismiss = dismiss) { SheetBody(form, settings, true, onClose, create) }
-        } else {
+    app.absentmotion.ui.editor.panels.NativeOverlayLayer {
+        BoxWithConstraints(Modifier.fillMaxSize()) {
             Box(Modifier.fillMaxSize().presenceScrim(Color.Black.copy(alpha = 0.7f)).scrimTap(dismiss))
             BoxWithConstraints(
-                if (card) Modifier.align(Alignment.Center).windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.ime)).padding(24.dp).widthIn(max = 480.dp).presence(scaleFrom = 0.96f)
-                else Modifier.align(Alignment.BottomCenter).widthIn(max = 480.dp).presence(slide = 1f, fade = false),
+                if (card) Modifier.align(Alignment.Center).windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.ime)).padding(24.dp).widthIn(max = 420.dp).presence(scaleFrom = 0.96f)
+                else Modifier.align(Alignment.BottomCenter).widthIn(max = 420.dp).presence(slide = 1f, fade = false),
             ) {
                 val density = LocalDensity.current
                 CompositionLocalProvider(LocalDensity provides Density(density.density * minOf(1f, maxWidth / SheetWidth), density.fontScale)) {
@@ -349,8 +349,11 @@ fun NewProjectSheet(
 
 @Composable
 private fun SheetBody(form: Form, settings: AppSettings, card: Boolean, onClose: () -> Unit, onCreate: () -> Unit) {
+    val wide = LocalAdaptiveSpace.current?.wide == true
+    val pinned = card && HomeChrome.systemBar
     Column(
-        if (card) (if (LocalAdaptiveSpace.current?.wide == true) Modifier.fillMaxSize() else Modifier.fillMaxWidth()).clip(RoundedCornerShape(22.dp)).background(Am.SheetBg).verticalScroll(rememberScrollState())
+        if (card) Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Am.SheetBg)
+            .then(if (pinned) Modifier else Modifier.verticalScroll(rememberScrollState()))
         else Modifier.fillMaxWidth().clip(RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp)).background(Am.SheetBg)
             .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime)).verticalScroll(rememberScrollState()),
     ) {
@@ -361,67 +364,69 @@ private fun SheetBody(form: Form, settings: AppSettings, card: Boolean, onClose:
             }
             Text(stringResource(R.string.home_new_project), Modifier.padding(start = 4.dp), color = Am.Navy, fontSize = 20.sp, fontWeight = FontWeight.Bold, maxLines = 1)
         }
-        var savedPages by remember { mutableStateOf(emptyList<List<SavedSize>>()) }
-        val pages = if (PlatformFeatures.desktop) null else rememberPagerState { 1 + savedPages.size }
-        val identity: @Composable ColumnScope.() -> Unit = {
-            Spacer(Modifier.height(if (card) 12.dp else 30.dp))
-            TypeToggle(form)
-            Spacer(Modifier.height(35.dp))
-            NameField(form)
-            Spacer(Modifier.height(10.dp))
-            if (pages == null) AspectRow(form) else BoxWithConstraints(Modifier.fillMaxWidth()) {
-                val chunks = savedPagesFor(settings.savedSizes, maxWidth)
-                androidx.compose.runtime.SideEffect { if (savedPages != chunks) savedPages = chunks }
-                HorizontalPager(pages, Modifier.fillMaxWidth().height(56.dp), verticalAlignment = Alignment.Top, flingBehavior = androidx.compose.foundation.pager.PagerDefaults.flingBehavior(pages, snapPositionalThreshold = 0.25f)) { page ->
-                    if (page == 0) AspectRow(form) else SavedPage(form, settings, chunks.getOrElse(page - 1) { emptyList() })
-                }
+        if (pinned) Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) { ProjectFields(form, settings, card) }
+        else ProjectFields(form, settings, card)
+        Spacer(Modifier.height(12.dp))
+        AccentPill(stringResource(if (form.element) R.string.newproject_create_asset else R.string.newproject_create_project), Modifier.padding(horizontal = 32.dp).fillMaxWidth(), onClick = onCreate)
+        Spacer(Modifier.height(if (card) 32.dp else 28.dp))
+        if (!card) {
+            Box(
+                Modifier.align(Alignment.CenterHorizontally).size(60.dp).clickable(onClick = onClose),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(HomeIcons.Close, stringResource(R.string.cancel), Modifier.size(24.dp), tint = Am.Navy)
+                HoldName(stringResource(R.string.cancel))
             }
+        }
+    }
+}
+
+@Composable
+private fun ColumnScope.ProjectFields(form: Form, settings: AppSettings, card: Boolean) {
+    var savedPages by remember { mutableStateOf(emptyList<List<SavedSize>>()) }
+    val pages = if (PlatformFeatures.desktop) null else rememberPagerState { 1 + savedPages.size }
+    val identity: @Composable ColumnScope.() -> Unit = {
+        Spacer(Modifier.height(if (card) 12.dp else 30.dp))
+        TypeToggle(form)
+        Spacer(Modifier.height(35.dp))
+        NameField(form)
+        Spacer(Modifier.height(10.dp))
+        if (pages == null) AspectRow(form) else BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val chunks = savedPagesFor(settings.savedSizes, maxWidth)
+            androidx.compose.runtime.SideEffect { if (savedPages != chunks) savedPages = chunks }
+            HorizontalPager(pages, Modifier.fillMaxWidth().height(56.dp), verticalAlignment = Alignment.Top, flingBehavior = androidx.compose.foundation.pager.PagerDefaults.flingBehavior(pages, snapPositionalThreshold = 0.25f)) { page ->
+                if (page == 0) AspectRow(form) else SavedPage(form, settings, chunks.getOrElse(page - 1) { emptyList() })
+            }
+        }
         Row(Modifier.fillMaxWidth().height(16.dp), Arrangement.spacedBy(5.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
             if (pages != null && pages.pageCount > 1) repeat(pages.pageCount) { Box(Modifier.size(4.dp).background(if (pages.currentPage == it) Am.Navy else Am.HomeFaint, CircleShape)) }
         }
-        }
-        val dimensions: @Composable ColumnScope.() -> Unit = {
-            SizeRow(form)
-            AnimatedVisibility(form.aspect == CUSTOM, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
-                val scope = rememberCoroutineScope()
-                SavedSizeStrip(form, settings, chips = pages == null) {
-                    if (pages != null) scope.launch {
-                        androidx.compose.runtime.snapshotFlow { pages.pageCount }.first { it > 1 }
-                        pages.animateScrollToPage(1)
-                    }
+    }
+    val dimensions: @Composable ColumnScope.() -> Unit = {
+        SizeRow(form)
+        AnimatedVisibility(form.aspect == CUSTOM, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+            val scope = rememberCoroutineScope()
+            SavedSizeStrip(form, settings, chips = pages == null) {
+                if (pages != null) scope.launch {
+                    androidx.compose.runtime.snapshotFlow { pages.pageCount }.first { it > 1 }
+                    pages.animateScrollToPage(1)
                 }
+            }
         }
         Spacer(Modifier.height(16.dp))
         FormRow(stringResource(R.string.newproject_frame_rate)) { FrameRateField(form) }
         Spacer(Modifier.height(16.dp))
         FormRow(stringResource(R.string.newproject_background)) { BackgroundField(form) }
         Spacer(Modifier.height(16.dp))
+    }
+    if (LocalAdaptiveSpace.current?.wide == true) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+            Column(Modifier.weight(1f), content = identity)
+            Column(Modifier.weight(1f), content = dimensions)
         }
-        if (LocalAdaptiveSpace.current?.wide == true) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-                Column(Modifier.weight(1f), content = identity)
-                Column(Modifier.weight(1f), content = dimensions)
-            }
-        } else {
-            identity()
-            dimensions()
-        }
-        if (card) {
-            Spacer(Modifier.height(12.dp))
-            AccentPill(stringResource(if (form.element) R.string.newproject_create_asset else R.string.newproject_create_project), Modifier.padding(horizontal = 32.dp).fillMaxWidth(), onClick = onCreate)
-            Spacer(Modifier.height(32.dp))
-            return@Column
-        }
-        Spacer(Modifier.height(12.dp))
-        AccentPill(stringResource(if (form.element) R.string.newproject_create_asset else R.string.newproject_create_project), Modifier.padding(horizontal = 32.dp).fillMaxWidth(), onClick = onCreate)
-        Spacer(Modifier.height(28.dp))
-        Box(
-            Modifier.align(Alignment.CenterHorizontally).size(60.dp).clickable(onClick = onClose),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(HomeIcons.Close, stringResource(R.string.cancel), Modifier.size(24.dp), tint = Am.Navy)
-            HoldName(stringResource(R.string.cancel))
-        }
+    } else {
+        identity()
+        dimensions()
     }
 }
 
@@ -432,16 +437,19 @@ private fun TypeToggle(form: Form) {
         val gap = 6.dp
         val half = (maxWidth - gap) / 2
         Box(Modifier.offset(x = (half + gap) * shift).width(half).fillMaxHeight().shadow(3.dp, FieldShape).background(Am.Navy, FieldShape))
-        Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(gap)) {
-            Segment(stringResource(R.string.newproject_segment_project), 1f - shift, Modifier.weight(1f)) { form.switchType(false) }
-            Segment(stringResource(R.string.newproject_segment_asset), shift, Modifier.weight(1f)) { form.switchType(true) }
+        Row(Modifier.fillMaxSize().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(gap)) {
+            Segment(stringResource(R.string.newproject_segment_project), 1f - shift, !form.element, Modifier.weight(1f)) { form.switchType(false) }
+            Segment(stringResource(R.string.newproject_segment_asset), shift, form.element, Modifier.weight(1f)) { form.switchType(true) }
         }
     }
 }
 
 @Composable
-private fun Segment(text: String, selected: Float, modifier: Modifier, onClick: () -> Unit) {
-    Box(modifier.fillMaxHeight().clip(FieldShape).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
+private fun Segment(text: String, selected: Float, chosen: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    Box(
+        modifier.fillMaxHeight().clip(FieldShape).selectable(selected = chosen, role = androidx.compose.ui.semantics.Role.Tab, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
         Text(text, color = androidx.compose.ui.graphics.lerp(Am.Navy, Am.OnNavyAccent, selected), fontSize = 15.sp, fontWeight = FontWeight.Medium)
     }
 }
@@ -467,7 +475,7 @@ private fun NameField(form: Form) {
 
 @Composable
 private fun AspectRow(form: Form) {
-    Row(Modifier.padding(start = 27.dp).height(56.dp)) {
+    Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp).height(56.dp), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
         Aspects.forEach { a ->
             AspectButton(a.boxW, a.boxH, form.aspect == a.key, onClick = { form.aspect = a.key }) {
                 Text(a.key, Modifier.wrapContentWidth(unbounded = true), color = if (form.aspect == a.key) Am.OnAccent else Am.Navy, fontSize = 10.sp, maxLines = 1, softWrap = false)
@@ -482,7 +490,7 @@ private fun AspectRow(form: Form) {
 
 @Composable
 private fun AspectButton(w: Dp, h: Dp, selected: Boolean, name: String = "", onClick: () -> Unit, content: @Composable BoxScope.() -> Unit) {
-    Box(Modifier.height(56.dp).clickable(onClick = onClick).padding(horizontal = 9.25.dp), contentAlignment = Alignment.Center) {
+    Box(Modifier.height(56.dp).clickable(onClick = onClick).padding(horizontal = 4.dp), contentAlignment = Alignment.Center) {
         HoldName(name)
         Box(Modifier.size(w, h).frameLook(selected), contentAlignment = Alignment.Center, content = content)
     }
@@ -622,16 +630,15 @@ private fun Modifier.corners(color: Color): Modifier = drawBehind {
 
 @Composable
 private fun FormRow(label: String, details: List<String> = emptyList(), field: @Composable () -> Unit) {
-    val wide = LocalAdaptiveSpace.current?.wide == true
-    Row(Modifier.padding(horizontal = 32.dp).fillMaxWidth().heightIn(min = 45.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.padding(horizontal = 32.dp).fillMaxWidth().heightIn(min = 45.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Column(
-            (if (wide) Modifier.weight(0.44f) else Modifier.width(140.dp)).align(if (details.isEmpty()) Alignment.CenterVertically else Alignment.Top)
+            Modifier.weight(0.45f).align(if (details.isEmpty()) Alignment.CenterVertically else Alignment.Top)
                 .wrapContentHeight(Alignment.Top, unbounded = true),
         ) {
             Text(label, color = Am.Navy, fontSize = 16.sp, lineHeight = 22.sp)
             details.forEach { Text(it, color = DimText, fontSize = 10.sp, lineHeight = 13.sp) }
         }
-        Box((if (wide) Modifier.weight(0.56f) else Modifier.width(180.dp)).height(45.dp)) { field() }
+        Box(Modifier.weight(0.55f).height(45.dp)) { field() }
     }
 }
 
@@ -808,7 +815,7 @@ internal fun SizeNameDialog(title: String, initial: String, dark: Boolean, onDis
     androidx.compose.runtime.LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
     val ink = if (dark) Am.OnDark else Am.Navy
     val accent = if (dark) Am.Accent else Am.Navy
-    AlertDialog(
+    AppDialog(
         onDismissRequest = onDismiss, title = { Text(title, color = ink) },
         text = {
             BasicTextField(

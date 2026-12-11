@@ -638,14 +638,64 @@
    "description": "Katmanı, genişliğini, yüksekliğini ve derinliğini seçtiğiniz bir kutunun üzerine sarar.",
    "name": "Kutu",
    "params": {
+    "alElev": {
+     "label": "Yükseklik"
+    },
+    "alLight": {
+     "label": "Yön"
+    },
+    "alZ": {
+     "label": "Konum Z"
+    },
+    "alight": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
+    "ambient": {
+     "label": "Ortam"
+    },
     "depth": {
      "label": "Derinlik"
+    },
+    "faceStyle": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
+    "glossiness": {
+     "label": "Parlama keskinliği"
     },
     "height": {
      "label": "Yükseklik"
     },
     "light": {
      "label": "Işık açısı"
+    },
+    "lightColor": {
+     "label": "Işık rengi"
+    },
+    "lightHeight": {
+     "label": "Işık yüksekliği"
+    },
+    "lightStyle": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
+    "lighting": {
+     "label": "Aydınlatma",
+     "options": [
+      "Klasik",
+      "Yumuşak",
+      "Doğrudan"
+     ]
     },
     "perspective": {
      "label": "Perspektif"
@@ -674,28 +724,21 @@
     "smoothing": {
      "label": "Yumuşatma"
     },
-    "width": {
-     "label": "Genişlik"
-    },
-    "lighting": {
-     "label": "Aydınlatma",
+    "texAnchor": {
+     "label": "Doku çapası",
      "options": [
-      "Klasik",
-      "Yumuşak",
-      "Doğrudan"
+      "Merkez",
+      "Köşe"
      ]
     },
-    "ambient": {
-     "label": "Ortam"
+    "texAngle": {
+     "label": "Doku açısı"
     },
-    "lightHeight": {
-     "label": "Işık yüksekliği"
+    "texCrop": {
+     "label": "Doku kırpma"
     },
-    "lightColor": {
-     "label": "Işık rengi"
-    },
-    "glossiness": {
-     "label": "Parlama keskinliği"
+    "texMirror": {
+     "label": "Ayna"
     },
     "texMode": {
      "label": "Doku",
@@ -705,60 +748,17 @@
       "Uzat"
      ]
     },
+    "texOffset": {
+     "label": "Doku ofseti"
+    },
     "texRepeatX": {
      "label": "X tekrarı"
     },
     "texRepeatY": {
      "label": "Y tekrarı"
     },
-    "texMirror": {
-     "label": "Ayna"
-    },
-    "texAngle": {
-     "label": "Doku açısı"
-    },
-    "texOffset": {
-     "label": "Doku ofseti"
-    },
-    "texCrop": {
-     "label": "Doku kırpma"
-    },
-    "texAnchor": {
-     "label": "Doku çapası",
-     "options": [
-      "Merkez",
-      "Köşe"
-     ]
-    },
-    "alight": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
-    },
-    "alZ": {
-     "label": "Konum Z"
-    },
-    "alLight": {
-     "label": "Yön"
-    },
-    "alElev": {
-     "label": "Yükseklik"
-    },
-    "faceStyle": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
-    },
-    "lightStyle": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
+    "width": {
+     "label": "Genişlik"
     }
    }
   },
@@ -814,6 +814,58 @@
     }
    }
   },
+  "brokenglass": {
+   "description": "Görüntüyü çarpma noktasından vurulmuş bir cam gibi kırar: çatlaklar oradan yayılır, sonra parçalar kopup savrulur, 3D dönerek düşer. Tam camdan uçuşan parçalara geçmek için İlerleme'yi 0'dan %100'e animasyonlayın. Kayıtlı projeler Klasik görünümü korur.",
+   "name": "Kırık Cam",
+   "params": {
+    "crackBright": {
+     "label": "Çatlak parlaklığı"
+    },
+    "crackWidth": {
+     "label": "Çatlak genişliği"
+    },
+    "cracks": {
+     "label": "Çatlak çizgileri"
+    },
+    "debris": {
+     "label": "Parçalar"
+    },
+    "edges": {
+     "label": "Kenar vurgusu"
+    },
+    "force": {
+     "label": "Kuvvet"
+    },
+    "gravity": {
+     "label": "Yerçekimi"
+    },
+    "impact": {
+     "label": "Çarpma noktası"
+    },
+    "pieces": {
+     "label": "Parçalar"
+    },
+    "progress": {
+     "label": "İlerleme"
+    },
+    "seed": {
+     "label": "Tohum"
+    },
+    "spin": {
+     "label": "Dönüş"
+    },
+    "style": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Parçalanma"
+     ]
+    },
+    "tilt": {
+     "label": "3D eğim"
+    }
+   }
+  },
   "bulge": {
    "description": "Katmanı, Yarıçap boyutundaki bir daire içinde pozitif Güç ile mercek gibi dışa şişirir, negatif Güç ile Merkez'e doğru daraltır; Yarıçap katman boyutuna oranlıdır. Ölçü Ekran olduğunda Yarıçap ekran boyutuna oranlı olur. Azalma Yumuşak olduğunda mercek katmanın geri kalanına daha yumuşak geçer.",
    "name": "Daralt/Şişir",
@@ -824,6 +876,13 @@
     "center": {
      "label": "Merkez"
     },
+    "curve": {
+     "label": "Azalma",
+     "options": [
+      "Klasik",
+      "Yumuşak"
+     ]
+    },
     "radius": {
      "label": "Yarıçap"
     },
@@ -832,13 +891,6 @@
      "options": [
       "Katman",
       "Ekran"
-     ]
-    },
-    "curve": {
-     "label": "Azalma",
-     "options": [
-      "Klasik",
-      "Yumuşak"
      ]
     }
    }
@@ -881,6 +933,9 @@
     },
     "height": {
      "label": "Yükseklik"
+    },
+    "legacy": {
+     "label": "Eski Koordinatlar"
     },
     "lightColor": {
      "label": "Işık Rengi"
@@ -950,11 +1005,11 @@
    "description": "Renkleri birkaç kademeye indirir ve görüntünün keskin değiştiği yerlere ana hat çizer. Güç, kaç kenarın ana hat alacağını belirler.",
    "name": "Karikatür",
    "params": {
-    "strength": {
-     "label": "Güç"
-    },
     "color": {
      "label": "Ana Hat Rengi"
+    },
+    "strength": {
+     "label": "Güç"
     }
    }
   },
@@ -962,26 +1017,26 @@
    "description": "Görüntüyü kırmızı, yeşil ve mavi kanallarından yeniden kurar: her kanal kendi rengini ekler, ardından Gama her kanalı büker ve Ofset hepsini yükseltir ya da düşürür.",
    "name": "Kanal Karıştırıcı",
    "params": {
-    "red": {
-     "label": "Kırmızı"
-    },
-    "green": {
-     "label": "Yeşil"
-    },
     "blue": {
      "label": "Mavi"
-    },
-    "gammaRed": {
-     "label": "Kırmızı Gama"
-    },
-    "gammaGreen": {
-     "label": "Yeşil Gama"
     },
     "gammaBlue": {
      "label": "Mavi Gama"
     },
+    "gammaGreen": {
+     "label": "Yeşil Gama"
+    },
+    "gammaRed": {
+     "label": "Kırmızı Gama"
+    },
+    "green": {
+     "label": "Yeşil"
+    },
     "offset": {
      "label": "Ofset"
+    },
+    "red": {
+     "label": "Kırmızı"
     }
    }
   },
@@ -1100,11 +1155,11 @@
     "angle": {
      "label": "Açı"
     },
-    "color": {
-     "label": "Renk"
-    },
     "cells": {
      "label": "Adet"
+    },
+    "color": {
+     "label": "Renk"
     },
     "offset": {
      "label": "Ofset"
@@ -1133,14 +1188,14 @@
     "key": {
      "label": "Anahtar Rengi"
     },
-    "softness": {
-     "label": "Yumuşaklık"
-    },
-    "tolerance": {
-     "label": "Tolerans"
-    },
     "luma": {
      "label": "Luma Ağırlığı"
+    },
+    "neutralLuma": {
+     "label": "Nötr Luminans"
+    },
+    "softness": {
+     "label": "Yumuşaklık"
     },
     "style": {
      "label": "Stil",
@@ -1149,8 +1204,8 @@
       "Standart"
      ]
     },
-    "neutralLuma": {
-     "label": "Nötr Luminans"
+    "tolerance": {
+     "label": "Tolerans"
     }
    }
   },
@@ -1199,15 +1254,15 @@
     "radius": {
      "label": "Yarıçap"
     },
-    "strength": {
-     "label": "Güç"
-    },
     "reach": {
      "label": "Ölçü",
      "options": [
       "Katman",
       "Ekran"
      ]
+    },
+    "strength": {
+     "label": "Güç"
     },
     "style": {
      "label": "Stil",
@@ -1231,8 +1286,14 @@
     "contrast": {
      "label": "Kontrast"
     },
+    "gain": {
+     "label": "Yoğunluk"
+    },
     "intensity": {
      "label": "Yoğunluk"
+    },
+    "legacy": {
+     "label": "Eski Koordinatlar"
     },
     "octaves": {
      "label": "Oktav"
@@ -1258,6 +1319,13 @@
    "description": "Katmanı dergi baskısı gibi yeniden çizer: dört döndürülmüş ekranda camgöbeği, eflatun, sarı ve siyah noktalar.",
    "name": "CMYK Yarım Ton Noktaları",
    "params": {
+    "alight": {
+     "label": "Yerleşim",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
     "amount": {
      "label": "Miktar"
     },
@@ -1278,13 +1346,6 @@
      "options": [
       "Klasik",
       "Keskin"
-     ]
-    },
-    "alight": {
-     "label": "Yerleşim",
-     "options": [
-      "Klasik",
-      "Standart"
      ]
     }
    }
@@ -1320,11 +1381,11 @@
     "midtones": {
      "label": "Orta Tonlar"
     },
-    "shadows": {
-     "label": "Gölgeler"
-    },
     "preserve": {
      "label": "Parlaklığı Koru"
+    },
+    "shadows": {
+     "label": "Gölgeler"
     },
     "style": {
      "label": "Stil",
@@ -1429,15 +1490,15 @@
     "fill": {
      "label": "Dolgu"
     },
+    "offset": {
+     "label": "Ofset"
+    },
     "spread": {
      "label": "Yayılım",
      "options": [
       "Bulanıklık",
       "Mesafe"
      ]
-    },
-    "offset": {
-     "label": "Ofset"
     }
    }
   },
@@ -1460,11 +1521,11 @@
     "fill": {
      "label": "Dolgu"
     },
+    "offset": {
+     "label": "Ofset"
+    },
     "phase": {
      "label": "Faz"
-    },
-    "width": {
-     "label": "Genişlik"
     },
     "spread": {
      "label": "Yayılım",
@@ -1473,8 +1534,8 @@
       "Mesafe"
      ]
     },
-    "offset": {
-     "label": "Ofset"
+    "width": {
+     "label": "Genişlik"
     }
    }
   },
@@ -1482,6 +1543,13 @@
    "description": "Yüksekliği katmanın parlaklığını veya opaklığını izleyen üst üste kağıt şeritler çizer; sırt çizgisi manzarası gibi.",
    "name": "Kontur Şeritleri",
    "params": {
+    "alight": {
+     "label": "Yerleşim",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
     "angle": {
      "label": "Açı"
     },
@@ -1522,9 +1590,6 @@
     "phase": {
      "label": "Faz"
     },
-    "thickness": {
-     "label": "Kalınlık"
-    },
     "style": {
      "label": "Stil",
      "options": [
@@ -1532,12 +1597,8 @@
       "Üst üste"
      ]
     },
-    "alight": {
-     "label": "Yerleşim",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
+    "thickness": {
+     "label": "Kalınlık"
     }
    }
   },
@@ -1603,8 +1664,47 @@
    "description": "Katmanı ortada kesişen üç çubuğa yerleştirir.",
    "name": "Üç Eksenli Haç",
    "params": {
+    "alElev": {
+     "label": "Yükseklik"
+    },
+    "alLight": {
+     "label": "Yön"
+    },
+    "alZ": {
+     "label": "Konum Z"
+    },
+    "alight": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
+    "ambient": {
+     "label": "Ortam"
+    },
+    "glossiness": {
+     "label": "Parlama keskinliği"
+    },
+    "keep": {
+     "label": "Katmanı koru"
+    },
     "light": {
      "label": "Işık açısı"
+    },
+    "lightColor": {
+     "label": "Işık rengi"
+    },
+    "lightHeight": {
+     "label": "Işık yüksekliği"
+    },
+    "lighting": {
+     "label": "Aydınlatma",
+     "options": [
+      "Klasik",
+      "Yumuşak",
+      "Doğrudan"
+     ]
     },
     "perspective": {
      "label": "Perspektif"
@@ -1636,31 +1736,28 @@
     "smoothing": {
      "label": "Yumuşatma"
     },
-    "thickness": {
-     "label": "Kalınlık"
-    },
-    "keep": {
-     "label": "Katmanı koru"
-    },
-    "lighting": {
-     "label": "Aydınlatma",
+    "style": {
+     "label": "Stil",
      "options": [
       "Klasik",
-      "Yumuşak",
-      "Doğrudan"
+      "Standart"
      ]
     },
-    "ambient": {
-     "label": "Ortam"
+    "texAnchor": {
+     "label": "Doku çapası",
+     "options": [
+      "Merkez",
+      "Köşe"
+     ]
     },
-    "lightHeight": {
-     "label": "Işık yüksekliği"
+    "texAngle": {
+     "label": "Doku açısı"
     },
-    "lightColor": {
-     "label": "Işık rengi"
+    "texCrop": {
+     "label": "Doku kırpma"
     },
-    "glossiness": {
-     "label": "Parlama keskinliği"
+    "texMirror": {
+     "label": "Ayna"
     },
     "texMode": {
      "label": "Doku",
@@ -1670,37 +1767,46 @@
       "Uzat"
      ]
     },
+    "texOffset": {
+     "label": "Doku ofseti"
+    },
     "texRepeatX": {
      "label": "X tekrarı"
     },
     "texRepeatY": {
      "label": "Y tekrarı"
     },
-    "texMirror": {
-     "label": "Ayna"
+    "thickness": {
+     "label": "Kalınlık"
+    }
+   }
+  },
+  "cube": {
+   "description": "Katmanı, 3D olarak döndürebileceğiniz bir kutunun her yüzüne sarar; ışık ve derinlik içerir.",
+   "name": "Küp",
+   "params": {
+    "alDepth": {
+     "label": "Derinlik"
     },
-    "texAngle": {
-     "label": "Doku açısı"
+    "alElev": {
+     "label": "Yükseklik"
     },
-    "texOffset": {
-     "label": "Doku ofseti"
+    "alHeight": {
+     "label": "Yükseklik"
     },
-    "texCrop": {
-     "label": "Doku kırpma"
+    "alLight": {
+     "label": "Yön"
     },
-    "texAnchor": {
-     "label": "Doku çapası",
+    "alShading": {
+     "label": "Gölgeleme",
      "options": [
-      "Merkez",
-      "Köşe"
+      "Düz",
+      "Nokta ışığı",
+      "Yönlü ışık"
      ]
     },
-    "style": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
+    "alZ": {
+     "label": "Konum Z"
     },
     "alight": {
      "label": "Stil",
@@ -1709,26 +1815,40 @@
       "Standart"
      ]
     },
-    "alZ": {
-     "label": "Konum Z"
+    "ambient": {
+     "label": "Ortam"
     },
-    "alLight": {
-     "label": "Yön"
-    },
-    "alElev": {
-     "label": "Yükseklik"
-    }
-   }
-  },
-  "cube": {
-   "description": "Katmanı, yuvarlatılmış kenarlı ve ışıklı dönen bir küpün her yüzüne sarar.",
-   "name": "Küp",
-   "params": {
     "edge": {
-     "label": "Boyut"
+     "label": "Genişlik"
+    },
+    "glossiness": {
+     "label": "Parlaklık"
     },
     "light": {
      "label": "Işık açısı"
+    },
+    "lightColor": {
+     "label": "Renk"
+    },
+    "lightHeight": {
+     "label": "Işık yüksekliği"
+    },
+    "lighting": {
+     "label": "Aydınlatma",
+     "options": [
+      "Klasik",
+      "Yumuşak",
+      "Doğrudan"
+     ]
+    },
+    "orientA": {
+     "label": "Yön α"
+    },
+    "orientB": {
+     "label": "Yön β"
+    },
+    "orientG": {
+     "label": "Yön γ"
     },
     "perspective": {
      "label": "Perspektif"
@@ -1749,7 +1869,7 @@
      "label": "Ölçek"
     },
     "shading": {
-     "label": "Gölgelendirme"
+     "label": "Işık Şiddeti"
     },
     "shine": {
      "label": "Parlama"
@@ -1757,25 +1877,28 @@
     "smoothing": {
      "label": "Yumuşatma"
     },
-    "lighting": {
-     "label": "Aydınlatma",
+    "style": {
+     "label": "Stil",
      "options": [
       "Klasik",
-      "Yumuşak",
-      "Doğrudan"
+      "Standart"
      ]
     },
-    "ambient": {
-     "label": "Ortam"
+    "texAnchor": {
+     "label": "Doku çapası",
+     "options": [
+      "Merkez",
+      "Köşe"
+     ]
     },
-    "lightHeight": {
-     "label": "Işık yüksekliği"
+    "texAngle": {
+     "label": "Doku açısı"
     },
-    "lightColor": {
-     "label": "Işık rengi"
+    "texCrop": {
+     "label": "Kırp"
     },
-    "glossiness": {
-     "label": "Parlama keskinliği"
+    "texMirror": {
+     "label": "Ayna"
     },
     "texMode": {
      "label": "Doku",
@@ -1785,62 +1908,14 @@
       "Uzat"
      ]
     },
+    "texOffset": {
+     "label": "Doku ofseti"
+    },
     "texRepeatX": {
      "label": "X tekrarı"
     },
     "texRepeatY": {
      "label": "Y tekrarı"
-    },
-    "texMirror": {
-     "label": "Ayna"
-    },
-    "texAngle": {
-     "label": "Doku açısı"
-    },
-    "texOffset": {
-     "label": "Doku ofseti"
-    },
-    "texCrop": {
-     "label": "Doku kırpma"
-    },
-    "texAnchor": {
-     "label": "Doku çapası",
-     "options": [
-      "Merkez",
-      "Köşe"
-     ]
-    },
-    "style": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
-    },
-    "alight": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
-    },
-    "alZ": {
-     "label": "Konum Z"
-    },
-    "alLight": {
-     "label": "Yön"
-    },
-    "alElev": {
-     "label": "Yükseklik"
-    },
-    "alHeight": {
-     "label": "Yükseklik"
-    },
-    "alDepth": {
-     "label": "Derinlik"
-    },
-    "alShading": {
-     "label": "Gölgelendirme"
     }
    }
   },
@@ -1862,6 +1937,13 @@
       "Aşağı"
      ]
     },
+    "edgeStyle": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
     "offset": {
      "label": "Kaydırma"
     },
@@ -1870,13 +1952,6 @@
     },
     "stretch": {
      "label": "Esnet"
-    },
-    "edgeStyle": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
     }
    }
   },
@@ -1884,11 +1959,47 @@
    "description": "Katmanı bir silindirin etrafına ve yuvarlak uçlarına sarar.",
    "name": "Silindir",
    "params": {
+    "alElev": {
+     "label": "Yükseklik"
+    },
+    "alLight": {
+     "label": "Yön"
+    },
+    "alZ": {
+     "label": "Konum Z"
+    },
+    "alight": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
+    "ambient": {
+     "label": "Ortam"
+    },
+    "glossiness": {
+     "label": "Parlama keskinliği"
+    },
     "height": {
      "label": "Yükseklik"
     },
     "light": {
      "label": "Işık açısı"
+    },
+    "lightColor": {
+     "label": "Işık rengi"
+    },
+    "lightHeight": {
+     "label": "Işık yüksekliği"
+    },
+    "lighting": {
+     "label": "Aydınlatma",
+     "options": [
+      "Klasik",
+      "Yumuşak",
+      "Doğrudan"
+     ]
     },
     "perspective": {
      "label": "Perspektif"
@@ -1920,25 +2031,21 @@
     "smoothing": {
      "label": "Yumuşatma"
     },
-    "lighting": {
-     "label": "Aydınlatma",
+    "texAnchor": {
+     "label": "Doku çapası",
      "options": [
-      "Klasik",
-      "Yumuşak",
-      "Doğrudan"
+      "Merkez",
+      "Köşe"
      ]
     },
-    "ambient": {
-     "label": "Ortam"
+    "texAngle": {
+     "label": "Doku açısı"
     },
-    "lightHeight": {
-     "label": "Işık yüksekliği"
+    "texCrop": {
+     "label": "Doku kırpma"
     },
-    "lightColor": {
-     "label": "Işık rengi"
-    },
-    "glossiness": {
-     "label": "Parlama keskinliği"
+    "texMirror": {
+     "label": "Ayna"
     },
     "texMode": {
      "label": "Doku",
@@ -1948,46 +2055,14 @@
       "Uzat"
      ]
     },
+    "texOffset": {
+     "label": "Doku ofseti"
+    },
     "texRepeatX": {
      "label": "X tekrarı"
     },
     "texRepeatY": {
      "label": "Y tekrarı"
-    },
-    "texMirror": {
-     "label": "Ayna"
-    },
-    "texAngle": {
-     "label": "Doku açısı"
-    },
-    "texOffset": {
-     "label": "Doku ofseti"
-    },
-    "texCrop": {
-     "label": "Doku kırpma"
-    },
-    "texAnchor": {
-     "label": "Doku çapası",
-     "options": [
-      "Merkez",
-      "Köşe"
-     ]
-    },
-    "alight": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
-    },
-    "alZ": {
-     "label": "Konum Z"
-    },
-    "alLight": {
-     "label": "Yön"
-    },
-    "alElev": {
-     "label": "Yükseklik"
     }
    }
   },
@@ -2007,15 +2082,15 @@
     "color": {
      "label": "Renk"
     },
-    "threshold": {
-     "label": "Eşik"
-    },
     "style": {
      "label": "Stil",
      "options": [
       "Klasik",
       "Standart"
      ]
+    },
+    "threshold": {
+     "label": "Eşik"
     }
    }
   },
@@ -2053,6 +2128,9 @@
     "blur": {
      "label": "Yarıçap"
     },
+    "exposure": {
+     "label": "Pozlama"
+    },
     "falloff": {
      "label": "Azalma"
     },
@@ -2064,6 +2142,9 @@
     },
     "intensity": {
      "label": "Yoğunluk"
+    },
+    "knee": {
+     "label": "Eşik yumuşaklığı"
     },
     "limit": {
      "label": "Eşik"
@@ -2086,6 +2167,16 @@
     "softness": {
      "label": "Eşik yumuşaklığı"
     },
+    "style": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
+    "threshold": {
+     "label": "Eşik"
+    },
     "tint": {
      "label": "Ton rengi"
     },
@@ -2094,22 +2185,6 @@
     },
     "vibrance": {
      "label": "Canlılık"
-    },
-    "exposure": {
-     "label": "Pozlama"
-    },
-    "threshold": {
-     "label": "Eşik"
-    },
-    "knee": {
-     "label": "Eşik yumuşaklığı"
-    },
-    "style": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
     }
    }
   },
@@ -2141,11 +2216,11 @@
    "description": "Katmanın arkadaki katmanlara benzeyen kısımlarını gizler, böylece yalnızca farklı olan kalır. Eşik, bir noktanın kalması için ne kadar farklı olması gerektiğini belirler; Kenar yumuşatma kenarı yumuşatır.",
    "name": "Fark Maskesi",
    "params": {
-    "threshold": {
-     "label": "Eşik"
-    },
     "feather": {
      "label": "Kenar yumuşatma"
+    },
+    "threshold": {
+     "label": "Eşik"
     }
    }
   },
@@ -2197,6 +2272,13 @@
     "offset": {
      "label": "Kaydırma"
     },
+    "style": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
     "xchannel": {
      "label": "X",
      "options": [
@@ -2213,13 +2295,6 @@
       "G",
       "B",
       "Parlaklık"
-     ]
-    },
-    "style": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
      ]
     }
    }
@@ -2263,6 +2338,9 @@
     "density": {
      "label": "Yoğunluk"
     },
+    "dotRadius": {
+     "label": "Yarıçap"
+    },
     "feather": {
      "label": "Kenar yumuşatma"
     },
@@ -2275,17 +2353,14 @@
     "phase": {
      "label": "Faz"
     },
-    "dotRadius": {
-     "label": "Yarıçap"
-    },
-    "zoom": {
-     "label": "Ölçek"
-    },
     "seed": {
      "label": "Tohum"
     },
     "slack": {
      "label": "Gevşeklik"
+    },
+    "zoom": {
+     "label": "Ölçek"
     }
    }
   },
@@ -2321,14 +2396,14 @@
     "opacity": {
      "label": "Opaklık"
     },
+    "spread": {
+     "label": "Yayılım"
+    },
     "x": {
      "label": "Ofset X"
     },
     "y": {
      "label": "Ofset Y"
-    },
-    "spread": {
-     "label": "Yayılım"
     }
    }
   },
@@ -2357,15 +2432,15 @@
     "alpha": {
      "label": "Alfa"
     },
+    "count": {
+     "label": "Adet"
+    },
     "mode": {
      "label": "Birleştirme",
      "options": [
       "Üstte",
       "Arkada"
      ]
-    },
-    "count": {
-     "label": "Adet"
     },
     "seconds": {
      "label": "Saniye"
@@ -2386,6 +2461,12 @@
    "description": "Görüntünün değiştiği yerlerde parlak, diğer yerlerde koyu çizgiler. Mürekkep beyaz üzerine koyu çizgiler çizer; Renk kenarlarda görüntünün kendi renklerini korur.",
    "name": "Kenarları Bul",
    "params": {
+    "invert": {
+     "label": "Ters çevir"
+    },
+    "spacing": {
+     "label": "Yumuşatma"
+    },
     "strength": {
      "label": "Güç"
     },
@@ -2397,14 +2478,8 @@
       "Renk"
      ]
     },
-    "spacing": {
-     "label": "Yumuşatma"
-    },
     "threshold": {
      "label": "Eşik"
-    },
-    "invert": {
-     "label": "Ters çevir"
     }
    }
   },
@@ -2430,29 +2505,23 @@
     "gamma": {
      "label": "Gama"
     },
+    "hardEdges": {
+     "label": "Sert Kenar Karışımı"
+    },
     "invert": {
      "label": "Ters çevir"
-    },
-    "own": {
-     "label": "Görsel rengi"
-    },
-    "spread": {
-     "label": "Yayılma"
-    },
-    "threshold": {
-     "label": "Eşik"
-    },
-    "tint": {
-     "label": "Ton"
-    },
-    "tintColor": {
-     "label": "Ton rengi"
     },
     "mask": {
      "label": "Katmana maskele"
     },
+    "own": {
+     "label": "Görsel rengi"
+    },
     "smoothing": {
      "label": "Yumuşatma"
+    },
+    "spread": {
+     "label": "Yayılma"
     },
     "strength": {
      "label": "Güç"
@@ -2464,8 +2533,14 @@
       "Standart"
      ]
     },
-    "hardEdges": {
-     "label": "Sert Kenar Karışımı"
+    "threshold": {
+     "label": "Eşik"
+    },
+    "tint": {
+     "label": "Ton"
+    },
+    "tintColor": {
+     "label": "Ton rengi"
     }
    }
   },
@@ -2484,6 +2559,13 @@
     },
     "contourAngle": {
      "label": "Kontur açısı"
+    },
+    "contourStyle": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "İnce çizgiler"
+     ]
     },
     "contours": {
      "label": "Konturları işle"
@@ -2535,13 +2617,6 @@
     },
     "thickness": {
      "label": "Kalınlık"
-    },
-    "contourStyle": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "İnce çizgiler"
-     ]
     }
    }
   },
@@ -2549,11 +2624,47 @@
    "description": "Katmanı sıkıştırıp düzleştirebileceğiniz bir kürenin etrafına sarar.",
    "name": "Elipsoit",
    "params": {
+    "alElev": {
+     "label": "Yükseklik"
+    },
+    "alLight": {
+     "label": "Yön"
+    },
+    "alZ": {
+     "label": "Konum Z"
+    },
+    "alight": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
+    "ambient": {
+     "label": "Ortam"
+    },
     "flattenRatio": {
      "label": "Düzleştirme"
     },
+    "glossiness": {
+     "label": "Parlama keskinliği"
+    },
     "light": {
      "label": "Işık açısı"
+    },
+    "lightColor": {
+     "label": "Işık rengi"
+    },
+    "lightHeight": {
+     "label": "Işık yüksekliği"
+    },
+    "lighting": {
+     "label": "Aydınlatma",
+     "options": [
+      "Klasik",
+      "Yumuşak",
+      "Doğrudan"
+     ]
     },
     "perspective": {
      "label": "Perspektif"
@@ -2585,25 +2696,21 @@
     "squeezeRatio": {
      "label": "Sıkıştırma"
     },
-    "lighting": {
-     "label": "Aydınlatma",
+    "texAnchor": {
+     "label": "Doku çapası",
      "options": [
-      "Klasik",
-      "Yumuşak",
-      "Doğrudan"
+      "Merkez",
+      "Köşe"
      ]
     },
-    "ambient": {
-     "label": "Ortam"
+    "texAngle": {
+     "label": "Doku açısı"
     },
-    "lightHeight": {
-     "label": "Işık yüksekliği"
+    "texCrop": {
+     "label": "Doku kırpma"
     },
-    "lightColor": {
-     "label": "Işık rengi"
-    },
-    "glossiness": {
-     "label": "Parlama keskinliği"
+    "texMirror": {
+     "label": "Ayna"
     },
     "texMode": {
      "label": "Doku",
@@ -2613,46 +2720,14 @@
       "Uzat"
      ]
     },
+    "texOffset": {
+     "label": "Doku ofseti"
+    },
     "texRepeatX": {
      "label": "X tekrarı"
     },
     "texRepeatY": {
      "label": "Y tekrarı"
-    },
-    "texMirror": {
-     "label": "Ayna"
-    },
-    "texAngle": {
-     "label": "Doku açısı"
-    },
-    "texOffset": {
-     "label": "Doku ofseti"
-    },
-    "texCrop": {
-     "label": "Doku kırpma"
-    },
-    "texAnchor": {
-     "label": "Doku çapası",
-     "options": [
-      "Merkez",
-      "Köşe"
-     ]
-    },
-    "alight": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
-    },
-    "alZ": {
-     "label": "Konum Z"
-    },
-    "alLight": {
-     "label": "Yön"
-    },
-    "alElev": {
-     "label": "Yükseklik"
     }
    }
   },
@@ -2796,8 +2871,8 @@
    "description": "Katmanın alfa kenarlarını yumuşatır ve onları dış hattan başlayarak belirginleştirir. Yineleme sayısı arttıkça geçiş daha yumuşak ve derin olur. Klasik stilde: İçe doğru, mevcut dış hattın içine solar; Alfa bulanıklaştır yumuşatılan kenarı dışarıya da taşır.",
    "name": "Tüylendirme",
    "params": {
-    "strength": {
-     "label": "Güç"
+    "iter": {
+     "label": "Yineleme sayısı"
     },
     "mode": {
      "label": "Kenarlar",
@@ -2806,8 +2881,8 @@
       "Alfa bulanıklaştır"
      ]
     },
-    "iter": {
-     "label": "Yineleme sayısı"
+    "strength": {
+     "label": "Güç"
     },
     "style": {
      "label": "Stil",
@@ -2937,6 +3012,12 @@
    "description": "Katmanı 3D'de bir kart gibi çevirir; arkası saydam, bir görsel veya bir renk olabilir.",
    "name": "Katmanı çevir",
    "params": {
+    "alZ": {
+     "label": "Konum Z"
+    },
+    "ambient": {
+     "label": "Ortam"
+    },
     "axis": {
      "label": "Eksen"
     },
@@ -2951,11 +3032,37 @@
     "backColor": {
      "label": "Arka renk"
     },
+    "depthTravel": {
+     "label": "Derinlik Geçişi"
+    },
+    "glossiness": {
+     "label": "Parlama keskinliği"
+    },
     "light": {
      "label": "Işık açısı"
     },
+    "lightColor": {
+     "label": "Işık rengi"
+    },
+    "lightHeight": {
+     "label": "Işık yüksekliği"
+    },
+    "lighting": {
+     "label": "Aydınlatma",
+     "options": [
+      "Klasik",
+      "Yumuşak",
+      "Doğrudan"
+     ]
+    },
     "perspective": {
      "label": "Perspektif"
+    },
+    "pivot": {
+     "label": "Pivot"
+    },
+    "pivotDepth": {
+     "label": "Pivot derinliği"
     },
     "position": {
      "label": "Konum"
@@ -2978,31 +3085,28 @@
     "shine": {
      "label": "Parlama"
     },
-    "lighting": {
-     "label": "Aydınlatma",
+    "style": {
+     "label": "Stil",
      "options": [
       "Klasik",
-      "Yumuşak",
-      "Doğrudan"
+      "Standart"
      ]
     },
-    "ambient": {
-     "label": "Ortam"
+    "texAnchor": {
+     "label": "Doku çapası",
+     "options": [
+      "Merkez",
+      "Köşe"
+     ]
     },
-    "lightHeight": {
-     "label": "Işık yüksekliği"
+    "texAngle": {
+     "label": "Doku açısı"
     },
-    "lightColor": {
-     "label": "Işık rengi"
+    "texCrop": {
+     "label": "Doku kırpma"
     },
-    "glossiness": {
-     "label": "Parlama keskinliği"
-    },
-    "pivot": {
-     "label": "Pivot"
-    },
-    "pivotDepth": {
-     "label": "Pivot derinliği"
+    "texMirror": {
+     "label": "Ayna"
     },
     "texMode": {
      "label": "Doku",
@@ -3012,43 +3116,14 @@
       "Uzat"
      ]
     },
+    "texOffset": {
+     "label": "Doku ofseti"
+    },
     "texRepeatX": {
      "label": "X tekrarı"
     },
     "texRepeatY": {
      "label": "Y tekrarı"
-    },
-    "texMirror": {
-     "label": "Ayna"
-    },
-    "texAngle": {
-     "label": "Doku açısı"
-    },
-    "texOffset": {
-     "label": "Doku ofseti"
-    },
-    "texCrop": {
-     "label": "Doku kırpma"
-    },
-    "texAnchor": {
-     "label": "Doku çapası",
-     "options": [
-      "Merkez",
-      "Köşe"
-     ]
-    },
-    "style": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
-    },
-    "alZ": {
-     "label": "Konum Z"
-    },
-    "depthTravel": {
-     "label": "Derinlik Geçişi"
     }
    }
   },
@@ -3100,6 +3175,13 @@
     "corner": {
      "label": "Köşe Ofsetleri"
     },
+    "falloff": {
+     "label": "Azalma",
+     "options": [
+      "Mesafe",
+      "Yumuşak"
+     ]
+    },
     "opacity": {
      "label": "Opaklık"
     },
@@ -3117,13 +3199,6 @@
     },
     "softness": {
      "label": "Yumuşaklık"
-    },
-    "falloff": {
-     "label": "Azalma",
-     "options": [
-      "Mesafe",
-      "Yumuşak"
-     ]
     },
     "style": {
      "label": "Stil",
@@ -3205,6 +3280,13 @@
     "scale": {
      "label": "Ölçek"
     },
+    "screenSize": {
+     "label": "Boyut kaynağı",
+     "options": [
+      "Katman",
+      "Ekran"
+     ]
+    },
     "screenSpace": {
      "label": "Ekran alanı"
     },
@@ -3213,13 +3295,6 @@
     },
     "strength": {
      "label": "Güç"
-    },
-    "screenSize": {
-     "label": "Boyut kaynağı",
-     "options": [
-      "Katman",
-      "Ekran"
-     ]
     }
    }
   },
@@ -3290,6 +3365,13 @@
     "feather": {
      "label": "Yumuşatma"
     },
+    "style": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
     "threshold1": {
      "label": "Aralık 1"
     },
@@ -3298,13 +3380,6 @@
     },
     "threshold3": {
      "label": "Aralık 3"
-    },
-    "style": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
     }
    }
   },
@@ -3498,15 +3573,15 @@
     "scaleBrightness": {
      "label": "Parlaklığı Ölçekle"
     },
+    "squeeze": {
+     "label": "Sıkıştırma"
+    },
     "style": {
      "label": "Stil",
      "options": [
       "Gradyan",
       "Spektrum"
      ]
-    },
-    "squeeze": {
-     "label": "Sıkıştırma"
     },
     "useStopAlpha": {
      "label": "Durak Alfasını Kullan"
@@ -3543,6 +3618,13 @@
     "color2": {
      "label": "Renk 2"
     },
+    "look": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
     "offset": {
      "label": "Kaydırma"
     },
@@ -3566,13 +3648,6 @@
      "options": [
       "Kutu",
       "Oval"
-     ]
-    },
-    "look": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
      ]
     }
    }
@@ -3604,17 +3679,14 @@
     "punch": {
      "label": "Oyuk"
     },
-    "stretch": {
-     "label": "Uzatma"
-    },
-    "width": {
-     "label": "Genişlik"
+    "smoothing": {
+     "label": "Yumuşatma"
     },
     "spacing": {
      "label": "Aralık"
     },
-    "smoothing": {
-     "label": "Yumuşatma"
+    "stretch": {
+     "label": "Uzatma"
     },
     "style": {
      "label": "Stil",
@@ -3622,6 +3694,9 @@
       "Klasik",
       "Standart"
      ]
+    },
+    "width": {
+     "label": "Genişlik"
     }
    }
   },
@@ -3629,6 +3704,13 @@
    "description": "Katmanın birden çok kopyasını ızgara düzeninde dinamik olarak oluşturur.",
    "name": "Izgara Tekrarı",
    "params": {
+    "alight": {
+     "label": "Yerleşim",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
     "copyDelay": {
      "label": "Kopya başına gecikme"
     },
@@ -3701,13 +3783,6 @@
       "Klasik",
       "Standart"
      ]
-    },
-    "alight": {
-     "label": "Yerleşim",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
     }
    }
   },
@@ -3727,6 +3802,9 @@
     "grain": {
      "label": "Gren"
     },
+    "legacy": {
+     "label": "Eski Koordinatlar"
+    },
     "scale": {
      "label": "Kir boyutu"
     },
@@ -3735,6 +3813,60 @@
     },
     "strength": {
      "label": "Güç"
+    },
+    "t1active": {
+     "label": "Doku"
+    },
+    "t1alpha": {
+     "label": "Opaklık"
+    },
+    "t1angle": {
+     "label": "Doku açısı"
+    },
+    "t1blendMode": {
+     "label": "Karışım modu"
+    },
+    "t1burn": {
+     "label": "Yanmış kenarlar"
+    },
+    "t1color": {
+     "label": "Doku Rengi"
+    },
+    "t1grain": {
+     "label": "Gren"
+    },
+    "t1region": {
+     "label": "Kenarlar"
+    },
+    "t1scale": {
+     "label": "Doku Ölçeği"
+    },
+    "t2active": {
+     "label": "Doku"
+    },
+    "t2alpha": {
+     "label": "Opaklık"
+    },
+    "t2angle": {
+     "label": "Doku açısı"
+    },
+    "t2blendMode": {
+     "label": "Karışım modu"
+    },
+    "t2burn": {
+     "label": "Yanmış kenarlar"
+    },
+    "t2color": {
+     "label": "Doku Rengi"
+    },
+    "t2grain": {
+     "label": "Gren"
+    },
+    "t2region": {
+     "label": "Kenarlar"
+    },
+    "t2scale": {
+     "label": "Doku Ölçeği"
     },
     "tint": {
      "label": "Ton"
@@ -3802,6 +3934,13 @@
     "color2": {
      "label": "Renk 2"
     },
+    "edgeStyle": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
     "phase": {
      "label": "Evre"
     },
@@ -3814,13 +3953,6 @@
       "Klasik",
       "Standart"
      ]
-    },
-    "edgeStyle": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
     }
    }
   },
@@ -3828,14 +3960,50 @@
    "description": "Katmanı şişkin bir kalp şeklinde keser.",
    "name": "Kalp",
    "params": {
+    "alElev": {
+     "label": "Yükseklik"
+    },
+    "alLight": {
+     "label": "Yön"
+    },
+    "alZ": {
+     "label": "Konum Z"
+    },
+    "alight": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
+    "ambient": {
+     "label": "Ortam"
+    },
     "depth": {
      "label": "Derinlik"
+    },
+    "glossiness": {
+     "label": "Parlama keskinliği"
     },
     "heartSize": {
      "label": "Boyut"
     },
     "light": {
      "label": "Işık açısı"
+    },
+    "lightColor": {
+     "label": "Işık rengi"
+    },
+    "lightHeight": {
+     "label": "Işık yüksekliği"
+    },
+    "lighting": {
+     "label": "Aydınlatma",
+     "options": [
+      "Klasik",
+      "Yumuşak",
+      "Doğrudan"
+     ]
     },
     "perspective": {
      "label": "Perspektif"
@@ -3864,25 +4032,28 @@
     "smoothing": {
      "label": "Yumuşatma"
     },
-    "lighting": {
-     "label": "Aydınlatma",
+    "style": {
+     "label": "Stil",
      "options": [
       "Klasik",
-      "Yumuşak",
-      "Doğrudan"
+      "Standart"
      ]
     },
-    "ambient": {
-     "label": "Ortam"
+    "texAnchor": {
+     "label": "Doku çapası",
+     "options": [
+      "Merkez",
+      "Köşe"
+     ]
     },
-    "lightHeight": {
-     "label": "Işık yüksekliği"
+    "texAngle": {
+     "label": "Doku açısı"
     },
-    "lightColor": {
-     "label": "Işık rengi"
+    "texCrop": {
+     "label": "Doku kırpma"
     },
-    "glossiness": {
-     "label": "Parlama keskinliği"
+    "texMirror": {
+     "label": "Ayna"
     },
     "texMode": {
      "label": "Doku",
@@ -3892,53 +4063,14 @@
       "Uzat"
      ]
     },
+    "texOffset": {
+     "label": "Doku ofseti"
+    },
     "texRepeatX": {
      "label": "X tekrarı"
     },
     "texRepeatY": {
      "label": "Y tekrarı"
-    },
-    "texMirror": {
-     "label": "Ayna"
-    },
-    "texAngle": {
-     "label": "Doku açısı"
-    },
-    "texOffset": {
-     "label": "Doku ofseti"
-    },
-    "texCrop": {
-     "label": "Doku kırpma"
-    },
-    "texAnchor": {
-     "label": "Doku çapası",
-     "options": [
-      "Merkez",
-      "Köşe"
-     ]
-    },
-    "style": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
-    },
-    "alight": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
-    },
-    "alZ": {
-     "label": "Konum Z"
-    },
-    "alLight": {
-     "label": "Yön"
-    },
-    "alElev": {
-     "label": "Yükseklik"
     }
    }
   },
@@ -3949,8 +4081,18 @@
     "angle": {
      "label": "Açı"
     },
+    "cellSize": {
+     "label": "Hücre Boyutu"
+    },
     "count": {
      "label": "Adet"
+    },
+    "edgeStyle": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
     },
     "offset": {
      "label": "Ofset"
@@ -3964,12 +4106,11 @@
     "seed": {
      "label": "Tohum"
     },
-    "edgeStyle": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
+    "twirl": {
+     "label": "Girdap"
+    },
+    "warpAngle": {
+     "label": "Büküm açısı"
     }
    }
   },
@@ -4004,12 +4145,25 @@
     "crop": {
      "label": "Kırp"
     },
+    "edgeStyle": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
+    "feather": {
+     "label": "Kenar yumuşatma"
+    },
     "fit": {
      "label": "Görsel",
      "options": [
       "Tam boyut",
       "Her döşemede"
      ]
+    },
+    "lineWidth": {
+     "label": "Çizgi genişliği"
     },
     "mask": {
      "label": "Katmana maskele"
@@ -4028,19 +4182,6 @@
     },
     "stretch": {
      "label": "Esnetme"
-    },
-    "lineWidth": {
-     "label": "Çizgi genişliği"
-    },
-    "feather": {
-     "label": "Kenar yumuşatma"
-    },
-    "edgeStyle": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
     }
    }
   },
@@ -4048,6 +4189,14 @@
    "description": "Katmanı bir ila üç renkle doldurulmuş, yumuşak kenarlı ve aralarında boşluklar olan altıgenlerden oluşan bir örgüyle kaplar.",
    "name": "Altıgen Dizisi",
    "params": {
+    "alight": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart",
+      "Görsel"
+     ]
+    },
     "angle": {
      "label": "Açı"
     },
@@ -4102,14 +4251,6 @@
     },
     "stretch": {
      "label": "Uzatma"
-    },
-    "alight": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart",
-      "Görsel"
-     ]
     }
    }
   },
@@ -4117,11 +4258,47 @@
    "description": "Katmanı altı yüzlü bir prizmanın ön ve arka yüzüne yerleştirir.",
    "name": "Altıgen prizma",
    "params": {
+    "alElev": {
+     "label": "Yükseklik"
+    },
+    "alLight": {
+     "label": "Yön"
+    },
+    "alZ": {
+     "label": "Konum Z"
+    },
+    "alight": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
+    "ambient": {
+     "label": "Ortam"
+    },
     "depth": {
      "label": "Derinlik"
     },
+    "glossiness": {
+     "label": "Parlama keskinliği"
+    },
     "light": {
      "label": "Işık açısı"
+    },
+    "lightColor": {
+     "label": "Işık rengi"
+    },
+    "lightHeight": {
+     "label": "Işık yüksekliği"
+    },
+    "lighting": {
+     "label": "Aydınlatma",
+     "options": [
+      "Klasik",
+      "Yumuşak",
+      "Doğrudan"
+     ]
     },
     "perspective": {
      "label": "Perspektif"
@@ -4153,25 +4330,21 @@
     "smoothing": {
      "label": "Yumuşatma"
     },
-    "lighting": {
-     "label": "Aydınlatma",
+    "texAnchor": {
+     "label": "Doku çapası",
      "options": [
-      "Klasik",
-      "Yumuşak",
-      "Doğrudan"
+      "Merkez",
+      "Köşe"
      ]
     },
-    "ambient": {
-     "label": "Ortam"
+    "texAngle": {
+     "label": "Doku açısı"
     },
-    "lightHeight": {
-     "label": "Işık yüksekliği"
+    "texCrop": {
+     "label": "Doku kırpma"
     },
-    "lightColor": {
-     "label": "Işık rengi"
-    },
-    "glossiness": {
-     "label": "Parlama keskinliği"
+    "texMirror": {
+     "label": "Ayna"
     },
     "texMode": {
      "label": "Doku",
@@ -4181,46 +4354,14 @@
       "Uzat"
      ]
     },
+    "texOffset": {
+     "label": "Doku ofseti"
+    },
     "texRepeatX": {
      "label": "X tekrarı"
     },
     "texRepeatY": {
      "label": "Y tekrarı"
-    },
-    "texMirror": {
-     "label": "Ayna"
-    },
-    "texAngle": {
-     "label": "Doku açısı"
-    },
-    "texOffset": {
-     "label": "Doku ofseti"
-    },
-    "texCrop": {
-     "label": "Doku kırpma"
-    },
-    "texAnchor": {
-     "label": "Doku çapası",
-     "options": [
-      "Merkez",
-      "Köşe"
-     ]
-    },
-    "alight": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
-    },
-    "alZ": {
-     "label": "Konum Z"
-    },
-    "alLight": {
-     "label": "Yön"
-    },
-    "alElev": {
-     "label": "Yükseklik"
     }
    }
   },
@@ -4250,8 +4391,30 @@
    "description": "Üstü ve altı açık bir kutu: katman dış tarafı kaplar, iç taraf ise iç rengi alır.",
    "name": "İçi boş kutu",
    "params": {
+    "alElev": {
+     "label": "Yükseklik"
+    },
+    "alLight": {
+     "label": "Yön"
+    },
+    "alZ": {
+     "label": "Konum Z"
+    },
+    "alight": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
+    "ambient": {
+     "label": "Ortam"
+    },
     "depth": {
      "label": "Derinlik"
+    },
+    "glossiness": {
+     "label": "Parlama keskinliği"
     },
     "height": {
      "label": "Yükseklik"
@@ -4261,6 +4424,20 @@
     },
     "light": {
      "label": "Işık açısı"
+    },
+    "lightColor": {
+     "label": "Işık rengi"
+    },
+    "lightHeight": {
+     "label": "Işık yüksekliği"
+    },
+    "lighting": {
+     "label": "Aydınlatma",
+     "options": [
+      "Klasik",
+      "Yumuşak",
+      "Doğrudan"
+     ]
     },
     "perspective": {
      "label": "Perspektif"
@@ -4289,31 +4466,28 @@
     "smoothing": {
      "label": "Yumuşatma"
     },
-    "thickness": {
-     "label": "Kalınlık"
-    },
-    "width": {
-     "label": "Genişlik"
-    },
-    "lighting": {
-     "label": "Aydınlatma",
+    "style": {
+     "label": "Stil",
      "options": [
       "Klasik",
-      "Yumuşak",
-      "Doğrudan"
+      "Standart"
      ]
     },
-    "ambient": {
-     "label": "Ortam"
+    "texAnchor": {
+     "label": "Doku çapası",
+     "options": [
+      "Merkez",
+      "Köşe"
+     ]
     },
-    "lightHeight": {
-     "label": "Işık yüksekliği"
+    "texAngle": {
+     "label": "Doku açısı"
     },
-    "lightColor": {
-     "label": "Işık rengi"
+    "texCrop": {
+     "label": "Doku kırpma"
     },
-    "glossiness": {
-     "label": "Parlama keskinliği"
+    "texMirror": {
+     "label": "Ayna"
     },
     "texMode": {
      "label": "Doku",
@@ -4323,53 +4497,20 @@
       "Uzat"
      ]
     },
+    "texOffset": {
+     "label": "Doku ofseti"
+    },
     "texRepeatX": {
      "label": "X tekrarı"
     },
     "texRepeatY": {
      "label": "Y tekrarı"
     },
-    "texMirror": {
-     "label": "Ayna"
+    "thickness": {
+     "label": "Kalınlık"
     },
-    "texAngle": {
-     "label": "Doku açısı"
-    },
-    "texOffset": {
-     "label": "Doku ofseti"
-    },
-    "texCrop": {
-     "label": "Doku kırpma"
-    },
-    "texAnchor": {
-     "label": "Doku çapası",
-     "options": [
-      "Merkez",
-      "Köşe"
-     ]
-    },
-    "style": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
-    },
-    "alight": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
-    },
-    "alZ": {
-     "label": "Konum Z"
-    },
-    "alLight": {
-     "label": "Yön"
-    },
-    "alElev": {
-     "label": "Yükseklik"
+    "width": {
+     "label": "Genişlik"
     }
    }
   },
@@ -4536,20 +4677,20 @@
    "description": "Merkez çevresindeki Yarıçap büyüklüğünde bir dairenin içinde katmanı dışa şişirir veya içe sıkıştırır; katmanın kenarları yerinde kalır. Kenar yumuşatma, katmanın kenarlardan ne kadar içeride hareket etmeye başlayacağını belirler; Gauss ortayı eşit biçimde büyütülmüş tutar ve azalmayı kısaltır.",
    "name": "İç sıkıştırma/şişirme",
    "params": {
-    "strength": {
-     "label": "Güç"
-    },
     "center": {
      "label": "Merkez"
-    },
-    "radius": {
-     "label": "Yarıçap"
     },
     "feather": {
      "label": "Kenar yumuşatma"
     },
     "gaussian": {
      "label": "Gauss"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "strength": {
+     "label": "Güç"
     },
     "style": {
      "label": "Stil",
@@ -4564,15 +4705,6 @@
    "description": "Katmanın opak kısımlarının iç kenarları boyunca bir ışıma ekler.",
    "name": "İç Işıma",
    "params": {
-    "blur": {
-     "label": "Boyut"
-    },
-    "color": {
-     "label": "Renk"
-    },
-    "intensity": {
-     "label": "Yoğunluk"
-    },
     "blend": {
      "label": "Karışım",
      "options": [
@@ -4580,8 +4712,11 @@
       "Normal"
      ]
     },
-    "opacity": {
-     "label": "Opaklık"
+    "blur": {
+     "label": "Boyut"
+    },
+    "color": {
+     "label": "Renk"
     },
     "corners": {
      "label": "Köşeler",
@@ -4589,6 +4724,12 @@
       "Yuvarlak",
       "Köşeli"
      ]
+    },
+    "intensity": {
+     "label": "Yoğunluk"
+    },
+    "opacity": {
+     "label": "Opaklık"
     },
     "style": {
      "label": "Stil",
@@ -4606,17 +4747,17 @@
     "amount": {
      "label": "Miktar"
     },
+    "blue": {
+     "label": "Mavi"
+    },
+    "green": {
+     "label": "Yeşil"
+    },
     "invert_alpha": {
      "label": "Alfayı Ters Çevir"
     },
     "red": {
      "label": "Kırmızı"
-    },
-    "green": {
-     "label": "Yeşil"
-    },
-    "blue": {
-     "label": "Mavi"
     }
    }
   },
@@ -4678,18 +4819,18 @@
       "Saat yönünün tersine"
      ]
     },
-    "mirror": {
-     "label": "Ayna"
-    },
-    "segments": {
-     "label": "Dilimler"
-    },
     "edgeStyle": {
      "label": "Stil",
      "options": [
       "Klasik",
       "Standart"
      ]
+    },
+    "mirror": {
+     "label": "Ayna"
+    },
+    "segments": {
+     "label": "Dilimler"
     }
    }
   },
@@ -4713,15 +4854,15 @@
     "radius": {
      "label": "Yarıçap"
     },
-    "sweep": {
-     "label": "Açı"
-    },
     "style": {
      "label": "Stil",
      "options": [
       "Klasik",
       "Standart"
      ]
+    },
+    "sweep": {
+     "label": "Açı"
     }
    }
   },
@@ -4752,6 +4893,9 @@
     "color": {
      "label": "Renk"
     },
+    "importProfile": {
+     "label": "İçe Aktarma Profili"
+    },
     "points": {
      "label": "Nokta sayısı"
     },
@@ -4767,9 +4911,6 @@
       "Klasik",
       "Standart"
      ]
-    },
-    "importProfile": {
-     "label": "İçe Aktarma Profili"
     }
    }
   },
@@ -4810,17 +4951,14 @@
     "intensity": {
      "label": "Yoğunluk"
     },
+    "mask": {
+     "label": "Katmana maskele"
+    },
     "opacity": {
      "label": "Opaklık"
     },
-    "threshold": {
-     "label": "Eşik"
-    },
     "soften": {
      "label": "Yumuşat"
-    },
-    "mask": {
-     "label": "Katmana maskele"
     },
     "style": {
      "label": "Stil",
@@ -4828,6 +4966,9 @@
       "Klasik",
       "Standart"
      ]
+    },
+    "threshold": {
+     "label": "Eşik"
     }
    }
   },
@@ -4861,10 +5002,41 @@
     }
    }
   },
+  "lightsweep": {
+   "description": "Sweeps a soft band of light across the layer.",
+   "name": "Light Sweep",
+   "params": {
+    "angle": {
+     "label": "Angle"
+    },
+    "intensity": {
+     "label": "Intensity"
+    },
+    "position": {
+     "label": "Position"
+    },
+    "softness": {
+     "label": "Softness"
+    },
+    "speed": {
+     "label": "Speed"
+    },
+    "width": {
+     "label": "Width"
+    }
+   }
+  },
   "linearrepeat": {
    "description": "Katmanın birden fazla kopyasını bir çizgi boyunca dinamik olarak oluşturur.",
    "name": "Doğrusal Tekrar",
    "params": {
+    "alight": {
+     "label": "Yerleşim",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
     "copyDelay": {
      "label": "Kopya başına gecikme"
     },
@@ -4934,13 +5106,6 @@
       "Klasik",
       "Standart"
      ]
-    },
-    "alight": {
-     "label": "Yerleşim",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
     }
    }
   },
@@ -4957,6 +5122,13 @@
     "bias": {
      "label": "Eğilim"
     },
+    "copies": {
+     "label": "Kopyalar",
+     "options": [
+      "Aralıklı",
+      "Her piksel"
+     ]
+    },
     "mode": {
      "label": "Karışım",
      "options": [
@@ -4968,13 +5140,6 @@
     },
     "reach": {
      "label": "Uzunluk"
-    },
-    "copies": {
-     "label": "Kopyalar",
-     "options": [
-      "Aralıklı",
-      "Her piksel"
-     ]
     }
    }
   },
@@ -5024,17 +5189,17 @@
     "fade": {
      "label": "Solma"
     },
-    "reach": {
-     "label": "Uzunluk"
-    },
-    "solidity": {
-     "label": "Doluluk"
-    },
     "fill": {
      "label": "Dolgu"
     },
+    "reach": {
+     "label": "Uzunluk"
+    },
     "samples": {
      "label": "Örnekler"
+    },
+    "solidity": {
+     "label": "Doluluk"
     }
    }
   },
@@ -5042,17 +5207,14 @@
    "description": "Katmanın koyu (veya açık) kısımlarını kaldırır.",
    "name": "Luma Anahtarı",
    "params": {
+    "high": {
+     "label": "Üst eşik"
+    },
     "invert": {
      "label": "Ters Çevir"
     },
     "softness": {
      "label": "Yumuşaklık"
-    },
-    "threshold": {
-     "label": "Eşik"
-    },
-    "high": {
-     "label": "Üst eşik"
     },
     "style": {
      "label": "Stil",
@@ -5060,6 +5222,9 @@
       "Klasik",
       "Standart"
      ]
+    },
+    "threshold": {
+     "label": "Eşik"
     },
     "weighting": {
      "label": "Mod",
@@ -5078,6 +5243,13 @@
     "color": {
      "label": "Renk"
     },
+    "compositing": {
+     "label": "Kompozisyon",
+     "options": [
+      "Damga",
+      "Ton"
+     ]
+    },
     "gamma": {
      "label": "Gama"
     },
@@ -5089,13 +5261,6 @@
     },
     "low": {
      "label": "Siyah noktası"
-    },
-    "compositing": {
-     "label": "Kompozisyon",
-     "options": [
-      "Damga",
-      "Ton"
-     ]
     }
    }
   },
@@ -5143,15 +5308,15 @@
     "invert": {
      "label": "Ters çevir"
     },
-    "softness": {
-     "label": "Yumuşaklık"
-    },
     "method": {
      "label": "Yöntem",
      "options": [
       "Eşik",
       "Aşındır"
      ]
+    },
+    "softness": {
+     "label": "Yumuşaklık"
     }
    }
   },
@@ -5165,25 +5330,25 @@
     "angle": {
      "label": "Açı"
     },
-    "center": {
-     "label": "Merkez"
-    },
-    "style": {
-     "label": "Stil",
-     "options": [
-      "Katla",
-      "Çevir"
-     ]
-    },
-    "offset": {
-     "label": "Ofset"
-    },
     "blend": {
      "label": "Karışım",
      "options": [
       "Normal",
       "Çarpma",
       "Ekran"
+     ]
+    },
+    "center": {
+     "label": "Merkez"
+    },
+    "offset": {
+     "label": "Ofset"
+    },
+    "style": {
+     "label": "Stil",
+     "options": [
+      "Katla",
+      "Çevir"
      ]
     }
    }
@@ -5198,6 +5363,9 @@
       "Hücre",
       "Köşe"
      ]
+    },
+    "cellSize": {
+     "label": "Boyut"
     },
     "count": {
      "label": "Adet"
@@ -5298,12 +5466,69 @@
     }
    }
   },
+  "objecttrack": {
+   "aliases": [
+    "Nesne Hareketi"
+   ],
+   "description": "Video katmanları için nesne hareketi: video, seçtiğiniz nesne karede aynı yerde kalacak şekilde kayar ve yakınlaşır. İnsanlarda, hayvanlarda, arabalarda, logolarda ve çizgi film ya da anime karakterlerinde çalışır. Nesne Seç'e dokunun, ardından önizlemede nesnenin etrafına bir kutu sürükleyin. Nesne, klip boyunca bir kez takip edilir ve sonuç saklanır; böylece önizleme ve dışa aktarma onu hemen kullanır. Yakınlaştırma nesnenin ne kadar büyük tutulacağını (%100, seçtiğiniz andaki boyutudur), Konum karede nerede kalacağını belirler, Yumuşatma ise hareketi daha sakin yapar.",
+   "name": "Nesne Takibi",
+   "params": {
+    "position": {
+     "label": "Konum"
+    },
+    "smoothing": {
+     "label": "Yumuşatma"
+    },
+    "zoom": {
+     "label": "Yakınlaştırma"
+    }
+   }
+  },
   "octahedron": {
    "description": "Katmanı bir oktahedronun sekiz yüzüne yerleştirir.",
    "name": "Oktahedron",
    "params": {
+    "alElev": {
+     "label": "Yükseklik"
+    },
+    "alHeight": {
+     "label": "Yükseklik"
+    },
+    "alLight": {
+     "label": "Yön"
+    },
+    "alZ": {
+     "label": "Konum Z"
+    },
+    "alight": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
+    "ambient": {
+     "label": "Ortam"
+    },
+    "glossiness": {
+     "label": "Parlama keskinliği"
+    },
     "light": {
      "label": "Işık açısı"
+    },
+    "lightColor": {
+     "label": "Işık rengi"
+    },
+    "lightHeight": {
+     "label": "Işık yüksekliği"
+    },
+    "lighting": {
+     "label": "Aydınlatma",
+     "options": [
+      "Klasik",
+      "Yumuşak",
+      "Doğrudan"
+     ]
     },
     "perspective": {
      "label": "Perspektif"
@@ -5332,25 +5557,21 @@
     "shine": {
      "label": "Parlama"
     },
-    "lighting": {
-     "label": "Aydınlatma",
+    "texAnchor": {
+     "label": "Doku çapası",
      "options": [
-      "Klasik",
-      "Yumuşak",
-      "Doğrudan"
+      "Merkez",
+      "Köşe"
      ]
     },
-    "ambient": {
-     "label": "Ortam"
+    "texAngle": {
+     "label": "Doku açısı"
     },
-    "lightHeight": {
-     "label": "Işık yüksekliği"
+    "texCrop": {
+     "label": "Doku kırpma"
     },
-    "lightColor": {
-     "label": "Işık rengi"
-    },
-    "glossiness": {
-     "label": "Parlama keskinliği"
+    "texMirror": {
+     "label": "Ayna"
     },
     "texMode": {
      "label": "Doku",
@@ -5360,49 +5581,14 @@
       "Uzat"
      ]
     },
+    "texOffset": {
+     "label": "Doku ofseti"
+    },
     "texRepeatX": {
      "label": "X tekrarı"
     },
     "texRepeatY": {
      "label": "Y tekrarı"
-    },
-    "texMirror": {
-     "label": "Ayna"
-    },
-    "texAngle": {
-     "label": "Doku açısı"
-    },
-    "texOffset": {
-     "label": "Doku ofseti"
-    },
-    "texCrop": {
-     "label": "Doku kırpma"
-    },
-    "texAnchor": {
-     "label": "Doku çapası",
-     "options": [
-      "Merkez",
-      "Köşe"
-     ]
-    },
-    "alight": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
-    },
-    "alZ": {
-     "label": "Konum Z"
-    },
-    "alLight": {
-     "label": "Yön"
-    },
-    "alElev": {
-     "label": "Yükseklik"
-    },
-    "alHeight": {
-     "label": "Yükseklik"
     }
    }
   },
@@ -5410,14 +5596,14 @@
    "description": "Katmanın görüntüsünü kaydırır ve katman kutusunun kenarlarında başa döndürür.",
    "name": "Kaydırma",
    "params": {
-    "seamFeather": {
-     "label": "Yumuşatma"
-    },
     "mask": {
      "label": "Katmana maskele"
     },
     "offset": {
      "label": "Kaydırma"
+    },
+    "seamFeather": {
+     "label": "Yumuşatma"
     },
     "style": {
      "label": "Stil",
@@ -5511,11 +5697,11 @@
     "amount": {
      "label": "Miktar"
     },
-    "blend": {
-     "label": "Karışım"
-    },
     "bevel": {
      "label": "Eğim"
+    },
+    "blend": {
+     "label": "Karışım"
     },
     "color": {
      "label": "Renk"
@@ -5613,11 +5799,14 @@
    "description": "Katmanın şeklinin dışına dolu bir ana hat çizer: Renk rengini, Genişlik piksel cinsinden kalınlığını belirler.",
    "name": "Ana hat",
    "params": {
+    "color": {
+     "label": "Renk"
+    },
     "radius": {
      "label": "Genişlik"
     },
-    "color": {
-     "label": "Renk"
+    "rawRadius": {
+     "label": "Ham Yarıçap"
     },
     "style": {
      "label": "Stil",
@@ -5645,33 +5834,16 @@
     "follow": {
      "label": "Şekli takip et"
     },
+    "frontShadow": {
+     "label": "Ön Gölge"
+    },
     "progress": {
      "label": "İlerleme"
     },
     "radius": {
      "label": "Yarıçap"
     },
-    "shadow": {
-     "label": "Gölge"
-    },
-    "shine": {
-     "label": "Parlaklık"
-    },
-    "style": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
-    },
     "roll": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
-    },
-    "space": {
      "label": "Stil",
      "options": [
       "Klasik",
@@ -5681,8 +5853,25 @@
     "rollAlpha": {
      "label": "Alfa"
     },
-    "frontShadow": {
-     "label": "Ön Gölge"
+    "shadow": {
+     "label": "Gölge"
+    },
+    "shine": {
+     "label": "Parlaklık"
+    },
+    "space": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
+    "style": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
     }
    }
   },
@@ -6014,6 +6203,16 @@
     "blockSize": {
      "label": "Boyut"
     },
+    "centerCell": {
+     "label": "Merkez Hücre"
+    },
+    "edgeStyle": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
     "edges": {
      "label": "Kenarlar",
      "options": [
@@ -6024,17 +6223,14 @@
     "offset": {
      "label": "Ofset"
     },
+    "saturation": {
+     "label": "Doygunluk"
+    },
     "screenSpace": {
      "label": "Ekran alanı"
     },
     "stretch": {
      "label": "Esnetme"
-    },
-    "threshold": {
-     "label": "Eşik"
-    },
-    "vignette": {
-     "label": "Vinyet"
     },
     "style": {
      "label": "Stil",
@@ -6043,18 +6239,11 @@
       "Standart"
      ]
     },
-    "edgeStyle": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
+    "threshold": {
+     "label": "Eşik"
     },
-    "saturation": {
-     "label": "Doygunluk"
-    },
-    "centerCell": {
-     "label": "Merkez Hücre"
+    "vignette": {
+     "label": "Vinyet"
     }
    }
   },
@@ -6150,6 +6339,9 @@
     "amount": {
      "label": "Ara değer"
     },
+    "angle": {
+     "label": "Açı"
+    },
     "direction": {
      "label": "Tür",
      "options": [
@@ -6164,8 +6356,17 @@
       "Alt ortada"
      ]
     },
+    "mirror": {
+     "label": "Ayna"
+    },
     "radius": {
      "label": "Yarıçap"
+    },
+    "repeat": {
+     "label": "Tekrar"
+    },
+    "scale": {
+     "label": "Ölçek"
     },
     "style": {
      "label": "Stil",
@@ -6173,18 +6374,6 @@
       "Klasik",
       "Standart"
      ]
-    },
-    "angle": {
-     "label": "Açı"
-    },
-    "scale": {
-     "label": "Ölçek"
-    },
-    "repeat": {
-     "label": "Tekrar"
-    },
-    "mirror": {
-     "label": "Ayna"
     }
    }
   },
@@ -6195,28 +6384,8 @@
     "angle": {
      "label": "Açı"
     },
-    "phi": {
-     "label": "φ",
-     "options": [
-      "Lum",
-      "R",
-      "G",
-      "B",
-      "Alfa"
-     ]
-    },
     "center": {
      "label": "Merkez"
-    },
-    "rho": {
-     "label": "ρ",
-     "options": [
-      "Lum",
-      "R",
-      "G",
-      "B",
-      "Alfa"
-     ]
     },
     "edges": {
      "label": "Kenarlar",
@@ -6233,8 +6402,28 @@
     "invert": {
      "label": "Ters çevir"
     },
+    "phi": {
+     "label": "φ",
+     "options": [
+      "Lum",
+      "R",
+      "G",
+      "B",
+      "Alfa"
+     ]
+    },
     "reach": {
      "label": "İçe/Dışa"
+    },
+    "rho": {
+     "label": "ρ",
+     "options": [
+      "Lum",
+      "R",
+      "G",
+      "B",
+      "Alfa"
+     ]
     }
    }
   },
@@ -6295,19 +6484,19 @@
     "shrink": {
      "label": "Küçültme"
     },
-    "wave": {
-     "label": "Dalga",
-     "options": [
-      "Sinüs",
-      "Üçgen"
-     ]
-    },
     "style": {
      "label": "Stil",
      "options": [
       "Klasik",
       "Standart",
       "Standart"
+     ]
+    },
+    "wave": {
+     "label": "Dalga",
+     "options": [
+      "Sinüs",
+      "Üçgen"
      ]
     }
    }
@@ -6360,14 +6549,50 @@
    "description": "Katmanı kare bir piramidin yüzlerine yerleştirir.",
    "name": "Piramit",
    "params": {
+    "alElev": {
+     "label": "Yükseklik"
+    },
+    "alLight": {
+     "label": "Yön"
+    },
+    "alZ": {
+     "label": "Konum Z"
+    },
+    "alight": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
+    "ambient": {
+     "label": "Ortam"
+    },
     "base": {
      "label": "Taban"
+    },
+    "glossiness": {
+     "label": "Parlama keskinliği"
     },
     "height": {
      "label": "Yükseklik"
     },
     "light": {
      "label": "Işık açısı"
+    },
+    "lightColor": {
+     "label": "Işık rengi"
+    },
+    "lightHeight": {
+     "label": "Işık yüksekliği"
+    },
+    "lighting": {
+     "label": "Aydınlatma",
+     "options": [
+      "Klasik",
+      "Yumuşak",
+      "Doğrudan"
+     ]
     },
     "perspective": {
      "label": "Perspektif"
@@ -6393,25 +6618,21 @@
     "shine": {
      "label": "Parlaklık"
     },
-    "lighting": {
-     "label": "Aydınlatma",
+    "texAnchor": {
+     "label": "Doku çapası",
      "options": [
-      "Klasik",
-      "Yumuşak",
-      "Doğrudan"
+      "Merkez",
+      "Köşe"
      ]
     },
-    "ambient": {
-     "label": "Ortam"
+    "texAngle": {
+     "label": "Doku açısı"
     },
-    "lightHeight": {
-     "label": "Işık yüksekliği"
+    "texCrop": {
+     "label": "Doku kırpma"
     },
-    "lightColor": {
-     "label": "Işık rengi"
-    },
-    "glossiness": {
-     "label": "Parlama keskinliği"
+    "texMirror": {
+     "label": "Ayna"
     },
     "texMode": {
      "label": "Doku",
@@ -6421,46 +6642,14 @@
       "Uzat"
      ]
     },
+    "texOffset": {
+     "label": "Doku ofseti"
+    },
     "texRepeatX": {
      "label": "X tekrarı"
     },
     "texRepeatY": {
      "label": "Y tekrarı"
-    },
-    "texMirror": {
-     "label": "Ayna"
-    },
-    "texAngle": {
-     "label": "Doku açısı"
-    },
-    "texOffset": {
-     "label": "Doku ofseti"
-    },
-    "texCrop": {
-     "label": "Doku kırpma"
-    },
-    "texAnchor": {
-     "label": "Doku çapası",
-     "options": [
-      "Merkez",
-      "Köşe"
-     ]
-    },
-    "alight": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
-    },
-    "alZ": {
-     "label": "Konum Z"
-    },
-    "alLight": {
-     "label": "Yön"
-    },
-    "alElev": {
-     "label": "Yükseklik"
     }
    }
   },
@@ -6474,15 +6663,15 @@
     "center": {
      "label": "Merkez"
     },
-    "zoom": {
-     "label": "Güç"
-    },
     "style": {
      "label": "Stil",
      "options": [
       "Klasik",
       "Standart"
      ]
+    },
+    "zoom": {
+     "label": "Güç"
     }
    }
   },
@@ -6490,6 +6679,13 @@
    "description": "Katmanın opak kısımlarının üzerine bir noktadan düz güneş ışınları çizer.",
    "name": "Radyal Işınlar",
    "params": {
+    "alight": {
+     "label": "Yerleşim",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
     "alpha": {
      "label": "Alfa"
     },
@@ -6507,13 +6703,6 @@
     },
     "width": {
      "label": "Genişlik"
-    },
-    "alight": {
-     "label": "Yerleşim",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
     }
    }
   },
@@ -6521,6 +6710,13 @@
    "description": "Katmanın birden çok kopyasını dairesel bir düzende dinamik olarak oluşturur.",
    "name": "Radyal Tekrar",
    "params": {
+    "alight": {
+     "label": "Yerleşim",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
     "angle": {
      "label": "Açı"
     },
@@ -6602,13 +6798,6 @@
     },
     "sweep": {
      "label": "Tarama"
-    },
-    "alight": {
-     "label": "Yerleşim",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
     }
    }
   },
@@ -6625,14 +6814,14 @@
     "fade": {
      "label": "Solma"
     },
+    "fill": {
+     "label": "Dolgu"
+    },
     "light": {
      "label": "Işık"
     },
     "reach": {
      "label": "Boyut"
-    },
-    "fill": {
-     "label": "Dolgu"
     },
     "style": {
      "label": "Stil",
@@ -6670,15 +6859,15 @@
     "start": {
      "label": "Başlangıç açısı"
     },
+    "symmetricFeather": {
+     "label": "Simetrik Yumuşatma"
+    },
     "wedges": {
      "label": "Dilimler",
      "options": [
       "Tam",
       "Hassas"
      ]
-    },
-    "symmetricFeather": {
-     "label": "Simetrik Yumuşatma"
     }
    }
   },
@@ -6738,14 +6927,43 @@
    "description": "Katmanın görüntüsünü dolu bir bloğa dönüştürerek dışa iter; yan yüzler iç rengi alır.",
    "name": "Raster ekstrüzyon",
    "params": {
+    "alElev": {
+     "label": "Yükseklik"
+    },
+    "alLight": {
+     "label": "Yön"
+    },
+    "alZ": {
+     "label": "Konum Z"
+    },
+    "ambient": {
+     "label": "Ortam"
+    },
     "depth": {
      "label": "Derinlik"
+    },
+    "glossiness": {
+     "label": "Parlama keskinliği"
     },
     "interior": {
      "label": "İç renk"
     },
     "light": {
      "label": "Işık açısı"
+    },
+    "lightColor": {
+     "label": "Işık rengi"
+    },
+    "lightHeight": {
+     "label": "Işık yüksekliği"
+    },
+    "lighting": {
+     "label": "Aydınlatma",
+     "options": [
+      "Klasik",
+      "Yumuşak",
+      "Doğrudan"
+     ]
     },
     "perspective": {
      "label": "Perspektif"
@@ -6771,38 +6989,12 @@
     "shine": {
      "label": "Parlama"
     },
-    "lighting": {
-     "label": "Aydınlatma",
-     "options": [
-      "Klasik",
-      "Yumuşak",
-      "Doğrudan"
-     ]
-    },
-    "ambient": {
-     "label": "Ortam"
-    },
-    "lightHeight": {
-     "label": "Işık yüksekliği"
-    },
-    "lightColor": {
-     "label": "Işık rengi"
-    },
-    "glossiness": {
-     "label": "Parlama keskinliği"
-    },
     "style": {
      "label": "Stil",
      "options": [
       "Klasik",
       "Standart"
      ]
-    },
-    "alLight": {
-     "label": "Yön"
-    },
-    "alElev": {
-     "label": "Yükseklik"
     }
    },
    "shortcuts": {
@@ -6866,6 +7058,13 @@
     "intensity": {
      "label": "Yoğunluk"
     },
+    "look": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
     "reach": {
      "label": "Uzunluk"
     },
@@ -6881,13 +7080,6 @@
     },
     "thresholdAdd": {
      "label": "Eşik ekle"
-    },
-    "look": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
     }
    }
   },
@@ -6935,15 +7127,15 @@
     "scale": {
      "label": "Ölçek"
     },
-    "time": {
-     "label": "Zaman"
-    },
     "style": {
      "label": "Stil",
      "options": [
       "Klasik",
       "Standart"
      ]
+    },
+    "time": {
+     "label": "Zaman"
     }
    }
   },
@@ -7042,11 +7234,18 @@
     "choke": {
      "label": "Daraltma"
     },
-    "softness": {
-     "label": "Kenar yumuşatma"
-    },
     "lockLuminance": {
      "label": "Parlaklığı kilitle"
+    },
+    "match": {
+     "label": "Eşleştirme",
+     "options": [
+      "RGB",
+      "Kroma"
+     ]
+    },
+    "softness": {
+     "label": "Kenar yumuşatma"
     },
     "source": {
      "label": "Değiştirilecek renk"
@@ -7056,13 +7255,6 @@
     },
     "tolerance": {
      "label": "Eşik"
-    },
-    "match": {
-     "label": "Eşleştirme",
-     "options": [
-      "RGB",
-      "Kroma"
-     ]
     }
    }
   },
@@ -7153,20 +7345,14 @@
    "description": "Katmanın opak kısımları boyunca genişliği değişen kıvrımlı bir şerit çizer; akması için Faz'ı canlandırın veya şeridi katmandan oyun.",
    "name": "Şerit",
    "params": {
-    "tilt": {
-     "label": "Açı"
+    "amplitude": {
+     "label": "Büyüklük"
     },
     "color": {
      "label": "Renk"
     },
-    "waves": {
-     "label": "Frekans"
-    },
-    "amplitude": {
-     "label": "Büyüklük"
-    },
-    "shift": {
-     "label": "Ofset"
+    "legacy": {
+     "label": "Eski Koordinatlar"
     },
     "phase": {
      "label": "Faz"
@@ -7174,8 +7360,14 @@
     "punch": {
      "label": "Oy"
     },
+    "shift": {
+     "label": "Ofset"
+    },
     "soften": {
      "label": "Yumuşatma"
+    },
+    "tilt": {
+     "label": "Açı"
     },
     "tint": {
      "label": "Ton"
@@ -7183,7 +7375,91 @@
     "tintAmount": {
      "label": "Ton rengi"
     },
+    "waves": {
+     "label": "Frekans"
+    },
     "width": {
+     "label": "Genişlik"
+    }
+   }
+  },
+  "ring": {
+   "description": "Katmanı düz yüzlü bir yüzüğün çevresine sarar; kısa bir boru gibi, ışık ve derinlikle.",
+   "name": "Yüzük",
+   "params": {
+    "alZ": {
+     "label": "Konum Z"
+    },
+    "ambient": {
+     "label": "Ortam"
+    },
+    "height": {
+     "label": "Uzunluk"
+    },
+    "intensity": {
+     "label": "Işık yoğunluğu"
+    },
+    "lightColor": {
+     "label": "Renk"
+    },
+    "lightDepth": {
+     "label": "Yükseklik"
+    },
+    "lightDir": {
+     "label": "Yön"
+    },
+    "orientA": {
+     "label": "Yön α"
+    },
+    "orientB": {
+     "label": "Yön β"
+    },
+    "orientG": {
+     "label": "Yön γ"
+    },
+    "position": {
+     "label": "Konum"
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "rotX": {
+     "label": "X Dönüşü"
+    },
+    "rotY": {
+     "label": "Y Dönüşü"
+    },
+    "rotZ": {
+     "label": "Z Dönüşü"
+    },
+    "scale": {
+     "label": "Ölçek"
+    },
+    "shine": {
+     "label": "Parlama"
+    },
+    "smoothing": {
+     "label": "Yumuşatma"
+    },
+    "spec": {
+     "label": "Yansıma"
+    },
+    "texAngle": {
+     "label": "Doku açısı"
+    },
+    "texCrop": {
+     "label": "Kırp"
+    },
+    "texMirror": {
+     "label": "Ayna"
+    },
+    "texRepeatX": {
+     "label": "X tekrarı"
+    },
+    "texRepeatY": {
+     "label": "Y tekrarı"
+    },
+    "thickness": {
      "label": "Genişlik"
     }
    }
@@ -7213,20 +7489,23 @@
     "blur": {
      "label": "Kenarlık"
     },
+    "detail": {
+     "label": "Detay"
+    },
     "evolution": {
      "label": "Evrim"
+    },
+    "inside": {
+     "label": "İç kısmı koru"
     },
     "octaves": {
      "label": "Oktavlar"
     },
-    "strength": {
-     "label": "Güç"
-    },
-    "detail": {
-     "label": "Detay"
-    },
     "seed": {
      "label": "Tohum"
+    },
+    "strength": {
+     "label": "Güç"
     }
    }
   },
@@ -7524,11 +7803,11 @@
    "description": "3x3 komşuluk kullanarak keskin olmayan maske uygular ve ince ayrıntıları belirginleştirir.",
    "name": "Keskinleştir",
    "params": {
-    "sharpness": {
-     "label": "Güç"
-    },
     "radius": {
      "label": "Yarıçap"
+    },
+    "sharpness": {
+     "label": "Güç"
     },
     "style": {
      "label": "Stil",
@@ -7689,9 +7968,6 @@
     "blend": {
      "label": "Karışım"
     },
-    "diffusion": {
-     "label": "Yayılım"
-    },
     "brightness": {
      "label": "Parlaklık"
     },
@@ -7700,6 +7976,19 @@
     },
     "contrast": {
      "label": "Kontrast"
+    },
+    "diffusion": {
+     "label": "Yayılım"
+    },
+    "falloff": {
+     "label": "Azalma",
+     "options": [
+      "Eşit",
+      "Katman"
+     ]
+    },
+    "highlightRolloff": {
+     "label": "Işıklarda Azalma"
     },
     "highlights": {
      "label": "Işıklar"
@@ -7710,22 +7999,12 @@
     "outside": {
      "label": "Dış parıltı"
     },
-    "falloff": {
-     "label": "Azalma",
-     "options": [
-      "Eşit",
-      "Katman"
-     ]
-    },
     "style": {
      "label": "Stil",
      "options": [
       "Klasik",
       "Standart"
      ]
-    },
-    "highlightRolloff": {
-     "label": "Işıklarda Azalma"
     }
    }
   },
@@ -7816,11 +8095,47 @@
    "description": "Katmanı ön projeksiyon veya eşdikdörtgen doku kullanarak bir küreye sarar.",
    "name": "Küreleştir",
    "params": {
+    "alElev": {
+     "label": "Yükseklik"
+    },
+    "alLight": {
+     "label": "Yön"
+    },
+    "alZ": {
+     "label": "Konum Z"
+    },
+    "alight": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
+    "ambient": {
+     "label": "Ortam"
+    },
     "coverage": {
      "label": "Kaplama"
     },
+    "glossiness": {
+     "label": "Parlama keskinliği"
+    },
     "light": {
      "label": "Işık açısı"
+    },
+    "lightColor": {
+     "label": "Işık rengi"
+    },
+    "lightHeight": {
+     "label": "Işık yüksekliği"
+    },
+    "lighting": {
+     "label": "Aydınlatma",
+     "options": [
+      "Klasik",
+      "Yumuşak",
+      "Doğrudan"
+     ]
     },
     "perspective": {
      "label": "Perspektif"
@@ -7856,25 +8171,21 @@
     "shine": {
      "label": "Parlama"
     },
-    "lighting": {
-     "label": "Aydınlatma",
+    "texAnchor": {
+     "label": "Doku çapası",
      "options": [
-      "Klasik",
-      "Yumuşak",
-      "Doğrudan"
+      "Merkez",
+      "Köşe"
      ]
     },
-    "ambient": {
-     "label": "Ortam"
+    "texAngle": {
+     "label": "Doku açısı"
     },
-    "lightHeight": {
-     "label": "Işık yüksekliği"
+    "texCrop": {
+     "label": "Doku kırpma"
     },
-    "lightColor": {
-     "label": "Işık rengi"
-    },
-    "glossiness": {
-     "label": "Parlama keskinliği"
+    "texMirror": {
+     "label": "Ayna"
     },
     "texMode": {
      "label": "Doku",
@@ -7884,46 +8195,14 @@
       "Uzat"
      ]
     },
+    "texOffset": {
+     "label": "Doku ofseti"
+    },
     "texRepeatX": {
      "label": "X tekrarı"
     },
     "texRepeatY": {
      "label": "Y tekrarı"
-    },
-    "texMirror": {
-     "label": "Ayna"
-    },
-    "texAngle": {
-     "label": "Doku açısı"
-    },
-    "texOffset": {
-     "label": "Doku ofseti"
-    },
-    "texCrop": {
-     "label": "Doku kırpma"
-    },
-    "texAnchor": {
-     "label": "Doku çapası",
-     "options": [
-      "Merkez",
-      "Köşe"
-     ]
-    },
-    "alight": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
-    },
-    "alZ": {
-     "label": "Konum Z"
-    },
-    "alLight": {
-     "label": "Yön"
-    },
-    "alElev": {
-     "label": "Yükseklik"
     }
    }
   },
@@ -7970,15 +8249,15 @@
     "center": {
      "label": "Merkez"
     },
-    "sweep": {
-     "label": "Açı"
-    },
     "style": {
      "label": "Stil",
      "options": [
       "Klasik",
       "Standart"
      ]
+    },
+    "sweep": {
+     "label": "Açı"
     }
    }
   },
@@ -8083,18 +8362,18 @@
     "feather": {
      "label": "Kenar yumuşatma"
     },
-    "sat": {
-     "label": "Doygunluk"
-    },
-    "threshold": {
-     "label": "Eşik"
-    },
     "grey": {
      "label": "Gri",
      "options": [
       "HD",
       "SD"
      ]
+    },
+    "sat": {
+     "label": "Doygunluk"
+    },
+    "threshold": {
+     "label": "Eşik"
     }
    }
   },
@@ -8111,6 +8390,21 @@
       "Sıkıştır/Şişir",
       "Eski sürüm",
       "Kum saati"
+     ]
+    }
+   }
+  },
+  "stabilizer": {
+   "description": "Titreyen bir video katmanını sabitler. Düşük, Orta veya Yüksek seçin; klibin kamera hareketi bir kez ölçülüp projeyle birlikte saklanır, sonra görüntü sarsıntının tersine kaydırılır ve döndürülür, kenarları gizleyecek kadar yakınlaştırılır. Yüksek seviyeler görüntüyü daha sabit tutar.",
+   "name": "Sabitleyici",
+   "params": {
+    "stabilization": {
+     "label": "Sabitleme",
+     "options": [
+      "Kapalı",
+      "Düşük",
+      "Orta",
+      "Yüksek"
      ]
     }
    }
@@ -8145,6 +8439,13 @@
     "color": {
      "label": "Renk"
     },
+    "edgeStyle": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
     "points": {
      "label": "Nokta sayısı"
     },
@@ -8156,13 +8457,6 @@
     },
     "shine": {
      "label": "Parlama"
-    },
-    "edgeStyle": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
     }
    }
   },
@@ -8188,6 +8482,71 @@
    "description": "Katmanı, uçları önde ve arkada bir sırta doğru yükselen bir yıldızın üzerine yerleştirir; ışık ve derinlikle.",
    "name": "Yıldız çokyüzlü",
    "params": {
+    "alAmbient": {
+     "label": "Ortam"
+    },
+    "alColor": {
+     "label": "Renk"
+    },
+    "alCrop": {
+     "label": "Kırp"
+    },
+    "alMirror": {
+     "label": "Ayna"
+    },
+    "alPos": {
+     "label": "Konum"
+    },
+    "alRepeatX": {
+     "label": "X tekrarı"
+    },
+    "alRepeatY": {
+     "label": "Y tekrarı"
+    },
+    "alScale": {
+     "label": "Ölçek"
+    },
+    "alShine": {
+     "label": "Parlama"
+    },
+    "alTexAngle": {
+     "label": "Doku açısı"
+    },
+    "alZ": {
+     "label": "Konum Z"
+    },
+    "ambient": {
+     "label": "Ortam"
+    },
+    "glossiness": {
+     "label": "Parlama keskinliği"
+    },
+    "intensity": {
+     "label": "Işık yoğunluğu"
+    },
+    "light": {
+     "label": "Işık açısı"
+    },
+    "lightColor": {
+     "label": "Işık rengi"
+    },
+    "lightDepth": {
+     "label": "Yükseklik"
+    },
+    "lightDir": {
+     "label": "Yön"
+    },
+    "lightHeight": {
+     "label": "Işık yüksekliği"
+    },
+    "lighting": {
+     "label": "Aydınlatma",
+     "options": [
+      "Klasik",
+      "Yumuşak",
+      "Doğrudan"
+     ]
+    },
     "orientA": {
      "label": "Yön α"
     },
@@ -8196,6 +8555,21 @@
     },
     "orientG": {
      "label": "Yön γ"
+    },
+    "perspective": {
+     "label": "Perspektif"
+    },
+    "pointLength": {
+     "label": "Uç Uzunluğu"
+    },
+    "points": {
+     "label": "Nokta sayısı"
+    },
+    "position": {
+     "label": "Konum"
+    },
+    "radius": {
+     "label": "Yarıçap"
     },
     "rotX": {
      "label": "X döndürme"
@@ -8206,106 +8580,49 @@
     "rotZ": {
      "label": "Z döndürme"
     },
-    "starSize": {
-     "label": "Boyut"
-    },
-    "starDepth": {
-     "label": "Derinlik"
-    },
-    "pointLength": {
-     "label": "Uç Uzunluğu"
-    },
-    "smoothing": {
-     "label": "Yumuşatma"
-    },
-    "points": {
-     "label": "Nokta sayısı"
-    },
-    "alPos": {
-     "label": "Konum"
-    },
-    "alZ": {
-     "label": "Konum Z"
-    },
-    "alScale": {
-     "label": "Ölçek"
-    },
-    "intensity": {
-     "label": "Işık yoğunluğu"
-    },
-    "alShine": {
-     "label": "Parlama"
-    },
-    "spec": {
-     "label": "Yansıma"
-    },
-    "alAmbient": {
-     "label": "Ortam"
-    },
-    "alColor": {
-     "label": "Renk"
-    },
-    "lightDir": {
-     "label": "Yön"
-    },
-    "lightDepth": {
-     "label": "Yükseklik"
-    },
-    "alMirror": {
-     "label": "Ayna"
-    },
-    "alRepeatX": {
-     "label": "X tekrarı"
-    },
-    "alRepeatY": {
-     "label": "Y tekrarı"
-    },
-    "alTexAngle": {
-     "label": "Doku açısı"
-    },
-    "alCrop": {
-     "label": "Kırp"
-    },
-    "radius": {
-     "label": "Yarıçap"
-    },
-    "position": {
-     "label": "Konum"
-    },
     "scale": {
      "label": "Ölçek"
-    },
-    "perspective": {
-     "label": "Perspektif"
     },
     "shading": {
      "label": "Gölgeleme"
     },
-    "light": {
-     "label": "Işık açısı"
-    },
     "shine": {
      "label": "Parlama"
     },
-    "lighting": {
-     "label": "Aydınlatma",
+    "smoothing": {
+     "label": "Yumuşatma"
+    },
+    "spec": {
+     "label": "Yansıma"
+    },
+    "starDepth": {
+     "label": "Derinlik"
+    },
+    "starSize": {
+     "label": "Boyut"
+    },
+    "style": {
+     "label": "Stil",
      "options": [
       "Klasik",
-      "Yumuşak",
-      "Doğrudan"
+      "Standart"
      ]
     },
-    "ambient": {
-     "label": "Ortam"
+    "texAnchor": {
+     "label": "Doku çapası",
+     "options": [
+      "Merkez",
+      "Köşe"
+     ]
     },
-    "lightHeight": {
-     "label": "Işık yüksekliği"
+    "texAngle": {
+     "label": "Doku açısı"
     },
-    "lightColor": {
-     "label": "Işık rengi"
+    "texCrop": {
+     "label": "Doku kırpma"
     },
-    "glossiness": {
-     "label": "Parlama keskinliği"
+    "texMirror": {
+     "label": "Ayna"
     },
     "texMode": {
      "label": "Doku",
@@ -8315,37 +8632,14 @@
       "Uzat"
      ]
     },
+    "texOffset": {
+     "label": "Doku ofseti"
+    },
     "texRepeatX": {
      "label": "X tekrarı"
     },
     "texRepeatY": {
      "label": "Y tekrarı"
-    },
-    "texMirror": {
-     "label": "Ayna"
-    },
-    "texAngle": {
-     "label": "Doku açısı"
-    },
-    "texOffset": {
-     "label": "Doku ofseti"
-    },
-    "texCrop": {
-     "label": "Doku kırpma"
-    },
-    "texAnchor": {
-     "label": "Doku çapası",
-     "options": [
-      "Merkez",
-      "Köşe"
-     ]
-    },
-    "style": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
     }
    }
   },
@@ -8353,14 +8647,50 @@
    "description": "Katmanı yıldız şeklinde keser ve ona derinlik kazandırır.",
    "name": "Yıldız prizma",
    "params": {
+    "alElev": {
+     "label": "Yükseklik"
+    },
+    "alLight": {
+     "label": "Yön"
+    },
+    "alZ": {
+     "label": "Konum Z"
+    },
+    "alight": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
+    "ambient": {
+     "label": "Ortam"
+    },
     "depth": {
      "label": "Derinlik"
+    },
+    "glossiness": {
+     "label": "Parlama keskinliği"
     },
     "inner": {
      "label": "İç yarıçap"
     },
     "light": {
      "label": "Işık açısı"
+    },
+    "lightColor": {
+     "label": "Işık rengi"
+    },
+    "lightHeight": {
+     "label": "Işık yüksekliği"
+    },
+    "lighting": {
+     "label": "Aydınlatma",
+     "options": [
+      "Klasik",
+      "Yumuşak",
+      "Doğrudan"
+     ]
     },
     "perspective": {
      "label": "Perspektif"
@@ -8402,25 +8732,28 @@
       "Sivri"
      ]
     },
-    "lighting": {
-     "label": "Aydınlatma",
+    "style": {
+     "label": "Stil",
      "options": [
       "Klasik",
-      "Yumuşak",
-      "Doğrudan"
+      "Standart"
      ]
     },
-    "ambient": {
-     "label": "Ortam"
+    "texAnchor": {
+     "label": "Doku çapası",
+     "options": [
+      "Merkez",
+      "Köşe"
+     ]
     },
-    "lightHeight": {
-     "label": "Işık yüksekliği"
+    "texAngle": {
+     "label": "Doku açısı"
     },
-    "lightColor": {
-     "label": "Işık rengi"
+    "texCrop": {
+     "label": "Doku kırpma"
     },
-    "glossiness": {
-     "label": "Parlama keskinliği"
+    "texMirror": {
+     "label": "Ayna"
     },
     "texMode": {
      "label": "Doku",
@@ -8430,53 +8763,14 @@
       "Uzat"
      ]
     },
+    "texOffset": {
+     "label": "Doku ofseti"
+    },
     "texRepeatX": {
      "label": "X tekrarı"
     },
     "texRepeatY": {
      "label": "Y tekrarı"
-    },
-    "texMirror": {
-     "label": "Ayna"
-    },
-    "texAngle": {
-     "label": "Doku açısı"
-    },
-    "texOffset": {
-     "label": "Doku ofseti"
-    },
-    "texCrop": {
-     "label": "Doku kırpma"
-    },
-    "texAnchor": {
-     "label": "Doku çapası",
-     "options": [
-      "Merkez",
-      "Köşe"
-     ]
-    },
-    "style": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
-    },
-    "alight": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
-    },
-    "alZ": {
-     "label": "Konum Z"
-    },
-    "alLight": {
-     "label": "Yön"
-    },
-    "alElev": {
-     "label": "Yükseklik"
     }
    }
   },
@@ -8520,17 +8814,17 @@
     "cutAngle": {
      "label": "Açı"
     },
-    "shift": {
-     "label": "Ofset"
-    },
     "relative": {
      "label": "Katman Boyutuna Göre Ölç"
     },
-    "spread": {
-     "label": "Yayılım"
+    "shift": {
+     "label": "Ofset"
     },
     "span": {
      "label": "Esnetme"
+    },
+    "spread": {
+     "label": "Yayılım"
     },
     "style": {
      "label": "Stil",
@@ -8647,18 +8941,18 @@
     "phase": {
      "label": "Faz"
     },
-    "wave": {
-     "label": "Dalga",
-     "options": [
-      "Sinüs",
-      "Üçgen"
-     ]
-    },
     "style": {
      "label": "Stil",
      "options": [
       "Klasik",
       "Standart"
+     ]
+    },
+    "wave": {
+     "label": "Dalga",
+     "options": [
+      "Sinüs",
+      "Üçgen"
      ]
     }
    }
@@ -8824,19 +9118,19 @@
     "start": {
      "label": "Başlangıç"
     },
+    "style": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
     "unit": {
      "label": "Şuna göre",
      "options": [
       "Karakter",
       "Sözcük",
       "Satır"
-     ]
-    },
-    "style": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
      ]
     }
    },
@@ -8986,11 +9280,25 @@
    "description": "Bir aralıktaki harfleri, kelimeleri veya satırları taşır, ölçekler, döndürür, soldurur ve renklendirir. Çapa, ölçekleme ve döndürmenin her bileşeni mi yoksa katman merkezini mi kullanacağını belirler. Değişikliğin metin boyunca ilerlemesi için aralığı Faz ile kaydırın.",
    "name": "Metin Dönüştürme",
    "params": {
+    "alpha": {
+     "label": "Opaklık"
+    },
     "anchorTo": {
      "label": "Çapa",
      "options": [
       "Katman",
       "Bileşen"
+     ]
+    },
+    "curve": {
+     "label": "Şekil",
+     "options": [
+      "Kare",
+      "Pürüzsüz",
+      "Üçgen",
+      "Yükselen",
+      "Alçalan",
+      "Yuvarlak"
      ]
     },
     "easeIn": {
@@ -9004,9 +9312,6 @@
     },
     "offset": {
      "label": "Faz"
-    },
-    "alpha": {
-     "label": "Opaklık"
     },
     "overlap": {
      "label": "Örtüşme"
@@ -9026,17 +9331,6 @@
     "seed": {
      "label": "Tohum"
     },
-    "curve": {
-     "label": "Şekil",
-     "options": [
-      "Kare",
-      "Pürüzsüz",
-      "Üçgen",
-      "Yükselen",
-      "Alçalan",
-      "Yuvarlak"
-     ]
-    },
     "smoothness": {
      "label": "Yumuşaklık"
     },
@@ -9045,6 +9339,13 @@
     },
     "stretch": {
      "label": "Uzat"
+    },
+    "style": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
     },
     "tint": {
      "label": "Renk tonu"
@@ -9062,13 +9363,6 @@
      "label": "Aralık",
      "options": [
       "Eski",
-      "Standart"
-     ]
-    },
-    "style": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
       "Standart"
      ]
     }
@@ -9099,14 +9393,14 @@
       "Renk yakma"
      ]
     },
+    "feather": {
+     "label": "Yumuşatma"
+    },
     "invert": {
      "label": "Ters çevir"
     },
     "level": {
      "label": "Eşik"
-    },
-    "feather": {
-     "label": "Yumuşatma"
     }
    }
   },
@@ -9134,6 +9428,13 @@
     },
     "count": {
      "label": "Adet"
+    },
+    "edgeStyle": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
     },
     "edges": {
      "label": "Kenarlar",
@@ -9166,13 +9467,6 @@
       "Klasik",
       "Standart"
      ]
-    },
-    "edgeStyle": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
     }
    }
   },
@@ -9189,6 +9483,9 @@
     "offset": {
      "label": "Ofset"
     },
+    "sampleInset": {
+     "label": "Örnekleme Girintisi"
+    },
     "sizing": {
      "label": "Boyutlandırma",
      "options": [
@@ -9202,9 +9499,6 @@
     },
     "zoom": {
      "label": "Kırp"
-    },
-    "sampleInset": {
-     "label": "Örnekleme Girintisi"
     }
    }
   },
@@ -9217,6 +9511,13 @@
     },
     "count": {
      "label": "Adet"
+    },
+    "edgeStyle": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
     },
     "edges": {
      "label": "Kenarlar",
@@ -9241,13 +9542,6 @@
      "label": "Uzatma"
     },
     "style": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
-    },
-    "edgeStyle": {
      "label": "Stil",
      "options": [
       "Klasik",
@@ -9325,8 +9619,44 @@
    "description": "Katmanı bir halkanın etrafına sarar.",
    "name": "Halka",
    "params": {
+    "alElev": {
+     "label": "Yükseklik"
+    },
+    "alLight": {
+     "label": "Yön"
+    },
+    "alZ": {
+     "label": "Konum Z"
+    },
+    "alight": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
+    "ambient": {
+     "label": "Ortam"
+    },
+    "glossiness": {
+     "label": "Parlama keskinliği"
+    },
     "light": {
      "label": "Işık Açısı"
+    },
+    "lightColor": {
+     "label": "Işık rengi"
+    },
+    "lightHeight": {
+     "label": "Işık yüksekliği"
+    },
+    "lighting": {
+     "label": "Aydınlatma",
+     "options": [
+      "Klasik",
+      "Yumuşak",
+      "Doğrudan"
+     ]
     },
     "perspective": {
      "label": "Perspektif"
@@ -9355,28 +9685,21 @@
     "shine": {
      "label": "Parıltı"
     },
-    "thickness": {
-     "label": "Kalınlık"
-    },
-    "lighting": {
-     "label": "Aydınlatma",
+    "texAnchor": {
+     "label": "Doku çapası",
      "options": [
-      "Klasik",
-      "Yumuşak",
-      "Doğrudan"
+      "Merkez",
+      "Köşe"
      ]
     },
-    "ambient": {
-     "label": "Ortam"
+    "texAngle": {
+     "label": "Doku açısı"
     },
-    "lightHeight": {
-     "label": "Işık yüksekliği"
+    "texCrop": {
+     "label": "Doku kırpma"
     },
-    "lightColor": {
-     "label": "Işık rengi"
-    },
-    "glossiness": {
-     "label": "Parlama keskinliği"
+    "texMirror": {
+     "label": "Ayna"
     },
     "texMode": {
      "label": "Doku",
@@ -9386,46 +9709,17 @@
       "Uzat"
      ]
     },
+    "texOffset": {
+     "label": "Doku ofseti"
+    },
     "texRepeatX": {
      "label": "X tekrarı"
     },
     "texRepeatY": {
      "label": "Y tekrarı"
     },
-    "texMirror": {
-     "label": "Ayna"
-    },
-    "texAngle": {
-     "label": "Doku açısı"
-    },
-    "texOffset": {
-     "label": "Doku ofseti"
-    },
-    "texCrop": {
-     "label": "Doku kırpma"
-    },
-    "texAnchor": {
-     "label": "Doku çapası",
-     "options": [
-      "Merkez",
-      "Köşe"
-     ]
-    },
-    "alight": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
-    },
-    "alZ": {
-     "label": "Konum Z"
-    },
-    "alLight": {
-     "label": "Yön"
-    },
-    "alElev": {
-     "label": "Yükseklik"
+    "thickness": {
+     "label": "Kalınlık"
     }
    }
   },
@@ -9433,6 +9727,9 @@
    "description": "Katmanı sonsuz bir tünel boyunca dizer ve içinden geçer. Faz, dokuyu tünelin uzunluğu boyunca kaydırır.",
    "name": "Tünel",
    "params": {
+    "depth": {
+     "label": "Derinlik"
+    },
     "fog": {
      "label": "Sis"
     },
@@ -9463,9 +9760,6 @@
     "speed": {
      "label": "Hız"
     },
-    "twist": {
-     "label": "Büküm"
-    },
     "style": {
      "label": "Stil",
      "options": [
@@ -9473,15 +9767,15 @@
       "Standart"
      ]
     },
+    "twist": {
+     "label": "Büküm"
+    },
     "wrapStyle": {
      "label": "Stil",
      "options": [
       "Klasik",
       "Standart"
      ]
-    },
-    "depth": {
-     "label": "Derinlik"
     }
    }
   },
@@ -9578,6 +9872,9 @@
     "evolution": {
      "label": "Evrim"
     },
+    "legacy": {
+     "label": "Eski Koordinatlar"
+    },
     "octaves": {
      "label": "Oktav"
     },
@@ -9590,8 +9887,14 @@
     "scale": {
      "label": "Ölçek"
     },
+    "screenSpace": {
+     "label": "Ekran alanı"
+    },
     "seed": {
      "label": "Tohum"
+    },
+    "singleAxis": {
+     "label": "Tek eksen"
     },
     "strength": {
      "label": "Güç"
@@ -9599,18 +9902,12 @@
     "stretch": {
      "label": "Esnetme"
     },
-    "screenSpace": {
-     "label": "Ekran alanı"
-    },
     "style": {
      "label": "Stil",
      "options": [
       "Klasik",
       "Standart"
      ]
-    },
-    "singleAxis": {
-     "label": "Tek eksen"
     }
    }
   },
@@ -9621,11 +9918,15 @@
     "center": {
      "label": "Merkez"
     },
+    "edgeStyle": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
     "radius": {
      "label": "Yarıçap"
-    },
-    "strength": {
-     "label": "Güç"
     },
     "reach": {
      "label": "Ölçü",
@@ -9634,12 +9935,8 @@
       "Ekran"
      ]
     },
-    "edgeStyle": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
+    "strength": {
+     "label": "Güç"
     }
    }
   },
@@ -9653,12 +9950,6 @@
     "blurRadius": {
      "label": "Güç"
     },
-    "showMask": {
-     "label": "Maskeyi göster"
-    },
-    "threshold": {
-     "label": "Eşik"
-    },
     "maskColor": {
      "label": "Maske rengi",
      "options": [
@@ -9666,12 +9957,18 @@
       "Kırmızı"
      ]
     },
+    "showMask": {
+     "label": "Maskeyi göster"
+    },
     "style": {
      "label": "Stil",
      "options": [
       "Klasik",
       "Standart"
      ]
+    },
+    "threshold": {
+     "label": "Eşik"
     }
    }
   },
@@ -9759,17 +10056,27 @@
    "description": "360° panoramik katmanı, döndürüp yakınlaştırabileceğiniz sanal bir kamera aracılığıyla gösterir.",
    "name": "360º görüntüleyici",
    "params": {
+    "alight": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
+    },
+    "eyeDistance": {
+     "label": "Mesafe"
+    },
     "fov": {
      "label": "Görüş alanı"
     },
+    "frame": {
+     "label": "Çerçeve oranı"
+    },
+    "mirror": {
+     "label": "Ayna"
+    },
     "pitch": {
      "label": "Eğim"
-    },
-    "roll": {
-     "label": "Yatış"
-    },
-    "yaw": {
-     "label": "Sapma"
     },
     "projection": {
      "label": "Çıktı",
@@ -9778,11 +10085,14 @@
       "Panorama"
      ]
     },
-    "eyeDistance": {
-     "label": "Mesafe"
+    "roll": {
+     "label": "Yatış"
     },
-    "frame": {
-     "label": "Çerçeve oranı"
+    "scale": {
+     "label": "Ölçek"
+    },
+    "yaw": {
+     "label": "Sapma"
     }
    }
   },
@@ -9824,6 +10134,9 @@
    "description": "Katmanın opak kısımlarını rastgele yerleştirilmiş noktaların etrafındaki hücre deseniyle doldurur.",
    "name": "Voronoi hücreleri",
    "params": {
+    "cellScale": {
+     "label": "Ölçek"
+    },
     "color1": {
      "label": "Renk 1"
     },
@@ -9839,9 +10152,6 @@
     "phase": {
      "label": "Faz"
     },
-    "cellScale": {
-     "label": "Ölçek"
-    },
     "seed": {
      "label": "Tohum"
     }
@@ -9851,17 +10161,11 @@
    "description": "Katmanı Merkez etrafında bir girdapla bulanıklaştırır; ortada en güçlüdür ve Yarıçap'ta (ekranın bir payı) kaybolur. Renk Sapması, kırmızı, yeşil ve mavi kanalları Merkez Kanal etrafında birbirinden ayırır.",
    "name": "Girdap Bulanıklığı",
    "params": {
-    "center": {
-     "label": "Merkez"
-    },
-    "strength": {
-     "label": "Güç"
-    },
-    "radius": {
-     "label": "Yarıçap"
-    },
     "aberration": {
      "label": "Renk Sapması"
+    },
+    "center": {
+     "label": "Merkez"
     },
     "centerChannel": {
      "label": "Merkez Kanal",
@@ -9870,6 +10174,45 @@
       "Yeşil",
       "Mavi"
      ]
+    },
+    "radius": {
+     "label": "Yarıçap"
+    },
+    "strength": {
+     "label": "Güç"
+    }
+   }
+  },
+  "warmglow": {
+   "description": "Katmanı bulanıklaştırır ve her renkte bulanıklık ile görüntüden koyu olanı korur, böylece gölgeler parlak bölgelere yumuşakça yayılır. Maske efekti bir dikdörtgenle, elipsle veya çokgenle sınırlar.",
+   "name": "Sıcak Parıltı",
+   "params": {
+    "blur": {
+     "label": "Seviye"
+    },
+    "feather": {
+     "label": "Kenar yumuşatma"
+    },
+    "mask": {
+     "label": "Maske",
+     "options": [
+      "Yok",
+      "Dikdörtgen",
+      "Elips",
+      "Çokgen"
+     ]
+    },
+    "maskCenter": {
+     "label": "Maske Konumu"
+    },
+    "maskHeight": {
+     "label": "Maske Yüksekliği"
+    },
+    "maskWidth": {
+     "label": "Maske Genişliği"
+    },
+    "sides": {
+     "label": "Kenarlar"
     }
    }
   },
@@ -9877,17 +10220,8 @@
    "description": "Katmanı yumuşak fraktal gürültü boyunca sürükleyip bulaştırır; böylece her nokta farklı uzunlukta ve yönde bir iz bırakır. Yön izlerin hangi yöne gideceğini seçer, Tek eksen onları yalnızca o yönde tutar ve Sapma tüm izleri aynı yöne iter.",
    "name": "Büküm Bulanıklığı",
    "params": {
-    "parallax": {
-     "label": "Paralaks"
-    },
-    "offset": {
-     "label": "Ofset"
-    },
-    "strength": {
-     "label": "Güç"
-    },
-    "evolution": {
-     "label": "Evrim"
+    "bias": {
+     "label": "Sapma"
     },
     "direction": {
      "label": "Yön",
@@ -9900,11 +10234,23 @@
       "Büküm"
      ]
     },
+    "evolution": {
+     "label": "Evrim"
+    },
+    "octaves": {
+     "label": "Oktav"
+    },
+    "offset": {
+     "label": "Ofset"
+    },
+    "parallax": {
+     "label": "Paralaks"
+    },
     "scale": {
      "label": "Ölçek"
     },
-    "stretch": {
-     "label": "Esnetme"
+    "screenSpace": {
+     "label": "Ekran alanı"
     },
     "seed": {
      "label": "Tohum"
@@ -9912,14 +10258,11 @@
     "singleAxis": {
      "label": "Tek eksen"
     },
-    "screenSpace": {
-     "label": "Ekran alanı"
+    "strength": {
+     "label": "Güç"
     },
-    "octaves": {
-     "label": "Oktav"
-    },
-    "bias": {
-     "label": "Sapma"
+    "stretch": {
+     "label": "Esnetme"
     }
    }
   },
@@ -9930,29 +10273,30 @@
     "angle": {
      "label": "Açı"
     },
-    "magnitude": {
-     "label": "Büyüklük"
+    "axes": {
+     "label": "Stil",
+     "options": [
+      "Klasik",
+      "Standart"
+     ]
     },
-    "phase": {
-     "label": "Faz"
-    },
-    "spacing": {
-     "label": "Aralık"
-    },
-    "speed": {
-     "label": "Hız"
-    },
-    "warp": {
-     "label": "Büküm açısı"
-    },
-    "screenSpace": {
-     "label": "Ekran alanı"
+    "crossMagnitude": {
+     "label": "Çapraz büyüklük"
     },
     "crossSpacing": {
      "label": "Çapraz aralık"
     },
-    "crossMagnitude": {
-     "label": "Çapraz büyüklük"
+    "damping": {
+     "label": "Sönümleme"
+    },
+    "dampingOrigin": {
+     "label": "Sönümleme çapası"
+    },
+    "dampingSpace": {
+     "label": "Sönümleme aralığı"
+    },
+    "magnitude": {
+     "label": "Büyüklük"
     },
     "origin": {
      "label": "Başlangıç",
@@ -9961,14 +10305,17 @@
       "Ekranın sol altı"
      ]
     },
-    "damping": {
-     "label": "Sönümleme"
+    "phase": {
+     "label": "Faz"
     },
-    "dampingSpace": {
-     "label": "Sönümleme aralığı"
+    "screenSpace": {
+     "label": "Ekran alanı"
     },
-    "dampingOrigin": {
-     "label": "Sönümleme çapası"
+    "spacing": {
+     "label": "Aralık"
+    },
+    "speed": {
+     "label": "Hız"
     },
     "style": {
      "label": "Stil",
@@ -9977,12 +10324,8 @@
       "Standart"
      ]
     },
-    "axes": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Standart"
-     ]
+    "warp": {
+     "label": "Büküm açısı"
     }
    }
   },
@@ -10027,6 +10370,15 @@
       "Kapalı"
      ]
     },
+    "alight": {
+     "label": "Yerleşim",
+     "options": [
+      "Klasik",
+      "Standart",
+      "Standart",
+      "Standart"
+     ]
+    },
     "alpha": {
      "label": "Alfa"
     },
@@ -10065,214 +10417,6 @@
     },
     "zoom": {
      "label": "Güç"
-    },
-    "alight": {
-     "label": "Yerleşim",
-     "options": [
-      "Klasik",
-      "Standart",
-      "Standart",
-      "Standart"
-     ]
-    }
-   }
-  },
-  "ring": {
-   "description": "Katmanı düz yüzlü bir yüzüğün çevresine sarar; kısa bir boru gibi, ışık ve derinlikle.",
-   "name": "Yüzük",
-   "params": {
-    "orientA": {
-     "label": "Yön α"
-    },
-    "orientB": {
-     "label": "Yön β"
-    },
-    "orientG": {
-     "label": "Yön γ"
-    },
-    "rotX": {
-     "label": "X Dönüşü"
-    },
-    "rotY": {
-     "label": "Y Dönüşü"
-    },
-    "rotZ": {
-     "label": "Z Dönüşü"
-    },
-    "radius": {
-     "label": "Yarıçap"
-    },
-    "thickness": {
-     "label": "Genişlik"
-    },
-    "height": {
-     "label": "Uzunluk"
-    },
-    "smoothing": {
-     "label": "Yumuşatma"
-    },
-    "position": {
-     "label": "Konum"
-    },
-    "alZ": {
-     "label": "Konum Z"
-    },
-    "scale": {
-     "label": "Ölçek"
-    },
-    "intensity": {
-     "label": "Işık yoğunluğu"
-    },
-    "shine": {
-     "label": "Parlama"
-    },
-    "spec": {
-     "label": "Yansıma"
-    },
-    "ambient": {
-     "label": "Ortam"
-    },
-    "lightColor": {
-     "label": "Renk"
-    },
-    "lightDir": {
-     "label": "Yön"
-    },
-    "lightDepth": {
-     "label": "Yükseklik"
-    },
-    "texMirror": {
-     "label": "Ayna"
-    },
-    "texRepeatX": {
-     "label": "X tekrarı"
-    },
-    "texRepeatY": {
-     "label": "Y tekrarı"
-    },
-    "texAngle": {
-     "label": "Doku açısı"
-    },
-    "texCrop": {
-     "label": "Kırp"
-    }
-   }
-  },
-  "warmglow": {
-   "description": "Katmanı bulanıklaştırır ve her renkte bulanıklık ile görüntüden koyu olanı korur, böylece gölgeler parlak bölgelere yumuşakça yayılır. Maske efekti bir dikdörtgenle, elipsle veya çokgenle sınırlar.",
-   "name": "Sıcak Parıltı",
-   "params": {
-    "blur": {
-     "label": "Seviye"
-    },
-    "mask": {
-     "label": "Maske",
-     "options": [
-      "Yok",
-      "Dikdörtgen",
-      "Elips",
-      "Çokgen"
-     ]
-    },
-    "maskCenter": {
-     "label": "Maske Konumu"
-    },
-    "maskWidth": {
-     "label": "Maske Genişliği"
-    },
-    "maskHeight": {
-     "label": "Maske Yüksekliği"
-    },
-    "sides": {
-     "label": "Kenarlar"
-    },
-    "feather": {
-     "label": "Kenar yumuşatma"
-    }
-   }
-  },
-  "brokenglass": {
-   "description": "Görüntüyü çarpma noktasından vurulmuş bir cam gibi kırar: çatlaklar oradan yayılır, sonra parçalar kopup savrulur, 3D dönerek düşer. Tam camdan uçuşan parçalara geçmek için İlerleme'yi 0'dan %100'e animasyonlayın. Kayıtlı projeler Klasik görünümü korur.",
-   "name": "Kırık Cam",
-   "params": {
-    "crackBright": {
-     "label": "Çatlak parlaklığı"
-    },
-    "crackWidth": {
-     "label": "Çatlak genişliği"
-    },
-    "cracks": {
-     "label": "Çatlak çizgileri"
-    },
-    "debris": {
-     "label": "Parçalar"
-    },
-    "edges": {
-     "label": "Kenar vurgusu"
-    },
-    "force": {
-     "label": "Kuvvet"
-    },
-    "gravity": {
-     "label": "Yerçekimi"
-    },
-    "impact": {
-     "label": "Çarpma noktası"
-    },
-    "pieces": {
-     "label": "Parçalar"
-    },
-    "progress": {
-     "label": "İlerleme"
-    },
-    "seed": {
-     "label": "Tohum"
-    },
-    "spin": {
-     "label": "Dönüş"
-    },
-    "style": {
-     "label": "Stil",
-     "options": [
-      "Klasik",
-      "Parçalanma"
-     ]
-    },
-    "tilt": {
-     "label": "3D eğim"
-    }
-   }
-  },
-  "stabilizer": {
-   "description": "Titreyen bir video katmanını sabitler. Düşük, Orta veya Yüksek seçin; klibin kamera hareketi bir kez ölçülüp projeyle birlikte saklanır, sonra görüntü sarsıntının tersine kaydırılır ve döndürülür, kenarları gizleyecek kadar yakınlaştırılır. Yüksek seviyeler görüntüyü daha sabit tutar.",
-   "name": "Sabitleyici",
-   "params": {
-    "stabilization": {
-     "label": "Sabitleme",
-     "options": [
-      "Kapalı",
-      "Düşük",
-      "Orta",
-      "Yüksek"
-     ]
-    }
-   }
-  },
-  "lightsweep": {
-   "name": "Light Sweep",
-   "description": "Sweeps a soft band of light across the layer.",
-   "params": {
-    "angle": {
-     "label": "Angle"
-    },
-    "width": {
-     "label": "Width"
-    },
-    "softness": {
-     "label": "Softness"
-    },
-    "intensity": {
-     "label": "Intensity"
     }
    }
   }

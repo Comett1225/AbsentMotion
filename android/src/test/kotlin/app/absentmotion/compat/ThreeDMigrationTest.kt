@@ -147,7 +147,7 @@ class ThreeDMigrationTest {
         val r = migrate("""<effect id="com.alightcreative.effects.360-reorient-sphere"><property name="rotate" type="vec3" value="10.000000,20.000000,30.000000" /></effect>""")
         assertEquals(listOf(30f, -20f, -10f), listOf("yaw", "pitch", "roll").map { r.floats(it)[0] })
         val v = migrate("""<effect id="com.alightcreative.effects.vrplayer"><property name="rotate" type="vec3" value="-10.000000,0.000000,5.000000" /></effect>""")
-        assertEquals(listOf(95f, 0f, 10f), listOf("yaw", "pitch", "roll").map { v.floats(it)[0] })
+        assertEquals(listOf(90f, -10f, -5f), listOf("yaw", "pitch", "roll").map { v.floats(it)[0] })
     }
 
     @Test fun animatedSphereTurnsTheSameWayAsAlight() {

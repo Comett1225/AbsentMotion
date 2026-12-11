@@ -19,9 +19,11 @@ import app.absentmotion.pc.engine.VideoSource
 import java.io.Closeable
 
 internal class DeskInterpolation(private val context: Context, private val smoothing: Smoothing, private val fps: Int, private var net: AiSmooth?) : Closeable {
+    private class CachedFrame(val pts: Long, val width: Int, val height: Int, val rgba: ByteArray, var argb: IntArray? = null)
     private val readers = HashMap<String, VideoSource>()
     private val stamps = HashMap<String, LongArray>()
     private val variableRates = HashMap<String, Boolean>()
+    private val frameCache = HashMap<String, MutableList<CachedFrame>>()
 
     suspend fun apply(scene: Scene, timeMs: Int, engine: NativeEngine) {
         if (fps <= 0) return
@@ -43,30 +45,40 @@ internal class DeskInterpolation(private val context: Context, private val smoot
             val reader = readers.getOrPut(fill.uri) { MediaEngine.current.videoSource(file, 8192, 16_000_000) }
             val variable = variableRates.getOrPut(fill.uri) { times.variableRate() }
             fun read(stamp: Long) = if (variable) reader.frameExact(stamp) else reader.frame((stamp + 999) / 1000)
+            val cache = frameCache.getOrPut(fill.uri) { ArrayList(3) }
+            fun cached(stamp: Long): CachedFrame {
+                cache.firstOrNull { it.pts == stamp }?.let { return it }
+                val decoded = checkNotNull(read(stamp))
+                val entry = CachedFrame(stamp, decoded.width, decoded.height, decoded.rgba.copyOf())
+                if (cache.size >= 3) cache.removeAt(0)
+                cache.add(entry)
+                return entry
+            }
+            fun argbOf(entry: CachedFrame): IntArray = entry.argb ?: IntArray(entry.width * entry.height) { i ->
+                val bytes = entry.rgba
+                ((bytes[4 * i + 3].toInt() and 255) shl 24) or ((bytes[4 * i].toInt() and 255) shl 16) or
+                    ((bytes[4 * i + 1].toInt() and 255) shl 8) or (bytes[4 * i + 2].toInt() and 255)
+            }.also { entry.argb = it }
             val a = frame.pair.a
             val b = frame.pair.b
             if (a == b) {
-                val one = checkNotNull(read(a))
+                val one = cached(a)
                 check(engine.setLayerFrame(fill.uri, layer.id, one.width, one.height, one.rgba))
                 continue
             }
             if (b > fill.outTime.toLong() * 1000L - 500 || b < a) continue
             val interpolate = frame.interpolating
             val t = frame.pair.t
-            val first = checkNotNull(read(a))
+            val first = cached(a)
             val width = first.width
             val height = first.height
-            val before = first.rgba.copyOf()
-            val second = checkNotNull(read(b))
+            val before = first.rgba
+            val second = cached(b)
             if (second.width != width || second.height != height) continue
-            val after = second.rgba.copyOf()
+            val after = second.rgba
             val blur = frame.blur
             if (interpolate && smoothing.method == FrameInterpolation.Ai && net != null && t > 0.001f && t < 0.999f) {
-                fun argb(bytes: ByteArray) = IntArray(width * height) { i ->
-                    ((bytes[4*i+3].toInt() and 255) shl 24) or ((bytes[4*i].toInt() and 255) shl 16) or
-                        ((bytes[4*i+1].toInt() and 255) shl 8) or (bytes[4*i+2].toInt() and 255)
-                }
-                val result = try { net?.between(argb(before), argb(after), width, height, t) }
+                val result = try { net?.between(argbOf(first), argbOf(second), width, height, t) }
                     catch (e: kotlinx.coroutines.CancellationException) { throw e }
                     catch (_: Exception) { net?.close(); net = null; null }
                     catch (_: OutOfMemoryError) { net?.close(); net = null; null }
@@ -89,7 +101,7 @@ internal class DeskInterpolation(private val context: Context, private val smoot
         }
     }
 
-    override fun close() { readers.values.forEach { it.close() }; net?.close() }
+    override fun close() { frameCache.clear(); readers.values.forEach { it.close() }; net?.close() }
 
     companion object {
         suspend fun open(context: Context, smoothing: Smoothing, fps: Int): DeskInterpolation {

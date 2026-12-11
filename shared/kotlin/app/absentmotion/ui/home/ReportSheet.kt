@@ -1,6 +1,7 @@
 package app.absentmotion.ui.home
 
 import androidx.compose.foundation.background
+import app.absentmotion.ui.AppDialog
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,7 +14,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -166,7 +166,7 @@ internal fun ReportDialog(summary: String, live: Boolean = true, onDismiss: () -
     LaunchedEffect(details) { clipboard.setText(AnnotatedString(details)) }
     if (adaptiveWindowIsWide()) {
         Dialog(onDismiss, sheetDialogProperties()) {
-            AdaptiveWindow(1000.dp, 400.dp) {
+            AdaptiveWindow(1000.dp, 400.dp, onDismiss = onDismiss) {
                 Column(Modifier.fillMaxSize().background(Am.Card).padding(24.dp)) {
                     Text(stringResource(R.string.report_title), color = Am.Navy, fontSize = 22.sp, fontWeight = FontWeight.Bold)
                     Row(Modifier.weight(1f).fillMaxWidth().padding(top = 24.dp), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
@@ -185,7 +185,7 @@ internal fun ReportDialog(summary: String, live: Boolean = true, onDismiss: () -
         }
         return
     }
-    AlertDialog(
+    AppDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.report_title), color = Am.Navy) },
         text = {

@@ -41,9 +41,11 @@ data class MediaFill(
 
 private fun XmlNode.usesMediaFill(): Boolean = this["fillType"].let { it == null || it == "media" }
 
+private val MarkNodes = setOf("media", "facepath", "stabpath")
+
 fun XmlNode.mediaUris(): Set<String> = buildSet {
     fun walk(n: XmlNode) {
-        if (n.name != "media" && n.name != "facepath") {
+        if (n.name !in MarkNodes) {
             if (n.usesMediaFill()) {
                 n["fillImage"]?.let { add(it) }
                 n["fillVideo"]?.let { add(it) }
@@ -65,7 +67,7 @@ fun XmlNode.storedMediaUris(): Set<String> = mediaUris() + buildSet {
 
 fun XmlNode.imageUris(): Set<String> = buildSet {
     fun walk(n: XmlNode) {
-        if (n.name != "media" && n.name != "facepath") {
+        if (n.name !in MarkNodes) {
             if (n.usesMediaFill()) n["fillImage"]?.let { add(it) }
             n.children.forEach(::walk)
         }
@@ -97,7 +99,7 @@ internal fun XmlNode.walkForEngine(): EngineSceneWalk {
     val images = LinkedHashSet<String>()
     val models = LinkedHashSet<String>()
     fun walk(n: XmlNode) {
-        if (n.name == "media" || n.name == "facepath") return
+        if (n.name in MarkNodes) return
         if (n.name == "text") fonts += (n["font"] ?: "")
         if (n.name == "model") n.modelKey()?.let { models += it }
         if (n.usesMediaFill()) n["fillImage"]?.let { images += it }
@@ -108,7 +110,7 @@ internal fun XmlNode.walkForEngine(): EngineSceneWalk {
 }
 
 fun XmlNode.mapMediaUris(change: (String) -> String): XmlNode {
-    val keys = when (name) { "media", "facepath" -> listOf("uri"); "ai" -> listOf("original", "result"); else -> listOf("fillImage", "fillVideo", "src") }
+    val keys = when (name) { in MarkNodes -> listOf("uri"); "ai" -> listOf("original", "result"); else -> listOf("fillImage", "fillVideo", "src") }
     val self = keys.fold(this) { node, key -> node[key]?.let { node.with(key, change(it)) } ?: node }
     return self.copy(children = children.map { it.mapMediaUris(change) })
 }
@@ -117,7 +119,7 @@ fun Scene.mediaName(uri: String): String = (media(uri)?.filename?.takeIf { it.is
     ?: (runCatching { java.net.URI(uri).path }.getOrNull() ?: uri).substringAfterLast('/').takeIf { it.isNotEmpty() } ?: "media").substringAfterLast('/')
 
 private fun XmlNode.withoutMarksOf(uri: String): XmlNode =
-    copy(children = children.filterNot { it.name == "ai" && it["result"] == uri || it.name == "facepath" && it["uri"] == uri }.map { it.withoutMarksOf(uri) })
+    copy(children = children.filterNot { it.name == "ai" && it["result"] == uri || (it.name == "facepath" || it.name == "stabpath") && it["uri"] == uri }.map { it.withoutMarksOf(uri) })
 
 fun Scene.replaceMedia(old: String, with: MediaDeclaration, dropMarks: Boolean = false): Scene =
     Scene(node.copy(children = node.children.filterNot { it.name == "media" && it["uri"] == old })

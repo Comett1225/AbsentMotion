@@ -8,6 +8,7 @@ import app.absentmotion.audio.FxKind
 import app.absentmotion.audio.audioEffects
 import app.absentmotion.i18n.UiText
 import app.absentmotion.i18n.txt
+import app.absentmotion.model.LINK_EDITED
 import app.absentmotion.model.Layer
 import app.absentmotion.model.Scene
 import app.absentmotion.model.XmlNode
@@ -107,7 +108,7 @@ fun EditorState.goTo(spot: EditSpot): Boolean {
 
 private fun Scene.pathTo(id: Long): List<Long>? {
     if (layer(id) != null) return emptyList()
-    for (group in layers) if (group.isPlainGroup) group.nested?.pathTo(id)?.let { return listOf(group.id) + it }
+    for (group in layers) if (group.isEditableGroup) group.nested?.pathTo(id)?.let { return listOf(group.id) + it }
     return null
 }
 
@@ -134,7 +135,7 @@ private class SceneDiff {
         for (layer in new) {
             val was = byId[layer.id] ?: continue
             if (was.node == layer.node) continue
-            val inside = was.isPlainGroup && layer.isPlainGroup && was.node.withChild("scene", null) == layer.node.withChild("scene", null)
+            val inside = was.isEditableGroup && layer.isEditableGroup && was.node.withChild("scene", null).with(LINK_EDITED, null) == layer.node.withChild("scene", null).with(LINK_EDITED, null)
             if (!inside || !walk(was.nested!!, layer.nested!!, path + layer.id)) changed += Changed(path, was, layer)
         }
         val kept = old.map { it.id }.filter { it in newIds }

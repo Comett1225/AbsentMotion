@@ -10,7 +10,11 @@ import android.media.MediaCodec
 import android.media.MediaCodecInfo
 import android.media.MediaCodecList
 import android.media.MediaFormat
+import android.app.ActivityManager
+import android.app.ApplicationExitInfo
+import android.content.Context
 import android.os.Build
+import android.os.Process
 import android.util.Log
 import android.view.Surface
 import app.absentmotion.R
@@ -52,6 +56,28 @@ object ExportDebug {
     @Volatile var failPlayers = 0
 }
 
+private object SwapchainExports {
+    private const val OPEN = "open"
+    private val build = "${Build.FINGERPRINT}|${app.absentmotion.BuildConfig.VERSION_CODE}"
+
+    private fun prefs(context: Context) = context.getSharedPreferences("export_check", Context.MODE_PRIVATE)
+
+    fun crashed(context: Context?): Boolean {
+        context ?: return false
+        val record = prefs(context).getString(OPEN, null)?.split(':', limit = 2) ?: return false
+        val pid = record[0].toIntOrNull() ?: return false
+        if (record.getOrNull(1) != build || pid == Process.myPid()) return false
+        if (Build.VERSION.SDK_INT < 30) return true
+        val reason = runCatching { context.getSystemService(ActivityManager::class.java)?.getHistoricalProcessExitReasons(context.packageName, pid, 1)?.firstOrNull()?.reason }.getOrNull()
+        return reason == null || reason == ApplicationExitInfo.REASON_CRASH_NATIVE
+    }
+
+    fun open(context: Context?, running: Boolean) {
+        val prefs = context?.let(::prefs) ?: return
+        prefs.edit().apply { if (running) putString(OPEN, "${Process.myPid()}:$build") else remove(OPEN) }.commit()
+    }
+}
+
 object ExportAudio {
     const val SAMPLE_RATE = 44100
     const val CHANNELS = 2
@@ -71,12 +97,11 @@ internal suspend fun exportVideo(
     val (width, height) = exportSize(scene, s.shortSide, even = true)
     val frames = frameCount(scene, s.fps)
     EncoderTrouble.last = null
-    holdingVideo(engine::holdVideo, engine::releaseVideo) {
+    holdingVideo({ engine.holdVideo(active = true) }, { engine.releaseVideo(active = true) }) {
         encode(engine, scene, s, out, audio, width, height, frames, hotAtStart, pauseMs, note, looks, sample, checkStorage, progress)
     }
 }
 
-private const val LookSide = 32
 
 internal suspend fun <T> holdingVideo(hold: () -> Job?, release: () -> Job?, block: suspend () -> T): T {
     val held = hold()
@@ -130,15 +155,16 @@ private fun openVideoEncoder(
         val rated = runCatching { caps.videoCapabilities!!.getSupportedFrameRatesFor(w, h).upper }.getOrDefault(0.0)
         val key = "${info.name} ${w}x$h ${s.fps}"
         val high = mime == MediaFormat.MIMETYPE_VIDEO_AVC && key !in HighRefused && caps.profileLevels.any { it.profile == MediaCodecInfo.CodecProfileLevel.AVCProfileHigh }
+        val bitrates = caps.videoCapabilities?.bitrateRange ?: continue
+        val rate = encoderBitrate(bitrate ?: videoBitrate(width, height, s), bitrates.lower..bitrates.upper)
+        val mode = bitrateMode(bitrate == null && s.bitrate > 0) { caps.encoderCapabilities?.isBitrateModeSupported(it) == true }
         val codec = try { MediaCodec.createByCodecName(info.name) } catch (e: Exception) {
             last = e
             Log.w("AMExport", "cannot create ${info.name}", e)
             continue
         }
         var highFailed = false
-        val rate = encoderBitrate(bitrate ?: videoBitrate(width, height, s), caps.videoCapabilities!!.bitrateRange.let { it.lower..it.upper })
-        val mode = bitrateMode(bitrate == null && s.bitrate > 0) { caps.encoderCapabilities?.isBitrateModeSupported(it) == true }
-        for (bestEffort in if (hot || rated < 2.0 * s.fps) listOf(true, false) else listOf(false, true)) for (profile in if (high) listOf(true, false) else listOf(false)) for (picked in listOf(mode, null).distinct()) {
+        for (bestEffort in listOf(true, false)) for (profile in if (high) listOf(true, false) else listOf(false)) for (picked in listOf(mode, null).distinct()) {
             try {
                 codec.configure(encoderFormat(info, s, w, h, profile, bestEffort, hot, rate, picked), null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
                 Log.i("AMExport", "encoding with ${info.name}${if (profile) " (High)" else ""}${if (bestEffort) " at best effort" else ""} at $rate bps, mode ${picked ?: "default"}; rated for ${rated.toInt()} fps at ${w}x$h")
@@ -203,18 +229,25 @@ private suspend fun encode(
     val failure = AtomicReference<Throwable>()
     fun fail(t: Throwable) { failure.compareAndSet(null, t); stop.set(true) }
     val pcm = audio != null && s.audio.codec == AudioCodec.Pcm
-    val picture = if (ffampWritesMov(s, audio != null, PlatformFeatures.ffamp)) File.createTempFile("export", ".mp4") else null
-    picture?.takeIf { sample == null }?.let { scratch ->
-        val needed = movScratchBytes(scene, s, width, height, pcm)
-        val space = exportSpaceAt(scratch.absoluteFile.parentFile!!)
-        if (space.availableBytes?.let { it < needed + MinFreeBytes } == true) {
-            scratch.delete()
-            encoder.release()
-            throw StorageFullException(space, fileBytes = needed)
+    val picture = try {
+        if (ffampWritesMov(s, audio != null, PlatformFeatures.ffamp)) File.createTempFile("export", ".mp4") else null
+    } catch (t: Throwable) {
+        encoder.release()
+        throw t
+    }
+    val pictureFile = try {
+        picture?.takeIf { sample == null }?.let { scratch ->
+            val needed = movScratchBytes(scene, s, width, height, pcm)
+            val space = exportSpaceAt(scratch.absoluteFile.parentFile!!)
+            if (space.availableBytes?.let { it < needed + MinFreeBytes } == true) throw StorageFullException(space, fileBytes = needed)
         }
+        picture?.let { RandomAccessFile(it, "rw") }
+    } catch (t: Throwable) {
+        picture?.delete()
+        encoder.release()
+        throw t
     }
     val drawnShare = if (picture != null) MovDrawnShare else 0.98f
-    val pictureFile = picture?.let { RandomAccessFile(it, "rw") }
     val mux = try { Mux(openSink(if (picture != null) Container.Mp4 else s.container, pictureFile?.fd ?: out, s.fps, fixedBt601(encoder.codecInfo), if (turn) 90 else 0), if (audio != null && !pcm) 2 else 1, MuxBudgetBytes, stop::get, ::fail) }
         catch (t: Throwable) { encoder.release(); pictureFile?.close(); picture?.delete(); throw t }
     val videoDone = AtomicBoolean()
@@ -239,12 +272,13 @@ private suspend fun encode(
         engine.exportSession(scene, s.smoothing, s.fps) {
             var firstLook: FloatArray? = null
             suspend fun look(k: Int) {
-                val rgba = runCatching { still(frameTimeMs(scene, s.fps, k), LookSide, LookSide) }.getOrNull() ?: return
-                val seen = rgbaLook(rgba, LookSide, LookSide)
+                val (lookWidth, lookHeight) = lookSize(width, height)
+                val rgba = runCatching { still(frameTimeMs(scene, s.fps, k), lookWidth, lookHeight) }.getOrNull() ?: return
+                val seen = rgbaLook(rgba, lookWidth, lookHeight)
                 if (k == 0) firstLook = seen
                 if (k == frames / 2) firstLook?.let { looks(FrameLooks(k * 1_000_000L / s.fps, it, seen)) }
             }
-            suspend fun eachFrame(flush: () -> Unit = {}, draw: suspend (k: Int, presentNs: Long) -> Unit) {
+            suspend fun eachFrame(flush: suspend () -> Unit = {}, draw: suspend (k: Int, presentNs: Long) -> Unit) {
                 val started = System.nanoTime()
                 val count = sample?.size ?: frames
                 for (i in 0 until count) {
@@ -253,11 +287,12 @@ private suspend fun encode(
                     failure.get()?.let { throw it }
                     val drawing = System.nanoTime()
                     draw(k, (BASE_US + i * 1_000_000L / s.fps) * 1000)
-                    spent[0] += System.nanoTime() - drawing
+                    val frameNs = System.nanoTime() - drawing
+                    spent[0] += frameNs
                     if (sample == null && (k == 0 || k == frames / 2)) look(k)
                     progress((i + 1f) / count * drawnShare)
                     if (i % 30 == 0) checkStorage()
-                    pauseMs().takeIf { it > 0 }?.let { delay(it) }
+                    exportThermalPauseMs(pauseMs(), frameNs).takeIf { it > 0 }?.let { delay(it) }
                 }
                 flush()
                 encoder.signalEndOfInputStream()
@@ -265,7 +300,7 @@ private suspend fun encode(
                 fun perFrame(ns: Long) = "%.1f".format(java.util.Locale.ROOT, ns / 1e6 / count.coerceAtLeast(1))
                 Log.i("AMExport", "$count frames in ${spent[2] / 1_000_000} ms; per frame: ${perFrame(spent[2])} ms, drawing ${perFrame(spent[0] - spent[1])} ms, waiting for copies ${perFrame(spent[1])} ms")
             }
-            val copies = turn || crop != null || ExportDebug.forceBuffers || (Build.VERSION.SDK_INT < 33 && !openGl()) || !stampsPresentTime()
+            val copies = turn || crop != null || ExportDebug.forceBuffers || (Build.VERSION.SDK_INT < 33 && !openGl()) || !stampsPresentTime() || SwapchainExports.crashed(engine.appContext)
             var fellBack = false
             val target = if (copies) 0L else try { attach(input) } catch (e: IllegalStateException) {
                 if (e is kotlinx.coroutines.CancellationException || e is ExportError) throw e
@@ -280,13 +315,27 @@ private suspend fun encode(
             }
             Log.i("AMExport", "rendering ${sample?.size ?: frames} frames at ${width}x$height through ${if (buffers) "encoder buffers" else "the swapchain"}")
             if (buffers && !turn && crop == null && Build.VERSION.SDK_INT >= 33) {
-                val writer = settingUp { ImageWriter.Builder(input).setMaxImages(2).setHardwareBufferFormat(HardwareBuffer.RGBA_8888)
+                val writer = settingUp { ImageWriter.Builder(input).setMaxImages(3).setHardwareBufferFormat(HardwareBuffer.RGBA_8888)
                     .setUsage(HardwareBuffer.USAGE_GPU_COLOR_OUTPUT or HardwareBuffer.USAGE_GPU_SAMPLED_IMAGE).build() }
+                val dequeuer = java.util.concurrent.Executors.newSingleThreadExecutor { Thread(it, "am-export-dequeue").apply { isDaemon = true } }
+                var pending: java.util.concurrent.Future<android.media.Image>? = null
                 try {
                     eachFrame { k, presentNs ->
-                        val image = writer.dequeueInputImage()
+                        val future = dequeuer.submit<android.media.Image> { writer.dequeueInputImage() }
+                        pending = future
+                        val image = try {
+                            if (future.isDone) future.get()
+                            else runInterruptible { future.get(FRAME_WAIT_MS, java.util.concurrent.TimeUnit.MILLISECONDS) }
+                        } catch (e: java.util.concurrent.TimeoutException) {
+                            future.cancel(true)
+                            throw ExportError(txt(R.string.export_error_stalled, (FRAME_WAIT_MS / 1000).toString()), ExportStalled())
+                        } catch (e: java.util.concurrent.ExecutionException) {
+                            throw e.cause ?: e
+                        } finally {
+                            if (future.isDone) pending = null
+                        }
                         try {
-                            val drawn = image.hardwareBuffer!!.use { renderInto(it, frameTimeMs(scene, s.fps, k)) }
+                            val drawn = image.hardwareBuffer?.use { renderInto(it, frameTimeMs(scene, s.fps, k)) } ?: false
                             exportCheck(drawn) { txt(R.string.export_error_draw_frame, k.toString()) }
                             image.timestamp = presentNs
                             writer.queueInputImage(image)
@@ -295,31 +344,63 @@ private suspend fun encode(
                             throw t
                         }
                     }
+                } catch (t: Throwable) {
+                    if (pending != null && !pending!!.isDone) {
+                        runCatching { encoder.stop() }
+                        surface?.let { surface = null; it.release() }
+                    }
+                    throw t
                 } finally {
                     releaseBuffers()
-                    writer.close()
+                    if (pending != null && !pending!!.isDone) {
+                        runCatching { encoder.stop() }
+                        surface?.let { surface = null; it.release() }
+                    }
+                    pending?.let { runCatching { it.get(1_500L, java.util.concurrent.TimeUnit.MILLISECONDS).close() } }
+                    dequeuer.shutdownNow()
+                    if (runCatching { dequeuer.awaitTermination(500L, java.util.concurrent.TimeUnit.MILLISECONDS) }.getOrDefault(false)) {
+                        runCatching { writer.close() }
+                    }
                 }
             } else if (buffers) {
                 val feed = settingUp { EncoderFeed(input, width, height, turn, codedWidth - displayWidth, codedHeight - displayHeight) }
+                fun checkFeed(ok: Boolean, frameIndex: Int) {
+                    if (ok) return
+                    if (feed.timedOut) throw ExportError(txt(R.string.export_error_stalled, (FRAME_WAIT_MS / 1000).toString()), ExportStalled())
+                    throw ExportError(txt(R.string.export_error_draw_frame, frameIndex.toString()))
+                }
                 try {
-                    eachFrame({ exportCheck(feed.flush().also { spent[1] = feed.waitedNs }) { txt(R.string.export_error_draw_frame, (frames - 1).toString()) } }) { k, presentNs ->
-                        exportCheck(feed.ready().also { spent[1] = feed.waitedNs }) { txt(R.string.export_error_draw_frame, (k - 2).toString()) }
+                    eachFrame({ checkFeed(feed.flush().also { spent[1] = feed.waitedNs }, frames - 1) }) { k, presentNs ->
+                        checkFeed(feed.ready().also { spent[1] = feed.waitedNs }, k - 2)
                         exportCheck(renderInto(feed.next, frameTimeMs(scene, s.fps, k))) { txt(R.string.export_error_draw_frame, k.toString()) }
                         feed.send(presentNs)
                     }
+                } catch (t: Throwable) {
+                    runCatching { encoder.stop() }
+                    surface?.let { surface = null; it.release() }
+                    throw t
                 } finally {
                     feed.close()
                     releaseBuffers()
                 }
             } else {
+                SwapchainExports.open(engine.appContext, true)
                 try {
                     eachFrame { k, presentNs -> exportCheck(render(target, frameTimeMs(scene, s.fps, k), presentNs)) { txt(R.string.export_error_draw_frame, k.toString()) } }
                 } finally {
                     detach(target)
+                    SwapchainExports.open(engine.appContext, false)
                 }
             }
         }
-        runInterruptible(Dispatchers.IO) { workers.forEach { it.join() } }
+        val joinJob = currentCoroutineContext().job
+        runInterruptible(Dispatchers.IO) {
+            while (workers.any { it.isAlive }) {
+                joinJob.ensureActive()
+                failure.get()?.let { throw it }
+                workers.firstOrNull { it.isAlive }?.join(250)
+            }
+        }
         failure.get()?.let { throw it }
         mux.finish()
         if (picture != null) writeMov(picture, audio.takeIf { pcm }, s, (scene.totalTime + 1) * 1000L, out, checkStorage) { progress(MovDrawnShare + it * (1f - MovDrawnShare)) }
@@ -328,8 +409,12 @@ private suspend fun encode(
         withContext(NonCancellable + Dispatchers.IO) {
             stop.set(true)
             videoDone.set(true)
-            workers.forEach { it.join() }
-            runCatching { encoder.stop() }; encoder.release(); surface?.release()
+            if (!joinBounded(workers, 1_500L)) {
+                runCatching { encoder.stop() }
+                audioEncoder?.let { runCatching { it.stop() } }
+                joinBounded(workers, 1_000L)
+            }
+            runCatching { encoder.stop() }; encoder.release(); surface?.let { surface = null; it.release() }
             audioEncoder?.let { runCatching { it.stop() }; it.release() }
             mux.release()
             pictureFile?.close()
@@ -339,6 +424,8 @@ private suspend fun encode(
     }
     progress(1f)
 }
+
+private const val FRAME_WAIT_MS = 15_000L
 
 internal fun ffampWritesMov(s: ExportSettings, hasAudio: Boolean, ffamp: Boolean): Boolean =
     hasAudio && s.audio.codec == AudioCodec.Pcm || s.container == Container.Mov && ffamp
@@ -400,9 +487,12 @@ internal fun drain(codec: MediaCodec, mux: Mux, stop: AtomicBoolean, ptsShift: L
                 val format = codec.outputFormat
                 if (videoCrop != null) {
                     val (w, h) = videoCrop
-                    val csd = requireNotNull(format.getByteBuffer("csd-0")).duplicate()
-                    val bytes = ByteArray(csd.remaining()).also { csd.get(it) }
-                    format.setByteBuffer("csd-0", ByteBuffer.wrap(requireNotNull(cropAvcParameterSets(bytes, w, h))))
+                    val csd = format.getByteBuffer("csd-0")?.duplicate()
+                    if (csd != null && csd.remaining() > 0) {
+                        val bytes = ByteArray(csd.remaining()).also { csd.get(it) }
+                        val patched = runCatching { cropAvcParameterSets(bytes, w, h) }.getOrNull()
+                        if (patched != null) format.setByteBuffer("csd-0", ByteBuffer.wrap(patched))
+                    }
                     format.setInteger(MediaFormat.KEY_WIDTH, w)
                     format.setInteger(MediaFormat.KEY_HEIGHT, h)
                 }
@@ -429,7 +519,7 @@ internal fun drain(codec: MediaCodec, mux: Mux, stop: AtomicBoolean, ptsShift: L
                         val cropped = if (videoCrop != null && info.flags and MediaCodec.BUFFER_FLAG_KEY_FRAME != 0) {
                             val bytes = ByteArray(info.size)
                             output.duplicate().apply { position(info.offset); limit(info.offset + info.size) }.get(bytes)
-                            cropAvcParameterSets(bytes, videoCrop.first, videoCrop.second)
+                            runCatching { cropAvcParameterSets(bytes, videoCrop.first, videoCrop.second) }.getOrNull()
                         } else null
                         if (cropped != null) {
                             info.offset = 0

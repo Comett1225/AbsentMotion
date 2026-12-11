@@ -74,6 +74,29 @@ internal fun EditorState.askNumber(label: String, value: Float, unit: String = "
     keypad = KeypadRequest(listOf(KeypadField(label, value, unit, min, max)), 0, confirm) { onDone(it[0]) }
 }
 
+val LocalOverlayDepth = androidx.compose.runtime.compositionLocalOf { 0 }
+
+object NativeOverlay {
+    private val depths = androidx.compose.runtime.mutableStateListOf<Int>()
+    val topDepth: Int get() = depths.maxOrNull() ?: 0
+
+    internal fun push(depth: Int) { depths.add(depth) }
+    internal fun pop(depth: Int) {
+        val i = depths.lastIndexOf(depth)
+        if (i >= 0) depths.removeAt(i)
+    }
+}
+
+@Composable
+fun NativeOverlayLayer(content: @Composable () -> Unit) {
+    val depth = LocalOverlayDepth.current + 1
+    androidx.compose.runtime.DisposableEffect(depth) {
+        NativeOverlay.push(depth)
+        onDispose { NativeOverlay.pop(depth) }
+    }
+    androidx.compose.runtime.CompositionLocalProvider(LocalOverlayDepth provides depth, content = content)
+}
+
 object NativeSwitch {
     var draw: (@Composable (on: Boolean, enabled: Boolean, tint: Color, modifier: Modifier, onChange: (Boolean) -> Unit) -> Boolean)? = null
 }

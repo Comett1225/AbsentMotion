@@ -63,7 +63,10 @@ internal const val PrimingKey = "absentmotion-priming-frames"
 private const val FrameBuffers = 4
 private const val WriterGraceMs = 5_000L
 
-internal fun frameBufferCount(width: Int, height: Int): Int = ((192L shl 20) / (width.toLong() * height * 4)).toInt().coerceIn(2, FrameBuffers)
+internal fun frameBufferCount(width: Int, height: Int): Int {
+    val cap = if (app.absentmotion.platform.PlatformFeatures.desktop) 192L shl 20 else 48L shl 20
+    return (cap / (width.toLong() * height * 4)).toInt().coerceIn(2, FrameBuffers)
+}
 
 internal suspend fun <T> holdingVideo(hold: () -> Job?, release: () -> Job?, block: suspend () -> T): T {
     val held = hold()
@@ -92,9 +95,39 @@ internal object ExportPriority {
 
 internal object EncoderTrouble {
     val bad: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+    private val badScoped = java.util.concurrent.ConcurrentHashMap<String, Long>()
+    private const val EXPIRE_MS = 10L * 60_000L
     @Volatile var last: String? = null
 
+    private fun key(name: String, codec: Codec, width: Int, height: Int): String {
+        val bucket = maxOf(width, height) / 720
+        return "$name|${codec.name}|$bucket"
+    }
+
     fun blameLast() { last?.let { bad += it } }
+
+    fun isBad(name: String, codec: Codec, width: Int, height: Int): Boolean {
+        if (name in bad) return true
+        val k = key(name, codec, width, height)
+        val at = badScoped[k] ?: return false
+        if (System.currentTimeMillis() - at > EXPIRE_MS) {
+            badScoped.remove(k, at)
+            return false
+        }
+        return true
+    }
+
+    fun blame(name: String, codec: Codec, width: Int, height: Int) {
+        badScoped[key(name, codec, width, height)] = System.currentTimeMillis()
+    }
+}
+
+internal suspend fun pickEncoder(names: List<String>, hardware: (String) -> Boolean, works: (String, Boolean) -> Boolean, wait: suspend () -> Unit): String? {
+    val first = names.firstOrNull { works(it, false) } ?: return null
+    val skipped = names.takeWhile { it != first }.filter(hardware)
+    if (hardware(first) || skipped.isEmpty()) return first
+    wait()
+    return skipped.firstOrNull { works(it, true) } ?: first
 }
 
 internal object DeskEncoders {
@@ -128,11 +161,31 @@ internal object DeskEncoders {
 
     fun side(name: String): Int = if (hardware(name)) HardwareSide else SoftwareSide
 
-    private val working = java.util.concurrent.ConcurrentHashMap<String, Boolean>()
-
-    fun works(name: String, s: ExportSettings, width: Int, height: Int): Boolean = (name != "av1_amf" || width % 64 == 0 && height % 16 == 0) && working.getOrPut("$name ${width}x$height ${s.fps} ${s.codec} ${videoBitrate(width, height, s)}") {
-        MediaEngine.current.encoderWorks(name, s, width, height)
+    fun videoCaps(names: (Codec) -> List<String>): List<EncoderCaps> = Codec.entries.flatMap { codec ->
+        names(codec).map { name ->
+            val side = side(name)
+            EncoderCaps(name, codec.mime, hardware(name), 2..side, 2..side, 2, 2, listOf(SizePoint(side, side, 240.0)), 10_000..800_000_000)
+        }
     }
+
+    private val working = java.util.concurrent.ConcurrentHashMap<String, Boolean>()
+    private val refusedAt = java.util.concurrent.ConcurrentHashMap<String, Long>()
+    private const val RetryRefusedMs = 30_000L
+    internal const val HardwareRetryMs = 600L
+
+    fun works(name: String, s: ExportSettings, width: Int, height: Int, fresh: Boolean = false): Boolean {
+        if (name == "av1_amf" && (width % 64 != 0 || height % 16 != 0)) return false
+        val key = "$name ${width}x$height ${s.fps} ${s.codec} ${videoBitrate(width, height, s)}"
+        working[key]?.let { return it }
+        val now = System.nanoTime()
+        refusedAt[key]?.let { if (!fresh && now - it < RetryRefusedMs * 1_000_000L) return false }
+        val ok = MediaEngine.current.encoderWorks(name, s, width, height)
+        if (ok || !hardware(name)) { working[key] = ok; refusedAt.remove(key) } else refusedAt[key] = now
+        return ok
+    }
+
+    suspend fun pick(names: List<String>, s: ExportSettings, width: Int, height: Int): String? =
+        pickEncoder(names, ::hardware, { name, fresh -> works(name, s, width, height, fresh) }) { kotlinx.coroutines.delay(HardwareRetryMs) }
 
     private val seeded = AtomicBoolean()
 
@@ -142,13 +195,8 @@ internal object DeskEncoders {
         runCatching {
             val caps = DeviceCapabilities.of(context)
             val old = runCatching { prefs.getString("report", null)?.let { DeviceReport.fromJson(JSONObject(it)) } }.getOrNull()
-            val video = Codec.entries.flatMap { codec ->
-                video(codec).map { name ->
-                    val side = side(name)
-                    EncoderCaps(name, codec.mime, hardware(name), 2..side, 2..side, 2, 2, listOf(SizePoint(side, side, 240.0)), 10_000..800_000_000)
-                }
-            }
-            val sound = AudioCodec.entries.flatMap { codec -> audio(codec).map { EncoderCaps(it, codec.mime, false, maxChannels = 2, channelBits = channelBits[it] ?: 0) } } +
+            val video = videoCaps(::video)
+            val sound = AudioCodec.entries.flatMap { codec -> audio(codec, 192).map { EncoderCaps(it, codec.mime, false, maxChannels = 2, channelBits = channelBits[it] ?: 0) } } +
                 listOf("flac").filter { it in available }.map { EncoderCaps(it, "audio/flac", false, maxChannels = 2) }
             val report = DeviceReport(caps.key, video + sound, old?.takeIf { it.key == caps.key }?.probe, android.os.Build.VERSION.SDK_INT)
             prefs.edit().putString("report", report.toJson().toString()).apply()
@@ -184,8 +232,8 @@ internal fun tempExportSpace(temp: File): ExportSpace = temp.absoluteFile.parent
     exportSpaceAt(it, app.absentmotion.platform.homeShort(it.path))
 }
 
-internal fun exportTemp(ext: String): File =
-    File(android.content.Desk.context.cacheDir, "export").also { it.mkdirs() }.resolve("${System.nanoTime()}.$ext")
+internal fun exportTemp(ext: String, dir: File? = null): File =
+    (dir?.takeIf { it.isDirectory && it.canWrite() } ?: File(android.content.Desk.context.cacheDir, "export").also { it.mkdirs() }).resolve(".part-${System.nanoTime()}.$ext")
 
 internal suspend fun writePcm(mix: AudioMix, totalUs: Long, rate: Int, file: File, progress: (Float) -> Unit) = withContext(Dispatchers.IO) {
     val totalFrames = totalUs * rate / 1_000_000
@@ -214,20 +262,23 @@ internal suspend fun exportVideo(
     val (width, height) = exportSize(scene, s.shortSide, even = true)
     val frames = frameCount(scene, s.fps)
     EncoderTrouble.last = null
-    val names = DeskEncoders.video(s.codec).filter { it !in EncoderTrouble.bad && !(ExportDebug.refuseHardware && DeskEncoders.hardware(it)) }.toMutableList()
-    val result = exportTemp(s.container.ext)
+    val names = DeskEncoders.video(s.codec).filter { !EncoderTrouble.isBad(it, s.codec, width, height) && !(ExportDebug.refuseHardware && DeskEncoders.hardware(it)) }.toMutableList()
+    val result = exportTemp(s.container.ext, exportDestinationDir(out))
     checkStorage()
     val log = exportTemp("log")
     val pcm = audio?.let { exportTemp("pcm") }
     var sink: MediaSink? = null
     ExportPriority.enter()
     try {
+        var firstEncoder: String? = withContext(Dispatchers.IO) { DeskEncoders.pick(names, s, width, height) }
+            ?: throw ExportError(txt(R.string.desk_export_no_encoder, s.codec.label, "${width}x$height"))
         val mixed = if (pcm != null) 0.05f else 0f
         if (audio != null && pcm != null) writePcm(audio, (scene.totalTime + 1) * 1000L, s.audio.effectiveRate, pcm) { progress(it * mixed) }
         var trouble: Throwable? = null
         while (true) {
-            val encoder = withContext(Dispatchers.IO) { names.firstOrNull { DeskEncoders.works(it, s, width, height) } }
+            val encoder = firstEncoder ?: withContext(Dispatchers.IO) { DeskEncoders.pick(names, s, width, height) }
                 ?: throw trouble ?: ExportError(txt(R.string.desk_export_no_encoder, s.codec.label, "${width}x$height"))
+            firstEncoder = null
             names.subList(0, names.indexOf(encoder) + 1).clear()
             if (!DeskEncoders.hardware(encoder) && DeskEncoders.video(s.codec).any(DeskEncoders::hardware)) note(txt(R.string.desk_export_note_software))
             EncoderTrouble.last = encoder
@@ -258,9 +309,11 @@ internal suspend fun exportVideo(
                     while (true) {
                         val pixels = queue.take()
                         if (pixels === end) break
-                        writing.set(System.nanoTime())
-                        stdin.write(pixels)
-                        writing.set(0L)
+                        app.absentmotion.platform.withAutoReleasePool {
+                            writing.set(System.nanoTime())
+                            stdin.write(pixels)
+                            writing.set(0L)
+                        }
                         free.offer(pixels)
                         written.incrementAndGet()
                     }
@@ -287,19 +340,22 @@ internal suspend fun exportVideo(
                                 currentCoroutineContext().ensureActive()
                                 failure.get()?.let { throw ExportError(txt(R.string.library_text_value, running.problem()), it) }
                                 val pixels = buffer() ?: continue
+                                val drawing = System.nanoTime()
                                 when (frameInto(frameTimeMs(scene, s.fps, k), width, height, pixels)) {
                                     1 -> send(pixels)
                                     0 -> free.offer(pixels)
                                     else -> throw ExportError(txt(R.string.export_error_draw_frame, k.toString()))
                                 }
-                                if (sample == null && (k == 0 || k == frames / 2)) still(frameTimeMs(scene, s.fps, k), LookSide, LookSide)?.let { rgba ->
-                                    val seen = rgbaLook(rgba, LookSide, LookSide)
+                                val frameNs = System.nanoTime() - drawing
+                                val (lookWidth, lookHeight) = lookSize(width, height)
+                                if (sample == null && (k == 0 || k == frames / 2)) still(frameTimeMs(scene, s.fps, k), lookWidth, lookHeight)?.let { rgba ->
+                                    val seen = rgbaLook(rgba, lookWidth, lookHeight)
                                     if (k == 0) drawnFirst = seen
                                     if (k == frames / 2) drawnFirst?.let { drawnLooks = FrameLooks(k * 1_000_000L / s.fps, it, seen) }
                                 }
                                 progress(mixed + (i + 1f) / count * (0.98f - mixed))
                                 if (i % 30 == 0) tempExportSpace(result).requireStorage()
-                                pauseMs().takeIf { it > 0 }?.let { delay(it) }
+                                exportThermalPauseMs(pauseMs(), frameNs).takeIf { it > 0 }?.let { delay(it) }
                             }
                             buffer()?.let { pixels ->
                                 if (lastFrameInto(pixels) != 1) throw ExportError(txt(R.string.export_error_draw_frame, (frames - 1).toString()))
@@ -325,16 +381,16 @@ internal suspend fun exportVideo(
             if (problem != null && failure.get() is ExportStalled && names.any { !DeskEncoders.hardware(it) } && DeskEncoders.hardware(encoder) && !writer.isAlive && result.delete()) {
                 Log.w("AMExport", "$encoder stopped taking frames, exporting again with the software encoder", problem)
                 running.close()
-                EncoderTrouble.blameLast()
+                EncoderTrouble.blame(encoder, s.codec, width, height)
                 names.retainAll { !DeskEncoders.hardware(it) }
                 note(txt(R.string.export_note_retry))
                 trouble = problem
                 continue
             }
-            if (problem != null && result.length() == 0L && names.isNotEmpty()) {
+            if (problem != null && result.length() == 0L && names.isNotEmpty() && !writer.isAlive) {
                 Log.w("AMExport", "$encoder failed at start, trying the next encoder", problem)
                 running.close()
-                EncoderTrouble.blameLast()
+                EncoderTrouble.blame(encoder, s.codec, width, height)
                 note(txt(R.string.export_note_retry))
                 trouble = problem
                 continue
@@ -346,7 +402,7 @@ internal suspend fun exportVideo(
             if (looked != null && (looked.first == false || looked.second == false) && names.isNotEmpty()) {
                 Log.w("AMExport", "$encoder wrote pictures that do not look like the drawn frames, trying the next encoder")
                 result.delete()
-                EncoderTrouble.blameLast()
+                EncoderTrouble.blame(encoder, s.codec, width, height)
                 note(txt(R.string.export_note_retry))
                 continue
             }

@@ -102,7 +102,11 @@ bool GlYuv::setUp() {
     if (!fClientBuffer || !fCreateImage || !fDestroyImage || !fTargetTexture) return false;
     GLuint vertex = Compile(GL_VERTEX_SHADER, fDriver ? kOldVertex : kVertex);
     GLuint fragment = Compile(GL_FRAGMENT_SHADER, fDriver ? kOldFragment : kFragment);
-    if (!vertex || !fragment) return false;
+    if (!vertex || !fragment) {
+        if (vertex) glDeleteShader(vertex);
+        if (fragment) glDeleteShader(fragment);
+        return false;
+    }
     fProgram = glCreateProgram();
     glAttachShader(fProgram, vertex);
     glAttachShader(fProgram, fragment);
@@ -114,6 +118,8 @@ bool GlYuv::setUp() {
     glGetProgramiv(fProgram, GL_LINK_STATUS, &linked);
     if (!linked) {
         LOGE("YUV program did not link");
+        glDeleteProgram(fProgram);
+        fProgram = 0;
         return false;
     }
     fMatrix = glGetUniformLocation(fProgram, "m");
@@ -200,7 +206,7 @@ sk_sp<SkImage> GlYuv::convert(GrDirectContext* context, AHardwareBuffer* buffer,
             glGetIntegerv(GL_SAMPLER_BINDING, &gFrameDebug.sampler);
             glGetVertexAttribiv(0, GL_VERTEX_ATTRIB_ARRAY_DIVISOR, &gFrameDebug.divisor);
         }
-        glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
+        if (drawn) glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
         glDisableVertexAttribArray(0);
     } else {
         LOGE("YUV frame buffer incomplete");

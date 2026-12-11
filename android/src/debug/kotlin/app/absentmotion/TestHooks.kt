@@ -271,7 +271,7 @@ internal object TestHooks {
         if (intent.hasExtra("hqinstall") || intent.hasExtra("hqremove")) scope.launch(Dispatchers.IO) {
             intent.getStringExtra("hqinstall")?.let { installCutout(activity, File(it)) }
             app.absentmotion.ai.BestCutout.sideOverride = intent.getIntExtra("hqside", 0).takeIf { it > 0 }
-            intent.getStringExtra("hqremove")?.let { checkBestCutout(activity, File(it)) }
+            intent.getStringExtra("hqremove")?.let { checkBestCutout(activity, File(it), intent.getBooleanExtra("hqsmall", false)) }
         }
         intent.getStringExtra("exifcheck")?.let { path ->
             scope.launch(kotlinx.coroutines.Dispatchers.IO) {
@@ -454,7 +454,7 @@ internal object TestHooks {
 
     private fun peakKb(): Long = File("/proc/self/status").readLines().firstOrNull { it.startsWith("VmHWM:") }?.filter(Char::isDigit)?.toLongOrNull() ?: -1L
 
-    private suspend fun checkBestCutout(activity: MainActivity, source: File) {
+    private suspend fun checkBestCutout(activity: MainActivity, source: File, small: Boolean) {
         val inputs = if (source.isDirectory) source.listFiles().orEmpty().filter { it.isFile }.sortedBy { it.name } else listOf(source)
         val out = File(activity.getExternalFilesDir(null), "hqremove").apply { mkdirs() }
         for (input in inputs) {
@@ -462,7 +462,10 @@ internal object TestHooks {
                 runCatching { File("/proc/self/clear_refs").writeText("5") }
                 val before = peakKb()
                 val start = SystemClock.elapsedRealtime()
-                val media = app.absentmotion.ai.BestCutout.run(activity.applicationContext, Uri.fromFile(input).toString(), null, activity.engine.maxPictureSize()) { _, _ -> }
+                val uri = Uri.fromFile(input).toString()
+                val limit = activity.engine.maxPictureSize()
+                val media = if (small) app.absentmotion.ai.BestCutout.runSmall(activity.applicationContext, uri, null, limit) { _, _ -> }
+                    else app.absentmotion.ai.BestCutout.run(activity.applicationContext, uri, null, limit) { _, _ -> }
                 val ms = SystemClock.elapsedRealtime() - start
                 val result = File(out, input.nameWithoutExtension + ".png")
                 media.file.copyTo(result, overwrite = true)

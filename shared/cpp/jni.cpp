@@ -270,6 +270,8 @@ JNIEXPORT void JNICALL JNI_FN(nativeSetCameraView)(JNIEnv*, jclass, jlong engine
     engineOf(engine)->setCameraView(on);
 }
 
+JNIEXPORT void JNICALL JNI_FN(nativeStopPreview)(JNIEnv*, jclass) { am::StopPreview(); }
+
 JNIEXPORT void JNICALL JNI_FN(nativeSetAccurateBlur)(JNIEnv*, jclass, jlong engine, jboolean on) {
     engineOf(engine)->setAccurateBlur(on);
 }

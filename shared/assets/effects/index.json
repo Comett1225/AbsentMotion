@@ -184,6 +184,7 @@
  "scaleassist",
  "parenthelper",
  "facetrack",
+ "objecttrack",
  "stabilizer",
  "echo",
  "timequant",

@@ -894,13 +894,17 @@ namespace {
 
 SkPath Parametric(const Params& p) {
     const std::string& s = p.layer.shape;
+    if (s != ".rect") {
+        const SkPath outline = OutlineAt(p.layer, p.t);
+        if (!outline.isEmpty()) return outline;
+    }
     const SkPoint size = p.point("size", s == ".stamp" ? 150 : 100, s == ".stamp" ? 150 : 100);
     const float w = fabsf(size.fX), h = fabsf(size.fY);
     const SkRect box = SkRect::MakeLTRB(-w, -h, w, h);
     const float offset = p.num("offsetAngle", 0);
     SkPathBuilder b;
 
-    if (s == ".circle") return b.addOval(box).detach();
+    if (s == ".circle" || s == ".ellipse") return b.addOval(box).detach();
     if (s == ".roundrect") {
         const float r = p.num("cornerRadius", 25);
         return b.addRRect(SkRRect::MakeRectXY(box, r, r)).detach();
@@ -948,8 +952,8 @@ SkPath Parametric(const Params& p) {
     }
     if (s == ".arrow" || s == ".wideline") {
         const bool arrow = s == ".arrow";
-        return Arrow(p.point("start", 0, 0), p.point("end", 250, -250), p.num("lineWidth", 40) / 2,
-                     p.num("headWidth", 120) / 2, arrow ? p.num("headLength", 130) : 0);
+        return Arrow(p.point("start", 0, 0), p.point("end", 250, -250), fabsf(p.num("lineWidth", 40)),
+                     fabsf(p.num("headWidth", 120)), arrow ? fabsf(p.num("headLength", 130)) : 0);
     }
     return b.addRect(box).detach();
 }

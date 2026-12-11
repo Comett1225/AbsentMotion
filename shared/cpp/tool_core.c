@@ -121,6 +121,19 @@ static int host_stopped(void* opaque) {
     return run->host->stopped && run->host->stopped(run->host->opaque);
 }
 
+static char* host_exchange(void* opaque, int kind, const char* data, size_t length, size_t* answer_length) {
+    Run* run = opaque;
+    if (!run->host->call || run->why != WHY_NONE) return NULL;
+    char* answer = run->host->call(run->host->opaque, kind, data, length, answer_length);
+    restart_clock(run);
+    if (host_stopped(run)) {
+        free(answer);
+        run->why = WHY_STOPPED;
+        return NULL;
+    }
+    return answer;
+}
+
 static void host_print(void* opaque, const char* text, size_t length) {
     Run* run = opaque;
     if (run->host->print) run->host->print(run->host->opaque, text, length);
@@ -252,7 +265,11 @@ static int install_calls(JSContext* ctx, JSValue am, Run* run) {
     }
     JSValue wasm = JS_NewObjectProto(ctx, JS_NULL);
     if (JS_IsException(wasm)) return -1;
-    if (JS_SetPropertyStr(ctx, wasm, "load", JS_NewCFunction(ctx, load_wasm, "load", 1)) < 0 || JS_SetPropertyStr(ctx, am, "wasm", wasm) < 0) return -1;
+    if (JS_SetPropertyStr(ctx, wasm, "load", JS_NewCFunction(ctx, load_wasm, "load", 1)) < 0) {
+        JS_FreeValue(ctx, wasm);
+        return -1;
+    }
+    if (JS_SetPropertyStr(ctx, am, "wasm", wasm) < 0) return -1;
     return 0;
 }
 
@@ -387,6 +404,7 @@ char* tool_run(const ToolRequest* request, size_t* out) {
     run.wasm.instances_left = &run.wasm_modules;
     run.wasm.stopped = host_stopped;
     run.wasm.print = host_print;
+    run.wasm.exchange = host_exchange;
     run.wasm.opaque = &run;
     for (int i = 0; i < run.count; i++) {
         const char* name = run.names[i];
@@ -470,9 +488,19 @@ char* tool_run(const ToolRequest* request, size_t* out) {
         goto done;
     }
     JSValue args[9];
-    for (uint32_t i = 0; i < argc; i++) args[i] = JS_GetPropertyUint32(ctx, list, i);
+    int unread = 0;
+    for (uint32_t i = 0; i < argc; i++) {
+        args[i] = JS_GetPropertyUint32(ctx, list, i);
+        if (JS_IsException(args[i])) unread = 1;
+    }
     args[argc] = am;
     JS_FreeValue(ctx, list);
+    if (unread) {
+        for (uint32_t i = 0; i <= argc; i++) JS_FreeValue(ctx, args[i]);
+        JS_FreeValue(ctx, main);
+        result = failure(ctx, &run, out);
+        goto done;
+    }
     restart_clock(&run);
     JSValue value = JS_Call(ctx, main, JS_UNDEFINED, (int)argc + 1, args);
     for (uint32_t i = 0; i <= argc; i++) JS_FreeValue(ctx, args[i]);

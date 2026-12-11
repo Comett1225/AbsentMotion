@@ -116,7 +116,7 @@ function Leftovers { Get-Process | Where-Object { ${'$'}_.Path -and ${'$'}_.Path
 Leftovers | ForEach-Object { ${'$'}_.CloseMainWindow() | Out-Null }
 for (${'$'}i = 0; ${'$'}i -lt 50 -and (Leftovers); ${'$'}i++) { Start-Sleep -Milliseconds 100 }
 Leftovers | Stop-Process -Force
-${'$'}run = Start-Process -FilePath 'msiexec.exe' -ArgumentList @('/i', ('"' + ${'$'}msi + '"'), ('INSTALLDIR="' + ${'$'}folder + '"'), '/passive', '/norestart', '/L*v', ('"' + ${'$'}log + '"')) -Wait -PassThru
+${'$'}run = Start-Process -FilePath 'msiexec.exe' -ArgumentList @('/i', ('"' + ${'$'}msi + '"'), ('INSTALLDIR="' + ${'$'}folder.TrimEnd('\') + '"'), '/passive', '/norestart', '/L*v', ('"' + ${'$'}log + '"')) -Wait -PassThru
 Set-Content -LiteralPath ${'$'}result -Value ('exit ' + ${'$'}run.ExitCode)
 if (-not (Test-Path -LiteralPath ${'$'}launcher)) {
     ${'$'}entry = Get-ChildItem 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall', 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall' | Get-ItemProperty | Where-Object { ${'$'}_.DisplayName -eq 'AbsentMotion' -and ${'$'}_.InstallLocation } | Select-Object -First 1
@@ -230,7 +230,7 @@ internal object UpdateInstall {
         install.result?.let { runCatching { it.delete() } }
         val process = try {
             ProcessBuilder(detached(install.command)).redirectErrorStream(true).redirectOutput(ProcessBuilder.Redirect.DISCARD)
-                .apply { environment().remove("APPIMAGE"); environment().remove("APPDIR") }.start()
+                .apply { environment().remove("APPIMAGE"); environment().remove("APPDIR"); environment().remove("_JPACKAGE_LAUNCHER") }.start()
         } catch (e: IOException) {
             return startFailure(e.message.orEmpty())
         }

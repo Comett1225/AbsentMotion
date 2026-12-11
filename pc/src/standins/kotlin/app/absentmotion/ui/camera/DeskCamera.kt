@@ -138,8 +138,10 @@ class DeskCameraController(private val folder: File, private val scope: Coroutin
             }
             if (generation == mine) session = opened else withContext(NonCancellable + Dispatchers.IO) { opened.stop() }
         } catch (e: java.io.IOException) {
-            problem = e.message.orEmpty()
-            phase = CameraPhase.Failed
+            if (generation == mine) {
+                problem = e.message.orEmpty()
+                phase = CameraPhase.Failed
+            }
         }
     }
 
@@ -179,7 +181,7 @@ class DeskCameraController(private val folder: File, private val scope: Coroutin
         try {
             val active = session
             val bytes = withContext(Dispatchers.IO) {
-                active?.photo() ?: ring[slot]?.first?.let { shown -> org.jetbrains.skia.Image.makeFromBitmap(shown).use { it.encodeToData(org.jetbrains.skia.EncodedImageFormat.JPEG, 95)?.bytes } }
+                active?.photo() ?: ring[slot]?.first?.let { shown -> org.jetbrains.skia.Image.makeFromBitmap(shown).use { it.encodeToData(org.jetbrains.skia.EncodedImageFormat.JPEG, 95)?.use { data -> data.bytes } } }
             } ?: return null
             folder.mkdirs()
             return File(folder, "photo-${System.currentTimeMillis()}.jpg").also { it.writeBytes(bytes) }

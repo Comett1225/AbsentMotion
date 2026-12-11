@@ -1,13 +1,13 @@
 package app.absentmotion.platform
 
 import android.Manifest
+import app.absentmotion.ui.AppDialog
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.provider.Settings
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -50,7 +50,7 @@ internal fun rememberStorageAccess(): StorageAccess {
         )
     }
     launcher[0] = rememberLauncherForActivityResult(RequestPermission()) { access.answered(it) }
-    if (explain) AlertDialog(
+    if (explain) AppDialog(
         onDismissRequest = { explain = false },
         text = { Text(stringResource(R.string.storage_permission_explain), color = Am.Navy) },
         confirmButton = {

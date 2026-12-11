@@ -32,4 +32,22 @@ class AudioClipTest {
         assertEquals(700.0, bounded.wrap(1700.0), 1e-9)
         assertEquals(5000.0, clip("outTime" to "1200").wrap(5000.0), 1e-9)
     }
+
+    @Test fun volumeBoostReaches500Percent() {
+        assertEquals(5f, MAX_GAIN, 0f)
+        val boosted = AudioClip(
+            Layer(XmlNode("audio", linkedMapOf("id" to "2", "startTime" to "0", "endTime" to "1000", "src" to "a.m4a"), mutableListOf(
+                XmlNode("gain", linkedMapOf("value" to "5.0")),
+            ))),
+            "a.m4a",
+        )
+        assertEquals(5f, boosted.gainAt(500.0), 1e-4f)
+        val capped = AudioClip(
+            Layer(XmlNode("audio", linkedMapOf("id" to "3", "startTime" to "0", "endTime" to "1000", "src" to "a.m4a"), mutableListOf(
+                XmlNode("gain", linkedMapOf("value" to "9.0")),
+            ))),
+            "a.m4a",
+        )
+        assertEquals(5f, capped.gainAt(500.0), 1e-4f)
+    }
 }

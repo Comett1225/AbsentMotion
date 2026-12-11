@@ -30,9 +30,11 @@ internal val DragAndDropEvent.dropPosition: Offset get() = positionInRoot
 @OptIn(ExperimentalComposeUiApi::class)
 internal fun DragAndDropEvent.droppedFiles(): List<File> {
     val transfer = fileTransfer()
-    if (!transfer.isDataFlavorSupported(DataFlavor.javaFileListFlavor)) return emptyList()
-    val files = runCatching { transfer.getTransferData(DataFlavor.javaFileListFlavor) as? List<*> }.getOrNull().orEmpty()
-    return files.filterIsInstance<File>().filter { it.isFile }
+    val files = if (transfer.isDataFlavorSupported(DataFlavor.javaFileListFlavor)) runCatching { transfer.getTransferData(DataFlavor.javaFileListFlavor) as? List<*> }.getOrNull().orEmpty() else emptyList()
+    return files.filterIsInstance<File>().filter { it.isFile }.ifEmpty {
+        val list = transfer.transferDataFlavors.orEmpty().firstOrNull { it.isMimeTypeEqual("text/uri-list") && it.representationClass == String::class.java }
+        app.absentmotion.desk.uriListFiles(list?.let { runCatching { transfer.getTransferData(it) as? String }.getOrNull() })
+    }
 }
 
 @OptIn(ExperimentalComposeUiApi::class)

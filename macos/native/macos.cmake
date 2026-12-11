@@ -11,8 +11,9 @@ if(AM_ARCH)
 endif()
 include("${AM_ROOT}/pc/native/ffamp.cmake")
 target_compile_options(ffamp_lib PRIVATE -O2 -w)
-target_sources(amdesktop PRIVATE "${MAC}/gpu_metal.mm" "${MAC}/video_ffamp.mm" "${MAC}/audio_mac.cpp" "${MAC}/faces.mm" "${MAC}/subjects.mm" "${MAC}/pointer.cpp")
+target_sources(amdesktop PRIVATE "${MAC}/gpu_metal.mm" "${MAC}/video_ffamp.mm" "${MAC}/audio_mac.cpp" "${MAC}/faces.mm" "${MAC}/subjects.mm" "${MAC}/pointer.cpp" "${MAC}/rife_metal.mm")
 set_source_files_properties("${MAC}/gpu_metal.mm" "${MAC}/video_ffamp.mm" "${MAC}/faces.mm" "${MAC}/subjects.mm" PROPERTIES COMPILE_OPTIONS -fobjc-arc)
+set_source_files_properties("${MAC}/rife_metal.mm" PROPERTIES COMPILE_OPTIONS "-fobjc-arc;-fexceptions;-fobjc-exceptions")
 set_source_files_properties("${AM_ROOT}/pc/native/video_ffamp.cpp" "${AM_ROOT}/pc/native/media_ffamp.cpp" PROPERTIES COMPILE_OPTIONS -fexceptions)
 target_compile_options(amdesktop PRIVATE -O2 -fno-rtti -fno-exceptions -w)
 target_include_directories(amdesktop PRIVATE "$ENV{JAVA_HOME}/include/darwin")
@@ -21,6 +22,6 @@ foreach(lib skparagraph skshaper skunicode_icu skunicode_core skia pathops skcms
     target_link_libraries(amdesktop PRIVATE "${SKIA_LIBS}/lib${lib}.a")
 endforeach()
 target_link_libraries(amdesktop PRIVATE ffamp_lib
-    "-framework CoreText" "-framework CoreGraphics" "-framework CoreFoundation" "-framework Foundation" "-framework Metal"
+    "-framework CoreText" "-framework CoreGraphics" "-framework CoreFoundation" "-framework Foundation" "-framework Metal" "-framework MetalPerformanceShaders" "-framework MetalPerformanceShadersGraph"
     "-framework Vision" "-framework QuartzCore" "-framework ApplicationServices" "-framework CoreAudio" "-framework CoreVideo")
 set_target_properties(amdesktop PROPERTIES OUTPUT_NAME amdesktop)

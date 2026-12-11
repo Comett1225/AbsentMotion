@@ -1,6 +1,7 @@
 package app.absentmotion.ui.home
 
 import app.absentmotion.platform.BitmapFactory
+import app.absentmotion.ui.AppDialog
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -27,7 +28,6 @@ import androidx.compose.foundation.lazy.grid.items as gridItems
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -175,7 +175,7 @@ fun TemplatesTab(version: Int, onTemplate: (String) -> Unit, onProject: (Scene) 
         )
     }
     confirm?.let { (title, action) ->
-        AlertDialog(
+        AppDialog(
             onDismissRequest = { confirm = null },
             title = { Text(stringResource(title), color = Am.Navy) },
             dismissButton = { DialogPill(stringResource(R.string.cancel), primary = false) { confirm = null } },
@@ -311,7 +311,7 @@ internal fun decodeThumbnail(file: File, limit: Int = 512): ImageBitmap? = try {
 @Composable
 private fun RenameDialog(title: String, onDone: (String) -> Unit, onDismiss: () -> Unit) {
     var text by remember { mutableStateOf(title) }
-    AlertDialog(
+    AppDialog(
         onDismissRequest = onDismiss, title = { Text(stringResource(R.string.rename), color = Am.Navy) },
         text = {
             BasicTextField(

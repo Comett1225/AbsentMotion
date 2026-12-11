@@ -81,11 +81,29 @@ A tool is shared as a `.amtool` file: a zip with these files at the top level an
 | `tool.json` | yes | |
 | `main.js` | yes | 256 KB |
 | `logo.svg` | yes | 16 KB |
-| `*.wasm` (name of letters, digits, `.`, `_`, `-`) | no | 4 files, 1 MB each |
-| `README.md`, `LICENSE`, `LICENSE.txt` | no | |
+| `*.wasm` (name of letters, digits, `.`, `_`, `-`) | no | 4 files, 1 MB each (16 MB each when signed) |
+| Sounds: `*.mp3`, `*.wav`, `*.ogg`, `*.m4a`, `*.flac`, `*.opus` (letters, digits, spaces, `.`, `_`, `-`) | no | see the size table |
+| `README.md`, `LICENSE`, `LICENSE.txt` | no | 256 KB each |
 | `signature.json` | added by the maintainer | |
 
-The whole package is at most 2 MB (4 MB unpacked). No folders, links, hidden files or other file types.
+No folders, links, hidden files or other file types. Each sound must really be that kind of file (the app checks its first
+bytes), and a file may not unpack to more than 100 times its packed size.
+
+How big a package may be depends on whether it is signed:
+
+| | Not signed (your own tests) | Signed by AbsentMotion (Community) |
+|---|---|---|
+| Package | 2 MB | 100 MB |
+| Unpacked | 4 MB | 160 MB |
+| Files | 16 | 400 |
+| One `.wasm` | 1 MB | 16 MB |
+| WebAssembly memory per module | 64 MB (32 MB on 32-bit) | 128 MB, 256 MB on phones with 3 GB or more, 512 MB with 6 GB or more (32-bit phones stay at 32 MB) |
+
+Big packages are unpacked straight to storage, so sounds never sit in memory all at once.
+
+A **sound pack** is a tool with sounds in it: list them with `am.assets()` and add one with
+`am.project.addMedia(am.asset("whoosh.mp3"), {at: ms})`. Effect packs (`.abmfx`) only hold effects; sounds in them are left out
+because an effect cannot play sound, so ship sound effects as a tool.
 
 Make one with the script in this repository (it needs Java 17 or later):
 
@@ -116,6 +134,7 @@ java tools/ToolPack.java verify my-tool.amtool
 | `buttons` | list | Buttons in the layer tools, next to Crop and AI (see below). Each calls `onButton(id, event, am)`. |
 | `badge` | true/false | The tool may show a short label at the top of the editor with `am.ui.badge(text)`. |
 | `ticks` | true/false | `onTick(event, am)` runs once a second while a project is open and the app is in front. |
+| `window` | text | `"page"` (the default) opens the form as a full page. `"panel"` opens it in the editor as a small window over the project: a panel at the bottom on phones, a small window you can drag by its title on tablets and computers. Both close with the X or Back. Home › Tools always uses the page. |
 
 A tool needs at least one of `where`, `buttons` or `ticks`.
 
@@ -199,6 +218,8 @@ Calls need the permission in the last column. Calls you did not ask for do not e
 | `am.ui.toast(text)` | A short message (at most 80 characters) shown when the call ends; for buttons, the way to say what happened. |
 | `am.ui.badge(text)` | Label at the top of the editor, at most 24 characters; `""` hides it. Needs `badge: true`. |
 | `am.wasm.load(name)` | Loads one of the tool's `.wasm` files. See [WebAssembly](#webassembly-rust-or-c). |
+| `am.assets()` | Names of the sounds in the tool's package. |
+| `am.asset(name)` | A file handle for one of them (for `am.project.addMedia`, `am.info`, `am.trim`, a module's `readFile` ...). |
 
 ### Project (`project`)
 
@@ -208,7 +229,8 @@ Calls need the permission in the last column. Calls you did not ask for do not e
 | `am.project.layers()` | The same list as `event.layers`. |
 | `am.project.keyframes(layerId, property, keys)` | Replaces the keyframes of `location` (`[x, y]`), `rotation` (degrees), `scale` (`[x, y]`) or `opacity` (0 to 1). `keys` = `[[ms, value], ...]` in project time; times outside the layer are moved to its ends. At most 4096 keys a call and 20,000 an event. |
 | `am.project.frame({ms})` | Renders the whole project at the playhead (or at `ms`) at its full export size, at most 4096 pixels on the long side, and returns a PNG file. |
-| `am.project.addMedia(file, {at: ms})` | Adds a video or picture the tool made as a new layer. |
+| `am.project.addMedia(file, {at: ms})` | Adds a video, picture or sound the tool made, downloaded or carries as a new layer (sounds become audio layers). Raw frames must go through `am.encode` first. |
+| `am.project.media()` | The project's videos, pictures and sounds: `[{file, name, kind, layers}]`; `kind` is `"video"`, `"image"` or `"audio"`, `layers` are the ids of the layers that use it, `file` works with every media call (for example `am.frames`). |
 
 Project changes are collected and applied when your function returns, as **one undo step**. If it throws, nothing changes.
 Locked layers are left alone.
@@ -253,9 +275,45 @@ Files are handles (`"f1"`), never paths. A tool can only open what the person pi
 | `am.merge([files])` | a new file (2 to 50 videos) |
 | `am.convertImage(file, "png" or "jpg" or "webp")` | a new file |
 | `am.stills(file, [ms, ...], {side})` | a list of pictures (at most 200) |
+| `am.frames(file, {times: [ms, ...]})` or `am.frames(file, {from, to, step, side, as})` | decoded frames: `[{file, ms, width, height}]`, see [Frames](#frames) |
+| `am.encode([files], {fps, width, height})` | a new H.264 video from pictures or raw frames (1 to 600, 1 to 120 fps) |
 | `am.keyframes(file)` | key frame times in ms |
 | `am.beats(file)` | beat times in ms |
 | `am.upscale(picture, {scale: 2 or 4, anime})` | a new picture made larger with the app's AI (the one in Tools › Enhance Image). The first use downloads the AI model. Not on Compatible builds or phones too weak for AI: it throws "AI upscaling isn't available on this device". |
+
+### Frames
+
+`am.frames` reads the real frames of a video (one you picked, a project video from `am.project.media()`, or one the tool made):
+
+- `{times: [0, 40, 80]}` takes the frame nearest each time; `{from: 0, to: 2000}` takes every frame between, and `step: 100`
+  takes one every 100 ms instead.
+- `side` (16 to 4096, default 512) is the longest side; frames keep their shape and are turned the way the video is shown.
+- `as: "png"` (default) gives PNG pictures; `as: "rgba"` gives raw files of `width × height × 4` bytes (red, green, blue, alpha)
+  that a WebAssembly module can read with `readFile`.
+- At most 600 frames a call; every frame counts toward the run's 2 GB of files, and Cancel stops between frames.
+
+`am.encode(list, {fps})` puts pictures (or raw frames with `{width, height}`) back together as a video, which
+`am.project.addMedia` adds as a clip. A simple frame-doubling tool:
+
+```js
+function run(input, am) {
+  const shots = am.frames(input.video, {from: 0, to: 3000, side: 720, as: "rgba"});
+  const blend = am.wasm.load("blend.wasm");
+  const out = [];
+  for (let i = 0; i < shots.length; i++) {
+    out.push(shots[i].file);
+    if (i + 1 == shots.length) break;
+    const size = blend.readFile(shots[i].file, blend.call("a_ptr"));
+    blend.readFile(shots[i + 1].file, blend.call("b_ptr"));
+    blend.call("mix", size);
+    out.push(blend.writeFile(blend.call("out_ptr"), size, "mid" + i + ".rgba"));
+    am.progress(i / shots.length);
+  }
+  const clip = am.encode(out, {fps: 60, width: shots[0].width, height: shots[0].height});
+  am.project.addMedia(clip, {at: 0});
+  return clip;
+}
+```
 
 ### Clipboard (`clipboard`)
 
@@ -308,9 +366,11 @@ running programs, changing app settings, installing other tools, or doing anythi
 | | Limit |
 |---|---|
 | Memory | 64 MB of JavaScript memory (32 MB on 32-bit phones); 1 MB stack |
+| Package | 2 MB for your own tests, 100 MB once signed (see [The package](#the-package)) |
 | Work | A budget of JavaScript steps between app calls and in total; `onButton` and `onTick` get a quarter of what `run` gets |
 | Time | 20 seconds without an app call ends a run (5 seconds for events) |
-| WebAssembly | 2 billion instructions, 64 MB of memory (32 MB on 32-bit) per module, 4 modules per call |
+| WebAssembly | 2 billion instructions, 64 MB of memory (32 MB on 32-bit) per module, up to 512 MB for signed tools on big phones, 4 modules per call |
+| Frames | 600 per `am.frames` or `am.encode` call |
 | Files a run makes | 2 GB in all, 200 results |
 | Ticks | One `onTick` a second, only while a project is open and the app is in front |
 
@@ -345,6 +405,8 @@ const track = sim.read("f32", sim.call("track_ptr"), 270);
 | `read(type, ptr, count)` | Reads `count` values from the module's exported `memory`: `u8`, `i8`, `u16`, `i16`, `u32`, `i32`, `f32`, `f64`. At most 1,000,000. |
 | `write(type, ptr, values)` | Writes a list of numbers. |
 | `text(ptr, length)` | Reads UTF-8 text. |
+| `readFile(file, ptr)` | Copies a file handle's bytes (a raw frame, a picture, a sound, at most 32 MB) into memory at `ptr`; returns the byte count. |
+| `writeFile(ptr, length, name)` | Saves `length` bytes from memory as a new file of the run and returns its handle (a `.rgba` name makes a raw frame for `am.encode`; `.png`, `.wav` and so on work with the other calls). |
 
 Pass arrays through a static buffer the module exports a pointer to, as above.
 
@@ -496,3 +558,5 @@ To try the maths of a WebAssembly module quickly, keep a small `run` that calls 
 | am.X is not a function / cannot read property of undefined | The tool did not ask for the permission that call needs. |
 | the tool ran too long | A loop that does not end, or too much work for one call. |
 | WebAssembly: ... | A trap or a module the app can't load. |
+| X is not a sound file this app can play. | A file named like a sound whose first bytes are not that kind of sound. |
+| The tool is too big. | Over the size table in [The package](#the-package) for its trust level. |

@@ -1,6 +1,8 @@
 package app.absentmotion.ui.home
 
 import app.absentmotion.library.sha256String
+import app.absentmotion.library.writeAtomically
+import app.absentmotion.library.writeFileAtomically
 import app.absentmotion.platform.readAtMost
 import java.io.File
 import java.net.HttpURLConnection
@@ -21,8 +23,13 @@ internal class HttpCache(private val dir: File) {
                     val stream = if (connection.contentEncoding.equals("gzip", ignoreCase = true)) GZIPInputStream(raw) else raw
                     val bytes = stream.use { it.readAtMost(maxBytes + 1) }
                     if (bytes.size > maxBytes) return@get null
-                    connection.getHeaderField("ETag")?.let { value ->
-                        runCatching { dir.mkdirs(); body.writeBytes(bytes); tag.writeText(value) }
+                    connection.getHeaderField("ETag")?.trim()?.takeIf { it.isNotEmpty() }?.let { value ->
+                        runCatching {
+                            dir.mkdirs()
+                            if (tag.exists() && !tag.delete()) throw java.io.IOException("Failed to clear stale etag")
+                            writeFileAtomically(body, sync = false) { it.write(bytes) }
+                            writeAtomically(tag, value, sync = false)
+                        }
                     } ?: runCatching { tag.delete() }
                     bytes
                 }

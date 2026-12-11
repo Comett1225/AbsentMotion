@@ -26,7 +26,7 @@ data class EffectParam(
     val layerTime: Boolean = false,
     val after: String? = null,
     val legacyDefault: String? = null,
-    val showWhen: Pair<String, Set<Int>>? = null,
+    val showWhen: Map<String, Set<Int>>? = null,
     val palette: Boolean = false,
     val slow: Int = 1,
     val section: String? = null,
@@ -67,7 +67,7 @@ data class EffectParam(
             val default = format(id, kind, d)
             val legacyDefault = if (json.has("legacyDefault")) format(id, kind, json.get("legacyDefault")) else null
             val showWhen = json.optJSONObject("when")?.let { o ->
-                o.keys().asSequence().firstOrNull()?.let { key -> key to o.getJSONArray(key).let { a -> List(a.length()) { a.getInt(it) }.toSet() } }
+                o.keys().asSequence().associateWith { key -> o.getJSONArray(key).let { a -> List(a.length()) { a.getInt(it) }.toSet() } }.takeIf { it.isNotEmpty() }
             }
             val section = json.optString("section").takeIf { it.isNotBlank() }
             val header = json.optBoolean("header") && kind == "switch" && section != null
@@ -181,10 +181,11 @@ data class EffectDefinition(
     }
 
     fun shown(param: EffectParam, instance: XmlNode, t: Float): Boolean {
-        val (id, values) = param.showWhen ?: return true
-        val raw = instance.children.firstOrNull { it.name == "property" && it["name"] == id }?.valueAt(t) ?: params.firstOrNull { it.id == id }?.missingDefault
-        val number = when (raw) { "true" -> 1f; "false" -> 0f; else -> raw?.toFloatOrNull() }
-        return number?.let { kotlin.math.round(it).toInt() } in values
+        return (param.showWhen ?: return true).all { (id, values) ->
+            val raw = instance.children.firstOrNull { it.name == "property" && it["name"] == id }?.valueAt(t) ?: params.firstOrNull { it.id == id }?.missingDefault
+            val number = when (raw) { "true" -> 1f; "false" -> 0f; else -> raw?.toFloatOrNull() }
+            number?.let { kotlin.math.round(it).toInt() } in values
+        }
     }
 
     fun runtimeXml(): String = XmlNode("effect", listOfNotNull("id" to id, sksl?.let { "sksl" to it }, repeat?.let { "repeat" to it },

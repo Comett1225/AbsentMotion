@@ -203,7 +203,11 @@ private suspend fun writeMp3(rate: Int, channels: Int, kbps: Int, totalFrames: L
         out.write(encoder.flush())
         out.flush()
         val tag = encoder.tag()
-        if (tag.isNotEmpty()) Os.pwrite(fd, tag, 0, tag.size, 0)
+        if (tag.isNotEmpty()) try {
+            Os.pwrite(fd, tag, 0, tag.size, 0)
+        } catch (e: android.system.ErrnoException) {
+            if (e.errno != android.system.OsConstants.ESPIPE) throw e
+        }
     }
 }
 
@@ -252,10 +256,24 @@ private suspend fun encodeAudio(
     } finally {
         withContext(NonCancellable) {
             stop.set(true)
-            workers.forEach { it.join() }
-            runCatching { codec.stop() }
+            if (!joinBounded(workers, 1_500L)) {
+                runCatching { codec.stop() }
+                joinBounded(workers, 1_000L)
+            } else {
+                runCatching { codec.stop() }
+            }
             codec.release()
             mux.release()
         }
     }
+}
+
+internal fun joinBounded(threads: List<Thread>, totalMs: Long): Boolean {
+    val deadline = System.nanoTime() + totalMs * 1_000_000L
+    for (thread in threads) {
+        val leftMs = (deadline - System.nanoTime()) / 1_000_000L
+        if (leftMs <= 0) break
+        runCatching { thread.join(leftMs) }
+    }
+    return threads.none { it.isAlive }
 }

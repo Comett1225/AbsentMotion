@@ -1,6 +1,8 @@
 package app.absentmotion.ui.editor
 
 import androidx.compose.foundation.background
+import app.absentmotion.ui.theme.scrimClose
+import app.absentmotion.ui.theme.windowFade
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.verticalScroll
@@ -82,10 +84,11 @@ internal fun LoopSheet(state: EditorState, layer: Layer, onClose: () -> Unit) {
     val offLabel = stringResource(R.string.loop_live_off)
     val repeatCounts = listOf(2, 3, 4, 6, 8)
     val pauses = listOf(0, 100, 250, 500, 1000)
-    Dialog(onClose, sheetDialogProperties()) {
-        PhoneScreen(onDismiss = onClose, sheet = true) {
+    val fade = app.absentmotion.ui.theme.rememberWindowFade(onClose)
+    Dialog(fade::close, sheetDialogProperties()) {
+        PhoneScreen(onDismiss = fade::close, sheet = true) {
             Box(
-                Modifier.fillMaxSize().clickable(interactionSource = null, indication = null, onClick = onClose).systemBarsPadding(),
+                Modifier.fillMaxSize().windowFade(fade).scrimClose(fade::close).systemBarsPadding(),
                 if (deskLayout) Alignment.Center else Alignment.BottomCenter,
             ) {
                 Column(Modifier.fillMaxWidth().clip(SheetShape).background(Am.Panel).clickable(interactionSource = null, indication = null) {}.verticalScroll(rememberScrollState()).padding(16.dp)) {

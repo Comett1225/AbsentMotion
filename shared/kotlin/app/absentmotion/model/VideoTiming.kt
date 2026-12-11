@@ -68,9 +68,11 @@ class VideoTiming(layer: Layer) {
 
     private fun itemAt(media: Double): Double {
         val first = points.first(); val last = points.last()
+        if (!media.isFinite()) return if (media > 0.0) last.item else first.item
         if (media <= first.media) return first.item + (media - first.media) / first.speed
         if (media >= last.media) return last.item + (media - last.media) / last.speed
         val next = points.indexOfFirst { it.media > media }
+        if (next <= 0) return last.item
         val a = points[next - 1]; val b = points[next]
         val acceleration = (b.speed - a.speed) / (b.item - a.item)
         val distance = media - a.media
@@ -81,9 +83,11 @@ class VideoTiming(layer: Layer) {
 
     private fun mediaAt(item: Double): Double {
         val first = points.first(); val last = points.last()
+        if (!item.isFinite()) return if (item > 0.0) last.media else first.media
         if (item <= first.item) return first.media + (item - first.item) * first.speed
         if (item >= last.item) return last.media + (item - last.item) * last.speed
         val next = points.indexOfFirst { it.item > item }
+        if (next <= 0) return last.media
         val a = points[next - 1]; val b = points[next]
         val elapsed = item - a.item
         return a.media + a.speed * elapsed + (b.speed - a.speed) * elapsed * elapsed / (2 * (b.item - a.item))
@@ -100,9 +104,11 @@ class VideoTiming(layer: Layer) {
             return (abs(remapped(at + 1)!! - remapped(at - 1)!!) / 2).toFloat()
         }
         val item = itemAt(origin) + localMs
+        if (!item.isFinite()) return if (item > 0.0) points.last().speed.toFloat() else points.first().speed.toFloat()
         if (item <= points.first().item) return points.first().speed.toFloat()
         if (item >= points.last().item) return points.last().speed.toFloat()
         val next = points.indexOfFirst { it.item > item }
+        if (next <= 0) return points.last().speed.toFloat()
         val a = points[next - 1]; val b = points[next]
         return (a.speed + (b.speed - a.speed) * (item - a.item) / (b.item - a.item)).toFloat()
     }
@@ -180,7 +186,7 @@ internal class Around(val pair: FramePair, val gap: Long)
 private const val PAIR_SNAP = 0.005
 
 fun Layer.framePair(timeMs: Double, scene: Scene, stamps: LongArray): FramePair =
-    pairAround(timeMs, scene, stamps)?.pair ?: FramePair(stamps.first(), stamps.first(), 0f)
+    pairAround(timeMs, scene, stamps)?.pair ?: stamps.firstOrNull()?.let { FramePair(it, it, 0f) } ?: FramePair(0L, 0L, 0f)
 
 internal fun Layer.pairAround(timeMs: Double, scene: Scene, stamps: LongArray): Around? {
     val fill = mediaFill ?: return null
@@ -288,8 +294,10 @@ fun Scene.withSplit(layer: Layer, frame: Int, newId: Long, nextId: () -> Long = 
 }
 
 fun Layer.retimedVideo(start: Int, end: Int): Layer {
+    if (end <= start) return this
     val timing = VideoTiming(this)
     val length = endTime - startTime
+    if (length <= 0) return copy(node = node.with("startTime", "$start").with("endTime", "$end"))
     val span = timing.mediaMs(length.toDouble()) - timing.mediaMs(0.0)
     val speed = (span / (end - start)).toFloat().coerceAtLeast(0.001f)
     val k = length.toFloat() / (end - start)
@@ -303,7 +311,7 @@ fun Layer.retimedVideo(start: Int, end: Int): Layer {
 }
 
 fun Layer.timeStretchedTo(end: Int): Layer {
-    if (end <= startTime || end == endTime) return this
+    if (end <= startTime || end == endTime || endTime <= startTime) return this
     if (remapped) return copy(node = node.with("endTime", "$end"))
     val k = (end - startTime).toDouble() / (endTime - startTime)
     var n = retimedVideo(startTime, end).node

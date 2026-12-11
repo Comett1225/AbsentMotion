@@ -64,11 +64,24 @@ import app.absentmotion.ui.editor.panels.sliderSemantics
 import app.absentmotion.ui.HoldName
 
 private val VolumeGreen get() = Am.AccentLit
+private val VolumeBoost get() = Am.Gold
 private val TrackOff get() = Am.Well
 private val ValueBox get() = Am.PanelInset
 private val SliderPad = 45.px
 private val ThumbRadius = 5.9.dp
 private val BarShape = RoundedCornerShape(4.dp)
+
+private fun gainToFraction(gain: Float): Float {
+    val g = gain.coerceIn(0f, MAX_GAIN)
+    return if (g <= 1f) g * 0.5f else 0.5f + ((g - 1f) / (MAX_GAIN - 1f)) * 0.5f
+}
+
+private fun fractionToGain(fraction: Float): Float {
+    val f = fraction.coerceIn(0f, 1f)
+    if (kotlin.math.abs(f - 0.5f) <= 0.025f) return 1f
+    val raw = if (f <= 0.5f) f * 2f else 1f + (f - 0.5f) * 2f * (MAX_GAIN - 1f)
+    return (raw * 100f).roundToInt() / 100f
+}
 
 @Composable
 internal fun VolumePanel(state: EditorState, modifier: Modifier = Modifier) {
@@ -89,7 +102,7 @@ internal fun VolumePanel(state: EditorState, modifier: Modifier = Modifier) {
 private fun VolumeMain(state: EditorState, layer: Layer, modifier: Modifier, openEffects: () -> Unit) {
     SideEffect { state.keyTarget = KeyTarget(GainRef, "1.000000") }
     BackHandler { if (state.easingOpen) state.easingOpen = false else state.volumeOpen = false }
-    if (state.easingOpen) {
+    if (state.easingOpen && !LocalRail.current) {
         EasingPanel(state, modifier)
         return
     }
@@ -120,18 +133,18 @@ private fun VolumeMain(state: EditorState, layer: Layer, modifier: Modifier, ope
                     HoldName(stringResource(R.string.a11y_easing))
                 }
             }
-            Row(Modifier.weight(1f).fillMaxHeight(), verticalAlignment = Alignment.CenterVertically) {
-                Spacer(Modifier.width(65.px))
-                Icon(AudioIcons.Level, null, Modifier.size(15.dp, 12.dp), tint = Am.OnDark.copy(alpha = 0.5f))
-                Spacer(Modifier.width(23.px))
-                VolumeSlider(percent, state, Modifier.width(440.px).height(113.px))
-                Spacer(Modifier.width(23.px))
-                Box(Modifier.width(158.px).height(101.px).clip(RoundedCornerShape(4.dp)).background(ValueBox).typeOnDoubleTap {
+            Row(Modifier.weight(1f).fillMaxHeight().padding(end = 24.px), verticalAlignment = Alignment.CenterVertically) {
+                Spacer(Modifier.width(42.px))
+                Icon(AudioIcons.Level, null, Modifier.size(15.dp, 12.dp), tint = if (percent > 100) VolumeBoost else Am.OnDark.copy(alpha = 0.5f))
+                Spacer(Modifier.width(20.px))
+                VolumeSlider(percent, state, Modifier.weight(1f).height(113.px))
+                Spacer(Modifier.width(20.px))
+                Box(Modifier.width(172.px).height(101.px).clip(RoundedCornerShape(4.dp)).background(ValueBox).typeOnDoubleTap {
                     state.keypad = KeypadRequest(listOf(KeypadField(volumeLabel, layer.gain * 100, "%", 0f, MAX_GAIN * 100)), 0) { values ->
                         state.setGain(values[0].coerceIn(0f, MAX_GAIN * 100) / 100f)
                     }
                 }, Alignment.Center) {
-                    Text("$percent", color = Am.OnDark, fontSize = 14.sp, maxLines = 1)
+                    Text("$percent%", color = if (percent > 100) VolumeBoost else Am.OnDark, fontSize = 14.sp, maxLines = 1)
                 }
             }
         }
@@ -146,7 +159,7 @@ private fun VolumeSlider(percent: Int, state: EditorState, modifier: Modifier) {
             fun update(x: Float) {
                 val pad = SliderPad.toPx()
                 val fraction = ((x - pad) / (size.width - 2 * pad).coerceAtLeast(1f)).coerceIn(0f, 1f)
-                state.setGain((fraction * MAX_GAIN * 100).roundToInt() / 100f, "gain")
+                state.setGain(fractionToGain(fraction), "gain")
             }
             down.consume()
             update(down.position.x)
@@ -161,10 +174,15 @@ private fun VolumeSlider(percent: Int, state: EditorState, modifier: Modifier) {
     }) {
         val pad = SliderPad.toPx()
         val cy = size.height / 2
-        val x = pad + (size.width - 2 * pad) * (percent / (MAX_GAIN * 100)).coerceIn(0f, 1f)
+        val span = (size.width - 2 * pad).coerceAtLeast(1f)
+        val unityX = pad + span * 0.5f
+        val x = pad + span * gainToFraction(percent / 100f)
         val thickness = 6.px.toPx()
         drawLine(TrackOff, Offset(pad, cy), Offset(size.width - pad, cy), thickness, StrokeCap.Round)
-        drawLine(VolumeGreen, Offset(pad, cy), Offset(x, cy), thickness, StrokeCap.Round)
-        drawCircle(VolumeGreen, ThumbRadius.toPx(), Offset(x, cy))
+        drawLine(Am.OnDark.copy(alpha = 0.35f), Offset(unityX, cy - 6.dp.toPx()), Offset(unityX, cy + 6.dp.toPx()), 1.5.dp.toPx(), StrokeCap.Round)
+        val normalEnd = minOf(x, unityX)
+        if (normalEnd > pad) drawLine(VolumeGreen, Offset(pad, cy), Offset(normalEnd, cy), thickness, StrokeCap.Round)
+        if (x > unityX) drawLine(VolumeBoost, Offset(unityX, cy), Offset(x, cy), thickness, StrokeCap.Round)
+        drawCircle(if (percent > 100) VolumeBoost else VolumeGreen, ThumbRadius.toPx(), Offset(x, cy))
     }
 }

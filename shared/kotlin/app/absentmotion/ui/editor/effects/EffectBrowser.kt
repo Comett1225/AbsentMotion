@@ -1,6 +1,7 @@
 package app.absentmotion.ui.editor.effects
 
 import app.absentmotion.ui.tutorial.tutorialGuard
+import app.absentmotion.ui.AppDialog
 import app.absentmotion.ui.tutorial.tutorialTarget
 
 import app.absentmotion.platform.asImageBitmap
@@ -105,6 +106,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isCtrlPressed
@@ -119,6 +121,7 @@ import androidx.compose.ui.input.pointer.util.addPointerInputChange
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.findRootCoordinates
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import app.absentmotion.ui.theme.Motion
@@ -240,6 +243,39 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
         }
     }
     BackHandler(onBack = ::back)
+    val canPull by androidx.compose.runtime.rememberUpdatedState(detail == null && !searching && (packCategory != null || creator != null || fromAudio || category != null && !audio))
+    val goBack by androidx.compose.runtime.rememberUpdatedState(::back)
+    val pullScope = rememberCoroutineScope()
+    val pulled = remember { androidx.compose.animation.core.Animatable(0f) }
+    val desktop = PlatformFeatures.desktop
+    val pullLimit = with(androidx.compose.ui.platform.LocalDensity.current) { (if (desktop) 140.dp else 76.dp).toPx() }
+    val pullFlickMin = with(androidx.compose.ui.platform.LocalDensity.current) { 26.dp.toPx() }
+    val pullFlickVel = with(androidx.compose.ui.platform.LocalDensity.current) { 520.dp.toPx() }
+    val pullGain = if (desktop) 0.6f else 0.78f
+    val pullConnection = remember(pullLimit, desktop) {
+        object : androidx.compose.ui.input.nestedscroll.NestedScrollConnection {
+            override fun onPreScroll(available: androidx.compose.ui.geometry.Offset, source: androidx.compose.ui.input.nestedscroll.NestedScrollSource): androidx.compose.ui.geometry.Offset {
+                if (pulled.value <= 0f || available.y >= 0f) return androidx.compose.ui.geometry.Offset.Zero
+                val used = maxOf(available.y, -pulled.value)
+                pullScope.launch { pulled.snapTo(pulled.value + used) }
+                return androidx.compose.ui.geometry.Offset(0f, used)
+            }
+
+            override fun onPostScroll(consumed: androidx.compose.ui.geometry.Offset, available: androidx.compose.ui.geometry.Offset, source: androidx.compose.ui.input.nestedscroll.NestedScrollSource): androidx.compose.ui.geometry.Offset {
+                if (!canPull || source != androidx.compose.ui.input.nestedscroll.NestedScrollSource.UserInput || available.y <= 0f) return androidx.compose.ui.geometry.Offset.Zero
+                pullScope.launch { pulled.snapTo((pulled.value + available.y * pullGain).coerceAtMost(pullLimit * 1.5f)) }
+                return androidx.compose.ui.geometry.Offset(0f, available.y)
+            }
+
+            override suspend fun onPreFling(available: androidx.compose.ui.unit.Velocity): androidx.compose.ui.unit.Velocity {
+                if (pulled.value <= 0f) return androidx.compose.ui.unit.Velocity.Zero
+                val far = pulled.value >= pullLimit || (!desktop && pulled.value >= pullFlickMin && available.y >= pullFlickVel)
+                if (far) goBack()
+                pulled.animateTo(0f, if (far) androidx.compose.animation.core.snap() else Motion.fast())
+                return available
+            }
+        }
+    }
     fun favourite(effect: EffectDefinition) {
         favourites = if (effect.id in favourites) favourites - effect.id else favourites + effect.id
         history.edit().putStringSet("favourites", favourites).apply()
@@ -304,10 +340,17 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
         .map { (slug, effects) -> (CreatorCategoryPrefix + slug) to creatorName(effects) }
     val listed = catalog.categories.let { all -> if (hasSound) all.filter { it.first != "ai" } + ("audio" to audioName) + all.filter { it.first == "ai" } else all } +
         creatorCategories + (AddedEffectCategory to addedName)
-    val page = listOf(searching, category, creator)
+    val page = listOf(searching, category, creator, packCategory)
     var shownDetail by remember { mutableStateOf<EffectDefinition?>(null) }
     if (detail != null) shownDetail = detail
-    fun pageAt() = if (audio || searching || detail != null || creator != null) -1 else listed.indexOfFirst { it.first == category }
+    val packOrder = folderCategories?.keys?.sortedBy { key -> catalog.categories.indexOfFirst { it.first == key }.let { if (it < 0) Int.MAX_VALUE else it } }
+    val inPack = !audio && !searching && detail == null && creatorPage != null && packCategory != null && packOrder != null
+    fun pages() = if (inPack) packOrder.size else listed.size
+    fun pageAt() = when {
+        inPack -> packOrder.indexOf(packCategory)
+        audio || searching || detail != null || creator != null -> -1
+        else -> listed.indexOfFirst { it.first == category }
+    }
     val at = pageAt()
     val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
     val tick = app.absentmotion.ui.editor.rememberHaptic(state)
@@ -316,8 +359,12 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
     var slid by remember { mutableStateOf<Any?>(null) }
     val pull = remember { floatArrayOf(0f) }
     val sliding = remember { arrayOfNulls<Job>(1) }
+    fun showPage(to: Int) {
+        if (inPack) packCategory = packOrder[to] else category = listed[to].first
+        slid = listOf(searching, category, creator, packCategory)
+    }
     LaunchedEffect(page) { if (page != slid) slid = null }
-    val depth = when { creator != null && !searching -> 2; searching || category != null -> 1; else -> 0 }
+    val depth = when { creator != null && !searching -> 2; searching || category != null -> 1; else -> 0 } + if (creatorPage != null && packCategory != null && !searching) 1 else 0
     val lastDepth = remember { intArrayOf(depth) }
     val way = remember(page) { (depth - lastDepth[0]).sign.also { lastDepth[0] = depth } }
     val slide = Modifier.graphicsLayer { translationX = shift }
@@ -328,27 +375,23 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
     }
     fun swipeDrag(dx: Float, width: Float) {
         pull[0] += dx
-        shift = pull[0] * if (EffectSwipe.page(pageAt(), listed.size, pull[0], rtl) != null) 0.25f else 0.08f
+        shift = pull[0] * if (EffectSwipe.page(pageAt(), pages(), pull[0], rtl) != null) 0.25f else 0.08f
     }
     fun swipeEnd(velocity: Float?, width: Float) {
-        val to = EffectSwipe.page(pageAt(), listed.size, pull[0], rtl)
+        val to = EffectSwipe.page(pageAt(), pages(), pull[0], rtl)
         val way = sign(pull[0])
         if (to == null || velocity == null || !EffectSwipe.commits(abs(pull[0]), width, velocity * way, EffectSwipe.PAGE_SHARE, EffectSwipe.FLING_DP * density.density)) {
             sliding[0] = scope.launch { animate(shift, 0f, animationSpec = spring()) { v, _ -> shift = v } }
             return
         }
-        val next = listed[to].first
-        category = next
-        slid = listOf(false, next, null)
+        showPage(to)
         sliding[0] = scope.launch { animate(-way * EffectSwipe.SLIDE_DP * density.density, 0f, animationSpec = Motion.enter()) { v, _ -> shift = v } }
     }
     val rootFocus = remember { FocusRequester() }
     if (deskLayout) LaunchedEffect(Unit) { rootFocus.requestFocus() }
     fun keyPage(pull: Float, rtl: Boolean): Boolean {
-        val to = EffectSwipe.page(pageAt(), listed.size, pull, rtl) ?: return false
-        val next = listed[to].first
-        category = next
-        slid = listOf(false, next, null)
+        val to = EffectSwipe.page(pageAt(), pages(), pull, rtl) ?: return false
+        showPage(to)
         return true
     }
     fun browserKey(event: androidx.compose.ui.input.key.KeyEvent): Boolean {
@@ -440,8 +483,14 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
         }
         }
         Row(Modifier.fillMaxSize()) {
-        Box(Modifier.weight(2f).fillMaxHeight()) {
-        Swap(page, Modifier.fillMaxSize().effectSwipe(at >= 0, ::swipeStart, ::swipeDrag, ::swipeEnd), rise = if (slid == page || way != 0) 0.dp else 8.dp, shift = if (slid == page) 0.dp else 48.dp * way * (if (rtl) -1 else 1)) {
+        Box(Modifier.weight(2f).fillMaxHeight().nestedScroll(pullConnection)) {
+        Swap(page, Modifier.fillMaxSize().graphicsLayer {
+            val share = (pulled.value / pullLimit).coerceIn(0f, 1f)
+            alpha = 1f - share * 0.7f
+            translationY = pulled.value * 0.5f
+            scaleX = 1f - share * 0.05f
+            scaleY = 1f - share * 0.05f
+        }.effectSwipe(at >= 0, ::swipeStart, ::swipeDrag, ::swipeEnd), rise = if (slid == page || way != 0) 0.dp else 8.dp, shift = if (slid == page) 0.dp else 48.dp * way * (if (rtl) -1 else 1)) {
         if (catalog.message != null && !audio && creatorPage == null && category != AddedEffectCategory &&
             (app.absentmotion.platform.effectsMessageOnHome() ||
                 (category != null && category != "ai" && category != "audio" && category != "voice" && !searching && catalog.listed(category).isEmpty()))
@@ -476,7 +525,7 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
                 searching -> byName + byPreset
                 else -> catalog.listed(category).sortedWith(compareBy({ it.isAdded }, { it.name.lowercase() }))
             }
-            val actions = if (app.absentmotion.platform.PlatformFeatures.ai && (searching || category == "ai")) AiAction.entries.filter { it.offered && (!audio || it == AiAction.Noise) && matchesSearch(query, stringResource(it.title)) } else emptyList()
+            val actions = if (app.absentmotion.platform.PlatformFeatures.ai && (searching || category == "ai")) AiAction.entries.filter { it.offered && (!audio || it == AiAction.Noise) && matchesSearch(query, stringResource(it.title), *it.aliases.toTypedArray()) } else emptyList()
             val resultGrid = grids.getOrPut(if (searching) "search:$query" else creatorPage?.let { CreatorCategoryPrefix + it } ?: category.orEmpty()) { androidx.compose.foundation.lazy.grid.LazyGridState() }
             LazyVerticalGrid(if (deskLayout || twoPane) GridCells.Adaptive(120.dp) else GridCells.Fixed(3), Modifier.fillMaxSize().then(slide).deskScrollbar(resultGrid), resultGrid, contentPadding = PaddingValues(if (deskLayout) 16.dp else 10.dp)) {
                 if (app.absentmotion.platform.PlatformFeatures.ai && hasSound && (category == "ai" || searching && matchesSearch(query, context.getString(R.string.auto_captions)))) {
@@ -489,13 +538,16 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
                     }
                 }
                 if (addedPage && creator == null) {
+                    val packSlugs = officialPacks.associate { pack -> pack.name to packSlug(pack, definitions) }
                     items(officialPacks, key = { "pack-${it.name}" }) { pack ->
-                        OfficialPackTile(pack, 100f) { if (app.absentmotion.ui.home.sessionAllowed) openPack = pack else askPack = pack }
+                        val slug = packSlugs[pack.name]
+                        val download = { if (app.absentmotion.ui.home.sessionAllowed) openPack = pack else askPack = pack }
+                        OfficialPackTile(pack, 100f, slug, slug != null && slug in catalog.shownAddedCreators, download) { if (slug != null) creator = slug else download() }
                     }
-                    item(key = "add-effect") { AddEffectTile(100f, pickFile) }
-                    items(creatorTiles, key = { "creator-${it.key}" }) { (slug, effects) ->
+                    items(creatorTiles.filter { it.key !in packSlugs.values }, key = { "creator-${it.key}" }) { (slug, effects) ->
                         AddedCreatorTile(catalog, slug, creatorName(effects), creatorPicture(effects, packCovers()), 100f) { creator = slug }
                     }
+                    item(key = "add-effect") { AddEffectTile(100f, pickFile) }
                     if (creators.isEmpty()) item(key = "added-empty", span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) { AddedEffectsEmpty() }
                 }
                 items(actions, key = { "ai-${it.name}" }) { action -> AiTile(action, layer, ai) }
@@ -571,7 +623,7 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
         }
     }
     askPack?.let { pack ->
-        androidx.compose.material3.AlertDialog(
+        AppDialog(
             onDismissRequest = { askPack = null },
             title = { Text(stringResource(R.string.community_ask_title), color = Am.Navy) },
             text = { Text(stringResource(R.string.community_ask_note), color = Am.HomeMid) },
@@ -604,7 +656,7 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
 
 internal val VoiceOrder = listOf(FxKind.HighPitch, FxKind.LowPitch, FxKind.Voice)
 
-internal val AudioOrder = listOf(FxKind.Reverb, FxKind.Echo, FxKind.Eq, FxKind.LowPass, FxKind.HighPass, FxKind.Compressor, FxKind.Gate, FxKind.Vibrato, FxKind.RingModulator)
+internal val AudioOrder = listOf(FxKind.Reverb, FxKind.Echo, FxKind.BassBoost, FxKind.Eq, FxKind.LowPass, FxKind.HighPass, FxKind.Compressor, FxKind.Gate, FxKind.Vibrato, FxKind.RingModulator)
 
 private val BrowserBg get() = Am.Field
 private val RecommendedBg get() = Am.PanelInset
@@ -781,20 +833,40 @@ internal fun officialEffectPacks(context: app.absentmotion.platform.Context): Li
     app.absentmotion.library.parseCommunityIndex(text, app.absentmotion.BuildConfig.VERSION_CODE).items.filter { it.official }
 }.getOrDefault(emptyList())
 
+internal fun packSlug(pack: app.absentmotion.library.CommunityItem, definitions: List<EffectDefinition>): String? {
+    val ids = pack.contents.mapTo(HashSet()) { AddedEffectPrefix + it.id }
+    return definitions.firstOrNull { it.isAdded && it.id in ids }?.addedCreator
+}
+
 @Composable
-private fun OfficialPackTile(pack: app.absentmotion.library.CommunityItem, width: Float, onOpen: () -> Unit) {
+private fun OfficialPackTile(pack: app.absentmotion.library.CommunityItem, width: Float, slug: String?, shown: Boolean, onAdd: () -> Unit, onOpen: () -> Unit) {
     val context = LocalContext.current
+    var menu by remember(pack.name) { mutableStateOf(false) }
     val logo by androidx.compose.runtime.produceState<androidx.compose.ui.graphics.ImageBitmap?>(null, pack.name) {
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
             runCatching { context.assets.open("effect-packs/${pack.name}.png").use { it.readBytes() } }.getOrNull()
                 ?.let { runCatching { app.absentmotion.platform.BitmapFactory.decodeByteArray(it, 0, it.size)?.asImageBitmap() }.getOrNull() }
         }
     }
-    Column(Modifier.width(width.dp).clip(RoundedCornerShape(6.dp)).hoverFill(6.dp, Am.Field).handCursor().clickable(onClick = onOpen).padding(5.dp),
+    val hold = { if (slug != null) menu = true }
+    Column(Modifier.width(width.dp).clip(RoundedCornerShape(6.dp)).hoverFill(6.dp, Am.Field).handCursor().rightClick(hold).combinedClickable(onClick = onOpen, onLongClick = hold).padding(5.dp),
         horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.size((width - 7).dp).clip(RoundedCornerShape(5.dp)).background(RecommendedBg), Alignment.Center) {
             logo?.let { androidx.compose.foundation.Image(it, pack.title, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
                 ?: Icon(app.absentmotion.ui.home.HomeIcons.Folder, null, Modifier.size(30.dp), tint = Am.OnDark)
+            if (slug != null) {
+                Row(Modifier.align(Alignment.BottomEnd).padding(4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    val addLabel = stringResource(R.string.added_effect_add)
+                    Box(Modifier.size(24.dp).clip(RoundedCornerShape(4.dp)).background(RecommendedBg).clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = addLabel, onClick = onAdd)
+                        .semantics { contentDescription = addLabel }, Alignment.Center) {
+                        Icon(ChromeIcons.Plus, null, Modifier.size(16.dp), tint = Am.OnDark)
+                    }
+                    Box(Modifier.size(24.dp).clip(RoundedCornerShape(4.dp)).background(RecommendedBg), Alignment.Center) {
+                        Icon(app.absentmotion.ui.home.HomeIcons.Folder, null, Modifier.size(18.dp), tint = Am.OnDark)
+                    }
+                }
+                AddedCreatorMenu(slug, shown, menu) { menu = false }
+            }
         }
         Text(pack.title, Modifier.fillMaxWidth().padding(top = 4.dp), color = Am.OnDark, fontSize = if (deskLayout) 12.sp else 8.sp,
             lineHeight = if (deskLayout) 14.sp else 9.sp, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)

@@ -11,6 +11,18 @@
     "pepper": {"commons": "File:2021-10-10 Pepper by-David-Revoy.jpg", "crop": [0.42, 0.5, 0.85], "credit": "David Revoy, CC BY 4.0"},
     "cozy": {"commons": "File:2023-11-22 Cozy by-David-Revoy.jpg", "crop": [0.56, 0.5, 1.0], "credit": "David Revoy, CC BY 4.0"},
     "meadow": {"commons": "File:Big.Buck.Bunny.-.Landscape.png", "crop": [0.3, 0.5, 1.0], "credit": "(c) copyright Blender Foundation | www.bigbuckbunny.org, CC BY 3.0"},
+    "neon": {
+      "commons": "File:Neon streets (Unsplash).jpg",
+      "crop": [0.6, 0.55, 0.55]
+    },
+    "jellyfish": {
+      "commons": "File:Waikiki Aquarium Jellyfish.jpg",
+      "crop": [0.43, 0.42, 0.82]
+    },
+    "balloon": {
+      "commons": "File:Hot Air Balloon over Lake.jpg",
+      "crop": [0.4, 0.34, 0.52]
+    },
     "grid": {"grid": 32}
   },
   "effects": {

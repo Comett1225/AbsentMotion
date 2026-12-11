@@ -11,6 +11,7 @@ import app.absentmotion.model.keyframeAt
 import app.absentmotion.model.keyframes
 import app.absentmotion.model.mediaUris
 import app.absentmotion.model.withKeyframes
+import app.absentmotion.model.LINK_EDITED
 import app.absentmotion.model.Layer
 import app.absentmotion.model.Scene
 import app.absentmotion.model.XmlNode
@@ -22,6 +23,8 @@ import app.absentmotion.model.withoutValueLinks
 import kotlin.math.roundToInt
 
 internal val Layer.isPlainGroup: Boolean get() = kind == "embedScene" && link == null && nested != null && cutoutMatte == null
+
+internal val Layer.isEditableGroup: Boolean get() = kind == "embedScene" && nested != null && cutoutMatte == null
 
 internal val Layer.picksFrames: Boolean get() = isPlainGroup || (kind == "embedScene" && link != null && nested != null)
 
@@ -40,7 +43,7 @@ private fun Scene.groupNode(id: Long): XmlNode? = node.children.firstOrNull { it
 internal fun Scene.focused(path: List<Long>): Scene? {
     if (path.isEmpty()) return this
     var inner: Scene = this
-    for (id in path) inner = inner.groupNode(id)?.let(::Layer)?.takeIf { it.isPlainGroup }?.nested ?: return null
+    for (id in path) inner = inner.groupNode(id)?.let(::Layer)?.takeIf { it.isEditableGroup }?.nested ?: return null
     val have = inner.media.map { it.uri }.toSet()
     val shared = node.children.filter { it.name == "media" && it["uri"] !in have }
     return Scene(inner.node.copy(children = shared + inner.node.children))
@@ -49,7 +52,7 @@ internal fun Scene.focused(path: List<Long>): Scene? {
 internal fun Scene.openablePath(path: List<Long>): List<Long> {
     var inner: Scene = this
     path.forEachIndexed { i, id ->
-        inner = inner.groupNode(id)?.let(::Layer)?.takeIf { it.isPlainGroup }?.nested ?: return path.take(i)
+        inner = inner.groupNode(id)?.let(::Layer)?.takeIf { it.isEditableGroup }?.nested ?: return path.take(i)
     }
     return path
 }
@@ -79,7 +82,8 @@ private fun Scene.replaceInside(path: List<Long>, inner: Scene): Scene {
     val group = groupNode(id) ?: return this
     val child = Layer(group).nested ?: return this
     val next = if (path.size == 1) inner else child.replaceInside(path.drop(1), inner)
-    return Scene(node.copy(children = node.children.map { if (it === group) it.withChild("scene", next.node) else it }))
+    val marked = if (group["link"] != null && next.node != child.node) group.with(LINK_EDITED, "true") else group
+    return Scene(node.copy(children = node.children.map { if (it === group) marked.withChild("scene", next.node) else it }))
 }
 
 internal val Layer.canUngroup: Boolean get() = isPlainGroup && zeroFrom("location", 2) && nested!!.layers.all { it.flatOnScreen() }

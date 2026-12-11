@@ -35,6 +35,56 @@
 #include "include/encode/SkWebpEncoder.h"
 #include "include/gpu/ganesh/SkSurfaceGanesh.h"
 #include "include/gpu/ganesh/GrDirectContext.h"
+#ifdef __APPLE__
+#include <TargetConditionals.h>
+extern "C" void* objc_autoreleasePoolPush(void);
+extern "C" void objc_autoreleasePoolPop(void*);
+struct AutoReleaseScope {
+    void* pool = objc_autoreleasePoolPush();
+    ~AutoReleaseScope() { objc_autoreleasePoolPop(pool); }
+};
+#include <mach/mach.h>
+#include <unistd.h>
+#if TARGET_OS_IPHONE
+#include <os/proc.h>
+#endif
+static size_t Ram() {
+    static const size_t ram = [] {
+        const long pages = sysconf(_SC_PHYS_PAGES), page = sysconf(_SC_PAGE_SIZE);
+        return pages > 0 && page > 0 ? (size_t)pages * (size_t)page : size_t(0);
+    }();
+    return ram;
+}
+size_t AmMetalAllocated();
+static size_t Footprint() {
+    task_vm_info_data_t info{};
+    mach_msg_type_number_t count = TASK_VM_INFO_COUNT;
+    if (task_info(mach_task_self(), TASK_VM_INFO, (task_info_t)&info, &count) != KERN_SUCCESS) return SIZE_MAX;
+    return std::max((size_t)info.phys_footprint, AmMetalAllocated());
+}
+static bool MemoryHeavy(size_t used) { return used > Ram() / 8; }
+static size_t MemoryLeft() {
+#if TARGET_OS_IPHONE
+    return os_proc_available_memory();
+#else
+    return 0;
+#endif
+}
+static bool MemoryTight(size_t used) {
+    if (const size_t left = MemoryLeft()) return left < (size_t(1) << 30);
+    return used > Ram() / 5 * 2;
+}
+static bool MemoryCritical(size_t used) {
+    if (const size_t left = MemoryLeft()) return left < (size_t(1) << 29);
+    return used > Ram() / 20 * 11;
+}
+#else
+struct AutoReleaseScope {};
+static size_t Footprint() { return 0; }
+static bool MemoryHeavy(size_t) { return true; }
+static bool MemoryTight(size_t) { return false; }
+static bool MemoryCritical(size_t) { return false; }
+#endif
 
 struct DesktopMosh {
     am::MoshParams params;
@@ -56,6 +106,7 @@ struct ExportRead {
 
 struct Desktop {
     am::Scene scene;
+    am::SceneKeys sceneKeys;
     am::EffectRuntime runtime;
     std::map<std::string, sk_sp<SkImage>> pictures;
     std::map<std::string, sk_sp<SkImage>> masks;
@@ -73,7 +124,14 @@ struct Desktop {
     Desktop() : gpu(std::getenv("AM_SOFTWARE_RENDER") || SoftwareOnly.load() ? nullptr : CreateDesktopGpu()) {
         if (gpu) { std::lock_guard<std::mutex> lock(GpuNameLock); GpuName = gpu->name; }
         DesktopGpuState = gpu && gpu->context() ? 1 : 0;
-        if (gpu && gpu->context()) gpu->context()->setResourceCacheLimit(std::clamp(gpu->budget ? gpu->budget / 4 : size_t(512) << 20, size_t(128) << 20, size_t(512) << 20));
+        if (gpu && gpu->context()) {
+#ifdef AM_IOS
+            const size_t minCache = size_t(64) << 20;
+#else
+            const size_t minCache = size_t(128) << 20;
+#endif
+            gpu->context()->setResourceCacheLimit(std::clamp(gpu->budget ? gpu->budget / 4 : size_t(512) << 20, minCache, size_t(512) << 20));
+        }
         trails.layerBudget = size_t(128) << 20;
         trails.budget = size_t(384) << 20;
         if (gpu && gpu->budget) {
@@ -107,10 +165,10 @@ struct Desktop {
         fx.steady = [this](const am::Layer& l, float a, float b) { return runtime.steady(l, a, b); };
         fx.turn = [this](const am::Layer& l, double t, SkPoint* c) { return runtime.turnCorners(l, t, c); };
         fx.past = [this](const std::string& uri, int64_t layer, int copy, float gain) { return trails.at(uri, layer, copy, gain); };
-        fx.draw = [this](SkCanvas* c, const am::Scene& s, const am::Layer& l, double t, const SkRect& r, const SkMatrix& m, const std::function<void(SkCanvas*)>& src, const std::function<void(SkCanvas*)>& below) {
+        fx.draw = [this](SkCanvas* c, const am::Scene& s, const am::Layer& l, double t, const SkRect& r, const SkMatrix& m, const std::function<void(SkCanvas*)>& src, const std::function<void(SkCanvas*)>& below, const std::function<void(SkCanvas*)>& over) {
             return runtime.draw(c, s, l, t, r, m, src, below, [this](int w, int h, const std::function<void(SkCanvas*)>& paint, std::vector<uint8_t>* rgba) {
                 return offscreen(w, h, false, paint, rgba);
-            });
+            }, nullptr, 0, over);
         };
         return fx;
     }
@@ -219,7 +277,29 @@ void DesktopWorked(int64_t amount) { Worked.fetch_add(amount, std::memory_order_
 static void DrawCounted(SkCanvas* c, Desktop* d, double time, const am::LayerEffects& fx) {
     GrDirectContext* context = d->gpu ? d->gpu->context() : nullptr;
     int breaks = 0;
-    const std::function<void()> step = [context, &breaks] { DesktopWorked(1); if (context && ++breaks % 4 == 0) context->flushAndSubmit(GrSyncCpu::kYes); };
+    const auto relieve = [context] {
+        const size_t used = Footprint();
+        const bool tight = MemoryTight(used);
+        am::SetMemoryTight(tight);
+        if (tight) {
+            context->flushAndSubmit(GrSyncCpu::kYes);
+            context->purgeUnlockedResources(MemoryCritical(used) ? GrPurgeResourceOptions::kAllResources : GrPurgeResourceOptions::kScratchResourcesOnly);
+        }
+        return std::make_pair(tight, used);
+    };
+    const std::function<void()> step = [context, &breaks, &relieve] {
+        DesktopWorked(1);
+        if (!context) return;
+        ++breaks;
+        const auto [tight, used] = relieve();
+        if (tight) return;
+        if (MemoryHeavy(used)) {
+            if (breaks % 4 == 0) context->flushAndSubmit(GrSyncCpu::kYes);
+        } else if (breaks % 24 == 0) {
+            context->flushAndSubmit(GrSyncCpu::kNo);
+        }
+    };
+    if (context) relieve();
     am::SetLayerBreak(&step);
     am::DrawScene(c, d->scene, time, d->media(), &fx);
     am::SetLayerBreak(nullptr);
@@ -273,7 +353,11 @@ JNIEXPORT jint JNICALL JNI(gpuState)(JNIEnv*, jobject) { return DesktopGpuState.
 JNIEXPORT void JNICALL JNI(useSoftware)(JNIEnv*, jobject, jboolean on) { SoftwareOnly.store(on); }
 JNIEXPORT jboolean JNICALL JNI(gpuLost)(JNIEnv*, jobject, jlong h) { return ptr(h)->lost(); }
 JNIEXPORT void JNICALL JNI(trim)(JNIEnv*, jobject, jlong h) {
-    ptr(h)->previewSurface.reset();
+    AutoReleaseScope autoreleaseScope;
+    Desktop* d = ptr(h);
+    d->previewSurface.reset();
+    if (!d->exportPending) d->exportSurface.reset();
+    std::vector<uint8_t>().swap(d->frameBytes);
     if (GrDirectContext* context = DesktopContext(h)) context->freeGpuResources();
 }
 JNIEXPORT jlong JNICALL JNI(gpuBytes)(JNIEnv*, jobject, jlong h) {
@@ -286,6 +370,7 @@ JNIEXPORT jstring JNICALL JNI(gpuName)(JNIEnv* e, jobject) {
     return e->NewStringUTF(GpuName.c_str());
 }
 JNIEXPORT void JNICALL JNI(destroy)(JNIEnv*, jobject, jlong h) {
+    AutoReleaseScope autoreleaseScope;
     ptr(h)->runtime.forgetHeld();
     delete ptr(h);
 }
@@ -293,11 +378,9 @@ JNIEXPORT jstring JNICALL JNI(loadEffect)(JNIEnv* e, jobject, jlong h, jstring x
     return e->NewStringUTF(ptr(h)->runtime.load(str(e, xml)).c_str());
 }
 JNIEXPORT jstring JNICALL JNI(setScene)(JNIEnv* e, jobject, jlong h, jstring xml, jboolean keepHeld) {
-    am::Scene next;
     std::string error;
-    if (!am::ParseScene(str(e, xml), &next, &error)) return e->NewStringUTF(error.c_str());
+    if (!am::ParseScene(str(e, xml), &ptr(h)->scene, &error, &ptr(h)->sceneKeys)) return e->NewStringUTF(error.c_str());
     if (!keepHeld) ptr(h)->runtime.forgetHeld();
-    ptr(h)->scene = std::move(next);
     return nullptr;
 }
 JNIEXPORT jstring JNICALL JNI(setSceneFile)(JNIEnv* e, jobject, jlong h, jstring path, jboolean keepHeld) {
@@ -309,11 +392,19 @@ JNIEXPORT jstring JNICALL JNI(setSceneFile)(JNIEnv* e, jobject, jlong h, jstring
     if (!am::ParseScene(source, &next, &error)) return e->NewStringUTF(error.c_str());
     if (!keepHeld) ptr(h)->runtime.forgetHeld();
     ptr(h)->scene = std::move(next);
+    ptr(h)->sceneKeys.layers.clear();
     return nullptr;
 }
 JNIEXPORT jboolean JNICALL JNI(setPicture)(JNIEnv* e, jobject, jlong h, jstring uri, jstring path, jboolean raw) {
-    SkFILEStream stream(str(e, path).c_str());
-    auto data = stream.isValid() ? SkData::MakeFromStream(&stream, stream.getLength()) : nullptr;
+    const auto name = str(e, path);
+    std::ifstream file(std::filesystem::path(std::u8string(name.begin(), name.end())), std::ios::binary | std::ios::ate);
+    sk_sp<SkData> data;
+    if (file) {
+        const auto size = (size_t)file.tellg();
+        file.seekg(0);
+        data = SkData::MakeUninitialized(size);
+        if (!file.read(static_cast<char*>(data->writable_data()), (std::streamsize)size)) data = nullptr;
+    }
     auto image = data ? PictureAsStored(data, raw) : nullptr;
     if (!image) return false;
     auto* d = ptr(h);
@@ -372,6 +463,7 @@ JNIEXPORT jboolean JNICALL JNI(setLayerFrame)(JNIEnv* e, jobject, jlong h, jstri
 JNIEXPORT jboolean JNICALL JNI(interpolate)(JNIEnv* e, jobject, jlong h, jstring uri, jlong layer, jint w, jint height,
                                            jbyteArray first, jbyteArray second, jbyteArray before, jbyteArray after, jbyteArray made,
                                            jfloat t, jint mode, jfloat blur, jfloatArray parameters) {
+    AutoReleaseScope autoreleaseScope;
     auto* d = ptr(h);
     auto a = frameImage(e, w, height, first), b = frameImage(e, w, height, second);
     if (!a || !b) return false;
@@ -437,6 +529,7 @@ JNIEXPORT jint JNICALL JNI(moshStart)(JNIEnv* e, jobject, jlong h, jstring uri, 
     return (int)m.done.size();
 }
 JNIEXPORT jboolean JNICALL JNI(moshFrame)(JNIEnv* e, jobject, jlong h, jstring uri, jlong layer, jint step, jint w, jint height, jbyteArray data) {
+    AutoReleaseScope autoreleaseScope;
     auto* d = ptr(h);
     const auto key = std::make_pair(str(e, uri), (int64_t)layer);
     auto found = d->mosh.find(key);
@@ -470,6 +563,7 @@ JNIEXPORT jboolean JNICALL JNI(moshFrame)(JNIEnv* e, jobject, jlong h, jstring u
     return true;
 }
 JNIEXPORT jboolean JNICALL JNI(render)(JNIEnv* e, jobject, jlong h, jdouble time, jint w, jint height, jobject buffer) {
+    AutoReleaseScope autoreleaseScope;
     Desktop* d = ptr(h);
     if (!d || w <= 0 || height <= 0 || d->scene.width <= 0 || d->scene.height <= 0 || e->GetDirectBufferCapacity(buffer) < (jlong)w * height * 4) return false;
     auto info = SkImageInfo::Make(w, height, kBGRA_8888_SkColorType, kPremul_SkAlphaType, SkColorSpace::MakeSRGB());
@@ -488,6 +582,7 @@ JNIEXPORT jboolean JNICALL JNI(render)(JNIEnv* e, jobject, jlong h, jdouble time
 JNIEXPORT jboolean JNICALL JNI(renderPreview)(JNIEnv* e, jobject, jlong h, jdouble time, jint w, jint height, jlong address, jlong rowBytes,
         jfloat scale, jfloat dx, jfloat dy, jint background, jlong selectedId, jint handles, jboolean pixels, jint pixelDivisor,
         jfloat gridSpacing, jint solo, jlongArray soloIds, jfloatArray guides, jfloat refPx) {
+    AutoReleaseScope autoreleaseScope;
     Desktop* d = ptr(h);
     if (!d || w <= 0 || height <= 0 || address == 0 || rowBytes < (jlong)w * 4) return false;
     am::PreviewOptions view;
@@ -511,15 +606,20 @@ JNIEXPORT jboolean JNICALL JNI(renderPreview)(JNIEnv* e, jobject, jlong h, jdoub
     auto surface = gpu ? d->previewSurface : SkSurfaces::WrapPixels(info, reinterpret_cast<void*>(address), (size_t)rowBytes);
     if (!surface) return false;
     const am::LayerEffects fx = d->effects();
+    GrDirectContext* context = gpu ? d->gpu->context() : nullptr;
+    const std::function<void()> settle = [context] { if (context) context->flushAndSubmit(GrSyncCpu::kYes); };
     am::SetFastShutterBlur(!d->accurateBlur);
+    am::SetPreviewSettle(d->accurateBlur ? &settle : nullptr);
     {
         SkAutoCanvasRestore keep(surface->getCanvas(), true);
         am::RenderPreview(surface->getCanvas(), w, height, d->scene, time, scale, dx, dy, (uint32_t)background, selectedId, handles, view, d->cameraView, d->media(), fx);
     }
+    am::SetPreviewSettle(nullptr);
     am::SetFastShutterBlur(false);
     return !gpu || surface->readPixels(info, reinterpret_cast<void*>(address), (size_t)rowBytes, 0, 0);
 }
 JNIEXPORT jbyteArray JNICALL JNI(still)(JNIEnv* e, jobject, jlong h, jdouble time, jint w, jint height, jboolean accurate) {
+    AutoReleaseScope autoreleaseScope;
     Desktop* d = ptr(h);
     if (d->scene.width <= 0) return nullptr;
     std::vector<uint8_t> rgba;
@@ -534,6 +634,7 @@ JNIEXPORT jbyteArray JNICALL JNI(still)(JNIEnv* e, jobject, jlong h, jdouble tim
     return ok ? bytes(e, rgba) : nullptr;
 }
 JNIEXPORT jboolean JNICALL JNI(stillInto)(JNIEnv* e, jobject, jlong h, jdouble time, jint w, jint height, jbyteArray out) {
+    AutoReleaseScope autoreleaseScope;
     Desktop* d = ptr(h);
     if (d->scene.width <= 0 || d->scene.height <= 0 || w <= 0 || height <= 0 || (int64_t)e->GetArrayLength(out) < (int64_t)w * height * 4) return false;
     am::SetCameraView(true);
@@ -546,6 +647,7 @@ JNIEXPORT jboolean JNICALL JNI(stillInto)(JNIEnv* e, jobject, jlong h, jdouble t
     return ok;
 }
 JNIEXPORT jint JNICALL JNI(exportFrame)(JNIEnv* e, jobject, jlong h, jdouble time, jint w, jint height, jbyteArray out) {
+    AutoReleaseScope autoreleaseScope;
     Desktop* d = ptr(h);
     if (d->scene.width <= 0 || d->scene.height <= 0 || w <= 0 || height <= 0) return -1;
     const auto info = SkImageInfo::Make(w, height, kRGBA_8888_SkColorType, kPremul_SkAlphaType, SkColorSpace::MakeSRGB());
@@ -575,12 +677,19 @@ JNIEXPORT jint JNICALL JNI(exportFrame)(JNIEnv* e, jobject, jlong h, jdouble tim
         }, new std::shared_ptr<ExportRead>(read));
     if (GrDirectContext* context = d->gpu ? d->gpu->context() : nullptr) {
         context->submit(GrSyncCpu::kNo);
+#ifdef AM_IOS
+        const int cadence = d->gpu->budget >= (1536ULL << 20) ? 30 : 12;
+        const int age = d->gpu->budget >= (1536ULL << 20) ? 5 : 2;
+        if (++d->exportFrames % cadence == 0) context->performDeferredCleanup(std::chrono::seconds(age));
+#else
         if (++d->exportFrames % 30 == 0) context->performDeferredCleanup(std::chrono::seconds(5));
+#endif
     }
     return !had ? 0 : took ? 1 : -1;
 }
 JNIEXPORT jlong JNICALL JNI(worked)(JNIEnv*, jobject) { return (jlong)Worked.load(std::memory_order_relaxed); }
 JNIEXPORT jint JNICALL JNI(exportFlush)(JNIEnv* e, jobject, jlong h, jbyteArray out) {
+    AutoReleaseScope autoreleaseScope;
     Desktop* d = ptr(h);
     const bool had = d->exportPending != nullptr;
     const bool took = had && d->take(e, out);
@@ -598,6 +707,7 @@ JNIEXPORT jboolean JNICALL JNI(setPixels)(JNIEnv* e, jobject, jlong h, jstring u
     Desktop* d = ptr(h);
     const auto key = str(e, uri);
     if (!d->pictures.count(key)) d->runtime.forgetHeld();
+    d->masks.erase(key);
     d->pictures[key] = SkImages::RasterFromData(info, data, (size_t)w * 4);
     return true;
 }
@@ -634,9 +744,14 @@ JNIEXPORT jboolean JNICALL JNI(setModel)(JNIEnv* e, jobject, jstring uri, jfloat
     if (ok) am::SetModel(key, std::move(model));
     return ok;
 }
-JNIEXPORT void JNICALL JNI(dropPicture)(JNIEnv* e, jobject, jlong h, jstring uri) { ptr(h)->pictures.erase(str(e, uri)); }
+JNIEXPORT void JNICALL JNI(dropPicture)(JNIEnv* e, jobject, jlong h, jstring uri) {
+    const auto key = str(e, uri);
+    ptr(h)->pictures.erase(key);
+    ptr(h)->masks.erase(key);
+}
 JNIEXPORT void JNICALL JNI(setCameraView)(JNIEnv*, jobject, jlong h, jboolean on) { ptr(h)->cameraView = on == JNI_TRUE; }
 JNIEXPORT void JNICALL JNI(setAccurateBlur)(JNIEnv*, jobject, jlong h, jboolean on) { ptr(h)->accurateBlur = on == JNI_TRUE; }
+JNIEXPORT void JNICALL JNI(stopPreview)(JNIEnv*, jobject) { am::StopPreview(); }
 JNIEXPORT jfloatArray JNICALL JNI(propertyNumbers)(JNIEnv* e, jobject, jlong h, jlong id, jint effect, jstring name, jdouble t) {
     const am::SceneScope scope(ptr(h)->scene);
     const auto* layer = ptr(h)->scene.layer(id);
@@ -685,6 +800,7 @@ JNIEXPORT jstring JNICALL JNI(layerOutline)(JNIEnv* e, jobject, jlong h, jlong i
     return e->NewStringUTF(am::OutlineSvg(path).c_str());
 }
 JNIEXPORT jbyteArray JNICALL JNI(shapeIcon)(JNIEnv* e, jobject, jlong h, jstring xml, jint size, jint color) {
+    AutoReleaseScope autoreleaseScope;
     Desktop* d = ptr(h);
     am::Scene scene;
     std::string error;

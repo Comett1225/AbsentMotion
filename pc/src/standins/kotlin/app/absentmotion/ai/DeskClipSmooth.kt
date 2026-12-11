@@ -61,3 +61,54 @@ internal suspend fun desktopClipSmooth(context: Context, layer: Layer, media: Me
         if (!success) file.delete()
     }
 }
+
+internal suspend fun desktopSlowmo(
+    context: Context,
+    uri: String,
+    media: MediaDeclaration,
+    fromMs: Int,
+    spanMs: Int,
+    options: SlowmoOptions,
+    upright: Boolean,
+    providedEngine: EngineThread? = null,
+    progress: AiProgress,
+): AiMedia {
+    val plan = checkNotNull(slowmoPlan(media.width, media.height, media.orientation, fromMs, spanMs, options, upright)) { AppText.get(R.string.ai_unable_to_process) }
+    check(plan.outputSeconds <= MAX_MATTE_SECONDS) { AppText.get(R.string.ai_clip_too_long, (MAX_MATTE_SECONDS / 60).toString()) }
+    check(plan.frames <= MAX_SMOOTH_FRAMES) { AppText.get(R.string.smooth_too_many_frames, MAX_SMOOTH_FRAMES.toString()) }
+    check(plan.width.toLong() * plan.height <= 16_000_000L) { AppText.get(R.string.ai_unable_to_process) }
+    val file = aiFile(context, "mp4")
+    check(file.parentFile!!.usableSpace >= plan.bytes * 2) { AppText.get(R.string.ai_not_enough_storage, (plan.bytes * 2 / 1_000_000).toString()) }
+    val scene = slowmoScene(uri, media, plan)
+    val frames = minOf(plan.frames, frameCount(scene, plan.fps))
+    val engine = providedEngine ?: EngineThread(0xff000000.toInt(), context)
+    var success = false
+    try {
+        progress(0f, AppText.get(R.string.ai_preparing))
+        val sink = MediaEngine.current.frameSink(file, FrameSinkSpec(plan.width, plan.height, "rgba", "${plan.fps}", null, null, null, null, null))
+        try {
+            val output = sink.output.buffered(1 shl 20)
+            engine.exportSession(scene, options.smoothing, plan.fps) {
+                for (index in 0 until frames) {
+                    currentCoroutineContext().ensureActive()
+                    val pixels = checkNotNull(still(frameTimeMs(scene, plan.fps, index), plan.width, plan.height)) { AppText.get(R.string.ai_unable_to_process) }
+                    output.write(pixels)
+                    progress(0.98f * (index + 1) / frames, AppText.get(R.string.smooth_frame, (index + 1).toString(), frames.toString()))
+                }
+            }
+            output.flush()
+            check(runInterruptible(Dispatchers.IO) { sink.finish() }) { AppText.get(R.string.ai_unable_to_process) }
+        } finally { sink.close() }
+        progress(0.99f, AppText.get(R.string.smooth_saving))
+        success = true
+        return aiMedia(context, file, "video/mp4", mapOf(
+            "width" to "${plan.width}", "height" to "${plan.height}",
+            "duration" to "${(plan.outputSeconds * 1_000_000).toLong()}",
+            "fps" to fpsText(plan.fps.toFloat()),
+            "orientation" to "${if (upright) 0 else media.orientation}",
+        ))
+    } finally {
+        if (providedEngine == null) engine.close()
+        if (!success) file.delete()
+    }
+}

@@ -1,21 +1,21 @@
 package app.absentmotion
 
 import app.absentmotion.platform.Peripherals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class PeripheralsTest {
-    @Test fun aPhoneWithoutPeripheralsCanUseLandscape() {
-        assertTrue(Peripherals.landscapeFree(multiWindow = false, tablet = false, keyboard = false, mouse = false))
+    @Test fun aPhoneLocksPortraitByDefault() {
+        assertFalse(Peripherals.landscapeFree(multiWindow = false, tablet = false, allowLandscape = false))
     }
 
-    @Test fun everyPeripheralCombinationKeepsLandscape() {
-        for (tablet in listOf(false, true)) {
-            for (keyboard in listOf(false, true)) {
-                for (mouse in listOf(false, true)) {
-                    assertTrue(Peripherals.landscapeFree(false, tablet, keyboard, mouse))
-                }
-            }
-        }
+    @Test fun allowLandscapeUnlocksPhones() {
+        assertTrue(Peripherals.landscapeFree(multiWindow = false, tablet = false, allowLandscape = true))
+    }
+
+    @Test fun tabletsAndMultiWindowStayFree() {
+        assertTrue(Peripherals.landscapeFree(multiWindow = false, tablet = true, allowLandscape = false))
+        assertTrue(Peripherals.landscapeFree(multiWindow = true, tablet = false, allowLandscape = false))
     }
 }

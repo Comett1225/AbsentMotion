@@ -111,7 +111,11 @@ class MediaStoreExport(context: Context) : ExportStore {
     private fun folderPath(root: String, folder: String?) = "$root/$AppFolder" + (folder?.let { "/$it" } ?: "")
 
     private fun done(uri: Uri, name: String) {
-        val published = resolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null)
+        fun publish(shown: String?) = resolver.update(uri, ContentValues().apply {
+            put(MediaStore.MediaColumns.IS_PENDING, 0)
+            if (shown != null) put(MediaStore.MediaColumns.DISPLAY_NAME, shown)
+        }, null, null)
+        val published = try { publish(null) } catch (_: IllegalStateException) { publish(stampedName(name, System.currentTimeMillis())) }
         if (published <= 0) throw ExportError(txt(R.string.export_error_write, name))
         pending.remove(uri.toString())
     }
@@ -120,13 +124,14 @@ class MediaStoreExport(context: Context) : ExportStore {
 
     private fun openScoped(folder: String?, name: String, mime: String): OpenExport {
         val (collection, root) = collection(mime)
-        val values = ContentValues().apply {
-            put(MediaStore.MediaColumns.DISPLAY_NAME, name)
+        fun insert(shown: String) = resolver.insert(collection, ContentValues().apply {
+            put(MediaStore.MediaColumns.DISPLAY_NAME, shown)
             put(MediaStore.MediaColumns.MIME_TYPE, mime)
             put(MediaStore.MediaColumns.RELATIVE_PATH, folderPath(root, folder))
             put(MediaStore.MediaColumns.IS_PENDING, 1)
-        }
-        val uri = resolver.insert(collection, values) ?: throw ExportError(txt(R.string.export_error_create, name, root))
+        })
+        val uri = try { insert(name) } catch (_: IllegalStateException) { insert(stampedName(name, System.currentTimeMillis())) }
+            ?: throw ExportError(txt(R.string.export_error_create, name, root))
         pending.add(uri.toString())
         val file = try { resolver.openFileDescriptor(uri, "rw") ?: throw ExportError(txt(R.string.export_error_write, name)) }
             catch (t: Throwable) { runCatching { discard(uri) }; throw t }
@@ -190,6 +195,11 @@ class MediaStoreExport(context: Context) : ExportStore {
 }
 
 private const val PartName = ".part"
+
+internal fun stampedName(name: String, stamp: Long): String {
+    val dot = name.lastIndexOf('.').takeIf { it > 0 } ?: name.length
+    return "${name.substring(0, dot)} $stamp${name.substring(dot)}"
+}
 
 internal fun freeFile(dir: File, name: String): File {
     dir.mkdirs()

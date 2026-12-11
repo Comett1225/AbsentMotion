@@ -8,9 +8,9 @@ Export the project from Alight Motion as XML and open it in AbsentMotion. After 
 
 ## In short
 
-- **192** Alight effects look the same and **6** are very close.
-- **56** are converted to a similar effect that does not look identical.
-- **10** are converted but have not been compared side by side yet.
+- **210** Alight effects look the same and **6** are very close.
+- **40** are converted to a similar effect that does not look identical.
+- **1** is converted but has not been compared side by side yet.
 - Not converted yet: **0**.
 - **Blending modes:** all of Alight's blending modes come across. Multiply, Subtract, Screen, Lighten and Darken get their opacity converted so they look the same.
 
@@ -20,6 +20,8 @@ Something imports wrong? [Send the project as an Import problem](https://github.
 
 | Alight effect | In AbsentMotion | Result |
 |---|---|---|
+| 360º Reorient Sphere | 360º Reorient Sphere | Same look |
+| 360º Viewer | 360º Viewer | Same look |
 | Advanced Chroma Key | Advanced Chroma Key | Same look |
 | Auto-Shake | Auto-Shake | Same look |
 | Bend | Bend | Same look |
@@ -31,6 +33,8 @@ Something imports wrong? [Send the project as an Import problem](https://github.
 | boxblur2 | Box Blur | Same look |
 | brightcont | Brightness / Contrast | Same look |
 | Brightness / Contrast | Brightness / Contrast | Same look |
+| Bump Map | Bump Map 2 | Same look |
+| bumpmap | Bump Map 2 | Same look |
 | Channel Remap (HSV) | Channel Remap (HSV) | Same look |
 | Channel Remap (RGB) | Channel Remap (RGB) | Same look |
 | Checker | Checker | Same look |
@@ -39,6 +43,10 @@ Something imports wrong? [Send the project as an Import problem](https://github.
 | Chromatic Zoom Blur | Chromatic Zoom Blur | Same look |
 | Circular Ripple | Circular Ripple | Same look |
 | circularripple | Circular Ripple | Same look |
+| Clouds | Clouds | Same look |
+| clouds | Clouds | Same look |
+| clouds2 | Clouds | Same look |
+| CMYK Halftone Dots | CMYK Halftone Dots | Same look |
 | Color Balance | Color Balance | Same look |
 | Color Temperature | Color Temperature | Same look |
 | Color Tune | Color Tune | Same look |
@@ -71,6 +79,7 @@ Something imports wrong? [Send the project as an Import problem](https://github.
 | Fill Behind | Fill Behind | Same look |
 | Find Edges | Find Edges | Same look |
 | findedges-edgeglow | Find Edges | Same look |
+| flip | Flip Layer | Same look |
 | Flip Layer | Flip Layer | Same look |
 | flip2 | Flip Layer | Same look |
 | Four-color Gradient | Four-color Gradient | Same look |
@@ -86,8 +95,11 @@ Something imports wrong? [Send the project as an Import problem](https://github.
 | Grid | Grid | Same look |
 | grid | Grid | Same look |
 | Grid Repeat | Grid Repeat | Same look |
+| Grunge | Grunge | Same look |
 | Halftone Dots | Halftone Dots | Same look |
 | Halftone Lines | Halftone Lines | Same look |
+| Hexagon Array | Hexagon Array | Same look |
+| Hexagon Tile Rotate | Hexagon Tile Rotate | Same look |
 | Hexagonal Prism | Hexagonal Prism | Same look |
 | Highlights and Shadows | Highlights and Shadows | Same look |
 | Hollow Box | Hollow Box | Same look |
@@ -116,6 +128,7 @@ Something imports wrong? [Send the project as an Import problem](https://github.
 | Matte Choker | Matte Choker | Same look |
 | Matte Fringe | Matte Fringe | Same look |
 | Mirror | Mirror | Same look |
+| Mosaic | Mosaic | Same look |
 | Motion Blur | Motion Blur | Same look |
 | motionblur | Motion Blur | Same look |
 | motionblur2 | Motion Blur | Same look |
@@ -155,6 +168,7 @@ Something imports wrong? [Send the project as an Import problem](https://github.
 | Repeat Along Path | Repeat Along Path | Same look |
 | Replace Color | Replace Color | Same look |
 | RGB Split | RGB Split | Same look |
+| Ribbon | Ribbon | Same look |
 | ridges | Fractal Ridges | Same look |
 | Ring | Ring | Same look |
 | Roughen Edges | Roughen Edges | Same look |
@@ -169,8 +183,10 @@ Something imports wrong? [Send the project as an Import problem](https://github.
 | Solid Matte | Solid Matte | Same look |
 | Spectral Map | Spectral Map | Same look |
 | Spherize | Spherize | Same look |
+| spherize | Spherize | Same look |
 | Spin | Spin | Same look |
 | Spin Blur | Spin Blur | Same look |
+| Spin Streaks | Spin Streaks | Same look |
 | spinblur | Spin Blur | Same look |
 | Spot Color | Spot Color | Same look |
 | spotcolor | Spot Color | Same look |
@@ -205,49 +221,41 @@ Something imports wrong? [Send the project as an Import problem](https://github.
 | Turbulent Displace | Turbulent Displace | Same look |
 | Unsharp Mask | Unsharp Mask | Same look |
 | Vignette | Vignette | Same look |
+| vrcombined | 360º Viewer | Same look |
 | Wave Warp | Wave Warp | Same look |
 | wavewarp | Wave Warp | Same look |
 | Wipe | Wipe | Same look |
 | wipe | Wipe | Same look |
 | Zoom Blur | Zoom Blur | Same look |
+| Zoom Streaks | Zoom Streaks | Same look |
 | zoomblur | Zoom Blur | Same look |
 | zoomblur2 | Zoom Blur | Same look |
-| 360º Reorient Sphere | 360º Reorient Sphere | Very close |
-| flip | Flip Layer | Very close |
-| Hexagon Array | Hexagon Array | Very close |
+| flicker | Flicker | Very close |
 | Simple Starfield | Simple Starfield | Very close |
 | Starfield | Starfield | Very close |
 | starfield2 | Starfield | Very close |
+| turbulentdisplace | Turbulent Displace | Very close |
+| turbulentdisplace2 | Turbulent Displace | Very close |
 | Block Dissolve | Block Dissolve | Similar, not identical |
 | Block Noise | Block Noise | Similar, not identical |
 | blocknoise | Block Noise | Similar, not identical |
-| Bump Map | Bump Map 2 | Similar, not identical |
-| bumpmap | Bump Map 2 | Similar, not identical |
 | checkerdissolve | Block Dissolve | Similar, not identical |
-| Clouds | Clouds | Similar, not identical |
-| clouds | Clouds | Similar, not identical |
-| clouds2 | Clouds | Similar, not identical |
-| CMYK Halftone Dots | CMYK Halftone Dots | Similar, not identical |
 | Dissolve | Dissolve | Similar, not identical |
 | Dots | Dots | Similar, not identical |
 | dots | Dots | Similar, not identical |
 | Electric Edges | Electric Edges | Similar, not identical |
 | Flicker | Flicker | Similar, not identical |
-| flicker | Flicker | Similar, not identical |
 | Fractal Warp | Fractal Warp | Similar, not identical |
 | fractalwarp | Fractal Warp | Similar, not identical |
 | fractalwarp2 | Fractal Warp | Similar, not identical |
 | fractalwarp3 | Fractal Warp | Similar, not identical |
-| Grunge | Grunge | Similar, not identical |
 | Heart | Heart | Similar, not identical |
 | heart | Heart | Similar, not identical |
-| Hexagon Tile Rotate | Hexagon Tile Rotate | Similar, not identical |
 | Hexagon Tile Shift | Hexagon Tile Shift | Similar, not identical |
 | Hexagon Tiling | Hexagon Tiling | Similar, not identical |
 | Iridescence | Iridescence | Similar, not identical |
 | irridescence | Iridescence | Similar, not identical |
 | Lightning | Lightning | Similar, not identical |
-| Mosaic | Mosaic | Similar, not identical |
 | Noise | Noise | Similar, not identical |
 | noise | Noise | Similar, not identical |
 | noise2 | Noise | Similar, not identical |
@@ -255,12 +263,9 @@ Something imports wrong? [Send the project as an Import problem](https://github.
 | Omino Glass | Omino Glass | Similar, not identical |
 | Random Jitter | Random Jitter | Similar, not identical |
 | Raster Extrude | Raster Extrude | Similar, not identical |
-| Ribbon | Ribbon | Similar, not identical |
 | Scatter Field | Scatter Field | Similar, not identical |
 | Scatter Repeat | Scatter Repeat | Similar, not identical |
 | shake | Auto-Shake | Similar, not identical |
-| spherize | Spherize | Similar, not identical |
-| Spin Streaks | Spin Streaks | Similar, not identical |
 | Star Polyhedron | Star Polyhedron | Similar, not identical |
 | starfield | Starfield | Similar, not identical |
 | Text Randomizer | Text Randomizer | Similar, not identical |
@@ -268,19 +273,7 @@ Something imports wrong? [Send the project as an Import problem](https://github.
 | Tile Shift | Tile Shift | Similar, not identical |
 | tilerotate | Tile Rotate | Similar, not identical |
 | tileshift | Tile Shift | Similar, not identical |
-| turbulentdisplace | Turbulent Displace | Similar, not identical |
-| turbulentdisplace2 | Turbulent Displace | Similar, not identical |
 | voronoi | Voronoi Cells | Similar, not identical |
 | Voronoi Cells | Voronoi Cells | Similar, not identical |
 | Warp Blur | Warp Blur | Similar, not identical |
-| Zoom Streaks | Zoom Streaks | Similar, not identical |
-| 360º Viewer | 360º Viewer | Converted, not compared yet |
-| deepglow2 | Deep Glow | Converted, not compared yet |
-| dropshadow | Drop Shadow | Converted, not compared yet |
 | extrudepoint | Raster Extrude | Converted, not compared yet |
-| internal.smoothbevelnew | Smooth Bevel | Converted, not compared yet |
-| lensblurobs | Gaussian Blur | Converted, not compared yet |
-| noisefade | Block Dissolve | Converted, not compared yet |
-| transform2 | Raster Transform | Converted, not compared yet |
-| vhsdistort | VHS | Converted, not compared yet |
-| vrcombined | 360º Viewer | Converted, not compared yet |

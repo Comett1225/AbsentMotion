@@ -102,7 +102,7 @@ fun clearCompressed(context: Context) {
 }
 
 internal fun outputName(picked: PickedMedia, extension: String, tag: String = "compressed"): String =
-    picked.name.substringBeforeLast('.').ifBlank { "media" }.replace('/', '_') + (if (tag.isEmpty()) "" else "-$tag") + "." + extension
+    picked.name.substringBeforeLast('.').replace(Regex("[\\\\/:*?\"<>|\\p{Cntrl}]"), "_").trim().trim('.').ifBlank { "media" } + (if (tag.isEmpty()) "" else "-$tag") + "." + extension
 
 fun limitText(bytes: Long): String = if (bytes >= 1_000_000_000L) "${bytes / 1_000_000_000L} GB" else "${bytes / 1_000_000L} MB"
 
@@ -110,7 +110,7 @@ suspend fun compressVideo(context: Context, picked: PickedMedia, job: VideoJob, 
     val app = context.applicationContext
     val folder = compressFolder(app).apply { mkdirs() }
     val out = File(folder, outputName(picked, "mp4"))
-    val sound = File(folder, "sound.m4a")
+    val sound = File.createTempFile("sound-", ".m4a", folder)
     val uri = picked.uri.toString()
     val durationUs = picked.source.durationUs
     var finished = false

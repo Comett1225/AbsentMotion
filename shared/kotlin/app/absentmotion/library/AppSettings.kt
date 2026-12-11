@@ -48,6 +48,7 @@ class AppSettings(private val context: Context) {
     private var customThemeState by mutableStateOf(Themes.custom(context)?.let { it.name ?: "" })
     private var accentState by mutableStateOf(prefs.getString("accent", null)?.toLongOrNull(16)?.toInt())
     private var uiFontState by mutableStateOf(prefs.getString("uiFont", null))
+    private var allowLandscapeState by mutableStateOf(prefs.getBoolean("allowLandscape", false))
 
     private fun show(palette: app.absentmotion.ui.theme.Palette) = androidx.compose.runtime.snapshots.Snapshot.global { Am.palette = palette }
 
@@ -56,6 +57,8 @@ class AppSettings(private val context: Context) {
     init {
         if (!prefs.contains("theme")) prefs.edit().putString("theme", themeState).apply()
         show(look())
+        val scrims = prefs.getBoolean("scrimCloses", true)
+        androidx.compose.runtime.snapshots.Snapshot.global { app.absentmotion.ui.theme.Scrims.closes = scrims }
     }
 
     var accent: Int?
@@ -182,6 +185,12 @@ class AppSettings(private val context: Context) {
         get() = vibrationState
         set(value) { vibrationState = value; prefs.edit().putBoolean("trimLimitVibration", value).apply() }
 
+    private var timelineSnapState by mutableStateOf(prefs.getBoolean("timelineSnap", true))
+
+    var timelineSnap: Boolean
+        get() = timelineSnapState
+        set(value) { timelineSnapState = value; prefs.edit().putBoolean("timelineSnap", value).apply() }
+
     private var scrubSnapState by mutableStateOf(prefs.getBoolean("scrubSnapBookmarks", false))
 
     var scrubSnap: Boolean
@@ -200,7 +209,7 @@ class AppSettings(private val context: Context) {
         get() = discordStatusState
         set(value) { discordStatusState = value; prefs.edit().putBoolean("discordStatus", value).apply() }
 
-    private var dragPastEdgeState by mutableStateOf(prefs.getBoolean("dragPastEdge", true))
+    private var dragPastEdgeState by mutableStateOf(prefs.getBoolean("dragPastEdge", false))
 
     var dragPastEdge: Boolean
         get() = dragPastEdgeState
@@ -347,6 +356,10 @@ class AppSettings(private val context: Context) {
         get() = prefs.getBoolean("autoBackupFailed", false)
         set(value) { prefs.edit().putBoolean("autoBackupFailed", value).apply() }
 
+    var communityConnectedAt: Long
+        get() = prefs.getLong("communityConnectedAt", 0L)
+        set(value) { prefs.edit().putLong("communityConnectedAt", value).apply() }
+
     var theme: String
         get() = themeState
         set(value) {
@@ -407,7 +420,7 @@ class AppSettings(private val context: Context) {
         if (prefs.contains("toolsHidden")) app.absentmotion.ui.home.toolSet(savedTools("toolsHidden") + (app.absentmotion.ui.home.DefaultHiddenTools - knownTools()))
         else app.absentmotion.ui.home.DefaultHiddenTools,
     )
-    private var projectToolOrderState by mutableStateOf(app.absentmotion.ui.home.toolOrder(savedTools("projectToolOrder")))
+    private var projectToolOrderState by mutableStateOf(app.absentmotion.ui.home.toolOrder(savedTools("projectToolOrder"), project = true))
     private var projectToolsHiddenState by mutableStateOf(app.absentmotion.ui.home.toolSet(savedTools("projectToolsHidden")))
 
     var toolsHidden: Set<String>
@@ -419,7 +432,7 @@ class AppSettings(private val context: Context) {
 
     var projectToolOrder: List<String>
         get() = projectToolOrderState
-        set(value) { projectToolOrderState = app.absentmotion.ui.home.toolOrder(value); prefs.edit().putString("projectToolOrder", projectToolOrderState.joinToString(",")).apply() }
+        set(value) { projectToolOrderState = app.absentmotion.ui.home.toolOrder(value, project = true); prefs.edit().putString("projectToolOrder", projectToolOrderState.joinToString(",")).apply() }
 
     var projectToolsHidden: Set<String>
         get() = projectToolsHiddenState
@@ -449,6 +462,14 @@ class AppSettings(private val context: Context) {
         get() = whatsNewSeenState
         set(value) { whatsNewSeenState = value; prefs.edit().putString("whatsNewSeen", value).apply() }
 
+    var scrimCloses: Boolean
+        get() = app.absentmotion.ui.theme.Scrims.closes
+        set(value) { androidx.compose.runtime.snapshots.Snapshot.global { app.absentmotion.ui.theme.Scrims.closes = value }; prefs.edit().putBoolean("scrimCloses", value).apply() }
+
+    var allowLandscape: Boolean
+        get() = allowLandscapeState
+        set(value) { allowLandscapeState = value; prefs.edit().putBoolean("allowLandscape", value).apply() }
+
     private var tutorialStepState by mutableStateOf(prefs.getString("tutorialStep", null))
 
     var tutorialStep: String?
@@ -458,6 +479,10 @@ class AppSettings(private val context: Context) {
     var tutorialProject: String?
         get() = prefs.getString("tutorialProject", null)
         set(value) { prefs.edit().putString("tutorialProject", value).apply() }
+
+    var tutorialCourse: String?
+        get() = prefs.getString("tutorialCourse", null)
+        set(value) { prefs.edit().putString("tutorialCourse", value).apply() }
 
     var tutorialAsk: Int
         get() = prefs.getInt("tutorialAsk", 0)

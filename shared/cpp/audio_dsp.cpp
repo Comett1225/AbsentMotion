@@ -410,19 +410,21 @@ void Compressor::reset() noexcept {
 void Compressor::process(float* data, int frames) noexcept {
     if (!data || frames <= 0) return;
     configure(rampSamples_);
+    static constexpr double kLn2ToDb = 6.020599913279624;
+    static constexpr double kDbToLog2 = 0.16609640474436812;
     for (int frame = 0; frame < frames; ++frame) {
         for (auto& control : controls_) control.next();
         const double left = clean(data[2 * frame]), right = clean(data[2 * frame + 1]);
         const double peak = std::max(std::abs(left), std::abs(right));
         const double pole = peak > envelope_ ? controls_[2].value : controls_[3].value;
         envelope_ = clean(peak + pole * (envelope_ - peak));
-        const double level = 20.0 * std::log10(std::max(envelope_, 1.0e-20));
+        const double level = kLn2ToDb * std::log2(std::max(envelope_, 1.0e-20));
         const double over = level - controls_[0].value, knee = controls_[4].value;
         const double slope = 1.0 / controls_[1].value - 1.0;
         double reduction = 0.0;
         if (over >= knee * 0.5) reduction = slope * over;
         else if (knee > 0.0 && over > -knee * 0.5) reduction = slope * (over + knee * 0.5) * (over + knee * 0.5) / (2.0 * knee);
-        const double gain = dbGain(reduction + controls_[5].value);
+        const double gain = std::exp2((reduction + controls_[5].value) * kDbToLog2);
         data[2 * frame] = output(left * gain);
         data[2 * frame + 1] = output(right * gain);
     }

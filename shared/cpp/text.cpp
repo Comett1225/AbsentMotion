@@ -604,13 +604,13 @@ ColorGlyphs FindColorGlyphs(SkTypeface* face) {
     if (!colr) return found;
     const uint8_t* p = colr->bytes();
     const size_t n = colr->size();
-    const auto u16 = [&](size_t at) -> size_t { return at + 2 <= n ? (size_t)p[at] << 8 | p[at + 1] : 0; };
-    const auto u32 = [&](size_t at) -> size_t { return at + 4 <= n ? u16(at) << 16 | u16(at + 2) : 0; };
+    const auto u16 = [&](uint64_t at) -> uint64_t { return at + 2 <= n ? (uint64_t)p[at] << 8 | p[at + 1] : 0; };
+    const auto u32 = [&](uint64_t at) -> uint64_t { return at + 4 <= n ? u16(at) << 16 | u16(at + 2) : 0; };
     found.some.resize(std::max(0, face->countGlyphs()));
-    const auto mark = [&](size_t glyph) { if (glyph < found.some.size()) found.some[glyph] = true; };
-    for (size_t i = 0, base = u32(4); i < u16(2) && base + i * 6 + 2 <= n; i++) mark(u16(base + i * 6));
+    const auto mark = [&](uint64_t glyph) { if (glyph < found.some.size()) found.some[(size_t)glyph] = true; };
+    for (uint64_t i = 0, base = u32(4); i < u16(2) && base + i * 6 + 2 <= n; i++) mark(u16(base + i * 6));
     if (u16(0) >= 1) {
-        for (size_t i = 0, list = u32(14); list && i < u32(list) && list + 4 + i * 6 + 2 <= n; i++) mark(u16(list + 4 + i * 6));
+        for (uint64_t i = 0, list = u32(14); list && i < u32(list) && list + 4 + i * 6 + 2 <= n; i++) mark(u16(list + 4 + i * 6));
     }
     return found;
 }
@@ -700,12 +700,15 @@ std::string Shown(const Layer& l, float t, int fps, std::string text, bool* tabu
             text = textanim::FormatTimecode(clock * e.value("speed", t, 1) + e.value("offset", t, 0), fps, Choice(e, "format", t, 0, 6));
             *tabular = true;
         } else if (e.id == "absent.textprogress" && e.value("style", t, 0) >= 0.5f) {
-            const std::vector<uint32_t> points = textanim::CodePoints(text);
-            const int n = (int)points.size();
+            const textanim::Segments parts = textanim::Split(text);
+            const int n = parts.characters;
             const int from = std::clamp((int)std::lround(e.value("start", t, 0) * n), 0, n);
             const int to = std::clamp((int)std::lround(e.value("progress", t, 1) * n), from, n);
             std::string kept;
-            for (int i = from; i < to; i++) kept += textanim::Utf8(points[i]);
+            for (size_t b = 0; b < text.size(); b++) {
+                const int c = parts.character[b];
+                if ((c >= from && c < to) || (c < from && text[b] == '\n')) kept += text[b];
+            }
             text = kept;
         } else if (e.id == "absent.textrandomizer") {
             const Property* custom = e.prop("characters");
@@ -1063,7 +1066,7 @@ std::vector<int> WordBreaks(const std::string& text) {
     const std::vector<uint32_t> points = textanim::CodePoints(text);
     if (std::none_of(points.begin(), points.end(), textanim::Spaceless)) return out;
     std::vector<SkUnicode::Position> found;
-    const sk_sp<SkUnicode> unicode = SkUnicodes::ICU::Make();
+    thread_local const sk_sp<SkUnicode> unicode = SkUnicodes::ICU::Make();
     if (unicode && unicode->getUtf8Words(text.data(), (int)text.size(), "th", &found)) {
         for (const SkUnicode::Position p : found) out.push_back((int)p);
     }

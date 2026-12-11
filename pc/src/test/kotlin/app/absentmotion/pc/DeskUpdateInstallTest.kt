@@ -317,7 +317,7 @@ class DeskUpdateInstallTest {
         assertTrue(script.contains("\$pidToWait = 4321"))
         assertTrue(script.contains("'C:\\Users\\O''Neil\\a b\\AbsentMotion-5.0.3.msi'"))
         assertTrue(script.contains("/passive") && script.contains("/norestart"))
-        assertTrue(script.contains("('INSTALLDIR=\"' + \$folder + '\"')"))
+        assertTrue(script.contains("('INSTALLDIR=\"' + \$folder.TrimEnd('\\') + '\"')"))
         assertTrue(script.contains("Split-Path -Parent \$launcher"))
         assertTrue(script.contains("Uninstall") && script.contains("InstallLocation"))
         val command = windowsCommand(script)

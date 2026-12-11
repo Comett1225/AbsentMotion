@@ -61,7 +61,7 @@ Model::Model(const std::string& path):impl(new Impl) {
             n.bias.resize(n.co);for(auto& v:n.bias)v=read_float(f);
             n.weights.resize(cnt);
             if(dt==0)for(auto& v:n.weights)v=read_float(f);
-            if(dt==1)for(auto& v:n.weights){uint8_t b[2];f.read(reinterpret_cast<char*>(b),2);v=half_to_float(uint16_t(b[0])|(uint16_t(b[1])<<8));if(!std::isfinite(v))throw std::runtime_error("Nonfinite half weight");}
+            if(dt==1)for(auto& v:n.weights){uint8_t b[2]={};if(!f.read(reinterpret_cast<char*>(b),2))throw std::runtime_error("Truncated weights");v=half_to_float(uint16_t(b[0])|(uint16_t(b[1])<<8));if(!std::isfinite(v))throw std::runtime_error("Nonfinite half weight");}
             if(dt==2) {
                 std::vector<float> scales(n.co);for(auto& v:scales){v=read_float(f);if(v<=0)throw std::runtime_error("Invalid quantization scale");}
                 for(uint32_t j=0;j<cnt;++j){int8_t v=0;f.read(reinterpret_cast<char*>(&v),1);n.weights[j]=float(v)*scales[j/(cnt/n.co)];}

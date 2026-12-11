@@ -1,6 +1,7 @@
 package app.absentmotion.ui.home
 
 import androidx.compose.foundation.Canvas
+import app.absentmotion.ui.AppDialog
 import app.absentmotion.globalState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -27,7 +28,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -424,7 +424,7 @@ internal object DeviceSend {
 
     private suspend fun packProject(app: Context, id: String): Packed {
         val store = ProjectStore(app)
-        val text = store.text(id) ?: throw LinkFailure(LinkProblem.Failed)
+        val hash = contentHash(store.text(id) ?: throw LinkFailure(LinkProblem.Failed))
         val scene = store.load(id) ?: throw LinkFailure(LinkProblem.Failed)
         val effects = AddedEffectStore(app.filesDir).bundled(scene)
         val folder = File(app.cacheDir, "send").apply { mkdirs() }
@@ -439,7 +439,7 @@ internal object DeviceSend {
             file.delete()
             throw e
         }
-        return Packed(file, scene.title, pictureCount(scene), contentHash(text))
+        return Packed(file, scene.title, pictureCount(scene), hash)
     }
 
     private fun problemFor(e: Throwable, name: String): SendProblem {
@@ -602,7 +602,7 @@ private fun CodeScreen() {
         SendPermitted(DeviceSend::cancel) {
             CodeServer()
             val info = DeviceSend.project
-            AlertDialog(
+            AppDialog(
                 onDismissRequest = DeviceSend::cancel,
                 title = {
                     Column {
@@ -679,7 +679,7 @@ private fun MovingDialog() {
     }
     val total = DeviceSend.size
     val fraction = if (total > 0) (DeviceSend.moved.toFloat() / total).coerceIn(0f, 1f) else 0f
-    AlertDialog(
+    AppDialog(
         onDismissRequest = {},
         title = {
             Text(
@@ -716,7 +716,7 @@ private fun DoneDialog() {
     val context = LocalContext.current
     val received = DeviceSend.result
     val thumb = remember(received) { received?.let { ProjectStore(context).thumbnailFile(it) } ?: DeviceSend.project?.thumbnail }
-    AlertDialog(
+    AppDialog(
         onDismissRequest = DeviceSend::close,
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -751,14 +751,14 @@ private fun ProblemDialog() {
     val context = LocalContext.current
     val problem = DeviceSend.problem ?: return
     val settings = if (problem.wifi) wifiSettings(context) else null
-    AlertDialog(
+    AppDialog(
         onDismissRequest = DeviceSend::close,
         title = { Text(problem.title, color = Am.Navy, fontSize = 20.sp, fontWeight = FontWeight.SemiBold) },
         text = problem.body?.let { body -> { Text(body, color = Am.HomeInk, fontSize = 15.sp, lineHeight = 21.sp) } },
-        dismissButton = {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        dismissButton = if (settings == null && !problem.again) null else {
+            {
                 if (settings != null) DialogPill(stringResource(R.string.send_wifi_settings), primary = false, onClick = settings)
-                else if (problem.again) DialogPill(stringResource(R.string.cancel), primary = false, onClick = DeviceSend::close)
+                else DialogPill(stringResource(R.string.cancel), primary = false, onClick = DeviceSend::close)
             }
         },
         confirmButton = {
@@ -772,7 +772,7 @@ private fun ProblemDialog() {
 @Composable
 private fun HelpDialog() {
     val (body, action) = sendHelp()
-    AlertDialog(
+    AppDialog(
         onDismissRequest = { DeviceSend.help = false },
         title = { Text(stringResource(R.string.send_help), color = Am.Navy, fontSize = 20.sp, fontWeight = FontWeight.SemiBold) },
         text = { Text(stringResource(body), color = Am.HomeInk, fontSize = 15.sp, lineHeight = 21.sp) },

@@ -7,3 +7,4 @@
 [dir=rtl] .sw{margin-right:0;margin-left:.4em}
 [dir=rtl] pre,[dir=rtl] code{direction:ltr;unicode-bidi:isolate}
 [dir=rtl] .keys{direction:ltr;unicode-bidi:isolate}
+@media (min-width:900px){[dir=rtl] body.app figure,[dir=rtl] body.app .fx-thumb{float:left;clear:left;margin:.4rem 2rem 1rem 0}}

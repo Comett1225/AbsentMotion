@@ -638,14 +638,64 @@
    "description": "将图层包裹到长方体上，可自行设置宽度、高度和深度。",
    "name": "长方体",
    "params": {
+    "alElev": {
+     "label": "仰角"
+    },
+    "alLight": {
+     "label": "方向"
+    },
+    "alZ": {
+     "label": "位置 Z"
+    },
+    "alight": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
+    "ambient": {
+     "label": "环境光"
+    },
     "depth": {
      "label": "深度"
+    },
+    "faceStyle": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
+    "glossiness": {
+     "label": "高光锐度"
     },
     "height": {
      "label": "高度"
     },
     "light": {
      "label": "光照角度"
+    },
+    "lightColor": {
+     "label": "光照颜色"
+    },
+    "lightHeight": {
+     "label": "光源高度"
+    },
+    "lightStyle": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
+    "lighting": {
+     "label": "光照",
+     "options": [
+      "经典",
+      "柔和",
+      "直射"
+     ]
     },
     "perspective": {
      "label": "透视"
@@ -674,28 +724,21 @@
     "smoothing": {
      "label": "平滑"
     },
-    "width": {
-     "label": "宽度"
-    },
-    "lighting": {
-     "label": "光照",
+    "texAnchor": {
+     "label": "纹理锚点",
      "options": [
-      "经典",
-      "柔和",
-      "直射"
+      "中心",
+      "角落"
      ]
     },
-    "ambient": {
-     "label": "环境光"
+    "texAngle": {
+     "label": "纹理角度"
     },
-    "lightHeight": {
-     "label": "光源高度"
+    "texCrop": {
+     "label": "纹理裁剪"
     },
-    "lightColor": {
-     "label": "光照颜色"
-    },
-    "glossiness": {
-     "label": "高光锐度"
+    "texMirror": {
+     "label": "镜像"
     },
     "texMode": {
      "label": "纹理",
@@ -705,60 +748,17 @@
       "拉伸"
      ]
     },
+    "texOffset": {
+     "label": "纹理偏移"
+    },
     "texRepeatX": {
      "label": "X轴重复"
     },
     "texRepeatY": {
      "label": "Y轴重复"
     },
-    "texMirror": {
-     "label": "镜像"
-    },
-    "texAngle": {
-     "label": "纹理角度"
-    },
-    "texOffset": {
-     "label": "纹理偏移"
-    },
-    "texCrop": {
-     "label": "纹理裁剪"
-    },
-    "texAnchor": {
-     "label": "纹理锚点",
-     "options": [
-      "中心",
-      "角落"
-     ]
-    },
-    "alight": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
-    },
-    "alZ": {
-     "label": "位置 Z"
-    },
-    "alLight": {
-     "label": "方向"
-    },
-    "alElev": {
-     "label": "仰角"
-    },
-    "faceStyle": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
-    },
-    "lightStyle": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
+    "width": {
+     "label": "宽度"
     }
    }
   },
@@ -814,6 +814,58 @@
     }
    }
   },
+  "brokenglass": {
+   "description": "像在冲击点被击中的玻璃一样击碎画面：裂纹从该点向外蔓延，随后碎片脱落飞散，在3D中旋转并下落。将进度从0到100%做动画，即可从完整玻璃变为飞散的碎片。已保存的项目保持经典样式。",
+   "name": "碎玻璃",
+   "params": {
+    "crackBright": {
+     "label": "裂纹亮度"
+    },
+    "crackWidth": {
+     "label": "裂纹宽度"
+    },
+    "cracks": {
+     "label": "裂纹线条"
+    },
+    "debris": {
+     "label": "碎片数"
+    },
+    "edges": {
+     "label": "边缘高光"
+    },
+    "force": {
+     "label": "力度"
+    },
+    "gravity": {
+     "label": "重力"
+    },
+    "impact": {
+     "label": "冲击点"
+    },
+    "pieces": {
+     "label": "碎片数量"
+    },
+    "progress": {
+     "label": "进度"
+    },
+    "seed": {
+     "label": "随机种子"
+    },
+    "spin": {
+     "label": "旋转"
+    },
+    "style": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "碎裂"
+     ]
+    },
+    "tilt": {
+     "label": "3D倾斜"
+    }
+   }
+  },
   "bulge": {
    "description": "在半径范围的圆内，让图层像透镜一样向外膨胀（强度为正），或向中心收缩（强度为负）；半径按图层尺寸的比例计算。测量基准设为“屏幕”时，半径改按屏幕尺寸的比例计算。衰减设为“平滑”时，透镜与图层其余部分的过渡更柔和。",
    "name": "收缩/膨胀",
@@ -824,6 +876,13 @@
     "center": {
      "label": "中心"
     },
+    "curve": {
+     "label": "衰减",
+     "options": [
+      "经典",
+      "平滑"
+     ]
+    },
     "radius": {
      "label": "半径"
     },
@@ -832,13 +891,6 @@
      "options": [
       "图层",
       "屏幕"
-     ]
-    },
-    "curve": {
-     "label": "衰减",
-     "options": [
-      "经典",
-      "平滑"
      ]
     }
    }
@@ -881,6 +933,9 @@
     },
     "height": {
      "label": "高度"
+    },
+    "legacy": {
+     "label": "旧版坐标"
     },
     "lightColor": {
      "label": "光照颜色"
@@ -950,11 +1005,11 @@
    "description": "把颜色压成少数几档，并在画面急剧变化处描出轮廓。强度决定有多少边缘会被描上轮廓。",
    "name": "卡通",
    "params": {
-    "strength": {
-     "label": "强度"
-    },
     "color": {
      "label": "轮廓颜色"
+    },
+    "strength": {
+     "label": "强度"
     }
    }
   },
@@ -962,26 +1017,26 @@
    "description": "用红、绿、蓝通道重新组成画面：每个通道加入自己的颜色，然后伽马弯曲各通道，偏移把它们整体调高或调低。",
    "name": "通道混合器",
    "params": {
-    "red": {
-     "label": "红"
-    },
-    "green": {
-     "label": "绿"
-    },
     "blue": {
      "label": "蓝"
-    },
-    "gammaRed": {
-     "label": "红色伽马"
-    },
-    "gammaGreen": {
-     "label": "绿色伽马"
     },
     "gammaBlue": {
      "label": "蓝色伽马"
     },
+    "gammaGreen": {
+     "label": "绿色伽马"
+    },
+    "gammaRed": {
+     "label": "红色伽马"
+    },
+    "green": {
+     "label": "绿"
+    },
     "offset": {
      "label": "偏移"
+    },
+    "red": {
+     "label": "红"
     }
    }
   },
@@ -1100,11 +1155,11 @@
     "angle": {
      "label": "角度"
     },
-    "color": {
-     "label": "颜色"
-    },
     "cells": {
      "label": "数量"
+    },
+    "color": {
+     "label": "颜色"
     },
     "offset": {
      "label": "偏移"
@@ -1133,14 +1188,14 @@
     "key": {
      "label": "抠像颜色"
     },
-    "softness": {
-     "label": "柔和度"
-    },
-    "tolerance": {
-     "label": "容差"
-    },
     "luma": {
      "label": "亮度权重"
+    },
+    "neutralLuma": {
+     "label": "中性亮度"
+    },
+    "softness": {
+     "label": "柔和度"
     },
     "style": {
      "label": "样式",
@@ -1149,8 +1204,8 @@
       "标准"
      ]
     },
-    "neutralLuma": {
-     "label": "中性亮度"
+    "tolerance": {
+     "label": "容差"
     }
    }
   },
@@ -1199,15 +1254,15 @@
     "radius": {
      "label": "半径"
     },
-    "strength": {
-     "label": "强度"
-    },
     "reach": {
      "label": "测量基准",
      "options": [
       "图层",
       "屏幕"
      ]
+    },
+    "strength": {
+     "label": "强度"
     },
     "style": {
      "label": "样式",
@@ -1231,8 +1286,14 @@
     "contrast": {
      "label": "对比度"
     },
+    "gain": {
+     "label": "强度"
+    },
     "intensity": {
      "label": "强度"
+    },
+    "legacy": {
+     "label": "旧版坐标"
     },
     "octaves": {
      "label": "倍频层数"
@@ -1258,6 +1319,13 @@
    "description": "以杂志印刷效果重绘图层，在四个旋转的网版上绘制青、品红、黄、黑网点。",
    "name": "CMYK半色调网点",
    "params": {
+    "alight": {
+     "label": "布局",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
     "amount": {
      "label": "数量"
     },
@@ -1278,13 +1346,6 @@
      "options": [
       "经典",
       "硬边"
-     ]
-    },
-    "alight": {
-     "label": "布局",
-     "options": [
-      "经典",
-      "标准"
      ]
     }
    }
@@ -1320,11 +1381,11 @@
     "midtones": {
      "label": "中间调"
     },
-    "shadows": {
-     "label": "阴影"
-    },
     "preserve": {
      "label": "保持亮度"
+    },
+    "shadows": {
+     "label": "阴影"
     },
     "style": {
      "label": "样式",
@@ -1429,15 +1490,15 @@
     "fill": {
      "label": "填充"
     },
+    "offset": {
+     "label": "偏移"
+    },
     "spread": {
      "label": "扩散",
      "options": [
       "模糊",
       "距离"
      ]
-    },
-    "offset": {
-     "label": "偏移"
     }
    }
   },
@@ -1460,11 +1521,11 @@
     "fill": {
      "label": "填充"
     },
+    "offset": {
+     "label": "偏移"
+    },
     "phase": {
      "label": "相位"
-    },
-    "width": {
-     "label": "宽度"
     },
     "spread": {
      "label": "扩散",
@@ -1473,8 +1534,8 @@
       "距离"
      ]
     },
-    "offset": {
-     "label": "偏移"
+    "width": {
+     "label": "宽度"
     }
    }
   },
@@ -1482,6 +1543,13 @@
    "description": "绘制层叠的纸条，其高度随图层亮度或不透明度变化，形成山脊般的景观。",
    "name": "轮廓条纹",
    "params": {
+    "alight": {
+     "label": "布局",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
     "angle": {
      "label": "角度"
     },
@@ -1522,9 +1590,6 @@
     "phase": {
      "label": "相位"
     },
-    "thickness": {
-     "label": "粗细"
-    },
     "style": {
      "label": "样式",
      "options": [
@@ -1532,12 +1597,8 @@
       "堆叠"
      ]
     },
-    "alight": {
-     "label": "布局",
-     "options": [
-      "经典",
-      "标准"
-     ]
+    "thickness": {
+     "label": "粗细"
     }
    }
   },
@@ -1603,8 +1664,47 @@
    "description": "将图层放在三条中心交叉的条带上。",
    "name": "三轴十字",
    "params": {
+    "alElev": {
+     "label": "仰角"
+    },
+    "alLight": {
+     "label": "方向"
+    },
+    "alZ": {
+     "label": "位置 Z"
+    },
+    "alight": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
+    "ambient": {
+     "label": "环境光"
+    },
+    "glossiness": {
+     "label": "高光锐度"
+    },
+    "keep": {
+     "label": "保留图层"
+    },
     "light": {
      "label": "光照角度"
+    },
+    "lightColor": {
+     "label": "光照颜色"
+    },
+    "lightHeight": {
+     "label": "光源高度"
+    },
+    "lighting": {
+     "label": "光照",
+     "options": [
+      "经典",
+      "柔和",
+      "直射"
+     ]
     },
     "perspective": {
      "label": "透视"
@@ -1636,31 +1736,28 @@
     "smoothing": {
      "label": "平滑"
     },
-    "thickness": {
-     "label": "粗细"
-    },
-    "keep": {
-     "label": "保留图层"
-    },
-    "lighting": {
-     "label": "光照",
+    "style": {
+     "label": "样式",
      "options": [
       "经典",
-      "柔和",
-      "直射"
+      "标准"
      ]
     },
-    "ambient": {
-     "label": "环境光"
+    "texAnchor": {
+     "label": "纹理锚点",
+     "options": [
+      "中心",
+      "角落"
+     ]
     },
-    "lightHeight": {
-     "label": "光源高度"
+    "texAngle": {
+     "label": "纹理角度"
     },
-    "lightColor": {
-     "label": "光照颜色"
+    "texCrop": {
+     "label": "纹理裁剪"
     },
-    "glossiness": {
-     "label": "高光锐度"
+    "texMirror": {
+     "label": "镜像"
     },
     "texMode": {
      "label": "纹理",
@@ -1670,37 +1767,46 @@
       "拉伸"
      ]
     },
+    "texOffset": {
+     "label": "纹理偏移"
+    },
     "texRepeatX": {
      "label": "X轴重复"
     },
     "texRepeatY": {
      "label": "Y轴重复"
     },
-    "texMirror": {
-     "label": "镜像"
+    "thickness": {
+     "label": "粗细"
+    }
+   }
+  },
+  "cube": {
+   "description": "将图层贴到可 3D 旋转的立方体的每个面上，并带有光影和深度。",
+   "name": "立方体",
+   "params": {
+    "alDepth": {
+     "label": "深度"
     },
-    "texAngle": {
-     "label": "纹理角度"
+    "alElev": {
+     "label": "仰角"
     },
-    "texOffset": {
-     "label": "纹理偏移"
+    "alHeight": {
+     "label": "高度"
     },
-    "texCrop": {
-     "label": "纹理裁剪"
+    "alLight": {
+     "label": "方向"
     },
-    "texAnchor": {
-     "label": "纹理锚点",
+    "alShading": {
+     "label": "光照",
      "options": [
-      "中心",
-      "角落"
+      "平顶",
+      "点光源",
+      "平行光"
      ]
     },
-    "style": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
+    "alZ": {
+     "label": "位置 Z"
     },
     "alight": {
      "label": "样式",
@@ -1709,26 +1815,40 @@
       "标准"
      ]
     },
-    "alZ": {
-     "label": "位置 Z"
+    "ambient": {
+     "label": "环境光"
     },
-    "alLight": {
-     "label": "方向"
-    },
-    "alElev": {
-     "label": "仰角"
-    }
-   }
-  },
-  "cube": {
-   "description": "将图层包裹到旋转立方体的各个面上，并添加圆角和光照。",
-   "name": "立方体",
-   "params": {
     "edge": {
-     "label": "大小"
+     "label": "宽度"
+    },
+    "glossiness": {
+     "label": "高光"
     },
     "light": {
      "label": "光照角度"
+    },
+    "lightColor": {
+     "label": "颜色"
+    },
+    "lightHeight": {
+     "label": "光源高度"
+    },
+    "lighting": {
+     "label": "光照",
+     "options": [
+      "经典",
+      "柔和",
+      "直射"
+     ]
+    },
+    "orientA": {
+     "label": "朝向 α"
+    },
+    "orientB": {
+     "label": "朝向 β"
+    },
+    "orientG": {
+     "label": "朝向 γ"
     },
     "perspective": {
      "label": "透视"
@@ -1749,7 +1869,7 @@
      "label": "缩放"
     },
     "shading": {
-     "label": "明暗"
+     "label": "光照强度"
     },
     "shine": {
      "label": "光泽"
@@ -1757,25 +1877,28 @@
     "smoothing": {
      "label": "平滑"
     },
-    "lighting": {
-     "label": "光照",
+    "style": {
+     "label": "样式",
      "options": [
       "经典",
-      "柔和",
-      "直射"
+      "标准"
      ]
     },
-    "ambient": {
-     "label": "环境光"
+    "texAnchor": {
+     "label": "纹理锚点",
+     "options": [
+      "中心",
+      "角落"
+     ]
     },
-    "lightHeight": {
-     "label": "光源高度"
+    "texAngle": {
+     "label": "纹理角度"
     },
-    "lightColor": {
-     "label": "光照颜色"
+    "texCrop": {
+     "label": "裁剪"
     },
-    "glossiness": {
-     "label": "高光锐度"
+    "texMirror": {
+     "label": "镜像"
     },
     "texMode": {
      "label": "纹理",
@@ -1785,62 +1908,14 @@
       "拉伸"
      ]
     },
+    "texOffset": {
+     "label": "纹理偏移"
+    },
     "texRepeatX": {
      "label": "X轴重复"
     },
     "texRepeatY": {
      "label": "Y轴重复"
-    },
-    "texMirror": {
-     "label": "镜像"
-    },
-    "texAngle": {
-     "label": "纹理角度"
-    },
-    "texOffset": {
-     "label": "纹理偏移"
-    },
-    "texCrop": {
-     "label": "纹理裁剪"
-    },
-    "texAnchor": {
-     "label": "纹理锚点",
-     "options": [
-      "中心",
-      "角落"
-     ]
-    },
-    "style": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
-    },
-    "alight": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
-    },
-    "alZ": {
-     "label": "位置 Z"
-    },
-    "alLight": {
-     "label": "方向"
-    },
-    "alElev": {
-     "label": "仰角"
-    },
-    "alHeight": {
-     "label": "高度"
-    },
-    "alDepth": {
-     "label": "深度"
-    },
-    "alShading": {
-     "label": "明暗"
     }
    }
   },
@@ -1862,6 +1937,13 @@
       "向下"
      ]
     },
+    "edgeStyle": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
     "offset": {
      "label": "偏移"
     },
@@ -1870,13 +1952,6 @@
     },
     "stretch": {
      "label": "拉伸"
-    },
-    "edgeStyle": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
     }
    }
   },
@@ -1884,11 +1959,47 @@
    "description": "将图层包裹在圆柱体侧面和两端的圆面上。",
    "name": "圆柱体",
    "params": {
+    "alElev": {
+     "label": "仰角"
+    },
+    "alLight": {
+     "label": "方向"
+    },
+    "alZ": {
+     "label": "位置 Z"
+    },
+    "alight": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
+    "ambient": {
+     "label": "环境光"
+    },
+    "glossiness": {
+     "label": "高光锐度"
+    },
     "height": {
      "label": "高度"
     },
     "light": {
      "label": "光照角度"
+    },
+    "lightColor": {
+     "label": "光照颜色"
+    },
+    "lightHeight": {
+     "label": "光源高度"
+    },
+    "lighting": {
+     "label": "光照",
+     "options": [
+      "经典",
+      "柔和",
+      "直射"
+     ]
     },
     "perspective": {
      "label": "透视"
@@ -1920,25 +2031,21 @@
     "smoothing": {
      "label": "平滑"
     },
-    "lighting": {
-     "label": "光照",
+    "texAnchor": {
+     "label": "纹理锚点",
      "options": [
-      "经典",
-      "柔和",
-      "直射"
+      "中心",
+      "角落"
      ]
     },
-    "ambient": {
-     "label": "环境光"
+    "texAngle": {
+     "label": "纹理角度"
     },
-    "lightHeight": {
-     "label": "光源高度"
+    "texCrop": {
+     "label": "纹理裁剪"
     },
-    "lightColor": {
-     "label": "光照颜色"
-    },
-    "glossiness": {
-     "label": "高光锐度"
+    "texMirror": {
+     "label": "镜像"
     },
     "texMode": {
      "label": "纹理",
@@ -1948,46 +2055,14 @@
       "拉伸"
      ]
     },
+    "texOffset": {
+     "label": "纹理偏移"
+    },
     "texRepeatX": {
      "label": "X轴重复"
     },
     "texRepeatY": {
      "label": "Y轴重复"
-    },
-    "texMirror": {
-     "label": "镜像"
-    },
-    "texAngle": {
-     "label": "纹理角度"
-    },
-    "texOffset": {
-     "label": "纹理偏移"
-    },
-    "texCrop": {
-     "label": "纹理裁剪"
-    },
-    "texAnchor": {
-     "label": "纹理锚点",
-     "options": [
-      "中心",
-      "角落"
-     ]
-    },
-    "alight": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
-    },
-    "alZ": {
-     "label": "位置 Z"
-    },
-    "alLight": {
-     "label": "方向"
-    },
-    "alElev": {
-     "label": "仰角"
     }
    }
   },
@@ -2007,15 +2082,15 @@
     "color": {
      "label": "颜色"
     },
-    "threshold": {
-     "label": "阈值"
-    },
     "style": {
      "label": "样式",
      "options": [
       "经典",
       "标准"
      ]
+    },
+    "threshold": {
+     "label": "阈值"
     }
    }
   },
@@ -2053,6 +2128,9 @@
     "blur": {
      "label": "半径"
     },
+    "exposure": {
+     "label": "曝光"
+    },
     "falloff": {
      "label": "衰减"
     },
@@ -2064,6 +2142,9 @@
     },
     "intensity": {
      "label": "强度"
+    },
+    "knee": {
+     "label": "阈值柔和度"
     },
     "limit": {
      "label": "阈值"
@@ -2086,6 +2167,16 @@
     "softness": {
      "label": "阈值柔和度"
     },
+    "style": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
+    "threshold": {
+     "label": "阈值"
+    },
     "tint": {
      "label": "染色颜色"
     },
@@ -2094,22 +2185,6 @@
     },
     "vibrance": {
      "label": "自然饱和度"
-    },
-    "exposure": {
-     "label": "曝光"
-    },
-    "threshold": {
-     "label": "阈值"
-    },
-    "knee": {
-     "label": "阈值柔和度"
-    },
-    "style": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
     }
    }
   },
@@ -2141,11 +2216,11 @@
    "description": "隐藏图层中与后方图层相似的部分，只留下不同之处。阈值决定一处要差多少才保留，羽化让边缘变柔和。",
    "name": "差值遮罩",
    "params": {
-    "threshold": {
-     "label": "阈值"
-    },
     "feather": {
      "label": "羽化"
+    },
+    "threshold": {
+     "label": "阈值"
     }
    }
   },
@@ -2197,6 +2272,13 @@
     "offset": {
      "label": "偏移"
     },
+    "style": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
     "xchannel": {
      "label": "X",
      "options": [
@@ -2213,13 +2295,6 @@
       "G",
       "B",
       "亮度"
-     ]
-    },
-    "style": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
      ]
     }
    }
@@ -2263,6 +2338,9 @@
     "density": {
      "label": "密度"
     },
+    "dotRadius": {
+     "label": "半径"
+    },
     "feather": {
      "label": "羽化"
     },
@@ -2275,17 +2353,14 @@
     "phase": {
      "label": "相位"
     },
-    "dotRadius": {
-     "label": "半径"
-    },
-    "zoom": {
-     "label": "缩放"
-    },
     "seed": {
      "label": "随机种子"
     },
     "slack": {
      "label": "松弛"
+    },
+    "zoom": {
+     "label": "缩放"
     }
    }
   },
@@ -2321,14 +2396,14 @@
     "opacity": {
      "label": "不透明度"
     },
+    "spread": {
+     "label": "扩散"
+    },
     "x": {
      "label": "X轴偏移"
     },
     "y": {
      "label": "Y轴偏移"
-    },
-    "spread": {
-     "label": "扩散"
     }
    }
   },
@@ -2357,15 +2432,15 @@
     "alpha": {
      "label": "透明度"
     },
+    "count": {
+     "label": "数量"
+    },
     "mode": {
      "label": "合成",
      "options": [
       "上方",
       "后方"
      ]
-    },
-    "count": {
-     "label": "数量"
     },
     "seconds": {
      "label": "秒"
@@ -2386,6 +2461,12 @@
    "description": "在画面变化处显示亮线，其余区域为暗色。墨线在白底上画深色线条；颜色在边缘保留画面本身的颜色。",
    "name": "查找边缘",
    "params": {
+    "invert": {
+     "label": "反相"
+    },
+    "spacing": {
+     "label": "平滑"
+    },
     "strength": {
      "label": "强度"
     },
@@ -2397,14 +2478,8 @@
       "颜色"
      ]
     },
-    "spacing": {
-     "label": "平滑"
-    },
     "threshold": {
      "label": "阈值"
-    },
-    "invert": {
-     "label": "反相"
     }
    }
   },
@@ -2430,29 +2505,23 @@
     "gamma": {
      "label": "伽马"
     },
+    "hardEdges": {
+     "label": "硬边混合"
+    },
     "invert": {
      "label": "反转"
-    },
-    "own": {
-     "label": "画面颜色"
-    },
-    "spread": {
-     "label": "扩散"
-    },
-    "threshold": {
-     "label": "阈值"
-    },
-    "tint": {
-     "label": "染色"
-    },
-    "tintColor": {
-     "label": "染色颜色"
     },
     "mask": {
      "label": "限制在图层内"
     },
+    "own": {
+     "label": "画面颜色"
+    },
     "smoothing": {
      "label": "平滑"
+    },
+    "spread": {
+     "label": "扩散"
     },
     "strength": {
      "label": "强度"
@@ -2464,8 +2533,14 @@
       "标准"
      ]
     },
-    "hardEdges": {
-     "label": "硬边混合"
+    "threshold": {
+     "label": "阈值"
+    },
+    "tint": {
+     "label": "染色"
+    },
+    "tintColor": {
+     "label": "染色颜色"
     }
    }
   },
@@ -2484,6 +2559,13 @@
     },
     "contourAngle": {
      "label": "轮廓角度"
+    },
+    "contourStyle": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "细线"
+     ]
     },
     "contours": {
      "label": "渲染轮廓"
@@ -2535,13 +2617,6 @@
     },
     "thickness": {
      "label": "粗细"
-    },
-    "contourStyle": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "细线"
-     ]
     }
    }
   },
@@ -2549,11 +2624,47 @@
    "description": "将图层包裹在球体上，可挤压或压扁球体。",
    "name": "椭球体",
    "params": {
+    "alElev": {
+     "label": "仰角"
+    },
+    "alLight": {
+     "label": "方向"
+    },
+    "alZ": {
+     "label": "位置 Z"
+    },
+    "alight": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
+    "ambient": {
+     "label": "环境光"
+    },
     "flattenRatio": {
      "label": "压扁"
     },
+    "glossiness": {
+     "label": "高光锐度"
+    },
     "light": {
      "label": "光照角度"
+    },
+    "lightColor": {
+     "label": "光照颜色"
+    },
+    "lightHeight": {
+     "label": "光源高度"
+    },
+    "lighting": {
+     "label": "光照",
+     "options": [
+      "经典",
+      "柔和",
+      "直射"
+     ]
     },
     "perspective": {
      "label": "透视"
@@ -2585,25 +2696,21 @@
     "squeezeRatio": {
      "label": "挤压"
     },
-    "lighting": {
-     "label": "光照",
+    "texAnchor": {
+     "label": "纹理锚点",
      "options": [
-      "经典",
-      "柔和",
-      "直射"
+      "中心",
+      "角落"
      ]
     },
-    "ambient": {
-     "label": "环境光"
+    "texAngle": {
+     "label": "纹理角度"
     },
-    "lightHeight": {
-     "label": "光源高度"
+    "texCrop": {
+     "label": "纹理裁剪"
     },
-    "lightColor": {
-     "label": "光照颜色"
-    },
-    "glossiness": {
-     "label": "高光锐度"
+    "texMirror": {
+     "label": "镜像"
     },
     "texMode": {
      "label": "纹理",
@@ -2613,46 +2720,14 @@
       "拉伸"
      ]
     },
+    "texOffset": {
+     "label": "纹理偏移"
+    },
     "texRepeatX": {
      "label": "X轴重复"
     },
     "texRepeatY": {
      "label": "Y轴重复"
-    },
-    "texMirror": {
-     "label": "镜像"
-    },
-    "texAngle": {
-     "label": "纹理角度"
-    },
-    "texOffset": {
-     "label": "纹理偏移"
-    },
-    "texCrop": {
-     "label": "纹理裁剪"
-    },
-    "texAnchor": {
-     "label": "纹理锚点",
-     "options": [
-      "中心",
-      "角落"
-     ]
-    },
-    "alight": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
-    },
-    "alZ": {
-     "label": "位置 Z"
-    },
-    "alLight": {
-     "label": "方向"
-    },
-    "alElev": {
-     "label": "仰角"
     }
    }
   },
@@ -2796,8 +2871,8 @@
    "description": "柔化图层透明边缘，使其从轮廓处渐显。迭代次数越多，渐隐越平滑、越深。“经典”样式下：“向内”在现有轮廓内渐隐；“模糊透明度”还会将柔化边缘扩散到轮廓外。",
    "name": "羽化",
    "params": {
-    "strength": {
-     "label": "强度"
+    "iter": {
+     "label": "迭代次数"
     },
     "mode": {
      "label": "边缘",
@@ -2806,8 +2881,8 @@
       "模糊透明度"
      ]
     },
-    "iter": {
-     "label": "迭代次数"
+    "strength": {
+     "label": "强度"
     },
     "style": {
      "label": "样式",
@@ -2937,6 +3012,12 @@
    "description": "像卡片一样在3D空间中翻转图层，背面可设为透明、图片或颜色。",
    "name": "翻转图层",
    "params": {
+    "alZ": {
+     "label": "位置 Z"
+    },
+    "ambient": {
+     "label": "环境光"
+    },
     "axis": {
      "label": "轴"
     },
@@ -2951,11 +3032,37 @@
     "backColor": {
      "label": "背面颜色"
     },
+    "depthTravel": {
+     "label": "深度位移"
+    },
+    "glossiness": {
+     "label": "高光锐度"
+    },
     "light": {
      "label": "光照角度"
     },
+    "lightColor": {
+     "label": "光照颜色"
+    },
+    "lightHeight": {
+     "label": "光源高度"
+    },
+    "lighting": {
+     "label": "光照",
+     "options": [
+      "经典",
+      "柔和",
+      "直射"
+     ]
+    },
     "perspective": {
      "label": "透视"
+    },
+    "pivot": {
+     "label": "锚点"
+    },
+    "pivotDepth": {
+     "label": "锚点深度"
     },
     "position": {
      "label": "位置"
@@ -2978,31 +3085,28 @@
     "shine": {
      "label": "光泽"
     },
-    "lighting": {
-     "label": "光照",
+    "style": {
+     "label": "样式",
      "options": [
       "经典",
-      "柔和",
-      "直射"
+      "标准"
      ]
     },
-    "ambient": {
-     "label": "环境光"
+    "texAnchor": {
+     "label": "纹理锚点",
+     "options": [
+      "中心",
+      "角落"
+     ]
     },
-    "lightHeight": {
-     "label": "光源高度"
+    "texAngle": {
+     "label": "纹理角度"
     },
-    "lightColor": {
-     "label": "光照颜色"
+    "texCrop": {
+     "label": "纹理裁剪"
     },
-    "glossiness": {
-     "label": "高光锐度"
-    },
-    "pivot": {
-     "label": "锚点"
-    },
-    "pivotDepth": {
-     "label": "锚点深度"
+    "texMirror": {
+     "label": "镜像"
     },
     "texMode": {
      "label": "纹理",
@@ -3012,43 +3116,14 @@
       "拉伸"
      ]
     },
+    "texOffset": {
+     "label": "纹理偏移"
+    },
     "texRepeatX": {
      "label": "X轴重复"
     },
     "texRepeatY": {
      "label": "Y轴重复"
-    },
-    "texMirror": {
-     "label": "镜像"
-    },
-    "texAngle": {
-     "label": "纹理角度"
-    },
-    "texOffset": {
-     "label": "纹理偏移"
-    },
-    "texCrop": {
-     "label": "纹理裁剪"
-    },
-    "texAnchor": {
-     "label": "纹理锚点",
-     "options": [
-      "中心",
-      "角落"
-     ]
-    },
-    "style": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
-    },
-    "alZ": {
-     "label": "位置 Z"
-    },
-    "depthTravel": {
-     "label": "深度位移"
     }
    }
   },
@@ -3100,6 +3175,13 @@
     "corner": {
      "label": "角点偏移"
     },
+    "falloff": {
+     "label": "衰减",
+     "options": [
+      "距离",
+      "平滑"
+     ]
+    },
     "opacity": {
      "label": "不透明度"
     },
@@ -3117,13 +3199,6 @@
     },
     "softness": {
      "label": "柔和度"
-    },
-    "falloff": {
-     "label": "衰减",
-     "options": [
-      "距离",
-      "平滑"
-     ]
     },
     "style": {
      "label": "样式",
@@ -3205,6 +3280,13 @@
     "scale": {
      "label": "缩放"
     },
+    "screenSize": {
+     "label": "尺寸依据",
+     "options": [
+      "图层",
+      "屏幕"
+     ]
+    },
     "screenSpace": {
      "label": "屏幕空间"
     },
@@ -3213,13 +3295,6 @@
     },
     "strength": {
      "label": "力度"
-    },
-    "screenSize": {
-     "label": "尺寸依据",
-     "options": [
-      "图层",
-      "屏幕"
-     ]
     }
    }
   },
@@ -3290,6 +3365,13 @@
     "feather": {
      "label": "羽化"
     },
+    "style": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
     "threshold1": {
      "label": "范围1"
     },
@@ -3298,13 +3380,6 @@
     },
     "threshold3": {
      "label": "范围3"
-    },
-    "style": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
     }
    }
   },
@@ -3498,15 +3573,15 @@
     "scaleBrightness": {
      "label": "缩放亮度"
     },
+    "squeeze": {
+     "label": "挤压"
+    },
     "style": {
      "label": "样式",
      "options": [
       "渐变",
       "光谱"
      ]
-    },
-    "squeeze": {
-     "label": "挤压"
     },
     "useStopAlpha": {
      "label": "使用停止点透明度"
@@ -3543,6 +3618,13 @@
     "color2": {
      "label": "颜色2"
     },
+    "look": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
     "offset": {
      "label": "偏移"
     },
@@ -3566,13 +3648,6 @@
      "options": [
       "方形",
       "椭圆"
-     ]
-    },
-    "look": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
      ]
     }
    }
@@ -3604,17 +3679,14 @@
     "punch": {
      "label": "镂空"
     },
-    "stretch": {
-     "label": "拉伸"
-    },
-    "width": {
-     "label": "宽度"
+    "smoothing": {
+     "label": "平滑"
     },
     "spacing": {
      "label": "间距"
     },
-    "smoothing": {
-     "label": "平滑"
+    "stretch": {
+     "label": "拉伸"
     },
     "style": {
      "label": "样式",
@@ -3622,6 +3694,9 @@
       "经典",
       "标准"
      ]
+    },
+    "width": {
+     "label": "宽度"
     }
    }
   },
@@ -3629,6 +3704,13 @@
    "description": "动态生成多个图层副本，并排列成网格。",
    "name": "网格重复",
    "params": {
+    "alight": {
+     "label": "布局",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
     "copyDelay": {
      "label": "每个副本的延迟"
     },
@@ -3701,13 +3783,6 @@
       "经典",
       "标准"
      ]
-    },
-    "alight": {
-     "label": "布局",
-     "options": [
-      "经典",
-      "标准"
-     ]
     }
    }
   },
@@ -3727,6 +3802,9 @@
     "grain": {
      "label": "颗粒"
     },
+    "legacy": {
+     "label": "旧版坐标"
+    },
     "scale": {
      "label": "污渍大小"
     },
@@ -3735,6 +3813,60 @@
     },
     "strength": {
      "label": "强度"
+    },
+    "t1active": {
+     "label": "纹理"
+    },
+    "t1alpha": {
+     "label": "不透明度"
+    },
+    "t1angle": {
+     "label": "纹理角度"
+    },
+    "t1blendMode": {
+     "label": "混合模式"
+    },
+    "t1burn": {
+     "label": "焦边"
+    },
+    "t1color": {
+     "label": "纹理颜色"
+    },
+    "t1grain": {
+     "label": "颗粒"
+    },
+    "t1region": {
+     "label": "边缘"
+    },
+    "t1scale": {
+     "label": "纹理缩放"
+    },
+    "t2active": {
+     "label": "纹理"
+    },
+    "t2alpha": {
+     "label": "不透明度"
+    },
+    "t2angle": {
+     "label": "纹理角度"
+    },
+    "t2blendMode": {
+     "label": "混合模式"
+    },
+    "t2burn": {
+     "label": "焦边"
+    },
+    "t2color": {
+     "label": "纹理颜色"
+    },
+    "t2grain": {
+     "label": "颗粒"
+    },
+    "t2region": {
+     "label": "边缘"
+    },
+    "t2scale": {
+     "label": "纹理缩放"
     },
     "tint": {
      "label": "色调"
@@ -3802,6 +3934,13 @@
     "color2": {
      "label": "颜色2"
     },
+    "edgeStyle": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
     "phase": {
      "label": "相位"
     },
@@ -3814,13 +3953,6 @@
       "经典",
       "标准"
      ]
-    },
-    "edgeStyle": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
     }
    }
   },
@@ -3828,14 +3960,50 @@
    "description": "将图层裁成饱满的心形。",
    "name": "心形",
    "params": {
+    "alElev": {
+     "label": "仰角"
+    },
+    "alLight": {
+     "label": "方向"
+    },
+    "alZ": {
+     "label": "位置 Z"
+    },
+    "alight": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
+    "ambient": {
+     "label": "环境光"
+    },
     "depth": {
      "label": "深度"
+    },
+    "glossiness": {
+     "label": "高光锐度"
     },
     "heartSize": {
      "label": "大小"
     },
     "light": {
      "label": "光照角度"
+    },
+    "lightColor": {
+     "label": "光照颜色"
+    },
+    "lightHeight": {
+     "label": "光源高度"
+    },
+    "lighting": {
+     "label": "光照",
+     "options": [
+      "经典",
+      "柔和",
+      "直射"
+     ]
     },
     "perspective": {
      "label": "透视"
@@ -3864,25 +4032,28 @@
     "smoothing": {
      "label": "平滑"
     },
-    "lighting": {
-     "label": "光照",
+    "style": {
+     "label": "样式",
      "options": [
       "经典",
-      "柔和",
-      "直射"
+      "标准"
      ]
     },
-    "ambient": {
-     "label": "环境光"
+    "texAnchor": {
+     "label": "纹理锚点",
+     "options": [
+      "中心",
+      "角落"
+     ]
     },
-    "lightHeight": {
-     "label": "光源高度"
+    "texAngle": {
+     "label": "纹理角度"
     },
-    "lightColor": {
-     "label": "光照颜色"
+    "texCrop": {
+     "label": "纹理裁剪"
     },
-    "glossiness": {
-     "label": "高光锐度"
+    "texMirror": {
+     "label": "镜像"
     },
     "texMode": {
      "label": "纹理",
@@ -3892,53 +4063,14 @@
       "拉伸"
      ]
     },
+    "texOffset": {
+     "label": "纹理偏移"
+    },
     "texRepeatX": {
      "label": "X轴重复"
     },
     "texRepeatY": {
      "label": "Y轴重复"
-    },
-    "texMirror": {
-     "label": "镜像"
-    },
-    "texAngle": {
-     "label": "纹理角度"
-    },
-    "texOffset": {
-     "label": "纹理偏移"
-    },
-    "texCrop": {
-     "label": "纹理裁剪"
-    },
-    "texAnchor": {
-     "label": "纹理锚点",
-     "options": [
-      "中心",
-      "角落"
-     ]
-    },
-    "style": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
-    },
-    "alight": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
-    },
-    "alZ": {
-     "label": "位置 Z"
-    },
-    "alLight": {
-     "label": "方向"
-    },
-    "alElev": {
-     "label": "仰角"
     }
    }
   },
@@ -3949,8 +4081,18 @@
     "angle": {
      "label": "角度"
     },
+    "cellSize": {
+     "label": "单元大小"
+    },
     "count": {
      "label": "数量"
+    },
+    "edgeStyle": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
     },
     "offset": {
      "label": "偏移"
@@ -3964,12 +4106,11 @@
     "seed": {
      "label": "随机种子"
     },
-    "edgeStyle": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
+    "twirl": {
+     "label": "漩涡"
+    },
+    "warpAngle": {
+     "label": "扭曲角度"
     }
    }
   },
@@ -4004,12 +4145,25 @@
     "crop": {
      "label": "裁剪"
     },
+    "edgeStyle": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
+    "feather": {
+     "label": "羽化"
+    },
     "fit": {
      "label": "画面",
      "options": [
       "完整尺寸",
       "每个块内"
      ]
+    },
+    "lineWidth": {
+     "label": "线宽"
     },
     "mask": {
      "label": "限制在图层内"
@@ -4028,19 +4182,6 @@
     },
     "stretch": {
      "label": "拉伸"
-    },
-    "lineWidth": {
-     "label": "线宽"
-    },
-    "feather": {
-     "label": "羽化"
-    },
-    "edgeStyle": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
     }
    }
   },
@@ -4048,6 +4189,14 @@
    "description": "用六边形网格覆盖图层，可填充一至三种颜色，并调整柔和边缘和间距。",
    "name": "六边形阵列",
    "params": {
+    "alight": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准",
+      "图片"
+     ]
+    },
     "angle": {
      "label": "角度"
     },
@@ -4102,14 +4251,6 @@
     },
     "stretch": {
      "label": "拉伸"
-    },
-    "alight": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准",
-      "图片"
-     ]
     }
    }
   },
@@ -4117,11 +4258,47 @@
    "description": "将图层放在六棱柱的正面和背面。",
    "name": "六棱柱",
    "params": {
+    "alElev": {
+     "label": "仰角"
+    },
+    "alLight": {
+     "label": "方向"
+    },
+    "alZ": {
+     "label": "位置 Z"
+    },
+    "alight": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
+    "ambient": {
+     "label": "环境光"
+    },
     "depth": {
      "label": "深度"
     },
+    "glossiness": {
+     "label": "高光锐度"
+    },
     "light": {
      "label": "光照角度"
+    },
+    "lightColor": {
+     "label": "光照颜色"
+    },
+    "lightHeight": {
+     "label": "光源高度"
+    },
+    "lighting": {
+     "label": "光照",
+     "options": [
+      "经典",
+      "柔和",
+      "直射"
+     ]
     },
     "perspective": {
      "label": "透视"
@@ -4153,25 +4330,21 @@
     "smoothing": {
      "label": "平滑"
     },
-    "lighting": {
-     "label": "光照",
+    "texAnchor": {
+     "label": "纹理锚点",
      "options": [
-      "经典",
-      "柔和",
-      "直射"
+      "中心",
+      "角落"
      ]
     },
-    "ambient": {
-     "label": "环境光"
+    "texAngle": {
+     "label": "纹理角度"
     },
-    "lightHeight": {
-     "label": "光源高度"
+    "texCrop": {
+     "label": "纹理裁剪"
     },
-    "lightColor": {
-     "label": "光照颜色"
-    },
-    "glossiness": {
-     "label": "高光锐度"
+    "texMirror": {
+     "label": "镜像"
     },
     "texMode": {
      "label": "纹理",
@@ -4181,46 +4354,14 @@
       "拉伸"
      ]
     },
+    "texOffset": {
+     "label": "纹理偏移"
+    },
     "texRepeatX": {
      "label": "X轴重复"
     },
     "texRepeatY": {
      "label": "Y轴重复"
-    },
-    "texMirror": {
-     "label": "镜像"
-    },
-    "texAngle": {
-     "label": "纹理角度"
-    },
-    "texOffset": {
-     "label": "纹理偏移"
-    },
-    "texCrop": {
-     "label": "纹理裁剪"
-    },
-    "texAnchor": {
-     "label": "纹理锚点",
-     "options": [
-      "中心",
-      "角落"
-     ]
-    },
-    "alight": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
-    },
-    "alZ": {
-     "label": "位置 Z"
-    },
-    "alLight": {
-     "label": "方向"
-    },
-    "alElev": {
-     "label": "仰角"
     }
    }
   },
@@ -4250,8 +4391,30 @@
    "description": "上下开口的盒子：外部覆盖图层，内部使用内侧颜色。",
    "name": "空心长方体",
    "params": {
+    "alElev": {
+     "label": "仰角"
+    },
+    "alLight": {
+     "label": "方向"
+    },
+    "alZ": {
+     "label": "位置 Z"
+    },
+    "alight": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
+    "ambient": {
+     "label": "环境光"
+    },
     "depth": {
      "label": "深度"
+    },
+    "glossiness": {
+     "label": "高光锐度"
     },
     "height": {
      "label": "高度"
@@ -4261,6 +4424,20 @@
     },
     "light": {
      "label": "光照角度"
+    },
+    "lightColor": {
+     "label": "光照颜色"
+    },
+    "lightHeight": {
+     "label": "光源高度"
+    },
+    "lighting": {
+     "label": "光照",
+     "options": [
+      "经典",
+      "柔和",
+      "直射"
+     ]
     },
     "perspective": {
      "label": "透视"
@@ -4289,31 +4466,28 @@
     "smoothing": {
      "label": "平滑"
     },
-    "thickness": {
-     "label": "厚度"
-    },
-    "width": {
-     "label": "宽度"
-    },
-    "lighting": {
-     "label": "光照",
+    "style": {
+     "label": "样式",
      "options": [
       "经典",
-      "柔和",
-      "直射"
+      "标准"
      ]
     },
-    "ambient": {
-     "label": "环境光"
+    "texAnchor": {
+     "label": "纹理锚点",
+     "options": [
+      "中心",
+      "角落"
+     ]
     },
-    "lightHeight": {
-     "label": "光源高度"
+    "texAngle": {
+     "label": "纹理角度"
     },
-    "lightColor": {
-     "label": "光照颜色"
+    "texCrop": {
+     "label": "纹理裁剪"
     },
-    "glossiness": {
-     "label": "高光锐度"
+    "texMirror": {
+     "label": "镜像"
     },
     "texMode": {
      "label": "纹理",
@@ -4323,53 +4497,20 @@
       "拉伸"
      ]
     },
+    "texOffset": {
+     "label": "纹理偏移"
+    },
     "texRepeatX": {
      "label": "X轴重复"
     },
     "texRepeatY": {
      "label": "Y轴重复"
     },
-    "texMirror": {
-     "label": "镜像"
+    "thickness": {
+     "label": "厚度"
     },
-    "texAngle": {
-     "label": "纹理角度"
-    },
-    "texOffset": {
-     "label": "纹理偏移"
-    },
-    "texCrop": {
-     "label": "纹理裁剪"
-    },
-    "texAnchor": {
-     "label": "纹理锚点",
-     "options": [
-      "中心",
-      "角落"
-     ]
-    },
-    "style": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
-    },
-    "alight": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
-    },
-    "alZ": {
-     "label": "位置 Z"
-    },
-    "alLight": {
-     "label": "方向"
-    },
-    "alElev": {
-     "label": "仰角"
+    "width": {
+     "label": "宽度"
     }
    }
   },
@@ -4536,20 +4677,20 @@
    "description": "在以中心为圆心、半径大小的圆内使图层向外膨胀或向内收缩，同时保持图层边缘不变。羽化决定图层从离边缘多远处开始移动；高斯让中间均匀放大，衰减更短。",
    "name": "内部收缩／膨胀",
    "params": {
-    "strength": {
-     "label": "强度"
-    },
     "center": {
      "label": "中心"
-    },
-    "radius": {
-     "label": "半径"
     },
     "feather": {
      "label": "羽化"
     },
     "gaussian": {
      "label": "高斯"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "strength": {
+     "label": "强度"
     },
     "style": {
      "label": "样式",
@@ -4564,15 +4705,6 @@
    "description": "沿图层不透明部分的内侧边缘添加发光。",
    "name": "内发光",
    "params": {
-    "blur": {
-     "label": "大小"
-    },
-    "color": {
-     "label": "颜色"
-    },
-    "intensity": {
-     "label": "强度"
-    },
     "blend": {
      "label": "混合",
      "options": [
@@ -4580,8 +4712,11 @@
       "正常"
      ]
     },
-    "opacity": {
-     "label": "不透明度"
+    "blur": {
+     "label": "大小"
+    },
+    "color": {
+     "label": "颜色"
     },
     "corners": {
      "label": "边角",
@@ -4589,6 +4724,12 @@
       "圆角",
       "直角"
      ]
+    },
+    "intensity": {
+     "label": "强度"
+    },
+    "opacity": {
+     "label": "不透明度"
     },
     "style": {
      "label": "样式",
@@ -4606,17 +4747,17 @@
     "amount": {
      "label": "数量"
     },
+    "blue": {
+     "label": "蓝"
+    },
+    "green": {
+     "label": "绿"
+    },
     "invert_alpha": {
      "label": "反转透明度"
     },
     "red": {
      "label": "红"
-    },
-    "green": {
-     "label": "绿"
-    },
-    "blue": {
-     "label": "蓝"
     }
    }
   },
@@ -4678,18 +4819,18 @@
       "逆时针"
      ]
     },
-    "mirror": {
-     "label": "镜像"
-    },
-    "segments": {
-     "label": "分段数"
-    },
     "edgeStyle": {
      "label": "样式",
      "options": [
       "经典",
       "标准"
      ]
+    },
+    "mirror": {
+     "label": "镜像"
+    },
+    "segments": {
+     "label": "分段数"
     }
    }
   },
@@ -4713,15 +4854,15 @@
     "radius": {
      "label": "半径"
     },
-    "sweep": {
-     "label": "角度"
-    },
     "style": {
      "label": "样式",
      "options": [
       "经典",
       "标准"
      ]
+    },
+    "sweep": {
+     "label": "角度"
     }
    }
   },
@@ -4752,6 +4893,9 @@
     "color": {
      "label": "颜色"
     },
+    "importProfile": {
+     "label": "导入配置"
+    },
     "points": {
      "label": "角数"
     },
@@ -4767,9 +4911,6 @@
       "经典",
       "标准"
      ]
-    },
-    "importProfile": {
-     "label": "导入配置"
     }
    }
   },
@@ -4810,17 +4951,14 @@
     "intensity": {
      "label": "强度"
     },
+    "mask": {
+     "label": "限制在图层内"
+    },
     "opacity": {
      "label": "不透明度"
     },
-    "threshold": {
-     "label": "阈值"
-    },
     "soften": {
      "label": "柔化"
-    },
-    "mask": {
-     "label": "限制在图层内"
     },
     "style": {
      "label": "样式",
@@ -4828,6 +4966,9 @@
       "经典",
       "标准"
      ]
+    },
+    "threshold": {
+     "label": "阈值"
     }
    }
   },
@@ -4861,10 +5002,41 @@
     }
    }
   },
+  "lightsweep": {
+   "description": "Sweeps a soft band of light across the layer.",
+   "name": "Light Sweep",
+   "params": {
+    "angle": {
+     "label": "Angle"
+    },
+    "intensity": {
+     "label": "Intensity"
+    },
+    "position": {
+     "label": "Position"
+    },
+    "softness": {
+     "label": "Softness"
+    },
+    "speed": {
+     "label": "Speed"
+    },
+    "width": {
+     "label": "Width"
+    }
+   }
+  },
   "linearrepeat": {
    "description": "动态生成多个图层副本，并沿直线排列。",
    "name": "线性重复",
    "params": {
+    "alight": {
+     "label": "布局",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
     "copyDelay": {
      "label": "每个副本的延迟"
     },
@@ -4934,13 +5106,6 @@
       "经典",
       "标准"
      ]
-    },
-    "alight": {
-     "label": "布局",
-     "options": [
-      "经典",
-      "标准"
-     ]
     }
    }
   },
@@ -4957,6 +5122,13 @@
     "bias": {
      "label": "偏向"
     },
+    "copies": {
+     "label": "副本数",
+     "options": [
+      "间隔",
+      "每个像素"
+     ]
+    },
     "mode": {
      "label": "混合",
      "options": [
@@ -4968,13 +5140,6 @@
     },
     "reach": {
      "label": "长度"
-    },
-    "copies": {
-     "label": "副本数",
-     "options": [
-      "间隔",
-      "每个像素"
-     ]
     }
    }
   },
@@ -5024,17 +5189,17 @@
     "fade": {
      "label": "渐隐"
     },
-    "reach": {
-     "label": "长度"
-    },
-    "solidity": {
-     "label": "实心度"
-    },
     "fill": {
      "label": "填充"
     },
+    "reach": {
+     "label": "长度"
+    },
     "samples": {
      "label": "采样数"
+    },
+    "solidity": {
+     "label": "实心度"
     }
    }
   },
@@ -5042,17 +5207,14 @@
    "description": "移除图层的暗部（或亮部）。",
    "name": "亮度抠像",
    "params": {
+    "high": {
+     "label": "上限阈值"
+    },
     "invert": {
      "label": "反相"
     },
     "softness": {
      "label": "柔和度"
-    },
-    "threshold": {
-     "label": "阈值"
-    },
-    "high": {
-     "label": "上限阈值"
     },
     "style": {
      "label": "样式",
@@ -5060,6 +5222,9 @@
       "经典",
       "标准"
      ]
+    },
+    "threshold": {
+     "label": "阈值"
     },
     "weighting": {
      "label": "模式",
@@ -5078,6 +5243,13 @@
     "color": {
      "label": "颜色"
     },
+    "compositing": {
+     "label": "合成",
+     "options": [
+      "印章",
+      "染色"
+     ]
+    },
     "gamma": {
      "label": "伽马"
     },
@@ -5089,13 +5261,6 @@
     },
     "low": {
      "label": "黑场"
-    },
-    "compositing": {
-     "label": "合成",
-     "options": [
-      "印章",
-      "染色"
-     ]
     }
    }
   },
@@ -5143,15 +5308,15 @@
     "invert": {
      "label": "反相"
     },
-    "softness": {
-     "label": "柔和度"
-    },
     "method": {
      "label": "方法",
      "options": [
       "阈值",
       "腐蚀"
      ]
+    },
+    "softness": {
+     "label": "柔和度"
     }
    }
   },
@@ -5165,25 +5330,25 @@
     "angle": {
      "label": "角度"
     },
-    "center": {
-     "label": "中心"
-    },
-    "style": {
-     "label": "样式",
-     "options": [
-      "折叠",
-      "翻转"
-     ]
-    },
-    "offset": {
-     "label": "偏移"
-    },
     "blend": {
      "label": "混合",
      "options": [
       "正常",
       "正片叠底",
       "滤色"
+     ]
+    },
+    "center": {
+     "label": "中心"
+    },
+    "offset": {
+     "label": "偏移"
+    },
+    "style": {
+     "label": "样式",
+     "options": [
+      "折叠",
+      "翻转"
      ]
     }
    }
@@ -5198,6 +5363,9 @@
       "方块",
       "角落"
      ]
+    },
+    "cellSize": {
+     "label": "大小"
     },
     "count": {
      "label": "数量"
@@ -5298,12 +5466,69 @@
     }
    }
   },
+  "objecttrack": {
+   "aliases": [
+    "对象运动"
+   ],
+   "description": "视频图层的对象运动：视频会移动并缩放，让你选择的对象始终停在画面中的同一位置。适用于人物、动物、汽车、徽标以及卡通或动漫角色。点按“选择对象”，再在预览中拖动框住对象。对象会在整个片段中只跟踪一次并保存结果，预览和导出都能立即使用。“缩放”设置对象保持的大小（100%为选择时的大小），“位置”设置它在画面中停留的位置，“平滑”让运动更平稳。",
+   "name": "对象跟踪",
+   "params": {
+    "position": {
+     "label": "位置"
+    },
+    "smoothing": {
+     "label": "平滑"
+    },
+    "zoom": {
+     "label": "缩放"
+    }
+   }
+  },
   "octahedron": {
    "description": "将图层贴到八面体的八个面上。",
    "name": "八面体",
    "params": {
+    "alElev": {
+     "label": "仰角"
+    },
+    "alHeight": {
+     "label": "高度"
+    },
+    "alLight": {
+     "label": "方向"
+    },
+    "alZ": {
+     "label": "位置 Z"
+    },
+    "alight": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
+    "ambient": {
+     "label": "环境光"
+    },
+    "glossiness": {
+     "label": "高光锐度"
+    },
     "light": {
      "label": "光照角度"
+    },
+    "lightColor": {
+     "label": "光照颜色"
+    },
+    "lightHeight": {
+     "label": "光源高度"
+    },
+    "lighting": {
+     "label": "光照",
+     "options": [
+      "经典",
+      "柔和",
+      "直射"
+     ]
     },
     "perspective": {
      "label": "透视"
@@ -5332,25 +5557,21 @@
     "shine": {
      "label": "光泽"
     },
-    "lighting": {
-     "label": "光照",
+    "texAnchor": {
+     "label": "纹理锚点",
      "options": [
-      "经典",
-      "柔和",
-      "直射"
+      "中心",
+      "角落"
      ]
     },
-    "ambient": {
-     "label": "环境光"
+    "texAngle": {
+     "label": "纹理角度"
     },
-    "lightHeight": {
-     "label": "光源高度"
+    "texCrop": {
+     "label": "纹理裁剪"
     },
-    "lightColor": {
-     "label": "光照颜色"
-    },
-    "glossiness": {
-     "label": "高光锐度"
+    "texMirror": {
+     "label": "镜像"
     },
     "texMode": {
      "label": "纹理",
@@ -5360,49 +5581,14 @@
       "拉伸"
      ]
     },
+    "texOffset": {
+     "label": "纹理偏移"
+    },
     "texRepeatX": {
      "label": "X轴重复"
     },
     "texRepeatY": {
      "label": "Y轴重复"
-    },
-    "texMirror": {
-     "label": "镜像"
-    },
-    "texAngle": {
-     "label": "纹理角度"
-    },
-    "texOffset": {
-     "label": "纹理偏移"
-    },
-    "texCrop": {
-     "label": "纹理裁剪"
-    },
-    "texAnchor": {
-     "label": "纹理锚点",
-     "options": [
-      "中心",
-      "角落"
-     ]
-    },
-    "alight": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
-    },
-    "alZ": {
-     "label": "位置 Z"
-    },
-    "alLight": {
-     "label": "方向"
-    },
-    "alElev": {
-     "label": "仰角"
-    },
-    "alHeight": {
-     "label": "高度"
     }
    }
   },
@@ -5410,14 +5596,14 @@
    "description": "移动图层画面，超出图层边界的部分从另一侧环绕出现。",
    "name": "偏移",
    "params": {
-    "seamFeather": {
-     "label": "羽化"
-    },
     "mask": {
      "label": "限制在图层内"
     },
     "offset": {
      "label": "偏移"
+    },
+    "seamFeather": {
+     "label": "羽化"
     },
     "style": {
      "label": "样式",
@@ -5511,11 +5697,11 @@
     "amount": {
      "label": "数量"
     },
-    "blend": {
-     "label": "混合"
-    },
     "bevel": {
      "label": "斜面"
+    },
+    "blend": {
+     "label": "混合"
     },
     "color": {
      "label": "颜色"
@@ -5613,11 +5799,14 @@
    "description": "在图层形状外侧画出实心轮廓：颜色决定轮廓颜色，宽度决定以像素计的粗细。",
    "name": "轮廓",
    "params": {
+    "color": {
+     "label": "颜色"
+    },
     "radius": {
      "label": "宽度"
     },
-    "color": {
-     "label": "颜色"
+    "rawRadius": {
+     "label": "原始半径"
     },
     "style": {
      "label": "样式",
@@ -5645,33 +5834,16 @@
     "follow": {
      "label": "跟随形状"
     },
+    "frontShadow": {
+     "label": "正面阴影"
+    },
     "progress": {
      "label": "进度"
     },
     "radius": {
      "label": "半径"
     },
-    "shadow": {
-     "label": "阴影"
-    },
-    "shine": {
-     "label": "光泽"
-    },
-    "style": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
-    },
     "roll": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
-    },
-    "space": {
      "label": "样式",
      "options": [
       "经典",
@@ -5681,8 +5853,25 @@
     "rollAlpha": {
      "label": "透明度"
     },
-    "frontShadow": {
-     "label": "正面阴影"
+    "shadow": {
+     "label": "阴影"
+    },
+    "shine": {
+     "label": "光泽"
+    },
+    "space": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
+    "style": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
     }
    }
   },
@@ -6014,6 +6203,16 @@
     "blockSize": {
      "label": "大小"
     },
+    "centerCell": {
+     "label": "中心格"
+    },
+    "edgeStyle": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
     "edges": {
      "label": "边缘",
      "options": [
@@ -6024,17 +6223,14 @@
     "offset": {
      "label": "偏移"
     },
+    "saturation": {
+     "label": "饱和度"
+    },
     "screenSpace": {
      "label": "屏幕空间"
     },
     "stretch": {
      "label": "拉伸"
-    },
-    "threshold": {
-     "label": "阈值"
-    },
-    "vignette": {
-     "label": "暗角"
     },
     "style": {
      "label": "样式",
@@ -6043,18 +6239,11 @@
       "标准"
      ]
     },
-    "edgeStyle": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
+    "threshold": {
+     "label": "阈值"
     },
-    "saturation": {
-     "label": "饱和度"
-    },
-    "centerCell": {
-     "label": "中心格"
+    "vignette": {
+     "label": "暗角"
     }
    }
   },
@@ -6150,6 +6339,9 @@
     "amount": {
      "label": "插值"
     },
+    "angle": {
+     "label": "角度"
+    },
     "direction": {
      "label": "类型",
      "options": [
@@ -6164,8 +6356,17 @@
       "底边在中心"
      ]
     },
+    "mirror": {
+     "label": "镜像"
+    },
     "radius": {
      "label": "半径"
+    },
+    "repeat": {
+     "label": "重复"
+    },
+    "scale": {
+     "label": "缩放"
     },
     "style": {
      "label": "样式",
@@ -6173,18 +6374,6 @@
       "经典",
       "标准"
      ]
-    },
-    "angle": {
-     "label": "角度"
-    },
-    "scale": {
-     "label": "缩放"
-    },
-    "repeat": {
-     "label": "重复"
-    },
-    "mirror": {
-     "label": "镜像"
     }
    }
   },
@@ -6195,28 +6384,8 @@
     "angle": {
      "label": "角度"
     },
-    "phi": {
-     "label": "φ",
-     "options": [
-      "Lum",
-      "R",
-      "G",
-      "B",
-      "透明度"
-     ]
-    },
     "center": {
      "label": "中心"
-    },
-    "rho": {
-     "label": "ρ",
-     "options": [
-      "Lum",
-      "R",
-      "G",
-      "B",
-      "透明度"
-     ]
     },
     "edges": {
      "label": "边缘",
@@ -6233,8 +6402,28 @@
     "invert": {
      "label": "反转"
     },
+    "phi": {
+     "label": "φ",
+     "options": [
+      "Lum",
+      "R",
+      "G",
+      "B",
+      "透明度"
+     ]
+    },
     "reach": {
      "label": "内缩/外扩"
+    },
+    "rho": {
+     "label": "ρ",
+     "options": [
+      "Lum",
+      "R",
+      "G",
+      "B",
+      "透明度"
+     ]
     }
    }
   },
@@ -6295,19 +6484,19 @@
     "shrink": {
      "label": "缩小"
     },
-    "wave": {
-     "label": "波形",
-     "options": [
-      "正弦波",
-      "三角波"
-     ]
-    },
     "style": {
      "label": "样式",
      "options": [
       "经典",
       "标准",
       "标准"
+     ]
+    },
+    "wave": {
+     "label": "波形",
+     "options": [
+      "正弦波",
+      "三角波"
      ]
     }
    }
@@ -6360,14 +6549,50 @@
    "description": "将图层贴到四棱锥的各个面上。",
    "name": "金字塔",
    "params": {
+    "alElev": {
+     "label": "仰角"
+    },
+    "alLight": {
+     "label": "方向"
+    },
+    "alZ": {
+     "label": "位置 Z"
+    },
+    "alight": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
+    "ambient": {
+     "label": "环境光"
+    },
     "base": {
      "label": "底面"
+    },
+    "glossiness": {
+     "label": "高光锐度"
     },
     "height": {
      "label": "高度"
     },
     "light": {
      "label": "光照角度"
+    },
+    "lightColor": {
+     "label": "光照颜色"
+    },
+    "lightHeight": {
+     "label": "光源高度"
+    },
+    "lighting": {
+     "label": "光照",
+     "options": [
+      "经典",
+      "柔和",
+      "直射"
+     ]
     },
     "perspective": {
      "label": "透视"
@@ -6393,25 +6618,21 @@
     "shine": {
      "label": "光泽"
     },
-    "lighting": {
-     "label": "光照",
+    "texAnchor": {
+     "label": "纹理锚点",
      "options": [
-      "经典",
-      "柔和",
-      "直射"
+      "中心",
+      "角落"
      ]
     },
-    "ambient": {
-     "label": "环境光"
+    "texAngle": {
+     "label": "纹理角度"
     },
-    "lightHeight": {
-     "label": "光源高度"
+    "texCrop": {
+     "label": "纹理裁剪"
     },
-    "lightColor": {
-     "label": "光照颜色"
-    },
-    "glossiness": {
-     "label": "高光锐度"
+    "texMirror": {
+     "label": "镜像"
     },
     "texMode": {
      "label": "纹理",
@@ -6421,46 +6642,14 @@
       "拉伸"
      ]
     },
+    "texOffset": {
+     "label": "纹理偏移"
+    },
     "texRepeatX": {
      "label": "X轴重复"
     },
     "texRepeatY": {
      "label": "Y轴重复"
-    },
-    "texMirror": {
-     "label": "镜像"
-    },
-    "texAngle": {
-     "label": "纹理角度"
-    },
-    "texOffset": {
-     "label": "纹理偏移"
-    },
-    "texCrop": {
-     "label": "纹理裁剪"
-    },
-    "texAnchor": {
-     "label": "纹理锚点",
-     "options": [
-      "中心",
-      "角落"
-     ]
-    },
-    "alight": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
-    },
-    "alZ": {
-     "label": "位置 Z"
-    },
-    "alLight": {
-     "label": "方向"
-    },
-    "alElev": {
-     "label": "仰角"
     }
    }
   },
@@ -6474,15 +6663,15 @@
     "center": {
      "label": "中心"
     },
-    "zoom": {
-     "label": "强度"
-    },
     "style": {
      "label": "样式",
      "options": [
       "经典",
       "标准"
      ]
+    },
+    "zoom": {
+     "label": "强度"
     }
    }
   },
@@ -6490,6 +6679,13 @@
    "description": "从一点向外绘制实心放射光线，覆盖图层的不透明区域。",
    "name": "径向光线",
    "params": {
+    "alight": {
+     "label": "布局",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
     "alpha": {
      "label": "透明度"
     },
@@ -6507,13 +6703,6 @@
     },
     "width": {
      "label": "宽度"
-    },
-    "alight": {
-     "label": "布局",
-     "options": [
-      "经典",
-      "标准"
-     ]
     }
    }
   },
@@ -6521,6 +6710,13 @@
    "description": "动态生成多个图层副本，并以圆形排列。",
    "name": "径向重复",
    "params": {
+    "alight": {
+     "label": "布局",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
     "angle": {
      "label": "角度"
     },
@@ -6602,13 +6798,6 @@
     },
     "sweep": {
      "label": "扫掠角度"
-    },
-    "alight": {
-     "label": "布局",
-     "options": [
-      "经典",
-      "标准"
-     ]
     }
    }
   },
@@ -6625,14 +6814,14 @@
     "fade": {
      "label": "淡化"
     },
+    "fill": {
+     "label": "填充"
+    },
     "light": {
      "label": "光源"
     },
     "reach": {
      "label": "大小"
-    },
-    "fill": {
-     "label": "填充"
     },
     "style": {
      "label": "样式",
@@ -6670,15 +6859,15 @@
     "start": {
      "label": "起始角度"
     },
+    "symmetricFeather": {
+     "label": "对称羽化"
+    },
     "wedges": {
      "label": "扇形",
      "options": [
       "完整",
       "精确"
      ]
-    },
-    "symmetricFeather": {
-     "label": "对称羽化"
     }
    }
   },
@@ -6738,14 +6927,43 @@
    "description": "将图层画面挤出为立体块，侧面使用内部颜色。",
    "name": "栅格挤出",
    "params": {
+    "alElev": {
+     "label": "仰角"
+    },
+    "alLight": {
+     "label": "方向"
+    },
+    "alZ": {
+     "label": "位置 Z"
+    },
+    "ambient": {
+     "label": "环境光"
+    },
     "depth": {
      "label": "深度"
+    },
+    "glossiness": {
+     "label": "高光锐度"
     },
     "interior": {
      "label": "内部颜色"
     },
     "light": {
      "label": "光照角度"
+    },
+    "lightColor": {
+     "label": "光照颜色"
+    },
+    "lightHeight": {
+     "label": "光源高度"
+    },
+    "lighting": {
+     "label": "光照",
+     "options": [
+      "经典",
+      "柔和",
+      "直射"
+     ]
     },
     "perspective": {
      "label": "透视"
@@ -6771,38 +6989,12 @@
     "shine": {
      "label": "光泽"
     },
-    "lighting": {
-     "label": "光照",
-     "options": [
-      "经典",
-      "柔和",
-      "直射"
-     ]
-    },
-    "ambient": {
-     "label": "环境光"
-    },
-    "lightHeight": {
-     "label": "光源高度"
-    },
-    "lightColor": {
-     "label": "光照颜色"
-    },
-    "glossiness": {
-     "label": "高光锐度"
-    },
     "style": {
      "label": "样式",
      "options": [
       "经典",
       "标准"
      ]
-    },
-    "alLight": {
-     "label": "方向"
-    },
-    "alElev": {
-     "label": "仰角"
     }
    },
    "shortcuts": {
@@ -6866,6 +7058,13 @@
     "intensity": {
      "label": "强度"
     },
+    "look": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
     "reach": {
      "label": "长度"
     },
@@ -6881,13 +7080,6 @@
     },
     "thresholdAdd": {
      "label": "阈值增量"
-    },
-    "look": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
     }
    }
   },
@@ -6935,15 +7127,15 @@
     "scale": {
      "label": "缩放"
     },
-    "time": {
-     "label": "时间"
-    },
     "style": {
      "label": "样式",
      "options": [
       "经典",
       "标准"
      ]
+    },
+    "time": {
+     "label": "时间"
     }
    }
   },
@@ -7042,11 +7234,18 @@
     "choke": {
      "label": "收缩"
     },
-    "softness": {
-     "label": "羽化"
-    },
     "lockLuminance": {
      "label": "锁定亮度"
+    },
+    "match": {
+     "label": "匹配",
+     "options": [
+      "RGB",
+      "色度"
+     ]
+    },
+    "softness": {
+     "label": "羽化"
     },
     "source": {
      "label": "替换颜色"
@@ -7056,13 +7255,6 @@
     },
     "tolerance": {
      "label": "阈值"
-    },
-    "match": {
-     "label": "匹配",
-     "options": [
-      "RGB",
-      "色度"
-     ]
     }
    }
   },
@@ -7153,20 +7345,14 @@
    "description": "在图层不透明部分绘制宽度变化的扭曲丝带；为相位添加动画可使其流动，也可从图层中镂空。",
    "name": "丝带",
    "params": {
-    "tilt": {
-     "label": "角度"
+    "amplitude": {
+     "label": "幅度"
     },
     "color": {
      "label": "颜色"
     },
-    "waves": {
-     "label": "频率"
-    },
-    "amplitude": {
-     "label": "幅度"
-    },
-    "shift": {
-     "label": "偏移"
+    "legacy": {
+     "label": "旧版坐标"
     },
     "phase": {
      "label": "相位"
@@ -7174,8 +7360,14 @@
     "punch": {
      "label": "镂空"
     },
+    "shift": {
+     "label": "偏移"
+    },
     "soften": {
      "label": "平滑"
+    },
+    "tilt": {
+     "label": "角度"
     },
     "tint": {
      "label": "色调"
@@ -7183,7 +7375,91 @@
     "tintAmount": {
      "label": "着色颜色"
     },
+    "waves": {
+     "label": "频率"
+    },
     "width": {
+     "label": "宽度"
+    }
+   }
+  },
+  "ring": {
+   "description": "把图层包在一个平面环上，像一段短管，带光照和深度。",
+   "name": "环",
+   "params": {
+    "alZ": {
+     "label": "位置 Z"
+    },
+    "ambient": {
+     "label": "环境光"
+    },
+    "height": {
+     "label": "长度"
+    },
+    "intensity": {
+     "label": "光照强度"
+    },
+    "lightColor": {
+     "label": "颜色"
+    },
+    "lightDepth": {
+     "label": "仰角"
+    },
+    "lightDir": {
+     "label": "方向"
+    },
+    "orientA": {
+     "label": "朝向 α"
+    },
+    "orientB": {
+     "label": "朝向 β"
+    },
+    "orientG": {
+     "label": "朝向 γ"
+    },
+    "position": {
+     "label": "位置"
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "rotX": {
+     "label": "X轴旋转"
+    },
+    "rotY": {
+     "label": "Y轴旋转"
+    },
+    "rotZ": {
+     "label": "Z轴旋转"
+    },
+    "scale": {
+     "label": "缩放"
+    },
+    "shine": {
+     "label": "光泽"
+    },
+    "smoothing": {
+     "label": "平滑"
+    },
+    "spec": {
+     "label": "高光强度"
+    },
+    "texAngle": {
+     "label": "纹理角度"
+    },
+    "texCrop": {
+     "label": "裁剪"
+    },
+    "texMirror": {
+     "label": "镜像"
+    },
+    "texRepeatX": {
+     "label": "X轴重复"
+    },
+    "texRepeatY": {
+     "label": "Y轴重复"
+    },
+    "thickness": {
      "label": "宽度"
     }
    }
@@ -7213,20 +7489,23 @@
     "blur": {
      "label": "边框"
     },
+    "detail": {
+     "label": "细节"
+    },
     "evolution": {
      "label": "演化"
+    },
+    "inside": {
+     "label": "保留内部"
     },
     "octaves": {
      "label": "倍频"
     },
-    "strength": {
-     "label": "强度"
-    },
-    "detail": {
-     "label": "细节"
-    },
     "seed": {
      "label": "种子"
+    },
+    "strength": {
+     "label": "强度"
     }
    }
   },
@@ -7524,11 +7803,11 @@
    "description": "使用3x3邻域进行反遮罩锐化，增强细节。",
    "name": "锐化",
    "params": {
-    "sharpness": {
-     "label": "强度"
-    },
     "radius": {
      "label": "半径"
+    },
+    "sharpness": {
+     "label": "强度"
     },
     "style": {
      "label": "样式",
@@ -7689,9 +7968,6 @@
     "blend": {
      "label": "混合"
     },
-    "diffusion": {
-     "label": "扩散"
-    },
     "brightness": {
      "label": "亮度"
     },
@@ -7700,6 +7976,19 @@
     },
     "contrast": {
      "label": "对比度"
+    },
+    "diffusion": {
+     "label": "扩散"
+    },
+    "falloff": {
+     "label": "衰减",
+     "options": [
+      "均匀",
+      "图层"
+     ]
+    },
+    "highlightRolloff": {
+     "label": "高光衰减"
     },
     "highlights": {
      "label": "高光"
@@ -7710,22 +7999,12 @@
     "outside": {
      "label": "外部光晕"
     },
-    "falloff": {
-     "label": "衰减",
-     "options": [
-      "均匀",
-      "图层"
-     ]
-    },
     "style": {
      "label": "样式",
      "options": [
       "经典",
       "标准"
      ]
-    },
-    "highlightRolloff": {
-     "label": "高光衰减"
     }
    }
   },
@@ -7816,11 +8095,47 @@
    "description": "使用正面投影或等距柱状纹理将图层包裹到球面上。",
    "name": "球面化",
    "params": {
+    "alElev": {
+     "label": "仰角"
+    },
+    "alLight": {
+     "label": "方向"
+    },
+    "alZ": {
+     "label": "位置 Z"
+    },
+    "alight": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
+    "ambient": {
+     "label": "环境光"
+    },
     "coverage": {
      "label": "覆盖范围"
     },
+    "glossiness": {
+     "label": "高光锐度"
+    },
     "light": {
      "label": "光照角度"
+    },
+    "lightColor": {
+     "label": "光照颜色"
+    },
+    "lightHeight": {
+     "label": "光源高度"
+    },
+    "lighting": {
+     "label": "光照",
+     "options": [
+      "经典",
+      "柔和",
+      "直射"
+     ]
     },
     "perspective": {
      "label": "透视"
@@ -7856,25 +8171,21 @@
     "shine": {
      "label": "光泽"
     },
-    "lighting": {
-     "label": "光照",
+    "texAnchor": {
+     "label": "纹理锚点",
      "options": [
-      "经典",
-      "柔和",
-      "直射"
+      "中心",
+      "角落"
      ]
     },
-    "ambient": {
-     "label": "环境光"
+    "texAngle": {
+     "label": "纹理角度"
     },
-    "lightHeight": {
-     "label": "光源高度"
+    "texCrop": {
+     "label": "纹理裁剪"
     },
-    "lightColor": {
-     "label": "光照颜色"
-    },
-    "glossiness": {
-     "label": "高光锐度"
+    "texMirror": {
+     "label": "镜像"
     },
     "texMode": {
      "label": "纹理",
@@ -7884,46 +8195,14 @@
       "拉伸"
      ]
     },
+    "texOffset": {
+     "label": "纹理偏移"
+    },
     "texRepeatX": {
      "label": "X轴重复"
     },
     "texRepeatY": {
      "label": "Y轴重复"
-    },
-    "texMirror": {
-     "label": "镜像"
-    },
-    "texAngle": {
-     "label": "纹理角度"
-    },
-    "texOffset": {
-     "label": "纹理偏移"
-    },
-    "texCrop": {
-     "label": "纹理裁剪"
-    },
-    "texAnchor": {
-     "label": "纹理锚点",
-     "options": [
-      "中心",
-      "角落"
-     ]
-    },
-    "alight": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
-    },
-    "alZ": {
-     "label": "位置 Z"
-    },
-    "alLight": {
-     "label": "方向"
-    },
-    "alElev": {
-     "label": "仰角"
     }
    }
   },
@@ -7970,15 +8249,15 @@
     "center": {
      "label": "中心"
     },
-    "sweep": {
-     "label": "角度"
-    },
     "style": {
      "label": "样式",
      "options": [
       "经典",
       "标准"
      ]
+    },
+    "sweep": {
+     "label": "角度"
     }
    }
   },
@@ -8083,18 +8362,18 @@
     "feather": {
      "label": "羽化"
     },
-    "sat": {
-     "label": "饱和度"
-    },
-    "threshold": {
-     "label": "阈值"
-    },
     "grey": {
      "label": "灰度",
      "options": [
       "高清",
       "标清"
      ]
+    },
+    "sat": {
+     "label": "饱和度"
+    },
+    "threshold": {
+     "label": "阈值"
     }
    }
   },
@@ -8111,6 +8390,21 @@
       "挤压/膨胀",
       "旧版",
       "沙漏"
+     ]
+    }
+   }
+  },
+  "stabilizer": {
+   "description": "稳定抖动的视频图层。选择低、中或高，片段的镜头移动只测量一次并随项目保存；之后画面会反向移动和旋转以抵消抖动，并只放大到刚好遮住边缘。级别越高，画面越稳。",
+   "name": "稳定器",
+   "params": {
+    "stabilization": {
+     "label": "稳定",
+     "options": [
+      "关闭",
+      "低",
+      "中",
+      "高"
      ]
     }
    }
@@ -8145,6 +8439,13 @@
     "color": {
      "label": "颜色"
     },
+    "edgeStyle": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
     "points": {
      "label": "角数"
     },
@@ -8156,13 +8457,6 @@
     },
     "shine": {
      "label": "光泽"
-    },
-    "edgeStyle": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
     }
    }
   },
@@ -8188,6 +8482,71 @@
    "description": "把图层放在一个星形上，星角在前后两面隆起成棱，带光照和深度。",
    "name": "星形多面体",
    "params": {
+    "alAmbient": {
+     "label": "环境光"
+    },
+    "alColor": {
+     "label": "颜色"
+    },
+    "alCrop": {
+     "label": "裁剪"
+    },
+    "alMirror": {
+     "label": "镜像"
+    },
+    "alPos": {
+     "label": "位置"
+    },
+    "alRepeatX": {
+     "label": "X轴重复"
+    },
+    "alRepeatY": {
+     "label": "Y轴重复"
+    },
+    "alScale": {
+     "label": "缩放"
+    },
+    "alShine": {
+     "label": "光泽"
+    },
+    "alTexAngle": {
+     "label": "纹理角度"
+    },
+    "alZ": {
+     "label": "位置 Z"
+    },
+    "ambient": {
+     "label": "环境光"
+    },
+    "glossiness": {
+     "label": "高光锐度"
+    },
+    "intensity": {
+     "label": "光照强度"
+    },
+    "light": {
+     "label": "光照角度"
+    },
+    "lightColor": {
+     "label": "光照颜色"
+    },
+    "lightDepth": {
+     "label": "仰角"
+    },
+    "lightDir": {
+     "label": "方向"
+    },
+    "lightHeight": {
+     "label": "光源高度"
+    },
+    "lighting": {
+     "label": "光照",
+     "options": [
+      "经典",
+      "柔和",
+      "直射"
+     ]
+    },
     "orientA": {
      "label": "朝向 α"
     },
@@ -8196,6 +8555,21 @@
     },
     "orientG": {
      "label": "朝向 γ"
+    },
+    "perspective": {
+     "label": "透视"
+    },
+    "pointLength": {
+     "label": "星角长度"
+    },
+    "points": {
+     "label": "角数"
+    },
+    "position": {
+     "label": "位置"
+    },
+    "radius": {
+     "label": "半径"
     },
     "rotX": {
      "label": "X轴旋转"
@@ -8206,106 +8580,49 @@
     "rotZ": {
      "label": "Z轴旋转"
     },
-    "starSize": {
-     "label": "大小"
-    },
-    "starDepth": {
-     "label": "深度"
-    },
-    "pointLength": {
-     "label": "星角长度"
-    },
-    "smoothing": {
-     "label": "平滑"
-    },
-    "points": {
-     "label": "角数"
-    },
-    "alPos": {
-     "label": "位置"
-    },
-    "alZ": {
-     "label": "位置 Z"
-    },
-    "alScale": {
-     "label": "缩放"
-    },
-    "intensity": {
-     "label": "光照强度"
-    },
-    "alShine": {
-     "label": "光泽"
-    },
-    "spec": {
-     "label": "高光强度"
-    },
-    "alAmbient": {
-     "label": "环境光"
-    },
-    "alColor": {
-     "label": "颜色"
-    },
-    "lightDir": {
-     "label": "方向"
-    },
-    "lightDepth": {
-     "label": "仰角"
-    },
-    "alMirror": {
-     "label": "镜像"
-    },
-    "alRepeatX": {
-     "label": "X轴重复"
-    },
-    "alRepeatY": {
-     "label": "Y轴重复"
-    },
-    "alTexAngle": {
-     "label": "纹理角度"
-    },
-    "alCrop": {
-     "label": "裁剪"
-    },
-    "radius": {
-     "label": "半径"
-    },
-    "position": {
-     "label": "位置"
-    },
     "scale": {
      "label": "缩放"
-    },
-    "perspective": {
-     "label": "透视"
     },
     "shading": {
      "label": "明暗"
     },
-    "light": {
-     "label": "光照角度"
-    },
     "shine": {
      "label": "光泽"
     },
-    "lighting": {
-     "label": "光照",
+    "smoothing": {
+     "label": "平滑"
+    },
+    "spec": {
+     "label": "高光强度"
+    },
+    "starDepth": {
+     "label": "深度"
+    },
+    "starSize": {
+     "label": "大小"
+    },
+    "style": {
+     "label": "样式",
      "options": [
       "经典",
-      "柔和",
-      "直射"
+      "标准"
      ]
     },
-    "ambient": {
-     "label": "环境光"
+    "texAnchor": {
+     "label": "纹理锚点",
+     "options": [
+      "中心",
+      "角落"
+     ]
     },
-    "lightHeight": {
-     "label": "光源高度"
+    "texAngle": {
+     "label": "纹理角度"
     },
-    "lightColor": {
-     "label": "光照颜色"
+    "texCrop": {
+     "label": "纹理裁剪"
     },
-    "glossiness": {
-     "label": "高光锐度"
+    "texMirror": {
+     "label": "镜像"
     },
     "texMode": {
      "label": "纹理",
@@ -8315,37 +8632,14 @@
       "拉伸"
      ]
     },
+    "texOffset": {
+     "label": "纹理偏移"
+    },
     "texRepeatX": {
      "label": "X轴重复"
     },
     "texRepeatY": {
      "label": "Y轴重复"
-    },
-    "texMirror": {
-     "label": "镜像"
-    },
-    "texAngle": {
-     "label": "纹理角度"
-    },
-    "texOffset": {
-     "label": "纹理偏移"
-    },
-    "texCrop": {
-     "label": "纹理裁剪"
-    },
-    "texAnchor": {
-     "label": "纹理锚点",
-     "options": [
-      "中心",
-      "角落"
-     ]
-    },
-    "style": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
     }
    }
   },
@@ -8353,14 +8647,50 @@
    "description": "将图层裁成星形并赋予深度。",
    "name": "星形棱柱",
    "params": {
+    "alElev": {
+     "label": "仰角"
+    },
+    "alLight": {
+     "label": "方向"
+    },
+    "alZ": {
+     "label": "位置 Z"
+    },
+    "alight": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
+    "ambient": {
+     "label": "环境光"
+    },
     "depth": {
      "label": "深度"
+    },
+    "glossiness": {
+     "label": "高光锐度"
     },
     "inner": {
      "label": "内半径"
     },
     "light": {
      "label": "光照角度"
+    },
+    "lightColor": {
+     "label": "光照颜色"
+    },
+    "lightHeight": {
+     "label": "光源高度"
+    },
+    "lighting": {
+     "label": "光照",
+     "options": [
+      "经典",
+      "柔和",
+      "直射"
+     ]
     },
     "perspective": {
      "label": "透视"
@@ -8402,25 +8732,28 @@
       "尖顶"
      ]
     },
-    "lighting": {
-     "label": "光照",
+    "style": {
+     "label": "样式",
      "options": [
       "经典",
-      "柔和",
-      "直射"
+      "标准"
      ]
     },
-    "ambient": {
-     "label": "环境光"
+    "texAnchor": {
+     "label": "纹理锚点",
+     "options": [
+      "中心",
+      "角落"
+     ]
     },
-    "lightHeight": {
-     "label": "光源高度"
+    "texAngle": {
+     "label": "纹理角度"
     },
-    "lightColor": {
-     "label": "光照颜色"
+    "texCrop": {
+     "label": "纹理裁剪"
     },
-    "glossiness": {
-     "label": "高光锐度"
+    "texMirror": {
+     "label": "镜像"
     },
     "texMode": {
      "label": "纹理",
@@ -8430,53 +8763,14 @@
       "拉伸"
      ]
     },
+    "texOffset": {
+     "label": "纹理偏移"
+    },
     "texRepeatX": {
      "label": "X轴重复"
     },
     "texRepeatY": {
      "label": "Y轴重复"
-    },
-    "texMirror": {
-     "label": "镜像"
-    },
-    "texAngle": {
-     "label": "纹理角度"
-    },
-    "texOffset": {
-     "label": "纹理偏移"
-    },
-    "texCrop": {
-     "label": "纹理裁剪"
-    },
-    "texAnchor": {
-     "label": "纹理锚点",
-     "options": [
-      "中心",
-      "角落"
-     ]
-    },
-    "style": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
-    },
-    "alight": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
-    },
-    "alZ": {
-     "label": "位置 Z"
-    },
-    "alLight": {
-     "label": "方向"
-    },
-    "alElev": {
-     "label": "仰角"
     }
    }
   },
@@ -8520,17 +8814,17 @@
     "cutAngle": {
      "label": "角度"
     },
-    "shift": {
-     "label": "偏移"
-    },
     "relative": {
      "label": "按图层大小测量"
     },
-    "spread": {
-     "label": "扩展"
+    "shift": {
+     "label": "偏移"
     },
     "span": {
      "label": "拉伸"
+    },
+    "spread": {
+     "label": "扩展"
     },
     "style": {
      "label": "样式",
@@ -8647,18 +8941,18 @@
     "phase": {
      "label": "相位"
     },
-    "wave": {
-     "label": "波形",
-     "options": [
-      "正弦波",
-      "三角波"
-     ]
-    },
     "style": {
      "label": "样式",
      "options": [
       "经典",
       "标准"
+     ]
+    },
+    "wave": {
+     "label": "波形",
+     "options": [
+      "正弦波",
+      "三角波"
      ]
     }
    }
@@ -8824,19 +9118,19 @@
     "start": {
      "label": "起点"
     },
+    "style": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
     "unit": {
      "label": "依据",
      "options": [
       "字符",
       "单词",
       "行"
-     ]
-    },
-    "style": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
      ]
     }
    },
@@ -8986,11 +9280,25 @@
    "description": "对指定范围内的字符、词或行进行移动、缩放、旋转、淡化和着色。锚点决定缩放和旋转以各组件还是图层中心为基准。通过相位移动范围，让变化贯穿文本。",
    "name": "文本变换",
    "params": {
+    "alpha": {
+     "label": "不透明度"
+    },
     "anchorTo": {
      "label": "锚点",
      "options": [
       "图层",
       "组件"
+     ]
+    },
+    "curve": {
+     "label": "形状",
+     "options": [
+      "方形",
+      "平滑",
+      "三角形",
+      "渐升",
+      "渐降",
+      "圆形"
      ]
     },
     "easeIn": {
@@ -9004,9 +9312,6 @@
     },
     "offset": {
      "label": "相位"
-    },
-    "alpha": {
-     "label": "不透明度"
     },
     "overlap": {
      "label": "重叠"
@@ -9026,17 +9331,6 @@
     "seed": {
      "label": "种子"
     },
-    "curve": {
-     "label": "形状",
-     "options": [
-      "方形",
-      "平滑",
-      "三角形",
-      "渐升",
-      "渐降",
-      "圆形"
-     ]
-    },
     "smoothness": {
      "label": "平滑度"
     },
@@ -9045,6 +9339,13 @@
     },
     "stretch": {
      "label": "拉伸"
+    },
+    "style": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
     },
     "tint": {
      "label": "着色"
@@ -9062,13 +9363,6 @@
      "label": "范围",
      "options": [
       "旧版",
-      "标准"
-     ]
-    },
-    "style": {
-     "label": "样式",
-     "options": [
-      "经典",
       "标准"
      ]
     }
@@ -9099,14 +9393,14 @@
       "颜色加深"
      ]
     },
+    "feather": {
+     "label": "羽化"
+    },
     "invert": {
      "label": "反相"
     },
     "level": {
      "label": "阈值"
-    },
-    "feather": {
-     "label": "羽化"
     }
    }
   },
@@ -9134,6 +9428,13 @@
     },
     "count": {
      "label": "数量"
+    },
+    "edgeStyle": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
     },
     "edges": {
      "label": "边缘",
@@ -9166,13 +9467,6 @@
       "经典",
       "标准"
      ]
-    },
-    "edgeStyle": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
     }
    }
   },
@@ -9189,6 +9483,9 @@
     "offset": {
      "label": "偏移"
     },
+    "sampleInset": {
+     "label": "采样内缩"
+    },
     "sizing": {
      "label": "尺寸模式",
      "options": [
@@ -9202,9 +9499,6 @@
     },
     "zoom": {
      "label": "裁剪"
-    },
-    "sampleInset": {
-     "label": "采样内缩"
     }
    }
   },
@@ -9217,6 +9511,13 @@
     },
     "count": {
      "label": "数量"
+    },
+    "edgeStyle": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
     },
     "edges": {
      "label": "边缘",
@@ -9241,13 +9542,6 @@
      "label": "拉伸"
     },
     "style": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
-    },
-    "edgeStyle": {
      "label": "样式",
      "options": [
       "经典",
@@ -9325,8 +9619,44 @@
    "description": "将图层包裹在圆环上。",
    "name": "圆环",
    "params": {
+    "alElev": {
+     "label": "仰角"
+    },
+    "alLight": {
+     "label": "方向"
+    },
+    "alZ": {
+     "label": "位置 Z"
+    },
+    "alight": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
+    "ambient": {
+     "label": "环境光"
+    },
+    "glossiness": {
+     "label": "高光锐度"
+    },
     "light": {
      "label": "光照角度"
+    },
+    "lightColor": {
+     "label": "光照颜色"
+    },
+    "lightHeight": {
+     "label": "光源高度"
+    },
+    "lighting": {
+     "label": "光照",
+     "options": [
+      "经典",
+      "柔和",
+      "直射"
+     ]
     },
     "perspective": {
      "label": "透视"
@@ -9355,28 +9685,21 @@
     "shine": {
      "label": "光泽"
     },
-    "thickness": {
-     "label": "厚度"
-    },
-    "lighting": {
-     "label": "光照",
+    "texAnchor": {
+     "label": "纹理锚点",
      "options": [
-      "经典",
-      "柔和",
-      "直射"
+      "中心",
+      "角落"
      ]
     },
-    "ambient": {
-     "label": "环境光"
+    "texAngle": {
+     "label": "纹理角度"
     },
-    "lightHeight": {
-     "label": "光源高度"
+    "texCrop": {
+     "label": "纹理裁剪"
     },
-    "lightColor": {
-     "label": "光照颜色"
-    },
-    "glossiness": {
-     "label": "高光锐度"
+    "texMirror": {
+     "label": "镜像"
     },
     "texMode": {
      "label": "纹理",
@@ -9386,46 +9709,17 @@
       "拉伸"
      ]
     },
+    "texOffset": {
+     "label": "纹理偏移"
+    },
     "texRepeatX": {
      "label": "X轴重复"
     },
     "texRepeatY": {
      "label": "Y轴重复"
     },
-    "texMirror": {
-     "label": "镜像"
-    },
-    "texAngle": {
-     "label": "纹理角度"
-    },
-    "texOffset": {
-     "label": "纹理偏移"
-    },
-    "texCrop": {
-     "label": "纹理裁剪"
-    },
-    "texAnchor": {
-     "label": "纹理锚点",
-     "options": [
-      "中心",
-      "角落"
-     ]
-    },
-    "alight": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
-    },
-    "alZ": {
-     "label": "位置 Z"
-    },
-    "alLight": {
-     "label": "方向"
-    },
-    "alElev": {
-     "label": "仰角"
+    "thickness": {
+     "label": "厚度"
     }
    }
   },
@@ -9433,6 +9727,9 @@
    "description": "用图层铺成无限延伸的隧道并穿行其中。相位可沿隧道方向移动纹理。",
    "name": "隧道",
    "params": {
+    "depth": {
+     "label": "深度"
+    },
     "fog": {
      "label": "雾"
     },
@@ -9463,9 +9760,6 @@
     "speed": {
      "label": "速度"
     },
-    "twist": {
-     "label": "扭曲"
-    },
     "style": {
      "label": "样式",
      "options": [
@@ -9473,15 +9767,15 @@
       "标准"
      ]
     },
+    "twist": {
+     "label": "扭曲"
+    },
     "wrapStyle": {
      "label": "样式",
      "options": [
       "经典",
       "标准"
      ]
-    },
-    "depth": {
-     "label": "深度"
     }
    }
   },
@@ -9578,6 +9872,9 @@
     "evolution": {
      "label": "演化"
     },
+    "legacy": {
+     "label": "旧版坐标"
+    },
     "octaves": {
      "label": "倍频"
     },
@@ -9590,8 +9887,14 @@
     "scale": {
      "label": "缩放"
     },
+    "screenSpace": {
+     "label": "屏幕空间"
+    },
     "seed": {
      "label": "种子"
+    },
+    "singleAxis": {
+     "label": "单轴"
     },
     "strength": {
      "label": "强度"
@@ -9599,18 +9902,12 @@
     "stretch": {
      "label": "拉伸"
     },
-    "screenSpace": {
-     "label": "屏幕空间"
-    },
     "style": {
      "label": "样式",
      "options": [
       "经典",
       "标准"
      ]
-    },
-    "singleAxis": {
-     "label": "单轴"
     }
    }
   },
@@ -9621,11 +9918,15 @@
     "center": {
      "label": "中心"
     },
+    "edgeStyle": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
     "radius": {
      "label": "半径"
-    },
-    "strength": {
-     "label": "强度"
     },
     "reach": {
      "label": "测量基准",
@@ -9634,12 +9935,8 @@
       "屏幕"
      ]
     },
-    "edgeStyle": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
+    "strength": {
+     "label": "强度"
     }
    }
   },
@@ -9653,12 +9950,6 @@
     "blurRadius": {
      "label": "强度"
     },
-    "showMask": {
-     "label": "显示蒙版"
-    },
-    "threshold": {
-     "label": "阈值"
-    },
     "maskColor": {
      "label": "蒙版颜色",
      "options": [
@@ -9666,12 +9957,18 @@
       "红色"
      ]
     },
+    "showMask": {
+     "label": "显示蒙版"
+    },
     "style": {
      "label": "样式",
      "options": [
       "经典",
       "标准"
      ]
+    },
+    "threshold": {
+     "label": "阈值"
     }
    }
   },
@@ -9759,17 +10056,27 @@
    "description": "通过可旋转和缩放的虚拟相机查看360°全景图层。",
    "name": "360º全景查看",
    "params": {
+    "alight": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
+    },
+    "eyeDistance": {
+     "label": "距离"
+    },
     "fov": {
      "label": "视野"
     },
+    "frame": {
+     "label": "画面比例"
+    },
+    "mirror": {
+     "label": "镜像"
+    },
     "pitch": {
      "label": "俯仰"
-    },
-    "roll": {
-     "label": "翻滚"
-    },
-    "yaw": {
-     "label": "偏航"
     },
     "projection": {
      "label": "输出",
@@ -9778,11 +10085,14 @@
       "全景"
      ]
     },
-    "eyeDistance": {
-     "label": "距离"
+    "roll": {
+     "label": "翻滚"
     },
-    "frame": {
-     "label": "画面比例"
+    "scale": {
+     "label": "缩放"
+    },
+    "yaw": {
+     "label": "偏航"
     }
    }
   },
@@ -9824,6 +10134,9 @@
    "description": "以随机分布的点为中心生成单元图案，填充图层的不透明部分。",
    "name": "沃罗诺伊单元",
    "params": {
+    "cellScale": {
+     "label": "缩放"
+    },
     "color1": {
      "label": "颜色1"
     },
@@ -9839,9 +10152,6 @@
     "phase": {
      "label": "相位"
     },
-    "cellScale": {
-     "label": "缩放"
-    },
     "seed": {
      "label": "种子"
     }
@@ -9851,17 +10161,11 @@
    "description": "以中心为轴把图层旋涡状模糊，中间最强，到半径（屏幕的一部分）处逐渐消失。色差会围绕中心通道把红、绿、蓝通道分开。",
    "name": "漩涡模糊",
    "params": {
-    "center": {
-     "label": "中心"
-    },
-    "strength": {
-     "label": "强度"
-    },
-    "radius": {
-     "label": "半径"
-    },
     "aberration": {
      "label": "色差"
+    },
+    "center": {
+     "label": "中心"
     },
     "centerChannel": {
      "label": "中心通道",
@@ -9870,6 +10174,45 @@
       "绿",
       "蓝"
      ]
+    },
+    "radius": {
+     "label": "半径"
+    },
+    "strength": {
+     "label": "强度"
+    }
+   }
+  },
+  "warmglow": {
+   "description": "模糊图层，并在每种颜色中保留模糊与原图中较暗的一方，使阴影柔和地扩散到明亮部分。蒙版可把效果限制在矩形、椭圆或多边形内。",
+   "name": "暖光",
+   "params": {
+    "blur": {
+     "label": "级别"
+    },
+    "feather": {
+     "label": "羽化"
+    },
+    "mask": {
+     "label": "蒙版",
+     "options": [
+      "无",
+      "矩形",
+      "椭圆",
+      "多边形"
+     ]
+    },
+    "maskCenter": {
+     "label": "蒙版位置"
+    },
+    "maskHeight": {
+     "label": "蒙版高度"
+    },
+    "maskWidth": {
+     "label": "蒙版宽度"
+    },
+    "sides": {
+     "label": "边数"
     }
    }
   },
@@ -9877,17 +10220,8 @@
    "description": "沿平滑的分形噪点涂抹图层，让每个位置拖出长度和方向各不相同的条纹。方向决定条纹的走向，单轴让条纹只沿该方向，偏移量则把所有条纹推向同一侧。",
    "name": "扭曲模糊",
    "params": {
-    "parallax": {
-     "label": "视差"
-    },
-    "offset": {
-     "label": "偏移"
-    },
-    "strength": {
-     "label": "强度"
-    },
-    "evolution": {
-     "label": "演化"
+    "bias": {
+     "label": "偏移量"
     },
     "direction": {
      "label": "方向",
@@ -9900,11 +10234,23 @@
       "扭曲"
      ]
     },
+    "evolution": {
+     "label": "演化"
+    },
+    "octaves": {
+     "label": "倍频"
+    },
+    "offset": {
+     "label": "偏移"
+    },
+    "parallax": {
+     "label": "视差"
+    },
     "scale": {
      "label": "缩放"
     },
-    "stretch": {
-     "label": "拉伸"
+    "screenSpace": {
+     "label": "屏幕空间"
     },
     "seed": {
      "label": "种子"
@@ -9912,14 +10258,11 @@
     "singleAxis": {
      "label": "单轴"
     },
-    "screenSpace": {
-     "label": "屏幕空间"
+    "strength": {
+     "label": "强度"
     },
-    "octaves": {
-     "label": "倍频"
-    },
-    "bias": {
-     "label": "偏移量"
+    "stretch": {
+     "label": "拉伸"
     }
    }
   },
@@ -9930,29 +10273,30 @@
     "angle": {
      "label": "角度"
     },
-    "magnitude": {
-     "label": "幅度"
+    "axes": {
+     "label": "样式",
+     "options": [
+      "经典",
+      "标准"
+     ]
     },
-    "phase": {
-     "label": "相位"
-    },
-    "spacing": {
-     "label": "间距"
-    },
-    "speed": {
-     "label": "速度"
-    },
-    "warp": {
-     "label": "扭曲角度"
-    },
-    "screenSpace": {
-     "label": "屏幕空间"
+    "crossMagnitude": {
+     "label": "交叉幅度"
     },
     "crossSpacing": {
      "label": "交叉间距"
     },
-    "crossMagnitude": {
-     "label": "交叉幅度"
+    "damping": {
+     "label": "阻尼"
+    },
+    "dampingOrigin": {
+     "label": "阻尼锚点"
+    },
+    "dampingSpace": {
+     "label": "阻尼间距"
+    },
+    "magnitude": {
+     "label": "幅度"
     },
     "origin": {
      "label": "原点",
@@ -9961,14 +10305,17 @@
       "屏幕左下角"
      ]
     },
-    "damping": {
-     "label": "阻尼"
+    "phase": {
+     "label": "相位"
     },
-    "dampingSpace": {
-     "label": "阻尼间距"
+    "screenSpace": {
+     "label": "屏幕空间"
     },
-    "dampingOrigin": {
-     "label": "阻尼锚点"
+    "spacing": {
+     "label": "间距"
+    },
+    "speed": {
+     "label": "速度"
     },
     "style": {
      "label": "样式",
@@ -9977,12 +10324,8 @@
       "标准"
      ]
     },
-    "axes": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "标准"
-     ]
+    "warp": {
+     "label": "扭曲角度"
     }
    }
   },
@@ -10027,6 +10370,15 @@
       "关闭"
      ]
     },
+    "alight": {
+     "label": "布局",
+     "options": [
+      "经典",
+      "标准",
+      "标准",
+      "标准"
+     ]
+    },
     "alpha": {
      "label": "透明度"
     },
@@ -10065,214 +10417,6 @@
     },
     "zoom": {
      "label": "强度"
-    },
-    "alight": {
-     "label": "布局",
-     "options": [
-      "经典",
-      "标准",
-      "标准",
-      "标准"
-     ]
-    }
-   }
-  },
-  "ring": {
-   "description": "把图层包在一个平面环上，像一段短管，带光照和深度。",
-   "name": "环",
-   "params": {
-    "orientA": {
-     "label": "朝向 α"
-    },
-    "orientB": {
-     "label": "朝向 β"
-    },
-    "orientG": {
-     "label": "朝向 γ"
-    },
-    "rotX": {
-     "label": "X轴旋转"
-    },
-    "rotY": {
-     "label": "Y轴旋转"
-    },
-    "rotZ": {
-     "label": "Z轴旋转"
-    },
-    "radius": {
-     "label": "半径"
-    },
-    "thickness": {
-     "label": "宽度"
-    },
-    "height": {
-     "label": "长度"
-    },
-    "smoothing": {
-     "label": "平滑"
-    },
-    "position": {
-     "label": "位置"
-    },
-    "alZ": {
-     "label": "位置 Z"
-    },
-    "scale": {
-     "label": "缩放"
-    },
-    "intensity": {
-     "label": "光照强度"
-    },
-    "shine": {
-     "label": "光泽"
-    },
-    "spec": {
-     "label": "高光强度"
-    },
-    "ambient": {
-     "label": "环境光"
-    },
-    "lightColor": {
-     "label": "颜色"
-    },
-    "lightDir": {
-     "label": "方向"
-    },
-    "lightDepth": {
-     "label": "仰角"
-    },
-    "texMirror": {
-     "label": "镜像"
-    },
-    "texRepeatX": {
-     "label": "X轴重复"
-    },
-    "texRepeatY": {
-     "label": "Y轴重复"
-    },
-    "texAngle": {
-     "label": "纹理角度"
-    },
-    "texCrop": {
-     "label": "裁剪"
-    }
-   }
-  },
-  "warmglow": {
-   "description": "模糊图层，并在每种颜色中保留模糊与原图中较暗的一方，使阴影柔和地扩散到明亮部分。蒙版可把效果限制在矩形、椭圆或多边形内。",
-   "name": "暖光",
-   "params": {
-    "blur": {
-     "label": "级别"
-    },
-    "mask": {
-     "label": "蒙版",
-     "options": [
-      "无",
-      "矩形",
-      "椭圆",
-      "多边形"
-     ]
-    },
-    "maskCenter": {
-     "label": "蒙版位置"
-    },
-    "maskWidth": {
-     "label": "蒙版宽度"
-    },
-    "maskHeight": {
-     "label": "蒙版高度"
-    },
-    "sides": {
-     "label": "边数"
-    },
-    "feather": {
-     "label": "羽化"
-    }
-   }
-  },
-  "brokenglass": {
-   "description": "像在冲击点被击中的玻璃一样击碎画面：裂纹从该点向外蔓延，随后碎片脱落飞散，在3D中旋转并下落。将进度从0到100%做动画，即可从完整玻璃变为飞散的碎片。已保存的项目保持经典样式。",
-   "name": "碎玻璃",
-   "params": {
-    "crackBright": {
-     "label": "裂纹亮度"
-    },
-    "crackWidth": {
-     "label": "裂纹宽度"
-    },
-    "cracks": {
-     "label": "裂纹线条"
-    },
-    "debris": {
-     "label": "碎片数"
-    },
-    "edges": {
-     "label": "边缘高光"
-    },
-    "force": {
-     "label": "力度"
-    },
-    "gravity": {
-     "label": "重力"
-    },
-    "impact": {
-     "label": "冲击点"
-    },
-    "pieces": {
-     "label": "碎片数量"
-    },
-    "progress": {
-     "label": "进度"
-    },
-    "seed": {
-     "label": "随机种子"
-    },
-    "spin": {
-     "label": "旋转"
-    },
-    "style": {
-     "label": "样式",
-     "options": [
-      "经典",
-      "碎裂"
-     ]
-    },
-    "tilt": {
-     "label": "3D倾斜"
-    }
-   }
-  },
-  "stabilizer": {
-   "description": "稳定抖动的视频图层。选择低、中或高，片段的镜头移动只测量一次并随项目保存；之后画面会反向移动和旋转以抵消抖动，并只放大到刚好遮住边缘。级别越高，画面越稳。",
-   "name": "稳定器",
-   "params": {
-    "stabilization": {
-     "label": "稳定",
-     "options": [
-      "关闭",
-      "低",
-      "中",
-      "高"
-     ]
-    }
-   }
-  },
-  "lightsweep": {
-   "name": "Light Sweep",
-   "description": "Sweeps a soft band of light across the layer.",
-   "params": {
-    "angle": {
-     "label": "Angle"
-    },
-    "width": {
-     "label": "Width"
-    },
-    "softness": {
-     "label": "Softness"
-    },
-    "intensity": {
-     "label": "Intensity"
     }
    }
   }

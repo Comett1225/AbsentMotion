@@ -5,6 +5,7 @@ import android.net.Uri
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import org.junit.Test
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -12,6 +13,7 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import kotlin.math.PI
 import kotlin.math.abs
+import kotlin.math.log10
 import kotlin.math.sin
 import kotlin.math.sqrt
 
@@ -114,6 +116,25 @@ class DeskNoiseModelTest {
             cleaned.file.delete()
             original.file.delete()
         }
+    }
+
+    @Test fun dpdfnetMakesThePausesOfANoisyClipQuiet() {
+        val folder = System.getenv("AM_NOISE_MODELS")?.let(::File)
+        assumeTrue(folder != null && AiModel.Noise.files.all { File(folder, it.name).length() == it.bytes })
+        val n = 48_000 * 3
+        var seed = 1L
+        val noise = FloatArray(n) { seed = (seed * 1_103_515_245 + 12_345) and 0x7fffffff; ((seed.toDouble() / 0x7fffffff - 0.5) * 0.1).toFloat() }
+        var phase = 0.0
+        val voice = FloatArray(n) {
+            val t = it / 48_000.0
+            phase += 2 * PI * (140 + 10 * sin(2 * PI * 3 * t)) / 48_000
+            if (t < 1.0 || t >= 2.0) 0f else ((1 until 20).sumOf { k -> sin(k * phase) / k } * 0.08 * (0.6 + 0.4 * sin(2 * PI * 4 * t).let { s -> s * s })).toFloat()
+        }
+        val input = FloatArray(n) { noise[it] + voice[it] }
+        val output = run(File(folder, AiModel.Noise.param!!), input)
+        fun rms(a: FloatArray, from: Double, to: Double) = sqrt((((from * 48_000).toInt()) until (to * 48_000).toInt()).sumOf { a[it].toDouble() * a[it] } / ((to - from) * 48_000))
+        for ((from, to) in listOf(0.3 to 0.9, 2.3 to 2.9)) assertTrue(20 * log10(rms(output, from, to) / rms(input, from, to)) < -20)
+        assertEquals(0.0, 20 * log10(rms(output, 1.2, 1.8) / rms(voice, 1.2, 1.8)), 3.0)
     }
 
     @Test fun aDamagedModelIsRefused() {

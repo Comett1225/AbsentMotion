@@ -1,6 +1,7 @@
 package app.absentmotion.ui.home
 
 import androidx.compose.animation.AnimatedVisibility
+import app.absentmotion.ui.AppDialog
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -66,7 +67,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalNavigationDrawer
@@ -149,6 +149,7 @@ import app.absentmotion.ui.editor.LocalTablet
 import app.absentmotion.ui.editor.LocalWide
 import app.absentmotion.ui.editor.NoMatches
 import app.absentmotion.ui.editor.SearchField
+import app.absentmotion.ui.editor.scrollShade
 import app.absentmotion.ui.editor.TextIcons
 import app.absentmotion.ui.editor.matchesSearch
 import app.absentmotion.ui.theme.Am
@@ -235,9 +236,16 @@ fun HomeScreen(
 
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     val replayed = remember { booleanArrayOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { if (replayed[0]) replayed[0] = false else version++ }
+    val projectStamp = remember { longArrayOf(store.folderStamp()) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        if (replayed[0]) replayed[0] = false
+        else {
+            val now = store.folderStamp()
+            if (now != projectStamp[0]) { projectStamp[0] = now; version++ }
+        }
+    }
     app.absentmotion.platform.BackHandler(search != null) { search = null }
-    LaunchedEffect(version, changes) { projects = withContext(Dispatchers.IO) { store.list(includeDamaged = true) }; loaded = true }
+    LaunchedEffect(version, changes) { projects = withContext(Dispatchers.IO) { store.list(includeDamaged = true) }; projectStamp[0] = store.folderStamp(); loaded = true }
     val shown = remember(projects, tab, query) { projects.filter { it.isElement == (tab == 1) && matchesSearch(query, it.title) } }
     LaunchedEffect(shown) { if (chosen.isNotEmpty()) chosen = chosen.filterTo(LinkedHashSet()) { id -> shown.any { it.id == id } } }
     app.absentmotion.platform.BackHandler(chosen.isNotEmpty()) { chosen = emptySet() }
@@ -311,14 +319,28 @@ fun HomeScreen(
                         onChosen = { chosen = it },
                     )
                 }
-                Spacer(Modifier.height(BarHeight + navInset))
+                Spacer(Modifier.height(if (HomeChrome.systemBar) navInset + 72.dp else BarHeight + navInset))
             }
-            BottomBar(onNew = newProject, page, { page = it; if (it >= 2) search = null; if (it != 2) customizingTools = false }, Modifier.align(Alignment.BottomCenter), navInset, wide, settings.vibration)
-            HomeImportPillHost(pills, Modifier.align(Alignment.BottomCenter).padding(bottom = BarHeight + PlusOverhang + navInset + 8.dp))
+            val goPage = { it: Int -> page = it; if (it >= 2) search = null; if (it != 2) customizingTools = false }
+            val covered = settingsOpen || creating || drawer.isOpen || drawer.targetValue == DrawerValue.Open || chosen.isNotEmpty() || deletingMany != null || toReport.isNotEmpty() || customizingTools
+            DisposableEffect(covered) { HomeChrome.covered = covered; onDispose { HomeChrome.covered = false } }
+            LaunchedEffect(HomeChrome.newAsked) { if (HomeChrome.newAsked) { HomeChrome.newAsked = false; newProject() } }
+            LaunchedEffect(HomeChrome.settingsAsked) {
+                if (HomeChrome.settingsAsked) {
+                    HomeChrome.settingsAsked = false
+                    creating = false
+                    settingsOpen = true
+                }
+            }
+            if (HomeChrome.systemBar) {
+                LaunchedEffect(HomeChrome.page) { HomeChrome.page.takeIf { it >= 0 && it != page }?.let(goPage) }
+                LaunchedEffect(page) { HomeChrome.onPage?.invoke(page) }
+            } else BottomBar(onNew = newProject, page, goPage, Modifier.align(Alignment.BottomCenter), navInset, wide, settings.vibration)
+            HomeImportPillHost(pills, Modifier.align(Alignment.BottomCenter).padding(bottom = if (HomeChrome.systemBar) navInset + 80.dp else BarHeight + PlusOverhang + navInset + 8.dp))
             deletingMany?.let { targets ->
                 val elements = targets.all { it.isElement }
-                val users by produceState(emptyList<String>(), targets) { value = withContext(Dispatchers.IO) { targets.filter { it.isElement }.flatMap { store.linkedBy(it.id) }.distinct() } }
-                AlertDialog(
+                val users by produceState(emptyList<String>(), targets) { value = withContext(Dispatchers.IO) { store.linkedBy(targets.filter { it.isElement }.map { it.id }).toList() } }
+                AppDialog(
                     onDismissRequest = { deletingMany = null },
                     title = { Text(pluralStringResource(if (elements) R.plurals.home_delete_assets_title else R.plurals.home_delete_projects_title, targets.size, targets.size), color = Am.Navy) },
                     text = if (users.isEmpty()) null else { { Text(stringResource(R.string.home_delete_asset_used, users.take(6).joinToString(", ") + if (users.size > 6) ", …" else ""), color = Am.Navy) } },
@@ -367,6 +389,16 @@ internal fun Modifier.swipeOpens(enabled: Boolean, rtl: Boolean, anywhere: Boole
 
 private var lastTab = 0
 private var lastPage = 0
+
+object HomeChrome {
+    var systemBar by mutableStateOf(false)
+    var page by mutableIntStateOf(-1)
+    var newAsked by mutableStateOf(false)
+    var settingsAsked by mutableStateOf(false)
+    internal var settingsSection by mutableStateOf<SettingsSection?>(null)
+    var covered by mutableStateOf(false)
+    var onPage: ((Int) -> Unit)? = null
+}
 private val lastScroll = intArrayOf(0, 0)
 
 private const val SearchAnimMs = 200
@@ -559,7 +591,7 @@ private fun ProjectsPane(
             )
             if (shown.isNotEmpty()) {
                 if (wide) ProjectGrid(rows, gridState, card) else LazyColumn(
-                    Modifier.fillMaxSize(), listState,
+                    Modifier.fillMaxSize().scrollShade(listState.canScrollBackward, listState.canScrollForward, depth = 36.dp, color = Am.HomeBg), listState,
                     contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 28.dp),
                 ) {
                     itemsIndexed(rows, key = { _, r -> if (r is ListRow.Card) "p-" + r.info.id else "date-${(r as ListRow.Date).text}" }) { i, row ->
@@ -590,7 +622,7 @@ private fun ProjectsPane(
     }
     deleting?.let { target ->
         val users by produceState(emptyList<String>(), target.id) { if (target.isElement) value = withContext(Dispatchers.IO) { usedBy(target.id) } }
-        AlertDialog(
+        AppDialog(
             onDismissRequest = { deleting = null },
             title = { Text(stringResource(if (target.isElement) R.string.home_delete_asset_title else R.string.home_delete_project_title), color = Am.Navy) },
             text = if (users.isEmpty()) null else { { Text(stringResource(R.string.home_delete_asset_used, users.take(6).joinToString(", ") + if (users.size > 6) ", …" else ""), color = Am.Navy) } },
@@ -605,7 +637,7 @@ private fun ProjectsPane(
 internal fun ImportDialog(reports: List<ImportReport>, onDismiss: () -> Unit, onOpen: () -> Unit) {
     if (adaptiveWindowIsWide()) {
         Dialog(onDismiss, sheetDialogProperties()) {
-            AdaptiveWindow(1000.dp, 620.dp) {
+            AdaptiveWindow(1000.dp, 620.dp, onDismiss = onDismiss) {
                 Column(Modifier.fillMaxSize().background(Am.Card).padding(24.dp)) {
                     Text(stringResource(R.string.import_complete), color = Am.Navy, fontSize = 22.sp, fontWeight = FontWeight.Bold)
                     Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(vertical = 16.dp)) {
@@ -617,7 +649,7 @@ internal fun ImportDialog(reports: List<ImportReport>, onDismiss: () -> Unit, on
         }
         return
     }
-    AlertDialog(
+    AppDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.import_complete), color = Am.Navy) },
         text = {
@@ -909,7 +941,7 @@ private fun Thumbnail(info: ProjectInfo, version: Int, cache: MutableMap<String,
             value = decoded
         }
     }
-    Box(modifier.size(80.dp).clip(RoundedCornerShape(8.dp)).checkerboard(5.dp)) {
+    Box(modifier.size(80.dp).clip(RoundedCornerShape(8.dp)).background(Am.HomePanel)) {
         bitmap?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) }
         if (!info.damaged) Text(
             duration(info.durationMs),
@@ -936,6 +968,22 @@ internal fun Modifier.checkerboard(cell: Dp): Modifier = drawWithCache {
 
 @Composable
 private fun EmptyState(element: Boolean) {
+    if (!element) {
+        Box(Modifier.fillMaxSize().enterFade().padding(top = 190.dp, bottom = 16.dp), contentAlignment = Alignment.Center) {
+            Column(
+                Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 32.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                EmptyProjectsArt()
+                Spacer(Modifier.height(18.dp))
+                Text(stringResource(R.string.home_empty_projects), color = Am.Navy, fontSize = 24.sp, lineHeight = 31.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                Text(stringResource(R.string.home_empty_projects_body), Modifier.padding(top = 6.dp).widthIn(max = 320.dp), color = Am.HomeMid, fontSize = 16.sp, lineHeight = 22.sp, textAlign = TextAlign.Center)
+                Spacer(Modifier.height(22.dp))
+                BigButton(stringResource(R.string.home_create_project), Modifier.widthIn(min = 220.dp), icon = HomeIcons.Plus) { HomeChrome.newAsked = true }
+            }
+        }
+        return
+    }
     Box(Modifier.fillMaxSize().enterFade()) {
         Column(Modifier.fillMaxWidth().padding(top = 243.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
@@ -1086,10 +1134,13 @@ internal fun RefMenu(
     scroll: androidx.compose.foundation.ScrollState? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val originX = if (androidx.compose.ui.platform.LocalLayoutDirection.current == LayoutDirection.Rtl) 0f else 1f
     Presence(expanded) {
         Popup(popupPositionProvider = MenuPosition, onDismissRequest = onDismiss, properties = PopupProperties(focusable = true)) {
-            Surface(Modifier.presence(scaleFrom = 0.94f, origin = TransformOrigin(1f, 0f)), color = color, shape = shape, shadowElevation = 8.dp) {
-                Column(modifier.heightIn(max = maxHeight).verticalScroll(scroll ?: rememberScrollState()), content = content)
+            app.absentmotion.ui.editor.panels.NativeOverlayLayer {
+                Surface(Modifier.presence(scaleFrom = 0.94f, origin = TransformOrigin(originX, 0f)), color = color, shape = shape, shadowElevation = 8.dp) {
+                    Column(modifier.heightIn(max = maxHeight).verticalScroll(scroll ?: rememberScrollState()), content = content)
+                }
             }
         }
     }
@@ -1097,7 +1148,8 @@ internal fun RefMenu(
 
 private object MenuPosition : PopupPositionProvider {
     override fun calculatePosition(anchorBounds: IntRect, windowSize: IntSize, layoutDirection: LayoutDirection, popupContentSize: IntSize): IntOffset {
-        val x = (anchorBounds.right - popupContentSize.width).coerceIn(0, (windowSize.width - popupContentSize.width).coerceAtLeast(0))
+        val preferredX = if (layoutDirection == LayoutDirection.Rtl) anchorBounds.left else anchorBounds.right - popupContentSize.width
+        val x = preferredX.coerceIn(0, (windowSize.width - popupContentSize.width).coerceAtLeast(0))
         val fitsBelow = anchorBounds.bottom + popupContentSize.height <= windowSize.height
         val y = if (fitsBelow) anchorBounds.bottom else (anchorBounds.top - popupContentSize.height).coerceAtLeast(0)
         return IntOffset(x, y)

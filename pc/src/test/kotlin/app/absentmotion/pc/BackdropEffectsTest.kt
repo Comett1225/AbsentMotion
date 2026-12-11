@@ -3,6 +3,7 @@ package app.absentmotion.pc
 import app.absentmotion.model.Scene
 import app.absentmotion.pc.engine.DesktopEngine
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
@@ -122,6 +123,32 @@ class BackdropEffectsTest {
             val pixel = engine.render(0, 100, 100).getRGB(50, 50)
             assertEquals("alpha", 128.0, (pixel ushr 24).toDouble(), 2.0)
             assertEquals("red", 255.0, (pixel shr 16 and 255).toDouble(), 2.0)
+        }
+    }
+
+    @Test fun particlesAfterCopyBackgroundFallOverTheCopy() {
+        for (size in listOf(200, 120)) {
+            val scene = Scene.parse(
+                """<scene width="200" height="200" fps="30" totalTime="2000" bgcolor="#00000000">
+                <shape id="1" startTime="0" endTime="2000" fillType="color" s=".rect"><transform><location value="100,100,0"/></transform>
+                <property name="size" type="vec2" value="200,200"/><fillColor value="#ffff0000"/></shape>
+                <shape id="2" startTime="0" endTime="2000" fillType="color" s=".rect"><transform><location value="100,100,0"/></transform>
+                <property name="size" type="vec2" value="$size,$size"/><fillColor value="#ffffffff"/>
+                <effect id="absent.backdrop"/>
+                <effect id="absent.particles"><property name="emitter" type="float" value="2"/><property name="gravity" type="float" value="0"/>
+                <property name="speed" type="float" value="0"/><property name="swirl" type="float" value="0"/><property name="size" type="float" value="4"/>
+                <property name="rate" type="float" value="40"/><property name="color" type="color" value="#ff00ff00"/></effect>
+                </shape></scene>"""
+            )
+            DesktopEngine(root.resolve("shared/assets"), root).use { engine ->
+                engine.setScene(scene, null)
+                val image = engine.render(1000, 200, 200)
+                val inside = (100 - size / 2 + 2 until 100 + size / 2 - 2).flatMap { y -> (100 - size / 2 + 2 until 100 + size / 2 - 2).map { x -> image.getRGB(x, y) } }
+                val green = inside.count { (it shr 8 and 255) > 200 && (it shr 16 and 255) < 60 }
+                val red = inside.count { (it shr 16 and 255) > 200 && (it shr 8 and 255) < 60 }
+                assertTrue("size $size green $green", green > 50)
+                assertTrue("size $size red $red", red > inside.size / 2)
+            }
         }
     }
 }

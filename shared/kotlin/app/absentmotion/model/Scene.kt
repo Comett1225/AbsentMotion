@@ -6,6 +6,7 @@ import kotlin.math.roundToInt
 import kotlin.random.Random
 
 const val NATIVE_AMVER = "1002592"
+const val LINK_EDITED = "linkEdited"
 
 @JvmInline
 value class Scene(val node: XmlNode) {
@@ -49,9 +50,9 @@ value class Scene(val node: XmlNode) {
 
     fun withoutBookmarks(): Scene = if (node.children.none { it.name == "bookmark" }) this else Scene(node.copy(children = node.children.filter { it.name != "bookmark" }))
 
-    fun withBookmarks(times: List<Int>): Scene {
+    fun withBookmarks(times: List<Int>, beat: Boolean = false): Scene {
         val have = bookmarks.toHashSet()
-        val added = times.distinct().filter { it !in have }.sorted().map { XmlNode("bookmark", mapOf("t" to "$it")) }
+        val added = times.distinct().filter { it !in have }.sorted().map { XmlNode("bookmark", if (beat) mapOf("t" to "$it", "beat" to "1") else mapOf("t" to "$it")) }
         if (added.isEmpty()) return this
         val kept = node.children.filter { it.name != "bookmark" }
         val all = (node.children.filter { it.name == "bookmark" } + added).sortedBy { it["t"]?.toIntOrNull() ?: 0 }
@@ -218,6 +219,7 @@ value class Scene(val node: XmlNode) {
 
     companion object {
         val LAYER_TAGS = setOf("shape", "text", "drawing", "embedScene", "camera", "audio", "nullobj", "model", "light")
+        var platform = "android"
 
         fun parse(xml: String) = parse(xml.reader())
 
@@ -237,7 +239,7 @@ value class Scene(val node: XmlNode) {
                     "exportWidth" to "$width", "exportHeight" to "$height", "precompose" to "dynamicResolution",
                     "bgcolor" to formatColor(bgColor), "totalTime" to "0", "fps" to "$fps", "depthOrder" to "true",
                     "amver" to NATIVE_AMVER, "ffver" to "106",
-                    "am" to "app.absentmotion", "amplatform" to "android", "retime" to "freeze", "retimeAdaptFPS" to "false",
+                    "am" to "app.absentmotion", "amplatform" to platform, "retime" to "freeze", "retimeAdaptFPS" to "false",
                 ),
             ),
         )
@@ -277,7 +279,7 @@ fun Layer.withPinnedClock(): Layer =
 
 data class Layer(val node: XmlNode, val t: Float = 0f, val snap: ClosedFloatingPointRange<Float> = t..t) {
     val mediaFill: MediaFill? get() {
-        if (fillType != "media") return null
+        if (fillType != "media" || node.name == "embedScene") return null
         val uri = node["fillImage"] ?: node["fillVideo"] ?: return null
         return MediaFill(uri, node["fillImage"] == null,
             MediaFillMode.entries.firstOrNull { it.xml == node["mediaFillMode"] } ?: MediaFillMode.Fill,
@@ -386,7 +388,11 @@ data class Layer(val node: XmlNode, val t: Float = 0f, val snap: ClosedFloatingP
             }.node
             PropRef.Kind.Transform -> node.withChild("transform", (node.child("transform") ?: XmlNode("transform")).withChild(ref.name, element))
             PropRef.Kind.Child -> node.withPath(ref.name, element)
-            PropRef.Kind.Property -> node.copy(children = node.children.map { if (it.name == "property" && it["name"] == ref.name) element else it })
+            PropRef.Kind.Property -> {
+                val old = node.children.firstOrNull { it.name == "property" && it["name"] == ref.name }
+                val value = element.with("name", ref.name).copy(name = "property")
+                node.copy(children = if (old == null) node.children + value else node.children.map { if (it === old) value else it })
+            }
         },
     )
 

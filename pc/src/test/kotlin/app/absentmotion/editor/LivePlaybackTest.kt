@@ -81,7 +81,7 @@ class LivePlaybackTest {
         assertFalse(state.canUndo)
     }
 
-    @Test fun dragWhilePlayingStartsKeyframesOnAPropertyWithoutAny() {
+    @Test fun dragWhilePlayingOnAPropertyWithoutKeyframesAddsNone() {
         val state = opened("unkeyed", """<scene title="Live" width="400" height="400" fps="30" totalTime="1999" bgcolor="#ff000000"><shape id="1" label="Shape" startTime="0" endTime="1999" fillType="color" s=".rect"><transform><location value="0,0,0"/><rotation value="0"/></transform></shape></scene>""")
         state.selectedId = 1L
         state.playing = true
@@ -93,14 +93,11 @@ class LivePlaybackTest {
         state.editSelected("drag") { it.withTransform("location", 90f, 0f, 0f) }
         state.endGesture()
         state.playing = false
-        val keys = state.scene.layer(1L)!!.keyframes(PropRef.Location)
-        assertTrue(keys.size >= 2)
-        val xs = keys.map { it.v.substringBefore(',').toFloat() }
-        assertEquals(10f, xs.first(), 0.01f)
-        assertEquals(90f, xs.last(), 0.01f)
-        assertTrue(state.scene.layer(1L)!!.keyframes(PropRef.Rotation).isEmpty())
+        val layer = state.scene.layer(1L)!!
+        assertTrue(layer.keyframes(PropRef.Location).isEmpty())
+        assertEquals(90f, layer.location[0], 0.01f)
         state.undo()
-        assertTrue(state.scene.layer(1L)!!.keyframes(PropRef.Location).isEmpty())
+        assertEquals(0f, state.scene.layer(1L)!!.location[0], 0.01f)
         assertFalse(state.canUndo)
     }
 

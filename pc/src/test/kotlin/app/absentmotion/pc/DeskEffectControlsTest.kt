@@ -51,9 +51,10 @@ class DeskEffectControlsTest {
             settle()
             assertEquals(2f, value(0, "tune").toFloat(), 0.05f)
 
-            onAllNodesWithText("2.00").filter(hasClickAction()).onFirst().performClick()
+            val dragged = value(0, "tune").toFloat()
+            onAllNodesWithText("%.2f".format(java.util.Locale.ROOT, dragged)).filter(hasClickAction()).onFirst().performClick()
             settle()
-            assertEquals(2f, editor.keypad!!.fields.single().value, 0.01f)
+            assertEquals(dragged, editor.keypad!!.fields.single().value, 0.01f)
             runOnIdle { editor.keypad = null; editor.effectIndex = 1 }
             settle()
 

@@ -29,6 +29,9 @@ internal object NoiseReduction {
     private external fun nativeOpenModel(model: ByteArray): Long
     private external fun nativeModelProcess(handle: Long, pcm: FloatArray): FloatArray
     private external fun nativeCloseModel(handle: Long)
+    private external fun nativeOpenDpdfnet(param: ByteArray, weights: ByteArray): Long
+    private external fun nativeDpdfnetProcess(handle: Long, pcm: FloatArray): FloatArray
+    private external fun nativeCloseDpdfnet(handle: Long)
 
     internal class Engine(val delay: Int, val process: (FloatArray) -> FloatArray, val close: () -> Unit)
 
@@ -36,6 +39,12 @@ internal object NoiseReduction {
         if (model == null) {
             val handle = nativeCreate()
             return Engine(1, { nativeProcess(handle, it) }) { nativeDestroy(handle) }
+        }
+        if (model.extension == "param") {
+            app.absentmotion.platform.loadAiLibrary()
+            val handle = nativeOpenDpdfnet(model.readBytes(), File(model.parentFile, model.nameWithoutExtension + ".bin").readBytes())
+            check(handle != 0L) { AppText.get(R.string.ai_model_broken) }
+            return Engine(5, { nativeDpdfnetProcess(handle, it) }) { nativeCloseDpdfnet(handle) }
         }
         val handle = nativeOpenModel(model.readBytes())
         check(handle != 0L) { AppText.get(R.string.ai_model_broken) }

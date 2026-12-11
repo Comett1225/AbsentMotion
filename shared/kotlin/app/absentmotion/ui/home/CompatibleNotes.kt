@@ -1,8 +1,8 @@
 package app.absentmotion.ui.home
 
 import android.app.ActivityManager
+import app.absentmotion.ui.AppDialog
 import android.content.Context
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -32,7 +32,7 @@ internal fun LowMemoryNotice() {
         prefs.edit().putBoolean("lowMemoryShown", true).apply()
         show = false
     }
-    AlertDialog(
+    AppDialog(
         onDismissRequest = ::close,
         title = { Text(stringResource(R.string.low_memory_title), color = Am.Navy) },
         text = { Text(stringResource(R.string.low_memory_body, String.format(LocalConfiguration.current.locales[0], "%.1f", total / 1e9)), color = Am.Navy) },

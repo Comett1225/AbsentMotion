@@ -64,7 +64,7 @@ private fun FontLibrary.layoutText(input: TextInput, layer: Layer): XmlNode {
         textSize = layer.textSize.coerceAtLeast(0.01f) * 3f
         typeface = input.face
         letterSpacing = input.letterSpacing
-        listOfNotNull(weight?.let { "'wght' $it" }).plus(input.variation?.split(',')?.map { "'${it.substringBefore('=')}' ${it.substringAfter('=')}" }.orEmpty())
+        listOfNotNull(weight?.let { "'wght' $it" }).plus(input.variation?.split(',')?.filter { '=' in it }?.map { "'${it.substringBefore('=')}' ${it.substringAfter('=')}" }.orEmpty())
             .takeIf { it.isNotEmpty() }?.let { setFontVariationSettings(it.joinToString(", ")) }
     }
     val alignment = when (layer.textAlign) {
@@ -81,7 +81,7 @@ private fun FontLibrary.layoutText(input: TextInput, layer: Layer): XmlNode {
     val layout = lay(layer.content)
     val lines = List(layout.lineCount) { index ->
         val raw = layer.content.substring(layout.getLineStart(index), layout.getLineEnd(index))
-        val line = if (raw.lastOrNull()?.isWhitespace() == true) raw.dropLast(1) else raw
+        val line = if (raw.endsWith("\r\n")) raw.dropLast(2) else if (raw.lastOrNull()?.isWhitespace() == true) raw.dropLast(1) else raw
         val spaces = line.count { it == ' ' }
         val spacing = if (layer.textAlign == "justify" && index < layout.lineCount - 1 && !raw.endsWith('\n') && spaces > 0)
             (layer.wrapWidth - paint.measureText(line)) / spaces else 0f

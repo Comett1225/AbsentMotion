@@ -71,6 +71,7 @@ fun EditorState.addShape(def: ShapeDef) {
 
 fun EditorState.stepBack(): Boolean {
     when {
+        quickEffectsOpen -> quickEffectsOpen = false
         drawing is PointMode -> leaveDrawing()
         MultiSelect.active -> MultiSelect.clear()
         selectedId == null -> if (inGroup) exitGroup() else return false
@@ -85,13 +86,28 @@ fun EditorState.stepBack(): Boolean {
     return true
 }
 
+fun EditorState.openTransformTab(tab: Int): Boolean {
+    val layer = selectedLayer ?: return false
+    if (layer.kind == "audio") return false
+    if (layer.kind == "camera" && tab > 2 && !(tab == 3 && scene.depthOrder)) return false
+    easingOpen = false
+    volumeOpen = false
+    transformTab = tab.coerceIn(0, 5)
+    panel = EditorPanel.MoveTransform
+    revealCount++
+    return true
+}
+
 fun EditorState.deselectLayer() {
     endGesture()
     selectedId = null
     panel = EditorPanel.Tools
     effectIndex = -1
+    quickEffectsOpen = false
     volumeOpen = false
     easingOpen = false
+    beatMarkersOpen = false
+    beatLinkOpen = false
     keypad = null
     keyTarget = null
     cropAspect = null
@@ -404,9 +420,15 @@ fun EditorState.pasteLayer() {
     val copies = scene.pastedCopies(copiedLayers, copiedFrame, timeMs)
     if (copies.isEmpty()) return
     val wanted = copies.flatMap { it.node.mediaUris() }.toSet()
+    val before = scene.layers.mapTo(HashSet()) { it.id }
     edit { s -> copies.fold(copiedMedia.filter { it.uri in wanted }.fold(s) { acc, media -> acc.withMedia(media) }) { acc, layer -> acc.add(layer) } }
     MultiSelect.clear()
     deselectLayer()
+    val pasted = scene.layers.filter { it.id !in before && it.kind != "audio" }.mapTo(HashSet()) { it.id }
+    if (pasted.isNotEmpty()) {
+        MultiSelect.ids = pasted
+        MultiSelect.active = true
+    }
 }
 
 internal fun Scene.pastedCopies(layers: List<Layer>, from: Pair<Int, Int>?, timeMs: Int): List<Layer> {

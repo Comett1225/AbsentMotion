@@ -22,12 +22,18 @@ import androidx.compose.ui.node.observeReads
 import androidx.compose.ui.semantics.SemanticsPropertyReceiver
 import app.absentmotion.library.AppSettings
 
+data class TourRequest(val resume: Boolean, val course: String)
+
 object Tutorial {
     const val ASK = 1
     const val NEVER = 2
+    const val BASICS = "basics"
+    const val KEYFRAMES = "keyframes"
+    const val SHAKES = "shakes"
+    val courses = listOf(BASICS, KEYFRAMES, SHAKES)
 
     internal var tour by globalState { mutableStateOf<Tour?>(null) }
-    internal var request by globalState { mutableStateOf<Boolean?>(null) }
+    internal var request by globalState { mutableStateOf<TourRequest?>(null) }
     internal var offerDismissed by globalState { mutableStateOf(false) }
     internal var listener: ((Boolean) -> Unit)? = null
     internal val anchors = globalState { mutableStateMapOf<String, Rect>() }
@@ -39,7 +45,7 @@ object Tutorial {
 
     val running: Boolean get() = tour != null
 
-    fun start(resume: Boolean) { request = resume }
+    fun start(resume: Boolean, course: String = BASICS) { request = TourRequest(resume, course) }
 
     fun firstRunFinished(settings: AppSettings) {
         if (settings.tutorialAsk == 0) settings.tutorialAsk = ASK

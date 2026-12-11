@@ -124,8 +124,8 @@ int main(int argc, char** argv) {
     fx.lifted = [&](const am::Layer& l) { return runtime.lifted(l); };
     fx.behind = [&](const am::Layer& l) { return runtime.behind(l); };
     fx.draw = [&](SkCanvas* canvas, const am::Scene& s, const am::Layer& l, double time, const SkRect& area, const SkMatrix& placed,
-                  const std::function<void(SkCanvas*)>& source, const std::function<void(SkCanvas*)>& below) {
-        return runtime.draw(canvas, s, l, time, area, placed, source, below);
+                  const std::function<void(SkCanvas*)>& source, const std::function<void(SkCanvas*)>& below, const std::function<void(SkCanvas*)>& over) {
+        return runtime.draw(canvas, s, l, time, area, placed, source, below, nullptr, nullptr, 0, over);
     };
 #ifdef RENDER_BENCH_STEADY
     fx.steady = [&](const am::Layer& l, float from, float to) { return runtime.steady(l, from, to); };

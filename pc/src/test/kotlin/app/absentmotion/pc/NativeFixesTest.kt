@@ -273,6 +273,22 @@ class NativeFixesTest {
             DesktopNative.destroy(handle)
         }
     }
+
+    @Test fun ellipseAndUnknownCustomShapeWithPathKeepTheirOutline() {
+        val handle = DesktopNative.create()
+        try {
+            DesktopNative.setScene(handle, """<scene width="200" height="200" totalTime="999" fps="30">
+                <shape id="1" startTime="0" endTime="999" fillType="color" s=".ellipse"><property name="size" type="vec2" value="60,30" /></shape>
+                <shape id="2" startTime="0" endTime="999" fillType="color" s=".squiggly"><path d="M 0,-40 L 30,20 L -30,20 Z" /></shape>
+            </scene>""")
+            val ellipse = DesktopNative.layerOutline(handle, 1, 0.0)!!
+            val custom = DesktopNative.layerOutline(handle, 2, 0.0)!!
+            assertTrue(ellipse, ellipse.contains("C"))
+            assertTrue(custom, custom.contains("L") && !custom.contains("100"))
+        } finally {
+            DesktopNative.destroy(handle)
+        }
+    }
 }
 
 object NativeFixesChild {

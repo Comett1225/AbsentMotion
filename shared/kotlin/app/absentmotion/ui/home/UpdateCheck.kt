@@ -1,6 +1,7 @@
 package app.absentmotion.ui.home
 
 import app.absentmotion.platform.readAtMost
+import app.absentmotion.ui.AppDialog
 import app.absentmotion.globalState
 import android.os.Build
 import androidx.compose.foundation.background
@@ -31,7 +32,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Alignment
 import app.absentmotion.platform.LocalContext
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -284,7 +284,7 @@ internal fun UpdateAskDialog(settings: AppSettings) {
         }
         return
     }
-    AlertDialog(
+    AppDialog(
         onDismissRequest = {},
         text = {
             Column {

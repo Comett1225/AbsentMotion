@@ -638,14 +638,64 @@
    "description": "Binabalot ang layer sa isang box na ikaw ang pipili ng lapad, taas at lalim.",
    "name": "Box",
    "params": {
+    "alElev": {
+     "label": "Elevation"
+    },
+    "alLight": {
+     "label": "Direksyon"
+    },
+    "alZ": {
+     "label": "Posisyon Z"
+    },
+    "alight": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
+    "ambient": {
+     "label": "Ambient"
+    },
     "depth": {
      "label": "Lalim"
+    },
+    "faceStyle": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
+    "glossiness": {
+     "label": "Kintab"
     },
     "height": {
      "label": "Taas"
     },
     "light": {
      "label": "Anggulo ng ilaw"
+    },
+    "lightColor": {
+     "label": "Kulay ng ilaw"
+    },
+    "lightHeight": {
+     "label": "Taas ng ilaw"
+    },
+    "lightStyle": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
+    "lighting": {
+     "label": "Ilaw",
+     "options": [
+      "Klasiko",
+      "Malambot",
+      "Direkta"
+     ]
     },
     "perspective": {
      "label": "Perspective"
@@ -674,28 +724,21 @@
     "smoothing": {
      "label": "Smoothing"
     },
-    "width": {
-     "label": "Lapad"
-    },
-    "lighting": {
-     "label": "Ilaw",
+    "texAnchor": {
+     "label": "Anchor ng texture",
      "options": [
-      "Klasiko",
-      "Malambot",
-      "Direkta"
+      "Gitna",
+      "Sulok"
      ]
     },
-    "ambient": {
-     "label": "Ambient"
+    "texAngle": {
+     "label": "Anggulo ng texture"
     },
-    "lightHeight": {
-     "label": "Taas ng ilaw"
+    "texCrop": {
+     "label": "Crop ng texture"
     },
-    "lightColor": {
-     "label": "Kulay ng ilaw"
-    },
-    "glossiness": {
-     "label": "Kintab"
+    "texMirror": {
+     "label": "Mirror"
     },
     "texMode": {
      "label": "Texture",
@@ -705,60 +748,17 @@
       "I-stretch"
      ]
     },
+    "texOffset": {
+     "label": "Offset ng texture"
+    },
     "texRepeatX": {
      "label": "Ulitin X"
     },
     "texRepeatY": {
      "label": "Ulitin Y"
     },
-    "texMirror": {
-     "label": "Mirror"
-    },
-    "texAngle": {
-     "label": "Anggulo ng texture"
-    },
-    "texOffset": {
-     "label": "Offset ng texture"
-    },
-    "texCrop": {
-     "label": "Crop ng texture"
-    },
-    "texAnchor": {
-     "label": "Anchor ng texture",
-     "options": [
-      "Gitna",
-      "Sulok"
-     ]
-    },
-    "alight": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
-    },
-    "alZ": {
-     "label": "Posisyon Z"
-    },
-    "alLight": {
-     "label": "Direksyon"
-    },
-    "alElev": {
-     "label": "Elevation"
-    },
-    "faceStyle": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
-    },
-    "lightStyle": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
+    "width": {
+     "label": "Lapad"
     }
    }
   },
@@ -814,6 +814,58 @@
     }
    }
   },
+  "brokenglass": {
+   "description": "Binabasag ang larawan na parang salamin na tinamaan sa punto ng tama: lumalabas ang mga bitak mula roon, saka kumakalas at lumilipad ang mga basag na piraso, umiikot sa 3D at nahuhulog. I-animate ang Progreso mula 0 hanggang 100% para pumunta mula buong salamin hanggang lumilipad na mga piraso. Nananatili ang Klasiko sa mga naka-save na proyekto.",
+   "name": "Basag na Salamin",
+   "params": {
+    "crackBright": {
+     "label": "Liwanag ng Bitak"
+    },
+    "crackWidth": {
+     "label": "Lapad ng Bitak"
+    },
+    "cracks": {
+     "label": "Linya ng Bitak"
+    },
+    "debris": {
+     "label": "Mga Basag"
+    },
+    "edges": {
+     "label": "Highlight ng Gilid"
+    },
+    "force": {
+     "label": "Lakas"
+    },
+    "gravity": {
+     "label": "Grabidad"
+    },
+    "impact": {
+     "label": "Punto ng tama"
+    },
+    "pieces": {
+     "label": "Mga piraso"
+    },
+    "progress": {
+     "label": "Progreso"
+    },
+    "seed": {
+     "label": "Seed"
+    },
+    "spin": {
+     "label": "Ikot"
+    },
+    "style": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Pagkabasag"
+     ]
+    },
+    "tilt": {
+     "label": "3D Tilt"
+    }
+   }
+  },
   "bulge": {
    "description": "Pinapaumbok ang layer na parang lente (positibong Strength) o pinipisil ito papasok patungo sa Center (negatibo) sa loob ng bilog na may Radius, na bahagi ng laki ng layer. Kapag Screen ang Batayan ng sukat, bahagi ng screen ang Radius. Kapag Makinis ang Falloff, mas banayad na humahalo ang lente sa natitirang bahagi ng layer.",
    "name": "Pinch/Bulge",
@@ -824,6 +876,13 @@
     "center": {
      "label": "Center"
     },
+    "curve": {
+     "label": "Falloff",
+     "options": [
+      "Klasiko",
+      "Makinis"
+     ]
+    },
     "radius": {
      "label": "Radius"
     },
@@ -832,13 +891,6 @@
      "options": [
       "Layer",
       "Screen"
-     ]
-    },
-    "curve": {
-     "label": "Falloff",
-     "options": [
-      "Klasiko",
-      "Makinis"
      ]
     }
    }
@@ -881,6 +933,9 @@
     },
     "height": {
      "label": "Taas"
+    },
+    "legacy": {
+     "label": "Mga Lumang Coordinate"
     },
     "lightColor": {
      "label": "Kulay ng ilaw"
@@ -950,11 +1005,11 @@
    "description": "Pinapatag ang mga kulay sa ilang banda at gumuguhit ng balangkas kung saan biglang nagbabago ang larawan. Itinatakda ng Lakas kung ilang gilid ang magkakaroon ng balangkas.",
    "name": "Cartoon",
    "params": {
-    "strength": {
-     "label": "Lakas"
-    },
     "color": {
      "label": "Kulay ng Balangkas"
+    },
+    "strength": {
+     "label": "Lakas"
     }
    }
   },
@@ -962,26 +1017,26 @@
    "description": "Binubuo muli ang larawan mula sa pula, berde at asul na channel nito: bawat channel ay nagdadagdag ng sarili nitong kulay, pagkatapos ay binabaluktot ng Gamma ang bawat channel at itinataas o ibinababa ng Offset ang lahat ng ito.",
    "name": "Channel Mixer",
    "params": {
-    "red": {
-     "label": "Pula"
-    },
-    "green": {
-     "label": "Berde"
-    },
     "blue": {
      "label": "Asul"
-    },
-    "gammaRed": {
-     "label": "Pulang Gamma"
-    },
-    "gammaGreen": {
-     "label": "Berdeng Gamma"
     },
     "gammaBlue": {
      "label": "Asul na Gamma"
     },
+    "gammaGreen": {
+     "label": "Berdeng Gamma"
+    },
+    "gammaRed": {
+     "label": "Pulang Gamma"
+    },
+    "green": {
+     "label": "Berde"
+    },
     "offset": {
      "label": "Offset"
+    },
+    "red": {
+     "label": "Pula"
     }
    }
   },
@@ -1100,11 +1155,11 @@
     "angle": {
      "label": "Angulo"
     },
-    "color": {
-     "label": "Kulay"
-    },
     "cells": {
      "label": "Bilang"
+    },
+    "color": {
+     "label": "Kulay"
     },
     "offset": {
      "label": "Offset"
@@ -1133,14 +1188,14 @@
     "key": {
      "label": "Kulay ng key"
     },
-    "softness": {
-     "label": "Kalambutan"
-    },
-    "tolerance": {
-     "label": "Toleransya"
-    },
     "luma": {
      "label": "Luma Weight"
+    },
+    "neutralLuma": {
+     "label": "Neutral na Luminance"
+    },
+    "softness": {
+     "label": "Kalambutan"
     },
     "style": {
      "label": "Estilo",
@@ -1149,8 +1204,8 @@
       "Karaniwan"
      ]
     },
-    "neutralLuma": {
-     "label": "Neutral na Luminance"
+    "tolerance": {
+     "label": "Toleransya"
     }
    }
   },
@@ -1199,15 +1254,15 @@
     "radius": {
      "label": "Radius"
     },
-    "strength": {
-     "label": "Lakas"
-    },
     "reach": {
      "label": "Batayan ng sukat",
      "options": [
       "Layer",
       "Screen"
      ]
+    },
+    "strength": {
+     "label": "Lakas"
     },
     "style": {
      "label": "Estilo",
@@ -1231,8 +1286,14 @@
     "contrast": {
      "label": "Kontrast"
     },
+    "gain": {
+     "label": "Tindi"
+    },
     "intensity": {
      "label": "Tindi"
+    },
+    "legacy": {
+     "label": "Mga Lumang Coordinate"
     },
     "octaves": {
      "label": "Octaves"
@@ -1258,6 +1319,13 @@
    "description": "Muling iginuguhit ang layer na parang print sa magazine: cyan, magenta, yellow at black na tuldok sa apat na naka-rotate na screen.",
    "name": "Mga Tuldok ng CMYK Halftone",
    "params": {
+    "alight": {
+     "label": "Ayos",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
     "amount": {
      "label": "Halaga"
     },
@@ -1278,13 +1346,6 @@
      "options": [
       "Klasiko",
       "Matalas"
-     ]
-    },
-    "alight": {
-     "label": "Ayos",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
      ]
     }
    }
@@ -1320,11 +1381,11 @@
     "midtones": {
      "label": "Mga midtone"
     },
-    "shadows": {
-     "label": "Mga anino"
-    },
     "preserve": {
      "label": "Panatilihin ang Liwanag"
+    },
+    "shadows": {
+     "label": "Mga anino"
     },
     "style": {
      "label": "Estilo",
@@ -1429,15 +1490,15 @@
     "fill": {
      "label": "Fill"
     },
+    "offset": {
+     "label": "Offset"
+    },
     "spread": {
      "label": "Kalat",
      "options": [
       "Blur",
       "Distansya"
      ]
-    },
-    "offset": {
-     "label": "Offset"
     }
    }
   },
@@ -1460,11 +1521,11 @@
     "fill": {
      "label": "Fill"
     },
+    "offset": {
+     "label": "Offset"
+    },
     "phase": {
      "label": "Phase"
-    },
-    "width": {
-     "label": "Lapad"
     },
     "spread": {
      "label": "Kalat",
@@ -1473,8 +1534,8 @@
       "Distansya"
      ]
     },
-    "offset": {
-     "label": "Offset"
+    "width": {
+     "label": "Lapad"
     }
    }
   },
@@ -1482,6 +1543,13 @@
    "description": "Gumuguhit ng magkapatong na piraso ng papel na ang taas ay sumusunod sa liwanag o opacity ng layer, parang tanawin ng mga ridge.",
    "name": "Contour Strips",
    "params": {
+    "alight": {
+     "label": "Ayos",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
     "angle": {
      "label": "Angulo"
     },
@@ -1522,9 +1590,6 @@
     "phase": {
      "label": "Phase"
     },
-    "thickness": {
-     "label": "Kapal"
-    },
     "style": {
      "label": "Estilo",
      "options": [
@@ -1532,12 +1597,8 @@
       "Patong-patong"
      ]
     },
-    "alight": {
-     "label": "Ayos",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
+    "thickness": {
+     "label": "Kapal"
     }
    }
   },
@@ -1603,8 +1664,47 @@
    "description": "Inilalagay ang layer sa tatlong bar na nagsasalubong sa gitna.",
    "name": "Krus na Tatlong Axis",
    "params": {
+    "alElev": {
+     "label": "Elevation"
+    },
+    "alLight": {
+     "label": "Direksyon"
+    },
+    "alZ": {
+     "label": "Posisyon Z"
+    },
+    "alight": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
+    "ambient": {
+     "label": "Ambient"
+    },
+    "glossiness": {
+     "label": "Kintab"
+    },
+    "keep": {
+     "label": "Panatilihin ang layer"
+    },
     "light": {
      "label": "Anggulo ng ilaw"
+    },
+    "lightColor": {
+     "label": "Kulay ng ilaw"
+    },
+    "lightHeight": {
+     "label": "Taas ng ilaw"
+    },
+    "lighting": {
+     "label": "Ilaw",
+     "options": [
+      "Klasiko",
+      "Malambot",
+      "Direkta"
+     ]
     },
     "perspective": {
      "label": "Perspektibo"
@@ -1636,31 +1736,28 @@
     "smoothing": {
      "label": "Pagpapakinis"
     },
-    "thickness": {
-     "label": "Kapal"
-    },
-    "keep": {
-     "label": "Panatilihin ang layer"
-    },
-    "lighting": {
-     "label": "Ilaw",
+    "style": {
+     "label": "Estilo",
      "options": [
       "Klasiko",
-      "Malambot",
-      "Direkta"
+      "Karaniwan"
      ]
     },
-    "ambient": {
-     "label": "Ambient"
+    "texAnchor": {
+     "label": "Anchor ng texture",
+     "options": [
+      "Gitna",
+      "Sulok"
+     ]
     },
-    "lightHeight": {
-     "label": "Taas ng ilaw"
+    "texAngle": {
+     "label": "Anggulo ng texture"
     },
-    "lightColor": {
-     "label": "Kulay ng ilaw"
+    "texCrop": {
+     "label": "Crop ng texture"
     },
-    "glossiness": {
-     "label": "Kintab"
+    "texMirror": {
+     "label": "Mirror"
     },
     "texMode": {
      "label": "Texture",
@@ -1670,37 +1767,46 @@
       "I-stretch"
      ]
     },
+    "texOffset": {
+     "label": "Offset ng texture"
+    },
     "texRepeatX": {
      "label": "Ulitin X"
     },
     "texRepeatY": {
      "label": "Ulitin Y"
     },
-    "texMirror": {
-     "label": "Mirror"
+    "thickness": {
+     "label": "Kapal"
+    }
+   }
+  },
+  "cube": {
+   "description": "Binabalot ang layer sa bawat mukha ng isang kahon na maiikot mo sa 3D, may ilaw at lalim.",
+   "name": "Kubo",
+   "params": {
+    "alDepth": {
+     "label": "Lalim"
     },
-    "texAngle": {
-     "label": "Anggulo ng texture"
+    "alElev": {
+     "label": "Elevation"
     },
-    "texOffset": {
-     "label": "Offset ng texture"
+    "alHeight": {
+     "label": "Taas"
     },
-    "texCrop": {
-     "label": "Crop ng texture"
+    "alLight": {
+     "label": "Direksyon"
     },
-    "texAnchor": {
-     "label": "Anchor ng texture",
+    "alShading": {
+     "label": "Shading",
      "options": [
-      "Gitna",
-      "Sulok"
+      "Patag",
+      "Point light",
+      "Directional light"
      ]
     },
-    "style": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
+    "alZ": {
+     "label": "Posisyon Z"
     },
     "alight": {
      "label": "Estilo",
@@ -1709,26 +1815,40 @@
       "Karaniwan"
      ]
     },
-    "alZ": {
-     "label": "Posisyon Z"
+    "ambient": {
+     "label": "Ambient"
     },
-    "alLight": {
-     "label": "Direksyon"
-    },
-    "alElev": {
-     "label": "Elevation"
-    }
-   }
-  },
-  "cube": {
-   "description": "Binabalot ang layer sa bawat mukha ng umiikot na kubo na may bilugang gilid at ilaw.",
-   "name": "Kubo",
-   "params": {
     "edge": {
-     "label": "Laki"
+     "label": "Lapad"
+    },
+    "glossiness": {
+     "label": "Kinang"
     },
     "light": {
      "label": "Anggulo ng ilaw"
+    },
+    "lightColor": {
+     "label": "Kulay"
+    },
+    "lightHeight": {
+     "label": "Taas ng ilaw"
+    },
+    "lighting": {
+     "label": "Ilaw",
+     "options": [
+      "Klasiko",
+      "Malambot",
+      "Direkta"
+     ]
+    },
+    "orientA": {
+     "label": "Orientation α"
+    },
+    "orientB": {
+     "label": "Orientation β"
+    },
+    "orientG": {
+     "label": "Orientation γ"
     },
     "perspective": {
      "label": "Perspektibo"
@@ -1749,7 +1869,7 @@
      "label": "Iskala"
     },
     "shading": {
-     "label": "Shading"
+     "label": "Tindi ng Ilaw"
     },
     "shine": {
      "label": "Kinang"
@@ -1757,25 +1877,28 @@
     "smoothing": {
      "label": "Pagpapakinis"
     },
-    "lighting": {
-     "label": "Ilaw",
+    "style": {
+     "label": "Estilo",
      "options": [
       "Klasiko",
-      "Malambot",
-      "Direkta"
+      "Karaniwan"
      ]
     },
-    "ambient": {
-     "label": "Ambient"
+    "texAnchor": {
+     "label": "Anchor ng texture",
+     "options": [
+      "Gitna",
+      "Sulok"
+     ]
     },
-    "lightHeight": {
-     "label": "Taas ng ilaw"
+    "texAngle": {
+     "label": "Anggulo ng texture"
     },
-    "lightColor": {
-     "label": "Kulay ng ilaw"
+    "texCrop": {
+     "label": "Crop"
     },
-    "glossiness": {
-     "label": "Kintab"
+    "texMirror": {
+     "label": "Mirror"
     },
     "texMode": {
      "label": "Texture",
@@ -1785,62 +1908,14 @@
       "I-stretch"
      ]
     },
+    "texOffset": {
+     "label": "Offset ng texture"
+    },
     "texRepeatX": {
      "label": "Ulitin X"
     },
     "texRepeatY": {
      "label": "Ulitin Y"
-    },
-    "texMirror": {
-     "label": "Mirror"
-    },
-    "texAngle": {
-     "label": "Anggulo ng texture"
-    },
-    "texOffset": {
-     "label": "Offset ng texture"
-    },
-    "texCrop": {
-     "label": "Crop ng texture"
-    },
-    "texAnchor": {
-     "label": "Anchor ng texture",
-     "options": [
-      "Gitna",
-      "Sulok"
-     ]
-    },
-    "style": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
-    },
-    "alight": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
-    },
-    "alZ": {
-     "label": "Posisyon Z"
-    },
-    "alLight": {
-     "label": "Direksyon"
-    },
-    "alElev": {
-     "label": "Elevation"
-    },
-    "alHeight": {
-     "label": "Taas"
-    },
-    "alDepth": {
-     "label": "Lalim"
-    },
-    "alShading": {
-     "label": "Shading"
     }
    }
   },
@@ -1862,6 +1937,13 @@
       "Pababa"
      ]
     },
+    "edgeStyle": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
     "offset": {
      "label": "Offset"
     },
@@ -1870,13 +1952,6 @@
     },
     "stretch": {
      "label": "I-stretch"
-    },
-    "edgeStyle": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
     }
    }
   },
@@ -1884,11 +1959,47 @@
    "description": "Binabalot ang layer sa paligid ng silindro at sa mga bilog na dulo nito.",
    "name": "Silindro",
    "params": {
+    "alElev": {
+     "label": "Elevation"
+    },
+    "alLight": {
+     "label": "Direksyon"
+    },
+    "alZ": {
+     "label": "Posisyon Z"
+    },
+    "alight": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
+    "ambient": {
+     "label": "Ambient"
+    },
+    "glossiness": {
+     "label": "Kintab"
+    },
     "height": {
      "label": "Taas"
     },
     "light": {
      "label": "Anggulo ng ilaw"
+    },
+    "lightColor": {
+     "label": "Kulay ng ilaw"
+    },
+    "lightHeight": {
+     "label": "Taas ng ilaw"
+    },
+    "lighting": {
+     "label": "Ilaw",
+     "options": [
+      "Klasiko",
+      "Malambot",
+      "Direkta"
+     ]
     },
     "perspective": {
      "label": "Perspektibo"
@@ -1920,25 +2031,21 @@
     "smoothing": {
      "label": "Pagpapakinis"
     },
-    "lighting": {
-     "label": "Ilaw",
+    "texAnchor": {
+     "label": "Anchor ng texture",
      "options": [
-      "Klasiko",
-      "Malambot",
-      "Direkta"
+      "Gitna",
+      "Sulok"
      ]
     },
-    "ambient": {
-     "label": "Ambient"
+    "texAngle": {
+     "label": "Anggulo ng texture"
     },
-    "lightHeight": {
-     "label": "Taas ng ilaw"
+    "texCrop": {
+     "label": "Crop ng texture"
     },
-    "lightColor": {
-     "label": "Kulay ng ilaw"
-    },
-    "glossiness": {
-     "label": "Kintab"
+    "texMirror": {
+     "label": "Mirror"
     },
     "texMode": {
      "label": "Texture",
@@ -1948,46 +2055,14 @@
       "I-stretch"
      ]
     },
+    "texOffset": {
+     "label": "Offset ng texture"
+    },
     "texRepeatX": {
      "label": "Ulitin X"
     },
     "texRepeatY": {
      "label": "Ulitin Y"
-    },
-    "texMirror": {
-     "label": "Mirror"
-    },
-    "texAngle": {
-     "label": "Anggulo ng texture"
-    },
-    "texOffset": {
-     "label": "Offset ng texture"
-    },
-    "texCrop": {
-     "label": "Crop ng texture"
-    },
-    "texAnchor": {
-     "label": "Anchor ng texture",
-     "options": [
-      "Gitna",
-      "Sulok"
-     ]
-    },
-    "alight": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
-    },
-    "alZ": {
-     "label": "Posisyon Z"
-    },
-    "alLight": {
-     "label": "Direksyon"
-    },
-    "alElev": {
-     "label": "Elevation"
     }
    }
   },
@@ -2007,15 +2082,15 @@
     "color": {
      "label": "Kulay"
     },
-    "threshold": {
-     "label": "Threshold"
-    },
     "style": {
      "label": "Estilo",
      "options": [
       "Klasiko",
       "Karaniwan"
      ]
+    },
+    "threshold": {
+     "label": "Threshold"
     }
    }
   },
@@ -2053,6 +2128,9 @@
     "blur": {
      "label": "Radius"
     },
+    "exposure": {
+     "label": "Exposure"
+    },
     "falloff": {
      "label": "Falloff"
     },
@@ -2064,6 +2142,9 @@
     },
     "intensity": {
      "label": "Tindi"
+    },
+    "knee": {
+     "label": "Lambot ng threshold"
     },
     "limit": {
      "label": "Threshold"
@@ -2086,6 +2167,16 @@
     "softness": {
      "label": "Lambot ng threshold"
     },
+    "style": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
+    "threshold": {
+     "label": "Threshold"
+    },
     "tint": {
      "label": "Kulay ng tint"
     },
@@ -2094,22 +2185,6 @@
     },
     "vibrance": {
      "label": "Vibrance"
-    },
-    "exposure": {
-     "label": "Exposure"
-    },
-    "threshold": {
-     "label": "Threshold"
-    },
-    "knee": {
-     "label": "Lambot ng threshold"
-    },
-    "style": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
     }
    }
   },
@@ -2141,11 +2216,11 @@
    "description": "Itinatago ang mga bahagi ng layer na kamukha ng mga layer sa likod nito, kaya ang naiiba lang ang natitira. Itinatakda ng Threshold kung gaano kaiba dapat ang isang bahagi para manatili at pinalalambot ng Feather ang gilid.",
    "name": "Difference Matte",
    "params": {
-    "threshold": {
-     "label": "Threshold"
-    },
     "feather": {
      "label": "Feather"
+    },
+    "threshold": {
+     "label": "Threshold"
     }
    }
   },
@@ -2197,6 +2272,13 @@
     "offset": {
      "label": "Offset"
     },
+    "style": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
     "xchannel": {
      "label": "X",
      "options": [
@@ -2213,13 +2295,6 @@
       "G",
       "B",
       "Luminance"
-     ]
-    },
-    "style": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
      ]
     }
    }
@@ -2263,6 +2338,9 @@
     "density": {
      "label": "Densidad"
     },
+    "dotRadius": {
+     "label": "Radius"
+    },
     "feather": {
      "label": "Feather"
     },
@@ -2275,17 +2353,14 @@
     "phase": {
      "label": "Phase"
     },
-    "dotRadius": {
-     "label": "Radius"
-    },
-    "zoom": {
-     "label": "Iskala"
-    },
     "seed": {
      "label": "Seed"
     },
     "slack": {
      "label": "Slack"
+    },
+    "zoom": {
+     "label": "Iskala"
     }
    }
   },
@@ -2321,14 +2396,14 @@
     "opacity": {
      "label": "Opacity"
     },
+    "spread": {
+     "label": "Kalat"
+    },
     "x": {
      "label": "Offset X"
     },
     "y": {
      "label": "Offset Y"
-    },
-    "spread": {
-     "label": "Kalat"
     }
    }
   },
@@ -2357,15 +2432,15 @@
     "alpha": {
      "label": "Alpha"
     },
+    "count": {
+     "label": "Bilang"
+    },
     "mode": {
      "label": "Composite",
      "options": [
       "Sa ibabaw",
       "Sa likod"
      ]
-    },
-    "count": {
-     "label": "Bilang"
     },
     "seconds": {
      "label": "Segundo"
@@ -2386,6 +2461,12 @@
    "description": "Maliwanag na linya kung saan nagbabago ang larawan, madilim sa iba. Gumuguhit ang Tinta ng madidilim na linya sa puti; pinananatili ng Kulay ang sariling mga kulay ng larawan sa mga gilid.",
    "name": "Hanapin ang Gilid",
    "params": {
+    "invert": {
+     "label": "I-invert"
+    },
+    "spacing": {
+     "label": "Pagpapakinis"
+    },
     "strength": {
      "label": "Lakas"
     },
@@ -2397,14 +2478,8 @@
       "Kulay"
      ]
     },
-    "spacing": {
-     "label": "Pagpapakinis"
-    },
     "threshold": {
      "label": "Threshold"
-    },
-    "invert": {
-     "label": "I-invert"
     }
    }
   },
@@ -2430,29 +2505,23 @@
     "gamma": {
      "label": "Gamma"
     },
+    "hardEdges": {
+     "label": "Hard Edge Mix"
+    },
     "invert": {
      "label": "I-invert"
-    },
-    "own": {
-     "label": "Kulay ng larawan"
-    },
-    "spread": {
-     "label": "Spread"
-    },
-    "threshold": {
-     "label": "Threshold"
-    },
-    "tint": {
-     "label": "Tint"
-    },
-    "tintColor": {
-     "label": "Kulay ng tint"
     },
     "mask": {
      "label": "I-mask sa layer"
     },
+    "own": {
+     "label": "Kulay ng larawan"
+    },
     "smoothing": {
      "label": "Pagpapakinis"
+    },
+    "spread": {
+     "label": "Spread"
     },
     "strength": {
      "label": "Lakas"
@@ -2464,8 +2533,14 @@
       "Karaniwan"
      ]
     },
-    "hardEdges": {
-     "label": "Hard Edge Mix"
+    "threshold": {
+     "label": "Threshold"
+    },
+    "tint": {
+     "label": "Tint"
+    },
+    "tintColor": {
+     "label": "Kulay ng tint"
     }
    }
   },
@@ -2484,6 +2559,13 @@
     },
     "contourAngle": {
      "label": "Anggulo ng contour"
+    },
+    "contourStyle": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Manipis na linya"
+     ]
     },
     "contours": {
      "label": "I-render ang contours"
@@ -2535,13 +2617,6 @@
     },
     "thickness": {
      "label": "Kapal"
-    },
-    "contourStyle": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Manipis na linya"
-     ]
     }
    }
   },
@@ -2549,11 +2624,47 @@
    "description": "Binabalot ang layer sa isang sphere na puwede mong pisilin at patagin.",
    "name": "Ellipsoid",
    "params": {
+    "alElev": {
+     "label": "Elevation"
+    },
+    "alLight": {
+     "label": "Direksyon"
+    },
+    "alZ": {
+     "label": "Posisyon Z"
+    },
+    "alight": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
+    "ambient": {
+     "label": "Ambient"
+    },
     "flattenRatio": {
      "label": "Patagin"
     },
+    "glossiness": {
+     "label": "Kintab"
+    },
     "light": {
      "label": "Anggulo ng ilaw"
+    },
+    "lightColor": {
+     "label": "Kulay ng ilaw"
+    },
+    "lightHeight": {
+     "label": "Taas ng ilaw"
+    },
+    "lighting": {
+     "label": "Ilaw",
+     "options": [
+      "Klasiko",
+      "Malambot",
+      "Direkta"
+     ]
     },
     "perspective": {
      "label": "Perspective"
@@ -2585,25 +2696,21 @@
     "squeezeRatio": {
      "label": "Pisil"
     },
-    "lighting": {
-     "label": "Ilaw",
+    "texAnchor": {
+     "label": "Anchor ng texture",
      "options": [
-      "Klasiko",
-      "Malambot",
-      "Direkta"
+      "Gitna",
+      "Sulok"
      ]
     },
-    "ambient": {
-     "label": "Ambient"
+    "texAngle": {
+     "label": "Anggulo ng texture"
     },
-    "lightHeight": {
-     "label": "Taas ng ilaw"
+    "texCrop": {
+     "label": "Crop ng texture"
     },
-    "lightColor": {
-     "label": "Kulay ng ilaw"
-    },
-    "glossiness": {
-     "label": "Kintab"
+    "texMirror": {
+     "label": "Mirror"
     },
     "texMode": {
      "label": "Texture",
@@ -2613,46 +2720,14 @@
       "I-stretch"
      ]
     },
+    "texOffset": {
+     "label": "Offset ng texture"
+    },
     "texRepeatX": {
      "label": "Ulitin X"
     },
     "texRepeatY": {
      "label": "Ulitin Y"
-    },
-    "texMirror": {
-     "label": "Mirror"
-    },
-    "texAngle": {
-     "label": "Anggulo ng texture"
-    },
-    "texOffset": {
-     "label": "Offset ng texture"
-    },
-    "texCrop": {
-     "label": "Crop ng texture"
-    },
-    "texAnchor": {
-     "label": "Anchor ng texture",
-     "options": [
-      "Gitna",
-      "Sulok"
-     ]
-    },
-    "alight": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
-    },
-    "alZ": {
-     "label": "Posisyon Z"
-    },
-    "alLight": {
-     "label": "Direksyon"
-    },
-    "alElev": {
-     "label": "Elevation"
     }
    }
   },
@@ -2796,8 +2871,8 @@
    "description": "Pinapalambot ang alpha na gilid ng layer, unti-unting pinapalitaw mula sa outline. Mas maraming Mga pag-ulit, mas makinis at mas malalim ang fade. Estilong Klasiko: ang Papasok ay nagfa-fade papasok sa kasalukuyang outline; ang Blur alpha ay nagpapalawak din ng pinapalambot na gilid sa labas nito.",
    "name": "Feather",
    "params": {
-    "strength": {
-     "label": "Lakas"
+    "iter": {
+     "label": "Mga pag-ulit"
     },
     "mode": {
      "label": "Gilid",
@@ -2806,8 +2881,8 @@
       "Blur alpha"
      ]
     },
-    "iter": {
-     "label": "Mga pag-ulit"
+    "strength": {
+     "label": "Lakas"
     },
     "style": {
      "label": "Estilo",
@@ -2937,6 +3012,12 @@
    "description": "Iniikot ang layer na parang card sa 3D, kung saan ang likod ay transparent, larawan, o kulay.",
    "name": "I-flip ang layer",
    "params": {
+    "alZ": {
+     "label": "Posisyon Z"
+    },
+    "ambient": {
+     "label": "Ambient"
+    },
     "axis": {
      "label": "Aksis"
     },
@@ -2951,11 +3032,37 @@
     "backColor": {
      "label": "Kulay ng likod"
     },
+    "depthTravel": {
+     "label": "Depth Travel"
+    },
+    "glossiness": {
+     "label": "Kintab"
+    },
     "light": {
      "label": "Anggulo ng ilaw"
     },
+    "lightColor": {
+     "label": "Kulay ng ilaw"
+    },
+    "lightHeight": {
+     "label": "Taas ng ilaw"
+    },
+    "lighting": {
+     "label": "Ilaw",
+     "options": [
+      "Klasiko",
+      "Malambot",
+      "Direkta"
+     ]
+    },
     "perspective": {
      "label": "Perspective"
+    },
+    "pivot": {
+     "label": "Pivot"
+    },
+    "pivotDepth": {
+     "label": "Lalim ng pivot"
     },
     "position": {
      "label": "Posisyon"
@@ -2978,31 +3085,28 @@
     "shine": {
      "label": "Kinang"
     },
-    "lighting": {
-     "label": "Ilaw",
+    "style": {
+     "label": "Estilo",
      "options": [
       "Klasiko",
-      "Malambot",
-      "Direkta"
+      "Karaniwan"
      ]
     },
-    "ambient": {
-     "label": "Ambient"
+    "texAnchor": {
+     "label": "Anchor ng texture",
+     "options": [
+      "Gitna",
+      "Sulok"
+     ]
     },
-    "lightHeight": {
-     "label": "Taas ng ilaw"
+    "texAngle": {
+     "label": "Anggulo ng texture"
     },
-    "lightColor": {
-     "label": "Kulay ng ilaw"
+    "texCrop": {
+     "label": "Crop ng texture"
     },
-    "glossiness": {
-     "label": "Kintab"
-    },
-    "pivot": {
-     "label": "Pivot"
-    },
-    "pivotDepth": {
-     "label": "Lalim ng pivot"
+    "texMirror": {
+     "label": "Mirror"
     },
     "texMode": {
      "label": "Texture",
@@ -3012,43 +3116,14 @@
       "I-stretch"
      ]
     },
+    "texOffset": {
+     "label": "Offset ng texture"
+    },
     "texRepeatX": {
      "label": "Ulitin X"
     },
     "texRepeatY": {
      "label": "Ulitin Y"
-    },
-    "texMirror": {
-     "label": "Mirror"
-    },
-    "texAngle": {
-     "label": "Anggulo ng texture"
-    },
-    "texOffset": {
-     "label": "Offset ng texture"
-    },
-    "texCrop": {
-     "label": "Crop ng texture"
-    },
-    "texAnchor": {
-     "label": "Anchor ng texture",
-     "options": [
-      "Gitna",
-      "Sulok"
-     ]
-    },
-    "style": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
-    },
-    "alZ": {
-     "label": "Posisyon Z"
-    },
-    "depthTravel": {
-     "label": "Depth Travel"
     }
    }
   },
@@ -3100,6 +3175,13 @@
     "corner": {
      "label": "Mga offset ng sulok"
     },
+    "falloff": {
+     "label": "Falloff",
+     "options": [
+      "Distansya",
+      "Makinis"
+     ]
+    },
     "opacity": {
      "label": "Opacity"
     },
@@ -3117,13 +3199,6 @@
     },
     "softness": {
      "label": "Lambot"
-    },
-    "falloff": {
-     "label": "Falloff",
-     "options": [
-      "Distansya",
-      "Makinis"
-     ]
     },
     "style": {
      "label": "Estilo",
@@ -3205,6 +3280,13 @@
     "scale": {
      "label": "Scale"
     },
+    "screenSize": {
+     "label": "Laki batay sa",
+     "options": [
+      "Layer",
+      "Screen"
+     ]
+    },
     "screenSpace": {
      "label": "Screen Space"
     },
@@ -3213,13 +3295,6 @@
     },
     "strength": {
      "label": "Lakas"
-    },
-    "screenSize": {
-     "label": "Laki batay sa",
-     "options": [
-      "Layer",
-      "Screen"
-     ]
     }
    }
   },
@@ -3290,6 +3365,13 @@
     "feather": {
      "label": "Feather"
     },
+    "style": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
     "threshold1": {
      "label": "Saklaw 1"
     },
@@ -3298,13 +3380,6 @@
     },
     "threshold3": {
      "label": "Saklaw 3"
-    },
-    "style": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
     }
    }
   },
@@ -3498,15 +3573,15 @@
     "scaleBrightness": {
      "label": "I-scale ang liwanag"
     },
+    "squeeze": {
+     "label": "Squeeze"
+    },
     "style": {
      "label": "Estilo",
      "options": [
       "Gradient",
       "Spectrum"
      ]
-    },
-    "squeeze": {
-     "label": "Squeeze"
     },
     "useStopAlpha": {
      "label": "Gamitin ang Stop Alpha"
@@ -3543,6 +3618,13 @@
     "color2": {
      "label": "Kulay 2"
     },
+    "look": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
     "offset": {
      "label": "Offset"
     },
@@ -3566,13 +3648,6 @@
      "options": [
       "Kahon",
       "Oval"
-     ]
-    },
-    "look": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
      ]
     }
    }
@@ -3604,17 +3679,14 @@
     "punch": {
      "label": "Punch Out"
     },
-    "stretch": {
-     "label": "Stretch"
-    },
-    "width": {
-     "label": "Lapad"
+    "smoothing": {
+     "label": "Pagpapakinis"
     },
     "spacing": {
      "label": "Spacing"
     },
-    "smoothing": {
-     "label": "Pagpapakinis"
+    "stretch": {
+     "label": "Stretch"
     },
     "style": {
      "label": "Estilo",
@@ -3622,6 +3694,9 @@
       "Klasiko",
       "Karaniwan"
      ]
+    },
+    "width": {
+     "label": "Lapad"
     }
    }
   },
@@ -3629,6 +3704,13 @@
    "description": "Gumagawa ng maraming kopya ng layer nang dynamic, na nakaayos sa grid.",
    "name": "Grid Repeat",
    "params": {
+    "alight": {
+     "label": "Ayos",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
     "copyDelay": {
      "label": "Antala kada kopya"
     },
@@ -3701,13 +3783,6 @@
       "Klasiko",
       "Karaniwan"
      ]
-    },
-    "alight": {
-     "label": "Ayos",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
     }
    }
   },
@@ -3727,6 +3802,9 @@
     "grain": {
      "label": "Grain"
     },
+    "legacy": {
+     "label": "Mga Lumang Coordinate"
+    },
     "scale": {
      "label": "Laki ng dumi"
     },
@@ -3735,6 +3813,60 @@
     },
     "strength": {
      "label": "Lakas"
+    },
+    "t1active": {
+     "label": "Texture"
+    },
+    "t1alpha": {
+     "label": "Opacity"
+    },
+    "t1angle": {
+     "label": "Anggulo ng texture"
+    },
+    "t1blendMode": {
+     "label": "Blending mode"
+    },
+    "t1burn": {
+     "label": "Sunog na gilid"
+    },
+    "t1color": {
+     "label": "Kulay ng Texture"
+    },
+    "t1grain": {
+     "label": "Grain"
+    },
+    "t1region": {
+     "label": "Mga gilid"
+    },
+    "t1scale": {
+     "label": "Sukat ng Texture"
+    },
+    "t2active": {
+     "label": "Texture"
+    },
+    "t2alpha": {
+     "label": "Opacity"
+    },
+    "t2angle": {
+     "label": "Anggulo ng texture"
+    },
+    "t2blendMode": {
+     "label": "Blending mode"
+    },
+    "t2burn": {
+     "label": "Sunog na gilid"
+    },
+    "t2color": {
+     "label": "Kulay ng Texture"
+    },
+    "t2grain": {
+     "label": "Grain"
+    },
+    "t2region": {
+     "label": "Mga gilid"
+    },
+    "t2scale": {
+     "label": "Sukat ng Texture"
     },
     "tint": {
      "label": "Tint"
@@ -3802,6 +3934,13 @@
     "color2": {
      "label": "Kulay 2"
     },
+    "edgeStyle": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
     "phase": {
      "label": "Phase"
     },
@@ -3814,13 +3953,6 @@
       "Klasiko",
       "Karaniwan"
      ]
-    },
-    "edgeStyle": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
     }
    }
   },
@@ -3828,14 +3960,50 @@
    "description": "Pinuputol ang layer sa hugis matambok na puso.",
    "name": "Puso",
    "params": {
+    "alElev": {
+     "label": "Elevation"
+    },
+    "alLight": {
+     "label": "Direksyon"
+    },
+    "alZ": {
+     "label": "Posisyon Z"
+    },
+    "alight": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
+    "ambient": {
+     "label": "Ambient"
+    },
     "depth": {
      "label": "Lalim"
+    },
+    "glossiness": {
+     "label": "Kintab"
     },
     "heartSize": {
      "label": "Laki"
     },
     "light": {
      "label": "Anggulo ng ilaw"
+    },
+    "lightColor": {
+     "label": "Kulay ng ilaw"
+    },
+    "lightHeight": {
+     "label": "Taas ng ilaw"
+    },
+    "lighting": {
+     "label": "Ilaw",
+     "options": [
+      "Klasiko",
+      "Malambot",
+      "Direkta"
+     ]
     },
     "perspective": {
      "label": "Perspektibo"
@@ -3864,25 +4032,28 @@
     "smoothing": {
      "label": "Pagpapakinis"
     },
-    "lighting": {
-     "label": "Ilaw",
+    "style": {
+     "label": "Estilo",
      "options": [
       "Klasiko",
-      "Malambot",
-      "Direkta"
+      "Karaniwan"
      ]
     },
-    "ambient": {
-     "label": "Ambient"
+    "texAnchor": {
+     "label": "Anchor ng texture",
+     "options": [
+      "Gitna",
+      "Sulok"
+     ]
     },
-    "lightHeight": {
-     "label": "Taas ng ilaw"
+    "texAngle": {
+     "label": "Anggulo ng texture"
     },
-    "lightColor": {
-     "label": "Kulay ng ilaw"
+    "texCrop": {
+     "label": "Crop ng texture"
     },
-    "glossiness": {
-     "label": "Kintab"
+    "texMirror": {
+     "label": "Mirror"
     },
     "texMode": {
      "label": "Texture",
@@ -3892,53 +4063,14 @@
       "I-stretch"
      ]
     },
+    "texOffset": {
+     "label": "Offset ng texture"
+    },
     "texRepeatX": {
      "label": "Ulitin X"
     },
     "texRepeatY": {
      "label": "Ulitin Y"
-    },
-    "texMirror": {
-     "label": "Mirror"
-    },
-    "texAngle": {
-     "label": "Anggulo ng texture"
-    },
-    "texOffset": {
-     "label": "Offset ng texture"
-    },
-    "texCrop": {
-     "label": "Crop ng texture"
-    },
-    "texAnchor": {
-     "label": "Anchor ng texture",
-     "options": [
-      "Gitna",
-      "Sulok"
-     ]
-    },
-    "style": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
-    },
-    "alight": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
-    },
-    "alZ": {
-     "label": "Posisyon Z"
-    },
-    "alLight": {
-     "label": "Direksyon"
-    },
-    "alElev": {
-     "label": "Elevation"
     }
    }
   },
@@ -3949,8 +4081,18 @@
     "angle": {
      "label": "Anggulo"
     },
+    "cellSize": {
+     "label": "Laki ng Cell"
+    },
     "count": {
      "label": "Bilang"
+    },
+    "edgeStyle": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
     },
     "offset": {
      "label": "Offset"
@@ -3964,12 +4106,11 @@
     "seed": {
      "label": "Seed"
     },
-    "edgeStyle": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
+    "twirl": {
+     "label": "Ikot"
+    },
+    "warpAngle": {
+     "label": "Warp Angle"
     }
    }
   },
@@ -4004,12 +4145,25 @@
     "crop": {
      "label": "Crop"
     },
+    "edgeStyle": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
+    "feather": {
+     "label": "Feather"
+    },
     "fit": {
      "label": "Larawan",
      "options": [
       "Buong laki",
       "Sa bawat tile"
      ]
+    },
+    "lineWidth": {
+     "label": "Lapad ng linya"
     },
     "mask": {
      "label": "I-mask sa layer"
@@ -4028,19 +4182,6 @@
     },
     "stretch": {
      "label": "Stretch"
-    },
-    "lineWidth": {
-     "label": "Lapad ng linya"
-    },
-    "feather": {
-     "label": "Feather"
-    },
-    "edgeStyle": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
     }
    }
   },
@@ -4048,6 +4189,14 @@
    "description": "Tinatakpan ang layer ng sala-sala ng mga hexagon na puno ng isa hanggang tatlong kulay, na may malambot na gilid at puwang sa pagitan ng mga ito.",
    "name": "Hanay ng Hexagon",
    "params": {
+    "alight": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan",
+      "Larawan"
+     ]
+    },
     "angle": {
      "label": "Anggulo"
     },
@@ -4102,14 +4251,6 @@
     },
     "stretch": {
      "label": "Inat"
-    },
-    "alight": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan",
-      "Larawan"
-     ]
     }
    }
   },
@@ -4117,11 +4258,47 @@
    "description": "Inilalagay ang layer sa harap at likod ng prisma na may anim na gilid.",
    "name": "Hexagonal na prisma",
    "params": {
+    "alElev": {
+     "label": "Elevation"
+    },
+    "alLight": {
+     "label": "Direksyon"
+    },
+    "alZ": {
+     "label": "Posisyon Z"
+    },
+    "alight": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
+    "ambient": {
+     "label": "Ambient"
+    },
     "depth": {
      "label": "Lalim"
     },
+    "glossiness": {
+     "label": "Kintab"
+    },
     "light": {
      "label": "Anggulo ng ilaw"
+    },
+    "lightColor": {
+     "label": "Kulay ng ilaw"
+    },
+    "lightHeight": {
+     "label": "Taas ng ilaw"
+    },
+    "lighting": {
+     "label": "Ilaw",
+     "options": [
+      "Klasiko",
+      "Malambot",
+      "Direkta"
+     ]
     },
     "perspective": {
      "label": "Perspektibo"
@@ -4153,25 +4330,21 @@
     "smoothing": {
      "label": "Pagpapakinis"
     },
-    "lighting": {
-     "label": "Ilaw",
+    "texAnchor": {
+     "label": "Anchor ng texture",
      "options": [
-      "Klasiko",
-      "Malambot",
-      "Direkta"
+      "Gitna",
+      "Sulok"
      ]
     },
-    "ambient": {
-     "label": "Ambient"
+    "texAngle": {
+     "label": "Anggulo ng texture"
     },
-    "lightHeight": {
-     "label": "Taas ng ilaw"
+    "texCrop": {
+     "label": "Crop ng texture"
     },
-    "lightColor": {
-     "label": "Kulay ng ilaw"
-    },
-    "glossiness": {
-     "label": "Kintab"
+    "texMirror": {
+     "label": "Mirror"
     },
     "texMode": {
      "label": "Texture",
@@ -4181,46 +4354,14 @@
       "I-stretch"
      ]
     },
+    "texOffset": {
+     "label": "Offset ng texture"
+    },
     "texRepeatX": {
      "label": "Ulitin X"
     },
     "texRepeatY": {
      "label": "Ulitin Y"
-    },
-    "texMirror": {
-     "label": "Mirror"
-    },
-    "texAngle": {
-     "label": "Anggulo ng texture"
-    },
-    "texOffset": {
-     "label": "Offset ng texture"
-    },
-    "texCrop": {
-     "label": "Crop ng texture"
-    },
-    "texAnchor": {
-     "label": "Anchor ng texture",
-     "options": [
-      "Gitna",
-      "Sulok"
-     ]
-    },
-    "alight": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
-    },
-    "alZ": {
-     "label": "Posisyon Z"
-    },
-    "alLight": {
-     "label": "Direksyon"
-    },
-    "alElev": {
-     "label": "Elevation"
     }
    }
   },
@@ -4250,8 +4391,30 @@
    "description": "Isang box na bukas ang taas at ilalim: tinatakpan ng layer ang labas at kinukuha ng loob ang interior color.",
    "name": "Hollow na kahon",
    "params": {
+    "alElev": {
+     "label": "Elevation"
+    },
+    "alLight": {
+     "label": "Direksyon"
+    },
+    "alZ": {
+     "label": "Posisyon Z"
+    },
+    "alight": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
+    "ambient": {
+     "label": "Ambient"
+    },
     "depth": {
      "label": "Lalim"
+    },
+    "glossiness": {
+     "label": "Kintab"
     },
     "height": {
      "label": "Taas"
@@ -4261,6 +4424,20 @@
     },
     "light": {
      "label": "Anggulo ng ilaw"
+    },
+    "lightColor": {
+     "label": "Kulay ng ilaw"
+    },
+    "lightHeight": {
+     "label": "Taas ng ilaw"
+    },
+    "lighting": {
+     "label": "Ilaw",
+     "options": [
+      "Klasiko",
+      "Malambot",
+      "Direkta"
+     ]
     },
     "perspective": {
      "label": "Perspektibo"
@@ -4289,31 +4466,28 @@
     "smoothing": {
      "label": "Pagpapakinis"
     },
-    "thickness": {
-     "label": "Kapal"
-    },
-    "width": {
-     "label": "Lapad"
-    },
-    "lighting": {
-     "label": "Ilaw",
+    "style": {
+     "label": "Estilo",
      "options": [
       "Klasiko",
-      "Malambot",
-      "Direkta"
+      "Karaniwan"
      ]
     },
-    "ambient": {
-     "label": "Ambient"
+    "texAnchor": {
+     "label": "Anchor ng texture",
+     "options": [
+      "Gitna",
+      "Sulok"
+     ]
     },
-    "lightHeight": {
-     "label": "Taas ng ilaw"
+    "texAngle": {
+     "label": "Anggulo ng texture"
     },
-    "lightColor": {
-     "label": "Kulay ng ilaw"
+    "texCrop": {
+     "label": "Crop ng texture"
     },
-    "glossiness": {
-     "label": "Kintab"
+    "texMirror": {
+     "label": "Mirror"
     },
     "texMode": {
      "label": "Texture",
@@ -4323,53 +4497,20 @@
       "I-stretch"
      ]
     },
+    "texOffset": {
+     "label": "Offset ng texture"
+    },
     "texRepeatX": {
      "label": "Ulitin X"
     },
     "texRepeatY": {
      "label": "Ulitin Y"
     },
-    "texMirror": {
-     "label": "Mirror"
+    "thickness": {
+     "label": "Kapal"
     },
-    "texAngle": {
-     "label": "Anggulo ng texture"
-    },
-    "texOffset": {
-     "label": "Offset ng texture"
-    },
-    "texCrop": {
-     "label": "Crop ng texture"
-    },
-    "texAnchor": {
-     "label": "Anchor ng texture",
-     "options": [
-      "Gitna",
-      "Sulok"
-     ]
-    },
-    "style": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
-    },
-    "alight": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
-    },
-    "alZ": {
-     "label": "Posisyon Z"
-    },
-    "alLight": {
-     "label": "Direksyon"
-    },
-    "alElev": {
-     "label": "Elevation"
+    "width": {
+     "label": "Lapad"
     }
    }
   },
@@ -4536,20 +4677,20 @@
    "description": "Itinutulak palabas o hinihigop paloob ang layer sa loob ng bilog na may Radius sa paligid ng Gitna, habang nananatili ang mga gilid nito. Ang Feather ay kung gaano kalayo mula sa mga gilid nagsisimulang gumalaw ang layer; pinananatili ng Gaussian na pantay ang paglaki sa gitna na may mas maikling falloff.",
    "name": "Pinch/Bulge sa loob",
    "params": {
-    "strength": {
-     "label": "Lakas"
-    },
     "center": {
      "label": "Gitna"
-    },
-    "radius": {
-     "label": "Radius"
     },
     "feather": {
      "label": "Feather"
     },
     "gaussian": {
      "label": "Gaussian"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "strength": {
+     "label": "Lakas"
     },
     "style": {
      "label": "Estilo",
@@ -4564,15 +4705,6 @@
    "description": "Nagdadagdag ng glow sa loob ng mga gilid ng opaque na bahagi ng layer.",
    "name": "Inner Glow",
    "params": {
-    "blur": {
-     "label": "Laki"
-    },
-    "color": {
-     "label": "Kulay"
-    },
-    "intensity": {
-     "label": "Tindi"
-    },
     "blend": {
      "label": "Blend",
      "options": [
@@ -4580,8 +4712,11 @@
       "Normal"
      ]
     },
-    "opacity": {
-     "label": "Opacity"
+    "blur": {
+     "label": "Laki"
+    },
+    "color": {
+     "label": "Kulay"
     },
     "corners": {
      "label": "Mga sulok",
@@ -4589,6 +4724,12 @@
       "Bilog",
       "Parisukat"
      ]
+    },
+    "intensity": {
+     "label": "Tindi"
+    },
+    "opacity": {
+     "label": "Opacity"
     },
     "style": {
      "label": "Estilo",
@@ -4606,17 +4747,17 @@
     "amount": {
      "label": "Dami"
     },
+    "blue": {
+     "label": "Asul"
+    },
+    "green": {
+     "label": "Berde"
+    },
     "invert_alpha": {
      "label": "Baliktarin ang alpha"
     },
     "red": {
      "label": "Pula"
-    },
-    "green": {
-     "label": "Berde"
-    },
-    "blue": {
-     "label": "Asul"
     }
    }
   },
@@ -4678,18 +4819,18 @@
       "Counterclockwise"
      ]
     },
-    "mirror": {
-     "label": "Mirror"
-    },
-    "segments": {
-     "label": "Mga segment"
-    },
     "edgeStyle": {
      "label": "Estilo",
      "options": [
       "Klasiko",
       "Karaniwan"
      ]
+    },
+    "mirror": {
+     "label": "Mirror"
+    },
+    "segments": {
+     "label": "Mga segment"
     }
    }
   },
@@ -4713,15 +4854,15 @@
     "radius": {
      "label": "Radius"
     },
-    "sweep": {
-     "label": "Anggulo"
-    },
     "style": {
      "label": "Estilo",
      "options": [
       "Klasiko",
       "Karaniwan"
      ]
+    },
+    "sweep": {
+     "label": "Anggulo"
     }
    }
   },
@@ -4752,6 +4893,9 @@
     "color": {
      "label": "Kulay"
     },
+    "importProfile": {
+     "label": "Profile ng Pag-import"
+    },
     "points": {
      "label": "Puntos"
     },
@@ -4767,9 +4911,6 @@
       "Klasiko",
       "Karaniwan"
      ]
-    },
-    "importProfile": {
-     "label": "Profile ng Pag-import"
     }
    }
   },
@@ -4810,17 +4951,14 @@
     "intensity": {
      "label": "Tindi"
     },
+    "mask": {
+     "label": "I-mask sa layer"
+    },
     "opacity": {
      "label": "Opacity"
     },
-    "threshold": {
-     "label": "Hangganan"
-    },
     "soften": {
      "label": "Palambutin"
-    },
-    "mask": {
-     "label": "I-mask sa layer"
     },
     "style": {
      "label": "Estilo",
@@ -4828,6 +4966,9 @@
       "Klasiko",
       "Karaniwan"
      ]
+    },
+    "threshold": {
+     "label": "Hangganan"
     }
    }
   },
@@ -4861,10 +5002,41 @@
     }
    }
   },
+  "lightsweep": {
+   "description": "Sweeps a soft band of light across the layer.",
+   "name": "Light Sweep",
+   "params": {
+    "angle": {
+     "label": "Angle"
+    },
+    "intensity": {
+     "label": "Intensity"
+    },
+    "position": {
+     "label": "Position"
+    },
+    "softness": {
+     "label": "Softness"
+    },
+    "speed": {
+     "label": "Speed"
+    },
+    "width": {
+     "label": "Width"
+    }
+   }
+  },
   "linearrepeat": {
    "description": "Awtomatikong gumagawa ng maraming kopya ng layer, na nakaayos sa isang linya.",
    "name": "Linear Repeat",
    "params": {
+    "alight": {
+     "label": "Ayos",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
     "copyDelay": {
      "label": "Antala kada kopya"
     },
@@ -4934,13 +5106,6 @@
       "Klasiko",
       "Karaniwan"
      ]
-    },
-    "alight": {
-     "label": "Ayos",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
     }
    }
   },
@@ -4957,6 +5122,13 @@
     "bias": {
      "label": "Bias"
     },
+    "copies": {
+     "label": "Mga kopya",
+     "options": [
+      "May pagitan",
+      "Bawat pixel"
+     ]
+    },
     "mode": {
      "label": "Blending",
      "options": [
@@ -4968,13 +5140,6 @@
     },
     "reach": {
      "label": "Haba"
-    },
-    "copies": {
-     "label": "Mga kopya",
-     "options": [
-      "May pagitan",
-      "Bawat pixel"
-     ]
     }
    }
   },
@@ -5024,17 +5189,17 @@
     "fade": {
      "label": "Fade"
     },
-    "reach": {
-     "label": "Haba"
-    },
-    "solidity": {
-     "label": "Solidity"
-    },
     "fill": {
      "label": "Fill"
     },
+    "reach": {
+     "label": "Haba"
+    },
     "samples": {
      "label": "Mga sample"
+    },
+    "solidity": {
+     "label": "Solidity"
     }
    }
   },
@@ -5042,17 +5207,14 @@
    "description": "Tinatanggal ang madidilim na bahagi ng layer (o ang maliliwanag).",
    "name": "Luma key",
    "params": {
+    "high": {
+     "label": "Mataas na hangganan"
+    },
     "invert": {
      "label": "Baliktarin"
     },
     "softness": {
      "label": "Lambot"
-    },
-    "threshold": {
-     "label": "Hangganan"
-    },
-    "high": {
-     "label": "Mataas na hangganan"
     },
     "style": {
      "label": "Estilo",
@@ -5060,6 +5222,9 @@
       "Klasiko",
       "Karaniwan"
      ]
+    },
+    "threshold": {
+     "label": "Hangganan"
     },
     "weighting": {
      "label": "Mode",
@@ -5078,6 +5243,13 @@
     "color": {
      "label": "Kulay"
     },
+    "compositing": {
+     "label": "Komposisyon",
+     "options": [
+      "Tatak",
+      "Tint"
+     ]
+    },
     "gamma": {
      "label": "Gamma"
     },
@@ -5089,13 +5261,6 @@
     },
     "low": {
      "label": "Black point"
-    },
-    "compositing": {
-     "label": "Komposisyon",
-     "options": [
-      "Tatak",
-      "Tint"
-     ]
     }
    }
   },
@@ -5143,15 +5308,15 @@
     "invert": {
      "label": "I-invert"
     },
-    "softness": {
-     "label": "Lambot"
-    },
     "method": {
      "label": "Paraan",
      "options": [
       "Hangganan",
       "Paliitin"
      ]
+    },
+    "softness": {
+     "label": "Lambot"
     }
    }
   },
@@ -5165,25 +5330,25 @@
     "angle": {
      "label": "Anggulo"
     },
-    "center": {
-     "label": "Gitna"
-    },
-    "style": {
-     "label": "Estilo",
-     "options": [
-      "Tupi",
-      "Baliktad"
-     ]
-    },
-    "offset": {
-     "label": "Offset"
-    },
     "blend": {
      "label": "Blend",
      "options": [
       "Normal",
       "Multiply",
       "Screen"
+     ]
+    },
+    "center": {
+     "label": "Gitna"
+    },
+    "offset": {
+     "label": "Offset"
+    },
+    "style": {
+     "label": "Estilo",
+     "options": [
+      "Tupi",
+      "Baliktad"
      ]
     }
    }
@@ -5198,6 +5363,9 @@
       "Cell",
       "Sulok"
      ]
+    },
+    "cellSize": {
+     "label": "Laki"
     },
     "count": {
      "label": "Bilang"
@@ -5298,12 +5466,69 @@
     }
    }
   },
+  "objecttrack": {
+   "aliases": [
+    "Galaw ng Bagay"
+   ],
+   "description": "Galaw ng bagay para sa mga video layer: gumagalaw at nag-zoom ang video para manatili sa iisang puwesto ng frame ang bagay na pinili mo. Gumagana ito sa mga tao, hayop, kotse, logo, at cartoon o anime na karakter. I-tap ang Pumili ng Bagay, saka mag-drag ng kahon sa paligid ng bagay sa preview. Isang beses lang sinusundan ang bagay sa buong clip at itinatabi ang resulta, kaya agad itong ginagamit ng preview at ng export. Itinatakda ng Zoom kung gaano kalaki ang bagay (100% ang laki nito noong pinili mo), ng Posisyon kung saan ito mananatili sa frame, at pinapatatag ng Pagpapakinis ang galaw.",
+   "name": "Pag-track ng Bagay",
+   "params": {
+    "position": {
+     "label": "Posisyon"
+    },
+    "smoothing": {
+     "label": "Pagpapakinis"
+    },
+    "zoom": {
+     "label": "Zoom"
+    }
+   }
+  },
   "octahedron": {
    "description": "Inilalagay ang layer sa walong mukha ng isang oktaedro.",
    "name": "Oktaedro",
    "params": {
+    "alElev": {
+     "label": "Elevation"
+    },
+    "alHeight": {
+     "label": "Taas"
+    },
+    "alLight": {
+     "label": "Direksyon"
+    },
+    "alZ": {
+     "label": "Posisyon Z"
+    },
+    "alight": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
+    "ambient": {
+     "label": "Ambient"
+    },
+    "glossiness": {
+     "label": "Kintab"
+    },
     "light": {
      "label": "Anggulo ng ilaw"
+    },
+    "lightColor": {
+     "label": "Kulay ng ilaw"
+    },
+    "lightHeight": {
+     "label": "Taas ng ilaw"
+    },
+    "lighting": {
+     "label": "Ilaw",
+     "options": [
+      "Klasiko",
+      "Malambot",
+      "Direkta"
+     ]
     },
     "perspective": {
      "label": "Perspektibo"
@@ -5332,25 +5557,21 @@
     "shine": {
      "label": "Kinang"
     },
-    "lighting": {
-     "label": "Ilaw",
+    "texAnchor": {
+     "label": "Anchor ng texture",
      "options": [
-      "Klasiko",
-      "Malambot",
-      "Direkta"
+      "Gitna",
+      "Sulok"
      ]
     },
-    "ambient": {
-     "label": "Ambient"
+    "texAngle": {
+     "label": "Anggulo ng texture"
     },
-    "lightHeight": {
-     "label": "Taas ng ilaw"
+    "texCrop": {
+     "label": "Crop ng texture"
     },
-    "lightColor": {
-     "label": "Kulay ng ilaw"
-    },
-    "glossiness": {
-     "label": "Kintab"
+    "texMirror": {
+     "label": "Mirror"
     },
     "texMode": {
      "label": "Texture",
@@ -5360,49 +5581,14 @@
       "I-stretch"
      ]
     },
+    "texOffset": {
+     "label": "Offset ng texture"
+    },
     "texRepeatX": {
      "label": "Ulitin X"
     },
     "texRepeatY": {
      "label": "Ulitin Y"
-    },
-    "texMirror": {
-     "label": "Mirror"
-    },
-    "texAngle": {
-     "label": "Anggulo ng texture"
-    },
-    "texOffset": {
-     "label": "Offset ng texture"
-    },
-    "texCrop": {
-     "label": "Crop ng texture"
-    },
-    "texAnchor": {
-     "label": "Anchor ng texture",
-     "options": [
-      "Gitna",
-      "Sulok"
-     ]
-    },
-    "alight": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
-    },
-    "alZ": {
-     "label": "Posisyon Z"
-    },
-    "alLight": {
-     "label": "Direksyon"
-    },
-    "alElev": {
-     "label": "Elevation"
-    },
-    "alHeight": {
-     "label": "Taas"
     }
    }
   },
@@ -5410,14 +5596,14 @@
    "description": "Inililipat ang larawan ng layer, pinaiikot ito sa mga gilid ng kahon ng layer.",
    "name": "Offset",
    "params": {
-    "seamFeather": {
-     "label": "Feather"
-    },
     "mask": {
      "label": "I-mask sa layer"
     },
     "offset": {
      "label": "Offset"
+    },
+    "seamFeather": {
+     "label": "Feather"
     },
     "style": {
      "label": "Estilo",
@@ -5511,11 +5697,11 @@
     "amount": {
      "label": "Dami"
     },
-    "blend": {
-     "label": "Blend"
-    },
     "bevel": {
      "label": "Bevel"
+    },
+    "blend": {
+     "label": "Blend"
     },
     "color": {
      "label": "Kulay"
@@ -5613,11 +5799,14 @@
    "description": "Gumuguhit ng buong balangkas sa labas ng hugis ng layer: itinatakda ng Kulay ang kulay nito at ng Lapad ang kapal nito sa pixel.",
    "name": "Balangkas",
    "params": {
+    "color": {
+     "label": "Kulay"
+    },
     "radius": {
      "label": "Lapad"
     },
-    "color": {
-     "label": "Kulay"
+    "rawRadius": {
+     "label": "Raw na Radius"
     },
     "style": {
      "label": "Estilo",
@@ -5645,33 +5834,16 @@
     "follow": {
      "label": "Sundan ang Hugis"
     },
+    "frontShadow": {
+     "label": "Anino sa Harap"
+    },
     "progress": {
      "label": "Progreso"
     },
     "radius": {
      "label": "Radius"
     },
-    "shadow": {
-     "label": "Anino"
-    },
-    "shine": {
-     "label": "Kintab"
-    },
-    "style": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
-    },
     "roll": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
-    },
-    "space": {
      "label": "Estilo",
      "options": [
       "Klasiko",
@@ -5681,8 +5853,25 @@
     "rollAlpha": {
      "label": "Alpha"
     },
-    "frontShadow": {
-     "label": "Anino sa Harap"
+    "shadow": {
+     "label": "Anino"
+    },
+    "shine": {
+     "label": "Kintab"
+    },
+    "space": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
+    "style": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
     }
    }
   },
@@ -6014,6 +6203,16 @@
     "blockSize": {
      "label": "Laki"
     },
+    "centerCell": {
+     "label": "Center Cell"
+    },
+    "edgeStyle": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
     "edges": {
      "label": "Mga gilid",
      "options": [
@@ -6024,17 +6223,14 @@
     "offset": {
      "label": "Offset"
     },
+    "saturation": {
+     "label": "Saturation"
+    },
     "screenSpace": {
      "label": "Screen Space"
     },
     "stretch": {
      "label": "Stretch"
-    },
-    "threshold": {
-     "label": "Hangganan"
-    },
-    "vignette": {
-     "label": "Vignette"
     },
     "style": {
      "label": "Estilo",
@@ -6043,18 +6239,11 @@
       "Karaniwan"
      ]
     },
-    "edgeStyle": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
+    "threshold": {
+     "label": "Hangganan"
     },
-    "saturation": {
-     "label": "Saturation"
-    },
-    "centerCell": {
-     "label": "Center Cell"
+    "vignette": {
+     "label": "Vignette"
     }
    }
   },
@@ -6150,6 +6339,9 @@
     "amount": {
      "label": "Interpolation"
     },
+    "angle": {
+     "label": "Angulo"
+    },
     "direction": {
      "label": "Uri",
      "options": [
@@ -6164,8 +6356,17 @@
       "Ibaba sa gitna"
      ]
     },
+    "mirror": {
+     "label": "Mirror"
+    },
     "radius": {
      "label": "Radius"
+    },
+    "repeat": {
+     "label": "Ulitin"
+    },
+    "scale": {
+     "label": "Iskala"
     },
     "style": {
      "label": "Estilo",
@@ -6173,18 +6374,6 @@
       "Klasiko",
       "Karaniwan"
      ]
-    },
-    "angle": {
-     "label": "Angulo"
-    },
-    "scale": {
-     "label": "Iskala"
-    },
-    "repeat": {
-     "label": "Ulitin"
-    },
-    "mirror": {
-     "label": "Mirror"
     }
    }
   },
@@ -6195,28 +6384,8 @@
     "angle": {
      "label": "Anggulo"
     },
-    "phi": {
-     "label": "φ",
-     "options": [
-      "Lum",
-      "R",
-      "G",
-      "B",
-      "Alpha"
-     ]
-    },
     "center": {
      "label": "Sentro"
-    },
-    "rho": {
-     "label": "ρ",
-     "options": [
-      "Lum",
-      "R",
-      "G",
-      "B",
-      "Alpha"
-     ]
     },
     "edges": {
      "label": "Mga gilid",
@@ -6233,8 +6402,28 @@
     "invert": {
      "label": "I-invert"
     },
+    "phi": {
+     "label": "φ",
+     "options": [
+      "Lum",
+      "R",
+      "G",
+      "B",
+      "Alpha"
+     ]
+    },
     "reach": {
      "label": "Paloob/palabas"
+    },
+    "rho": {
+     "label": "ρ",
+     "options": [
+      "Lum",
+      "R",
+      "G",
+      "B",
+      "Alpha"
+     ]
     }
    }
   },
@@ -6295,19 +6484,19 @@
     "shrink": {
      "label": "Paliitin"
     },
-    "wave": {
-     "label": "Alon",
-     "options": [
-      "Sine",
-      "Tatsulok"
-     ]
-    },
     "style": {
      "label": "Estilo",
      "options": [
       "Klasiko",
       "Karaniwan",
       "Karaniwan"
+     ]
+    },
+    "wave": {
+     "label": "Alon",
+     "options": [
+      "Sine",
+      "Tatsulok"
      ]
     }
    }
@@ -6360,14 +6549,50 @@
    "description": "Inilalagay ang layer sa mga gilid ng isang square pyramid.",
    "name": "Pyramid",
    "params": {
+    "alElev": {
+     "label": "Elevation"
+    },
+    "alLight": {
+     "label": "Direksyon"
+    },
+    "alZ": {
+     "label": "Posisyon Z"
+    },
+    "alight": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
+    "ambient": {
+     "label": "Ambient"
+    },
     "base": {
      "label": "Base"
+    },
+    "glossiness": {
+     "label": "Kintab"
     },
     "height": {
      "label": "Taas"
     },
     "light": {
      "label": "Anggulo ng ilaw"
+    },
+    "lightColor": {
+     "label": "Kulay ng ilaw"
+    },
+    "lightHeight": {
+     "label": "Taas ng ilaw"
+    },
+    "lighting": {
+     "label": "Ilaw",
+     "options": [
+      "Klasiko",
+      "Malambot",
+      "Direkta"
+     ]
     },
     "perspective": {
      "label": "Perspective"
@@ -6393,25 +6618,21 @@
     "shine": {
      "label": "Kinang"
     },
-    "lighting": {
-     "label": "Ilaw",
+    "texAnchor": {
+     "label": "Anchor ng texture",
      "options": [
-      "Klasiko",
-      "Malambot",
-      "Direkta"
+      "Gitna",
+      "Sulok"
      ]
     },
-    "ambient": {
-     "label": "Ambient"
+    "texAngle": {
+     "label": "Anggulo ng texture"
     },
-    "lightHeight": {
-     "label": "Taas ng ilaw"
+    "texCrop": {
+     "label": "Crop ng texture"
     },
-    "lightColor": {
-     "label": "Kulay ng ilaw"
-    },
-    "glossiness": {
-     "label": "Kintab"
+    "texMirror": {
+     "label": "Mirror"
     },
     "texMode": {
      "label": "Texture",
@@ -6421,46 +6642,14 @@
       "I-stretch"
      ]
     },
+    "texOffset": {
+     "label": "Offset ng texture"
+    },
     "texRepeatX": {
      "label": "Ulitin X"
     },
     "texRepeatY": {
      "label": "Ulitin Y"
-    },
-    "texMirror": {
-     "label": "Mirror"
-    },
-    "texAngle": {
-     "label": "Anggulo ng texture"
-    },
-    "texOffset": {
-     "label": "Offset ng texture"
-    },
-    "texCrop": {
-     "label": "Crop ng texture"
-    },
-    "texAnchor": {
-     "label": "Anchor ng texture",
-     "options": [
-      "Gitna",
-      "Sulok"
-     ]
-    },
-    "alight": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
-    },
-    "alZ": {
-     "label": "Posisyon Z"
-    },
-    "alLight": {
-     "label": "Direksyon"
-    },
-    "alElev": {
-     "label": "Elevation"
     }
    }
   },
@@ -6474,15 +6663,15 @@
     "center": {
      "label": "Gitna"
     },
-    "zoom": {
-     "label": "Lakas"
-    },
     "style": {
      "label": "Estilo",
      "options": [
       "Klasiko",
       "Karaniwan"
      ]
+    },
+    "zoom": {
+     "label": "Lakas"
     }
    }
   },
@@ -6490,6 +6679,13 @@
    "description": "Nagpipinta ng solidong sinag ng araw mula sa isang punto papunta sa mga opaque na bahagi ng layer.",
    "name": "Radial Rays",
    "params": {
+    "alight": {
+     "label": "Ayos",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
     "alpha": {
      "label": "Alpha"
     },
@@ -6507,13 +6703,6 @@
     },
     "width": {
      "label": "Lapad"
-    },
-    "alight": {
-     "label": "Ayos",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
     }
    }
   },
@@ -6521,6 +6710,13 @@
    "description": "Awtomatikong gumagawa ng maraming kopya ng layer, na nakaayos sa pabilog na pattern.",
    "name": "Radial Repeat",
    "params": {
+    "alight": {
+     "label": "Ayos",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
     "angle": {
      "label": "Anggulo"
     },
@@ -6602,13 +6798,6 @@
     },
     "sweep": {
      "label": "Sweep"
-    },
-    "alight": {
-     "label": "Ayos",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
     }
    }
   },
@@ -6625,14 +6814,14 @@
     "fade": {
      "label": "Fade"
     },
+    "fill": {
+     "label": "Fill"
+    },
     "light": {
      "label": "Liwanag"
     },
     "reach": {
      "label": "Laki"
-    },
-    "fill": {
-     "label": "Fill"
     },
     "style": {
      "label": "Estilo",
@@ -6670,15 +6859,15 @@
     "start": {
      "label": "Panimulang Anggulo"
     },
+    "symmetricFeather": {
+     "label": "Symmetric na Feather"
+    },
     "wedges": {
      "label": "Mga hiwa",
      "options": [
       "Buo",
       "Eksakto"
      ]
-    },
-    "symmetricFeather": {
-     "label": "Symmetric na Feather"
     }
    }
   },
@@ -6738,14 +6927,43 @@
    "description": "Itinutulak palabas ang larawan ng layer para maging solid na block; kinukuha ng mga gilid ang kulay sa loob.",
    "name": "Raster Extrude",
    "params": {
+    "alElev": {
+     "label": "Elevation"
+    },
+    "alLight": {
+     "label": "Direksyon"
+    },
+    "alZ": {
+     "label": "Posisyon Z"
+    },
+    "ambient": {
+     "label": "Ambient"
+    },
     "depth": {
      "label": "Lalim"
+    },
+    "glossiness": {
+     "label": "Kintab"
     },
     "interior": {
      "label": "Kulay ng Interior"
     },
     "light": {
      "label": "Anggulo ng ilaw"
+    },
+    "lightColor": {
+     "label": "Kulay ng ilaw"
+    },
+    "lightHeight": {
+     "label": "Taas ng ilaw"
+    },
+    "lighting": {
+     "label": "Ilaw",
+     "options": [
+      "Klasiko",
+      "Malambot",
+      "Direkta"
+     ]
     },
     "perspective": {
      "label": "Perspective"
@@ -6771,38 +6989,12 @@
     "shine": {
      "label": "Kinang"
     },
-    "lighting": {
-     "label": "Ilaw",
-     "options": [
-      "Klasiko",
-      "Malambot",
-      "Direkta"
-     ]
-    },
-    "ambient": {
-     "label": "Ambient"
-    },
-    "lightHeight": {
-     "label": "Taas ng ilaw"
-    },
-    "lightColor": {
-     "label": "Kulay ng ilaw"
-    },
-    "glossiness": {
-     "label": "Kintab"
-    },
     "style": {
      "label": "Estilo",
      "options": [
       "Klasiko",
       "Karaniwan"
      ]
-    },
-    "alLight": {
-     "label": "Direksyon"
-    },
-    "alElev": {
-     "label": "Elevation"
     }
    },
    "shortcuts": {
@@ -6866,6 +7058,13 @@
     "intensity": {
      "label": "Tindi"
     },
+    "look": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
     "reach": {
      "label": "Haba"
     },
@@ -6881,13 +7080,6 @@
     },
     "thresholdAdd": {
      "label": "Dagdag na threshold"
-    },
-    "look": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
     }
    }
   },
@@ -6935,15 +7127,15 @@
     "scale": {
      "label": "Scale"
     },
-    "time": {
-     "label": "Oras"
-    },
     "style": {
      "label": "Estilo",
      "options": [
       "Klasiko",
       "Karaniwan"
      ]
+    },
+    "time": {
+     "label": "Oras"
     }
    }
   },
@@ -7042,11 +7234,18 @@
     "choke": {
      "label": "Choke"
     },
-    "softness": {
-     "label": "Feather"
-    },
     "lockLuminance": {
      "label": "I-lock ang luminance"
+    },
+    "match": {
+     "label": "Pagtutugma",
+     "options": [
+      "RGB",
+      "Chroma"
+     ]
+    },
+    "softness": {
+     "label": "Feather"
     },
     "source": {
      "label": "Kulay na papalitan"
@@ -7056,13 +7255,6 @@
     },
     "tolerance": {
      "label": "Threshold"
-    },
-    "match": {
-     "label": "Pagtutugma",
-     "options": [
-      "RGB",
-      "Chroma"
-     ]
     }
    }
   },
@@ -7153,20 +7345,14 @@
    "description": "Gumuguhit ng pasukot-sukot na ribbon na nagbabago ang lapad sa mga opaque na bahagi ng layer; i-animate ang Phase para dumaloy ito, o i-punch out ito mula sa layer.",
    "name": "Ribbon",
    "params": {
-    "tilt": {
-     "label": "Anggulo"
+    "amplitude": {
+     "label": "Magnitude"
     },
     "color": {
      "label": "Kulay"
     },
-    "waves": {
-     "label": "Frequency"
-    },
-    "amplitude": {
-     "label": "Magnitude"
-    },
-    "shift": {
-     "label": "Offset"
+    "legacy": {
+     "label": "Mga Lumang Coordinate"
     },
     "phase": {
      "label": "Phase"
@@ -7174,8 +7360,14 @@
     "punch": {
      "label": "Punch Out"
     },
+    "shift": {
+     "label": "Offset"
+    },
     "soften": {
      "label": "Smoothing"
+    },
+    "tilt": {
+     "label": "Anggulo"
     },
     "tint": {
      "label": "Tint"
@@ -7183,7 +7375,91 @@
     "tintAmount": {
      "label": "Kulay ng tint"
     },
+    "waves": {
+     "label": "Frequency"
+    },
     "width": {
+     "label": "Lapad"
+    }
+   }
+  },
+  "ring": {
+   "description": "Ibinabalot ang layer sa isang singsing na may patag na mga gilid, parang maikling tubo, na may liwanag at lalim.",
+   "name": "Singsing",
+   "params": {
+    "alZ": {
+     "label": "Posisyon Z"
+    },
+    "ambient": {
+     "label": "Ambient"
+    },
+    "height": {
+     "label": "Haba"
+    },
+    "intensity": {
+     "label": "Lakas ng ilaw"
+    },
+    "lightColor": {
+     "label": "Kulay"
+    },
+    "lightDepth": {
+     "label": "Elevation"
+    },
+    "lightDir": {
+     "label": "Direksyon"
+    },
+    "orientA": {
+     "label": "Orientation α"
+    },
+    "orientB": {
+     "label": "Orientation β"
+    },
+    "orientG": {
+     "label": "Orientation γ"
+    },
+    "position": {
+     "label": "Posisyon"
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "rotX": {
+     "label": "Rotasyon X"
+    },
+    "rotY": {
+     "label": "Rotasyon Y"
+    },
+    "rotZ": {
+     "label": "Rotasyon Z"
+    },
+    "scale": {
+     "label": "Iskala"
+    },
+    "shine": {
+     "label": "Kinang"
+    },
+    "smoothing": {
+     "label": "Pagpapakinis"
+    },
+    "spec": {
+     "label": "Specularity"
+    },
+    "texAngle": {
+     "label": "Anggulo ng texture"
+    },
+    "texCrop": {
+     "label": "Crop"
+    },
+    "texMirror": {
+     "label": "Mirror"
+    },
+    "texRepeatX": {
+     "label": "Ulitin X"
+    },
+    "texRepeatY": {
+     "label": "Ulitin Y"
+    },
+    "thickness": {
      "label": "Lapad"
     }
    }
@@ -7213,20 +7489,23 @@
     "blur": {
      "label": "Border"
     },
+    "detail": {
+     "label": "Detalye"
+    },
     "evolution": {
      "label": "Evolution"
+    },
+    "inside": {
+     "label": "Panatilihin ang loob"
     },
     "octaves": {
      "label": "Mga octave"
     },
-    "strength": {
-     "label": "Lakas"
-    },
-    "detail": {
-     "label": "Detalye"
-    },
     "seed": {
      "label": "Seed"
+    },
+    "strength": {
+     "label": "Lakas"
     }
    }
   },
@@ -7524,11 +7803,11 @@
    "description": "Naglalapat ng unsharp mask gamit ang 3x3 neighborhood para pagbutihin ang maliliit na detalye.",
    "name": "Pagpapatalas",
    "params": {
-    "sharpness": {
-     "label": "Lakas"
-    },
     "radius": {
      "label": "Radius"
+    },
+    "sharpness": {
+     "label": "Lakas"
     },
     "style": {
      "label": "Estilo",
@@ -7689,9 +7968,6 @@
     "blend": {
      "label": "Blend"
     },
-    "diffusion": {
-     "label": "Diffusion"
-    },
     "brightness": {
      "label": "Liwanag"
     },
@@ -7700,6 +7976,19 @@
     },
     "contrast": {
      "label": "Kontrast"
+    },
+    "diffusion": {
+     "label": "Diffusion"
+    },
+    "falloff": {
+     "label": "Falloff",
+     "options": [
+      "Pantay",
+      "Layer"
+     ]
+    },
+    "highlightRolloff": {
+     "label": "Highlight Rolloff"
     },
     "highlights": {
      "label": "Mga highlight"
@@ -7710,22 +7999,12 @@
     "outside": {
      "label": "Glow sa labas"
     },
-    "falloff": {
-     "label": "Falloff",
-     "options": [
-      "Pantay",
-      "Layer"
-     ]
-    },
     "style": {
      "label": "Estilo",
      "options": [
       "Klasiko",
       "Karaniwan"
      ]
-    },
-    "highlightRolloff": {
-     "label": "Highlight Rolloff"
     }
    }
   },
@@ -7816,11 +8095,47 @@
    "description": "Binabalot ang layer sa isang sphere gamit ang front projection o equirectangular texture.",
    "name": "Spherize",
    "params": {
+    "alElev": {
+     "label": "Elevation"
+    },
+    "alLight": {
+     "label": "Direksyon"
+    },
+    "alZ": {
+     "label": "Posisyon Z"
+    },
+    "alight": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
+    "ambient": {
+     "label": "Ambient"
+    },
     "coverage": {
      "label": "Saklaw"
     },
+    "glossiness": {
+     "label": "Kintab"
+    },
     "light": {
      "label": "Anggulo ng ilaw"
+    },
+    "lightColor": {
+     "label": "Kulay ng ilaw"
+    },
+    "lightHeight": {
+     "label": "Taas ng ilaw"
+    },
+    "lighting": {
+     "label": "Ilaw",
+     "options": [
+      "Klasiko",
+      "Malambot",
+      "Direkta"
+     ]
     },
     "perspective": {
      "label": "Perspektibo"
@@ -7856,25 +8171,21 @@
     "shine": {
      "label": "Kinang"
     },
-    "lighting": {
-     "label": "Ilaw",
+    "texAnchor": {
+     "label": "Anchor ng texture",
      "options": [
-      "Klasiko",
-      "Malambot",
-      "Direkta"
+      "Gitna",
+      "Sulok"
      ]
     },
-    "ambient": {
-     "label": "Ambient"
+    "texAngle": {
+     "label": "Anggulo ng texture"
     },
-    "lightHeight": {
-     "label": "Taas ng ilaw"
+    "texCrop": {
+     "label": "Crop ng texture"
     },
-    "lightColor": {
-     "label": "Kulay ng ilaw"
-    },
-    "glossiness": {
-     "label": "Kintab"
+    "texMirror": {
+     "label": "Mirror"
     },
     "texMode": {
      "label": "Texture",
@@ -7884,46 +8195,14 @@
       "I-stretch"
      ]
     },
+    "texOffset": {
+     "label": "Offset ng texture"
+    },
     "texRepeatX": {
      "label": "Ulitin X"
     },
     "texRepeatY": {
      "label": "Ulitin Y"
-    },
-    "texMirror": {
-     "label": "Mirror"
-    },
-    "texAngle": {
-     "label": "Anggulo ng texture"
-    },
-    "texOffset": {
-     "label": "Offset ng texture"
-    },
-    "texCrop": {
-     "label": "Crop ng texture"
-    },
-    "texAnchor": {
-     "label": "Anchor ng texture",
-     "options": [
-      "Gitna",
-      "Sulok"
-     ]
-    },
-    "alight": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
-    },
-    "alZ": {
-     "label": "Posisyon Z"
-    },
-    "alLight": {
-     "label": "Direksyon"
-    },
-    "alElev": {
-     "label": "Elevation"
     }
    }
   },
@@ -7970,15 +8249,15 @@
     "center": {
      "label": "Gitna"
     },
-    "sweep": {
-     "label": "Anggulo"
-    },
     "style": {
      "label": "Estilo",
      "options": [
       "Klasiko",
       "Karaniwan"
      ]
+    },
+    "sweep": {
+     "label": "Anggulo"
     }
    }
   },
@@ -8083,18 +8362,18 @@
     "feather": {
      "label": "Feather"
     },
-    "sat": {
-     "label": "Saturation"
-    },
-    "threshold": {
-     "label": "Threshold"
-    },
     "grey": {
      "label": "Gray",
      "options": [
       "HD",
       "SD"
      ]
+    },
+    "sat": {
+     "label": "Saturation"
+    },
+    "threshold": {
+     "label": "Threshold"
     }
    }
   },
@@ -8111,6 +8390,21 @@
       "Pisil/Lobo",
       "Legacy",
       "Hourglass"
+     ]
+    }
+   }
+  },
+  "stabilizer": {
+   "description": "Pinapatatag ang nanginginig na video layer. Piliin ang Mababa, Katamtaman o Mataas at isang beses susukatin ang galaw ng camera ng clip at itatabi kasama ng project; saka ililipat at iikutin ang larawan laban sa pagyanig, na may sapat na zoom lang para itago ang mga gilid. Mas matatag ang larawan sa mas mataas na antas.",
+   "name": "Stabilizer",
+   "params": {
+    "stabilization": {
+     "label": "Stabilization",
+     "options": [
+      "Naka-off",
+      "Mababa",
+      "Katamtaman",
+      "Mataas"
      ]
     }
    }
@@ -8145,6 +8439,13 @@
     "color": {
      "label": "Kulay"
     },
+    "edgeStyle": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
     "points": {
      "label": "Puntos"
     },
@@ -8156,13 +8457,6 @@
     },
     "shine": {
      "label": "Kislap"
-    },
-    "edgeStyle": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
     }
    }
   },
@@ -8188,6 +8482,71 @@
    "description": "Inilalagay ang layer sa isang bituin na ang mga dulo ay umaangat sa isang gulugod sa harap at likod, na may liwanag at lalim.",
    "name": "Bituing Polyhedron",
    "params": {
+    "alAmbient": {
+     "label": "Ambient"
+    },
+    "alColor": {
+     "label": "Kulay"
+    },
+    "alCrop": {
+     "label": "Crop"
+    },
+    "alMirror": {
+     "label": "Mirror"
+    },
+    "alPos": {
+     "label": "Posisyon"
+    },
+    "alRepeatX": {
+     "label": "Ulitin X"
+    },
+    "alRepeatY": {
+     "label": "Ulitin Y"
+    },
+    "alScale": {
+     "label": "Iskala"
+    },
+    "alShine": {
+     "label": "Kinang"
+    },
+    "alTexAngle": {
+     "label": "Anggulo ng texture"
+    },
+    "alZ": {
+     "label": "Posisyon Z"
+    },
+    "ambient": {
+     "label": "Ambient"
+    },
+    "glossiness": {
+     "label": "Kintab"
+    },
+    "intensity": {
+     "label": "Lakas ng ilaw"
+    },
+    "light": {
+     "label": "Anggulo ng ilaw"
+    },
+    "lightColor": {
+     "label": "Kulay ng ilaw"
+    },
+    "lightDepth": {
+     "label": "Elevation"
+    },
+    "lightDir": {
+     "label": "Direksyon"
+    },
+    "lightHeight": {
+     "label": "Taas ng ilaw"
+    },
+    "lighting": {
+     "label": "Ilaw",
+     "options": [
+      "Klasiko",
+      "Malambot",
+      "Direkta"
+     ]
+    },
     "orientA": {
      "label": "Orientation α"
     },
@@ -8196,6 +8555,21 @@
     },
     "orientG": {
      "label": "Orientation γ"
+    },
+    "perspective": {
+     "label": "Perspective"
+    },
+    "pointLength": {
+     "label": "Haba ng Dulo"
+    },
+    "points": {
+     "label": "Puntos"
+    },
+    "position": {
+     "label": "Posisyon"
+    },
+    "radius": {
+     "label": "Radius"
     },
     "rotX": {
      "label": "Rotation X"
@@ -8206,106 +8580,49 @@
     "rotZ": {
      "label": "Rotation Z"
     },
-    "starSize": {
-     "label": "Laki"
-    },
-    "starDepth": {
-     "label": "Lalim"
-    },
-    "pointLength": {
-     "label": "Haba ng Dulo"
-    },
-    "smoothing": {
-     "label": "Pagpapakinis"
-    },
-    "points": {
-     "label": "Puntos"
-    },
-    "alPos": {
-     "label": "Posisyon"
-    },
-    "alZ": {
-     "label": "Posisyon Z"
-    },
-    "alScale": {
-     "label": "Iskala"
-    },
-    "intensity": {
-     "label": "Lakas ng ilaw"
-    },
-    "alShine": {
-     "label": "Kinang"
-    },
-    "spec": {
-     "label": "Specularity"
-    },
-    "alAmbient": {
-     "label": "Ambient"
-    },
-    "alColor": {
-     "label": "Kulay"
-    },
-    "lightDir": {
-     "label": "Direksyon"
-    },
-    "lightDepth": {
-     "label": "Elevation"
-    },
-    "alMirror": {
-     "label": "Mirror"
-    },
-    "alRepeatX": {
-     "label": "Ulitin X"
-    },
-    "alRepeatY": {
-     "label": "Ulitin Y"
-    },
-    "alTexAngle": {
-     "label": "Anggulo ng texture"
-    },
-    "alCrop": {
-     "label": "Crop"
-    },
-    "radius": {
-     "label": "Radius"
-    },
-    "position": {
-     "label": "Posisyon"
-    },
     "scale": {
      "label": "Scale"
-    },
-    "perspective": {
-     "label": "Perspective"
     },
     "shading": {
      "label": "Shading"
     },
-    "light": {
-     "label": "Anggulo ng ilaw"
-    },
     "shine": {
      "label": "Kinang"
     },
-    "lighting": {
-     "label": "Ilaw",
+    "smoothing": {
+     "label": "Pagpapakinis"
+    },
+    "spec": {
+     "label": "Specularity"
+    },
+    "starDepth": {
+     "label": "Lalim"
+    },
+    "starSize": {
+     "label": "Laki"
+    },
+    "style": {
+     "label": "Estilo",
      "options": [
       "Klasiko",
-      "Malambot",
-      "Direkta"
+      "Karaniwan"
      ]
     },
-    "ambient": {
-     "label": "Ambient"
+    "texAnchor": {
+     "label": "Anchor ng texture",
+     "options": [
+      "Gitna",
+      "Sulok"
+     ]
     },
-    "lightHeight": {
-     "label": "Taas ng ilaw"
+    "texAngle": {
+     "label": "Anggulo ng texture"
     },
-    "lightColor": {
-     "label": "Kulay ng ilaw"
+    "texCrop": {
+     "label": "Crop ng texture"
     },
-    "glossiness": {
-     "label": "Kintab"
+    "texMirror": {
+     "label": "Mirror"
     },
     "texMode": {
      "label": "Texture",
@@ -8315,37 +8632,14 @@
       "I-stretch"
      ]
     },
+    "texOffset": {
+     "label": "Offset ng texture"
+    },
     "texRepeatX": {
      "label": "Ulitin X"
     },
     "texRepeatY": {
      "label": "Ulitin Y"
-    },
-    "texMirror": {
-     "label": "Mirror"
-    },
-    "texAngle": {
-     "label": "Anggulo ng texture"
-    },
-    "texOffset": {
-     "label": "Offset ng texture"
-    },
-    "texCrop": {
-     "label": "Crop ng texture"
-    },
-    "texAnchor": {
-     "label": "Anchor ng texture",
-     "options": [
-      "Gitna",
-      "Sulok"
-     ]
-    },
-    "style": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
     }
    }
   },
@@ -8353,14 +8647,50 @@
    "description": "Hinihiwa ang layer sa hugis bituin at binibigyan ito ng lalim.",
    "name": "Bituing Prism",
    "params": {
+    "alElev": {
+     "label": "Elevation"
+    },
+    "alLight": {
+     "label": "Direksyon"
+    },
+    "alZ": {
+     "label": "Posisyon Z"
+    },
+    "alight": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
+    "ambient": {
+     "label": "Ambient"
+    },
     "depth": {
      "label": "Lalim"
+    },
+    "glossiness": {
+     "label": "Kintab"
     },
     "inner": {
      "label": "Panloob na radius"
     },
     "light": {
      "label": "Anggulo ng ilaw"
+    },
+    "lightColor": {
+     "label": "Kulay ng ilaw"
+    },
+    "lightHeight": {
+     "label": "Taas ng ilaw"
+    },
+    "lighting": {
+     "label": "Ilaw",
+     "options": [
+      "Klasiko",
+      "Malambot",
+      "Direkta"
+     ]
     },
     "perspective": {
      "label": "Perspective"
@@ -8402,25 +8732,28 @@
       "Matulis"
      ]
     },
-    "lighting": {
-     "label": "Ilaw",
+    "style": {
+     "label": "Estilo",
      "options": [
       "Klasiko",
-      "Malambot",
-      "Direkta"
+      "Karaniwan"
      ]
     },
-    "ambient": {
-     "label": "Ambient"
+    "texAnchor": {
+     "label": "Anchor ng texture",
+     "options": [
+      "Gitna",
+      "Sulok"
+     ]
     },
-    "lightHeight": {
-     "label": "Taas ng ilaw"
+    "texAngle": {
+     "label": "Anggulo ng texture"
     },
-    "lightColor": {
-     "label": "Kulay ng ilaw"
+    "texCrop": {
+     "label": "Crop ng texture"
     },
-    "glossiness": {
-     "label": "Kintab"
+    "texMirror": {
+     "label": "Mirror"
     },
     "texMode": {
      "label": "Texture",
@@ -8430,53 +8763,14 @@
       "I-stretch"
      ]
     },
+    "texOffset": {
+     "label": "Offset ng texture"
+    },
     "texRepeatX": {
      "label": "Ulitin X"
     },
     "texRepeatY": {
      "label": "Ulitin Y"
-    },
-    "texMirror": {
-     "label": "Mirror"
-    },
-    "texAngle": {
-     "label": "Anggulo ng texture"
-    },
-    "texOffset": {
-     "label": "Offset ng texture"
-    },
-    "texCrop": {
-     "label": "Crop ng texture"
-    },
-    "texAnchor": {
-     "label": "Anchor ng texture",
-     "options": [
-      "Gitna",
-      "Sulok"
-     ]
-    },
-    "style": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
-    },
-    "alight": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
-    },
-    "alZ": {
-     "label": "Posisyon Z"
-    },
-    "alLight": {
-     "label": "Direksyon"
-    },
-    "alElev": {
-     "label": "Elevation"
     }
    }
   },
@@ -8520,17 +8814,17 @@
     "cutAngle": {
      "label": "Anggulo"
     },
-    "shift": {
-     "label": "Offset"
-    },
     "relative": {
      "label": "Sukatin sa Laki ng Layer"
     },
-    "spread": {
-     "label": "Spread"
+    "shift": {
+     "label": "Offset"
     },
     "span": {
      "label": "Stretch"
+    },
+    "spread": {
+     "label": "Spread"
     },
     "style": {
      "label": "Estilo",
@@ -8647,18 +8941,18 @@
     "phase": {
      "label": "Phase"
     },
-    "wave": {
-     "label": "Alon",
-     "options": [
-      "Sine",
-      "Tatsulok"
-     ]
-    },
     "style": {
      "label": "Estilo",
      "options": [
       "Klasiko",
       "Karaniwan"
+     ]
+    },
+    "wave": {
+     "label": "Alon",
+     "options": [
+      "Sine",
+      "Tatsulok"
      ]
     }
    }
@@ -8824,19 +9118,19 @@
     "start": {
      "label": "Simula"
     },
+    "style": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
     "unit": {
      "label": "Batay sa",
      "options": [
       "Titik",
       "Salita",
       "Linya"
-     ]
-    },
-    "style": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
      ]
     }
    },
@@ -8986,11 +9280,25 @@
    "description": "Ginagalaw, pinalalaki, pinapaikot, pinapakupas at kinukulayan ang mga letra, salita o linya sa loob ng isang range. Itinatakda ng Anchor kung bawat component o ang gitna ng layer ang gagamitin sa scaling at rotation. Ilipat ang range gamit ang Phase para gumalaw ang pagbabago sa buong teksto.",
    "name": "Transform ng Teksto",
    "params": {
+    "alpha": {
+     "label": "Opacity"
+    },
     "anchorTo": {
      "label": "Anchor",
      "options": [
       "Layer",
       "Component"
+     ]
+    },
+    "curve": {
+     "label": "Hugis",
+     "options": [
+      "Parisukat",
+      "Makinis",
+      "Tatsulok",
+      "Pataas",
+      "Pababa",
+      "Bilog"
      ]
     },
     "easeIn": {
@@ -9004,9 +9312,6 @@
     },
     "offset": {
      "label": "Phase"
-    },
-    "alpha": {
-     "label": "Opacity"
     },
     "overlap": {
      "label": "Overlap"
@@ -9026,17 +9331,6 @@
     "seed": {
      "label": "Seed"
     },
-    "curve": {
-     "label": "Hugis",
-     "options": [
-      "Parisukat",
-      "Makinis",
-      "Tatsulok",
-      "Pataas",
-      "Pababa",
-      "Bilog"
-     ]
-    },
     "smoothness": {
      "label": "Pagkakinis"
     },
@@ -9045,6 +9339,13 @@
     },
     "stretch": {
      "label": "Stretch"
+    },
+    "style": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
     },
     "tint": {
      "label": "Tint"
@@ -9062,13 +9363,6 @@
      "label": "Saklaw",
      "options": [
       "Luma",
-      "Karaniwan"
-     ]
-    },
-    "style": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
       "Karaniwan"
      ]
     }
@@ -9099,14 +9393,14 @@
       "Color burn"
      ]
     },
+    "feather": {
+     "label": "Feather"
+    },
     "invert": {
      "label": "Baliktarin"
     },
     "level": {
      "label": "Threshold"
-    },
-    "feather": {
-     "label": "Feather"
     }
    }
   },
@@ -9134,6 +9428,13 @@
     },
     "count": {
      "label": "Bilang"
+    },
+    "edgeStyle": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
     },
     "edges": {
      "label": "Mga gilid",
@@ -9166,13 +9467,6 @@
       "Klasiko",
       "Karaniwan"
      ]
-    },
-    "edgeStyle": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
     }
    }
   },
@@ -9189,6 +9483,9 @@
     "offset": {
      "label": "Offset"
     },
+    "sampleInset": {
+     "label": "Sampling Inset"
+    },
     "sizing": {
      "label": "Sizing",
      "options": [
@@ -9202,9 +9499,6 @@
     },
     "zoom": {
      "label": "Crop"
-    },
-    "sampleInset": {
-     "label": "Sampling Inset"
     }
    }
   },
@@ -9217,6 +9511,13 @@
     },
     "count": {
      "label": "Bilang"
+    },
+    "edgeStyle": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
     },
     "edges": {
      "label": "Mga gilid",
@@ -9241,13 +9542,6 @@
      "label": "Stretch"
     },
     "style": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
-    },
-    "edgeStyle": {
      "label": "Estilo",
      "options": [
       "Klasiko",
@@ -9325,8 +9619,44 @@
    "description": "Binabalot ang layer sa paligid ng isang singsing.",
    "name": "Torus",
    "params": {
+    "alElev": {
+     "label": "Elevation"
+    },
+    "alLight": {
+     "label": "Direksyon"
+    },
+    "alZ": {
+     "label": "Posisyon Z"
+    },
+    "alight": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
+    "ambient": {
+     "label": "Ambient"
+    },
+    "glossiness": {
+     "label": "Kintab"
+    },
     "light": {
      "label": "Anggulo ng ilaw"
+    },
+    "lightColor": {
+     "label": "Kulay ng ilaw"
+    },
+    "lightHeight": {
+     "label": "Taas ng ilaw"
+    },
+    "lighting": {
+     "label": "Ilaw",
+     "options": [
+      "Klasiko",
+      "Malambot",
+      "Direkta"
+     ]
     },
     "perspective": {
      "label": "Perspektibo"
@@ -9355,28 +9685,21 @@
     "shine": {
      "label": "Kinang"
     },
-    "thickness": {
-     "label": "Kapal"
-    },
-    "lighting": {
-     "label": "Ilaw",
+    "texAnchor": {
+     "label": "Anchor ng texture",
      "options": [
-      "Klasiko",
-      "Malambot",
-      "Direkta"
+      "Gitna",
+      "Sulok"
      ]
     },
-    "ambient": {
-     "label": "Ambient"
+    "texAngle": {
+     "label": "Anggulo ng texture"
     },
-    "lightHeight": {
-     "label": "Taas ng ilaw"
+    "texCrop": {
+     "label": "Crop ng texture"
     },
-    "lightColor": {
-     "label": "Kulay ng ilaw"
-    },
-    "glossiness": {
-     "label": "Kintab"
+    "texMirror": {
+     "label": "Mirror"
     },
     "texMode": {
      "label": "Texture",
@@ -9386,46 +9709,17 @@
       "I-stretch"
      ]
     },
+    "texOffset": {
+     "label": "Offset ng texture"
+    },
     "texRepeatX": {
      "label": "Ulitin X"
     },
     "texRepeatY": {
      "label": "Ulitin Y"
     },
-    "texMirror": {
-     "label": "Mirror"
-    },
-    "texAngle": {
-     "label": "Anggulo ng texture"
-    },
-    "texOffset": {
-     "label": "Offset ng texture"
-    },
-    "texCrop": {
-     "label": "Crop ng texture"
-    },
-    "texAnchor": {
-     "label": "Anchor ng texture",
-     "options": [
-      "Gitna",
-      "Sulok"
-     ]
-    },
-    "alight": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
-    },
-    "alZ": {
-     "label": "Posisyon Z"
-    },
-    "alLight": {
-     "label": "Direksyon"
-    },
-    "alElev": {
-     "label": "Elevation"
+    "thickness": {
+     "label": "Kapal"
     }
    }
   },
@@ -9433,6 +9727,9 @@
    "description": "Binabalot ang layer sa isang walang katapusang tunnel at lumilipad sa loob nito. Inililipat ng phase ang texture sa haba nito.",
    "name": "Tunnel",
    "params": {
+    "depth": {
+     "label": "Lalim"
+    },
     "fog": {
      "label": "Fog"
     },
@@ -9463,9 +9760,6 @@
     "speed": {
      "label": "Bilis"
     },
-    "twist": {
-     "label": "Pag-twist"
-    },
     "style": {
      "label": "Estilo",
      "options": [
@@ -9473,15 +9767,15 @@
       "Karaniwan"
      ]
     },
+    "twist": {
+     "label": "Pag-twist"
+    },
     "wrapStyle": {
      "label": "Estilo",
      "options": [
       "Klasiko",
       "Karaniwan"
      ]
-    },
-    "depth": {
-     "label": "Lalim"
     }
    }
   },
@@ -9578,6 +9872,9 @@
     "evolution": {
      "label": "Evolution"
     },
+    "legacy": {
+     "label": "Mga Lumang Coordinate"
+    },
     "octaves": {
      "label": "Octaves"
     },
@@ -9590,8 +9887,14 @@
     "scale": {
      "label": "Scale"
     },
+    "screenSpace": {
+     "label": "Screen Space"
+    },
     "seed": {
      "label": "Seed"
+    },
+    "singleAxis": {
+     "label": "Iisang axis"
     },
     "strength": {
      "label": "Strength"
@@ -9599,18 +9902,12 @@
     "stretch": {
      "label": "Stretch"
     },
-    "screenSpace": {
-     "label": "Screen Space"
-    },
     "style": {
      "label": "Estilo",
      "options": [
       "Klasiko",
       "Karaniwan"
      ]
-    },
-    "singleAxis": {
-     "label": "Iisang axis"
     }
    }
   },
@@ -9621,11 +9918,15 @@
     "center": {
      "label": "Sentro"
     },
+    "edgeStyle": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
     "radius": {
      "label": "Radius"
-    },
-    "strength": {
-     "label": "Strength"
     },
     "reach": {
      "label": "Batayan ng sukat",
@@ -9634,12 +9935,8 @@
       "Screen"
      ]
     },
-    "edgeStyle": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
+    "strength": {
+     "label": "Strength"
     }
    }
   },
@@ -9653,12 +9950,6 @@
     "blurRadius": {
      "label": "Lakas"
     },
-    "showMask": {
-     "label": "Ipakita ang Mask"
-    },
-    "threshold": {
-     "label": "Hangganan"
-    },
     "maskColor": {
      "label": "Kulay ng mask",
      "options": [
@@ -9666,12 +9957,18 @@
       "Pula"
      ]
     },
+    "showMask": {
+     "label": "Ipakita ang Mask"
+    },
     "style": {
      "label": "Estilo",
      "options": [
       "Klasiko",
       "Karaniwan"
      ]
+    },
+    "threshold": {
+     "label": "Hangganan"
     }
    }
   },
@@ -9759,17 +10056,27 @@
    "description": "Ipinapakita ang 360° panorama layer sa pamamagitan ng virtual na kamera na maaari mong paikutin at i-zoom.",
    "name": "360º Viewer",
    "params": {
+    "alight": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
+    },
+    "eyeDistance": {
+     "label": "Distansya"
+    },
     "fov": {
      "label": "Field of view"
     },
+    "frame": {
+     "label": "Aspect ng frame"
+    },
+    "mirror": {
+     "label": "Mirror"
+    },
     "pitch": {
      "label": "Pitch"
-    },
-    "roll": {
-     "label": "Roll"
-    },
-    "yaw": {
-     "label": "Yaw"
     },
     "projection": {
      "label": "Output",
@@ -9778,11 +10085,14 @@
       "Panorama"
      ]
     },
-    "eyeDistance": {
-     "label": "Distansya"
+    "roll": {
+     "label": "Roll"
     },
-    "frame": {
-     "label": "Aspect ng frame"
+    "scale": {
+     "label": "Iskala"
+    },
+    "yaw": {
+     "label": "Yaw"
     }
    }
   },
@@ -9824,6 +10134,9 @@
    "description": "Pinupuno ang opaque na bahagi ng layer ng pattern ng mga cell sa paligid ng random na mga punto.",
    "name": "Voronoi cells",
    "params": {
+    "cellScale": {
+     "label": "Scale"
+    },
     "color1": {
      "label": "Kulay 1"
     },
@@ -9839,9 +10152,6 @@
     "phase": {
      "label": "Phase"
     },
-    "cellScale": {
-     "label": "Scale"
-    },
     "seed": {
      "label": "Seed"
     }
@@ -9851,17 +10161,11 @@
    "description": "Bina-blur ang layer sa isang ikot sa paligid ng Gitna, pinakamalakas sa gitna at kumukupas sa Radius (bahagi ng screen). Pinaghihiwalay ng Color Aberration ang pula, berde at asul na channel sa paligid ng Center Channel.",
    "name": "Vortex Blur",
    "params": {
-    "center": {
-     "label": "Gitna"
-    },
-    "strength": {
-     "label": "Lakas"
-    },
-    "radius": {
-     "label": "Radius"
-    },
     "aberration": {
      "label": "Color Aberration"
+    },
+    "center": {
+     "label": "Gitna"
     },
     "centerChannel": {
      "label": "Center Channel",
@@ -9870,6 +10174,45 @@
       "Berde",
       "Asul"
      ]
+    },
+    "radius": {
+     "label": "Radius"
+    },
+    "strength": {
+     "label": "Lakas"
+    }
+   }
+  },
+  "warmglow": {
+   "description": "Binu-blur ang layer at pinapanatili ang mas madilim sa pagitan ng blur at ng larawan sa bawat kulay, kaya malambot na kumakalat ang mga anino sa maliliwanag na bahagi. Nililimitahan ng Mask ang epekto sa isang parihaba, ellipse o polygon.",
+   "name": "Warm Glow",
+   "params": {
+    "blur": {
+     "label": "Antas"
+    },
+    "feather": {
+     "label": "Feather"
+    },
+    "mask": {
+     "label": "Mask",
+     "options": [
+      "Wala",
+      "Parihaba",
+      "Ellipse",
+      "Polygon"
+     ]
+    },
+    "maskCenter": {
+     "label": "Posisyon ng Mask"
+    },
+    "maskHeight": {
+     "label": "Taas ng Mask"
+    },
+    "maskWidth": {
+     "label": "Lapad ng Mask"
+    },
+    "sides": {
+     "label": "Gilid"
     }
    }
   },
@@ -9877,17 +10220,8 @@
    "description": "Pinapahid ang layer sa kahabaan ng makinis na fractal noise, kaya bawat bahagi ay may guhit na iba ang haba at direksyon. Pinipili ng Direksyon kung saan tatakbo ang mga guhit, pinananatili sila ng Iisang axis sa direksyong iyon lamang, at itinutulak ng Bias ang lahat ng guhit sa iisang direksyon.",
    "name": "Warp Blur",
    "params": {
-    "parallax": {
-     "label": "Parallax"
-    },
-    "offset": {
-     "label": "Offset"
-    },
-    "strength": {
-     "label": "Strength"
-    },
-    "evolution": {
-     "label": "Evolution"
+    "bias": {
+     "label": "Bias"
     },
     "direction": {
      "label": "Direksyon",
@@ -9900,11 +10234,23 @@
       "Twist"
      ]
     },
+    "evolution": {
+     "label": "Evolution"
+    },
+    "octaves": {
+     "label": "Octaves"
+    },
+    "offset": {
+     "label": "Offset"
+    },
+    "parallax": {
+     "label": "Parallax"
+    },
     "scale": {
      "label": "Scale"
     },
-    "stretch": {
-     "label": "Stretch"
+    "screenSpace": {
+     "label": "Screen Space"
     },
     "seed": {
      "label": "Seed"
@@ -9912,14 +10258,11 @@
     "singleAxis": {
      "label": "Iisang axis"
     },
-    "screenSpace": {
-     "label": "Screen Space"
+    "strength": {
+     "label": "Strength"
     },
-    "octaves": {
-     "label": "Octaves"
-    },
-    "bias": {
-     "label": "Bias"
+    "stretch": {
+     "label": "Stretch"
     }
    }
   },
@@ -9930,29 +10273,30 @@
     "angle": {
      "label": "Anggulo"
     },
-    "magnitude": {
-     "label": "Magnitude"
+    "axes": {
+     "label": "Estilo",
+     "options": [
+      "Klasiko",
+      "Karaniwan"
+     ]
     },
-    "phase": {
-     "label": "Phase"
-    },
-    "spacing": {
-     "label": "Spacing"
-    },
-    "speed": {
-     "label": "Bilis"
-    },
-    "warp": {
-     "label": "Warp Angle"
-    },
-    "screenSpace": {
-     "label": "Screen Space"
+    "crossMagnitude": {
+     "label": "Cross Magnitude"
     },
     "crossSpacing": {
      "label": "Cross Spacing"
     },
-    "crossMagnitude": {
-     "label": "Cross Magnitude"
+    "damping": {
+     "label": "Damping"
+    },
+    "dampingOrigin": {
+     "label": "Damping Anchor"
+    },
+    "dampingSpace": {
+     "label": "Damping Spacing"
+    },
+    "magnitude": {
+     "label": "Magnitude"
     },
     "origin": {
      "label": "Origin",
@@ -9961,14 +10305,17 @@
       "Kaliwang ibaba ng screen"
      ]
     },
-    "damping": {
-     "label": "Damping"
+    "phase": {
+     "label": "Phase"
     },
-    "dampingSpace": {
-     "label": "Damping Spacing"
+    "screenSpace": {
+     "label": "Screen Space"
     },
-    "dampingOrigin": {
-     "label": "Damping Anchor"
+    "spacing": {
+     "label": "Spacing"
+    },
+    "speed": {
+     "label": "Bilis"
     },
     "style": {
      "label": "Estilo",
@@ -9977,12 +10324,8 @@
       "Karaniwan"
      ]
     },
-    "axes": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Karaniwan"
-     ]
+    "warp": {
+     "label": "Warp Angle"
     }
    }
   },
@@ -10027,6 +10370,15 @@
       "Naka-off"
      ]
     },
+    "alight": {
+     "label": "Ayos",
+     "options": [
+      "Klasiko",
+      "Karaniwan",
+      "Karaniwan",
+      "Karaniwan"
+     ]
+    },
     "alpha": {
      "label": "Alpha"
     },
@@ -10065,214 +10417,6 @@
     },
     "zoom": {
      "label": "Lakas"
-    },
-    "alight": {
-     "label": "Ayos",
-     "options": [
-      "Klasiko",
-      "Karaniwan",
-      "Karaniwan",
-      "Karaniwan"
-     ]
-    }
-   }
-  },
-  "ring": {
-   "description": "Ibinabalot ang layer sa isang singsing na may patag na mga gilid, parang maikling tubo, na may liwanag at lalim.",
-   "name": "Singsing",
-   "params": {
-    "orientA": {
-     "label": "Orientation α"
-    },
-    "orientB": {
-     "label": "Orientation β"
-    },
-    "orientG": {
-     "label": "Orientation γ"
-    },
-    "rotX": {
-     "label": "Rotasyon X"
-    },
-    "rotY": {
-     "label": "Rotasyon Y"
-    },
-    "rotZ": {
-     "label": "Rotasyon Z"
-    },
-    "radius": {
-     "label": "Radius"
-    },
-    "thickness": {
-     "label": "Lapad"
-    },
-    "height": {
-     "label": "Haba"
-    },
-    "smoothing": {
-     "label": "Pagpapakinis"
-    },
-    "position": {
-     "label": "Posisyon"
-    },
-    "alZ": {
-     "label": "Posisyon Z"
-    },
-    "scale": {
-     "label": "Iskala"
-    },
-    "intensity": {
-     "label": "Lakas ng ilaw"
-    },
-    "shine": {
-     "label": "Kinang"
-    },
-    "spec": {
-     "label": "Specularity"
-    },
-    "ambient": {
-     "label": "Ambient"
-    },
-    "lightColor": {
-     "label": "Kulay"
-    },
-    "lightDir": {
-     "label": "Direksyon"
-    },
-    "lightDepth": {
-     "label": "Elevation"
-    },
-    "texMirror": {
-     "label": "Mirror"
-    },
-    "texRepeatX": {
-     "label": "Ulitin X"
-    },
-    "texRepeatY": {
-     "label": "Ulitin Y"
-    },
-    "texAngle": {
-     "label": "Anggulo ng texture"
-    },
-    "texCrop": {
-     "label": "Crop"
-    }
-   }
-  },
-  "warmglow": {
-   "description": "Binu-blur ang layer at pinapanatili ang mas madilim sa pagitan ng blur at ng larawan sa bawat kulay, kaya malambot na kumakalat ang mga anino sa maliliwanag na bahagi. Nililimitahan ng Mask ang epekto sa isang parihaba, ellipse o polygon.",
-   "name": "Warm Glow",
-   "params": {
-    "blur": {
-     "label": "Antas"
-    },
-    "mask": {
-     "label": "Mask",
-     "options": [
-      "Wala",
-      "Parihaba",
-      "Ellipse",
-      "Polygon"
-     ]
-    },
-    "maskCenter": {
-     "label": "Posisyon ng Mask"
-    },
-    "maskWidth": {
-     "label": "Lapad ng Mask"
-    },
-    "maskHeight": {
-     "label": "Taas ng Mask"
-    },
-    "sides": {
-     "label": "Gilid"
-    },
-    "feather": {
-     "label": "Feather"
-    }
-   }
-  },
-  "brokenglass": {
-   "description": "Binabasag ang larawan na parang salamin na tinamaan sa punto ng tama: lumalabas ang mga bitak mula roon, saka kumakalas at lumilipad ang mga basag na piraso, umiikot sa 3D at nahuhulog. I-animate ang Progreso mula 0 hanggang 100% para pumunta mula buong salamin hanggang lumilipad na mga piraso. Nananatili ang Klasiko sa mga naka-save na proyekto.",
-   "name": "Basag na Salamin",
-   "params": {
-    "crackBright": {
-     "label": "Liwanag ng Bitak"
-    },
-    "crackWidth": {
-     "label": "Lapad ng Bitak"
-    },
-    "cracks": {
-     "label": "Linya ng Bitak"
-    },
-    "debris": {
-     "label": "Mga Basag"
-    },
-    "edges": {
-     "label": "Highlight ng Gilid"
-    },
-    "force": {
-     "label": "Lakas"
-    },
-    "gravity": {
-     "label": "Grabidad"
-    },
-    "impact": {
-     "label": "Punto ng tama"
-    },
-    "pieces": {
-     "label": "Mga piraso"
-    },
-    "progress": {
-     "label": "Progreso"
-    },
-    "seed": {
-     "label": "Seed"
-    },
-    "spin": {
-     "label": "Ikot"
-    },
-    "style": {
-     "label": "Estilo",
-     "options": [
-      "Klasiko",
-      "Pagkabasag"
-     ]
-    },
-    "tilt": {
-     "label": "3D Tilt"
-    }
-   }
-  },
-  "stabilizer": {
-   "description": "Pinapatatag ang nanginginig na video layer. Piliin ang Mababa, Katamtaman o Mataas at isang beses susukatin ang galaw ng camera ng clip at itatabi kasama ng project; saka ililipat at iikutin ang larawan laban sa pagyanig, na may sapat na zoom lang para itago ang mga gilid. Mas matatag ang larawan sa mas mataas na antas.",
-   "name": "Stabilizer",
-   "params": {
-    "stabilization": {
-     "label": "Stabilization",
-     "options": [
-      "Naka-off",
-      "Mababa",
-      "Katamtaman",
-      "Mataas"
-     ]
-    }
-   }
-  },
-  "lightsweep": {
-   "name": "Light Sweep",
-   "description": "Sweeps a soft band of light across the layer.",
-   "params": {
-    "angle": {
-     "label": "Angle"
-    },
-    "width": {
-     "label": "Width"
-    },
-    "softness": {
-     "label": "Softness"
-    },
-    "intensity": {
-     "label": "Intensity"
     }
    }
   }

@@ -91,12 +91,15 @@ class AudioEngine(context: Context) {
 
     fun release() {
         releasing = true
-        session?.halt()
+        val running = session
+        running?.halt()
         mix.master(0f, 0f)
         mix.restart()
         main.removeCallbacks(releaseIdle)
-        closeStreams()
-        closeOutput()
+        if (running == null || !running.isAlive) {
+            closeStreams()
+            closeOutput()
+        }
     }
 
     fun close() {

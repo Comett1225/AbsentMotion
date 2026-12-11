@@ -61,15 +61,23 @@ class AudioEngine(context: Context) {
     }
 
     private fun listen(on: Boolean) {
-        if (on == listening) return
-        listening = on
-        runCatching {
-            if (on) context.registerReceiver(noisy, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY), Context.RECEIVER_NOT_EXPORTED)
-            else { context.unregisterReceiver(noisy); manager?.abandonAudioFocusRequest(focus) }
+        if (on) {
+            if (!listening) listening = runCatching {
+                androidx.core.content.ContextCompat.registerReceiver(context, noisy, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY), androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED)
+            }.isSuccess
+        } else {
+            if (listening) runCatching { context.unregisterReceiver(noisy) }
+            listening = false
+            runCatching { manager?.abandonAudioFocusRequest(focus) }
         }
     }
 
     @Volatile private var lastScene: Scene? = null
+    private val rebuild = java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "am-audio-scene").apply { isDaemon = true } }
+    private val rebuildLock = Any()
+    private var pendingScene: Scene? = null
+    private var builtScene: Scene? = null
+    private var sceneGeneration = 0L
     private val blipsReady: () -> Unit = { main.post { lastScene?.let(::setScene) } }
 
     init {
@@ -82,18 +90,64 @@ class AudioEngine(context: Context) {
     fun setScene(scene: Scene) {
         if (closed) return
         lastScene = scene
-        val next = AudioClip.of(scene, wait = false)
-        clips = next
+        synchronized(rebuildLock) {
+            pendingScene = scene
+            sceneGeneration++
+        }
+        if (!rebuild.isShutdown) runCatching { rebuild.execute { drainScene() } }
+    }
+
+    private fun drainScene() {
+        while (!closed) {
+            val (scene, generation) = synchronized(rebuildLock) {
+                val next = pendingScene ?: return
+                pendingScene = null
+                next to sceneGeneration
+            }
+            val prepared = AudioClip.of(scene, wait = false)
+            if (closed) return
+            val publish = synchronized(rebuildLock) {
+                if (generation != sceneGeneration) false
+                else {
+                    clips = prepared
+                    builtScene = scene
+                    true
+                }
+            }
+            if (publish) installSounds(prepared)
+        }
+    }
+
+    private fun installSounds(next: List<AudioClip>) {
         for (clip in next) if (sounds.putIfAbsent(clip.uri, true) == null) {
             if (sounds.size > 256) sounds.clear()
             probe.execute { sounds[clip.uri] = OfflineMix.hasSoundTrack(context, clip.uri) }
         }
     }
 
+    private fun ensureLatestClips() {
+        val scene = synchronized(rebuildLock) {
+            pendingScene ?: lastScene?.takeIf { it.node !== builtScene?.node }
+        } ?: return
+        val generation = synchronized(rebuildLock) { sceneGeneration }
+        val prepared = AudioClip.of(scene, wait = false)
+        val publish = synchronized(rebuildLock) {
+            if (generation != sceneGeneration) false
+            else {
+                pendingScene = null
+                clips = prepared
+                builtScene = scene
+                true
+            }
+        }
+        if (publish) installSounds(prepared)
+    }
+
     fun play(startMs: Double, speed: Double = 1.0): Boolean {
+        ensureLatestClips()
         val previous = session
         previous?.halt()
-        if (closed || !clips.audibleAfter(startMs, sounds::get)) { session = null; return false }
+        if (closed || !clips.audibleAfter(startMs, sounds::get)) { session = null; listen(false); return false }
         if (manager?.requestAudioFocus(focus) == AudioManager.AUDIOFOCUS_REQUEST_FAILED) { session = null; return false }
         interrupted = false
         listen(true)
@@ -120,16 +174,19 @@ class AudioEngine(context: Context) {
 
     fun release() {
         releasing = true
-        session?.halt()
+        val running = session
+        running?.halt()
         listen(false)
         mix.master(0f, 0f)
         mix.restart()
         main.removeCallbacks(releaseIdle)
-        closeStreams()
+        if (running == null || !running.isAlive) closeStreams()
     }
 
     fun close() {
         closed = true
+        rebuild.shutdownNow()
+        synchronized(rebuildLock) { pendingScene = null }
         TextBlips.listeners -= blipsReady
         lastScene = null
         clips = emptyList()

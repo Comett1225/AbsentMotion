@@ -1,6 +1,8 @@
 package app.absentmotion.ui.editor.panels
 
 import androidx.compose.foundation.background
+import app.absentmotion.ui.theme.scrimClose
+import app.absentmotion.ui.theme.windowFade
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -61,10 +63,11 @@ internal fun BoneDynamicsSheet(state: EditorState, layer: Layer, ref: PropRef, o
     val bakeLabel = stringResource(R.string.bone_bake)
     val liveLabel = stringResource(R.string.bone_live)
     val offLabel = stringResource(R.string.audio_choice_off)
-    Dialog(onClose, sheetDialogProperties()) {
-        PhoneScreen(onDismiss = onClose, sheet = true) {
+    val fade = app.absentmotion.ui.theme.rememberWindowFade(onClose)
+    Dialog(fade::close, sheetDialogProperties()) {
+        PhoneScreen(onDismiss = fade::close, sheet = true) {
             Box(
-                Modifier.fillMaxSize().clickable(interactionSource = null, indication = null, onClick = onClose).systemBarsPadding(),
+                Modifier.fillMaxSize().windowFade(fade).scrimClose(fade::close).systemBarsPadding(),
                 if (deskLayout) Alignment.Center else Alignment.BottomCenter,
             ) {
                 Column(Modifier.fillMaxWidth().clip(SheetShape).background(Am.Panel).clickable(interactionSource = null, indication = null) {}.padding(16.dp)) {

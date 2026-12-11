@@ -45,6 +45,7 @@ import app.absentmotion.platform.Hint
 import app.absentmotion.ui.editor.ChromeIcons
 import app.absentmotion.ui.home.DeskModals
 import app.absentmotion.ui.home.SettingsPage
+import app.absentmotion.ui.home.Updates
 import app.absentmotion.ui.home.handCursor
 import app.absentmotion.ui.home.hoverFill
 import app.absentmotion.ui.theme.Am
@@ -86,6 +87,7 @@ object DeskWindow {
     private var window: Frame? = null
     private var height = BAR.toFloat()
     private var dark = true
+    @Volatile private var buttons: Pair<List<WindowButton>, Boolean>? = null
 
     private val prefs get() = android.content.SharedPreferences.named("desk")
     var systemBarChosen: Boolean
@@ -127,7 +129,10 @@ object DeskWindow {
             Mode.Custom -> {
                 bar = runCatching { JBR.getWindowDecorations().createCustomTitleBar() }.getOrNull()
                 if (DeskOs.mac) window.rootPane.putClientProperty("apple.awt.windowTitleVisible", false)
-                if (DeskOs.linux) thread(isDaemon = true) { DeskOs.windowButtons }
+                if (DeskOs.linux) thread(isDaemon = true) {
+                    buttons = DeskOs.windowButtons
+                    javax.swing.SwingUtilities.invokeLater { apply() }
+                }
                 apply()
                 opened(window) { apply() }
             }
@@ -152,7 +157,7 @@ object DeskWindow {
             JBR.getWindowDecorations().setCustomTitleBar(window, bar)
             val start = bar.leftInset
             val end = bar.rightInset
-            val (buttons, left) = if (DeskOs.linux && start == 0f && end == 0f) DeskOs.windowButtons else emptyList<WindowButton>() to false
+            val (buttons, left) = if (DeskOs.linux && start == 0f && end == 0f) (this.buttons ?: (emptyList<WindowButton>() to false)) else emptyList<WindowButton>() to false
             chrome = Chrome(start, end, drawn = buttons, drawnLeft = left)
         }.onFailure {
             if (window.isDisplayable) {
@@ -310,6 +315,7 @@ private class DeskAppMenus(private val app: DeskAppState, private val scope: kot
     override fun importLink() { app.importLinkOpen = true }
     override fun closeProject() = app.closeSoon()
     override fun openHelp() = app.openSettings(SettingsPage.Help)
+    override fun checkForUpdate() = Updates.check(app.context, app.settings, manual = true)
     override fun openShortcuts() = app.openSettings(SettingsPage.Help, "keyboard-shortcuts.html")
     override fun openAbout() = app.openSettings(SettingsPage.About)
     override fun openCrashLogs() = app.openSettings(SettingsPage.Crash)

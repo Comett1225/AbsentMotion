@@ -15,20 +15,20 @@ object ToolVerification {
     val off: Boolean get() = BuildConfig.TOOL_VERIFY_OFF
 }
 
-internal fun signedMessage(files: Map<String, ByteArray>): ByteArray = canonicalListing(files).toByteArray(Charsets.UTF_8)
+internal fun signedMessage(files: Map<String, ByteArray>, assets: Map<String, ToolBlob> = emptyMap()): ByteArray = canonicalListing(files, assets).toByteArray(Charsets.UTF_8)
 
-internal fun signed(files: Map<String, ByteArray>, keys: List<TrustKey> = ToolKeys): Boolean {
+internal fun signed(files: Map<String, ByteArray>, keys: List<TrustKey> = ToolKeys, assets: Map<String, ToolBlob> = emptyMap()): Boolean {
     val raw = files[SIGNATURE_FILE] ?: return false
     val json = runCatching { JSONObject(raw.decodeToString()) }.getOrNull() ?: return false
     if (json.length() != 2) return false
     val key = keys.firstOrNull { it.id == json.optString("key") } ?: return false
     val signature = runCatching { Base64.getDecoder().decode(json.optString("signature")) }.getOrNull() ?: return false
     val public = runCatching { Base64.getDecoder().decode(key.spki) }.getOrNull()?.takeIf { it.size == 44 }?.copyOfRange(12, 44) ?: return false
-    return Ed25519.verify(public, signedMessage(files), signature)
+    return Ed25519.verify(public, signedMessage(files, assets), signature)
 }
 
-internal fun requireSigned(files: Map<String, ByteArray>, keys: List<TrustKey> = ToolKeys, verify: Boolean = !ToolVerification.off) {
-    if (verify && !signed(files, keys)) problem(R.string.ctool_not_signed)
+internal fun requireSigned(files: Map<String, ByteArray>, keys: List<TrustKey> = ToolKeys, verify: Boolean = !ToolVerification.off, assets: Map<String, ToolBlob> = emptyMap()) {
+    if (verify && !signed(files, keys, assets)) problem(R.string.ctool_not_signed)
 }
 
 internal object Ed25519 {

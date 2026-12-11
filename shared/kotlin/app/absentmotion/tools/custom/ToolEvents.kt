@@ -127,7 +127,7 @@ suspend fun runToolEvent(context: Context, tool: InstalledTool, function: String
     val fresh = try { usableTool(store, tool) } catch (e: ToolProblem) { return@withContext EventEnd.Failed(e.text.resolve(context)) }
     val session = ToolSession(context, fresh, File(context.filesDir, "tool-data"), project, {}, {})
     val end = try {
-        when (val outcome = ToolJs.call(fresh.script, function, args.toString(), session.calls, session.host, JsLimits.Event)) {
+        when (val outcome = ToolJs.call(fresh.script, function, args.toString(), session.calls, session.host, JsLimits.Event.forTool(fresh.signed, app.absentmotion.ai.aiRam(context)))) {
             is JsOutcome.Done -> {
                 val keys = session.keyChanges()
                 val adds = session.projectAdds()

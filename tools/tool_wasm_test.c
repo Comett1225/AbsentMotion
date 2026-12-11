@@ -50,6 +50,7 @@ static ToolWasmLimits lim(size_t max_memory) {
     l.max_memory = max_memory;
     l.instances_left = &instances;
     l.stopped = t_stopped;
+    l.exchange = NULL;
     l.print = t_print;
     l.opaque = NULL;
     return l;

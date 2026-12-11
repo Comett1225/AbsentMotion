@@ -1,6 +1,8 @@
 package app.absentmotion.ui.editor
 
 import android.Manifest
+import app.absentmotion.ui.theme.scrimClose
+import app.absentmotion.ui.theme.windowFade
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -154,9 +156,10 @@ internal fun RecordSheet(state: EditorState, onClose: () -> Unit, start: (Contex
     }
 
     fun dismiss() { if (phase != TakePhase.Saving) close() }
-    Dialog(::dismiss, sheetDialogProperties()) {
-        PhoneScreen(onDismiss = ::dismiss, sheet = true) {
-            Box(Modifier.fillMaxSize().clickable(interactionSource = null, indication = null) { dismiss() }.systemBarsPadding(), if (deskLayout) Alignment.Center else Alignment.BottomCenter) {
+    val fade = app.absentmotion.ui.theme.rememberWindowFade(::dismiss)
+    Dialog(fade::close, sheetDialogProperties()) {
+        PhoneScreen(onDismiss = fade::close, sheet = true) {
+            Box(Modifier.fillMaxSize().windowFade(fade).scrimClose(fade::close).systemBarsPadding(), if (deskLayout) Alignment.Center else Alignment.BottomCenter) {
                 Column(
                     Modifier.fillMaxWidth().clip(SheetShape).background(Am.Panel).clickable(interactionSource = null, indication = null) {}.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp),

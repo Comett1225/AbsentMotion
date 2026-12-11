@@ -45,8 +45,10 @@ object DeskKeys {
     }
 
     private fun modal(state: EditorState): Boolean =
-        DeskModals.open > 0 || state.exportOpen || state.effectBrowserOpen || state.historyOpen || state.presetsOpen || state.cameraOpen ||
+        DeskModals.open > 0 || state.exportOpen || state.effectBrowserOpen || state.quickEffectsOpen || state.historyOpen || state.presetsOpen || state.cameraOpen ||
+            state.tutorialAnimation != null || state.toolOpen != 0 || state.userTool != null || state.pointsAsk != null ||
             (state.drawing != null && state.drawing !is PointMode) || state.fullColor != null || state.keypad != null || state.easingHint || state.ungroupAsk ||
+            state.splitLayer != null || state.smoothSlowmoLayer != null || state.beatMarkersOpen || state.beatLinkOpen ||
             app.absentmotion.ui.home.EmbedRequest.templateId != null
 
     private val pointModeKeys = setOf(Shortcut.PlayPause, Shortcut.PreviousFrame, Shortcut.NextFrame, Shortcut.Back10, Shortcut.Forward10, Shortcut.GoStart, Shortcut.GoEnd,
@@ -62,7 +64,7 @@ object DeskKeys {
         app.editor?.let { if (DeskTyping.active == 0 && DrawingKeys.handle(it, event)) { released(event); return true } }
         if (event.type == KeyEventType.KeyUp) {
             released(event)
-            if (viewer != null && event.key == Key.Spacebar) return true
+            if (viewer != null && DeskTyping.active == 0 && event.key == Key.Spacebar) return true
             val open = app.editor?.let { !modal(it) } == true
             return open && DeskTyping.active == 0 && event.key == Key.Spacebar && !isCommand(event) && !event.isAltPressed
         }

@@ -198,7 +198,10 @@ Java_app_absentmotion_audio_NativeFx_nativeLatency(JNIEnv*, jclass, jlong handle
     Rack* rack = rackOf(handle);
     if (!rack) return 0;
     jint total = 0;
-    for (auto& unit : rack->units) if (unit.limiter) total += unit.limiter->latencyFrames();
+    for (std::size_t i = 0; i < rack->units.size(); ++i) {
+        const dsp::Chain::Slot* slot = rack->chain.at(i);
+        if (rack->units[i].limiter && slot && !slot->bypass && slot->mix > 0) total += rack->units[i].limiter->latencyFrames();
+    }
     return total;
 }
 

@@ -80,6 +80,7 @@ import app.absentmotion.platform.readAtMost
 import app.absentmotion.platform.rememberDocumentPicker
 import app.absentmotion.ui.editor.pickBlipSound
 import app.absentmotion.ui.editor.DropOrRise
+import app.absentmotion.ui.editor.LocalRail
 import app.absentmotion.ui.editor.MenuPopup
 import app.absentmotion.ui.editor.MenuRow
 import app.absentmotion.ui.editor.MotionSheet
@@ -112,14 +113,15 @@ internal fun EffectSettings(state: EditorState, layer: Layer, instance: XmlNode,
     if (turn != null && enabled) TurnHook(state, turn)
     val moves = if (definition.isAdded) definition.addedMoves else definition.key in MovesTheLayer
     if (!moves && !(definition.native && definition.category == "repeat") && state.scene.hasChildren(layer)) {
-        Row(Modifier.fillMaxWidth().height(38.dp).padding(horizontal = 8.dp).alpha(if (enabled) 1f else 0.35f), verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.apply_to_children), Modifier.weight(1f), color = Am.OnDark, fontSize = 14.sp)
+        val rail = LocalRail.current
+        Row(Modifier.fillMaxWidth().height(if (rail) 46.dp else 38.dp).padding(horizontal = if (rail) 12.dp else 8.dp).alpha(if (enabled) 1f else 0.35f), verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.apply_to_children), Modifier.weight(1f), color = Am.OnDark, fontSize = if (rail) 15.sp else 14.sp)
             PanelSwitch(instance.appliesToChildren) { on ->
                 if (enabled) state.editSelected { it.withEffect(state.effectIndex) { node -> node.applyingToChildren(on) } }
             }
         }
     }
-    if (definition.key == "facetrack") FaceTrackRow(state, layer, instance, enabled)
+    if (definition.key == "facetrack" || definition.key == "objecttrack") FaceTrackRow(state, layer, instance, enabled, objects = definition.key == "objecttrack")
     if (definition.key == "stabilizer") StabilizerRow(state, layer, instance, enabled)
     val mix = definition.key in PieceEffects && (definition.key != "particles" || instance.effectProperty("depth")?.valueAt(layer.t) == "true")
     if (mix && !deskLayout) MixPiecesRow(state, layer, enabled)
@@ -165,9 +167,10 @@ internal fun EffectSettings(state: EditorState, layer: Layer, instance: XmlNode,
 private fun EffectRow(state: EditorState, layer: Layer, instance: XmlNode, definition: EffectDefinition, param: EffectParam, raw: String, enabled: Boolean,
                       active: EffectParam?, select: (EffectParam?) -> Unit, set: (EffectParam, String, Boolean) -> Unit) {
     val keyed = instance.effectProperty(param.id)?.isKeyframed == true
+    val rail = LocalRail.current
     when (param.kind) {
-        "switch" -> Row(Modifier.fillMaxWidth().height(38.dp).padding(horizontal = 8.dp).alpha(if (enabled) 1f else 0.35f), verticalAlignment = Alignment.CenterVertically) {
-            Text(param.label, Modifier.weight(1f), color = Am.OnDark, fontSize = 14.sp)
+        "switch" -> Row(Modifier.fillMaxWidth().height(if (rail) 46.dp else 38.dp).padding(horizontal = if (rail) 12.dp else 8.dp).alpha(if (enabled) 1f else 0.35f), verticalAlignment = Alignment.CenterVertically) {
+            Text(param.label, Modifier.weight(1f), color = Am.OnDark, fontSize = if (rail) 15.sp else 14.sp)
             PanelSwitch(raw == "true") { if (enabled) set(param, it.toString(), false) }
         }
         "wheel" -> EffectWheel(state, param, raw, enabled, active == param, keyed, { select(param) }) { text, gesture -> set(param, text, gesture) }
@@ -186,7 +189,7 @@ private fun EffectRow(state: EditorState, layer: Layer, instance: XmlNode, defin
     }
 }
 
-private val MovesTheLayer = setOf("autoshake", "echo", "facetrack", "movealongpath", "offset", "oscillate", "parenthelper", "pulseopacity", "pulsesize",
+private val MovesTheLayer = setOf("autoshake", "echo", "facetrack", "movealongpath", "objecttrack", "offset", "oscillate", "parenthelper", "pulseopacity", "pulsesize",
     "randomdisplace", "randomjitter", "rastertransform", "scaleassist", "shutterblur", "spin", "stabilizer", "stretchaxis", "swing", "timequant")
 
 private val EffectParam.tall: Boolean get() = kind == "float" || kind == "angle" || kind == "point"
@@ -239,13 +242,14 @@ private fun sectionTitle(key: String): String = when (key) {
 
 @Composable
 private fun SectionBar(title: String, open: Boolean, on: Boolean?, enabled: Boolean, onSwitch: (Boolean) -> Unit, onToggle: () -> Unit) {
+    val rail = LocalRail.current
     Column(Modifier.fillMaxWidth().alpha(if (enabled) 1f else 0.35f)) {
         Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0x40000000)))
-        Row(Modifier.fillMaxWidth().height(37.dp).background(Color(0x1F000000))
+        Row(Modifier.fillMaxWidth().height(if (rail) 44.dp else 37.dp).background(Color(0x1F000000))
             .semantics { if (open) collapse { onToggle(); true } else expand { onToggle(); true } }
-            .clickable(role = Role.Button, onClick = onToggle).padding(start = 8.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(if (open) EffectIcons.Expanded else EffectIcons.Expand, null, Modifier.size(18.dp), tint = Am.OnDark)
-            Text(title, Modifier.weight(1f).padding(start = 8.dp), color = Am.OnDark, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            .clickable(role = Role.Button, onClick = onToggle).padding(horizontal = if (rail) 12.dp else 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(if (open) EffectIcons.Expanded else EffectIcons.Expand, null, Modifier.size(if (rail) 20.dp else 18.dp), tint = Am.OnDark)
+            Text(title, Modifier.weight(1f).padding(start = 8.dp), color = Am.OnDark, fontSize = if (rail) 15.sp else 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (on != null) PanelSwitch(on) { if (enabled) onSwitch(it) }
         }
     }
@@ -256,17 +260,22 @@ private val PieceEffects = setOf("scatter3d", "fracture3d", "particles")
 @Composable
 internal fun MixPiecesRow(state: EditorState, layer: Layer, enabled: Boolean = true) {
     if (state.inGroup) return
-    Row(Modifier.fillMaxWidth().height(38.dp).padding(horizontal = 8.dp).alpha(if (enabled) 1f else 0.35f), verticalAlignment = Alignment.CenterVertically) {
-        Text(stringResource(R.string.mix_pieces), Modifier.weight(1f), color = Am.OnDark, fontSize = 14.sp)
+    val rail = LocalRail.current
+    Row(Modifier.fillMaxWidth().height(if (rail) 46.dp else 38.dp).padding(horizontal = if (rail) 12.dp else 8.dp).alpha(if (enabled) 1f else 0.35f), verticalAlignment = Alignment.CenterVertically) {
+        Text(stringResource(R.string.mix_pieces), Modifier.weight(1f), color = Am.OnDark, fontSize = if (rail) 15.sp else 14.sp)
         PanelSwitch(state.scene.mixing(layer)) { on -> if (enabled) state.edit { it.withMixing(layer.id, on) } }
     }
 }
 
 @Composable
 internal fun PropertyLabel(label: String, active: Boolean, enabled: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    Box(modifier.clip(PanelShape).background(if (active) PanelDark else Am.FieldHi.copy(alpha = 0.3f)).clickable(enabled = enabled, onClick = onClick), contentAlignment = Alignment.Center) {
-        Text(label, Modifier.padding(3.dp), color = if (active) Am.Accent else Am.OnDark, fontSize = if (label.length <= 11) 12.sp else 10.sp,
-            lineHeight = 13.sp, textAlign = TextAlign.Center, maxLines = 2, style = androidx.compose.ui.text.TextStyle(hyphens = androidx.compose.ui.text.style.Hyphens.Auto))
+    val rail = LocalRail.current
+    Box(modifier.clip(PanelShape).background(if (active) PanelDark else Am.FieldHi.copy(alpha = 0.3f)).clickable(enabled = enabled, onClick = onClick),
+        contentAlignment = if (rail) Alignment.CenterStart else Alignment.Center) {
+        Text(label, Modifier.padding(horizontal = if (rail) 10.dp else 3.dp, vertical = 3.dp), color = if (active) Am.Accent else Am.OnDark,
+            fontSize = if (rail) 14.sp else if (label.length <= 11) 12.sp else 10.sp,
+            lineHeight = if (rail) 17.sp else 13.sp, textAlign = if (rail) TextAlign.Start else TextAlign.Center, maxLines = if (rail) 1 else 2,
+            overflow = TextOverflow.Ellipsis, style = androidx.compose.ui.text.TextStyle(hyphens = androidx.compose.ui.text.style.Hyphens.Auto))
     }
 }
 
@@ -309,6 +318,37 @@ internal fun EffectNumbers(state: EditorState, param: EffectParam, raw: String, 
     fun tap(index: Int) { component = index; select() }
     fun type(index: Int) { tap(index); keypad(index) }
     val scalarRuler = count == 1
+    if (LocalRail.current) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp).alpha(if (enabled) 1f else 0.35f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+            Row(Modifier.fillMaxWidth().height(34.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                PropertyLabel(param.label, active, enabled, Modifier.weight(1f).fillMaxHeight().keyframeMark(keyframed), select)
+                if (scalarRuler) {
+                    ValueBox(formatFixed(values[0] * factor, decimals) + unit, false, active, Modifier.widthIn(min = 68.dp).height(32.dp), 8f, enabled, { type(0) }) { type(0) }
+                } else {
+                    values.forEachIndexed { i, value ->
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                            Text(if (i == 0) "X" else "Y", color = if (i == component && active) Am.Accent else Am.Caption, fontSize = 12.sp)
+                            ValueBox(formatFixed(value * factor, decimals), i == component, active && i == component, Modifier.widthIn(min = 58.dp).height(32.dp), 6f, enabled, { type(i) }) { type(i) }
+                        }
+                    }
+                }
+            }
+            Box(Modifier.fillMaxWidth().height(38.dp).clip(PanelShape).background(Color(0x22000000))) {
+                val slider = param.slider
+                if (scalarRuler && slider != null) {
+                    key(param.id) {
+                        EffectSlider(values[0], slider, defaults.getOrNull(0), enabled, select, { adjust(it, true) }, state::endGesture, Modifier.fillMaxSize())
+                    }
+                } else {
+                    key(param.id, component) {
+                        EffectRuler(values[if (scalarRuler) 0 else component], param.rulerStep, param.min, param.max, enabled,
+                            select, { adjust(it, true) }, state::endGesture, Modifier.fillMaxSize(), defaults.getOrNull(if (scalarRuler) 0 else component), state.settings.vibration)
+                    }
+                }
+            }
+        }
+        return
+    }
     val label = Modifier.width(75.dp).height(45.dp).keyframeMark(keyframed)
     Row(Modifier.fillMaxWidth().height(57.dp - LocalRowCut.current)
         .then(if (scalarRuler) Modifier.padding(start = 3.dp) else Modifier.padding(3.dp))
@@ -319,10 +359,10 @@ internal fun EffectNumbers(state: EditorState, param: EffectParam, raw: String, 
                 val slider = param.slider
                 key(param.id) {
                     if (slider != null) EffectSlider(values[0], slider, defaults.getOrNull(0), enabled, select, { adjust(it, true) }, state::endGesture,
-                        Modifier.matchParentSize().padding(end = 58.dp))
+                        Modifier.matchParentSize().padding(end = 60.dp))
                     else EffectRuler(values[0], param.rulerStep, param.min, param.max, enabled,
                         select, { adjust(it, true) }, state::endGesture,
-                        Modifier.matchParentSize().padding(end = 45.dp, top = .5.dp, bottom = .5.dp), defaults.getOrNull(0), state.settings.vibration)
+                        Modifier.matchParentSize().padding(end = 60.dp, top = .5.dp, bottom = .5.dp), defaults.getOrNull(0), state.settings.vibration)
                 }
                 ValueBox(formatFixed(values[0] * factor, decimals) + unit, false, false,
                     Modifier.align(Alignment.CenterEnd).padding(end = 2.dp).width(56.dp).height(45.dp), 8f, enabled, { type(0) }) { type(0) }
@@ -477,23 +517,24 @@ private fun EffectChoice(param: EffectParam, raw: String, enabled: Boolean, effe
     }
     val sheet = pictures != null
     fun pick(i: Int) = set(formatFloats(floatArrayOf(i.toFloat())))
-    Row(Modifier.fillMaxWidth().height(38.dp).padding(start = 8.dp, end = 2.dp).alpha(if (enabled) 1f else 0.35f), verticalAlignment = Alignment.CenterVertically) {
-        Text(param.label, Modifier.width(70.dp).padding(end = 4.dp), color = Am.OnDark, maxLines = 2, lineHeight = 13.sp,
-            autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(8.sp, 12.sp, 0.5.sp))
-        Spacer(Modifier.width(3.dp))
-        if (param.options.size <= 3) Row(Modifier.weight(1f).height(30.dp).clip(PanelShape).selectableGroup(), Arrangement.spacedBy(1.dp)) {
+    val rail = LocalRail.current
+    Row(Modifier.fillMaxWidth().height(if (rail) 46.dp else 38.dp).padding(start = if (rail) 12.dp else 8.dp, end = if (rail) 10.dp else 2.dp).alpha(if (enabled) 1f else 0.35f), verticalAlignment = Alignment.CenterVertically) {
+        Text(param.label, Modifier.width(if (rail) 96.dp else 70.dp).padding(end = 4.dp), color = Am.OnDark, maxLines = 2, lineHeight = if (rail) 16.sp else 13.sp,
+            autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(9.sp, if (rail) 14.sp else 12.sp, 0.5.sp))
+        Spacer(Modifier.width(4.dp))
+        if (param.options.size <= 3) Row(Modifier.weight(1f).height(if (rail) 34.dp else 30.dp).clip(PanelShape).selectableGroup(), Arrangement.spacedBy(1.dp)) {
             param.options.forEachIndexed { i, option ->
                 val on = i == chosen
                 Box(Modifier.weight(1f).fillMaxHeight().background(if (on) PanelDark else Am.FieldHi.copy(alpha = 0.3f))
                     .selectable(on, enabled, Role.RadioButton) { if (!on) pick(i) }.padding(horizontal = 4.dp), contentAlignment = Alignment.Center) {
                     Text(option, color = if (on) Am.Accent else Am.OnDark, maxLines = 1, softWrap = false, textAlign = TextAlign.Center,
-                        autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(8.sp, 13.sp, 0.5.sp))
+                        autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(9.sp, if (rail) 14.sp else 13.sp, 0.5.sp))
                 }
             }
-        } else Box(Modifier.weight(1f).height(30.dp)) {
+        } else Box(Modifier.weight(1f).height(if (rail) 34.dp else 30.dp)) {
             Row(Modifier.fillMaxSize().clip(PanelShape).background(Color(0x33000000)).clickable(enabled = enabled, role = Role.DropdownList) { open = true }
                 .padding(start = 10.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(param.options[chosen], Modifier.weight(1f), color = Am.Accent, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.End)
+                Text(param.options[chosen], Modifier.weight(1f), color = Am.Accent, fontSize = if (rail) 15.sp else 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.End)
                 Icon(app.absentmotion.ui.editor.ChromeIcons.ChevronDown, null, Modifier.padding(start = 4.dp).size(16.dp), tint = Am.Accent)
             }
             if (!sheet) Presence(open) {
@@ -587,18 +628,18 @@ private fun EffectPalette(param: EffectParam, raw: String, enabled: Boolean, tar
 }
 
 @Composable
-private fun FaceTrackRow(state: EditorState, layer: Layer, instance: XmlNode, enabled: Boolean) {
+private fun FaceTrackRow(state: EditorState, layer: Layer, instance: XmlNode, enabled: Boolean, objects: Boolean) {
     val index = state.effectIndex
     val scene = state.scene
     val face = remember(layer.node, instance, scene.fps) { scene.faceState(layer, instance) }
     Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 8.dp).alpha(if (enabled) 1f else 0.35f), verticalAlignment = Alignment.CenterVertically) {
         Text(stringResource(when (face) {
-            FaceState.NotVideo -> R.string.face_tracking_video_only
-            FaceState.NoFace -> R.string.face_tracking_none
+            FaceState.NotVideo -> if (objects) R.string.object_tracking_video_only else R.string.face_tracking_video_only
+            FaceState.NoFace -> if (objects) R.string.object_tracking_none else R.string.face_tracking_none
             FaceState.Partial -> R.string.face_tracking_partial
-            FaceState.Ready -> R.string.face_tracking_ready
+            FaceState.Ready -> if (objects) R.string.object_tracking_ready else R.string.face_tracking_ready
         }), Modifier.weight(1f).padding(end = 8.dp), color = Am.Caption, fontSize = 12.sp, lineHeight = 15.sp, maxLines = 2)
-        PaletteButton(stringResource(if (face == FaceState.Partial) R.string.face_tracking_again else R.string.face_tracking_pick), enabled && face != FaceState.NotVideo) {
+        PaletteButton(stringResource(if (face == FaceState.Partial) R.string.face_tracking_again else if (objects) R.string.object_tracking_pick else R.string.face_tracking_pick), enabled && face != FaceState.NotVideo) {
             state.pickFace(index, again = face == FaceState.Partial)
         }
     }
@@ -717,7 +758,7 @@ private fun readPalette(context: Context, uri: Uri): List<Int>? = runCatching {
     paletteSource(context, uri)?.let { (name, bytes) -> Palettes.fromFile(name, bytes) ?: pictureColors(bytes) }
 }.getOrNull()
 
-internal fun pictureColors(bytes: ByteArray, limit: Int = Palettes.MAX_PICTURE_COLORS): List<Int>? {
+internal fun pictureColors(bytes: ByteArray, limit: Int = Palettes.MAX_PICTURE_COLORS, reduced: Int = limit): List<Int>? {
     val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
     BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
     if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
@@ -728,7 +769,7 @@ internal fun pictureColors(bytes: ByteArray, limit: Int = Palettes.MAX_PICTURE_C
     val pixels = IntArray(width * height)
     bitmap.getPixels(pixels, 0, width, 0, 0, width, height)
     bitmap.recycle()
-    return (Palettes.fromStrip(pixels, width, height) ?: Palettes.fromPixels(pixels, limit)).takeIf { it.isNotEmpty() }
+    return (Palettes.fromStrip(pixels, width, height) ?: Palettes.fromPixels(pixels, limit, reduced)).takeIf { it.isNotEmpty() }
 }
 
 @Composable
@@ -751,9 +792,10 @@ private fun EffectColor(state: EditorState, layerId: Long, effectIndex: Int, key
     if (library) PaletteSheet(color) { library = false }
     val picker = stringResource(R.string.a11y_full_color_picker)
     val eyedropper = stringResource(R.string.a11y_eyedropper)
+    val rail = LocalRail.current
     Column {
-        Row(Modifier.fillMaxWidth().height(38.dp).padding(3.dp).alpha(if (enabled) 1f else 0.35f), verticalAlignment = Alignment.CenterVertically) {
-            PropertyLabel(param.label, active, enabled, Modifier.width(75.dp).fillMaxHeight().keyframeMark(keyed), select)
+        Row(Modifier.fillMaxWidth().height(if (rail) 46.dp else 38.dp).padding(horizontal = if (rail) 10.dp else 3.dp, vertical = 3.dp).alpha(if (enabled) 1f else 0.35f), verticalAlignment = Alignment.CenterVertically) {
+            PropertyLabel(param.label, active, enabled, Modifier.width(if (rail) 96.dp else 75.dp).fillMaxHeight().keyframeMark(keyed), select)
             Box(Modifier.weight(1f).fillMaxHeight().padding(5.dp).clip(PanelShape).background(Color(color))
                 .semantics { contentDescription = picker }.clickable(enabled = enabled, role = Role.Button) {
                     select()
@@ -761,17 +803,17 @@ private fun EffectColor(state: EditorState, layerId: Long, effectIndex: Int, key
                     expanded = false
                     state.fullColor = FullColor(color) { c, drag -> latestSet(formatColor(c), drag) }
                 })
-            Box(Modifier.size(32.dp).clickable(enabled = enabled, role = Role.Button) { select(); expanded = !expanded }, Alignment.Center) {
-                Icon(PanelIcons.Palette, stringResource(R.string.palettes), Modifier.size(20.dp), tint = Am.OnDark)
+            Box(Modifier.size(if (rail) 36.dp else 32.dp).clickable(enabled = enabled, role = Role.Button) { select(); expanded = !expanded }, Alignment.Center) {
+                Icon(PanelIcons.Palette, stringResource(R.string.palettes), Modifier.size(if (rail) 22.dp else 20.dp), tint = Am.OnDark)
             }
-            Text(raw.uppercase(), Modifier.width(82.dp).typeOnDoubleTap(enabled, onSelect = select) {
+            Text(raw.uppercase(), Modifier.width(if (rail) 88.dp else 82.dp).typeOnDoubleTap(enabled, onSelect = select) {
                 select()
                 state.keypad = KeypadRequest(listOf("R", "G", "B", "A").mapIndexed { i, label -> KeypadField(label, ((color ushr intArrayOf(16,8,0,24)[i]) and 255).toFloat(), "", 0f, 255f) }, 0) { next ->
                     var out = 0
                     next.forEachIndexed { i, value -> out = out or (value.roundToInt().coerceIn(0,255) shl intArrayOf(16,8,0,24)[i]) }
                     set(formatColor(out), false)
                 }
-            }, color = Am.OnDark, fontSize = deskSp(10f), textAlign = TextAlign.Center)
+            }, color = Am.OnDark, fontSize = if (rail) 12.sp else deskSp(10f), textAlign = TextAlign.Center)
         }
         val rose = remember(param.id) { mutableStateOf(false) }
         val side = remember(rose) { app.absentmotion.ui.editor.DropOrRiseSide(rose) }

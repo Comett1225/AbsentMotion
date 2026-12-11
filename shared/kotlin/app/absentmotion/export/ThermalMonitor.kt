@@ -34,9 +34,9 @@ data class ThermalState(
 internal fun thermalLevel(status: Int, headroom: Float, batteryCelsius: Float): ThermalLevel {
     fun over(value: Float, limit: Float) = !value.isNaN() && value >= limit
     return when {
-        status >= PowerManager.THERMAL_STATUS_CRITICAL || over(batteryCelsius, 45f) -> ThermalLevel.Critical
-        status == PowerManager.THERMAL_STATUS_SEVERE || over(batteryCelsius, 42f) || over(headroom, 1f) -> ThermalLevel.Hot
-        status == PowerManager.THERMAL_STATUS_MODERATE || over(batteryCelsius, 40f) || over(headroom, 0.95f) -> ThermalLevel.Warm
+        status >= PowerManager.THERMAL_STATUS_CRITICAL || over(batteryCelsius, 49f) || (status >= PowerManager.THERMAL_STATUS_SEVERE && over(batteryCelsius, 46f)) -> ThermalLevel.Critical
+        status >= PowerManager.THERMAL_STATUS_SEVERE || (status >= PowerManager.THERMAL_STATUS_MODERATE && over(batteryCelsius, 45f)) || (status <= 0 && over(batteryCelsius, 46f)) -> ThermalLevel.Hot
+        status == PowerManager.THERMAL_STATUS_MODERATE || (status >= PowerManager.THERMAL_STATUS_LIGHT && over(headroom, 1.0f)) || over(batteryCelsius, 43f) -> ThermalLevel.Warm
         else -> ThermalLevel.Normal
     }
 }
@@ -48,12 +48,22 @@ internal fun thermalMessage(level: ThermalLevel): UiText? = when (level) {
     ThermalLevel.Critical -> txt(R.string.export_thermal_critical)
 }
 
+internal fun exportThermalPauseMs(basePauseMs: Long, workNs: Long): Long {
+    if (basePauseMs <= 0L) return 0L
+    val workMs = workNs / 1_000_000L
+    if (workMs < 4L) return 0L
+    return if (basePauseMs >= 50L) minOf(basePauseMs, (workMs * 2L).coerceAtLeast(4L))
+    else minOf(basePauseMs, (workMs / 2L).coerceAtLeast(1L))
+}
+
 internal fun pauseMs(level: ThermalLevel): Long = when (level) {
     ThermalLevel.Normal -> 0
-    ThermalLevel.Warm -> 5
-    ThermalLevel.Hot -> 25
-    ThermalLevel.Critical -> 120
+    ThermalLevel.Warm -> 0
+    ThermalLevel.Hot -> 15
+    ThermalLevel.Critical -> 80
 }
+
+private const val HEADROOM_INTERVAL_MS = 12_000L
 
 class ThermalMonitor private constructor(context: Context) {
     private val app = context.applicationContext
@@ -63,6 +73,9 @@ class ThermalMonitor private constructor(context: Context) {
     private var users = 0
     private var poll: Job? = null
     private var listener: Any? = null
+    private var lastHeadroomAt = 0L
+    private var cachedHeadroom = Float.NaN
+    private var hotStreak = 0
 
     val state: StateFlow<ThermalState> = flow.asStateFlow()
 
@@ -70,10 +83,26 @@ class ThermalMonitor private constructor(context: Context) {
 
     fun refresh(): ThermalState {
         val status = if (Build.VERSION.SDK_INT >= 29) power?.currentThermalStatus ?: 0 else 0
-        val headroom = if (Build.VERSION.SDK_INT >= 30) runCatching { power?.getThermalHeadroom(10) ?: Float.NaN }.getOrDefault(Float.NaN) else Float.NaN
+        val now = System.currentTimeMillis()
+        val headroom = if (Build.VERSION.SDK_INT >= 30) {
+            if (now - lastHeadroomAt >= HEADROOM_INTERVAL_MS) {
+                lastHeadroomAt = now
+                cachedHeadroom = runCatching { power?.getThermalHeadroom(10) ?: Float.NaN }.getOrDefault(Float.NaN)
+            }
+            cachedHeadroom
+        } else Float.NaN
         val battery = app.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
             ?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, Int.MIN_VALUE)?.takeIf { it != Int.MIN_VALUE }?.let { it / 10f } ?: Float.NaN
-        val level = forced ?: thermalLevel(status, headroom, battery)
+        val raw = thermalLevel(status, headroom, battery)
+        val sustained = when {
+            raw >= ThermalLevel.Critical && status >= PowerManager.THERMAL_STATUS_CRITICAL -> { hotStreak = 2; raw }
+            raw >= ThermalLevel.Hot -> {
+                hotStreak++
+                if (hotStreak >= 2) raw else ThermalLevel.Warm
+            }
+            else -> { hotStreak = 0; raw }
+        }
+        val level = forced ?: sustained
         return ThermalState(level, status, headroom, battery).also { flow.value = it }
     }
 

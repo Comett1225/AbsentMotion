@@ -1,0 +1,9 @@
+_Java_app_absentmotion_pc_engine_DesktopNative_*
+_Java_app_absentmotion_media_FfampNative_*
+_am_jni_*
+_Java_app_absentmotion_audio_NativeFx_*
+_Java_app_absentmotion_ai_*
+_Java_app_absentmotion_media_FaceDetector_*
+_Java_app_absentmotion_media_MotionTracker_*
+_Java_app_absentmotion_media_ObjectTracker_*
+_tool_run

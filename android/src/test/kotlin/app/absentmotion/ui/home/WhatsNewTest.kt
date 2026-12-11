@@ -1,6 +1,8 @@
 package app.absentmotion.ui.home
 
 import app.absentmotion.TestData
+import app.absentmotion.ui.onboarding.ONBOARDING_DONE
+import app.absentmotion.ui.onboarding.ONBOARDING_LANGUAGE_CHOSEN
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -85,6 +87,9 @@ class WhatsNewTest {
     @Test
     fun versionKeyIgnoresSuffixes() {
         assertEquals("5.0.0", WhatsNewNotes.key("5.0.0 pre"))
+        assertEquals("5.5.4", WhatsNewNotes.key("5.5.4-test"))
+        assertEquals("5.5.4", WhatsNewNotes.key("5.5.4 test"))
+        assertEquals("5.5.4", WhatsNewNotes.key("v5.5.4-test"))
         assertEquals("4.4.1", WhatsNewNotes.key(" 4.4.1"))
         assertNull(WhatsNewNotes.key("pre"))
     }
@@ -105,12 +110,25 @@ class WhatsNewTest {
         }
     }
 
-    @Test fun aPatchVersionWithoutItsOwnNotesShowsTheReleaseNotesOnce() {
-        val files = setOf("4.4.0", "5.0.0")
-        assertEquals("5.0.0", WhatsNewNotes.notesFor("5.0.1", "4.4.1") { it in files })
-        assertEquals(null, WhatsNewNotes.notesFor("5.0.1", "5.0.0") { it in files })
+    @Test fun fallbackNotesPreferNewestInLineOrClosestOlderVersion() {
+        val files = setOf("4.4.0", "5.0.0", "5.0.2", "5.0.3")
+        assertEquals("5.0.3", WhatsNewNotes.notesFor("5.0.4", "5.0.3") { it in files })
+        assertEquals("5.0.0", WhatsNewNotes.notesFor("5.0.1", "5.0.0") { it in files })
         assertEquals("5.0.0", WhatsNewNotes.notesFor("5.0.0", "4.4.1") { it in files })
-        assertEquals(null, WhatsNewNotes.notesFor("5.1.0", "5.0.1") { it in files })
-        assertEquals("5.0.2", WhatsNewNotes.notesFor("5.0.2", "5.0.1") { it in files + "5.0.2" })
+        assertEquals("5.0.3", WhatsNewNotes.notesFor("5.1.0", "5.0.3") { it in files })
+        assertEquals("5.0.4", WhatsNewNotes.notesFor("5.0.4", "5.0.3") { it in files + "5.0.4" })
+    }
+
+    @Test fun pendingWaitsForOnboardingAndShowsAfterUpdatesEvenWithoutExactNotes() {
+        val available = listOf("5.5.3", "5.5.4")
+        val read: (String) -> WhatsNew = { version -> WhatsNew("What's new in $version", emptyList(), listOf(WhatsNewSection("New", listOf("Item")))) }
+        assertNull(WhatsNewNotes.pending("5.5.4", null, 0, available, read = read))
+        assertNull(WhatsNewNotes.pending("5.5.4", null, ONBOARDING_LANGUAGE_CHOSEN, available, read = read))
+        assertEquals("What's new in 5.5.4", WhatsNewNotes.pending("5.5.4", null, ONBOARDING_DONE, available, read = read)?.title)
+        assertEquals("What's new in 5.5.4", WhatsNewNotes.pending("5.5.4-test", "5.5.3", ONBOARDING_DONE, available, read = read)?.title)
+        assertNull(WhatsNewNotes.pending("5.5.4-test", "5.5.4", ONBOARDING_DONE, available, read = read))
+        assertEquals("What's new in 5.5.4", WhatsNewNotes.pending("5.5.5-test", "5.5.4", ONBOARDING_DONE, available, read = read)?.title)
+        assertEquals("What's new in 5.5.4", WhatsNewNotes.pending("5.6.0 test", "5.5.5", ONBOARDING_DONE, available, read = read)?.title)
+        assertNull(WhatsNewNotes.pending("5.5.5-test", "5.5.5", ONBOARDING_DONE, available, read = read))
     }
 }

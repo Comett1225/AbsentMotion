@@ -50,6 +50,7 @@ import app.absentmotion.export.ExportRecord
 import app.absentmotion.export.ExportRun
 import app.absentmotion.export.ExportTimes
 import app.absentmotion.export.FrameInterpolation
+import app.absentmotion.export.ImageKind
 import app.absentmotion.export.exportSize
 import app.absentmotion.export.frameCount
 import app.absentmotion.export.SmoothLevel
@@ -143,6 +144,80 @@ class DeskParityRoundTest {
             settle(900)
             onNodeWithText(title).assertExists()
             shot("1280-whats-new")
+            onAllNodesWithText(text(R.string.action_continue)).onFirst().performClick()
+            settle()
+            onNodeWithText(title).assertDoesNotExist()
+            assertEquals(key, app.settings.whatsNewSeen)
+        }
+        session(1280, 800) {
+            settle(900)
+            onNodeWithText(title).assertDoesNotExist()
+        }
+    }
+
+    @Test fun freshInstallShowsOnboardingFirstThenWhatsNew() {
+        val key = WhatsNewNotes.key(app.absentmotion.desk.DeskInfo.version)!!
+        val notes = WhatsNewNotes.notesFor(key, null) { repo.resolve("shared/assets/whats-new/$it.md").isFile }!!
+        val title = WhatsNew.parse(repo.resolve("shared/assets/whats-new/$notes.md").readText()).title
+        System.clearProperty("am.whatsNew")
+        System.setProperty("am.onboarding", "language")
+        try {
+            prepare("fresh-whatsnew")
+            DeskAppState().settings.apply { onboarding = 0; lookChosen = false; whatsNewSeen = null; tutorialAsk = 0 }
+            Tutorial.offerDismissed = false
+            session(1280, 800) { app ->
+                settle(900)
+                onNodeWithText(text(R.string.desk_welcome_title)).assertExists()
+                onNodeWithText(title).assertDoesNotExist()
+                assertNull(app.settings.whatsNewSeen)
+                onAllNodesWithText(text(R.string.action_continue)).onFirst().performClick()
+                settle()
+                onNodeWithText(text(R.string.theme_select)).assertExists()
+                onNodeWithText(title).assertDoesNotExist()
+                onAllNodesWithText(text(R.string.action_continue)).onFirst().performClick()
+                settle()
+                onNodeWithText(text(R.string.desk_welcome_updates_title)).assertExists()
+                onNodeWithText(title).assertDoesNotExist()
+                assertNull(app.settings.whatsNewSeen)
+                onNodeWithText(text(R.string.desk_welcome_start)).performClick()
+                settle(900)
+                assertEquals(ONBOARDING_DONE, app.settings.onboarding)
+                onNodeWithText(title).assertExists()
+                assertNull(app.settings.whatsNewSeen)
+                onNodeWithText(text(R.string.tutorial_offer_title)).assertDoesNotExist()
+                onAllNodesWithText(text(R.string.action_continue)).onFirst().performClick()
+                settle()
+                onNodeWithText(title).assertDoesNotExist()
+                assertEquals(key, app.settings.whatsNewSeen)
+                onNodeWithText(text(R.string.tutorial_offer_title)).assertExists()
+            }
+            session(1280, 800) {
+                settle(900)
+                onNodeWithText(title).assertDoesNotExist()
+            }
+        } finally {
+            System.setProperty("am.onboarding", "done")
+        }
+    }
+
+    @Test fun whatsNewStaysHiddenInEditorAndMarksSeenOnlyOnClose() {
+        val key = WhatsNewNotes.key(app.absentmotion.desk.DeskInfo.version)!!
+        val notes = WhatsNewNotes.notesFor(key, null) { repo.resolve("shared/assets/whats-new/$it.md").isFile }!!
+        val title = WhatsNew.parse(repo.resolve("shared/assets/whats-new/$notes.md").readText()).title
+        System.clearProperty("am.whatsNew")
+        prepare("editor-whatsnew")
+        DeskAppState().settings.whatsNewSeen = "5.0.0"
+        session(1280, 800) { app ->
+            settle(900)
+            onNodeWithText(title).assertExists()
+            assertEquals("5.0.0", app.settings.whatsNewSeen)
+            openEditor(app, "styles.xml")
+            settle()
+            onNodeWithText(title).assertDoesNotExist()
+            assertEquals("5.0.0", app.settings.whatsNewSeen)
+            runBlocking { app.closeEditor() }
+            settle(900)
+            onNodeWithText(title).assertExists()
             onAllNodesWithText(text(R.string.action_continue)).onFirst().performClick()
             settle()
             onNodeWithText(title).assertDoesNotExist()
@@ -351,10 +426,13 @@ class DeskParityRoundTest {
         }
     }
 
-    private fun ComposeUiTest.timeLeft(percent: String): Int? {
+    private fun ComposeUiTest.leftLabel(percent: String): String? {
         val row = onNodeWithText(percent).onParent().onChildren().fetchSemanticsNodes().map { it.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text }
-        return row.getOrNull(row.indexOf(percent) + 1)?.split(":")?.takeIf { it.size == 2 }?.let { (minutes, seconds) -> minutes.toInt() * 60 + seconds.toInt() }
+        return row.getOrNull(row.indexOf(percent) + 1)
     }
+
+    private fun ComposeUiTest.timeLeft(percent: String): Int? =
+        leftLabel(percent)?.split(":")?.takeIf { it.size == 2 }?.let { (minutes, seconds) -> minutes.toInt() * 60 + seconds.toInt() }
 
     private fun ComposeUiTest.startAiExport() {
         onAllNodesWithText(text(R.string.export)).filter(hasClickAction()).onLast().performClick()
@@ -388,12 +466,12 @@ class DeskParityRoundTest {
                 runOnIdle { editor.exportOpen = true }
                 settle(900)
                 startAiExport()
-                waitUntil(timeoutMillis = 30_000) { onAllNodesWithText("37%").fetchSemanticsNodes().isNotEmpty() && timeLeft("37%") != null }
+                waitUntil(timeoutMillis = 30_000) { onAllNodesWithText("37%").fetchSemanticsNodes().isNotEmpty() && leftLabel("37%") == text(R.string.export_less_than_minute) }
                 onNodeWithText(text(R.string.export_running_ai_smooth)).assertExists()
                 onAllNodesWithText(text(R.string.export_running_video)).assertCountEquals(0)
                 assertEquals(R.string.export_running_ai_smooth, DeskExports.title)
                 assertEquals(0.375f, DeskExports.fraction)
-                assertTrue(timeLeft("37%")!! <= 5)
+                assertEquals(text(R.string.export_less_than_minute), leftLabel("37%"))
                 val row = onNodeWithText("37%").getBoundsInRoot().top
                 shot("ai-smooth-downloading")
                 Thread.sleep(4_000)
@@ -442,8 +520,12 @@ class DeskParityRoundTest {
                 onAllNodesWithText(text(R.string.export_notify_failed)).assertCountEquals(0)
             }
         } finally {
+            fetched.complete(Unit)
             held.countDown()
             stuck.countDown()
+            ExportRun.cancel()
+            val deadline = System.nanoTime() + 5_000_000_000L
+            while (ExportRun.running && System.nanoTime() < deadline) Thread.sleep(20)
             AiSmooth.fetch = fetch
             ExportAudio.mixFor = mix
         }
@@ -484,7 +566,15 @@ class DeskParityRoundTest {
                 settle(900)
                 onNode(hasText("180p") and hasClickAction()).assertExists()
                 onAllNodesWithText(if (kind == ExportKind.Gif) "12fps" else "48fps").assertCountEquals(0)
-                onAllNodes(slider).assertCountEquals(if (kind == ExportKind.Gif) 1 else 2)
+                onAllNodes(slider).assertCountEquals(1)
+                if (kind == ExportKind.Sequence) {
+                    onNode(hasText(text(ImageKind.Jpeg.label)) and hasClickAction()).performScrollTo().performClick()
+                    settle()
+                    onAllNodes(slider).assertCountEquals(2)
+                    onNode(hasText(text(ImageKind.Png.label)) and hasClickAction()).performScrollTo().performClick()
+                    settle()
+                    onAllNodes(slider).assertCountEquals(1)
+                }
                 onAllNodes(slider).onFirst().performScrollTo().performTouchInput { click(if (fps == 30) centerRight else centerLeft) }
                 settle()
                 onAllNodesWithText("${fps}fps").assertCountEquals(2)
@@ -525,7 +615,7 @@ class DeskParityRoundTest {
             }
             settle()
             onNode(hasText("360p") and hasClickAction()).assertExists()
-            onAllNodes(slider).assertCountEquals(if (kind == ExportKind.Gif) 1 else 2)
+            onAllNodes(slider).assertCountEquals(1)
             onAllNodesWithText(text(R.string.ok)).assertCountEquals(0)
             shot("page-${kind.name.lowercase()}-$name")
             onAllNodes(slider).onFirst().performScrollTo().performTouchInput { click(centerRight) }
@@ -533,6 +623,11 @@ class DeskParityRoundTest {
             assertEquals(if (kind == ExportKind.Gif) 30 else 60, s.fps)
             onNode(hasText(text(R.string.export)) and hasClickAction()).performClick()
             assertEquals(1, exported)
+            if (kind == ExportKind.Sequence) {
+                onNode(hasText(text(ImageKind.Jpeg.label)) and hasClickAction()).performScrollTo().performClick()
+                settle()
+                onAllNodes(slider).assertCountEquals(2)
+            }
         }
     }
 

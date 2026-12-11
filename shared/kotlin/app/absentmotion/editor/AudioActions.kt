@@ -7,6 +7,7 @@ import app.absentmotion.audio.MAX_GAIN
 import app.absentmotion.audio.mutes
 import app.absentmotion.model.Layer
 import app.absentmotion.model.MediaDeclaration
+import app.absentmotion.model.Scene
 import app.absentmotion.model.XmlNode
 import app.absentmotion.model.formatFloats
 import app.absentmotion.model.remapped
@@ -18,16 +19,18 @@ internal suspend fun EditorState.addRecording(context: Context, media: MediaDecl
     return true
 }
 
-fun EditorState.addAudio(media: MediaDeclaration) {
-    if (media.duration <= 0) return
-    val document = scene
+fun Scene.audioLayer(media: MediaDeclaration, frame: Int): Layer? {
+    if (media.duration <= 0) return null
     val duration = (media.duration / 1000).toInt()
-    val id = Layer.newId()
-    val layer = Layer(XmlNode("audio", linkedMapOf("id" to "$id", "label" to media.title,
-        "startTime" to "${document.frameStart(frame)}", "endTime" to "${document.endTimeFor(frame, duration)}",
+    return Layer(XmlNode("audio", linkedMapOf("id" to "${Layer.newId()}", "label" to media.title,
+        "startTime" to "${frameStart(frame)}", "endTime" to "${endTimeFor(frame, duration)}",
         "src" to media.uri, "outTime" to "$duration", "mediaFillMode" to "fill")))
+}
+
+fun EditorState.addAudio(media: MediaDeclaration) {
+    val layer = scene.audioLayer(media, frame) ?: return
     edit { it.add(layer, listOf(media)) }
-    selectedId = id; panel = EditorPanel.Tools; addOpen = false
+    selectedId = layer.id; panel = EditorPanel.Tools; addOpen = false
 }
 
 fun Layer.extractedAudio(id: Long): Layer? {

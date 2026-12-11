@@ -44,9 +44,17 @@ internal data class JsLimits(
 ) {
     fun array() = longArrayOf(memory, stack, ticksBetweenCalls, ticksTotal, msBetweenCalls, wasmFuel, wasmMemory, wasmModules)
 
+    fun forTool(signed: Boolean, ramBytes: Long): JsLimits = if (!signed || !is64Bit) this else copy(wasmMemory = signedWasmMemory(ramBytes))
+
     companion object {
         val Event = JsLimits(ticksBetweenCalls = 20_000, ticksTotal = 100_000, msBetweenCalls = 5_000)
     }
+}
+
+internal fun signedWasmMemory(ramBytes: Long): Long = when {
+    ramBytes >= 6L shl 30 -> 512L shl 20
+    ramBytes >= 3L shl 30 -> 256L shl 20
+    else -> 128L shl 20
 }
 
 private val is64Bit: Boolean = (System.getProperty("os.arch") ?: "").let { "64" in it || it == "aarch64" }

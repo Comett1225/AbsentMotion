@@ -638,14 +638,64 @@
    "description": "Envuelve la capa en una caja cuya anchura, altura y profundidad eliges.",
    "name": "Caja",
    "params": {
+    "alElev": {
+     "label": "Elevación"
+    },
+    "alLight": {
+     "label": "Dirección"
+    },
+    "alZ": {
+     "label": "Posición Z"
+    },
+    "alight": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
+    "ambient": {
+     "label": "Ambiente"
+    },
     "depth": {
      "label": "Profundidad"
+    },
+    "faceStyle": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
+    "glossiness": {
+     "label": "Nitidez del brillo"
     },
     "height": {
      "label": "Altura"
     },
     "light": {
      "label": "Ángulo de luz"
+    },
+    "lightColor": {
+     "label": "Color de la luz"
+    },
+    "lightHeight": {
+     "label": "Altura de la luz"
+    },
+    "lightStyle": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
+    "lighting": {
+     "label": "Iluminación",
+     "options": [
+      "Clásica",
+      "Suave",
+      "Directa"
+     ]
     },
     "perspective": {
      "label": "Perspectiva"
@@ -674,28 +724,21 @@
     "smoothing": {
      "label": "Suavizado"
     },
-    "width": {
-     "label": "Anchura"
-    },
-    "lighting": {
-     "label": "Iluminación",
+    "texAnchor": {
+     "label": "Anclaje de textura",
      "options": [
-      "Clásica",
-      "Suave",
-      "Directa"
+      "Centro",
+      "Esquina"
      ]
     },
-    "ambient": {
-     "label": "Ambiente"
+    "texAngle": {
+     "label": "Ángulo de textura"
     },
-    "lightHeight": {
-     "label": "Altura de la luz"
+    "texCrop": {
+     "label": "Recorte de textura"
     },
-    "lightColor": {
-     "label": "Color de la luz"
-    },
-    "glossiness": {
-     "label": "Nitidez del brillo"
+    "texMirror": {
+     "label": "Espejo"
     },
     "texMode": {
      "label": "Textura",
@@ -705,60 +748,17 @@
       "Estirar"
      ]
     },
+    "texOffset": {
+     "label": "Desplazamiento de textura"
+    },
     "texRepeatX": {
      "label": "Repetir X"
     },
     "texRepeatY": {
      "label": "Repetir Y"
     },
-    "texMirror": {
-     "label": "Espejo"
-    },
-    "texAngle": {
-     "label": "Ángulo de textura"
-    },
-    "texOffset": {
-     "label": "Desplazamiento de textura"
-    },
-    "texCrop": {
-     "label": "Recorte de textura"
-    },
-    "texAnchor": {
-     "label": "Anclaje de textura",
-     "options": [
-      "Centro",
-      "Esquina"
-     ]
-    },
-    "alight": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
-    },
-    "alZ": {
-     "label": "Posición Z"
-    },
-    "alLight": {
-     "label": "Dirección"
-    },
-    "alElev": {
-     "label": "Elevación"
-    },
-    "faceStyle": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
-    },
-    "lightStyle": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
+    "width": {
+     "label": "Anchura"
     }
    }
   },
@@ -814,6 +814,58 @@
     }
    }
   },
+  "brokenglass": {
+   "description": "Rompe la imagen como un cristal golpeado en el punto de impacto: las grietas salen desde él, luego los fragmentos se sueltan y salen despedidos, girando en 3D y cayendo. Anima Progreso de 0 a 100 % para pasar del cristal entero a los fragmentos volando. Los proyectos guardados mantienen el aspecto Clásico.",
+   "name": "Cristal roto",
+   "params": {
+    "crackBright": {
+     "label": "Brillo de grietas"
+    },
+    "crackWidth": {
+     "label": "Grosor de grietas"
+    },
+    "cracks": {
+     "label": "Líneas de grietas"
+    },
+    "debris": {
+     "label": "Fragmentos"
+    },
+    "edges": {
+     "label": "Resalte de bordes"
+    },
+    "force": {
+     "label": "Fuerza"
+    },
+    "gravity": {
+     "label": "Gravedad"
+    },
+    "impact": {
+     "label": "Punto de impacto"
+    },
+    "pieces": {
+     "label": "Fragmentos"
+    },
+    "progress": {
+     "label": "Progreso"
+    },
+    "seed": {
+     "label": "Semilla"
+    },
+    "spin": {
+     "label": "Giro"
+    },
+    "style": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Añicos"
+     ]
+    },
+    "tilt": {
+     "label": "Inclinación 3D"
+    }
+   }
+  },
   "bulge": {
    "description": "Abomba la capa hacia fuera como una lente (Fuerza positiva) o la pellizca hacia el Centro (negativa) dentro de un círculo de Radio, una fracción del tamaño de la capa. Con Medir en Pantalla, Radio es una fracción de la pantalla. Con Atenuación en Suave, la lente se funde con más suavidad con el resto de la capa.",
    "name": "Pellizco/Abultamiento",
@@ -824,6 +876,13 @@
     "center": {
      "label": "Centro"
     },
+    "curve": {
+     "label": "Atenuación",
+     "options": [
+      "Clásica",
+      "Suave"
+     ]
+    },
     "radius": {
      "label": "Radio"
     },
@@ -832,13 +891,6 @@
      "options": [
       "Capa",
       "Pantalla"
-     ]
-    },
-    "curve": {
-     "label": "Atenuación",
-     "options": [
-      "Clásica",
-      "Suave"
      ]
     }
    }
@@ -881,6 +933,9 @@
     },
     "height": {
      "label": "Altura"
+    },
+    "legacy": {
+     "label": "Coordenadas antiguas"
     },
     "lightColor": {
      "label": "Color de luz"
@@ -950,11 +1005,11 @@
    "description": "Reduce los colores a unas pocas bandas y dibuja contornos donde la imagen cambia bruscamente. Intensidad define cuántos bordes reciben contorno.",
    "name": "Caricatura",
    "params": {
-    "strength": {
-     "label": "Intensidad"
-    },
     "color": {
      "label": "Color del contorno"
+    },
+    "strength": {
+     "label": "Intensidad"
     }
    }
   },
@@ -962,26 +1017,26 @@
    "description": "Reconstruye la imagen a partir de sus canales rojo, verde y azul: cada canal añade su propio color, luego Gamma curva cada canal y Desplazamiento los sube o baja todos.",
    "name": "Mezclador de canales",
    "params": {
-    "red": {
-     "label": "Rojo"
-    },
-    "green": {
-     "label": "Verde"
-    },
     "blue": {
      "label": "Azul"
-    },
-    "gammaRed": {
-     "label": "Gamma rojo"
-    },
-    "gammaGreen": {
-     "label": "Gamma verde"
     },
     "gammaBlue": {
      "label": "Gamma azul"
     },
+    "gammaGreen": {
+     "label": "Gamma verde"
+    },
+    "gammaRed": {
+     "label": "Gamma rojo"
+    },
+    "green": {
+     "label": "Verde"
+    },
     "offset": {
      "label": "Desplazamiento"
+    },
+    "red": {
+     "label": "Rojo"
     }
    }
   },
@@ -1100,11 +1155,11 @@
     "angle": {
      "label": "Ángulo"
     },
-    "color": {
-     "label": "Color"
-    },
     "cells": {
      "label": "Cantidad"
+    },
+    "color": {
+     "label": "Color"
     },
     "offset": {
      "label": "Desplazamiento"
@@ -1133,14 +1188,14 @@
     "key": {
      "label": "Color clave"
     },
-    "softness": {
-     "label": "Suavidad"
-    },
-    "tolerance": {
-     "label": "Tolerancia"
-    },
     "luma": {
      "label": "Peso de luma"
+    },
+    "neutralLuma": {
+     "label": "Luminancia neutra"
+    },
+    "softness": {
+     "label": "Suavidad"
     },
     "style": {
      "label": "Estilo",
@@ -1149,8 +1204,8 @@
       "Estándar"
      ]
     },
-    "neutralLuma": {
-     "label": "Luminancia neutra"
+    "tolerance": {
+     "label": "Tolerancia"
     }
    }
   },
@@ -1199,15 +1254,15 @@
     "radius": {
      "label": "Radio"
     },
-    "strength": {
-     "label": "Intensidad"
-    },
     "reach": {
      "label": "Medir en",
      "options": [
       "Capa",
       "Pantalla"
      ]
+    },
+    "strength": {
+     "label": "Intensidad"
     },
     "style": {
      "label": "Estilo",
@@ -1231,8 +1286,14 @@
     "contrast": {
      "label": "Contraste"
     },
+    "gain": {
+     "label": "Intensidad"
+    },
     "intensity": {
      "label": "Intensidad"
+    },
+    "legacy": {
+     "label": "Coordenadas antiguas"
     },
     "octaves": {
      "label": "Octavas"
@@ -1258,6 +1319,13 @@
    "description": "Redibuja la capa como una impresión de revista: puntos cian, magenta, amarillo y negro en cuatro tramas giradas.",
    "name": "Puntos de semitono CMYK",
    "params": {
+    "alight": {
+     "label": "Disposición",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
     "amount": {
      "label": "Cantidad"
     },
@@ -1278,13 +1346,6 @@
      "options": [
       "Clásico",
       "Nítido"
-     ]
-    },
-    "alight": {
-     "label": "Disposición",
-     "options": [
-      "Clásico",
-      "Estándar"
      ]
     }
    }
@@ -1320,11 +1381,11 @@
     "midtones": {
      "label": "Medios tonos"
     },
-    "shadows": {
-     "label": "Sombras"
-    },
     "preserve": {
      "label": "Mantener brillo"
+    },
+    "shadows": {
+     "label": "Sombras"
     },
     "style": {
      "label": "Estilo",
@@ -1429,15 +1490,15 @@
     "fill": {
      "label": "Relleno"
     },
+    "offset": {
+     "label": "Desplazamiento"
+    },
     "spread": {
      "label": "Dispersión",
      "options": [
       "Desenfoque",
       "Distancia"
      ]
-    },
-    "offset": {
-     "label": "Desplazamiento"
     }
    }
   },
@@ -1460,11 +1521,11 @@
     "fill": {
      "label": "Relleno"
     },
+    "offset": {
+     "label": "Desplazamiento"
+    },
     "phase": {
      "label": "Fase"
-    },
-    "width": {
-     "label": "Ancho"
     },
     "spread": {
      "label": "Dispersión",
@@ -1473,8 +1534,8 @@
       "Distancia"
      ]
     },
-    "offset": {
-     "label": "Desplazamiento"
+    "width": {
+     "label": "Ancho"
     }
    }
   },
@@ -1482,6 +1543,13 @@
    "description": "Dibuja tiras de papel apiladas cuya altura sigue el brillo o la opacidad de la capa, como un paisaje de curvas de nivel.",
    "name": "Tiras de contorno",
    "params": {
+    "alight": {
+     "label": "Disposición",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
     "angle": {
      "label": "Ángulo"
     },
@@ -1522,9 +1590,6 @@
     "phase": {
      "label": "Fase"
     },
-    "thickness": {
-     "label": "Grosor"
-    },
     "style": {
      "label": "Estilo",
      "options": [
@@ -1532,12 +1597,8 @@
       "Apilado"
      ]
     },
-    "alight": {
-     "label": "Disposición",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
+    "thickness": {
+     "label": "Grosor"
     }
    }
   },
@@ -1603,8 +1664,47 @@
    "description": "Coloca la capa en tres barras que se cruzan en el centro.",
    "name": "Cruz de tres ejes",
    "params": {
+    "alElev": {
+     "label": "Elevación"
+    },
+    "alLight": {
+     "label": "Dirección"
+    },
+    "alZ": {
+     "label": "Posición Z"
+    },
+    "alight": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
+    "ambient": {
+     "label": "Ambiente"
+    },
+    "glossiness": {
+     "label": "Nitidez del brillo"
+    },
+    "keep": {
+     "label": "Mantener capa"
+    },
     "light": {
      "label": "Ángulo de luz"
+    },
+    "lightColor": {
+     "label": "Color de la luz"
+    },
+    "lightHeight": {
+     "label": "Altura de la luz"
+    },
+    "lighting": {
+     "label": "Iluminación",
+     "options": [
+      "Clásica",
+      "Suave",
+      "Directa"
+     ]
     },
     "perspective": {
      "label": "Perspectiva"
@@ -1636,31 +1736,28 @@
     "smoothing": {
      "label": "Suavizado"
     },
-    "thickness": {
-     "label": "Grosor"
-    },
-    "keep": {
-     "label": "Mantener capa"
-    },
-    "lighting": {
-     "label": "Iluminación",
+    "style": {
+     "label": "Estilo",
      "options": [
-      "Clásica",
-      "Suave",
-      "Directa"
+      "Clásico",
+      "Estándar"
      ]
     },
-    "ambient": {
-     "label": "Ambiente"
+    "texAnchor": {
+     "label": "Anclaje de textura",
+     "options": [
+      "Centro",
+      "Esquina"
+     ]
     },
-    "lightHeight": {
-     "label": "Altura de la luz"
+    "texAngle": {
+     "label": "Ángulo de textura"
     },
-    "lightColor": {
-     "label": "Color de la luz"
+    "texCrop": {
+     "label": "Recorte de textura"
     },
-    "glossiness": {
-     "label": "Nitidez del brillo"
+    "texMirror": {
+     "label": "Espejo"
     },
     "texMode": {
      "label": "Textura",
@@ -1670,37 +1767,46 @@
       "Estirar"
      ]
     },
+    "texOffset": {
+     "label": "Desplazamiento de textura"
+    },
     "texRepeatX": {
      "label": "Repetir X"
     },
     "texRepeatY": {
      "label": "Repetir Y"
     },
-    "texMirror": {
-     "label": "Espejo"
+    "thickness": {
+     "label": "Grosor"
+    }
+   }
+  },
+  "cube": {
+   "description": "Envuelve la capa en todas las caras de una caja que puedes girar en 3D, con luz y profundidad.",
+   "name": "Cubo",
+   "params": {
+    "alDepth": {
+     "label": "Profundidad"
     },
-    "texAngle": {
-     "label": "Ángulo de textura"
+    "alElev": {
+     "label": "Elevación"
     },
-    "texOffset": {
-     "label": "Desplazamiento de textura"
+    "alHeight": {
+     "label": "Altura"
     },
-    "texCrop": {
-     "label": "Recorte de textura"
+    "alLight": {
+     "label": "Dirección"
     },
-    "texAnchor": {
-     "label": "Anclaje de textura",
+    "alShading": {
+     "label": "Sombreado",
      "options": [
-      "Centro",
-      "Esquina"
+      "Plano",
+      "Luz puntual",
+      "Luz direccional"
      ]
     },
-    "style": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
+    "alZ": {
+     "label": "Posición Z"
     },
     "alight": {
      "label": "Estilo",
@@ -1709,26 +1815,40 @@
       "Estándar"
      ]
     },
-    "alZ": {
-     "label": "Posición Z"
+    "ambient": {
+     "label": "Ambiente"
     },
-    "alLight": {
-     "label": "Dirección"
-    },
-    "alElev": {
-     "label": "Elevación"
-    }
-   }
-  },
-  "cube": {
-   "description": "Envuelve la capa en cada cara de un cubo giratorio con bordes redondeados e iluminación.",
-   "name": "Cubo",
-   "params": {
     "edge": {
-     "label": "Tamaño"
+     "label": "Ancho"
+    },
+    "glossiness": {
+     "label": "Brillo especular"
     },
     "light": {
      "label": "Ángulo de luz"
+    },
+    "lightColor": {
+     "label": "Color"
+    },
+    "lightHeight": {
+     "label": "Altura de la luz"
+    },
+    "lighting": {
+     "label": "Iluminación",
+     "options": [
+      "Clásica",
+      "Suave",
+      "Directa"
+     ]
+    },
+    "orientA": {
+     "label": "Orientación α"
+    },
+    "orientB": {
+     "label": "Orientación β"
+    },
+    "orientG": {
+     "label": "Orientación γ"
     },
     "perspective": {
      "label": "Perspectiva"
@@ -1749,7 +1869,7 @@
      "label": "Escala"
     },
     "shading": {
-     "label": "Sombreado"
+     "label": "Intensidad de la luz"
     },
     "shine": {
      "label": "Brillo"
@@ -1757,25 +1877,28 @@
     "smoothing": {
      "label": "Suavizado"
     },
-    "lighting": {
-     "label": "Iluminación",
+    "style": {
+     "label": "Estilo",
      "options": [
-      "Clásica",
-      "Suave",
-      "Directa"
+      "Clásico",
+      "Estándar"
      ]
     },
-    "ambient": {
-     "label": "Ambiente"
+    "texAnchor": {
+     "label": "Anclaje de textura",
+     "options": [
+      "Centro",
+      "Esquina"
+     ]
     },
-    "lightHeight": {
-     "label": "Altura de la luz"
+    "texAngle": {
+     "label": "Ángulo de textura"
     },
-    "lightColor": {
-     "label": "Color de la luz"
+    "texCrop": {
+     "label": "Recorte"
     },
-    "glossiness": {
-     "label": "Nitidez del brillo"
+    "texMirror": {
+     "label": "Espejo"
     },
     "texMode": {
      "label": "Textura",
@@ -1785,62 +1908,14 @@
       "Estirar"
      ]
     },
+    "texOffset": {
+     "label": "Desplazamiento de textura"
+    },
     "texRepeatX": {
      "label": "Repetir X"
     },
     "texRepeatY": {
      "label": "Repetir Y"
-    },
-    "texMirror": {
-     "label": "Espejo"
-    },
-    "texAngle": {
-     "label": "Ángulo de textura"
-    },
-    "texOffset": {
-     "label": "Desplazamiento de textura"
-    },
-    "texCrop": {
-     "label": "Recorte de textura"
-    },
-    "texAnchor": {
-     "label": "Anclaje de textura",
-     "options": [
-      "Centro",
-      "Esquina"
-     ]
-    },
-    "style": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
-    },
-    "alight": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
-    },
-    "alZ": {
-     "label": "Posición Z"
-    },
-    "alLight": {
-     "label": "Dirección"
-    },
-    "alElev": {
-     "label": "Elevación"
-    },
-    "alHeight": {
-     "label": "Altura"
-    },
-    "alDepth": {
-     "label": "Profundidad"
-    },
-    "alShading": {
-     "label": "Sombreado"
     }
    }
   },
@@ -1862,6 +1937,13 @@
       "Abajo"
      ]
     },
+    "edgeStyle": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
     "offset": {
      "label": "Desplazamiento"
     },
@@ -1870,13 +1952,6 @@
     },
     "stretch": {
      "label": "Estirar"
-    },
-    "edgeStyle": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
     }
    }
   },
@@ -1884,11 +1959,47 @@
    "description": "Envuelve la capa alrededor de un cilindro y sobre sus extremos redondos.",
    "name": "Cilindro",
    "params": {
+    "alElev": {
+     "label": "Elevación"
+    },
+    "alLight": {
+     "label": "Dirección"
+    },
+    "alZ": {
+     "label": "Posición Z"
+    },
+    "alight": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
+    "ambient": {
+     "label": "Ambiente"
+    },
+    "glossiness": {
+     "label": "Nitidez del brillo"
+    },
     "height": {
      "label": "Altura"
     },
     "light": {
      "label": "Ángulo de luz"
+    },
+    "lightColor": {
+     "label": "Color de la luz"
+    },
+    "lightHeight": {
+     "label": "Altura de la luz"
+    },
+    "lighting": {
+     "label": "Iluminación",
+     "options": [
+      "Clásica",
+      "Suave",
+      "Directa"
+     ]
     },
     "perspective": {
      "label": "Perspectiva"
@@ -1920,25 +2031,21 @@
     "smoothing": {
      "label": "Suavizado"
     },
-    "lighting": {
-     "label": "Iluminación",
+    "texAnchor": {
+     "label": "Anclaje de textura",
      "options": [
-      "Clásica",
-      "Suave",
-      "Directa"
+      "Centro",
+      "Esquina"
      ]
     },
-    "ambient": {
-     "label": "Ambiente"
+    "texAngle": {
+     "label": "Ángulo de textura"
     },
-    "lightHeight": {
-     "label": "Altura de la luz"
+    "texCrop": {
+     "label": "Recorte de textura"
     },
-    "lightColor": {
-     "label": "Color de la luz"
-    },
-    "glossiness": {
-     "label": "Nitidez del brillo"
+    "texMirror": {
+     "label": "Espejo"
     },
     "texMode": {
      "label": "Textura",
@@ -1948,46 +2055,14 @@
       "Estirar"
      ]
     },
+    "texOffset": {
+     "label": "Desplazamiento de textura"
+    },
     "texRepeatX": {
      "label": "Repetir X"
     },
     "texRepeatY": {
      "label": "Repetir Y"
-    },
-    "texMirror": {
-     "label": "Espejo"
-    },
-    "texAngle": {
-     "label": "Ángulo de textura"
-    },
-    "texOffset": {
-     "label": "Desplazamiento de textura"
-    },
-    "texCrop": {
-     "label": "Recorte de textura"
-    },
-    "texAnchor": {
-     "label": "Anclaje de textura",
-     "options": [
-      "Centro",
-      "Esquina"
-     ]
-    },
-    "alight": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
-    },
-    "alZ": {
-     "label": "Posición Z"
-    },
-    "alLight": {
-     "label": "Dirección"
-    },
-    "alElev": {
-     "label": "Elevación"
     }
    }
   },
@@ -2007,15 +2082,15 @@
     "color": {
      "label": "Color"
     },
-    "threshold": {
-     "label": "Umbral"
-    },
     "style": {
      "label": "Estilo",
      "options": [
       "Clásico",
       "Estándar"
      ]
+    },
+    "threshold": {
+     "label": "Umbral"
     }
    }
   },
@@ -2053,6 +2128,9 @@
     "blur": {
      "label": "Radio"
     },
+    "exposure": {
+     "label": "Exposición"
+    },
     "falloff": {
      "label": "Atenuación"
     },
@@ -2064,6 +2142,9 @@
     },
     "intensity": {
      "label": "Intensidad"
+    },
+    "knee": {
+     "label": "Suavidad del umbral"
     },
     "limit": {
      "label": "Umbral"
@@ -2086,6 +2167,16 @@
     "softness": {
      "label": "Suavidad del umbral"
     },
+    "style": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
+    "threshold": {
+     "label": "Umbral"
+    },
     "tint": {
      "label": "Color de tinte"
     },
@@ -2094,22 +2185,6 @@
     },
     "vibrance": {
      "label": "Intensidad del color"
-    },
-    "exposure": {
-     "label": "Exposición"
-    },
-    "threshold": {
-     "label": "Umbral"
-    },
-    "knee": {
-     "label": "Suavidad del umbral"
-    },
-    "style": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
     }
    }
   },
@@ -2141,11 +2216,11 @@
    "description": "Oculta las partes de la capa que se parecen a las capas de detrás, así solo queda lo diferente. Umbral define cuánto debe diferir un punto para quedarse y Difuminado suaviza el borde.",
    "name": "Mate de diferencia",
    "params": {
-    "threshold": {
-     "label": "Umbral"
-    },
     "feather": {
      "label": "Difuminado"
+    },
+    "threshold": {
+     "label": "Umbral"
     }
    }
   },
@@ -2197,6 +2272,13 @@
     "offset": {
      "label": "Desplazamiento"
     },
+    "style": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
     "xchannel": {
      "label": "X",
      "options": [
@@ -2213,13 +2295,6 @@
       "G",
       "B",
       "Luminancia"
-     ]
-    },
-    "style": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
      ]
     }
    }
@@ -2263,6 +2338,9 @@
     "density": {
      "label": "Densidad"
     },
+    "dotRadius": {
+     "label": "Radio"
+    },
     "feather": {
      "label": "Difuminado"
     },
@@ -2275,17 +2353,14 @@
     "phase": {
      "label": "Fase"
     },
-    "dotRadius": {
-     "label": "Radio"
-    },
-    "zoom": {
-     "label": "Escala"
-    },
     "seed": {
      "label": "Semilla"
     },
     "slack": {
      "label": "Holgura"
+    },
+    "zoom": {
+     "label": "Escala"
     }
    }
   },
@@ -2321,14 +2396,14 @@
     "opacity": {
      "label": "Opacidad"
     },
+    "spread": {
+     "label": "Dispersión"
+    },
     "x": {
      "label": "Desplazamiento X"
     },
     "y": {
      "label": "Desplazamiento Y"
-    },
-    "spread": {
-     "label": "Dispersión"
     }
    }
   },
@@ -2357,15 +2432,15 @@
     "alpha": {
      "label": "Alfa"
     },
+    "count": {
+     "label": "Número"
+    },
     "mode": {
      "label": "Composición",
      "options": [
       "Encima",
       "Detrás"
      ]
-    },
-    "count": {
-     "label": "Número"
     },
     "seconds": {
      "label": "Segundos"
@@ -2386,6 +2461,12 @@
    "description": "Líneas brillantes donde cambia la imagen y oscuro en el resto. Tinta dibuja líneas oscuras sobre blanco; Color mantiene los colores propios de la imagen en los bordes.",
    "name": "Hallar bordes",
    "params": {
+    "invert": {
+     "label": "Invertir"
+    },
+    "spacing": {
+     "label": "Suavizado"
+    },
     "strength": {
      "label": "Intensidad"
     },
@@ -2397,14 +2478,8 @@
       "Color"
      ]
     },
-    "spacing": {
-     "label": "Suavizado"
-    },
     "threshold": {
      "label": "Umbral"
-    },
-    "invert": {
-     "label": "Invertir"
     }
    }
   },
@@ -2430,29 +2505,23 @@
     "gamma": {
      "label": "Gamma"
     },
+    "hardEdges": {
+     "label": "Mezcla de bordes duros"
+    },
     "invert": {
      "label": "Invertir"
-    },
-    "own": {
-     "label": "Color de la imagen"
-    },
-    "spread": {
-     "label": "Expansión"
-    },
-    "threshold": {
-     "label": "Umbral"
-    },
-    "tint": {
-     "label": "Tinte"
-    },
-    "tintColor": {
-     "label": "Color de tinte"
     },
     "mask": {
      "label": "Enmascarar a la capa"
     },
+    "own": {
+     "label": "Color de la imagen"
+    },
     "smoothing": {
      "label": "Suavizado"
+    },
+    "spread": {
+     "label": "Expansión"
     },
     "strength": {
      "label": "Intensidad"
@@ -2464,8 +2533,14 @@
       "Estándar"
      ]
     },
-    "hardEdges": {
-     "label": "Mezcla de bordes duros"
+    "threshold": {
+     "label": "Umbral"
+    },
+    "tint": {
+     "label": "Tinte"
+    },
+    "tintColor": {
+     "label": "Color de tinte"
     }
    }
   },
@@ -2484,6 +2559,13 @@
     },
     "contourAngle": {
      "label": "Ángulo del contorno"
+    },
+    "contourStyle": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Líneas finas"
+     ]
     },
     "contours": {
      "label": "Renderizar contornos"
@@ -2535,13 +2617,6 @@
     },
     "thickness": {
      "label": "Grosor"
-    },
-    "contourStyle": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Líneas finas"
-     ]
     }
    }
   },
@@ -2549,11 +2624,47 @@
    "description": "Envuelve la capa alrededor de una esfera que puedes comprimir y aplanar.",
    "name": "Elipsoide",
    "params": {
+    "alElev": {
+     "label": "Elevación"
+    },
+    "alLight": {
+     "label": "Dirección"
+    },
+    "alZ": {
+     "label": "Posición Z"
+    },
+    "alight": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
+    "ambient": {
+     "label": "Ambiente"
+    },
     "flattenRatio": {
      "label": "Aplanamiento"
     },
+    "glossiness": {
+     "label": "Nitidez del brillo"
+    },
     "light": {
      "label": "Ángulo de luz"
+    },
+    "lightColor": {
+     "label": "Color de la luz"
+    },
+    "lightHeight": {
+     "label": "Altura de la luz"
+    },
+    "lighting": {
+     "label": "Iluminación",
+     "options": [
+      "Clásica",
+      "Suave",
+      "Directa"
+     ]
     },
     "perspective": {
      "label": "Perspectiva"
@@ -2585,25 +2696,21 @@
     "squeezeRatio": {
      "label": "Compresión"
     },
-    "lighting": {
-     "label": "Iluminación",
+    "texAnchor": {
+     "label": "Anclaje de textura",
      "options": [
-      "Clásica",
-      "Suave",
-      "Directa"
+      "Centro",
+      "Esquina"
      ]
     },
-    "ambient": {
-     "label": "Ambiente"
+    "texAngle": {
+     "label": "Ángulo de textura"
     },
-    "lightHeight": {
-     "label": "Altura de la luz"
+    "texCrop": {
+     "label": "Recorte de textura"
     },
-    "lightColor": {
-     "label": "Color de la luz"
-    },
-    "glossiness": {
-     "label": "Nitidez del brillo"
+    "texMirror": {
+     "label": "Espejo"
     },
     "texMode": {
      "label": "Textura",
@@ -2613,46 +2720,14 @@
       "Estirar"
      ]
     },
+    "texOffset": {
+     "label": "Desplazamiento de textura"
+    },
     "texRepeatX": {
      "label": "Repetir X"
     },
     "texRepeatY": {
      "label": "Repetir Y"
-    },
-    "texMirror": {
-     "label": "Espejo"
-    },
-    "texAngle": {
-     "label": "Ángulo de textura"
-    },
-    "texOffset": {
-     "label": "Desplazamiento de textura"
-    },
-    "texCrop": {
-     "label": "Recorte de textura"
-    },
-    "texAnchor": {
-     "label": "Anclaje de textura",
-     "options": [
-      "Centro",
-      "Esquina"
-     ]
-    },
-    "alight": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
-    },
-    "alZ": {
-     "label": "Posición Z"
-    },
-    "alLight": {
-     "label": "Dirección"
-    },
-    "alElev": {
-     "label": "Elevación"
     }
    }
   },
@@ -2796,8 +2871,8 @@
    "description": "Suaviza los bordes alfa de la capa, fundiéndolos desde el contorno. Más Iteraciones dan un fundido más suave y profundo. Estilo Clásico: Hacia dentro se funde con el contorno existente; Desenfocar alfa también extiende el borde suavizado hacia fuera.",
    "name": "Difuminar bordes",
    "params": {
-    "strength": {
-     "label": "Intensidad"
+    "iter": {
+     "label": "Iteraciones"
     },
     "mode": {
      "label": "Bordes",
@@ -2806,8 +2881,8 @@
       "Desenfocar alfa"
      ]
     },
-    "iter": {
-     "label": "Iteraciones"
+    "strength": {
+     "label": "Intensidad"
     },
     "style": {
      "label": "Estilo",
@@ -2937,6 +3012,12 @@
    "description": "Gira la capa como una tarjeta en 3D, con el dorso transparente, una imagen o un color.",
    "name": "Voltear capa",
    "params": {
+    "alZ": {
+     "label": "Posición Z"
+    },
+    "ambient": {
+     "label": "Ambiente"
+    },
     "axis": {
      "label": "Eje"
     },
@@ -2951,11 +3032,37 @@
     "backColor": {
      "label": "Color del dorso"
     },
+    "depthTravel": {
+     "label": "Recorrido en profundidad"
+    },
+    "glossiness": {
+     "label": "Nitidez del brillo"
+    },
     "light": {
      "label": "Ángulo de luz"
     },
+    "lightColor": {
+     "label": "Color de la luz"
+    },
+    "lightHeight": {
+     "label": "Altura de la luz"
+    },
+    "lighting": {
+     "label": "Iluminación",
+     "options": [
+      "Clásica",
+      "Suave",
+      "Directa"
+     ]
+    },
     "perspective": {
      "label": "Perspectiva"
+    },
+    "pivot": {
+     "label": "Pivote"
+    },
+    "pivotDepth": {
+     "label": "Profundidad del pivote"
     },
     "position": {
      "label": "Posición"
@@ -2978,31 +3085,28 @@
     "shine": {
      "label": "Brillo"
     },
-    "lighting": {
-     "label": "Iluminación",
+    "style": {
+     "label": "Estilo",
      "options": [
-      "Clásica",
-      "Suave",
-      "Directa"
+      "Clásico",
+      "Estándar"
      ]
     },
-    "ambient": {
-     "label": "Ambiente"
+    "texAnchor": {
+     "label": "Anclaje de textura",
+     "options": [
+      "Centro",
+      "Esquina"
+     ]
     },
-    "lightHeight": {
-     "label": "Altura de la luz"
+    "texAngle": {
+     "label": "Ángulo de textura"
     },
-    "lightColor": {
-     "label": "Color de la luz"
+    "texCrop": {
+     "label": "Recorte de textura"
     },
-    "glossiness": {
-     "label": "Nitidez del brillo"
-    },
-    "pivot": {
-     "label": "Pivote"
-    },
-    "pivotDepth": {
-     "label": "Profundidad del pivote"
+    "texMirror": {
+     "label": "Espejo"
     },
     "texMode": {
      "label": "Textura",
@@ -3012,43 +3116,14 @@
       "Estirar"
      ]
     },
+    "texOffset": {
+     "label": "Desplazamiento de textura"
+    },
     "texRepeatX": {
      "label": "Repetir X"
     },
     "texRepeatY": {
      "label": "Repetir Y"
-    },
-    "texMirror": {
-     "label": "Espejo"
-    },
-    "texAngle": {
-     "label": "Ángulo de textura"
-    },
-    "texOffset": {
-     "label": "Desplazamiento de textura"
-    },
-    "texCrop": {
-     "label": "Recorte de textura"
-    },
-    "texAnchor": {
-     "label": "Anclaje de textura",
-     "options": [
-      "Centro",
-      "Esquina"
-     ]
-    },
-    "style": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
-    },
-    "alZ": {
-     "label": "Posición Z"
-    },
-    "depthTravel": {
-     "label": "Recorrido en profundidad"
     }
    }
   },
@@ -3100,6 +3175,13 @@
     "corner": {
      "label": "Desplazamiento de esquinas"
     },
+    "falloff": {
+     "label": "Atenuación",
+     "options": [
+      "Distancia",
+      "Suave"
+     ]
+    },
     "opacity": {
      "label": "Opacidad"
     },
@@ -3117,13 +3199,6 @@
     },
     "softness": {
      "label": "Suavidad"
-    },
-    "falloff": {
-     "label": "Atenuación",
-     "options": [
-      "Distancia",
-      "Suave"
-     ]
     },
     "style": {
      "label": "Estilo",
@@ -3205,6 +3280,13 @@
     "scale": {
      "label": "Escala"
     },
+    "screenSize": {
+     "label": "Tamaño según",
+     "options": [
+      "Capa",
+      "Pantalla"
+     ]
+    },
     "screenSpace": {
      "label": "Espacio de pantalla"
     },
@@ -3213,13 +3295,6 @@
     },
     "strength": {
      "label": "Fuerza"
-    },
-    "screenSize": {
-     "label": "Tamaño según",
-     "options": [
-      "Capa",
-      "Pantalla"
-     ]
     }
    }
   },
@@ -3290,6 +3365,13 @@
     "feather": {
      "label": "Difuminado"
     },
+    "style": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
     "threshold1": {
      "label": "Intervalo 1"
     },
@@ -3298,13 +3380,6 @@
     },
     "threshold3": {
      "label": "Intervalo 3"
-    },
-    "style": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
     }
    }
   },
@@ -3498,15 +3573,15 @@
     "scaleBrightness": {
      "label": "Escalar brillo"
     },
+    "squeeze": {
+     "label": "Apretar"
+    },
     "style": {
      "label": "Estilo",
      "options": [
       "Degradado",
       "Espectro"
      ]
-    },
-    "squeeze": {
-     "label": "Apretar"
     },
     "useStopAlpha": {
      "label": "Usar alfa de paradas"
@@ -3543,6 +3618,13 @@
     "color2": {
      "label": "Color 2"
     },
+    "look": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
     "offset": {
      "label": "Desplazamiento"
     },
@@ -3566,13 +3648,6 @@
      "options": [
       "Caja",
       "Óvalo"
-     ]
-    },
-    "look": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
      ]
     }
    }
@@ -3604,17 +3679,14 @@
     "punch": {
      "label": "Perforar"
     },
-    "stretch": {
-     "label": "Estirar"
-    },
-    "width": {
-     "label": "Ancho"
+    "smoothing": {
+     "label": "Suavizado"
     },
     "spacing": {
      "label": "Espaciado"
     },
-    "smoothing": {
-     "label": "Suavizado"
+    "stretch": {
+     "label": "Estirar"
     },
     "style": {
      "label": "Estilo",
@@ -3622,6 +3694,9 @@
       "Clásico",
       "Estándar"
      ]
+    },
+    "width": {
+     "label": "Ancho"
     }
    }
   },
@@ -3629,6 +3704,13 @@
    "description": "Genera dinámicamente varias copias de la capa organizadas en una cuadrícula.",
    "name": "Repetición en cuadrícula",
    "params": {
+    "alight": {
+     "label": "Disposición",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
     "copyDelay": {
      "label": "Retraso por copia"
     },
@@ -3701,13 +3783,6 @@
       "Clásico",
       "Estándar"
      ]
-    },
-    "alight": {
-     "label": "Disposición",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
     }
    }
   },
@@ -3727,6 +3802,9 @@
     "grain": {
      "label": "Grano"
     },
+    "legacy": {
+     "label": "Coordenadas antiguas"
+    },
     "scale": {
      "label": "Tamaño de la suciedad"
     },
@@ -3735,6 +3813,60 @@
     },
     "strength": {
      "label": "Intensidad"
+    },
+    "t1active": {
+     "label": "Textura"
+    },
+    "t1alpha": {
+     "label": "Opacidad"
+    },
+    "t1angle": {
+     "label": "Ángulo de textura"
+    },
+    "t1blendMode": {
+     "label": "Modo de fusión"
+    },
+    "t1burn": {
+     "label": "Bordes quemados"
+    },
+    "t1color": {
+     "label": "Color de textura"
+    },
+    "t1grain": {
+     "label": "Grano"
+    },
+    "t1region": {
+     "label": "Bordes"
+    },
+    "t1scale": {
+     "label": "Escala de textura"
+    },
+    "t2active": {
+     "label": "Textura"
+    },
+    "t2alpha": {
+     "label": "Opacidad"
+    },
+    "t2angle": {
+     "label": "Ángulo de textura"
+    },
+    "t2blendMode": {
+     "label": "Modo de fusión"
+    },
+    "t2burn": {
+     "label": "Bordes quemados"
+    },
+    "t2color": {
+     "label": "Color de textura"
+    },
+    "t2grain": {
+     "label": "Grano"
+    },
+    "t2region": {
+     "label": "Bordes"
+    },
+    "t2scale": {
+     "label": "Escala de textura"
     },
     "tint": {
      "label": "Tinte"
@@ -3802,6 +3934,13 @@
     "color2": {
      "label": "Color 2"
     },
+    "edgeStyle": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
     "phase": {
      "label": "Fase"
     },
@@ -3814,13 +3953,6 @@
       "Clásico",
       "Estándar"
      ]
-    },
-    "edgeStyle": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
     }
    }
   },
@@ -3828,14 +3960,50 @@
    "description": "Recorta la capa con forma de corazón abultado.",
    "name": "Corazón",
    "params": {
+    "alElev": {
+     "label": "Elevación"
+    },
+    "alLight": {
+     "label": "Dirección"
+    },
+    "alZ": {
+     "label": "Posición Z"
+    },
+    "alight": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
+    "ambient": {
+     "label": "Ambiente"
+    },
     "depth": {
      "label": "Profundidad"
+    },
+    "glossiness": {
+     "label": "Nitidez del brillo"
     },
     "heartSize": {
      "label": "Tamaño"
     },
     "light": {
      "label": "Ángulo de luz"
+    },
+    "lightColor": {
+     "label": "Color de la luz"
+    },
+    "lightHeight": {
+     "label": "Altura de la luz"
+    },
+    "lighting": {
+     "label": "Iluminación",
+     "options": [
+      "Clásica",
+      "Suave",
+      "Directa"
+     ]
     },
     "perspective": {
      "label": "Perspectiva"
@@ -3864,25 +4032,28 @@
     "smoothing": {
      "label": "Suavizado"
     },
-    "lighting": {
-     "label": "Iluminación",
+    "style": {
+     "label": "Estilo",
      "options": [
-      "Clásica",
-      "Suave",
-      "Directa"
+      "Clásico",
+      "Estándar"
      ]
     },
-    "ambient": {
-     "label": "Ambiente"
+    "texAnchor": {
+     "label": "Anclaje de textura",
+     "options": [
+      "Centro",
+      "Esquina"
+     ]
     },
-    "lightHeight": {
-     "label": "Altura de la luz"
+    "texAngle": {
+     "label": "Ángulo de textura"
     },
-    "lightColor": {
-     "label": "Color de la luz"
+    "texCrop": {
+     "label": "Recorte de textura"
     },
-    "glossiness": {
-     "label": "Nitidez del brillo"
+    "texMirror": {
+     "label": "Espejo"
     },
     "texMode": {
      "label": "Textura",
@@ -3892,53 +4063,14 @@
       "Estirar"
      ]
     },
+    "texOffset": {
+     "label": "Desplazamiento de textura"
+    },
     "texRepeatX": {
      "label": "Repetir X"
     },
     "texRepeatY": {
      "label": "Repetir Y"
-    },
-    "texMirror": {
-     "label": "Espejo"
-    },
-    "texAngle": {
-     "label": "Ángulo de textura"
-    },
-    "texOffset": {
-     "label": "Desplazamiento de textura"
-    },
-    "texCrop": {
-     "label": "Recorte de textura"
-    },
-    "texAnchor": {
-     "label": "Anclaje de textura",
-     "options": [
-      "Centro",
-      "Esquina"
-     ]
-    },
-    "style": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
-    },
-    "alight": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
-    },
-    "alZ": {
-     "label": "Posición Z"
-    },
-    "alLight": {
-     "label": "Dirección"
-    },
-    "alElev": {
-     "label": "Elevación"
     }
    }
   },
@@ -3949,8 +4081,18 @@
     "angle": {
      "label": "Ángulo"
     },
+    "cellSize": {
+     "label": "Tamaño de celda"
+    },
     "count": {
      "label": "Cantidad"
+    },
+    "edgeStyle": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
     },
     "offset": {
      "label": "Desplazamiento"
@@ -3964,12 +4106,11 @@
     "seed": {
      "label": "Semilla"
     },
-    "edgeStyle": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
+    "twirl": {
+     "label": "Remolino"
+    },
+    "warpAngle": {
+     "label": "Ángulo de deformación"
     }
    }
   },
@@ -4004,12 +4145,25 @@
     "crop": {
      "label": "Recorte"
     },
+    "edgeStyle": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
+    "feather": {
+     "label": "Difuminado"
+    },
     "fit": {
      "label": "Imagen",
      "options": [
       "Tamaño completo",
       "En cada tesela"
      ]
+    },
+    "lineWidth": {
+     "label": "Grosor de línea"
     },
     "mask": {
      "label": "Enmascarar a la capa"
@@ -4028,19 +4182,6 @@
     },
     "stretch": {
      "label": "Estirar"
-    },
-    "lineWidth": {
-     "label": "Grosor de línea"
-    },
-    "feather": {
-     "label": "Difuminado"
-    },
-    "edgeStyle": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
     }
    }
   },
@@ -4048,6 +4189,14 @@
    "description": "Cubre la capa con una retícula de hexágonos de uno a tres colores, con bordes suaves y huecos entre ellos.",
    "name": "Matriz hexagonal",
    "params": {
+    "alight": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar",
+      "Imagen"
+     ]
+    },
     "angle": {
      "label": "Ángulo"
     },
@@ -4102,14 +4251,6 @@
     },
     "stretch": {
      "label": "Estirar"
-    },
-    "alight": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar",
-      "Imagen"
-     ]
     }
    }
   },
@@ -4117,11 +4258,47 @@
    "description": "Coloca la capa en las caras frontal y trasera de un prisma de seis caras.",
    "name": "Prisma hexagonal",
    "params": {
+    "alElev": {
+     "label": "Elevación"
+    },
+    "alLight": {
+     "label": "Dirección"
+    },
+    "alZ": {
+     "label": "Posición Z"
+    },
+    "alight": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
+    "ambient": {
+     "label": "Ambiente"
+    },
     "depth": {
      "label": "Profundidad"
     },
+    "glossiness": {
+     "label": "Nitidez del brillo"
+    },
     "light": {
      "label": "Ángulo de luz"
+    },
+    "lightColor": {
+     "label": "Color de la luz"
+    },
+    "lightHeight": {
+     "label": "Altura de la luz"
+    },
+    "lighting": {
+     "label": "Iluminación",
+     "options": [
+      "Clásica",
+      "Suave",
+      "Directa"
+     ]
     },
     "perspective": {
      "label": "Perspectiva"
@@ -4153,25 +4330,21 @@
     "smoothing": {
      "label": "Suavizado"
     },
-    "lighting": {
-     "label": "Iluminación",
+    "texAnchor": {
+     "label": "Anclaje de textura",
      "options": [
-      "Clásica",
-      "Suave",
-      "Directa"
+      "Centro",
+      "Esquina"
      ]
     },
-    "ambient": {
-     "label": "Ambiente"
+    "texAngle": {
+     "label": "Ángulo de textura"
     },
-    "lightHeight": {
-     "label": "Altura de la luz"
+    "texCrop": {
+     "label": "Recorte de textura"
     },
-    "lightColor": {
-     "label": "Color de la luz"
-    },
-    "glossiness": {
-     "label": "Nitidez del brillo"
+    "texMirror": {
+     "label": "Espejo"
     },
     "texMode": {
      "label": "Textura",
@@ -4181,46 +4354,14 @@
       "Estirar"
      ]
     },
+    "texOffset": {
+     "label": "Desplazamiento de textura"
+    },
     "texRepeatX": {
      "label": "Repetir X"
     },
     "texRepeatY": {
      "label": "Repetir Y"
-    },
-    "texMirror": {
-     "label": "Espejo"
-    },
-    "texAngle": {
-     "label": "Ángulo de textura"
-    },
-    "texOffset": {
-     "label": "Desplazamiento de textura"
-    },
-    "texCrop": {
-     "label": "Recorte de textura"
-    },
-    "texAnchor": {
-     "label": "Anclaje de textura",
-     "options": [
-      "Centro",
-      "Esquina"
-     ]
-    },
-    "alight": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
-    },
-    "alZ": {
-     "label": "Posición Z"
-    },
-    "alLight": {
-     "label": "Dirección"
-    },
-    "alElev": {
-     "label": "Elevación"
     }
    }
   },
@@ -4250,8 +4391,30 @@
    "description": "Una caja abierta por arriba y por abajo: la capa cubre el exterior y el interior toma el color interior.",
    "name": "Caja hueca",
    "params": {
+    "alElev": {
+     "label": "Elevación"
+    },
+    "alLight": {
+     "label": "Dirección"
+    },
+    "alZ": {
+     "label": "Posición Z"
+    },
+    "alight": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
+    "ambient": {
+     "label": "Ambiente"
+    },
     "depth": {
      "label": "Profundidad"
+    },
+    "glossiness": {
+     "label": "Nitidez del brillo"
     },
     "height": {
      "label": "Altura"
@@ -4261,6 +4424,20 @@
     },
     "light": {
      "label": "Ángulo de luz"
+    },
+    "lightColor": {
+     "label": "Color de la luz"
+    },
+    "lightHeight": {
+     "label": "Altura de la luz"
+    },
+    "lighting": {
+     "label": "Iluminación",
+     "options": [
+      "Clásica",
+      "Suave",
+      "Directa"
+     ]
     },
     "perspective": {
      "label": "Perspectiva"
@@ -4289,31 +4466,28 @@
     "smoothing": {
      "label": "Suavizado"
     },
-    "thickness": {
-     "label": "Grosor"
-    },
-    "width": {
-     "label": "Anchura"
-    },
-    "lighting": {
-     "label": "Iluminación",
+    "style": {
+     "label": "Estilo",
      "options": [
-      "Clásica",
-      "Suave",
-      "Directa"
+      "Clásico",
+      "Estándar"
      ]
     },
-    "ambient": {
-     "label": "Ambiente"
+    "texAnchor": {
+     "label": "Anclaje de textura",
+     "options": [
+      "Centro",
+      "Esquina"
+     ]
     },
-    "lightHeight": {
-     "label": "Altura de la luz"
+    "texAngle": {
+     "label": "Ángulo de textura"
     },
-    "lightColor": {
-     "label": "Color de la luz"
+    "texCrop": {
+     "label": "Recorte de textura"
     },
-    "glossiness": {
-     "label": "Nitidez del brillo"
+    "texMirror": {
+     "label": "Espejo"
     },
     "texMode": {
      "label": "Textura",
@@ -4323,53 +4497,20 @@
       "Estirar"
      ]
     },
+    "texOffset": {
+     "label": "Desplazamiento de textura"
+    },
     "texRepeatX": {
      "label": "Repetir X"
     },
     "texRepeatY": {
      "label": "Repetir Y"
     },
-    "texMirror": {
-     "label": "Espejo"
+    "thickness": {
+     "label": "Grosor"
     },
-    "texAngle": {
-     "label": "Ángulo de textura"
-    },
-    "texOffset": {
-     "label": "Desplazamiento de textura"
-    },
-    "texCrop": {
-     "label": "Recorte de textura"
-    },
-    "texAnchor": {
-     "label": "Anclaje de textura",
-     "options": [
-      "Centro",
-      "Esquina"
-     ]
-    },
-    "style": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
-    },
-    "alight": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
-    },
-    "alZ": {
-     "label": "Posición Z"
-    },
-    "alLight": {
-     "label": "Dirección"
-    },
-    "alElev": {
-     "label": "Elevación"
+    "width": {
+     "label": "Anchura"
     }
    }
   },
@@ -4536,20 +4677,20 @@
    "description": "Abomba la capa hacia fuera o la pinza hacia dentro dentro de un círculo de Radio alrededor de Centro, mientras los bordes de la capa se quedan donde están. Difuminado indica a qué distancia de los bordes empieza a moverse la capa; Gaussiano mantiene el centro ampliado de forma uniforme con una caída más corta.",
    "name": "Pinchazo/abultamiento interior",
    "params": {
-    "strength": {
-     "label": "Intensidad"
-    },
     "center": {
      "label": "Centro"
-    },
-    "radius": {
-     "label": "Radio"
     },
     "feather": {
      "label": "Difuminado"
     },
     "gaussian": {
      "label": "Gaussiano"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "strength": {
+     "label": "Intensidad"
     },
     "style": {
      "label": "Estilo",
@@ -4564,15 +4705,6 @@
    "description": "Añade un resplandor a lo largo de los bordes interiores de las partes opacas de la capa.",
    "name": "Resplandor interior",
    "params": {
-    "blur": {
-     "label": "Tamaño"
-    },
-    "color": {
-     "label": "Color"
-    },
-    "intensity": {
-     "label": "Intensidad"
-    },
     "blend": {
      "label": "Fusión",
      "options": [
@@ -4580,8 +4712,11 @@
       "Normal"
      ]
     },
-    "opacity": {
-     "label": "Opacidad"
+    "blur": {
+     "label": "Tamaño"
+    },
+    "color": {
+     "label": "Color"
     },
     "corners": {
      "label": "Esquinas",
@@ -4589,6 +4724,12 @@
       "Redondeadas",
       "Rectas"
      ]
+    },
+    "intensity": {
+     "label": "Intensidad"
+    },
+    "opacity": {
+     "label": "Opacidad"
     },
     "style": {
      "label": "Estilo",
@@ -4606,17 +4747,17 @@
     "amount": {
      "label": "Cantidad"
     },
+    "blue": {
+     "label": "Azul"
+    },
+    "green": {
+     "label": "Verde"
+    },
     "invert_alpha": {
      "label": "Invertir alfa"
     },
     "red": {
      "label": "Rojo"
-    },
-    "green": {
-     "label": "Verde"
-    },
-    "blue": {
-     "label": "Azul"
     }
    }
   },
@@ -4678,18 +4819,18 @@
       "Antihorario"
      ]
     },
-    "mirror": {
-     "label": "Espejo"
-    },
-    "segments": {
-     "label": "Segmentos"
-    },
     "edgeStyle": {
      "label": "Estilo",
      "options": [
       "Clásico",
       "Estándar"
      ]
+    },
+    "mirror": {
+     "label": "Espejo"
+    },
+    "segments": {
+     "label": "Segmentos"
     }
    }
   },
@@ -4713,15 +4854,15 @@
     "radius": {
      "label": "Radio"
     },
-    "sweep": {
-     "label": "Ángulo"
-    },
     "style": {
      "label": "Estilo",
      "options": [
       "Clásico",
       "Estándar"
      ]
+    },
+    "sweep": {
+     "label": "Ángulo"
     }
    }
   },
@@ -4752,6 +4893,9 @@
     "color": {
      "label": "Color"
     },
+    "importProfile": {
+     "label": "Perfil de importación"
+    },
     "points": {
      "label": "Puntas"
     },
@@ -4767,9 +4911,6 @@
       "Clásico",
       "Estándar"
      ]
-    },
-    "importProfile": {
-     "label": "Perfil de importación"
     }
    }
   },
@@ -4810,17 +4951,14 @@
     "intensity": {
      "label": "Intensidad"
     },
+    "mask": {
+     "label": "Enmascarar a la capa"
+    },
     "opacity": {
      "label": "Opacidad"
     },
-    "threshold": {
-     "label": "Umbral"
-    },
     "soften": {
      "label": "Suavizar"
-    },
-    "mask": {
-     "label": "Enmascarar a la capa"
     },
     "style": {
      "label": "Estilo",
@@ -4828,6 +4966,9 @@
       "Clásico",
       "Estándar"
      ]
+    },
+    "threshold": {
+     "label": "Umbral"
     }
    }
   },
@@ -4861,10 +5002,41 @@
     }
    }
   },
+  "lightsweep": {
+   "description": "Sweeps a soft band of light across the layer.",
+   "name": "Light Sweep",
+   "params": {
+    "angle": {
+     "label": "Angle"
+    },
+    "intensity": {
+     "label": "Intensity"
+    },
+    "position": {
+     "label": "Position"
+    },
+    "softness": {
+     "label": "Softness"
+    },
+    "speed": {
+     "label": "Speed"
+    },
+    "width": {
+     "label": "Width"
+    }
+   }
+  },
   "linearrepeat": {
    "description": "Genera dinámicamente varias copias de la capa dispuestas a lo largo de una línea.",
    "name": "Repetición lineal",
    "params": {
+    "alight": {
+     "label": "Disposición",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
     "copyDelay": {
      "label": "Retraso por copia"
     },
@@ -4934,13 +5106,6 @@
       "Clásico",
       "Estándar"
      ]
-    },
-    "alight": {
-     "label": "Disposición",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
     }
    }
   },
@@ -4957,6 +5122,13 @@
     "bias": {
      "label": "Sesgo"
     },
+    "copies": {
+     "label": "Copias",
+     "options": [
+      "Espaciadas",
+      "Cada píxel"
+     ]
+    },
     "mode": {
      "label": "Fusión",
      "options": [
@@ -4968,13 +5140,6 @@
     },
     "reach": {
      "label": "Longitud"
-    },
-    "copies": {
-     "label": "Copias",
-     "options": [
-      "Espaciadas",
-      "Cada píxel"
-     ]
     }
    }
   },
@@ -5024,17 +5189,17 @@
     "fade": {
      "label": "Desvanecido"
     },
-    "reach": {
-     "label": "Longitud"
-    },
-    "solidity": {
-     "label": "Solidez"
-    },
     "fill": {
      "label": "Relleno"
     },
+    "reach": {
+     "label": "Longitud"
+    },
     "samples": {
      "label": "Muestras"
+    },
+    "solidity": {
+     "label": "Solidez"
     }
    }
   },
@@ -5042,17 +5207,14 @@
    "description": "Elimina las partes oscuras de la capa (o las claras).",
    "name": "Clave de luminancia",
    "params": {
+    "high": {
+     "label": "Umbral alto"
+    },
     "invert": {
      "label": "Invertir"
     },
     "softness": {
      "label": "Suavidad"
-    },
-    "threshold": {
-     "label": "Umbral"
-    },
-    "high": {
-     "label": "Umbral alto"
     },
     "style": {
      "label": "Estilo",
@@ -5060,6 +5222,9 @@
       "Clásico",
       "Estándar"
      ]
+    },
+    "threshold": {
+     "label": "Umbral"
     },
     "weighting": {
      "label": "Modo",
@@ -5078,6 +5243,13 @@
     "color": {
      "label": "Color"
     },
+    "compositing": {
+     "label": "Composición",
+     "options": [
+      "Sello",
+      "Tinte"
+     ]
+    },
     "gamma": {
      "label": "Gama"
     },
@@ -5089,13 +5261,6 @@
     },
     "low": {
      "label": "Punto negro"
-    },
-    "compositing": {
-     "label": "Composición",
-     "options": [
-      "Sello",
-      "Tinte"
-     ]
     }
    }
   },
@@ -5143,15 +5308,15 @@
     "invert": {
      "label": "Invertir"
     },
-    "softness": {
-     "label": "Suavidad"
-    },
     "method": {
      "label": "Método",
      "options": [
       "Umbral",
       "Erosionar"
      ]
+    },
+    "softness": {
+     "label": "Suavidad"
     }
    }
   },
@@ -5165,25 +5330,25 @@
     "angle": {
      "label": "Ángulo"
     },
-    "center": {
-     "label": "Centro"
-    },
-    "style": {
-     "label": "Estilo",
-     "options": [
-      "Plegar",
-      "Voltear"
-     ]
-    },
-    "offset": {
-     "label": "Desplazamiento"
-    },
     "blend": {
      "label": "Fusión",
      "options": [
       "Normal",
       "Multiplicar",
       "Trama"
+     ]
+    },
+    "center": {
+     "label": "Centro"
+    },
+    "offset": {
+     "label": "Desplazamiento"
+    },
+    "style": {
+     "label": "Estilo",
+     "options": [
+      "Plegar",
+      "Voltear"
      ]
     }
    }
@@ -5198,6 +5363,9 @@
       "Celda",
       "Esquina"
      ]
+    },
+    "cellSize": {
+     "label": "Tamaño"
     },
     "count": {
      "label": "Cantidad"
@@ -5298,12 +5466,69 @@
     }
    }
   },
+  "objecttrack": {
+   "aliases": [
+    "Movimiento de objetos"
+   ],
+   "description": "Movimiento de objetos para capas de vídeo: el vídeo se mueve y hace zoom para que el objeto que elijas se quede en el mismo punto del encuadre. Funciona con personas, animales, coches, logotipos y personajes de dibujos animados o anime. Toca Elegir objeto y después arrastra un cuadro alrededor del objeto en la vista previa. El objeto se sigue una sola vez a lo largo del clip y el resultado se guarda, así que la vista previa y la exportación lo usan al momento. Zoom fija el tamaño del objeto (100 % es su tamaño al elegirlo), Posición indica dónde se queda en el encuadre y Suavizado hace el movimiento más estable.",
+   "name": "Seguimiento de objetos",
+   "params": {
+    "position": {
+     "label": "Posición"
+    },
+    "smoothing": {
+     "label": "Suavizado"
+    },
+    "zoom": {
+     "label": "Zoom"
+    }
+   }
+  },
   "octahedron": {
    "description": "Coloca la capa en las ocho caras de un octaedro.",
    "name": "Octaedro",
    "params": {
+    "alElev": {
+     "label": "Elevación"
+    },
+    "alHeight": {
+     "label": "Altura"
+    },
+    "alLight": {
+     "label": "Dirección"
+    },
+    "alZ": {
+     "label": "Posición Z"
+    },
+    "alight": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
+    "ambient": {
+     "label": "Ambiente"
+    },
+    "glossiness": {
+     "label": "Nitidez del brillo"
+    },
     "light": {
      "label": "Ángulo de luz"
+    },
+    "lightColor": {
+     "label": "Color de la luz"
+    },
+    "lightHeight": {
+     "label": "Altura de la luz"
+    },
+    "lighting": {
+     "label": "Iluminación",
+     "options": [
+      "Clásica",
+      "Suave",
+      "Directa"
+     ]
     },
     "perspective": {
      "label": "Perspectiva"
@@ -5332,25 +5557,21 @@
     "shine": {
      "label": "Brillo"
     },
-    "lighting": {
-     "label": "Iluminación",
+    "texAnchor": {
+     "label": "Anclaje de textura",
      "options": [
-      "Clásica",
-      "Suave",
-      "Directa"
+      "Centro",
+      "Esquina"
      ]
     },
-    "ambient": {
-     "label": "Ambiente"
+    "texAngle": {
+     "label": "Ángulo de textura"
     },
-    "lightHeight": {
-     "label": "Altura de la luz"
+    "texCrop": {
+     "label": "Recorte de textura"
     },
-    "lightColor": {
-     "label": "Color de la luz"
-    },
-    "glossiness": {
-     "label": "Nitidez del brillo"
+    "texMirror": {
+     "label": "Espejo"
     },
     "texMode": {
      "label": "Textura",
@@ -5360,49 +5581,14 @@
       "Estirar"
      ]
     },
+    "texOffset": {
+     "label": "Desplazamiento de textura"
+    },
     "texRepeatX": {
      "label": "Repetir X"
     },
     "texRepeatY": {
      "label": "Repetir Y"
-    },
-    "texMirror": {
-     "label": "Espejo"
-    },
-    "texAngle": {
-     "label": "Ángulo de textura"
-    },
-    "texOffset": {
-     "label": "Desplazamiento de textura"
-    },
-    "texCrop": {
-     "label": "Recorte de textura"
-    },
-    "texAnchor": {
-     "label": "Anclaje de textura",
-     "options": [
-      "Centro",
-      "Esquina"
-     ]
-    },
-    "alight": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
-    },
-    "alZ": {
-     "label": "Posición Z"
-    },
-    "alLight": {
-     "label": "Dirección"
-    },
-    "alElev": {
-     "label": "Elevación"
-    },
-    "alHeight": {
-     "label": "Altura"
     }
    }
   },
@@ -5410,14 +5596,14 @@
    "description": "Desplaza la imagen de la capa y la repite en los bordes del cuadro de la capa.",
    "name": "Desplazamiento",
    "params": {
-    "seamFeather": {
-     "label": "Difuminado"
-    },
     "mask": {
      "label": "Máscara a la capa"
     },
     "offset": {
      "label": "Desplazamiento"
+    },
+    "seamFeather": {
+     "label": "Difuminado"
     },
     "style": {
      "label": "Estilo",
@@ -5511,11 +5697,11 @@
     "amount": {
      "label": "Cantidad"
     },
-    "blend": {
-     "label": "Fusión"
-    },
     "bevel": {
      "label": "Bisel"
+    },
+    "blend": {
+     "label": "Fusión"
     },
     "color": {
      "label": "Color"
@@ -5613,11 +5799,14 @@
    "description": "Dibuja un contorno sólido alrededor del exterior de la forma de la capa: Color define su color y Ancho su grosor en píxeles.",
    "name": "Contorno",
    "params": {
+    "color": {
+     "label": "Color"
+    },
     "radius": {
      "label": "Ancho"
     },
-    "color": {
-     "label": "Color"
+    "rawRadius": {
+     "label": "Radio sin convertir"
     },
     "style": {
      "label": "Estilo",
@@ -5645,33 +5834,16 @@
     "follow": {
      "label": "Seguir la forma"
     },
+    "frontShadow": {
+     "label": "Sombra frontal"
+    },
     "progress": {
      "label": "Progreso"
     },
     "radius": {
      "label": "Radio"
     },
-    "shadow": {
-     "label": "Sombra"
-    },
-    "shine": {
-     "label": "Brillo"
-    },
-    "style": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
-    },
     "roll": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
-    },
-    "space": {
      "label": "Estilo",
      "options": [
       "Clásico",
@@ -5681,8 +5853,25 @@
     "rollAlpha": {
      "label": "Alfa"
     },
-    "frontShadow": {
-     "label": "Sombra frontal"
+    "shadow": {
+     "label": "Sombra"
+    },
+    "shine": {
+     "label": "Brillo"
+    },
+    "space": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
+    "style": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
     }
    }
   },
@@ -6014,6 +6203,16 @@
     "blockSize": {
      "label": "Tamaño"
     },
+    "centerCell": {
+     "label": "Celda central"
+    },
+    "edgeStyle": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
     "edges": {
      "label": "Bordes",
      "options": [
@@ -6024,17 +6223,14 @@
     "offset": {
      "label": "Desplazamiento"
     },
+    "saturation": {
+     "label": "Saturación"
+    },
     "screenSpace": {
      "label": "Espacio de pantalla"
     },
     "stretch": {
      "label": "Estirar"
-    },
-    "threshold": {
-     "label": "Umbral"
-    },
-    "vignette": {
-     "label": "Viñeta"
     },
     "style": {
      "label": "Estilo",
@@ -6043,18 +6239,11 @@
       "Estándar"
      ]
     },
-    "edgeStyle": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
+    "threshold": {
+     "label": "Umbral"
     },
-    "saturation": {
-     "label": "Saturación"
-    },
-    "centerCell": {
-     "label": "Celda central"
+    "vignette": {
+     "label": "Viñeta"
     }
    }
   },
@@ -6150,6 +6339,9 @@
     "amount": {
      "label": "Interpolación"
     },
+    "angle": {
+     "label": "Ángulo"
+    },
     "direction": {
      "label": "Tipo",
      "options": [
@@ -6164,8 +6356,17 @@
       "Borde inferior al centro"
      ]
     },
+    "mirror": {
+     "label": "Espejo"
+    },
     "radius": {
      "label": "Radio"
+    },
+    "repeat": {
+     "label": "Repetición"
+    },
+    "scale": {
+     "label": "Escala"
     },
     "style": {
      "label": "Estilo",
@@ -6173,18 +6374,6 @@
       "Clásico",
       "Estándar"
      ]
-    },
-    "angle": {
-     "label": "Ángulo"
-    },
-    "scale": {
-     "label": "Escala"
-    },
-    "repeat": {
-     "label": "Repetición"
-    },
-    "mirror": {
-     "label": "Espejo"
     }
    }
   },
@@ -6195,28 +6384,8 @@
     "angle": {
      "label": "Ángulo"
     },
-    "phi": {
-     "label": "φ",
-     "options": [
-      "Lum",
-      "R",
-      "G",
-      "B",
-      "Alfa"
-     ]
-    },
     "center": {
      "label": "Centro"
-    },
-    "rho": {
-     "label": "ρ",
-     "options": [
-      "Lum",
-      "R",
-      "G",
-      "B",
-      "Alfa"
-     ]
     },
     "edges": {
      "label": "Bordes",
@@ -6233,8 +6402,28 @@
     "invert": {
      "label": "Invertir"
     },
+    "phi": {
+     "label": "φ",
+     "options": [
+      "Lum",
+      "R",
+      "G",
+      "B",
+      "Alfa"
+     ]
+    },
     "reach": {
      "label": "Contraer/Expandir"
+    },
+    "rho": {
+     "label": "ρ",
+     "options": [
+      "Lum",
+      "R",
+      "G",
+      "B",
+      "Alfa"
+     ]
     }
    }
   },
@@ -6295,19 +6484,19 @@
     "shrink": {
      "label": "Reducir"
     },
-    "wave": {
-     "label": "Onda",
-     "options": [
-      "Seno",
-      "Triángulo"
-     ]
-    },
     "style": {
      "label": "Estilo",
      "options": [
       "Clásico",
       "Estándar",
       "Estándar"
+     ]
+    },
+    "wave": {
+     "label": "Onda",
+     "options": [
+      "Seno",
+      "Triángulo"
      ]
     }
    }
@@ -6360,14 +6549,50 @@
    "description": "Coloca la capa en las caras de una pirámide cuadrada.",
    "name": "Pirámide",
    "params": {
+    "alElev": {
+     "label": "Elevación"
+    },
+    "alLight": {
+     "label": "Dirección"
+    },
+    "alZ": {
+     "label": "Posición Z"
+    },
+    "alight": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
+    "ambient": {
+     "label": "Ambiente"
+    },
     "base": {
      "label": "Base"
+    },
+    "glossiness": {
+     "label": "Nitidez del brillo"
     },
     "height": {
      "label": "Altura"
     },
     "light": {
      "label": "Ángulo de luz"
+    },
+    "lightColor": {
+     "label": "Color de la luz"
+    },
+    "lightHeight": {
+     "label": "Altura de la luz"
+    },
+    "lighting": {
+     "label": "Iluminación",
+     "options": [
+      "Clásica",
+      "Suave",
+      "Directa"
+     ]
     },
     "perspective": {
      "label": "Perspectiva"
@@ -6393,25 +6618,21 @@
     "shine": {
      "label": "Brillo"
     },
-    "lighting": {
-     "label": "Iluminación",
+    "texAnchor": {
+     "label": "Anclaje de textura",
      "options": [
-      "Clásica",
-      "Suave",
-      "Directa"
+      "Centro",
+      "Esquina"
      ]
     },
-    "ambient": {
-     "label": "Ambiente"
+    "texAngle": {
+     "label": "Ángulo de textura"
     },
-    "lightHeight": {
-     "label": "Altura de la luz"
+    "texCrop": {
+     "label": "Recorte de textura"
     },
-    "lightColor": {
-     "label": "Color de la luz"
-    },
-    "glossiness": {
-     "label": "Nitidez del brillo"
+    "texMirror": {
+     "label": "Espejo"
     },
     "texMode": {
      "label": "Textura",
@@ -6421,46 +6642,14 @@
       "Estirar"
      ]
     },
+    "texOffset": {
+     "label": "Desplazamiento de textura"
+    },
     "texRepeatX": {
      "label": "Repetir X"
     },
     "texRepeatY": {
      "label": "Repetir Y"
-    },
-    "texMirror": {
-     "label": "Espejo"
-    },
-    "texAngle": {
-     "label": "Ángulo de textura"
-    },
-    "texOffset": {
-     "label": "Desplazamiento de textura"
-    },
-    "texCrop": {
-     "label": "Recorte de textura"
-    },
-    "texAnchor": {
-     "label": "Anclaje de textura",
-     "options": [
-      "Centro",
-      "Esquina"
-     ]
-    },
-    "alight": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
-    },
-    "alZ": {
-     "label": "Posición Z"
-    },
-    "alLight": {
-     "label": "Dirección"
-    },
-    "alElev": {
-     "label": "Elevación"
     }
    }
   },
@@ -6474,15 +6663,15 @@
     "center": {
      "label": "Centro"
     },
-    "zoom": {
-     "label": "Intensidad"
-    },
     "style": {
      "label": "Estilo",
      "options": [
       "Clásico",
       "Estándar"
      ]
+    },
+    "zoom": {
+     "label": "Intensidad"
     }
    }
   },
@@ -6490,6 +6679,13 @@
    "description": "Dibuja rayos de sol sólidos desde un punto sobre las partes opacas de la capa.",
    "name": "Rayos radiales",
    "params": {
+    "alight": {
+     "label": "Disposición",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
     "alpha": {
      "label": "Alfa"
     },
@@ -6507,13 +6703,6 @@
     },
     "width": {
      "label": "Ancho"
-    },
-    "alight": {
-     "label": "Disposición",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
     }
    }
   },
@@ -6521,6 +6710,13 @@
    "description": "Genera dinámicamente varias copias de la capa dispuestas en un patrón circular.",
    "name": "Repetición radial",
    "params": {
+    "alight": {
+     "label": "Disposición",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
     "angle": {
      "label": "Ángulo"
     },
@@ -6602,13 +6798,6 @@
     },
     "sweep": {
      "label": "Barrido"
-    },
-    "alight": {
-     "label": "Disposición",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
     }
    }
   },
@@ -6625,14 +6814,14 @@
     "fade": {
      "label": "Desvanecimiento"
     },
+    "fill": {
+     "label": "Relleno"
+    },
     "light": {
      "label": "Luz"
     },
     "reach": {
      "label": "Tamaño"
-    },
-    "fill": {
-     "label": "Relleno"
     },
     "style": {
      "label": "Estilo",
@@ -6670,15 +6859,15 @@
     "start": {
      "label": "Ángulo inicial"
     },
+    "symmetricFeather": {
+     "label": "Difuminado simétrico"
+    },
     "wedges": {
      "label": "Cuñas",
      "options": [
       "Enteras",
       "Exactas"
      ]
-    },
-    "symmetricFeather": {
-     "label": "Difuminado simétrico"
     }
    }
   },
@@ -6738,14 +6927,43 @@
    "description": "Empuja la imagen de la capa hacia fuera formando un bloque sólido; los lados toman el color interior.",
    "name": "Extrusión ráster",
    "params": {
+    "alElev": {
+     "label": "Elevación"
+    },
+    "alLight": {
+     "label": "Dirección"
+    },
+    "alZ": {
+     "label": "Posición Z"
+    },
+    "ambient": {
+     "label": "Ambiente"
+    },
     "depth": {
      "label": "Profundidad"
+    },
+    "glossiness": {
+     "label": "Nitidez del brillo"
     },
     "interior": {
      "label": "Color interior"
     },
     "light": {
      "label": "Ángulo de luz"
+    },
+    "lightColor": {
+     "label": "Color de la luz"
+    },
+    "lightHeight": {
+     "label": "Altura de la luz"
+    },
+    "lighting": {
+     "label": "Iluminación",
+     "options": [
+      "Clásica",
+      "Suave",
+      "Directa"
+     ]
     },
     "perspective": {
      "label": "Perspectiva"
@@ -6771,38 +6989,12 @@
     "shine": {
      "label": "Brillo"
     },
-    "lighting": {
-     "label": "Iluminación",
-     "options": [
-      "Clásica",
-      "Suave",
-      "Directa"
-     ]
-    },
-    "ambient": {
-     "label": "Ambiente"
-    },
-    "lightHeight": {
-     "label": "Altura de la luz"
-    },
-    "lightColor": {
-     "label": "Color de la luz"
-    },
-    "glossiness": {
-     "label": "Nitidez del brillo"
-    },
     "style": {
      "label": "Estilo",
      "options": [
       "Clásico",
       "Estándar"
      ]
-    },
-    "alLight": {
-     "label": "Dirección"
-    },
-    "alElev": {
-     "label": "Elevación"
     }
    },
    "shortcuts": {
@@ -6866,6 +7058,13 @@
     "intensity": {
      "label": "Intensidad"
     },
+    "look": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
     "reach": {
      "label": "Longitud"
     },
@@ -6881,13 +7080,6 @@
     },
     "thresholdAdd": {
      "label": "Añadir umbral"
-    },
-    "look": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
     }
    }
   },
@@ -6935,15 +7127,15 @@
     "scale": {
      "label": "Escala"
     },
-    "time": {
-     "label": "Tiempo"
-    },
     "style": {
      "label": "Estilo",
      "options": [
       "Clásico",
       "Estándar"
      ]
+    },
+    "time": {
+     "label": "Tiempo"
     }
    }
   },
@@ -7042,11 +7234,18 @@
     "choke": {
      "label": "Contraer"
     },
-    "softness": {
-     "label": "Difuminado"
-    },
     "lockLuminance": {
      "label": "Bloquear luminancia"
+    },
+    "match": {
+     "label": "Coincidencia",
+     "options": [
+      "RGB",
+      "Croma"
+     ]
+    },
+    "softness": {
+     "label": "Difuminado"
     },
     "source": {
      "label": "Color a reemplazar"
@@ -7056,13 +7255,6 @@
     },
     "tolerance": {
      "label": "Umbral"
-    },
-    "match": {
-     "label": "Coincidencia",
-     "options": [
-      "RGB",
-      "Croma"
-     ]
     }
    }
   },
@@ -7153,20 +7345,14 @@
    "description": "Dibuja una cinta ondulante de ancho variable sobre las zonas opacas de la capa; anima Fase para hacerla fluir o perfórala en la capa.",
    "name": "Cinta",
    "params": {
-    "tilt": {
-     "label": "Ángulo"
+    "amplitude": {
+     "label": "Magnitud"
     },
     "color": {
      "label": "Color"
     },
-    "waves": {
-     "label": "Frecuencia"
-    },
-    "amplitude": {
-     "label": "Magnitud"
-    },
-    "shift": {
-     "label": "Desplazamiento"
+    "legacy": {
+     "label": "Coordenadas antiguas"
     },
     "phase": {
      "label": "Fase"
@@ -7174,8 +7360,14 @@
     "punch": {
      "label": "Perforar"
     },
+    "shift": {
+     "label": "Desplazamiento"
+    },
     "soften": {
      "label": "Suavizado"
+    },
+    "tilt": {
+     "label": "Ángulo"
     },
     "tint": {
      "label": "Tinte"
@@ -7183,7 +7375,91 @@
     "tintAmount": {
      "label": "Color de tinte"
     },
+    "waves": {
+     "label": "Frecuencia"
+    },
     "width": {
+     "label": "Ancho"
+    }
+   }
+  },
+  "ring": {
+   "description": "Envuelve la capa alrededor de un anillo de caras planas, como un tubo corto, con luz y profundidad.",
+   "name": "Anillo",
+   "params": {
+    "alZ": {
+     "label": "Posición Z"
+    },
+    "ambient": {
+     "label": "Ambiente"
+    },
+    "height": {
+     "label": "Longitud"
+    },
+    "intensity": {
+     "label": "Intensidad de la luz"
+    },
+    "lightColor": {
+     "label": "Color"
+    },
+    "lightDepth": {
+     "label": "Elevación"
+    },
+    "lightDir": {
+     "label": "Dirección"
+    },
+    "orientA": {
+     "label": "Orientación α"
+    },
+    "orientB": {
+     "label": "Orientación β"
+    },
+    "orientG": {
+     "label": "Orientación γ"
+    },
+    "position": {
+     "label": "Posición"
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "rotX": {
+     "label": "Rotación X"
+    },
+    "rotY": {
+     "label": "Rotación Y"
+    },
+    "rotZ": {
+     "label": "Rotación Z"
+    },
+    "scale": {
+     "label": "Escala"
+    },
+    "shine": {
+     "label": "Brillo"
+    },
+    "smoothing": {
+     "label": "Suavizado"
+    },
+    "spec": {
+     "label": "Especularidad"
+    },
+    "texAngle": {
+     "label": "Ángulo de textura"
+    },
+    "texCrop": {
+     "label": "Recorte"
+    },
+    "texMirror": {
+     "label": "Espejo"
+    },
+    "texRepeatX": {
+     "label": "Repetir X"
+    },
+    "texRepeatY": {
+     "label": "Repetir Y"
+    },
+    "thickness": {
      "label": "Ancho"
     }
    }
@@ -7213,20 +7489,23 @@
     "blur": {
      "label": "Borde"
     },
+    "detail": {
+     "label": "Detalle"
+    },
     "evolution": {
      "label": "Evolución"
+    },
+    "inside": {
+     "label": "Conservar el interior"
     },
     "octaves": {
      "label": "Octavas"
     },
-    "strength": {
-     "label": "Intensidad"
-    },
-    "detail": {
-     "label": "Detalle"
-    },
     "seed": {
      "label": "Semilla"
+    },
+    "strength": {
+     "label": "Intensidad"
     }
    }
   },
@@ -7524,11 +7803,11 @@
    "description": "Aplica una máscara de enfoque con un vecindario de 3x3 para realzar los detalles finos.",
    "name": "Enfoque",
    "params": {
-    "sharpness": {
-     "label": "Intensidad"
-    },
     "radius": {
      "label": "Radio"
+    },
+    "sharpness": {
+     "label": "Intensidad"
     },
     "style": {
      "label": "Estilo",
@@ -7689,9 +7968,6 @@
     "blend": {
      "label": "Fusión"
     },
-    "diffusion": {
-     "label": "Difusión"
-    },
     "brightness": {
      "label": "Brillo"
     },
@@ -7700,6 +7976,19 @@
     },
     "contrast": {
      "label": "Contraste"
+    },
+    "diffusion": {
+     "label": "Difusión"
+    },
+    "falloff": {
+     "label": "Atenuación",
+     "options": [
+      "Uniforme",
+      "Capa"
+     ]
+    },
+    "highlightRolloff": {
+     "label": "Caída de altas luces"
     },
     "highlights": {
      "label": "Altas luces"
@@ -7710,22 +7999,12 @@
     "outside": {
      "label": "Resplandor exterior"
     },
-    "falloff": {
-     "label": "Atenuación",
-     "options": [
-      "Uniforme",
-      "Capa"
-     ]
-    },
     "style": {
      "label": "Estilo",
      "options": [
       "Clásico",
       "Estándar"
      ]
-    },
-    "highlightRolloff": {
-     "label": "Caída de altas luces"
     }
    }
   },
@@ -7816,11 +8095,47 @@
    "description": "Envuelve la capa en una esfera con una proyección frontal o una textura equirectangular.",
    "name": "Esferizar",
    "params": {
+    "alElev": {
+     "label": "Elevación"
+    },
+    "alLight": {
+     "label": "Dirección"
+    },
+    "alZ": {
+     "label": "Posición Z"
+    },
+    "alight": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
+    "ambient": {
+     "label": "Ambiente"
+    },
     "coverage": {
      "label": "Cobertura"
     },
+    "glossiness": {
+     "label": "Nitidez del brillo"
+    },
     "light": {
      "label": "Ángulo de luz"
+    },
+    "lightColor": {
+     "label": "Color de la luz"
+    },
+    "lightHeight": {
+     "label": "Altura de la luz"
+    },
+    "lighting": {
+     "label": "Iluminación",
+     "options": [
+      "Clásica",
+      "Suave",
+      "Directa"
+     ]
     },
     "perspective": {
      "label": "Perspectiva"
@@ -7856,25 +8171,21 @@
     "shine": {
      "label": "Brillo"
     },
-    "lighting": {
-     "label": "Iluminación",
+    "texAnchor": {
+     "label": "Anclaje de textura",
      "options": [
-      "Clásica",
-      "Suave",
-      "Directa"
+      "Centro",
+      "Esquina"
      ]
     },
-    "ambient": {
-     "label": "Ambiente"
+    "texAngle": {
+     "label": "Ángulo de textura"
     },
-    "lightHeight": {
-     "label": "Altura de la luz"
+    "texCrop": {
+     "label": "Recorte de textura"
     },
-    "lightColor": {
-     "label": "Color de la luz"
-    },
-    "glossiness": {
-     "label": "Nitidez del brillo"
+    "texMirror": {
+     "label": "Espejo"
     },
     "texMode": {
      "label": "Textura",
@@ -7884,46 +8195,14 @@
       "Estirar"
      ]
     },
+    "texOffset": {
+     "label": "Desplazamiento de textura"
+    },
     "texRepeatX": {
      "label": "Repetir X"
     },
     "texRepeatY": {
      "label": "Repetir Y"
-    },
-    "texMirror": {
-     "label": "Espejo"
-    },
-    "texAngle": {
-     "label": "Ángulo de textura"
-    },
-    "texOffset": {
-     "label": "Desplazamiento de textura"
-    },
-    "texCrop": {
-     "label": "Recorte de textura"
-    },
-    "texAnchor": {
-     "label": "Anclaje de textura",
-     "options": [
-      "Centro",
-      "Esquina"
-     ]
-    },
-    "alight": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
-    },
-    "alZ": {
-     "label": "Posición Z"
-    },
-    "alLight": {
-     "label": "Dirección"
-    },
-    "alElev": {
-     "label": "Elevación"
     }
    }
   },
@@ -7970,15 +8249,15 @@
     "center": {
      "label": "Centro"
     },
-    "sweep": {
-     "label": "Ángulo"
-    },
     "style": {
      "label": "Estilo",
      "options": [
       "Clásico",
       "Estándar"
      ]
+    },
+    "sweep": {
+     "label": "Ángulo"
     }
    }
   },
@@ -8083,18 +8362,18 @@
     "feather": {
      "label": "Difuminado"
     },
-    "sat": {
-     "label": "Saturación"
-    },
-    "threshold": {
-     "label": "Umbral"
-    },
     "grey": {
      "label": "Gris",
      "options": [
       "HD",
       "SD"
      ]
+    },
+    "sat": {
+     "label": "Saturación"
+    },
+    "threshold": {
+     "label": "Umbral"
     }
    }
   },
@@ -8111,6 +8390,21 @@
       "Pellizco/Abultamiento",
       "Heredado",
       "Reloj de arena"
+     ]
+    }
+   }
+  },
+  "stabilizer": {
+   "description": "Estabiliza una capa de vídeo temblorosa. Elige Baja, Media o Alta y el movimiento de cámara del clip se mide una sola vez y se guarda con el proyecto; después la imagen se mueve y gira contra la sacudida, con el zoom justo para ocultar los bordes. Los niveles más altos mantienen la imagen más estable.",
+   "name": "Estabilizador",
+   "params": {
+    "stabilization": {
+     "label": "Estabilización",
+     "options": [
+      "Desactivado",
+      "Baja",
+      "Media",
+      "Alta"
      ]
     }
    }
@@ -8145,6 +8439,13 @@
     "color": {
      "label": "Color"
     },
+    "edgeStyle": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
     "points": {
      "label": "Puntas"
     },
@@ -8156,13 +8457,6 @@
     },
     "shine": {
      "label": "Destello"
-    },
-    "edgeStyle": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
     }
    }
   },
@@ -8188,6 +8482,71 @@
    "description": "Coloca la capa sobre una estrella cuyas puntas se elevan hacia una arista por delante y por detrás, con luz y profundidad.",
    "name": "Poliedro estelar",
    "params": {
+    "alAmbient": {
+     "label": "Ambiente"
+    },
+    "alColor": {
+     "label": "Color"
+    },
+    "alCrop": {
+     "label": "Recorte"
+    },
+    "alMirror": {
+     "label": "Espejo"
+    },
+    "alPos": {
+     "label": "Posición"
+    },
+    "alRepeatX": {
+     "label": "Repetir X"
+    },
+    "alRepeatY": {
+     "label": "Repetir Y"
+    },
+    "alScale": {
+     "label": "Escala"
+    },
+    "alShine": {
+     "label": "Brillo"
+    },
+    "alTexAngle": {
+     "label": "Ángulo de textura"
+    },
+    "alZ": {
+     "label": "Posición Z"
+    },
+    "ambient": {
+     "label": "Ambiente"
+    },
+    "glossiness": {
+     "label": "Nitidez del brillo"
+    },
+    "intensity": {
+     "label": "Intensidad de la luz"
+    },
+    "light": {
+     "label": "Ángulo de luz"
+    },
+    "lightColor": {
+     "label": "Color de la luz"
+    },
+    "lightDepth": {
+     "label": "Elevación"
+    },
+    "lightDir": {
+     "label": "Dirección"
+    },
+    "lightHeight": {
+     "label": "Altura de la luz"
+    },
+    "lighting": {
+     "label": "Iluminación",
+     "options": [
+      "Clásica",
+      "Suave",
+      "Directa"
+     ]
+    },
     "orientA": {
      "label": "Orientación α"
     },
@@ -8196,6 +8555,21 @@
     },
     "orientG": {
      "label": "Orientación γ"
+    },
+    "perspective": {
+     "label": "Perspectiva"
+    },
+    "pointLength": {
+     "label": "Longitud de las puntas"
+    },
+    "points": {
+     "label": "Puntas"
+    },
+    "position": {
+     "label": "Posición"
+    },
+    "radius": {
+     "label": "Radio"
     },
     "rotX": {
      "label": "Rotación X"
@@ -8206,106 +8580,49 @@
     "rotZ": {
      "label": "Rotación Z"
     },
-    "starSize": {
-     "label": "Tamaño"
-    },
-    "starDepth": {
-     "label": "Profundidad"
-    },
-    "pointLength": {
-     "label": "Longitud de las puntas"
-    },
-    "smoothing": {
-     "label": "Suavizado"
-    },
-    "points": {
-     "label": "Puntas"
-    },
-    "alPos": {
-     "label": "Posición"
-    },
-    "alZ": {
-     "label": "Posición Z"
-    },
-    "alScale": {
-     "label": "Escala"
-    },
-    "intensity": {
-     "label": "Intensidad de la luz"
-    },
-    "alShine": {
-     "label": "Brillo"
-    },
-    "spec": {
-     "label": "Especularidad"
-    },
-    "alAmbient": {
-     "label": "Ambiente"
-    },
-    "alColor": {
-     "label": "Color"
-    },
-    "lightDir": {
-     "label": "Dirección"
-    },
-    "lightDepth": {
-     "label": "Elevación"
-    },
-    "alMirror": {
-     "label": "Espejo"
-    },
-    "alRepeatX": {
-     "label": "Repetir X"
-    },
-    "alRepeatY": {
-     "label": "Repetir Y"
-    },
-    "alTexAngle": {
-     "label": "Ángulo de textura"
-    },
-    "alCrop": {
-     "label": "Recorte"
-    },
-    "radius": {
-     "label": "Radio"
-    },
-    "position": {
-     "label": "Posición"
-    },
     "scale": {
      "label": "Escala"
-    },
-    "perspective": {
-     "label": "Perspectiva"
     },
     "shading": {
      "label": "Sombreado"
     },
-    "light": {
-     "label": "Ángulo de luz"
-    },
     "shine": {
      "label": "Brillo"
     },
-    "lighting": {
-     "label": "Iluminación",
+    "smoothing": {
+     "label": "Suavizado"
+    },
+    "spec": {
+     "label": "Especularidad"
+    },
+    "starDepth": {
+     "label": "Profundidad"
+    },
+    "starSize": {
+     "label": "Tamaño"
+    },
+    "style": {
+     "label": "Estilo",
      "options": [
-      "Clásica",
-      "Suave",
-      "Directa"
+      "Clásico",
+      "Estándar"
      ]
     },
-    "ambient": {
-     "label": "Ambiente"
+    "texAnchor": {
+     "label": "Anclaje de textura",
+     "options": [
+      "Centro",
+      "Esquina"
+     ]
     },
-    "lightHeight": {
-     "label": "Altura de la luz"
+    "texAngle": {
+     "label": "Ángulo de textura"
     },
-    "lightColor": {
-     "label": "Color de la luz"
+    "texCrop": {
+     "label": "Recorte de textura"
     },
-    "glossiness": {
-     "label": "Nitidez del brillo"
+    "texMirror": {
+     "label": "Espejo"
     },
     "texMode": {
      "label": "Textura",
@@ -8315,37 +8632,14 @@
       "Estirar"
      ]
     },
+    "texOffset": {
+     "label": "Desplazamiento de textura"
+    },
     "texRepeatX": {
      "label": "Repetir X"
     },
     "texRepeatY": {
      "label": "Repetir Y"
-    },
-    "texMirror": {
-     "label": "Espejo"
-    },
-    "texAngle": {
-     "label": "Ángulo de textura"
-    },
-    "texOffset": {
-     "label": "Desplazamiento de textura"
-    },
-    "texCrop": {
-     "label": "Recorte de textura"
-    },
-    "texAnchor": {
-     "label": "Anclaje de textura",
-     "options": [
-      "Centro",
-      "Esquina"
-     ]
-    },
-    "style": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
     }
    }
   },
@@ -8353,14 +8647,50 @@
    "description": "Recorta la capa en forma de estrella y le da profundidad.",
    "name": "Prisma estelar",
    "params": {
+    "alElev": {
+     "label": "Elevación"
+    },
+    "alLight": {
+     "label": "Dirección"
+    },
+    "alZ": {
+     "label": "Posición Z"
+    },
+    "alight": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
+    "ambient": {
+     "label": "Ambiente"
+    },
     "depth": {
      "label": "Profundidad"
+    },
+    "glossiness": {
+     "label": "Nitidez del brillo"
     },
     "inner": {
      "label": "Radio interior"
     },
     "light": {
      "label": "Ángulo de luz"
+    },
+    "lightColor": {
+     "label": "Color de la luz"
+    },
+    "lightHeight": {
+     "label": "Altura de la luz"
+    },
+    "lighting": {
+     "label": "Iluminación",
+     "options": [
+      "Clásica",
+      "Suave",
+      "Directa"
+     ]
     },
     "perspective": {
      "label": "Perspectiva"
@@ -8402,25 +8732,28 @@
       "Puntiagudo"
      ]
     },
-    "lighting": {
-     "label": "Iluminación",
+    "style": {
+     "label": "Estilo",
      "options": [
-      "Clásica",
-      "Suave",
-      "Directa"
+      "Clásico",
+      "Estándar"
      ]
     },
-    "ambient": {
-     "label": "Ambiente"
+    "texAnchor": {
+     "label": "Anclaje de textura",
+     "options": [
+      "Centro",
+      "Esquina"
+     ]
     },
-    "lightHeight": {
-     "label": "Altura de la luz"
+    "texAngle": {
+     "label": "Ángulo de textura"
     },
-    "lightColor": {
-     "label": "Color de la luz"
+    "texCrop": {
+     "label": "Recorte de textura"
     },
-    "glossiness": {
-     "label": "Nitidez del brillo"
+    "texMirror": {
+     "label": "Espejo"
     },
     "texMode": {
      "label": "Textura",
@@ -8430,53 +8763,14 @@
       "Estirar"
      ]
     },
+    "texOffset": {
+     "label": "Desplazamiento de textura"
+    },
     "texRepeatX": {
      "label": "Repetir X"
     },
     "texRepeatY": {
      "label": "Repetir Y"
-    },
-    "texMirror": {
-     "label": "Espejo"
-    },
-    "texAngle": {
-     "label": "Ángulo de textura"
-    },
-    "texOffset": {
-     "label": "Desplazamiento de textura"
-    },
-    "texCrop": {
-     "label": "Recorte de textura"
-    },
-    "texAnchor": {
-     "label": "Anclaje de textura",
-     "options": [
-      "Centro",
-      "Esquina"
-     ]
-    },
-    "style": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
-    },
-    "alight": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
-    },
-    "alZ": {
-     "label": "Posición Z"
-    },
-    "alLight": {
-     "label": "Dirección"
-    },
-    "alElev": {
-     "label": "Elevación"
     }
    }
   },
@@ -8520,17 +8814,17 @@
     "cutAngle": {
      "label": "Ángulo"
     },
-    "shift": {
-     "label": "Desplazamiento"
-    },
     "relative": {
      "label": "Medir en tamaño de capa"
     },
-    "spread": {
-     "label": "Dispersión"
+    "shift": {
+     "label": "Desplazamiento"
     },
     "span": {
      "label": "Estiramiento"
+    },
+    "spread": {
+     "label": "Dispersión"
     },
     "style": {
      "label": "Estilo",
@@ -8647,18 +8941,18 @@
     "phase": {
      "label": "Fase"
     },
-    "wave": {
-     "label": "Onda",
-     "options": [
-      "Seno",
-      "Triángulo"
-     ]
-    },
     "style": {
      "label": "Estilo",
      "options": [
       "Clásico",
       "Estándar"
+     ]
+    },
+    "wave": {
+     "label": "Onda",
+     "options": [
+      "Seno",
+      "Triángulo"
      ]
     }
    }
@@ -8824,19 +9118,19 @@
     "start": {
      "label": "Inicio"
     },
+    "style": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
     "unit": {
      "label": "Basado en",
      "options": [
       "Carácter",
       "Palabra",
       "Línea"
-     ]
-    },
-    "style": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
      ]
     }
    },
@@ -8986,11 +9280,25 @@
    "description": "Mueve, escala, gira, desvanece y tiñe letras, palabras o líneas dentro de un rango. El ancla determina si el escalado y la rotación usan cada componente o el centro de la capa. Desplaza el rango con Fase para que el cambio recorra el texto.",
    "name": "Transformar texto",
    "params": {
+    "alpha": {
+     "label": "Opacidad"
+    },
     "anchorTo": {
      "label": "Ancla",
      "options": [
       "Capa",
       "Componente"
+     ]
+    },
+    "curve": {
+     "label": "Forma",
+     "options": [
+      "Cuadrada",
+      "Suave",
+      "Triángulo",
+      "Subida",
+      "Bajada",
+      "Redonda"
      ]
     },
     "easeIn": {
@@ -9004,9 +9312,6 @@
     },
     "offset": {
      "label": "Fase"
-    },
-    "alpha": {
-     "label": "Opacidad"
     },
     "overlap": {
      "label": "Solapamiento"
@@ -9026,17 +9331,6 @@
     "seed": {
      "label": "Semilla"
     },
-    "curve": {
-     "label": "Forma",
-     "options": [
-      "Cuadrada",
-      "Suave",
-      "Triángulo",
-      "Subida",
-      "Bajada",
-      "Redonda"
-     ]
-    },
     "smoothness": {
      "label": "Suavidad"
     },
@@ -9045,6 +9339,13 @@
     },
     "stretch": {
      "label": "Estirar"
+    },
+    "style": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
     },
     "tint": {
      "label": "Tinte"
@@ -9062,13 +9363,6 @@
      "label": "Rango",
      "options": [
       "Antiguo",
-      "Estándar"
-     ]
-    },
-    "style": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
       "Estándar"
      ]
     }
@@ -9099,14 +9393,14 @@
       "Subexponer color"
      ]
     },
+    "feather": {
+     "label": "Difuminado"
+    },
     "invert": {
      "label": "Invertir"
     },
     "level": {
      "label": "Umbral"
-    },
-    "feather": {
-     "label": "Difuminado"
     }
    }
   },
@@ -9134,6 +9428,13 @@
     },
     "count": {
      "label": "Cantidad"
+    },
+    "edgeStyle": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
     },
     "edges": {
      "label": "Bordes",
@@ -9166,13 +9467,6 @@
       "Clásico",
       "Estándar"
      ]
-    },
-    "edgeStyle": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
     }
    }
   },
@@ -9189,6 +9483,9 @@
     "offset": {
      "label": "Desplazamiento"
     },
+    "sampleInset": {
+     "label": "Desplazamiento de muestreo"
+    },
     "sizing": {
      "label": "Tamaño",
      "options": [
@@ -9202,9 +9499,6 @@
     },
     "zoom": {
      "label": "Recorte"
-    },
-    "sampleInset": {
-     "label": "Desplazamiento de muestreo"
     }
    }
   },
@@ -9217,6 +9511,13 @@
     },
     "count": {
      "label": "Cantidad"
+    },
+    "edgeStyle": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
     },
     "edges": {
      "label": "Bordes",
@@ -9241,13 +9542,6 @@
      "label": "Estirar"
     },
     "style": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
-    },
-    "edgeStyle": {
      "label": "Estilo",
      "options": [
       "Clásico",
@@ -9325,8 +9619,44 @@
    "description": "Envuelve la capa alrededor de un anillo.",
    "name": "Toro",
    "params": {
+    "alElev": {
+     "label": "Elevación"
+    },
+    "alLight": {
+     "label": "Dirección"
+    },
+    "alZ": {
+     "label": "Posición Z"
+    },
+    "alight": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
+    "ambient": {
+     "label": "Ambiente"
+    },
+    "glossiness": {
+     "label": "Nitidez del brillo"
+    },
     "light": {
      "label": "Ángulo de luz"
+    },
+    "lightColor": {
+     "label": "Color de la luz"
+    },
+    "lightHeight": {
+     "label": "Altura de la luz"
+    },
+    "lighting": {
+     "label": "Iluminación",
+     "options": [
+      "Clásica",
+      "Suave",
+      "Directa"
+     ]
     },
     "perspective": {
      "label": "Perspectiva"
@@ -9355,28 +9685,21 @@
     "shine": {
      "label": "Brillo"
     },
-    "thickness": {
-     "label": "Grosor"
-    },
-    "lighting": {
-     "label": "Iluminación",
+    "texAnchor": {
+     "label": "Anclaje de textura",
      "options": [
-      "Clásica",
-      "Suave",
-      "Directa"
+      "Centro",
+      "Esquina"
      ]
     },
-    "ambient": {
-     "label": "Ambiente"
+    "texAngle": {
+     "label": "Ángulo de textura"
     },
-    "lightHeight": {
-     "label": "Altura de la luz"
+    "texCrop": {
+     "label": "Recorte de textura"
     },
-    "lightColor": {
-     "label": "Color de la luz"
-    },
-    "glossiness": {
-     "label": "Nitidez del brillo"
+    "texMirror": {
+     "label": "Espejo"
     },
     "texMode": {
      "label": "Textura",
@@ -9386,46 +9709,17 @@
       "Estirar"
      ]
     },
+    "texOffset": {
+     "label": "Desplazamiento de textura"
+    },
     "texRepeatX": {
      "label": "Repetir X"
     },
     "texRepeatY": {
      "label": "Repetir Y"
     },
-    "texMirror": {
-     "label": "Espejo"
-    },
-    "texAngle": {
-     "label": "Ángulo de textura"
-    },
-    "texOffset": {
-     "label": "Desplazamiento de textura"
-    },
-    "texCrop": {
-     "label": "Recorte de textura"
-    },
-    "texAnchor": {
-     "label": "Anclaje de textura",
-     "options": [
-      "Centro",
-      "Esquina"
-     ]
-    },
-    "alight": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
-    },
-    "alZ": {
-     "label": "Posición Z"
-    },
-    "alLight": {
-     "label": "Dirección"
-    },
-    "alElev": {
-     "label": "Elevación"
+    "thickness": {
+     "label": "Grosor"
     }
    }
   },
@@ -9433,6 +9727,9 @@
    "description": "Forra un túnel sin fin con la capa y lo atraviesa. La fase desplaza la textura a lo largo del túnel.",
    "name": "Túnel",
    "params": {
+    "depth": {
+     "label": "Profundidad"
+    },
     "fog": {
      "label": "Niebla"
     },
@@ -9463,9 +9760,6 @@
     "speed": {
      "label": "Velocidad"
     },
-    "twist": {
-     "label": "Torsión"
-    },
     "style": {
      "label": "Estilo",
      "options": [
@@ -9473,15 +9767,15 @@
       "Estándar"
      ]
     },
+    "twist": {
+     "label": "Torsión"
+    },
     "wrapStyle": {
      "label": "Estilo",
      "options": [
       "Clásico",
       "Estándar"
      ]
-    },
-    "depth": {
-     "label": "Profundidad"
     }
    }
   },
@@ -9578,6 +9872,9 @@
     "evolution": {
      "label": "Evolución"
     },
+    "legacy": {
+     "label": "Coordenadas antiguas"
+    },
     "octaves": {
      "label": "Octavas"
     },
@@ -9590,8 +9887,14 @@
     "scale": {
      "label": "Escala"
     },
+    "screenSpace": {
+     "label": "Espacio de pantalla"
+    },
     "seed": {
      "label": "Semilla"
+    },
+    "singleAxis": {
+     "label": "Un solo eje"
     },
     "strength": {
      "label": "Fuerza"
@@ -9599,18 +9902,12 @@
     "stretch": {
      "label": "Estiramiento"
     },
-    "screenSpace": {
-     "label": "Espacio de pantalla"
-    },
     "style": {
      "label": "Estilo",
      "options": [
       "Clásico",
       "Estándar"
      ]
-    },
-    "singleAxis": {
-     "label": "Un solo eje"
     }
    }
   },
@@ -9621,11 +9918,15 @@
     "center": {
      "label": "Centro"
     },
+    "edgeStyle": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
     "radius": {
      "label": "Radio"
-    },
-    "strength": {
-     "label": "Intensidad"
     },
     "reach": {
      "label": "Medir en",
@@ -9634,12 +9935,8 @@
       "Pantalla"
      ]
     },
-    "edgeStyle": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
+    "strength": {
+     "label": "Intensidad"
     }
    }
   },
@@ -9653,12 +9950,6 @@
     "blurRadius": {
      "label": "Intensidad"
     },
-    "showMask": {
-     "label": "Mostrar máscara"
-    },
-    "threshold": {
-     "label": "Umbral"
-    },
     "maskColor": {
      "label": "Color de la máscara",
      "options": [
@@ -9666,12 +9957,18 @@
       "Rojo"
      ]
     },
+    "showMask": {
+     "label": "Mostrar máscara"
+    },
     "style": {
      "label": "Estilo",
      "options": [
       "Clásico",
       "Estándar"
      ]
+    },
+    "threshold": {
+     "label": "Umbral"
     }
    }
   },
@@ -9759,17 +10056,27 @@
    "description": "Muestra una capa panorámica de 360° a través de una cámara virtual que puedes girar y ampliar.",
    "name": "Visor 360º",
    "params": {
+    "alight": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
+    },
+    "eyeDistance": {
+     "label": "Distancia"
+    },
     "fov": {
      "label": "Campo de visión"
     },
+    "frame": {
+     "label": "Proporción del encuadre"
+    },
+    "mirror": {
+     "label": "Espejo"
+    },
     "pitch": {
      "label": "Cabeceo"
-    },
-    "roll": {
-     "label": "Alabeo"
-    },
-    "yaw": {
-     "label": "Guiñada"
     },
     "projection": {
      "label": "Salida",
@@ -9778,11 +10085,14 @@
       "Panorámica"
      ]
     },
-    "eyeDistance": {
-     "label": "Distancia"
+    "roll": {
+     "label": "Alabeo"
     },
-    "frame": {
-     "label": "Proporción del encuadre"
+    "scale": {
+     "label": "Escala"
+    },
+    "yaw": {
+     "label": "Guiñada"
     }
    }
   },
@@ -9824,6 +10134,9 @@
    "description": "Rellena las partes opacas de la capa con un patrón de celdas alrededor de puntos colocados al azar.",
    "name": "Celdas de Voronoi",
    "params": {
+    "cellScale": {
+     "label": "Escala"
+    },
     "color1": {
      "label": "Color 1"
     },
@@ -9839,9 +10152,6 @@
     "phase": {
      "label": "Fase"
     },
-    "cellScale": {
-     "label": "Escala"
-    },
     "seed": {
      "label": "Semilla"
     }
@@ -9851,17 +10161,11 @@
    "description": "Desenfoca la capa en un remolino alrededor de Centro, con más fuerza en el medio y desvaneciéndose en Radio (una fracción de la pantalla). Aberración cromática separa los canales rojo, verde y azul alrededor de Canal central.",
    "name": "Desenfoque de vórtice",
    "params": {
-    "center": {
-     "label": "Centro"
-    },
-    "strength": {
-     "label": "Intensidad"
-    },
-    "radius": {
-     "label": "Radio"
-    },
     "aberration": {
      "label": "Aberración cromática"
+    },
+    "center": {
+     "label": "Centro"
     },
     "centerChannel": {
      "label": "Canal central",
@@ -9870,6 +10174,45 @@
       "Verde",
       "Azul"
      ]
+    },
+    "radius": {
+     "label": "Radio"
+    },
+    "strength": {
+     "label": "Intensidad"
+    }
+   }
+  },
+  "warmglow": {
+   "description": "Desenfoca la capa y conserva en cada color lo más oscuro entre el desenfoque y la imagen, de modo que las sombras se extienden suavemente hacia las partes brillantes. Máscara limita el efecto a un rectángulo, una elipse o un polígono.",
+   "name": "Resplandor cálido",
+   "params": {
+    "blur": {
+     "label": "Nivel"
+    },
+    "feather": {
+     "label": "Difuminado"
+    },
+    "mask": {
+     "label": "Máscara",
+     "options": [
+      "Ninguno",
+      "Rectángulo",
+      "Elipse",
+      "Polígono"
+     ]
+    },
+    "maskCenter": {
+     "label": "Posición de la máscara"
+    },
+    "maskHeight": {
+     "label": "Alto de la máscara"
+    },
+    "maskWidth": {
+     "label": "Ancho de la máscara"
+    },
+    "sides": {
+     "label": "Lados"
     }
    }
   },
@@ -9877,17 +10220,8 @@
    "description": "Emborrona la capa siguiendo un ruido fractal suave, de modo que cada punto deja una estela de distinta longitud y dirección. Dirección elige hacia dónde van las estelas, Un solo eje las mantiene solo en esa dirección y Sesgo empuja todas las estelas hacia el mismo lado.",
    "name": "Desenfoque de deformación",
    "params": {
-    "parallax": {
-     "label": "Paralaje"
-    },
-    "offset": {
-     "label": "Desplazamiento"
-    },
-    "strength": {
-     "label": "Fuerza"
-    },
-    "evolution": {
-     "label": "Evolución"
+    "bias": {
+     "label": "Sesgo"
     },
     "direction": {
      "label": "Dirección",
@@ -9900,11 +10234,23 @@
       "Torsión"
      ]
     },
+    "evolution": {
+     "label": "Evolución"
+    },
+    "octaves": {
+     "label": "Octavas"
+    },
+    "offset": {
+     "label": "Desplazamiento"
+    },
+    "parallax": {
+     "label": "Paralaje"
+    },
     "scale": {
      "label": "Escala"
     },
-    "stretch": {
-     "label": "Estiramiento"
+    "screenSpace": {
+     "label": "Espacio de pantalla"
     },
     "seed": {
      "label": "Semilla"
@@ -9912,14 +10258,11 @@
     "singleAxis": {
      "label": "Un solo eje"
     },
-    "screenSpace": {
-     "label": "Espacio de pantalla"
+    "strength": {
+     "label": "Fuerza"
     },
-    "octaves": {
-     "label": "Octavas"
-    },
-    "bias": {
-     "label": "Sesgo"
+    "stretch": {
+     "label": "Estiramiento"
     }
    }
   },
@@ -9930,29 +10273,30 @@
     "angle": {
      "label": "Ángulo"
     },
-    "magnitude": {
-     "label": "Magnitud"
+    "axes": {
+     "label": "Estilo",
+     "options": [
+      "Clásico",
+      "Estándar"
+     ]
     },
-    "phase": {
-     "label": "Fase"
-    },
-    "spacing": {
-     "label": "Espaciado"
-    },
-    "speed": {
-     "label": "Velocidad"
-    },
-    "warp": {
-     "label": "Ángulo de deformación"
-    },
-    "screenSpace": {
-     "label": "Espacio de pantalla"
+    "crossMagnitude": {
+     "label": "Magnitud cruzada"
     },
     "crossSpacing": {
      "label": "Espaciado cruzado"
     },
-    "crossMagnitude": {
-     "label": "Magnitud cruzada"
+    "damping": {
+     "label": "Amortiguación"
+    },
+    "dampingOrigin": {
+     "label": "Ancla de amortiguación"
+    },
+    "dampingSpace": {
+     "label": "Espaciado de amortiguación"
+    },
+    "magnitude": {
+     "label": "Magnitud"
     },
     "origin": {
      "label": "Origen",
@@ -9961,14 +10305,17 @@
       "Inferior izquierda de pantalla"
      ]
     },
-    "damping": {
-     "label": "Amortiguación"
+    "phase": {
+     "label": "Fase"
     },
-    "dampingSpace": {
-     "label": "Espaciado de amortiguación"
+    "screenSpace": {
+     "label": "Espacio de pantalla"
     },
-    "dampingOrigin": {
-     "label": "Ancla de amortiguación"
+    "spacing": {
+     "label": "Espaciado"
+    },
+    "speed": {
+     "label": "Velocidad"
     },
     "style": {
      "label": "Estilo",
@@ -9977,12 +10324,8 @@
       "Estándar"
      ]
     },
-    "axes": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Estándar"
-     ]
+    "warp": {
+     "label": "Ángulo de deformación"
     }
    }
   },
@@ -10027,6 +10370,15 @@
       "Desactivado"
      ]
     },
+    "alight": {
+     "label": "Disposición",
+     "options": [
+      "Clásico",
+      "Estándar",
+      "Estándar",
+      "Estándar"
+     ]
+    },
     "alpha": {
      "label": "Alfa"
     },
@@ -10065,214 +10417,6 @@
     },
     "zoom": {
      "label": "Intensidad"
-    },
-    "alight": {
-     "label": "Disposición",
-     "options": [
-      "Clásico",
-      "Estándar",
-      "Estándar",
-      "Estándar"
-     ]
-    }
-   }
-  },
-  "ring": {
-   "description": "Envuelve la capa alrededor de un anillo de caras planas, como un tubo corto, con luz y profundidad.",
-   "name": "Anillo",
-   "params": {
-    "orientA": {
-     "label": "Orientación α"
-    },
-    "orientB": {
-     "label": "Orientación β"
-    },
-    "orientG": {
-     "label": "Orientación γ"
-    },
-    "rotX": {
-     "label": "Rotación X"
-    },
-    "rotY": {
-     "label": "Rotación Y"
-    },
-    "rotZ": {
-     "label": "Rotación Z"
-    },
-    "radius": {
-     "label": "Radio"
-    },
-    "thickness": {
-     "label": "Ancho"
-    },
-    "height": {
-     "label": "Longitud"
-    },
-    "smoothing": {
-     "label": "Suavizado"
-    },
-    "position": {
-     "label": "Posición"
-    },
-    "alZ": {
-     "label": "Posición Z"
-    },
-    "scale": {
-     "label": "Escala"
-    },
-    "intensity": {
-     "label": "Intensidad de la luz"
-    },
-    "shine": {
-     "label": "Brillo"
-    },
-    "spec": {
-     "label": "Especularidad"
-    },
-    "ambient": {
-     "label": "Ambiente"
-    },
-    "lightColor": {
-     "label": "Color"
-    },
-    "lightDir": {
-     "label": "Dirección"
-    },
-    "lightDepth": {
-     "label": "Elevación"
-    },
-    "texMirror": {
-     "label": "Espejo"
-    },
-    "texRepeatX": {
-     "label": "Repetir X"
-    },
-    "texRepeatY": {
-     "label": "Repetir Y"
-    },
-    "texAngle": {
-     "label": "Ángulo de textura"
-    },
-    "texCrop": {
-     "label": "Recorte"
-    }
-   }
-  },
-  "warmglow": {
-   "description": "Desenfoca la capa y conserva en cada color lo más oscuro entre el desenfoque y la imagen, de modo que las sombras se extienden suavemente hacia las partes brillantes. Máscara limita el efecto a un rectángulo, una elipse o un polígono.",
-   "name": "Resplandor cálido",
-   "params": {
-    "blur": {
-     "label": "Nivel"
-    },
-    "mask": {
-     "label": "Máscara",
-     "options": [
-      "Ninguno",
-      "Rectángulo",
-      "Elipse",
-      "Polígono"
-     ]
-    },
-    "maskCenter": {
-     "label": "Posición de la máscara"
-    },
-    "maskWidth": {
-     "label": "Ancho de la máscara"
-    },
-    "maskHeight": {
-     "label": "Alto de la máscara"
-    },
-    "sides": {
-     "label": "Lados"
-    },
-    "feather": {
-     "label": "Difuminado"
-    }
-   }
-  },
-  "brokenglass": {
-   "description": "Rompe la imagen como un cristal golpeado en el punto de impacto: las grietas salen desde él, luego los fragmentos se sueltan y salen despedidos, girando en 3D y cayendo. Anima Progreso de 0 a 100 % para pasar del cristal entero a los fragmentos volando. Los proyectos guardados mantienen el aspecto Clásico.",
-   "name": "Cristal roto",
-   "params": {
-    "crackBright": {
-     "label": "Brillo de grietas"
-    },
-    "crackWidth": {
-     "label": "Grosor de grietas"
-    },
-    "cracks": {
-     "label": "Líneas de grietas"
-    },
-    "debris": {
-     "label": "Fragmentos"
-    },
-    "edges": {
-     "label": "Resalte de bordes"
-    },
-    "force": {
-     "label": "Fuerza"
-    },
-    "gravity": {
-     "label": "Gravedad"
-    },
-    "impact": {
-     "label": "Punto de impacto"
-    },
-    "pieces": {
-     "label": "Fragmentos"
-    },
-    "progress": {
-     "label": "Progreso"
-    },
-    "seed": {
-     "label": "Semilla"
-    },
-    "spin": {
-     "label": "Giro"
-    },
-    "style": {
-     "label": "Estilo",
-     "options": [
-      "Clásico",
-      "Añicos"
-     ]
-    },
-    "tilt": {
-     "label": "Inclinación 3D"
-    }
-   }
-  },
-  "stabilizer": {
-   "description": "Estabiliza una capa de vídeo temblorosa. Elige Baja, Media o Alta y el movimiento de cámara del clip se mide una sola vez y se guarda con el proyecto; después la imagen se mueve y gira contra la sacudida, con el zoom justo para ocultar los bordes. Los niveles más altos mantienen la imagen más estable.",
-   "name": "Estabilizador",
-   "params": {
-    "stabilization": {
-     "label": "Estabilización",
-     "options": [
-      "Desactivado",
-      "Baja",
-      "Media",
-      "Alta"
-     ]
-    }
-   }
-  },
-  "lightsweep": {
-   "name": "Light Sweep",
-   "description": "Sweeps a soft band of light across the layer.",
-   "params": {
-    "angle": {
-     "label": "Angle"
-    },
-    "width": {
-     "label": "Width"
-    },
-    "softness": {
-     "label": "Softness"
-    },
-    "intensity": {
-     "label": "Intensity"
     }
    }
   }

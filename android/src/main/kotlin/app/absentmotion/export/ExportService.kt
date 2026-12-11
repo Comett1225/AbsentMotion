@@ -114,6 +114,7 @@ class ExportService : Service() {
     private var shown = -1
     private var titled = 0
     private var lock: PowerManager.WakeLock? = null
+    private var lockAt = 0L
 
     override fun attachBaseContext(newBase: Context) = super.attachBaseContext(newBase.inAppLanguage())
 
@@ -122,10 +123,15 @@ class ExportService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == ActionCancel) {
             ExportRun.cancel()
+            NotificationManagerCompat.from(this).cancel(NotificationId)
             if (!ExportRun.running) {
+                ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
                 stopSelf()
                 return START_NOT_STICKY
             }
+            ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+            stopSelf()
+            return START_NOT_STICKY
         }
         val channel = NotificationChannelCompat.Builder(Channel, NotificationManagerCompat.IMPORTANCE_LOW).setName(getString(R.string.export_notify_channel)).build()
         NotificationManagerCompat.from(this).createNotificationChannel(channel)
@@ -139,9 +145,7 @@ class ExportService : Service() {
             stopSelf()
             return START_NOT_STICKY
         }
-        if (lock == null) lock = runCatching {
-            getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "absentmotion:export").apply { setReferenceCounted(false); acquire(WakeMs) }
-        }.getOrNull()
+        keepAwake(force = true)
         handler.removeCallbacks(tick)
         handler.postDelayed(tick, TickMs)
         return START_NOT_STICKY
@@ -151,6 +155,7 @@ class ExportService : Service() {
 
     private fun update() {
         if (!ExportRun.running) return finish()
+        keepAwake(force = false)
         val now = percent()
         if (now != shown || ExportRun.title != titled) {
             shown = now
@@ -158,6 +163,20 @@ class ExportService : Service() {
             post(progressNotification(now))
         }
         handler.postDelayed(tick, TickMs)
+    }
+
+    private fun keepAwake(force: Boolean) {
+        val now = android.os.SystemClock.elapsedRealtime()
+        val held = lock?.isHeld == true
+        if (!force && held && now - lockAt < WakeRenewMs) return
+        val wake = lock ?: runCatching {
+            getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "absentmotion:export").apply { setReferenceCounted(false) }
+        }.onFailure { android.util.Log.w("AMExport", "could not create export wake lock", it) }.getOrNull() ?: return
+        lock = wake
+        runCatching {
+            wake.acquire(WakeMs)
+            lockAt = now
+        }.onFailure { android.util.Log.w("AMExport", "could not renew export wake lock", it) }
     }
 
     private fun unlock() {
@@ -221,7 +240,7 @@ class ExportService : Service() {
         }
         if (ExportRun.running) {
             ExportRun.cancel()
-            ExportRun.end(false)
+            ExportRun.outcome = false
         }
         finish()
     }
@@ -237,7 +256,8 @@ class ExportService : Service() {
         const val NotificationId = 7101
         const val ActionCancel = "app.absentmotion.export.CANCEL"
         const val TickMs = 500L
-        const val WakeMs = 6L * 60 * 60 * 1000
+        const val WakeMs = 10L * 60 * 1000
+        const val WakeRenewMs = 5L * 60 * 1000
 
         fun serviceType(): Int =
             if (Build.VERSION.SDK_INT >= 35) ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROCESSING else ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC

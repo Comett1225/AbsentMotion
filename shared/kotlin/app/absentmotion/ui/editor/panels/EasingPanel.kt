@@ -88,6 +88,7 @@ import app.absentmotion.ui.theme.presence
 import androidx.compose.ui.graphics.TransformOrigin
 import kotlin.math.ceil
 import kotlin.math.hypot
+import kotlin.math.roundToInt
 import app.absentmotion.ui.HoldName
 
 private val GraphBg get() = Am.Chosen
@@ -112,16 +113,17 @@ internal fun EasingPanel(state: EditorState, modifier: Modifier = Modifier) {
     val basic = easing.type == "linear" || easing.type == "cubicBezier"
     var lockOvershoot by remember { mutableStateOf(false) }
     var disableOvershoot by remember(easing.type) { mutableStateOf(false) }
+    var loopControls by remember(easing.type) { mutableStateOf(false) }
     val requiresOvershoot = easing.type == "cubicBezier" && easing.p.any { it < 0f || it > 1f }
     val overshoot = state.panel != EditorPanel.Speed && basic && !disableOvershoot && (state.overshoot || requiresOvershoot || lockOvershoot)
     LaunchedEffect(overshoot) { lockOvershoot = overshoot }
     Row(modifier.background(Am.Field)) {
-        LeftColumn(state, easing, basic, overshoot, {
+        LeftColumn(state, easing, basic, overshoot, loopControls, { loopControls = !loopControls }, {
             state.overshoot = !overshoot
             disableOvershoot = overshoot
             lockOvershoot = !overshoot
         }, Modifier.weight(168f).fillMaxHeight())
-        Graph(state, easing, overshoot, Modifier.weight(575f).fillMaxHeight().tutorialTarget("easing_graph".takeIf { deskLayout }))
+        Graph(state, easing, overshoot, loopControls, { loopControls = true }, Modifier.weight(575f).fillMaxHeight().tutorialTarget("easing_graph".takeIf { deskLayout }))
         Presets(state, easing, family, Modifier.weight(169f).fillMaxHeight())
         Families(state, family, Modifier.weight(168f).fillMaxHeight())
     }
@@ -136,11 +138,19 @@ private fun ColumnScope.Cell(enabled: Boolean = true, modifier: Modifier = Modif
 }
 
 @Composable
-private fun LeftColumn(state: EditorState, easing: Easing, basic: Boolean, overshoot: Boolean, toggleOvershoot: () -> Unit, modifier: Modifier) {
+private fun LeftColumn(state: EditorState, easing: Easing, basic: Boolean, overshoot: Boolean, loopControls: Boolean, toggleLoopControls: () -> Unit, toggleOvershoot: () -> Unit, modifier: Modifier) {
     var menu by remember { mutableStateOf(false) }
     Column(modifier) {
         Cell(modifier = Modifier.tutorialTarget("back".takeIf { deskLayout }), onClick = { state.easingOpen = false }) { PanelIcon(PanelIcons.Back, Am.OnDark, size = 26.dp, description = stringResource(R.string.topbar_back)); HoldName(stringResource(R.string.topbar_back)) }
-        Cell(enabled = false) {}
+        if (easing.type == "cyclic") {
+            val label = stringResource(R.string.easing_loop_controls)
+            Cell(onClick = toggleLoopControls) {
+                LoopStepIcon(loopControls, if (loopControls) Am.Accent else Am.OnDark, Modifier.semantics { contentDescription = label })
+                HoldName(label)
+            }
+        } else {
+            Cell(enabled = false) {}
+        }
         val reversed = easing.reversed()
         Cell(enabled = reversed != null, onClick = { reversed?.let { state.setEasing(it) } }) {
             val reverse = stringResource(R.string.a11y_reverse_curve)
@@ -166,6 +176,7 @@ private fun geoOf(size: IntSize, easing: Easing, overshoot: Boolean): Geo? {
     if (size.width == 0 || size.height == 0) return null
     val k = size.width / 575f
     val h = size.height / k
+    if (h <= 84f) return null
     val reverseCount = easing.prefixes.count { it == "reverse" }
     var lo = when (easing.type) { "elastic" -> -0.3f; "cyclic" -> -0.5f; else -> -0.25f }
     var hi = when (easing.type) { "elastic" -> 2.05f; "cyclic" -> 1.5f; else -> 1.25f }
@@ -179,8 +190,23 @@ private fun geoOf(size: IntSize, easing: Easing, overshoot: Boolean): Geo? {
     return Geo(k, h, (h - 84f) / (hi - lo), (lo + hi) / 2f, lo, hi)
 }
 
+private fun Easing.withCyclic(crest: Float? = null, pause: Float? = null, alt: Boolean? = null): Easing {
+    val a = p.getOrNull(0) ?: 0.2857143f
+    val b = p.getOrNull(1) ?: 0f
+    val c = crest ?: (p.getOrNull(2) ?: 0.5f)
+    val d = p.getOrNull(3) ?: 0f
+    val unused = p.getOrNull(4)?.takeIf { it.isFinite() } ?: 0f
+    val hold = (pause ?: (p.getOrNull(5) ?: 0f)).coerceIn(0f, 0.85f)
+    val inv = alt ?: ((p.getOrNull(6) ?: 0f) >= 0.5f)
+    return copy(p = when {
+        inv -> listOf(a, b, c, d, unused, hold, 1f)
+        hold > 0f -> listOf(a, b, c, d, unused, hold)
+        else -> listOf(a, b, c, d, unused)
+    })
+}
+
 @Composable
-private fun Graph(state: EditorState, easing: Easing, overshoot: Boolean, modifier: Modifier) {
+private fun Graph(state: EditorState, easing: Easing, overshoot: Boolean, loopControls: Boolean, openLoopControls: () -> Unit, modifier: Modifier) {
     val samples = remember(easing) { NativeEngine.ease(easing.toString(), FloatArray(SAMPLES) { it / (SAMPLES - 1f) }) }
     val handles = remember(easing) { easing.handles() }
     val progress = state.keyTarget?.ref?.let { state.keyLayer?.stretchProgress(it) }
@@ -192,54 +218,130 @@ private fun Graph(state: EditorState, easing: Easing, overshoot: Boolean, modifi
     val liveHandles by rememberUpdatedState(handles)
     val liveOvershoot by rememberUpdatedState(overshoot)
 
-    Box(modifier.background(GraphBg)) {
-        Canvas(
-            Modifier.fillMaxSize().clipToBounds().onSizeChanged { size = it }
-                .then(app.absentmotion.platform.dragPastEdge())
-                .pointerInput(Unit) {
-                    awaitEachGesture {
-                        val down = awaitFirstDown(requireUnconsumed = false)
-                        val g = liveGeo ?: return@awaitEachGesture
-                        val hs = liveHandles
-                        val grabbed = hs.indices.minByOrNull { hypot(down.position.x - g.x(hs[it].x) * g.k, down.position.y - g.y(hs[it].y) * g.k) }
-                            ?.takeIf { (Offset(g.x(hs[it].x) * g.k, g.y(hs[it].y) * g.k) - down.position).getDistance() <= 22.dp.toPx() }
-                            ?: return@awaitEachGesture
-                        down.consume()
-                        val position = Offset(hs[grabbed].x, hs[grabbed].y)
-                        val damping = hs[grabbed].dampingFactor
-                        val handleOvershoot = liveOvershoot || hs[grabbed].allowOvershoot
-                        drag(down.id) { change ->
-                            val now = liveGeo ?: return@drag
-                            val live = liveHandles
-                            if (grabbed >= live.size) return@drag
-                            change.consume()
-                            val delta = (change.position - down.position) * damping
-                            val u = (position.x + delta.x / (491f * now.k)).coerceIn(0f, 1f)
-                            val v = (position.y - delta.y / (now.s * now.k)).let {
-                                if (handleOvershoot) it.coerceIn(now.vMin, now.vMax) else it.coerceIn(0f, 1f)
+    Column(modifier.background(GraphBg)) {
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            Canvas(
+                Modifier.fillMaxSize().clipToBounds().onSizeChanged { size = it }
+                    .then(app.absentmotion.platform.dragPastEdge())
+                    .pointerInput(Unit) {
+                        awaitEachGesture {
+                            val down = awaitFirstDown(requireUnconsumed = false)
+                            val g = liveGeo ?: return@awaitEachGesture
+                            val hs = liveHandles
+                            val grabbed = hs.indices.minByOrNull { hypot(down.position.x - g.x(hs[it].x) * g.k, down.position.y - g.y(hs[it].y) * g.k) }
+                                ?.takeIf { (Offset(g.x(hs[it].x) * g.k, g.y(hs[it].y) * g.k) - down.position).getDistance() <= 22.dp.toPx() }
+                                ?: return@awaitEachGesture
+                            down.consume()
+                            val position = Offset(hs[grabbed].x, hs[grabbed].y)
+                            val damping = hs[grabbed].dampingFactor
+                            val handleOvershoot = liveOvershoot || hs[grabbed].allowOvershoot
+                            drag(down.id) { change ->
+                                val now = liveGeo ?: return@drag
+                                val live = liveHandles
+                                if (grabbed >= live.size) return@drag
+                                change.consume()
+                                val delta = (change.position - down.position) * damping
+                                val u = (position.x + delta.x / (491f * now.k)).coerceIn(0f, 1f)
+                                val v = (position.y - delta.y / (now.s * now.k)).let {
+                                    if (handleOvershoot) it.coerceIn(now.vMin, now.vMax) else it.coerceIn(0f, 1f)
+                                }
+                                state.setEasing(live[grabbed].moved(u, v), HANDLE_KEY)
                             }
-                            state.setEasing(live[grabbed].moved(u, v), HANDLE_KEY)
+                            state.endGesture()
                         }
+                    },
+            ) {
+                if (geo != null) scale(geo.k, geo.k, Offset.Zero) { drawGraph(geo, samples, handles, progress, easing.type == "random" && "reverse" !in easing.prefixes) }
+            }
+            Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(98.px), verticalAlignment = Alignment.CenterVertically) {
+                StretchButton(state, -1)
+                Box(Modifier.weight(1f), Alignment.Center) {
+                    Text(stringResource(EasingCatalog.presetOf(easing).label), color = CaptionColour, fontSize = deskSp(9f), maxLines = 1, softWrap = false)
+                }
+                StretchButton(state, 1)
+            }
+        }
+        if (easing.type == "cyclic") {
+            if (loopControls) CyclicBar(state, easing) else CyclicRow(easing, openLoopControls)
+        }
+    }
+}
+
+@Composable
+private fun CyclicBar(state: EditorState, easing: Easing) {
+    val crest = easing.p.getOrNull(2) ?: 0.5f
+    val pause = (easing.p.getOrNull(5) ?: 0f).coerceIn(0f, 0.85f)
+    val alt = (easing.p.getOrNull(6) ?: 0f) >= 0.5f
+    val latest by rememberUpdatedState(easing)
+    Column(Modifier.fillMaxWidth().background(Am.Field).padding(horizontal = 6.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(Modifier.fillMaxWidth().height(24.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            CyclicModeChip(stringResource(R.string.loop_repeat), !alt && crest >= 0.9f, Modifier.weight(1f).fillMaxHeight()) {
+                state.setEasing(latest.withCyclic(crest = 1f, alt = false))
+            }
+            CyclicModeChip(stringResource(R.string.loop_ping_pong), !alt && crest < 0.9f, Modifier.weight(1f).fillMaxHeight()) {
+                state.setEasing(latest.withCyclic(crest = 0.5f, alt = false))
+            }
+            CyclicModeChip(stringResource(R.string.loop_alternating), alt, Modifier.weight(1f).fillMaxHeight()) {
+                state.setEasing(latest.withCyclic(crest = 1f, alt = true))
+            }
+        }
+        Row(Modifier.fillMaxWidth().height(22.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(stringResource(R.string.loop_pause), color = Am.OnDarkDim, fontSize = 10.sp, maxLines = 1, softWrap = false)
+            Canvas(
+                Modifier.weight(1f).fillMaxHeight().pointerInput(Unit) {
+                    awaitEachGesture {
+                        val down = awaitFirstDown()
+                        fun apply(x: Float) {
+                            val pad = 6.dp.toPx()
+                            val f = ((x - pad) / (size.width - 2 * pad).coerceAtLeast(1f)).coerceIn(0f, 1f)
+                            val p = ((f * 0.8f * 100f).roundToInt() / 100f).coerceIn(0f, 0.8f)
+                            state.setEasing(latest.withCyclic(pause = p), HANDLE_KEY)
+                        }
+                        down.consume()
+                        apply(down.position.x)
+                        drag(down.id) { change -> change.consume(); apply(change.position.x) }
                         state.endGesture()
                     }
                 },
-        ) {
-            if (geo != null) scale(geo.k, geo.k, Offset.Zero) { drawGraph(geo, samples, handles, progress, easing.type == "random" && "reverse" !in easing.prefixes) }
-        }
-        Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(98.px), verticalAlignment = Alignment.CenterVertically) {
-            StretchButton(state, -1)
-            Box(Modifier.weight(1f), Alignment.Center) {
-                Text(stringResource(EasingCatalog.presetOf(easing).label), color = CaptionColour, fontSize = deskSp(9f), maxLines = 1, softWrap = false)
+            ) {
+                val pad = 6.dp.toPx()
+                val cy = size.height / 2f
+                val fillX = pad + (size.width - 2 * pad) * (pause / 0.8f).coerceIn(0f, 1f)
+                val thick = 2.5.dp.toPx()
+                drawLine(Am.Well, Offset(pad, cy), Offset(size.width - pad, cy), thick, StrokeCap.Round)
+                drawLine(Am.Accent, Offset(pad, cy), Offset(fillX, cy), thick, StrokeCap.Round)
+                drawCircle(Am.Accent, 4.5.dp.toPx(), Offset(fillX, cy))
             }
-            StretchButton(state, 1)
+            Text("${(pause * 100f).roundToInt()}%", color = Am.OnDark, fontSize = 10.sp, maxLines = 1, softWrap = false)
         }
-        if (easing.type == "cyclic") {
-            val crest = easing.p.getOrNull(2) ?: 0.5f
-            Row(Modifier.align(Alignment.TopEnd).padding(8.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                RampChip(stringResource(R.string.loop_repeat), true, crest >= 0.9f) { state.setEasing(easing.with(2, 1f)) }
-                RampChip(stringResource(R.string.loop_ping_pong), true, crest < 0.9f) { state.setEasing(easing.with(2, 0.5f)) }
-            }
-        }
+    }
+}
+
+@Composable
+private fun CyclicRow(easing: Easing, onOpen: () -> Unit) {
+    val crest = easing.p.getOrNull(2) ?: 0.5f
+    val pause = (easing.p.getOrNull(5) ?: 0f).coerceIn(0f, 0.85f)
+    val mode = when {
+        (easing.p.getOrNull(6) ?: 0f) >= 0.5f -> R.string.loop_alternating
+        crest >= 0.9f -> R.string.loop_repeat
+        else -> R.string.loop_ping_pong
+    }
+    Row(
+        Modifier.fillMaxWidth().height(22.dp).background(Am.Field).clickable(onClick = onOpen).padding(horizontal = 8.dp),
+        Arrangement.spacedBy(6.dp), Alignment.CenterVertically,
+    ) {
+        Text(stringResource(mode), Modifier.weight(1f), color = Am.Accent, fontSize = 10.sp, maxLines = 1, softWrap = false)
+        Text("${stringResource(R.string.loop_pause)} ${(pause * 100f).roundToInt()}%", color = Am.OnDarkDim, fontSize = 10.sp, maxLines = 1, softWrap = false)
+    }
+}
+
+@Composable
+private fun CyclicModeChip(label: String, active: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    Box(
+        modifier.clip(RoundedCornerShape(4.dp)).background(if (active) Am.Accent else Am.Button).clickable(onClick = onClick).padding(horizontal = 4.dp),
+        Alignment.Center,
+    ) {
+        Text(label, color = if (active) Am.OnAccent else Am.OnDark, fontSize = 10.sp, maxLines = 1, softWrap = false)
     }
 }
 
@@ -372,13 +474,15 @@ private object AboveAnchor : PopupPositionProvider {
 @Composable
 private fun OverflowMenu(state: EditorState, bezier: Boolean, overshoot: Boolean, toggleOvershoot: () -> Unit, onDismiss: () -> Unit) {
     Popup(AboveAnchor, onDismiss, PopupProperties(focusable = true)) {
-        Column(Modifier.presence(scaleFrom = 0.92f, origin = TransformOrigin(0f, 1f)).width(250.dp).clip(RoundedCornerShape(8.dp)).background(MenuBg)) {
-            MenuRow(stringResource(R.string.easing_copy_curve), true, false) { state.copyCurve(); onDismiss() }
-            MenuRow(stringResource(R.string.easing_paste_curve), state.canPasteCurve, true) { state.pasteCurve(); onDismiss() }
-            MenuRow(stringResource(R.string.easing_apply_to_all), state.canPasteCurve, true) { state.pasteCurveToAll(); onDismiss() }
-            if (bezier && state.panel != EditorPanel.Speed) MenuRow(stringResource(if (overshoot) R.string.easing_disable_overshoot else R.string.easing_enable_overshoot), true, true) {
-                toggleOvershoot()
-                onDismiss()
+        NativeOverlayLayer {
+            Column(Modifier.presence(scaleFrom = 0.92f, origin = TransformOrigin(0f, 1f)).width(250.dp).clip(RoundedCornerShape(8.dp)).background(MenuBg)) {
+                MenuRow(stringResource(R.string.easing_copy_curve), true, false) { state.copyCurve(); onDismiss() }
+                MenuRow(stringResource(R.string.easing_paste_curve), state.canPasteCurve, true) { state.pasteCurve(); onDismiss() }
+                MenuRow(stringResource(R.string.easing_apply_to_all), state.canPasteCurve, true) { state.pasteCurveToAll(); onDismiss() }
+                if (bezier && state.panel != EditorPanel.Speed) MenuRow(stringResource(if (overshoot) R.string.easing_disable_overshoot else R.string.easing_enable_overshoot), true, true) {
+                    toggleOvershoot()
+                    onDismiss()
+                }
             }
         }
     }

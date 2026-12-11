@@ -681,12 +681,14 @@ private fun octal(header: ByteArray, offset: Int, length: Int): Long {
 
 private fun paxPath(data: ByteArray): String? {
     var position = 0
-    val text = String(data, Charsets.UTF_8)
     var found: String? = null
-    while (position < text.length) {
-        val space = text.indexOf(' ', position).takeIf { it > position } ?: break
-        val length = text.substring(position, space).toIntOrNull() ?: break
-        val record = text.substring(space + 1, (position + length - 1).coerceAtMost(text.length))
+    while (position < data.size) {
+        var space = position
+        while (space < data.size && data[space] != ' '.code.toByte()) space++
+        if (space == position || space >= data.size) break
+        val length = String(data, position, space - position, Charsets.US_ASCII).toIntOrNull() ?: break
+        if (length <= space - position + 1 || length > data.size - position) break
+        val record = String(data, space + 1, position + length - space - 2, Charsets.UTF_8)
         if (record.startsWith("path=")) found = record.removePrefix("path=")
         position += length
     }

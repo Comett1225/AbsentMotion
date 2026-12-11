@@ -335,31 +335,36 @@ private fun Trackpad(state: EditorState, mode: PointMode, contour: Contour?, mod
     val atEnd = contour == null || contour.endsAt(mode.point)
     val bothHandles = contour?.knots?.getOrNull(mode.point)?.let { it.inHandle != null && it.outHandle != null } == true && (mode.handle == Handle.In || mode.handle == Handle.Out)
     Box(
-        modifier.background(Am.PanelInset).pointerInput(mode) {
-            awaitEachGesture {
-                val down = awaitFirstDown()
-                down.consume()
-                var total = Offset.Zero
-                var dragged = false
-                while (true) {
-                    val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
-                    if (!change.pressed) {
-                        if (!dragged && change.uptimeMillis - down.uptimeMillis < 300 && mode.handle == Handle.Add) {
-                            if (state.ghostClosesPath(mode, 22.dp.toPx())) state.closePath(mode) else state.placePoint(mode)
-                        }
-                        break
-                    }
-                    val d = change.positionChange()
-                    total += d
-                    if (!dragged && total.getDistance() > viewConfiguration.touchSlop) dragged = true
-                    if (dragged) swipe(state, mode, d, size.width.toFloat())
-                    change.consume()
-                }
-                state.endGesture()
-            }
-        },
+        modifier.background(Am.PanelInset),
     ) {
-        Canvas(Modifier.fillMaxSize()) {
+        Canvas(
+            Modifier.fillMaxSize().pointerInput(mode) {
+                awaitEachGesture {
+                    val down = awaitFirstDown()
+                    down.consume()
+                    var total = Offset.Zero
+                    var dragged = false
+                    try {
+                        while (true) {
+                            val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
+                            if (!change.pressed) {
+                                if (!dragged && !change.isConsumed && change.uptimeMillis - down.uptimeMillis < 300 && mode.handle == Handle.Add) {
+                                    if (state.ghostClosesPath(mode, 22.dp.toPx())) state.closePath(mode) else state.placePoint(mode)
+                                }
+                                break
+                            }
+                            val d = change.positionChange()
+                            total += d
+                            if (!dragged && total.getDistance() > viewConfiguration.touchSlop) dragged = true
+                            if (dragged) swipe(state, mode, d, size.width.toFloat())
+                            change.consume()
+                        }
+                    } finally {
+                        state.endGesture()
+                    }
+                }
+            },
+        ) {
             val inset = 8.dp.toPx()
             val arm = 12.dp.toPx()
             val line = 1.5.dp.toPx()

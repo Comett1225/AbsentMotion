@@ -38,6 +38,20 @@
      2
     ]
    }
+  },
+  {
+   "id": "rawRadius",
+   "label": "Raw Radius",
+   "type": "float",
+   "default": -1,
+   "min": -1,
+   "max": 400,
+   "step": 0.1,
+   "when": {
+    "style": [
+     3
+    ]
+   }
   }
  ]
 }

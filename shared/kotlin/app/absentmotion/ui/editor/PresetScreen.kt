@@ -1,6 +1,7 @@
 package app.absentmotion.ui.editor
 
 import androidx.compose.foundation.layout.widthIn
+import app.absentmotion.ui.AppDialog
 import app.absentmotion.ui.adaptive.deskLayout
 import app.absentmotion.platform.Toast
 import app.absentmotion.platform.BackHandler
@@ -29,7 +30,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -216,9 +216,10 @@ fun PresetScreen(state: EditorState) {
         Box(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 12.dp), Alignment.Center) { savePill() }
         }
         val wide = app.absentmotion.ui.adaptive.LocalAdaptiveSpace.current?.wide == true
+        val phonePreview = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp - 420).coerceIn(160, 352).dp
         val previewContent: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = {
         Box(
-            Modifier.padding(horizontal = 16.dp).fillMaxWidth().then(if (desk || wide) Modifier.weight(1f) else Modifier.height(352.dp)).clip(RowShape).background(Am.PreviewBg)
+            Modifier.padding(horizontal = 16.dp).fillMaxWidth().then(if (desk || wide) Modifier.weight(1f) else Modifier.height(phonePreview)).clip(RowShape).background(Am.PreviewBg)
                 .onSizeChanged { box = it }.clickable { playing = !playing },
         ) {
             app.absentmotion.platform.SceneSurface(state.engine, 1, box, Modifier.fillMaxSize())
@@ -291,7 +292,7 @@ fun PresetScreen(state: EditorState) {
         }, onDismiss = { renaming = null })
     }
     deleting?.let { preset ->
-        AlertDialog(
+        AppDialog(
             onDismissRequest = { deleting = null }, title = { Text(stringResource(R.string.template_delete_preset)) },
             confirmButton = {
                 DialogPill(stringResource(R.string.delete)) {
@@ -351,7 +352,7 @@ private fun Scrubber(progress: Float, now: String, start: String, end: String, m
 @Composable
 internal fun RenamePresetDialog(title: String, onDone: (String) -> Unit, onDismiss: () -> Unit) {
     var text by remember { mutableStateOf(title) }
-    AlertDialog(
+    AppDialog(
         onDismissRequest = onDismiss, title = { Text(stringResource(R.string.rename_preset)) },
         text = {
             BasicTextField(
@@ -380,7 +381,7 @@ internal fun PresetSavedDialog(preset: SavedPreset, store: PresetStore, onDismis
         }, onDismiss = onDismiss)
         return
     }
-    AlertDialog(
+    AppDialog(
         onDismissRequest = onDismiss, title = { Text(stringResource(R.string.preset_stored)) },
         confirmButton = { DialogPill(stringResource(R.string.name_it)) { renaming = true } },
         dismissButton = { DialogPill(stringResource(R.string.action_close), primary = false, editor = true, onClick = onDismiss) },

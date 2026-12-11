@@ -3,10 +3,13 @@
 #include <jni.h>
 #include <media/NdkImageReader.h>
 
+#include <atomic>
 #include <chrono>
 #include <condition_variable>
 #include <deque>
+#include <memory>
 #include <mutex>
+#include <unordered_map>
 
 namespace {
 
@@ -16,21 +19,53 @@ struct Frames {
     std::condition_variable ready;
     std::deque<AImage*> images;
     bool closed = false;
+    std::atomic<int> inFlight{0};
 };
 
+std::mutex g_liveLock;
+std::unordered_map<void*, std::shared_ptr<Frames>> g_live;
+
 void Arrived(void* context, AImageReader* reader) {
-    auto* frames = static_cast<Frames*>(context);
-    std::lock_guard<std::mutex> guard(frames->lock);
-    while (true) {
-        AImage* image = nullptr;
-        if (AImageReader_acquireNextImage(reader, &image) != AMEDIA_OK || !image) break;
-        if (frames->closed) AImage_delete(image);
-        else frames->images.push_back(image);
+    std::shared_ptr<Frames> frames;
+    {
+        std::lock_guard<std::mutex> liveGuard(g_liveLock);
+        auto it = g_live.find(context);
+        if (it == g_live.end()) return;
+        frames = it->second;
+        frames->inFlight.fetch_add(1, std::memory_order_acq_rel);
     }
+    std::lock_guard<std::mutex> guard(frames->lock);
+    if (!frames->closed) {
+        while (true) {
+            AImage* image = nullptr;
+            if (AImageReader_acquireNextImage(reader, &image) != AMEDIA_OK || !image) break;
+            if (frames->closed) AImage_delete(image);
+            else frames->images.push_back(image);
+        }
+    }
+    frames->inFlight.fetch_sub(1, std::memory_order_acq_rel);
     frames->ready.notify_all();
 }
 
-Frames* Of(jlong handle) { return reinterpret_cast<Frames*>(handle); }
+struct Using {
+    std::shared_ptr<Frames> frames;
+    explicit Using(jlong handle) {
+        std::lock_guard<std::mutex> liveGuard(g_liveLock);
+        auto it = g_live.find(reinterpret_cast<void*>(handle));
+        if (it == g_live.end()) return;
+        frames = it->second;
+        frames->inFlight.fetch_add(1, std::memory_order_acq_rel);
+    }
+    ~Using() {
+        if (!frames) return;
+        {
+            std::lock_guard<std::mutex> guard(frames->lock);
+            frames->inFlight.fetch_sub(1, std::memory_order_acq_rel);
+        }
+        frames->ready.notify_all();
+    }
+};
+
 AImage* Image(jlong handle) { return reinterpret_cast<AImage*>(handle); }
 
 void DeleteQueued(Frames* frames) {
@@ -43,40 +78,55 @@ void DeleteQueued(Frames* frames) {
 extern "C" {
 
 JNIEXPORT jlong JNICALL Java_app_absentmotion_media_NdkImages_open(JNIEnv*, jobject, jint width, jint height, jint count) {
-    auto* frames = new Frames();
+    auto frames = std::make_shared<Frames>();
     if (AImageReader_newWithUsage(width, height, AIMAGE_FORMAT_PRIVATE, AHARDWAREBUFFER_USAGE_GPU_SAMPLED_IMAGE, count, &frames->reader) != AMEDIA_OK) {
-        delete frames;
         return 0;
     }
-    AImageReader_ImageListener listener{frames, Arrived};
+    void* key = frames.get();
+    {
+        std::lock_guard<std::mutex> liveGuard(g_liveLock);
+        g_live[key] = frames;
+    }
+    AImageReader_ImageListener listener{key, Arrived};
     AImageReader_setImageListener(frames->reader, &listener);
-    return reinterpret_cast<jlong>(frames);
+    return reinterpret_cast<jlong>(key);
 }
 
 JNIEXPORT jobject JNICALL Java_app_absentmotion_media_NdkImages_surface(JNIEnv* env, jobject, jlong handle) {
+    Using live(handle);
     ANativeWindow* window = nullptr;
-    if (AImageReader_getWindow(Of(handle)->reader, &window) != AMEDIA_OK || !window) return nullptr;
+    if (!live.frames || AImageReader_getWindow(live.frames->reader, &window) != AMEDIA_OK || !window) return nullptr;
     return ANativeWindow_toSurface(env, window);
 }
 
 JNIEXPORT jlong JNICALL Java_app_absentmotion_media_NdkImages_poll(JNIEnv*, jobject, jlong handle, jlong timeoutMs) {
-    Frames* frames = Of(handle);
+    Using live(handle);
+    Frames* frames = live.frames.get();
+    if (!frames) return 0;
     std::unique_lock<std::mutex> guard(frames->lock);
     frames->ready.wait_for(guard, std::chrono::milliseconds(timeoutMs), [&] { return !frames->images.empty() || frames->closed; });
-    if (frames->images.empty()) return 0;
+    if (frames->closed || frames->images.empty()) return 0;
     AImage* image = frames->images.front();
     frames->images.pop_front();
     return reinterpret_cast<jlong>(image);
 }
 
 JNIEXPORT void JNICALL Java_app_absentmotion_media_NdkImages_drain(JNIEnv*, jobject, jlong handle) {
-    Frames* frames = Of(handle);
-    std::lock_guard<std::mutex> guard(frames->lock);
-    DeleteQueued(frames);
+    Using live(handle);
+    if (!live.frames) return;
+    std::lock_guard<std::mutex> guard(live.frames->lock);
+    DeleteQueued(live.frames.get());
 }
 
 JNIEXPORT void JNICALL Java_app_absentmotion_media_NdkImages_close(JNIEnv*, jobject, jlong handle) {
-    Frames* frames = Of(handle);
+    std::shared_ptr<Frames> frames;
+    {
+        std::lock_guard<std::mutex> liveGuard(g_liveLock);
+        auto it = g_live.find(reinterpret_cast<void*>(handle));
+        if (it == g_live.end()) return;
+        frames = std::move(it->second);
+        g_live.erase(it);
+    }
     {
         std::lock_guard<std::mutex> guard(frames->lock);
         frames->closed = true;
@@ -84,11 +134,11 @@ JNIEXPORT void JNICALL Java_app_absentmotion_media_NdkImages_close(JNIEnv*, jobj
     }
     AImageReader_setImageListener(frames->reader, nullptr);
     {
-        std::lock_guard<std::mutex> guard(frames->lock);
-        DeleteQueued(frames);
+        std::unique_lock<std::mutex> guard(frames->lock);
+        frames->ready.wait(guard, [&] { return frames->inFlight.load(std::memory_order_acquire) == 0; });
+        DeleteQueued(frames.get());
     }
     AImageReader_delete(frames->reader);
-    delete frames;
 }
 
 JNIEXPORT jlong JNICALL Java_app_absentmotion_media_NdkImages_timestamp(JNIEnv*, jobject, jlong image) {

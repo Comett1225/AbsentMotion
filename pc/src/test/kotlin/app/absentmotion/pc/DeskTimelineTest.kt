@@ -468,6 +468,34 @@ class DeskTimelineTest {
         app.engine.close()
     }
 
+    @Test fun sideButtonsSlideTheViewAndLeaveThePlayhead() {
+        System.setProperty("am.data", File("build/timeline-side-data").absolutePath)
+        val app = DeskAppState()
+        val id = app.store.create(Scene.parse(File("../testdata/scenes/styles.xml").readText()))
+        val state = runBlocking { app.openNow(id)!! }
+        runSkikoComposeUiTest(size = Size(1280f, 300f)) {
+            setContent {
+                CompositionLocalProvider(LocalWide provides true) {
+                    Box(Modifier.fillMaxSize().background(Am.TimelineBg)) { Timeline(state, Modifier.fillMaxSize()) }
+                }
+            }
+            runOnIdle { state.timelineZoom = 1000f }
+            val start = DeskDrop.frameAt(Offset(600f, 100f))!!
+            onRoot().performMouseInput { moveTo(Offset(700f, 100f)); press(MouseButton(4)); release(MouseButton(4)) }
+            val later = runOnIdle { DeskDrop.frameAt(Offset(600f, 100f))!! }
+            assertTrue(later > start)
+            onRoot().performMouseInput { press(MouseButton(4)); release(MouseButton(4)) }
+            runOnIdle { assertTrue(kotlin.math.abs(DeskDrop.frameAt(Offset(600f, 100f))!! - start - 2 * (later - start)) <= 1) }
+            repeat(3) { onRoot().performMouseInput { press(MouseButton(3)); release(MouseButton(3)) } }
+            runOnIdle { assertEquals(start, DeskDrop.frameAt(Offset(600f, 100f))!!) }
+            runOnIdle { assertEquals(0, state.frame) }
+            runOnIdle { assertTrue(DeskTimelineControls.slide != null) }
+            onRoot().performMouseInput { moveTo(Offset(-10f, -10f)) }
+            runOnIdle { assertEquals(null, DeskTimelineControls.slide) }
+        }
+        app.engine.close()
+    }
+
     @Test fun keyframeMovesImmediately() {
         System.setProperty("am.data", File("build/timeline-keyframe-data").absolutePath)
         val app = DeskAppState()

@@ -2,9 +2,11 @@ package app.absentmotion.pc
 
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.runSkikoComposeUiTest
 import app.absentmotion.R
@@ -12,6 +14,7 @@ import app.absentmotion.desk.DeskAppState
 import app.absentmotion.desk.Strings
 import app.absentmotion.ui.home.CustomizeToolsSheet
 import app.absentmotion.ui.home.DefaultToolOrder
+import app.absentmotion.ui.home.DefaultProjectToolOrder
 import app.absentmotion.ui.home.projectTools
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -26,7 +29,7 @@ class ToolDragTest {
         val settings = app.settings
         fun reset() {
             settings.toolOrder = DefaultToolOrder; settings.toolsHidden = emptySet()
-            settings.projectToolOrder = DefaultToolOrder; settings.projectToolsHidden = emptySet()
+            settings.projectToolOrder = DefaultProjectToolOrder; settings.projectToolsHidden = emptySet()
         }
         try {
             reset()
@@ -47,18 +50,27 @@ class ToolDragTest {
                 }
                 anchor.performTouchInput { up() }
                 mainClock.advanceTimeBy(1000)
-                assertEquals(DefaultToolOrder.drop(1) + DefaultToolOrder.first(), settings.toolOrder)
+                assertEquals(DefaultToolOrder, settings.toolOrder)
                 mainClock.autoAdvance = true
+                onNodeWithText(Strings.get(R.string.tools_save)).performClick()
+                waitForIdle()
+                assertEquals(DefaultToolOrder.drop(1) + DefaultToolOrder.first(), settings.toolOrder)
+                onNodeWithText(Strings.get(R.string.done)).assertExists()
                 onNodeWithText(Strings.get(R.string.tools_trim)).performClick()
+                waitForIdle()
+                onNodeWithText(Strings.get(R.string.tools_save)).performClick()
                 waitForIdle()
                 assertEquals(setOf("trim"), settings.toolsHidden)
                 onNodeWithText(Strings.get(R.string.tools_not_shown)).fetchSemanticsNode()
                 onNodeWithText(Strings.get(R.string.tools_customize_project)).performClick()
                 waitForIdle()
-                onNodeWithText(Strings.get(R.string.tools_gif)).performClick()
+                onNodeWithContentDescription(Strings.get(R.string.added_effect_remove) + " " + Strings.get(R.string.tools_gif)).performScrollTo().performClick()
+                waitForIdle()
+                assertEquals(emptySet<String>(), settings.projectToolsHidden)
+                onNodeWithText(Strings.get(R.string.tools_save)).performClick()
                 waitForIdle()
                 assertEquals(setOf("gif"), settings.projectToolsHidden)
-                assertEquals(DefaultToolOrder, settings.projectToolOrder)
+                assertEquals(DefaultProjectToolOrder, settings.projectToolOrder)
                 assertFalse("gif" in projectTools(settings, importer = true))
                 assertFalse("importer" in projectTools(settings, importer = false))
                 assertEquals(setOf("trim"), settings.toolsHidden)

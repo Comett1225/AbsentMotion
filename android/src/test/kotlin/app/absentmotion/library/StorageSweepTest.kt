@@ -46,7 +46,7 @@ class StorageSweepTest {
         val elsewhere = aged(made(media, "linked twice.mp3"))
         val mentionedOnly = aged(made(media, "kept by a damaged file.png"))
         store.save(id, scene(image(used.toURI().toString()), image(shared(aiUsed), 2), image(model.toURI().toString(), 3),
-            XmlNode("audio", linkedMapOf("id" to "4", "src" to "file://" + elsewhere.path)),
+            XmlNode("audio", linkedMapOf("id" to "4", "src" to elsewhere.toURI().toString())),
             XmlNode("shape", linkedMapOf("id" to "5", "fillVideo" to shared(gifUsed)), listOf(XmlNode("ai", linkedMapOf("original" to shared(aiMarked), "result" to shared(gifUsed)))))))
         store.versions.snapshot(id, scene(image(inHistory.toURI().toString())).toXml())
         Recovery(File(files, "recovery")).write(id, scene(image(inDraft.toURI().toString())).toXml())

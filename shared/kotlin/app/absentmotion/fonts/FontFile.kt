@@ -18,41 +18,57 @@ private val ZipFontExtensions = ImportableSfntExtensions + setOf("woff", "woff2"
 
 fun isZip(bytes: ByteArray) = bytes.size > 3 && bytes[0] == 0x50.toByte() && bytes[1] == 0x4B.toByte() && bytes[2] == 3.toByte() && bytes[3] == 4.toByte()
 
-fun zipFonts(raw: ByteArray): List<Pair<String, ByteArray>> =
-    try { zipFonts(raw, Charsets.UTF_8) } catch (e: Exception) {
-        if (e is FontImportError && e.problem != FontProblem.Corrupted) throw e
-        zipFonts(raw, Charsets.ISO_8859_1)
-    }
-
-private fun zipFonts(raw: ByteArray, names: java.nio.charset.Charset): List<Pair<String, ByteArray>> {
+fun zipFonts(raw: ByteArray): List<Pair<String, ByteArray>> {
     val found = ArrayList<Pair<String, ByteArray>>()
-    var total = 0L
+    streamZipFonts({ raw.inputStream() }) { name, bytes -> found += name to bytes }
+    return found
+}
+
+fun streamZipFonts(open: () -> java.io.InputStream, onEntry: (String, ByteArray) -> Unit) {
+    var processed = 0
     try {
-        java.util.zip.ZipInputStream(raw.inputStream(), names).use { zip ->
+        streamZipFonts(open, Charsets.UTF_8, 0) { name, bytes ->
+            onEntry(name, bytes)
+            processed++
+        }
+    } catch (e: Exception) {
+        if (e is FontImportError && e.problem != FontProblem.Corrupted) throw e
+        streamZipFonts(open, Charsets.ISO_8859_1, processed, onEntry)
+    }
+}
+
+private fun streamZipFonts(open: () -> java.io.InputStream, names: java.nio.charset.Charset, skip: Int, onEntry: (String, ByteArray) -> Unit): Int {
+    var total = 0L
+    var count = 0
+    var seen = 0
+    try {
+        java.util.zip.ZipInputStream(open(), names).use { zip ->
             val chunk = ByteArray(8192)
             while (true) {
                 val entry = zip.nextEntry ?: break
                 if (entry.isDirectory) continue
                 val parts = entry.name.replace('\\', '/').split('/')
                 val wanted = "__MACOSX" !in parts && parts.none { it.startsWith(".") } && parts.last().substringAfterLast('.', "").lowercase() in ZipFontExtensions
-                val sink = if (wanted) ByteArrayOutputStream() else null
+                val deliver = wanted && seen >= skip
+                val sink = if (deliver) ByteArrayOutputStream() else null
                 var size = 0L
                 while (true) {
-                    val count = zip.read(chunk)
-                    if (count < 0) break
-                    size += count
-                    total += count
+                    val read = zip.read(chunk)
+                    if (read < 0) break
+                    size += read
+                    total += read
                     if (size > MAX_FONT_BYTES || total > MAX_ZIP_BYTES) throw FontImportError(FontProblem.ZipTooBig)
-                    sink?.write(chunk, 0, count)
+                    sink?.write(chunk, 0, read)
                 }
-                if (sink != null) {
-                    if (found.size >= MAX_ZIP_FONTS) throw FontImportError(FontProblem.ZipTooBig)
-                    found += parts.last() to sink.toByteArray()
+                if (wanted) {
+                    if (++count > MAX_ZIP_FONTS) throw FontImportError(FontProblem.ZipTooBig)
+                    seen++
+                    if (deliver) onEntry(parts.last(), sink!!.toByteArray())
                 }
             }
         }
     } catch (e: Exception) { throw if (e is FontImportError || e is IllegalArgumentException && names == Charsets.UTF_8) e else FontImportError(FontProblem.Corrupted) }
-    return found
+    return seen
 }
 
 fun daFontUrl(query: String?): String {
@@ -288,9 +304,10 @@ fun fontAxes(file: java.io.File, index: Int = 0): List<FontAxis> {
     val size = u16(fvar, 10)
     fun fixed(at: Int) = u32(fvar, at).toInt() / 65536f
     return (0 until u16(fvar, 8)).mapNotNull { i ->
-        val at = first + i * size
-        if (size < 20 || at + 20 > fvar.size || u16(fvar, at + 16) and 1 != 0) null
-        else FontAxis(tag(fvar, at), fixed(at + 4), fixed(at + 8), fixed(at + 12), found["name"]?.let { nameText(it, u16(fvar, at + 18)) })
+        val at = first.toLong() + i.toLong() * size
+        if (size < 20 || at < 0 || at + 20 > fvar.size) null
+        else if (u16(fvar, at.toInt() + 16) and 1 != 0) null
+        else FontAxis(tag(fvar, at.toInt()), fixed(at.toInt() + 4), fixed(at.toInt() + 8), fixed(at.toInt() + 12), found["name"]?.let { nameText(it, u16(fvar, at.toInt() + 18)) })
     }.filter { it.min <= it.default && it.default <= it.max && it.min < it.max }
 }
 
@@ -332,7 +349,10 @@ fun unicodeMapsOnce(dir: java.io.File, marker: java.io.File) {
 
 internal fun unicodeGlyph(cmap: ByteArray, code: Int): Int = (0 until u16(cmap, 2))
     .filter { u16(cmap, 4 + it * 8) == 0 || u16(cmap, 4 + it * 8) == 3 && u16(cmap, 6 + it * 8) in setOf(1, 10) }
-    .firstNotNullOfOrNull { cmapGlyph(cmap, u32(cmap, 8 + it * 8).toInt(), code).takeIf { glyph -> glyph != 0 } } ?: 0
+    .firstNotNullOfOrNull {
+        val offset = u32(cmap, 8 + it * 8)
+        if (offset >= cmap.size) null else cmapGlyph(cmap, offset.toInt(), code).takeIf { glyph -> glyph != 0 }
+    } ?: 0
 
 internal fun fontTable(font: ByteArray, tag: String): ByteArray? = tables(font).firstOrNull { it.tag == tag }?.data
 
@@ -623,8 +643,8 @@ private fun inflate(bytes: ByteArray, offset: Int, length: Int, size: Int): Byte
 
 private fun ByteArray.startsWith(text: String) = size >= text.length && text.indices.all { this[it] == text[it].code.toByte() }
 
-private fun tag(bytes: ByteArray, at: Int): String = if (at + 4 > bytes.size) "" else String(bytes, at, 4, Charsets.ISO_8859_1)
+private fun tag(bytes: ByteArray, at: Int): String = if (at < 0 || at > bytes.size - 4) "" else String(bytes, at, 4, Charsets.ISO_8859_1)
 
-private fun u16(bytes: ByteArray, at: Int): Int = if (at + 2 > bytes.size) 0 else (bytes[at].toInt() and 255 shl 8) or (bytes[at + 1].toInt() and 255)
+private fun u16(bytes: ByteArray, at: Int): Int = if (at < 0 || at > bytes.size - 2) 0 else (bytes[at].toInt() and 255 shl 8) or (bytes[at + 1].toInt() and 255)
 
-private fun u32(bytes: ByteArray, at: Int): Long = if (at + 4 > bytes.size) 0 else (u16(bytes, at).toLong() shl 16) or u16(bytes, at + 2).toLong()
+private fun u32(bytes: ByteArray, at: Int): Long = if (at < 0 || at > bytes.size - 4) 0 else (u16(bytes, at).toLong() shl 16) or u16(bytes, at + 2).toLong()

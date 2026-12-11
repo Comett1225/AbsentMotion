@@ -363,7 +363,13 @@ private:
             target_->CreateLinearGradientBrush(D2D1::LinearGradientBrushProperties(D2D1::Point2F(0, 0), D2D1::Point2F(90.f, 0)), g, &sheenBrush_);
             g->Release();
         }
-        return brush_ && glow_ && fill_ && sheenBrush_;
+        if (brush_ && glow_ && fill_ && sheenBrush_) return true;
+        Drop(glow_);
+        Drop(fill_);
+        Drop(sheenBrush_);
+        Drop(brush_);
+        Drop(target_);
+        return false;
     }
 
     void Tick() {

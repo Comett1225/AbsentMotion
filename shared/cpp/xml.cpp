@@ -103,11 +103,14 @@ std::unique_ptr<XmlNode> ParseXml(std::istream& source, std::string* error, cons
         std::array<char, 16384> chunk;
         do {
             source.read(chunk.data(), chunk.size());
-            if (source.bad() || (source.fail() && !source.eof())) return false;
+            if (source.bad() || (source.fail() && !source.eof())) {
+                if (error && error->empty()) *error = "could not read the XML file";
+                return false;
+            }
             if (XML_Parse(parser, chunk.data(), (int)source.gcount(), source.eof()) != XML_STATUS_OK) return false;
         } while (!source.eof());
         return true;
-    }, error, &onChild);
+    }, error, onChild ? &onChild : nullptr);
 }
 
 }

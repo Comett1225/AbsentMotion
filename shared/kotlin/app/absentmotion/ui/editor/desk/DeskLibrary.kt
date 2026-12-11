@@ -3,7 +3,9 @@ package app.absentmotion.ui.editor
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitLongPressOrCancellation
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
@@ -28,7 +30,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.PointerIcon
+import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.input.pointer.isCtrlPressed
+import androidx.compose.ui.input.pointer.isPrimaryPressed
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.input.pointer.isSecondaryPressed
 import androidx.compose.ui.input.pointer.pointerInput
@@ -133,7 +137,7 @@ internal fun DeskLibrary(state: EditorState, library: AddLibrary, tab: Int, modi
                     }
                     app.absentmotion.ui.home.rememberUserTools().filter { "editor" in it.manifest.where && it.usable }.forEach { tool ->
                         androidx.compose.runtime.key(app.absentmotion.ui.home.UserToolPrefix + tool.key) {
-                            DeskToolRow(app.absentmotion.ui.home.HomeIcons.ToolsTab, tool.manifest.name, tool.manifest.description) { state.userTool = tool.key }
+                            DeskToolRow(app.absentmotion.ui.home.HomeIcons.ToolsTab, tool.manifest.name, tool.manifest.description) { state.openUserTool(tool.key, tool.manifest.panel) }
                         }
                     }
                 }
@@ -211,10 +215,62 @@ internal fun Modifier.deskDrag(state: EditorState, label: String, add: () -> Uni
     val live = remember { BooleanArray(1) }
     DisposableEffect(Unit) { onDispose { if (live[0]) DeskDrop.clear() } }
     return onGloballyPositioned { origin = it.positionInWindow() }.pointerInput(state, label) {
-        detectDragGestures(onDragStart = { live[0] = true; DeskDrop.item = DropItem(label) { latest() }; DeskGhost.picture = latestPicture; DeskDrop.at = origin + it },
-            onDragCancel = { live[0] = false; DeskDrop.clear() }, onDragEnd = {
-                try { finishDeskDrop(state, DeskDrop.at) { latest() } } finally { live[0] = false; DeskDrop.clear() }
-            }) { change, _ -> DeskDrop.at = origin + change.position; change.consume() }
+        fun beginDrag(at: Offset) {
+            live[0] = true
+            DeskDrop.item = DropItem(label) { latest() }
+            DeskGhost.picture = latestPicture
+            DeskDrop.at = origin + at
+        }
+        awaitEachGesture {
+            val down = awaitFirstDown(requireUnconsumed = false)
+            if (down.type == PointerType.Mouse && !currentEvent.buttons.isPrimaryPressed) return@awaitEachGesture
+            if (down.type != PointerType.Mouse) {
+                val longPress = awaitLongPressOrCancellation(down.id) ?: return@awaitEachGesture
+                beginDrag(longPress.position)
+                try {
+                    while (true) {
+                        val event = awaitPointerEvent()
+                        val change = event.changes.firstOrNull { it.id == longPress.id } ?: break
+                        if (!change.pressed) {
+                            val hadConsumed = change.isConsumed
+                            change.consume()
+                            if (!hadConsumed) finishDeskDrop(state, DeskDrop.at) { latest() }
+                            break
+                        }
+                        DeskDrop.at = origin + change.position
+                        change.consume()
+                    }
+                } finally {
+                    live[0] = false
+                    DeskDrop.clear()
+                }
+            } else {
+                val gate = maxOf(viewConfiguration.touchSlop * 2f, 20.dp.toPx())
+                var started = false
+                try {
+                    while (true) {
+                        val event = awaitPointerEvent()
+                        val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                        if (!change.pressed) {
+                            if (started && !change.isConsumed) finishDeskDrop(state, DeskDrop.at) { latest() }
+                            break
+                        }
+                        if (!started) {
+                            if ((change.position - down.position).getDistance() < gate) continue
+                            started = true
+                            beginDrag(change.position)
+                            change.consume()
+                        } else {
+                            DeskDrop.at = origin + change.position
+                            change.consume()
+                        }
+                    }
+                } finally {
+                    live[0] = false
+                    DeskDrop.clear()
+                }
+            }
+        }
     }
 }
 

@@ -49,14 +49,17 @@ import org.json.JSONArray
 import org.json.JSONObject
 import org.json.JSONTokener
 import java.io.File
+import kotlin.math.roundToInt
+import app.absentmotion.ai.argb
 
 internal val HostCalls: Map<String, Perm?> = buildMap {
     listOf("progress", "status", "log").forEach { put(it, null) }
-    listOf("info", "trim", "compress", "extractAudio", "gif", "merge", "convertImage", "stills", "keyframes", "beats", "upscale").forEach { put(it, Perm.Media) }
+    listOf("info", "trim", "compress", "extractAudio", "gif", "merge", "convertImage", "stills", "frames", "encode", "keyframes", "beats", "upscale").forEach { put(it, Perm.Media) }
+    listOf("assets", "asset").forEach { put(it, null) }
     put("fetch", Perm.Network)
     put("download", Perm.Download)
     listOf("get", "set", "remove", "keep", "file").forEach { put("storage.$it", Perm.Storage) }
-    listOf("info", "layers", "keyframes", "addMedia", "frame").forEach { put("project.$it", Perm.Project) }
+    listOf("info", "layers", "keyframes", "addMedia", "frame", "media").forEach { put("project.$it", Perm.Project) }
     put("clipboard.copy", Perm.Clipboard)
     put("save", Perm.Save)
     listOf("gradient", "clear").forEach { put("theme.$it", Perm.Theme) }
@@ -72,7 +75,10 @@ interface ToolProject {
     fun layers(): List<Map<String, Any?>>
     suspend fun commit(adds: List<Pair<File, Long>>, keys: List<KeyChange>)
     suspend fun frame(ms: Int?, out: File): Boolean = false
+    fun media(): List<ProjectMedia> = emptyList()
 }
+
+class ProjectMedia(val uri: Uri, val name: String, val mime: String, val layers: List<Long>)
 
 private val KeyProperties = mapOf("location" to 2, "rotation" to 1, "scale" to 2, "opacity" to 1)
 private const val MAX_KEYS_PER_CALL = 4096
@@ -96,8 +102,30 @@ private const val MAX_STORAGE_BYTES = 50L shl 20
 private const val MAX_STORED_TEXT = 256 shl 10
 private const val MAX_RUN_BYTES = 2L shl 30
 private val SafeName = Regex("[A-Za-z0-9][A-Za-z0-9._-]{0,63}")
-private val DeviceName = Regex("(?i)(con|prn|aux|nul|com[0-9]|lpt[0-9])(\\..*)?")
+internal val DeviceName = Regex("(?i)(con|prn|aux|nul|com[0-9]|lpt[0-9])(\\..*)?")
 private const val MAX_STORED_FILES = 1000
+internal const val MAX_FRAMES = 600
+private const val MAX_FILE_READ = 32L shl 20
+internal const val TOOL_READ_FILE = -1
+internal const val TOOL_WRITE_FILE = -2
+
+private fun java.io.InputStream.readAtMost(limit: Int): ByteArray {
+    val out = java.io.ByteArrayOutputStream()
+    val buffer = ByteArray(64 shl 10)
+    while (out.size() <= limit) {
+        val n = read(buffer)
+        if (n < 0) break
+        out.write(buffer, 0, n)
+    }
+    return out.toByteArray()
+}
+
+internal fun turnedPixels(argb: IntArray, w: Int, h: Int, turn: Int): Triple<IntArray, Int, Int> = when (turn) {
+    90 -> Triple(IntArray(w * h) { i -> argb[(h - 1 - i % h) * w + i / h] }, h, w)
+    180 -> Triple(IntArray(w * h) { i -> argb[w * h - 1 - i] }, w, h)
+    270 -> Triple(IntArray(w * h) { i -> argb[(i % h) * w + (w - 1 - i / h)] }, h, w)
+    else -> Triple(argb, w, h)
+}
 
 internal fun safeName(name: String) = SafeName.matches(name) && !DeviceName.matches(name)
 
@@ -119,6 +147,9 @@ private fun mimeOf(name: String): String = when (name.substringAfterLast('.', ""
     "m4a" -> "audio/mp4"
     "mp3" -> "audio/mpeg"
     "wav" -> "audio/wav"
+    "ogg", "opus" -> "audio/ogg"
+    "flac" -> "audio/flac"
+    "rgba" -> "application/x-rgba"
     "json" -> "application/json"
     "txt", "cube", "csv" -> "text/plain"
     else -> "application/octet-stream"
@@ -208,7 +239,45 @@ internal class ToolSession(
         return if (v.isFinite()) v.toLong() else fallback
     }
 
+    private fun exchange(index: Int, raw: ByteArray): ByteArray = try {
+        if (host.stop) throw ToolStop("stopped")
+        if (index == TOOL_READ_FILE) {
+            val f = fileOf(String(raw, Charsets.UTF_8))
+            val bytes = f.file?.let { file -> if (file.length() > MAX_FILE_READ) throw ToolStop("the file is too big to read") else file.readBytes() }
+                ?: context.contentResolver.openInputStream(f.uri)?.use { it.readAtMost(MAX_FILE_READ.toInt() + 1) }?.also { if (it.size > MAX_FILE_READ) throw ToolStop("the file is too big to read") }
+                ?: throw ToolStop("could not read ${f.name}")
+            byteArrayOf('R'.code.toByte()) + bytes
+        } else {
+            val zero = raw.indexOf(0)
+            if (zero <= 0) throw ToolStop("bad file name")
+            val name = String(raw, 0, zero, Charsets.UTF_8)
+            if (!safeName(name) || name.length > 64) throw ToolStop("bad file name")
+            val size = raw.size - zero - 1L
+            fun starts(text: String, at: Int = 0) = size >= at + text.length && text.indices.all { raw[zero + 1 + at + it] == text[it].code.toByte() }
+            val kind = name.substringAfterLast('.', "").lowercase()
+            val fits = when (kind) {
+                "rgba" -> true
+                "png" -> size >= 8 && raw[zero + 1] == 0x89.toByte() && starts("PNG", 1)
+                "wav" -> starts("RIFF") && starts("WAVE", 8)
+                else -> false
+            }
+            if (!fits) throw ToolStop("writeFile makes .rgba frames, .png pictures or .wav sounds")
+            if (used() + size > MAX_RUN_BYTES) throw ToolStop("the tool made too many files")
+            val out = File(folder, "w${next + 1}-$name")
+            out.outputStream().use { it.write(raw, zero + 1, size.toInt()) }
+            if (runnable(out)) { out.delete(); throw ToolStop("this kind of file can't be made") }
+            ("R" + handleOf(ToolFile(uriOf(out), out, out.name, mimeOf(name)))).toByteArray(Charsets.UTF_8)
+        }
+    } catch (e: ToolStop) {
+        ("E" + e.message).toByteArray(Charsets.UTF_8)
+    } catch (e: OutOfMemoryError) {
+        "Eout of memory".toByteArray(Charsets.UTF_8)
+    } catch (e: Exception) {
+        ("E" + (e.message ?: e.javaClass.simpleName).take(300)).toByteArray(Charsets.UTF_8)
+    }
+
     fun answer(index: Int, raw: ByteArray): ByteArray {
+        if (index == TOOL_READ_FILE || index == TOOL_WRITE_FILE) return exchange(index, raw)
         val text = try {
             val name = calls.getOrNull(index) ?: throw ToolStop("unknown call")
             val need = HostCalls[name]
@@ -408,11 +477,23 @@ internal class ToolSession(
         "project.addMedia" -> {
             if (project == null) throw ToolStop("open a project to use this tool")
             val f = fileOf(a.opt(0))
-            val file = f.file ?: throw ToolStop("only files the tool made or downloaded can be added")
+            val file = f.file ?: throw ToolStop("only files the tool made, downloaded or carries can be added")
+            if (f.mime == "application/x-rgba") throw ToolStop("turn raw frames into a video with am.encode first")
             if (adds.size >= MAX_RESULTS) throw ToolStop("too many files")
             adds += file to ms(options(a, 1), "at", 0).coerceAtLeast(0)
             null
         }
+        "project.media" -> (project ?: throw ToolStop("open a project to use this tool")).media().take(MAX_RESULTS).map { m ->
+            mapOf("file" to handleOf(ToolFile(m.uri, null, m.name, m.mime), input = true), "name" to m.name, "kind" to m.mime.substringBefore('/'), "layers" to m.layers)
+        }
+        "assets" -> tool.assets
+        "asset" -> {
+            val name = a.optString(0)
+            val file = tool.asset(name) ?: throw ToolStop("this tool has no sound called ${name.take(60)}")
+            handleOf(ToolFile(uriOf(file), file, file.name, mimeOf(file.name)), input = true)
+        }
+        "frames" -> frames(fileOf(a.opt(0)), options(a, 1))
+        "encode" -> encode(a.optJSONArray(0) ?: throw ToolStop("encode needs a list of pictures"), options(a, 1))
         "project.frame" -> {
             val p = project ?: throw ToolStop("open a project to use this tool")
             val o = options(a, 0)
@@ -435,6 +516,120 @@ internal class ToolSession(
             blocking { app.absentmotion.tools.saveToGallery(context, Compressed(file, f.mime, f.mime.startsWith("video/"))) }
         }
         else -> throw ToolStop("unknown call")
+    }
+
+    private fun frames(f: ToolFile, o: JSONObject): List<Map<String, Any?>> {
+        val side = o.optInt("side", 512).coerceIn(16, 4096)
+        val raw = o.optString("as", "png") == "rgba"
+        val media = blocking { readPicked(context, f.uri) } ?: throw ToolStop("could not read ${f.name}")
+        if (!media.source.video) throw ToolStop("frames takes a video")
+        val reader = app.absentmotion.media.FrameReader(context, f.uri.toString())
+        try {
+            val stamps = reader.timestamps
+            if (stamps.isEmpty()) throw ToolStop("the video has no frames")
+            val wanted: List<Long> = if (o.has("times")) {
+                val list = o.optJSONArray("times") ?: throw ToolStop("times must be a list")
+                List(list.length()) { (list.optDouble(it, 0.0).takeIf { v -> v.isFinite() } ?: 0.0).times(1000).toLong() }
+            } else {
+                val from = ms(o, "from", 0).coerceAtLeast(0) * 1000
+                val to = ms(o, "to", stamps.last() / 1000) * 1000
+                val step = ms(o, "step", 0) * 1000
+                if (step <= 0) stamps.filter { it in from..to }
+                else generateSequence(from) { it + step }.takeWhile { it <= to }.take(MAX_FRAMES + 1).toList()
+            }
+            if (wanted.isEmpty()) throw ToolStop("no frames in that range")
+            if (wanted.size > MAX_FRAMES) throw ToolStop("at most $MAX_FRAMES frames a call")
+            val picks = wanted.map { us -> stamps[stamps.indices.minBy { kotlin.math.abs(stamps[it] - us) }] }
+            val distinct = picks.distinct().sorted()
+            val turn = ((media.rotation % 360) + 360) % 360
+            val made = HashMap<Long, Map<String, Any?>>()
+            var done = 0
+            blocking {
+                reader.read(distinct) { pts, yuv ->
+                    if (host.stop) throw ToolStop("stopped")
+                    budget()
+                    val scale = minOf(1f, side.toFloat() / maxOf(yuv.width, yuv.height))
+                    val w = maxOf(2, (yuv.width * scale).roundToInt())
+                    val h = maxOf(2, (yuv.height * scale).roundToInt())
+                    val (argb, width, height) = turnedPixels(yuv.argb(w, h, reader.colorStandard, reader.fullRange), w, h, turn)
+                    val out = File(folder, "frame${next + 1}." + if (raw) "rgba" else "png")
+                    if (raw) out.outputStream().buffered().use { stream ->
+                        val row = ByteArray(width * 4)
+                        for (y in 0 until height) {
+                            for (x in 0 until width) {
+                                val c = argb[y * width + x]
+                                row[x * 4] = (c shr 16).toByte(); row[x * 4 + 1] = (c shr 8).toByte(); row[x * 4 + 2] = c.toByte(); row[x * 4 + 3] = (c ushr 24).toByte()
+                            }
+                            stream.write(row)
+                        }
+                    } else {
+                        val bitmap = Bitmap.createBitmap(argb, width, height, Bitmap.Config.ARGB_8888)
+                        try { out.outputStream().use { check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)) } } finally { bitmap.recycle() }
+                    }
+                    val id = handleOf(ToolFile(uriOf(out), out, out.name, if (raw) "application/x-rgba" else "image/png"))
+                    made[pts] = mapOf("file" to id, "ms" to pts / 1000.0, "width" to width, "height" to height)
+                    progress(++done / distinct.size.toFloat())
+                }
+            }
+            return picks.map { made[it] ?: throw ToolStop("could not read a frame at ${it / 1000} ms") }
+        } finally {
+            reader.close()
+        }
+    }
+
+    private fun encode(list: JSONArray, o: JSONObject): String {
+        if (list.length() !in 1..MAX_FRAMES) throw ToolStop("encode takes 1 to $MAX_FRAMES pictures")
+        val fps = o.optDouble("fps", 30.0).takeIf { it.isFinite() }?.coerceIn(1.0, 120.0) ?: 30.0
+        val files = List(list.length()) { fileOf(list.opt(it)) }
+        val rawWidth = o.optInt("width", 0)
+        val rawHeight = o.optInt("height", 0)
+        val first = files.first()
+        val (width, height) = if (first.mime == "application/x-rgba") {
+            if (rawWidth !in 2..4096 || rawHeight !in 2..4096) throw ToolStop("raw frames need {width, height}")
+            rawWidth to rawHeight
+        } else pictureSize(first)
+        if (width !in 2..4096 || height !in 2..4096) throw ToolStop("pictures must be 2 to 4096 pixels on each side")
+        budget()
+        val out = File(folder, "encoded${next + 1}.mp4")
+        val ok = blocking {
+            withContext(Dispatchers.IO) {
+                app.absentmotion.platform.encodeFrames(context, out, width, height, fps.toFloat(), files.size, { host.stop }) { i ->
+                    if (host.stop) throw ToolStop("stopped")
+                    progress(i / files.size.toFloat())
+                    framePixels(files[i], width, height)
+                }
+            }
+        }
+        if (!ok || !out.isFile || out.length() == 0L) { out.delete(); throw ToolStop("could not make the video") }
+        if (used() > MAX_RUN_BYTES) { out.delete(); throw ToolStop("the tool made too many files") }
+        return handleOf(ToolFile(uriOf(out), out, out.name, "video/mp4"))
+    }
+
+    private fun pictureSize(f: ToolFile): Pair<Int, Int> {
+        val options = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        context.contentResolver.openInputStream(f.uri)?.use { android.graphics.BitmapFactory.decodeStream(it, null, options) }
+        if (options.outWidth <= 0 || options.outHeight <= 0) throw ToolStop("${f.name} is not a picture")
+        return options.outWidth to options.outHeight
+    }
+
+    private fun framePixels(f: ToolFile, width: Int, height: Int): IntArray {
+        if (f.mime == "application/x-rgba") {
+            val file = f.file ?: throw ToolStop("not a raw frame")
+            if (file.length() != width.toLong() * height * 4) throw ToolStop("${f.name} is not ${width}x$height")
+            val bytes = file.readBytes()
+            return IntArray(width * height) { i ->
+                ((bytes[i * 4 + 3].toInt() and 0xFF) shl 24) or ((bytes[i * 4].toInt() and 0xFF) shl 16) or ((bytes[i * 4 + 1].toInt() and 0xFF) shl 8) or (bytes[i * 4 + 2].toInt() and 0xFF)
+            }
+        }
+        val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        context.contentResolver.openInputStream(f.uri)?.use { android.graphics.BitmapFactory.decodeStream(it, null, bounds) }
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) throw ToolStop("${f.name} is not a picture")
+        var sample = 1
+        while (bounds.outWidth / (sample * 2) >= width && bounds.outHeight / (sample * 2) >= height) sample *= 2
+        val options = android.graphics.BitmapFactory.Options().apply { inSampleSize = sample }
+        val decoded = context.contentResolver.openInputStream(f.uri)?.use { android.graphics.BitmapFactory.decodeStream(it, null, options) } ?: throw ToolStop("${f.name} is not a picture")
+        val fitted = if (decoded.width == width && decoded.height == height) decoded else Bitmap.createScaledBitmap(decoded, width, height, true).also { decoded.recycle() }
+        return try { IntArray(width * height).also { fitted.getPixels(it, 0, width, 0, 0, width, height) } } finally { fitted.recycle() }
     }
 
     private fun storedText(key: String): File {
@@ -539,7 +734,7 @@ sealed interface ToolEnd {
 internal fun usableTool(store: ToolStore, tool: InstalledTool): InstalledTool {
     val fresh = store.find(tool.key) ?: throw ToolProblem(txt(R.string.ctool_changed))
     if (fresh.revoked) throw ToolProblem(txt(R.string.ctool_revoked))
-    if (fresh.changed || !fresh.signed && !ToolVerification.off) throw ToolProblem(txt(R.string.ctool_changed))
+    if (fresh.changed || !fresh.signed && !ToolVerification.off || !fresh.assetsIntact()) throw ToolProblem(txt(R.string.ctool_changed))
     if (!fresh.enabled) throw ToolProblem(txt(R.string.ctool_turned_off))
     return fresh
 }
@@ -564,7 +759,7 @@ suspend fun runTool(
         coroutineScope {
             val watcher = launch { try { awaitCancellation() } finally { session.host.stop = true; session.current?.cancel(); session.abort() } }
             try {
-                when (val outcome = ToolJs.run(source, input.toString(), session.calls, session.host)) {
+                when (val outcome = ToolJs.run(source, input.toString(), session.calls, session.host, JsLimits().forTool(fresh.signed, app.absentmotion.ai.aiRam(context)))) {
                     is JsOutcome.Done -> {
                         val adds = session.projectAdds()
                         val keys = session.keyChanges()

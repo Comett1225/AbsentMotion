@@ -124,7 +124,7 @@ class EditorState(
     fun exitTo(depth: Int) { while (groupPath.size > depth.coerceAtLeast(0)) exitGroup() }
 
     fun enterGroup(id: Long) {
-        val group = scene.layer(id)?.takeIf { it.isPlainGroup && !it.locked } ?: return
+        val group = scene.layer(id)?.takeIf { it.isEditableGroup && !it.locked } ?: return
         val inner = group.nested ?: return
         endGesture()
         playing = false
@@ -187,7 +187,13 @@ class EditorState(
         get() = selection
         set(value) {
             if (value != null && value != selection && scene.layer(value)?.locked == true) return hint(R.string.layer_locked_hint)
-            if (value != selection) { Glide.interrupt(); if (liveRecording != null) endGesture() }
+            if (value != selection) {
+                Glide.interrupt()
+                if (liveRecording != null) endGesture()
+                val oldKind = selection?.let { scene.layer(it)?.kind }
+                val newKind = value?.let { scene.layer(it)?.kind }
+                if (oldKind != newKind) transformTab = 0
+            }
             selection = value
         }
 
@@ -245,6 +251,10 @@ class EditorState(
 
     var panel by mutableStateOf(EditorPanel.Tools)
 
+    var transformTab by mutableIntStateOf(0)
+
+    var quickEffectsOpen by mutableStateOf(false)
+
     var exportOpen by mutableStateOf(false)
     internal var tutorialAnimation by mutableStateOf<Long?>(null)
 
@@ -256,6 +266,16 @@ class EditorState(
 
     var toolOpen by mutableStateOf(0)
     var userTool by mutableStateOf<String?>(null)
+    var userPanel by mutableStateOf<String?>(null)
+    var splitLayer by mutableStateOf<Long?>(null)
+    var smoothSlowmoLayer by mutableStateOf<Long?>(null)
+
+    fun openUserTool(key: String, panel: Boolean) {
+        if (panel) {
+            userPanel = key
+            addOpen = false
+        } else userTool = key
+    }
 
     internal var enhanceCompare by mutableStateOf<app.absentmotion.ui.editor.effects.CompareImages?>(null)
     private var browserOpen by mutableStateOf(false)
@@ -404,6 +424,10 @@ class EditorState(
 
     var loopOpen by mutableStateOf(false)
 
+    var beatMarkersOpen by mutableStateOf(false)
+
+    var beatLinkOpen by mutableStateOf(false)
+
     var easingHint by mutableStateOf(false)
     var easingBetween by mutableStateOf(false)
 
@@ -437,8 +461,7 @@ class EditorState(
         if (direct.node !== before.node) lockRefusal(before, direct, groupPath.indices.any { root.focused(groupPath.take(it))?.layer(groupPath[it])?.locked == true })?.let { return hint(it) }
         if (playing) {
             val recording = liveRecording ?: LiveRecording(before, step, settings.overwriteRecording, pivot, ::normalizedPoint)
-            val fresh = if (step == null) emptySet() else before.layers.associateBy { it.id }.let { was -> direct.layers.filter { was[it.id]?.node?.let { old -> old !== it.node && old != it.node } == true }.map { it.id }.toSet() }
-            if (recording.capture(before, changed, frame, fresh)) {
+            if (recording.capture(before, changed, frame)) {
                 liveRecording = recording
                 record(recording.render(changed, false))
                 if (step == null) endGesture()
@@ -600,7 +623,10 @@ class EditorState(
             keyTarget = null
         }
         val kept = if (groupPath.size < oldPath.size) frameAfterLeaving(oldRoot, oldPath, previous, now, frame) else keptFrame(previous, now, frame)
-        if (kept != frame) frame = kept
+        if (kept != frame) {
+            frameState = kept
+            atEnd = false
+        }
         if (!save) {
             if (drafted == null) Choreographer.getInstance().postFrameCallback(sendDraft)
             drafted = next
@@ -644,7 +670,9 @@ internal fun keptFrame(previous: Scene, next: Scene, frame: Int): Int =
     (if (next.fps != previous.fps) next.frameAt(previous.frameStart(frame)) else frame).coerceIn(0, maxOf(next.lastFrame, 0))
 
 internal class EditHistory(private val current: () -> Scene, private val show: (Scene, save: Boolean) -> Unit) {
-    private data class Entry(val scene: Scene, @StringRes val note: Int?)
+    private data class Entry(val scene: Scene, @StringRes val note: Int?) {
+        init { scene.node.dropSceneCache() }
+    }
     private val undoStack = ArrayDeque<Entry>()
     private val redoStack = ArrayDeque<Entry>()
     var lastActionNote: Int? = null

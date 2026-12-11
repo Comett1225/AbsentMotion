@@ -17,10 +17,20 @@
 #include "include/core/SkData.h"
 #include "include/gpu/ganesh/GrDirectContext.h"
 #include "include/gpu/ganesh/SkImageGanesh.h"
+#include <new>
+#ifdef __APPLE__
+#include <TargetConditionals.h>
+#endif
 
 sk_sp<SkImage> FfampCopy(GrDirectContext* context, const absent::Frame& frame, bool alpha) {
-    auto* pixels = new std::vector<uint8_t>;
-    if (!absent::copyBGRA(frame, *pixels)) {
+    auto* pixels = new (std::nothrow) std::vector<uint8_t>;
+    if (!pixels) return nullptr;
+    bool copied = false;
+    try {
+        copied = absent::copyBGRA(frame, *pixels);
+    } catch (...) {
+    }
+    if (!copied) {
         delete pixels;
         return nullptr;
     }
@@ -43,12 +53,25 @@ namespace {
 
 constexpr int64_t kAhead = 3;
 constexpr auto kIdle = std::chrono::milliseconds(250);
+#if defined(__APPLE__) && TARGET_OS_IPHONE
+constexpr size_t kLanes = 4;
+constexpr size_t kKeptLanes = 1;
+#else
 constexpr size_t kLanes = 8;
+constexpr size_t kKeptLanes = 3;
+#endif
 constexpr auto kForgotten = std::chrono::seconds(10);
 constexpr int64_t kConvertedPixels = 2560 * 1600;
 constexpr int kLiveWaitMs = 1000;
 constexpr int64_t kMostStride = 60;
+#if defined(__APPLE__) && TARGET_OS_IPHONE
+std::atomic<bool> FewerFrames{true};
+constexpr int kPreviewSide = 1920;
+#else
 std::atomic<bool> FewerFrames{false};
+constexpr int kPreviewSide = 0;
+#endif
+std::atomic<int> WantedSide{kPreviewSide};
 
 int64_t Ahead() { return FewerFrames ? 1 : kAhead; }
 
@@ -94,6 +117,7 @@ struct Lane {
     std::unique_ptr<absent::VideoDecoder> decoder;
     const absent::Track* track = nullptr;
     int64_t total = 0;
+    int side = 0;
     std::mutex lock;
     std::condition_variable wake, ready;
     std::map<int64_t, absent::Frame> frames;
@@ -126,7 +150,8 @@ struct Lane {
             lane->track = lane->file->first(absent::Kind::Video);
             if (!lane->track) return nullptr;
             const bool software = std::getenv("AM_VIDEO_SOFTWARE") || std::getenv("AM_VIDEO_AV1_REFUSE");
-            lane->decoder = absent::VideoDecoder::open(*lane->file, *lane->track, nullptr, software);
+            lane->side = WantedSide.load();
+            lane->decoder = absent::VideoDecoder::open(*lane->file, *lane->track, nullptr, software, lane->side);
         } catch (...) {
             return nullptr;
         }
@@ -182,7 +207,12 @@ struct Lane {
                 frame = decode(next);
                 DesktopWorked(int64_t(decoder->fed() - fed) + 1);
             }
-            sk_sp<SkImage> picture = frame && convert && Converted(frame) ? buffers->wrap(frame) : nullptr;
+            sk_sp<SkImage> picture;
+            try {
+                picture = frame && convert && Converted(frame) ? buffers->wrap(frame) : nullptr;
+            } catch (...) {
+                picture = nullptr;
+            }
             hold.lock();
             if (!frame) failed.insert(next);
             else {
@@ -271,6 +301,8 @@ struct Video {
 
     Lane* route(int64_t index, int64_t layer, bool warm = false) {
         const auto now = std::chrono::steady_clock::now();
+        const int side = WantedSide.load();
+        lanes.erase(std::remove_if(lanes.begin(), lanes.end(), [&](const auto& lane) { return lane->side != side; }), lanes.end());
         if (warm && shownSinceWarm) {
             lastBatch = batch;
             batch = now;
@@ -288,7 +320,7 @@ struct Video {
         for (auto& lane : lanes) if (!best && lane->owner == layer) best = lane.get();
         for (auto& lane : lanes) if (!best && lane->at < 0) best = lane.get();
         const size_t most = FewerFrames ? 2 : kLanes;
-        const auto crowded = [&] { return !warm && lanes.size() < kLanes && std::all_of(lanes.begin(), lanes.end(), [&](const auto& lane) { return lane->used + lanes.size() > turns; }); };
+        const auto crowded = [&] { return !warm && lanes.size() < most && std::all_of(lanes.begin(), lanes.end(), [&](const auto& lane) { return lane->used + lanes.size() > turns; }); };
         if (!best && (lanes.size() < std::min<size_t>(3, most) || crowded())) {
             if (auto made = Lane::open(path)) best = lanes.emplace_back(std::move(made)).get();
         }
@@ -304,14 +336,15 @@ struct Video {
             shownSinceWarm = true;
         }
         if (best->owner != layer) {
+            const bool continuous = best->at >= 0 && index >= best->at && index - best->at <= 60;
             best->owner = layer;
-            best->from = -1;
+            if (!continuous) best->from = -1;
             if (best->shownIndex != index) {
                 best->shown.reset();
                 best->shownIndex = -1;
             }
         }
-        while (lanes.size() > 3) {
+        while (lanes.size() > kKeptLanes) {
             auto stale = std::min_element(lanes.begin(), lanes.end(), [](const auto& a, const auto& b) { return a->usedAt < b->usedAt; });
             if (stale->get() == best || now - (*stale)->usedAt <= kForgotten) break;
             lanes.erase(stale);
@@ -374,7 +407,11 @@ JNIEXPORT jint JNICALL JNI(ffampVideoRest)(JNIEnv*, jobject, jlong v) {
     video(v)->lanes.clear();
     return rested;
 }
+JNIEXPORT void JNICALL JNI(ffampFullFrames)(JNIEnv*, jobject, jboolean on) { WantedSide = on == JNI_TRUE ? 0 : kPreviewSide; }
 JNIEXPORT void JNICALL JNI(ffampFewerFrames)(JNIEnv*, jobject, jboolean on) {
+#if defined(__APPLE__) && TARGET_OS_IPHONE
+    on = JNI_TRUE;
+#endif
     FewerFrames = on == JNI_TRUE;
     absent::keepFewerVideoFrames(on == JNI_TRUE);
 }

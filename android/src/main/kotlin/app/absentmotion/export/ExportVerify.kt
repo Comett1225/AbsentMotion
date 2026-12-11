@@ -47,6 +47,11 @@ internal const val AudioOverhangUs = 100_000L
 
 internal const val LookCells = 8
 
+internal fun lookSize(width: Int, height: Int): Pair<Int, Int> {
+    val scale = minOf(1f, 1080f / maxOf(width, height, 1))
+    return maxOf(1, (width * scale).toInt()) to maxOf(1, (height * scale).toInt())
+}
+
 internal fun lookDistance(a: FloatArray, b: FloatArray): Float = a.indices.sumOf { kotlin.math.abs(a[it] - b[it]).toDouble() }.toFloat() / a.size.coerceAtLeast(1)
 
 internal fun middleLooksRight(drawn: FrameLooks, decodedFirst: FloatArray, decodedMiddle: FloatArray): Boolean {

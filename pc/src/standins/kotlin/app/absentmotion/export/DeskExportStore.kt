@@ -25,6 +25,10 @@ class MediaStoreExport(context: Context) : ExportStore {
             val listed = if (pending.exists()) pending.readLines().filter { it.isNotBlank() } else emptyList()
             val left = listed.filter { it in mine || File(it).let { f -> f.exists() && !(f.name.endsWith(".part") && f.delete()) } }
             if (left.isEmpty()) pending.delete() else pending.writeText(left.joinToString("\n", postfix = "\n"))
+            val old = System.currentTimeMillis() - 3_600_000L
+            listed.mapNotNull { File(it).absoluteFile.parentFile }.distinct().forEach { dir ->
+                dir.listFiles()?.filter { it.isFile && it.name.startsWith(".part-") && it.lastModified() < old }?.forEach { it.delete() }
+            }
         }
         val stale = System.currentTimeMillis() - 3_600_000L
         File(android.content.Desk.context.cacheDir, "export").listFiles()?.filter { it.isFile && it.lastModified() < stale }?.forEach { it.delete() }
@@ -160,6 +164,8 @@ private fun untrack(access: RandomAccessFile) {
     openExports.remove(access.fd)
     access.close()
 }
+
+internal fun exportDestinationDir(out: java.io.FileDescriptor): File? = openExports[out]?.first?.absoluteFile?.parentFile
 
 internal fun adoptExport(out: java.io.FileDescriptor, finished: File): Boolean {
     val (file, access) = openExports[out] ?: return false

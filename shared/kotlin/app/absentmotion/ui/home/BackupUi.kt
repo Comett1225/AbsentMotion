@@ -1,6 +1,7 @@
 package app.absentmotion.ui.home
 
 import app.absentmotion.export.formatBytes
+import app.absentmotion.ui.AppDialog
 import android.provider.OpenableColumns
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -9,7 +10,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -129,8 +129,11 @@ internal fun BackupRows(settings: AppSettings, onRestored: () -> Unit) {
     }
     Column(Modifier.fillMaxWidth()) {
         ActionRow(stringResource(R.string.backup_all_projects)) { backUpNow() }
+        Divider(16.dp)
         ActionRow(stringResource(R.string.backup_webdav)) { webdav = true }
+        Divider(16.dp)
         ActionRow(stringResource(R.string.backup_restore)) { picker.launch(arrayOf("*/*")) }
+        Divider(16.dp)
         SwitchRow(stringResource(R.string.backup_weekly), settings.weeklyBackup, enabled = true) {
             settings.weeklyBackup = it
             if (it) storage.ready {}
@@ -141,7 +144,7 @@ internal fun BackupRows(settings: AppSettings, onRestored: () -> Unit) {
     }
     task?.let { current ->
         app.absentmotion.ui.theme.ThemeFade.Hold(current.result == null)
-        AlertDialog(
+        AppDialog(
             onDismissRequest = {},
             title = { Text((if (current.result == null) current.title else current.finished).text(), color = Am.Navy) },
             text = {
@@ -160,7 +163,7 @@ internal fun BackupRows(settings: AppSettings, onRestored: () -> Unit) {
             containerColor = Am.Card,
         )
     }
-    if (webdav) AlertDialog(
+    if (webdav) AppDialog(
         onDismissRequest = { webdav = false; webdavPassword = "" },
         title = { Text(stringResource(R.string.backup_webdav), color = Am.Navy) },
         text = {

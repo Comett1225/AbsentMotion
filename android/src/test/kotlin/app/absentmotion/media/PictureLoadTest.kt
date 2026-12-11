@@ -56,6 +56,8 @@ class PictureLoadTest {
         assertEquals(16384, pictureLimit(16384, 10000))
         assertEquals(4096, pictureLimit(16384, 0))
         assertEquals(2048, pictureLimit(2048, 1920))
+        assertEquals(2048, pictureLimit(16384, 1920, lighter = true))
+        assertEquals(3840, pictureLimit(16384, 3840, lighter = true))
     }
 
     @Test fun aPictureIsNeverDecodedAtMoreThanOneAndAHalfTimesItsLimit() {

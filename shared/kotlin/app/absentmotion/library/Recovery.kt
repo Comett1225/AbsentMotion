@@ -67,6 +67,7 @@ private val TempTargets = setOf(
 
 private fun appTemp(name: String): Boolean {
     if (name.startsWith("keep-") || name.startsWith("copy-") || name.startsWith("restore-")) return true
+    if (name.startsWith(".font-") && name.endsWith(".part")) return true
     val base = when {
         name.endsWith(".part") -> name.dropLast("part".length + 1)
         name.endsWith(".tmp") -> name.dropLast("tmp".length + 1)
@@ -74,6 +75,21 @@ private fun appTemp(name: String): Boolean {
     }
     return base.substringAfterLast('.', "").lowercase(java.util.Locale.ROOT) in TempTargets
 }
+
+private val CacheTempExts = setOf("mp4", "wav", "mov")
+
+private fun cacheTemp(name: String): Boolean =
+    name.startsWith("ai-") ||
+        name.startsWith("probe-") ||
+        name.startsWith("scene-") && name.endsWith(".xml") ||
+        name.startsWith("export") && name.substringAfterLast('.', "").lowercase(java.util.Locale.ROOT) in CacheTempExts ||
+        name.startsWith("reverse-") && (name.endsWith(".yuv") || name.endsWith(".pcm")) ||
+        name.startsWith("screenshot-") && name.endsWith(".png") ||
+        name.startsWith("size-sample-") ||
+        name.startsWith("effect-pack-") && name.endsWith(".abmfx") ||
+        name.startsWith("project-link-") && name.endsWith(".tmp") ||
+        name.startsWith("absentmotion-backup-") && name.endsWith(".zip") ||
+        name.startsWith("voice-") && (name.endsWith(".m4a") || name.endsWith(".wav"))
 
 internal fun sweepStaleTemps(files: File, cache: File, now: Long = System.currentTimeMillis()): Int {
     var removed = 0
@@ -90,7 +106,7 @@ internal fun sweepStaleTemps(files: File, cache: File, now: Long = System.curren
             .forEach { if (it.delete()) removed++ }
     }
     File(files, "restore-staging").takeIf { it.exists() && old(it) }?.let { if (it.deleteRecursively()) removed++ }
-    cache.listFiles { f -> f.isFile && (f.name.startsWith("ai-") || f.name.startsWith("probe-")) && old(f) }.orEmpty().forEach { if (it.delete()) removed++ }
+    cache.listFiles { f -> f.isFile && cacheTemp(f.name) && old(f) }.orEmpty().forEach { if (it.delete()) removed++ }
     return removed
 }
 

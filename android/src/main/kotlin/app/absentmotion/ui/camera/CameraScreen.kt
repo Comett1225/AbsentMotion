@@ -1,6 +1,7 @@
 package app.absentmotion.ui.camera
 
 import android.os.Build
+import app.absentmotion.ui.AppDialog
 import android.Manifest
 import androidx.annotation.StringRes
 import android.annotation.SuppressLint
@@ -53,7 +54,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -269,6 +269,8 @@ private fun CameraBody(ui: CameraUi, aspect: Float, mic: Boolean, askMic: () -> 
     var blink by remember { mutableIntStateOf(0) }
 
     DisposableEffect(owner) {
+        ui.closed = false
+        ui.busy = false
         controller.bindToLifecycle(owner)
         controller.initializationFuture.addListener({
             val back = runCatching { controller.hasCamera(CameraSelector.DEFAULT_BACK_CAMERA) }.getOrDefault(false)
@@ -404,7 +406,7 @@ private fun CameraBody(ui: CameraUi, aspect: Float, mic: Boolean, askMic: () -> 
         }
     }
 
-    if (ui.askDiscard) AlertDialog(
+    if (ui.askDiscard) AppDialog(
         onDismissRequest = { ui.askDiscard = false },
         title = { Text(stringResource(R.string.camera_discard_title)) },
         text = { Text(stringResource(R.string.camera_discard_text)) },

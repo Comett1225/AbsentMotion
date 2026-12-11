@@ -1,6 +1,10 @@
 package app.absentmotion.ui.home
 
 import app.absentmotion.export.formatBytes
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.animation.animateContentSize
+import app.absentmotion.ui.theme.windowFadeIn
+import app.absentmotion.ui.AppDialog
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -33,7 +37,6 @@ import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import app.absentmotion.library.CrashEntry
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -91,16 +94,20 @@ import app.absentmotion.i18n.txt
 fun OpeningOverlay(onCancel: () -> Unit) {
     var shown by remember { mutableStateOf(false) }
     var slow by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { delay(250); shown = true; delay(4750); slow = true }
+    LaunchedEffect(Unit) { delay(80); shown = true; delay(4920); slow = true }
     Box(
         Modifier.fillMaxSize().background(if (shown) Color.Black.copy(alpha = if (slow) 0.6f else 0.35f) else Color.Transparent).pointerInput(Unit) { detectTapGestures { } },
         contentAlignment = Alignment.Center,
     ) {
-        if (shown) Column(Modifier.size(220.dp, 150.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            CircularProgressIndicator(Modifier.size(44.dp), color = Am.Accent)
+        if (shown) Column(
+            Modifier.widthIn(min = 200.dp, max = 300.dp).then(Modifier.windowFadeIn()).clip(RoundedCornerShape(26.dp)).background(Am.Card).padding(24.dp)
+                .animateContentSize(app.absentmotion.ui.theme.Motion.enter()),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            CircularProgressIndicator(Modifier.size(40.dp), color = Am.Accent, trackColor = Am.HomeLine)
             if (slow) {
-                Text(stringResource(R.string.still_working), Modifier.padding(top = 16.dp), color = Color.White, fontSize = 15.sp)
-                AccentPill(stringResource(R.string.cancel), Modifier.padding(top = 8.dp), primary = false, onClick = onCancel)
+                Text(stringResource(R.string.still_working), Modifier.padding(top = 16.dp), color = Am.Navy, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+                DialogPill(stringResource(R.string.cancel), Modifier.padding(top = 14.dp).fillMaxWidth(), primary = false, onClick = onCancel)
             }
         }
     }
@@ -322,9 +329,11 @@ private fun VersionRow(style: HistoryStyle, item: VersionItem, engine: EngineThr
     }
 }
 
+private const val THUMBNAIL_SOURCE_LIMIT = 4L shl 20
+
 private suspend fun versionThumbnail(version: ProjectVersions.Version, engine: EngineThread): ImageBitmap? = try {
     val png = version.thumbnail
-    val missing = withContext(Dispatchers.IO) { if (png.exists()) null else version.file.readText().let { it to Scene.parse(it) } }
+    val missing = withContext(Dispatchers.IO) { if (png.exists() || version.file.length() > THUMBNAIL_SOURCE_LIMIT) null else version.file.readText().let { it to Scene.parse(it) } }
     if (missing != null) {
         val (xml, scene) = missing
         val long = maxOf(scene.width, scene.height, 1)
@@ -379,7 +388,7 @@ internal fun ClosedDialog(
         })
         return
     }
-    AlertDialog(
+    AppDialog(
         onDismissRequest = { if (!recovering) onClose() },
         title = { Text(stringResource(R.string.absentmotion_closed_unexpectedly), color = Am.Navy) },
         text = {
@@ -422,7 +431,7 @@ internal fun OpenFailedDialog(onHistory: (() -> Unit)?, outdated: Outdated?, onD
         })
         return
     }
-    AlertDialog(
+    AppDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.could_not_open_this_project), color = Am.Navy) },
         text = {
@@ -441,7 +450,7 @@ internal fun OpenFailedDialog(onHistory: (() -> Unit)?, outdated: Outdated?, onD
 @Composable
 private fun SafetyNotice(title: String, onDismiss: () -> Unit, body: @Composable ColumnScope.() -> Unit, actions: @Composable () -> Unit) {
     Dialog(onDismiss, sheetDialogProperties()) {
-        AdaptiveWindow(900.dp, 320.dp) {
+        AdaptiveWindow(900.dp, 320.dp, onDismiss = onDismiss) {
             Column(Modifier.fillMaxSize().background(Am.Card).padding(24.dp)) {
                 Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                     Text(title, Modifier.weight(1f).verticalScroll(rememberScrollState()).semantics { heading() }, color = Am.Navy, fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold)

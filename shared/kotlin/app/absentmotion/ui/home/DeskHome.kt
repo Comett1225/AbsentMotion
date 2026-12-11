@@ -515,19 +515,22 @@ internal fun DeskCard(
 
 @Composable
 private fun DeskEmpty(assets: Boolean, onNew: () -> Unit, onImport: () -> Unit) {
-    Column(Modifier.fillMaxSize().padding(top = 96.dp, start = 32.dp, end = 32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.size(88.dp).background(Am.HomePanel, CircleShape), Alignment.Center) {
-            Icon(if (assets) HomeIcons.Duplicate else HomeIcons.ProjectsTabOff, null, Modifier.size(40.dp), tint = Am.HomeMid)
-        }
+    Column(
+        Modifier.fillMaxSize().padding(top = if (assets) 96.dp else 0.dp, start = 32.dp, end = 32.dp),
+        if (assets) Arrangement.Top else Arrangement.Center, Alignment.CenterHorizontally,
+    ) {
+        if (assets) Box(Modifier.size(88.dp).background(Am.HomePanel, CircleShape), Alignment.Center) {
+            Icon(HomeIcons.Duplicate, null, Modifier.size(40.dp), tint = Am.HomeMid)
+        } else EmptyProjectsArt()
         Spacer(Modifier.height(20.dp))
         Text(stringResource(if (assets) R.string.home_empty_assets else R.string.home_empty_projects), color = Am.Navy, fontSize = 24.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-        if (assets) Text(
-            stringResource(R.string.home_asset_prompt_first) + " " + stringResource(R.string.home_asset_prompt_bold), Modifier.padding(top = 8.dp),
-            color = Am.HomeMid, fontSize = 15.sp, textAlign = TextAlign.Center,
+        Text(
+            if (assets) stringResource(R.string.home_asset_prompt_first) + " " + stringResource(R.string.home_asset_prompt_bold) else stringResource(R.string.home_empty_projects_body),
+            Modifier.padding(top = 8.dp), color = Am.HomeMid, fontSize = 15.sp, textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(24.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            DeskButton(stringResource(R.string.home_new_project), onNew, primary = true, icon = HomeIcons.Plus, height = 40.dp)
+            DeskButton(stringResource(if (assets) R.string.home_new_project else R.string.home_create_project), onNew, primary = true, icon = HomeIcons.Plus, height = 40.dp)
             DeskButton(stringResource(R.string.desk_import), onImport, icon = HomeIcons.Upload, height = 40.dp)
         }
         Text(stringResource(R.string.desk_drop_hint), Modifier.padding(top = 16.dp), color = Am.HomeDim, fontSize = 13.sp)

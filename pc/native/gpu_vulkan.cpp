@@ -49,6 +49,7 @@ struct VulkanGpu : DesktopGpu {
     sk_sp<GrDirectContext> gpu;
     GrDirectContext* context() override { return gpu.get(); }
     ~VulkanGpu() override {
+        if (gpu) gpu->releaseResourcesAndAbandonContext();
         gpu.reset();
         if (device && getDevice) {
             auto wait = (PFN_vkDeviceWaitIdle)getDevice(device, "vkDeviceWaitIdle");

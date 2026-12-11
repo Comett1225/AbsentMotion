@@ -101,6 +101,18 @@ class NativeFxTest {
         assertEquals(0.1, level(half, 800.0), 0.01)
     }
 
+    @Test fun bassBoostRaisesTheBassAndLeavesTheHighs() {
+        val r = 48_000
+        fun gain(hz: Double): Double {
+            val input = sine(hz, r, 1.0, 0.05)
+            val out = input.copyOf().also { chain(r, AudioFx.of(FxKind.BassBoost, "amount" to 12f)).use { c -> c.process(it, it.size / 2) } }
+            return db(peak(out, r / 2, r)) - db(peak(input, r / 2, r))
+        }
+        assertEquals(12.0, gain(40.0), 2.0)
+        assertTrue(gain(180.0) > 6.0)
+        assertEquals(0.0, gain(5000.0), 1.0)
+    }
+
     @Test fun mixAndBypassLeaveTheSoundDry() {
         val r = 44_100
         for (fx in listOf(AudioFx.of(FxKind.Eq, "lowGain" to 12f).withMix(0f), AudioFx.of(FxKind.Eq, "lowGain" to 12f).withBypass(true))) {

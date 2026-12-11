@@ -29,18 +29,29 @@ internal fun Scene.withCopiedLayerIds(): Scene {
     return Scene(node.copy(children = node.children.map { if (it.name in Scene.LAYER_TAGS) copies.next().node else it }))
 }
 
-internal fun XmlNode.layerIds(): List<Long> = buildList {
-    fun collect(node: XmlNode) {
-        if (node.name in Scene.LAYER_TAGS) node["id"]?.toLongOrNull()?.let(::add)
-        node.children.forEach(::collect)
-    }
-    collect(this@layerIds)
+internal fun XmlNode.collectLayerIds(into: MutableCollection<Long>) {
+    if (name in Scene.LAYER_TAGS) this["id"]?.toLongOrNull()?.let(into::add)
+    for (child in children) child.collectLayerIds(into)
 }
 
-internal fun XmlNode.duplicateLayerIds(): Boolean = layerIds().filter { it != 0L }.let { it.size != it.toHashSet().size }
+internal fun XmlNode.layerIds(): List<Long> = ArrayList<Long>().also { collectLayerIds(it) }
+
+internal fun XmlNode.layerIdSet(): Set<Long> = HashSet<Long>().also { collectLayerIds(it) }
+
+internal fun XmlNode.duplicateLayerIds(): Boolean {
+    val seen = HashSet<Long>()
+    fun collect(node: XmlNode): Boolean {
+        if (node.name in Scene.LAYER_TAGS) {
+            val id = node["id"]?.toLongOrNull()
+            if (id != null && id != 0L && !seen.add(id)) return true
+        }
+        return node.children.any(::collect)
+    }
+    return collect(this)
+}
 
 internal fun XmlNode.withUniqueLayerIds(taken: Set<Long> = emptySet()): XmlNode {
-    val used = HashSet(taken).apply { addAll(layerIds()) }
+    val used = HashSet(taken).also { collectLayerIds(it) }
     val seen = HashSet(taken)
     var next = used.maxOrNull() ?: 9_999_999L
     fun scene(node: XmlNode): XmlNode {

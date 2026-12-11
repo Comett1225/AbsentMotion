@@ -266,7 +266,7 @@ internal class AddedEffectStore(private val filesDir: File, private val preferen
             it.extension == "json" && addedEffectKey.matches(it.nameWithoutExtension)
         }.sortedBy { it.name }.mapNotNull { file ->
             runCatching {
-                file.inputStream().use { parseAddedEffect(it.effectBytes(), keepSource = true).definition }
+                file.inputStream().use { parseAddedEffect(it.effectBytes(AddedEffectStoredBytes), keepSource = true).definition }
                     .takeIf { it.key == file.nameWithoutExtension }
                     ?.copy(addedModified = Files.getLastModifiedTime(file.toPath()).to(TimeUnit.NANOSECONDS))
             }.getOrNull()

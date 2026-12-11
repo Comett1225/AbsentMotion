@@ -32,8 +32,10 @@ internal fun Layer.withBoneDynamics(ref: PropRef, settings: BoneDynamicsSettings
     if (length <= 0) return null
     val seconds = length / 1000f
     if (seconds <= 0f) return null
-    val step = 0.033f
-    val steps = (seconds / step).roundToInt().coerceIn(2, 4000)
+    val steps = (seconds / 0.033f).roundToInt().coerceIn(2, 4000)
+    val step = seconds / steps
+    val parts = if (step <= 0.034f) 1 else kotlin.math.ceil(step / 0.033f).toInt()
+    val small = step / parts
     val delay = settings.delayMs.coerceIn(0, 500) / 1000f
     val stiffness = settings.stiffness.coerceIn(5f, 300f)
     val damping = settings.damping.coerceIn(1f, 40f)
@@ -53,8 +55,12 @@ internal fun Layer.withBoneDynamics(ref: PropRef, settings: BoneDynamicsSettings
             output.add(Keyframe(t, formatFloats(floatArrayOf(target))))
             continue
         }
-        velocity += (stiffness * (target - current) - damping * velocity) * step
-        val next = if (index == steps) target else current + velocity * step
+        var moved: Float = current
+        repeat(parts) {
+            velocity += (stiffness * (target - moved) - damping * velocity) * small
+            moved += velocity * small
+        }
+        val next = if (index == steps) target else moved
         value = next
         output.add(Keyframe(t, formatFloats(floatArrayOf(next))))
     }

@@ -348,13 +348,13 @@ fun Scene.worldMatrix(id: Long, timeMs: Int): Matrix? {
         val parent = l.node["parent"]?.toLongOrNull()?.takeIf { it != l.id }?.let { layerAt(it, timeMs) }
         if (parent == null || depth >= 16) return c
         val p = effective(parent, depth + 1)
-        val vx = (c[0] + c[2] - p[2]) * p[4]
-        val vy = (c[1] + c[3] - p[3]) * p[5]
+        val vx = c[0] * p[4]
+        val vy = c[1] * p[5]
         val a = Math.toRadians(p[6].toDouble())
         val rx = (vx * cos(a) - vy * sin(a)).toFloat()
         val ry = (vx * sin(a) + vy * cos(a)).toFloat()
-        c[0] = p[0] + rx - c[2] + p[2]
-        c[1] = p[1] + ry - c[3] + p[3]
+        c[0] = p[0] + rx
+        c[1] = p[1] + ry
         c[4] *= p[4]; c[5] *= p[5]; c[6] += p[6]
         return c
     }

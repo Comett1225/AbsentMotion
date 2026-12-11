@@ -124,6 +124,12 @@ class StylePasteTest {
         assertEquals("voice.wav", out.media("u9")?.filename)
     }
 
+    @Test fun pastingEffectsFromACopiedClipWithNoneKeepsTheTargetsOwn() {
+        val target = Scene.create("p", 100, 100, 30, 0).add(box(1, 0, 2000, children = listOf(effect("absent.glow"))))
+        val out = target.paste(box(9, 0, 2000), setOf(StylePart.Effects), 1).scene
+        assertEquals(listOf("absent.glow"), out.layer(1)!!.effects.map { it["id"] })
+    }
+
     @Test fun animationsAndTransitionsPasteOntoTheNextClipAndUndoInOneStep() {
         val start = clips().withAnimation(1, MotionSlot.Loop, "pulse", 1000)
         val source = start.layer(1)!!

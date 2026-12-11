@@ -193,12 +193,6 @@ internal fun SpeedCurveEditor(state: EditorState, layer: Layer, ai: AiTools, bas
             } else RampChip(stringResource(R.string.speed_curve_add_point), points.size < CURVE_MOST_POINTS, modifier = Modifier.weight(1f)) {
                 points.withPointNear(playhead ?: -1f)?.let { (next, index) -> state.applySpeedCurve(next); picked = index }
             }
-            val canSmooth = layer.mediaFill?.video == true && ai.running == null
-            Text(stringResource(R.string.smooth_clip), Modifier.alpha(if (canSmooth) 1f else 0.35f), color = Am.OnDark, fontSize = 12.sp, maxLines = 1, softWrap = false)
-            ThinSwitch(layer.aiMarks.any { it.kind == AiKind.Smooth }, enabled = canSmooth) { on ->
-                state.playing = false
-                if (on) ai.apply(AiAction.Smooth) else state.edit { it.withoutAiMark(layer.id, AiKind.Smooth) }
-            }
         }
     }
 }

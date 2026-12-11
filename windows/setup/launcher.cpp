@@ -259,7 +259,7 @@ int Run() {
     if (!cfg.mainClass.empty()) args.push_back(cfg.mainClass);
     int count = 0;
     if (wchar_t** given = CommandLineToArgvW(GetCommandLineW(), &count)) {
-        args.insert(args.end(), given + (std::min)(count, 1), given + count);
+        for (int i = (std::min)(count, 1); i < count; i++) args.push_back(Plain(given[i]));
         LocalFree(given);
     }
     std::vector<std::string> narrow;

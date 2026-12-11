@@ -1,0 +1,55 @@
+package java.time.format
+
+import java.time.TemporalAccessor
+import java.time.ZoneId
+import java.util.Locale
+import platform.Foundation.NSDate
+import platform.Foundation.NSDateFormatter
+import platform.Foundation.NSDateFormatterLongStyle
+import platform.Foundation.NSDateFormatterMediumStyle
+import platform.Foundation.NSDateFormatterNoStyle
+import platform.Foundation.NSDateFormatterShortStyle
+import platform.Foundation.NSDateFormatterFullStyle
+import platform.Foundation.NSLocale
+import platform.Foundation.dateWithTimeIntervalSince1970
+import platform.Foundation.localTimeZone
+import platform.Foundation.timeZoneWithName
+
+enum class FormatStyle { FULL, LONG, MEDIUM, SHORT }
+
+class DecimalStyle private constructor() {
+    companion object {
+        val STANDARD = DecimalStyle()
+    }
+}
+
+class DateTimeParseException(message: String?) : java.time.DateTimeException(message)
+
+class DateTimeFormatter private constructor(private val pattern: String?, private val style: FormatStyle?, val locale: Locale, private val ascii: Boolean = false) {
+    fun withLocale(locale: Locale): DateTimeFormatter = DateTimeFormatter(pattern, style, locale, ascii)
+    fun withDecimalStyle(style: DecimalStyle): DateTimeFormatter = DateTimeFormatter(pattern, this.style, locale, true)
+
+    fun format(temporal: TemporalAccessor): String {
+        val zone = ZoneId.systemDefault()
+        val f = NSDateFormatter()
+        f.locale = NSLocale(localeIdentifier = locale.toLanguageTag().replace('-', '_') + if (ascii) "@numbers=latn" else "")
+        f.timeZone = (temporal as? java.time.ZonedDateTime)?.zone?.let { ZoneId.of(it.id) }?.let { platform.Foundation.NSTimeZone.timeZoneWithName(it.id) } ?: platform.Foundation.NSTimeZone.localTimeZone
+        if (pattern != null) f.dateFormat = pattern else {
+            f.dateStyle = when (style) {
+                FormatStyle.FULL -> NSDateFormatterFullStyle
+                FormatStyle.LONG -> NSDateFormatterLongStyle
+                FormatStyle.MEDIUM -> NSDateFormatterMediumStyle
+                else -> NSDateFormatterShortStyle
+            }
+            f.timeStyle = NSDateFormatterNoStyle
+        }
+        return f.stringFromDate(NSDate.dateWithTimeIntervalSince1970(temporal.epochMillis(zone) / 1000.0))
+    }
+
+    companion object {
+        fun ofPattern(pattern: String): DateTimeFormatter = DateTimeFormatter(pattern, null, Locale.getDefault())
+        fun ofPattern(pattern: String, locale: Locale): DateTimeFormatter = DateTimeFormatter(pattern, null, locale)
+        fun ofLocalizedDate(style: FormatStyle): DateTimeFormatter = DateTimeFormatter(null, style, Locale.getDefault())
+        val ISO_LOCAL_DATE: DateTimeFormatter = DateTimeFormatter("yyyy-MM-dd", null, Locale.ROOT)
+    }
+}

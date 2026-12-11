@@ -13,6 +13,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -26,6 +27,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -57,6 +59,8 @@ import app.absentmotion.editor.deleteSelected
 import app.absentmotion.editor.rename
 import app.absentmotion.editor.renameLayer
 import app.absentmotion.editor.stepBack
+import app.absentmotion.model.addEffect
+import app.absentmotion.model.effects
 import app.absentmotion.platform.PlatformFeatures
 import app.absentmotion.ui.home.handCursor
 import app.absentmotion.ui.home.hoverFill
@@ -90,10 +94,13 @@ fun EditorTopBar(state: EditorState, onExit: () -> Unit, modifier: Modifier = Mo
         return
     }
     val inPanel = layer != null && state.panel != EditorPanel.Tools
+    val railEffects = place == BarPlace.Layer && LocalRail.current && state.panel == EditorPanel.Effects && layer != null
     val focus = LocalFocusManager.current
     var settingsOpen by remember { mutableStateOf(false) }
     var layerMenuOpen by remember { mutableStateOf(false) }
     var parentMenuOpen by remember { mutableStateOf(false) }
+    var effectsMenuOpen by remember { mutableStateOf(false) }
+    var copyingEffects by remember { mutableStateOf(false) }
     val color = when {
         layer == null -> Am.TimelineBg
         inPanel -> Am.Button
@@ -104,17 +111,51 @@ fun EditorTopBar(state: EditorState, onExit: () -> Unit, modifier: Modifier = Mo
         action()
     }
     val cell = Modifier.width(40.dp).fillMaxHeight()
+    if (copyingEffects && layer != null) {
+        val catalog by state.engine.effects.collectAsState()
+        app.absentmotion.ui.editor.panels.CopyEffectsDialog(
+            layer.effects.map { catalog.find(it["id"] ?: "")?.name ?: it["id"]?.substringAfterLast('.') ?: "" },
+            { copyingEffects = false },
+        ) { ticked ->
+            app.absentmotion.editor.EffectClipboard.copy(layer.effects, ticked)
+            copyingEffects = false
+        }
+    }
     Row(modifier.animatedBackground(color), verticalAlignment = Alignment.CenterVertically) {
         val crumbs = layer == null && state.inGroup
-        if (place == BarPlace.Project && !crumbs) Spacer(Modifier.width(8.dp))
-        else if (!crumbs) BarButton(
+        if (railEffects) {
+            Spacer(cell)
+        } else if (place == BarPlace.Project && !crumbs) Spacer(Modifier.width(8.dp))
+        else if (!crumbs) TopButton(
             if (layer == null) ChromeIcons.Exit else ChromeIcons.Back,
-            stringResource(if (layer == null) R.string.topbar_exit_to_project_list else R.string.topbar_back), cell.tutorialTarget(if (layer == null) null else "back"),
+            stringResource(if (layer == null) R.string.topbar_exit_to_project_list else R.string.topbar_back), color, cell.tutorialTarget(if (layer == null) null else "back"),
         ) {
             act { if (layer == null) onExit() else state.stepBack() }
         }
         if (inPanel) {
-            Text(stringResource(state.panel.title), Modifier.weight(1f).enterFade(), color = Am.OnDark, fontSize = 15.sp, maxLines = 1)
+            Text(
+                stringResource(state.panel.title),
+                Modifier.weight(1f).enterFade(),
+                color = Am.OnDark,
+                fontSize = 15.sp,
+                textAlign = if (railEffects) androidx.compose.ui.text.style.TextAlign.Center else androidx.compose.ui.text.style.TextAlign.Left,
+                maxLines = 1,
+            )
+            if (railEffects) {
+                Box(cell) {
+                    TopButton(ChromeIcons.More, stringResource(R.string.effects_more), color, Modifier.fillMaxSize()) { act { effectsMenuOpen = true } }
+                    Presence(effectsMenuOpen) {
+                        MenuPopup(RightEdge { it.bottom }, { effectsMenuOpen = false }) {
+                            MenuRow(stringResource(R.string.effects_copy_effects), enabled = layer.effects.isNotEmpty()) { copyingEffects = true; effectsMenuOpen = false }
+                            MenuRow(stringResource(if (app.absentmotion.editor.EffectClipboard.effects.size == 1) R.string.effects_paste_effect else R.string.effects_paste_effects), enabled = app.absentmotion.editor.EffectClipboard.effects.isNotEmpty(), divider = true) {
+                                state.editSelected { app.absentmotion.editor.EffectClipboard.effects.fold(it) { next, effect -> next.addEffect(effect) } }
+                                effectsMenuOpen = false
+                            }
+                        }
+                    }
+                }
+                TopButton(ChromeIcons.Close, stringResource(R.string.action_close), color, cell.tutorialTarget("back")) { act { state.effectIndex = -1; state.panel = EditorPanel.Tools } }
+            }
         } else if (crumbs) {
             Row(Modifier.weight(1f).padding(start = 8.dp).enterFade(), verticalAlignment = Alignment.CenterVertically) {
                 GroupCrumbs(state, 15.sp) { act(it) }
@@ -140,26 +181,42 @@ fun EditorTopBar(state: EditorState, onExit: () -> Unit, modifier: Modifier = Mo
         }
         if (layer == null) {
             ToolBadges()
-            BarButton(ChromeIcons.Gear, stringResource(R.string.topbar_project_settings), cell.enterFade().tutorialTarget("gear")) { act { settingsOpen = true } }
-            val exportPress = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
-            if (place == BarPlace.Project) Box(Modifier.width(52.dp).fillMaxHeight().enterFade().tutorialTarget("export").tutorialGuard().clickable(exportPress, null) { act { state.playing = false; state.exportOpen = true } }, contentAlignment = Alignment.Center) {
-                Box(Modifier.size(40.dp, 28.dp).pressScale(exportPress).background(Am.Accent, RoundedCornerShape(7.dp)), contentAlignment = Alignment.Center) {
-                    Icon(ChromeIcons.Share, stringResource(R.string.topbar_export_share), Modifier.size(18.dp), tint = Am.OnAccent)
+            TopButton(ChromeIcons.Gear, stringResource(R.string.topbar_project_settings), color, cell.enterFade().tutorialTarget("gear")) { act { settingsOpen = true } }
+            val exportLabel = stringResource(R.string.topbar_export_share)
+            val export = {
+                act {
+                    state.playing = false
+                    state.exportOpen = true
                 }
-                HoldName(stringResource(R.string.topbar_export_share))
             }
-            else BarButton(ChromeIcons.Share, stringResource(R.string.topbar_export_share), cell.enterFade().tutorialTarget("export")) { act { state.playing = false; state.exportOpen = true } }
+            val splitBar = place == BarPlace.Project
+            val prominent = splitBar || LocalWide.current
+            val exportTarget = Modifier.enterFade().tutorialTarget("export")
+            val wideCell = Modifier.width(52.dp).fillMaxHeight()
+            val nativeCell = (if (prominent) wideCell else cell).then(exportTarget).tutorialGuard()
+            if (NativeGlass.button?.invoke(ChromeIcons.Share.name, exportLabel, prominent, color, nativeCell, export) != true) {
+                if (splitBar) {
+                    val press = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+                    Box(wideCell.then(exportTarget).tutorialGuard().clickable(press, null, onClick = export), contentAlignment = Alignment.Center) {
+                        Box(Modifier.size(40.dp, 28.dp).pressScale(press).background(Am.Accent, RoundedCornerShape(7.dp)), contentAlignment = Alignment.Center) {
+                            Icon(ChromeIcons.Share, exportLabel, Modifier.size(18.dp), tint = Am.OnAccent)
+                        }
+                        HoldName(exportLabel)
+                    }
+                } else BarButton(ChromeIcons.Share, exportLabel, cell.then(exportTarget), onClick = export)
+            }
         } else if (!inPanel) {
             Spacer(Modifier.width(5.dp))
-            Box(cell.enterFade().buttonLabel(stringResource(R.string.structure_link_parent)).clickable { act { parentMenuOpen = true } }, contentAlignment = Alignment.Center) {
-                LayerParentIcon()
+            val parentLabel = stringResource(R.string.structure_link_parent)
+            Box(cell.enterFade(), contentAlignment = Alignment.Center) {
+                if (NativeGlass.button?.invoke("Parent", parentLabel, false, color, Modifier.fillMaxSize()) { act { parentMenuOpen = true } } != true) Box(Modifier.fillMaxSize().buttonLabel(parentLabel).clickable { act { parentMenuOpen = true } }, contentAlignment = Alignment.Center) { LayerParentIcon() }
                 HoldName(stringResource(R.string.structure_link_parent))
                 Presence(parentMenuOpen) { ParentMenu(state) { parentMenuOpen = false } }
             }
             Spacer(Modifier.width(6.dp))
-            BarButton(ChromeIcons.Trash, stringResource(R.string.topbar_delete_layer), cell.enterFade()) { act { state.deleteSelected() } }
+            TopButton(ChromeIcons.Trash, stringResource(R.string.topbar_delete_layer), color, cell.enterFade()) { act { state.deleteSelected() } }
             Spacer(Modifier.width(6.dp))
-            BarButton(ChromeIcons.More, stringResource(R.string.topbar_layer_menu), cell.enterFade()) { act { layerMenuOpen = true } }
+            TopButton(ChromeIcons.More, stringResource(R.string.topbar_layer_menu), color, cell.enterFade()) { act { layerMenuOpen = true } }
         }
         Presence(layer != null && !inPanel && layerMenuOpen) { LayerMenu(state) { layerMenuOpen = false } }
         Presence(settingsOpen) { ProjectSettingsPopup(state) { settingsOpen = false } }

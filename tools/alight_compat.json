@@ -22,12 +22,12 @@
  {
   "name": "Clouds",
   "id": "clouds3",
-  "measured": "similar"
+  "measured": "same"
  },
  {
   "name": "clouds2",
   "id": "clouds2",
-  "measured": "similar"
+  "measured": "same"
  },
  {
   "name": "Color Temperature",
@@ -72,7 +72,7 @@
  {
   "name": "flicker",
   "id": "flicker",
-  "measured": "similar"
+  "measured": "close"
  },
  {
   "name": "Fractal Ridges",
@@ -402,7 +402,7 @@
  {
   "name": "Ribbon",
   "id": "ribbon",
-  "measured": "similar"
+  "measured": "same"
  },
  {
   "name": "Soft Glow",
@@ -417,7 +417,7 @@
  {
   "name": "Spin Streaks",
   "id": "streaks-spin",
-  "measured": "similar"
+  "measured": "same"
  },
  {
   "name": "spinblur",
@@ -512,7 +512,7 @@
  {
   "name": "CMYK Halftone Dots",
   "id": "halftonedotscmyk",
-  "measured": "similar"
+  "measured": "same"
  },
  {
   "name": "Contour Gradient",
@@ -597,7 +597,7 @@
  {
   "name": "Hexagon Tile Rotate",
   "id": "hexrotate",
-  "measured": "similar"
+  "measured": "same"
  },
  {
   "name": "Hexagon Tile Shift",
@@ -657,7 +657,7 @@
  {
   "name": "Mosaic",
   "id": "mosaic",
-  "measured": "similar"
+  "measured": "same"
  },
  {
   "name": "noise",
@@ -833,12 +833,12 @@
  {
   "name": "turbulentdisplace",
   "id": "turbulentdisplace",
-  "measured": "similar"
+  "measured": "close"
  },
  {
   "name": "turbulentdisplace2",
   "id": "turbulentdisplace2",
-  "measured": "similar"
+  "measured": "close"
  },
  {
   "name": "Unsharp Mask",
@@ -853,7 +853,7 @@
  {
   "name": "Zoom Streaks",
   "id": "streaks-zoom",
-  "measured": "similar"
+  "measured": "same"
  },
  {
   "name": "Denoise",
@@ -909,7 +909,7 @@
  {
   "name": "360º Reorient Sphere",
   "id": "360-reorient-sphere",
-  "measured": "close"
+  "measured": "same"
  },
  {
   "name": "Box",
@@ -934,12 +934,12 @@
  {
   "name": "bumpmap",
   "id": "bumpmap",
-  "measured": "similar"
+  "measured": "same"
  },
  {
   "name": "Bump Map",
   "id": "bumpmap2",
-  "measured": "similar"
+  "measured": "same"
  },
  {
   "name": "cartoon",
@@ -971,7 +971,7 @@
  {
   "name": "clouds",
   "id": "clouds",
-  "measured": "similar"
+  "measured": "same"
  },
  {
   "name": "coloradj",
@@ -1054,7 +1054,7 @@
  {
   "name": "flip",
   "id": "flip",
-  "measured": "close"
+  "measured": "same"
  },
  {
   "name": "Flip Layer",
@@ -1105,7 +1105,7 @@
  {
   "name": "Grunge",
   "id": "grunge",
-  "measured": "similar"
+  "measured": "same"
  },
  {
   "name": "heart",
@@ -1125,7 +1125,7 @@
  {
   "name": "Hexagon Array",
   "id": "hexarray",
-  "measured": "close"
+  "measured": "same"
  },
  {
   "name": "Hexagon Tiling",
@@ -1190,7 +1190,7 @@
  {
   "name": "outline",
   "id": "outline",
-  "measured": "similar",
+  "measured": "close",
   "hidden": true
  },
  {
@@ -1267,7 +1267,7 @@
  {
   "name": "spherize",
   "id": "spherize",
-  "measured": "similar"
+  "measured": "same"
  },
  {
   "name": "Spherize",
@@ -1341,12 +1341,12 @@
  {
   "name": "vrcombined",
   "id": "vrcombined",
-  "measured": "unmeasured"
+  "measured": "same"
  },
  {
   "name": "360º Viewer",
   "id": "vrplayer",
-  "measured": "unmeasured"
+  "measured": "same"
  },
  {
   "name": "Warp Blur",
@@ -1412,5 +1412,54 @@
   "name": "Stroke Color",
   "id": "drawing.strokecolor",
   "measured": "same"
+ },
+ {
+  "name": "Deep Glow 2 (mod pack)",
+  "id": "deepglow2",
+  "measured": "unmeasured",
+  "hidden": true,
+  "mod": true
+ },
+ {
+  "name": "Drop Shadow (mod pack)",
+  "id": "dropshadow",
+  "measured": "unmeasured",
+  "hidden": true,
+  "mod": true
+ },
+ {
+  "name": "Smooth Bevel (mod pack)",
+  "id": "internal.smoothbevelnew",
+  "measured": "unmeasured",
+  "hidden": true,
+  "mod": true
+ },
+ {
+  "name": "Gaussian Blur (mod pack)",
+  "id": "lensblurobs",
+  "measured": "unmeasured",
+  "hidden": true,
+  "mod": true
+ },
+ {
+  "name": "Noise Fade (mod pack)",
+  "id": "noisefade",
+  "measured": "unmeasured",
+  "hidden": true,
+  "mod": true
+ },
+ {
+  "name": "VHS (mod pack)",
+  "id": "vhsdistort",
+  "measured": "unmeasured",
+  "hidden": true,
+  "mod": true
+ },
+ {
+  "name": "Raster Transform (mod pack)",
+  "id": "transform2",
+  "measured": "unmeasured",
+  "hidden": true,
+  "mod": true
  }
 ]

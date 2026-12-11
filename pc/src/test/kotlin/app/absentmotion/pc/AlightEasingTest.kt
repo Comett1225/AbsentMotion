@@ -67,4 +67,15 @@ class AlightEasingTest {
         assertEquals(1f, ease("bounce 0.098 1.0", 0.9705f), 1e-6f)
         assertEquals(1f, ease("bounce 0.333333 1.0", 1f), 1e-6f)
     }
+
+    @Test fun cyclicPauseAndAlternatingSawtoothEvaluateCleanly() {
+        val pause = "cyclic 0.25 1.0 1.0 0.0 0.0 0.2"
+        assertEquals(0.5f, ease(pause, 0.10f), 1e-4f)
+        assertEquals(0.0f, ease(pause, 0.22f), 1e-4f)
+        val alt = "cyclic 0.25 1.0 1.0 0.0 0.0 0.2 1.0"
+        assertEquals(0.25f, ease(alt, 0.10f), 1e-4f)
+        assertEquals(0.5f, ease(alt, 0.22f), 1e-4f)
+        assertEquals(0.75f, ease(alt, 0.35f), 1e-4f)
+        assertEquals(0.5f, ease(alt, 0.47f), 1e-4f)
+    }
 }

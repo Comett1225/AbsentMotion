@@ -25,6 +25,9 @@ Java_app_absentmotion_pc_engine_DesktopNative_detectFaces(JNIEnv *env, jobject, 
     bool ok = false;
     @autoreleasepool {
         VNDetectFaceRectanglesRequest *request = [[VNDetectFaceRectanglesRequest alloc] init];
+#if TARGET_OS_SIMULATOR
+        request.usesCPUOnly = YES;
+#endif
         VNImageRequestHandler *handler = [[VNImageRequestHandler alloc] initWithCGImage:image options:@{}];
         NSError *error = nil;
         if ([handler performRequests:@[request] error:&error]) {

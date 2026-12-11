@@ -86,12 +86,12 @@ class TurningTest {
     @Test fun turningAnEffectWritesItsRotationsAndLeavesTheTiltAlone() {
         val cube = shapeLayer().addEffect(effect("cube"))
         val turn = turnFor(cube, catalog, ROTATE_TAB)!!
-        assertArrayEquals(floatArrayOf(-20f, -35f, 0f), turn.values(cube), 1e-4f)
+        assertArrayEquals(floatArrayOf(0f, 0f, 0f), turn.values(cube), 1e-4f)
         val turned = turn.turned(cube, Offset(20f, 0f), 0f)
-        assertArrayEquals(floatArrayOf(-20f, -35f + 20f * TURN_PER_DP, 0f), turn.values(turned), 1e-4f)
+        assertArrayEquals(floatArrayOf(0f, 20f * TURN_PER_DP, 0f), turn.values(turned), 1e-4f)
         assertArrayEquals(floatArrayOf(0f, 0f), turned.tilt, 0f)
         assertEquals(0f, turned.rotation, 0f)
-        assertArrayEquals(floatArrayOf(-20f, -35f, 0f), turn.values(turn.reset(turned)), 1e-4f)
+        assertArrayEquals(floatArrayOf(0f, 0f, 0f), turn.values(turn.reset(turned)), 1e-4f)
     }
 
     @Test fun turningAModelWritesTiltAndRotation() {

@@ -495,7 +495,11 @@ bool SeeLayers(const std::vector<Layer>& layers, int width, int height, bool top
     }
     std::vector<size_t> order(starts.size());
     std::iota(order.begin(), order.end(), 0);
-    const auto farther = [&](size_t a, size_t b) { return depth[starts[a]] > depth[starts[b]]; };
+    const auto farther = [&](size_t a, size_t b) {
+        const float da = depth[starts[a]], db = depth[starts[b]];
+        if (std::isnan(da) || std::isnan(db)) return !std::isnan(da) && std::isnan(db);
+        return da > db;
+    };
     const auto mark = [&](size_t k, int run) {
         const size_t end = k + 1 < starts.size() ? starts[k + 1] : copies.size();
         for (size_t i = starts[k]; i < end; i++) copies[i].sight.run = run;

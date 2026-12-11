@@ -1,6 +1,11 @@
 package app.absentmotion.ui.theme
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import app.absentmotion.globalState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
@@ -10,6 +15,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.rememberTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.IndicationNodeFactory
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.indication
@@ -17,9 +23,15 @@ import androidx.compose.foundation.interaction.HoverInteraction
 import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.CompositionLocalProvider
@@ -34,6 +46,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
@@ -102,6 +115,73 @@ fun Modifier.enterFade(rise: Dp = 0.dp, delayMs: Int = 0, skip: Boolean = false)
 fun Modifier.enterOnce(seen: MutableSet<Any>, id: Any, index: Int = 0): Modifier {
     val first = remember { seen.add(id) }
     return if (first) enterFade(10.dp, minOf(index, 6) * 30) else this
+}
+
+object Scrims {
+    var closes by globalState { androidx.compose.runtime.mutableStateOf(true) }
+}
+
+@Composable
+fun Modifier.scrimClose(onClose: (() -> Unit)?): Modifier {
+    val close by androidx.compose.runtime.rememberUpdatedState(onClose)
+    return pointerInput(Unit) { detectTapGestures(onLongPress = {}) { if (Scrims.closes) close?.invoke() } }
+}
+
+const val WindowFadeMs = 140
+
+private const val StillOpenMs = 250L
+
+class WindowFade internal constructor(private val scope: kotlinx.coroutines.CoroutineScope, private val onClose: () -> Unit) {
+    internal val alpha = Animatable(0f)
+    private var closing = false
+
+    fun close() {
+        if (closing) return
+        closing = true
+        scope.launch {
+            alpha.animateTo(0f, tween(Motion.ExitMs, easing = Motion.EaseIn))
+            onClose()
+            kotlinx.coroutines.delay(StillOpenMs)
+            closing = false
+            alpha.animateTo(1f, tween(WindowFadeMs, easing = Motion.EaseOut))
+        }
+    }
+}
+
+@Composable
+fun rememberWindowFade(onClose: () -> Unit): WindowFade {
+    val scope = rememberCoroutineScope()
+    val latest by androidx.compose.runtime.rememberUpdatedState(onClose)
+    val fade = remember { WindowFade(scope) { latest() } }
+    LaunchedEffect(fade) { fade.alpha.animateTo(1f, tween(WindowFadeMs, easing = Motion.EaseOut)) }
+    return fade
+}
+
+fun Modifier.windowFade(fade: WindowFade): Modifier = graphicsLayer { alpha = fade.alpha.value }
+
+@Composable
+fun Modifier.windowFadeIn(): Modifier {
+    val p = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { p.animateTo(1f, tween(WindowFadeMs, easing = Motion.EaseOut)) }
+    return graphicsLayer { alpha = p.value }
+}
+
+@Composable
+fun Reveal(
+    visible: Boolean,
+    modifier: Modifier = Modifier,
+    top: Dp = 0.dp,
+    bottom: Dp = 0.dp,
+    spacing: Dp = 0.dp,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    AnimatedVisibility(
+        visible, modifier,
+        enter = expandVertically(Motion.enter(), Alignment.Top) + fadeIn(Motion.enter()),
+        exit = shrinkVertically(Motion.exit(), Alignment.Top) + fadeOut(Motion.exit()),
+    ) {
+        Column(Modifier.fillMaxWidth().padding(PaddingValues(top = top, bottom = bottom)), Arrangement.spacedBy(spacing), content = content)
+    }
 }
 
 @Stable

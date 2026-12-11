@@ -234,12 +234,20 @@ object CrashLogs {
         publish()
         val chained = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, error ->
-            runCatching {
+            folder?.let { dir ->
                 val now = System.currentTimeMillis()
-                val what = failedDuring?.takeIf { (failed, _) -> generateSequence(error) { it.cause }.any { it === failed } }?.second ?: doing
-                val trace = runCatching { error.stackTraceToString() }.getOrDefault(error.toString())
-                val facts = runCatching { snapshot() }.getOrElse { last }
-                folder?.let { writeCrash(it, now, crashReason(error, what), "$about\nKind: Java exception on thread ${thread.name}\nDoing: $what", "${errorLines(trace)}\n\n$facts\n\n${trace.take(MaxDetail)}") }
+                val oom = generateSequence(error) { it.cause }.any { it is OutOfMemoryError }
+                val what = runCatching { failedDuring?.takeIf { (failed, _) -> generateSequence(error) { it.cause }.any { it === failed } }?.second ?: doing }.getOrDefault(doing)
+                val reason = runCatching { crashReason(error, what) }.getOrDefault(if (oom) CrashReason.Memory else CrashReason.Error)
+                val header = "$about\nKind: Java exception on thread ${thread.name}\nDoing: $what"
+                val wrote = runCatching {
+                    val trace = runCatching { error.stackTraceToString() }.getOrElse { "${error.javaClass.name}: ${error.message.orEmpty()}" }
+                    val facts = if (oom) last else runCatching { snapshot() }.getOrElse { last }
+                    writeCrash(dir, now, reason, header, "${errorLines(trace)}\n\n$facts\n\n${trace.take(MaxDetail)}")
+                }.isSuccess
+                if (!wrote) runCatching {
+                    writeCrash(dir, now, reason, header, "${error.javaClass.name}: ${error.message.orEmpty()}\n\n$last")
+                }
             }
             chained?.uncaughtException(thread, error)
         }

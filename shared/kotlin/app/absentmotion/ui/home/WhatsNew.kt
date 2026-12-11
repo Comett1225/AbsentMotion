@@ -21,6 +21,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.overscroll
+import androidx.compose.foundation.withoutVisualEffect
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -216,8 +218,9 @@ fun WhatsNewCard(notes: WhatsNew, button: String, links: (String) -> String?, on
                 Text(notes.title, Modifier.semantics { heading() }, color = Am.Navy, fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold)
                 notes.intro.forEach { Text(rich(it, style), Modifier.padding(top = 8.dp), color = Am.HomeMid, fontSize = 15.sp, lineHeight = 21.sp) }
             }
-            Box(Modifier.weight(if (wide) 0.62f else 1f)) {
-                LazyColumn(state = list, contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 22.dp, bottom = 8.dp)) {
+            val overscroll = androidx.compose.foundation.rememberOverscrollEffect()
+            Box(Modifier.weight(if (wide) 0.62f else 1f).clipToBounds().overscroll(overscroll)) {
+                LazyColumn(state = list, contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 22.dp, bottom = 8.dp), overscrollEffect = overscroll?.withoutVisualEffect()) {
                     lines.forEachIndexed { index, line ->
                         val section = notes.sections.getOrNull(line.section)
                         when {
@@ -325,30 +328,72 @@ private fun Chevron(modifier: Modifier) {
 }
 
 object WhatsNewNotes {
-    private val Version = Regex("""^\d+\.\d+\.\d+""")
+    private data class VersionKey(val major: Int, val minor: Int, val patch: Int) : Comparable<VersionKey> {
+        override fun compareTo(other: VersionKey): Int =
+            compareValuesBy(this, other, VersionKey::major, VersionKey::minor, VersionKey::patch)
 
-    fun key(versionName: String): String? = Version.find(versionName.trim())?.value
+        override fun toString(): String = "$major.$minor.$patch"
+    }
 
-    fun pending(context: Context, settings: AppSettings): WhatsNew? {
+    private val Version = Regex("""^[vV]?(\d+)\.(\d+)\.(\d+)""")
+
+    private fun parseVersion(versionName: String): VersionKey? {
+        val match = Version.find(versionName.trim()) ?: return null
+        val major = match.groupValues[1].toIntOrNull() ?: return null
+        val minor = match.groupValues[2].toIntOrNull() ?: return null
+        val patch = match.groupValues[3].toIntOrNull() ?: return null
+        return VersionKey(major, minor, patch)
+    }
+
+    fun key(versionName: String): String? = parseVersion(versionName)?.toString()
+
+    fun pending(context: Context, settings: AppSettings): WhatsNew? =
+        pending(
+            versionName = versionName(context),
+            seen = settings.whatsNewSeen,
+            onboarding = settings.onboarding,
+            available = available(context),
+            exists = { exists(context, it) },
+            read = { read(context, it) },
+        )
+
+    internal fun pending(
+        versionName: String,
+        seen: String?,
+        onboarding: Int,
+        available: Collection<String>,
+        exists: (String) -> Boolean = { it in available },
+        read: (String) -> WhatsNew?,
+    ): WhatsNew? {
+        if (onboarding < ONBOARDING_DONE) return null
+        val key = key(versionName) ?: return null
+        if (seen != null && (seen == key || key(seen) == key)) return null
+        if (available.isNotEmpty()) return candidates(key, available).firstNotNullOfOrNull { read(it) }
+        val name = notesFor(key, seen, exists) ?: return null
+        return read(name)
+    }
+
+    fun currentName(context: Context): String? {
         val key = key(versionName(context)) ?: return null
-        if (settings.whatsNewSeen == key) return null
-        if (settings.onboarding < ONBOARDING_DONE) {
-            settings.whatsNewSeen = key
-            return null
-        }
-        val name = notesFor(key, settings.whatsNewSeen) { exists(context, it) }
-        if (name == null) {
-            settings.whatsNewSeen = key
-            return null
-        }
+        val list = available(context)
+        return if (list.isNotEmpty()) notesFor(key, list) else notesFor(key, null) { exists(context, it) }
+    }
+
+    fun current(context: Context): WhatsNew? {
+        val key = key(versionName(context)) ?: return null
+        val list = available(context)
+        if (list.isNotEmpty()) return candidates(key, list).firstNotNullOfOrNull { read(context, it) }
+        val name = notesFor(key, null) { exists(context, it) } ?: return null
         return read(context, name)
     }
 
-    fun currentName(context: Context): String? = key(versionName(context))?.let { key -> notesFor(key, null) { exists(context, it) } }
+    fun unseen(context: Context, settings: AppSettings): Boolean =
+        key(versionName(context)).let { it != null && it != settings.whatsNewSeen && key(settings.whatsNewSeen.orEmpty()) != it }
 
-    fun current(context: Context): WhatsNew? = currentName(context)?.let { read(context, it) }
-
-    fun unseen(context: Context, settings: AppSettings): Boolean = key(versionName(context)).let { it != null && it != settings.whatsNewSeen }
+    private fun available(context: Context): List<String> =
+        runCatching { context.assets.list("whats-new") }.getOrNull().orEmpty()
+            .filter { it.endsWith(".md") }
+            .map { it.removeSuffix(".md") }
 
     private fun exists(context: Context, name: String) = runCatching { context.assets.open("whats-new/$name.md").close() }.isSuccess
 
@@ -357,23 +402,51 @@ object WhatsNewNotes {
         return WhatsNew.parse(text).takeIf { it.sections.isNotEmpty() }
     }
 
+    private fun candidates(key: String, available: Iterable<String>): List<String> {
+        val target = parseVersion(key) ?: return emptyList()
+        return available
+            .mapNotNull { name -> parseVersion(name)?.takeIf { it <= target }?.let { it to name } }
+            .sortedWith(compareByDescending<Pair<VersionKey, String>> { it.first }.thenByDescending { it.second == key })
+            .map { it.second }
+    }
+
+    fun notesFor(key: String, available: Iterable<String>): String? = candidates(key, available).firstOrNull()
+
     fun notesFor(key: String, seen: String?, exists: (String) -> Boolean): String? {
         if (exists(key)) return key
-        val release = key.substringBeforeLast('.') + ".0"
-        return release.takeIf { it != key && seen?.substringBeforeLast('.') != release.substringBeforeLast('.') && exists(it) }
+        val target = parseVersion(key) ?: return null
+        for (patch in target.patch - 1 downTo 0) {
+            val candidate = "${target.major}.${target.minor}.$patch"
+            if (exists(candidate)) return candidate
+        }
+        for (major in target.major downTo maxOf(0, target.major - 1)) {
+            val maxMinor = if (major == target.major) target.minor - 1 else MAX_FALLBACK_PROBE
+            for (minor in maxMinor downTo 0) {
+                for (patch in MAX_FALLBACK_PROBE downTo 0) {
+                    val candidate = "$major.$minor.$patch"
+                    if (exists(candidate)) return candidate
+                }
+            }
+        }
+        return null
     }
 
     fun seen(context: Context, settings: AppSettings) {
         key(versionName(context))?.let { settings.whatsNewSeen = it }
     }
+
+    private const val MAX_FALLBACK_PROBE = 20
 }
 
 @Composable
 fun CurrentWhatsNew(settings: AppSettings, onClose: () -> Unit) {
     val context = LocalContext.current
     val notes = remember { WhatsNewNotes.current(context) }
-    LaunchedEffect(notes) { if (notes == null) onClose() else WhatsNewNotes.seen(context, settings) }
-    if (notes != null) WhatsNewDialog(notes, onClose)
+    LaunchedEffect(notes) { if (notes == null) onClose() }
+    if (notes != null) WhatsNewDialog(notes) {
+        WhatsNewNotes.seen(context, settings)
+        onClose()
+    }
 }
 
 @Composable
@@ -401,10 +474,12 @@ fun WhatsNewDialog(notes: WhatsNew, onClose: () -> Unit) {
     val links = rememberReportLinks()
     val wide = adaptiveWindowIsWide()
     Dialog(onClose, DialogProperties(usePlatformDefaultWidth = false)) {
-        if (wide) AdaptiveWindow(1000.dp, 720.dp) {
-            WhatsNewCard(notes, stringResource(R.string.action_continue), links::named, onClose)
-        } else Box(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 24.dp), Alignment.Center) {
-            WhatsNewCard(notes, stringResource(R.string.action_continue), links::named, onClose)
+        app.absentmotion.ui.editor.panels.NativeOverlayLayer {
+            if (wide) AdaptiveWindow(1000.dp, 720.dp, onDismiss = onClose) {
+                WhatsNewCard(notes, stringResource(R.string.action_continue), links::named, onClose)
+            } else Box(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 24.dp), Alignment.Center) {
+                WhatsNewCard(notes, stringResource(R.string.action_continue), links::named, onClose)
+            }
         }
     }
 }

@@ -5,8 +5,6 @@ import app.absentmotion.ui.adaptive.deskLayout
 import app.absentmotion.platform.Toast
 import app.absentmotion.editor.selectAll
 import app.absentmotion.editor.removeAllBookmarks
-import app.absentmotion.editor.beatLinks
-import app.absentmotion.editor.unlinkAllBeatLinks
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -58,7 +56,6 @@ import app.absentmotion.model.remapped
 import app.absentmotion.model.outlineShape
 import app.absentmotion.audio.soundUri
 import app.absentmotion.editor.canClip
-import app.absentmotion.editor.markBeatsNote
 import app.absentmotion.editor.toggleClippingMask
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -154,8 +151,11 @@ private val FieldShape = RoundedCornerShape(10.dp)
 
 internal class RightEdge(private val top: (IntRect) -> Int) : PopupPositionProvider {
     override fun calculatePosition(anchorBounds: IntRect, windowSize: IntSize, layoutDirection: LayoutDirection, popupContentSize: IntSize) =
-        IntOffset(anchorBounds.right - popupContentSize.width, top(anchorBounds))
+        IntOffset(endX(anchorBounds, windowSize, layoutDirection, popupContentSize), top(anchorBounds))
 }
+
+private fun endX(anchor: IntRect, window: IntSize, direction: LayoutDirection, popup: IntSize): Int =
+    (if (direction == LayoutDirection.Rtl) anchor.left else anchor.right - popup.width).coerceIn(0, maxOf(0, window.width - popup.width))
 
 @Composable
 internal fun MenuPopup(
@@ -167,7 +167,9 @@ internal fun MenuPopup(
 ) {
     val width = if (deskLayout) 240.dp else 250.dp
     Popup(position, onDismiss, PopupProperties(focusable = true)) {
-        Column(Modifier.deskCursor().presence(scaleFrom = 0.92f, origin = origin).then(if (fit) Modifier.widthIn(min = width).width(IntrinsicSize.Max) else Modifier.width(width)).clip(MenuShape).background(MenuBg).then(if (deskLayout) Modifier.border(1.dp, ListLine, MenuShape) else Modifier), content = content)
+        app.absentmotion.ui.editor.panels.NativeOverlayLayer {
+            Column(Modifier.deskCursor().presence(scaleFrom = 0.92f, origin = origin).then(if (fit) Modifier.widthIn(min = width).width(IntrinsicSize.Max) else Modifier.width(width)).clip(MenuShape).background(MenuBg).then(if (deskLayout) Modifier.border(1.dp, ListLine, MenuShape) else Modifier), content = content)
+        }
     }
 }
 
@@ -200,11 +202,9 @@ internal fun MenuRow(
 }
 
 @Composable
-internal fun LayerMenu(state: EditorState, onDismiss: () -> Unit) {
+internal fun LayerMenu(state: EditorState, position: PopupPositionProvider = RightEdge { it.bottom }, onDismiss: () -> Unit) {
     val scope = LocalEditorScope.current
-    val position = remember { RightEdge { it.bottom } }
     var mediaInfo by remember { mutableStateOf(false) }
-    var marking by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val media = state.selectedLayer?.mediaFill
     val video = media?.takeIf { it.video }
@@ -261,16 +261,14 @@ internal fun LayerMenu(state: EditorState, onDismiss: () -> Unit) {
         }
         val beatLayer = state.selectedLayer
         if (beatLayer?.soundUri != null && !MultiSelect.active) {
-            val links = beatLayer.beatLinks
-            if (links.isEmpty()) MenuRow(stringResource(R.string.menu_mark_beats), enabled = !marking, busy = marking) {
-                marking = true
-                scope.launch {
-                    val note = state.markBeatsNote(context)
-                    Toast.makeText(context, note, Toast.LENGTH_SHORT).show()
-                    onDismiss()
-                }
-            } else MenuRow(stringResource(R.string.menu_unmark_beats)) {
-                state.unlinkAllBeatLinks(beatLayer.id)
+            MenuRow(stringResource(R.string.menu_mark_beats)) {
+                state.playing = false
+                state.beatMarkersOpen = true
+                onDismiss()
+            }
+            MenuRow(stringResource(R.string.beat_link)) {
+                state.playing = false
+                state.beatLinkOpen = true
                 onDismiss()
             }
         }
@@ -285,7 +283,7 @@ internal fun LayerMenu(state: EditorState, onDismiss: () -> Unit) {
 
 internal object DropOrRise : PopupPositionProvider {
     override fun calculatePosition(anchorBounds: IntRect, windowSize: IntSize, layoutDirection: LayoutDirection, popupContentSize: IntSize) = IntOffset(
-        (anchorBounds.right - popupContentSize.width).coerceAtLeast(0),
+        endX(anchorBounds, windowSize, layoutDirection, popupContentSize),
         if (anchorBounds.bottom + popupContentSize.height <= windowSize.height) anchorBounds.bottom else (anchorBounds.top - popupContentSize.height).coerceAtLeast(0),
     )
 }
@@ -294,14 +292,18 @@ internal class DropOrRiseSide(private val rose: androidx.compose.runtime.Mutable
     override fun calculatePosition(anchorBounds: IntRect, windowSize: IntSize, layoutDirection: LayoutDirection, popupContentSize: IntSize): IntOffset {
         val drop = anchorBounds.bottom + popupContentSize.height <= windowSize.height
         if (rose.value == drop) rose.value = !drop
-        return IntOffset((anchorBounds.right - popupContentSize.width).coerceAtLeast(0),
+        return IntOffset(endX(anchorBounds, windowSize, layoutDirection, popupContentSize),
             if (drop) anchorBounds.bottom else (anchorBounds.top - popupContentSize.height).coerceAtLeast(0))
     }
 }
 
 internal object AboveLeft : PopupPositionProvider {
     override fun calculatePosition(anchorBounds: IntRect, windowSize: IntSize, layoutDirection: LayoutDirection, popupContentSize: IntSize) =
-        IntOffset(aboveLeftX(anchorBounds.left, windowSize.width, popupContentSize.width, deskLayout), anchorBounds.top - popupContentSize.height)
+        IntOffset(
+            if (layoutDirection == LayoutDirection.Rtl) windowSize.width - popupContentSize.width - aboveLeftX(windowSize.width - anchorBounds.right, windowSize.width, popupContentSize.width, deskLayout)
+            else aboveLeftX(anchorBounds.left, windowSize.width, popupContentSize.width, deskLayout),
+            (anchorBounds.top - popupContentSize.height).coerceAtLeast(0),
+        )
 }
 
 internal fun aboveLeftX(anchorLeft: Int, windowWidth: Int, popupWidth: Int, desktop: Boolean): Int =

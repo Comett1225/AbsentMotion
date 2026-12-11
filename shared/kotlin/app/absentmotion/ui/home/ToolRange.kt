@@ -41,6 +41,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -105,6 +107,16 @@ internal fun RangePicker(
         place(which, moved)
     }
 
+    val view = androidx.compose.ui.platform.LocalView.current
+    var stripBox by remember { mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
+    androidx.compose.runtime.DisposableEffect(view, stripBox) {
+        val box = stripBox
+        if (android.os.Build.VERSION.SDK_INT >= 29 && box != null) {
+            view.systemGestureExclusionRects = listOf(android.graphics.Rect(box.left.toInt(), box.top.toInt(), box.right.toInt(), box.bottom.toInt()))
+        }
+        onDispose { if (android.os.Build.VERSION.SDK_INT >= 29) view.systemGestureExclusionRects = emptyList() }
+    }
+
     Column(Modifier.fillMaxWidth()) {
         Box(Modifier.fillMaxWidth().height(220.dp).clip(RoundedCornerShape(12.dp)).background(Am.Scrim), contentAlignment = Alignment.Center) {
             still?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) }
@@ -115,7 +127,7 @@ internal fun RangePicker(
         }
         Spacer(Modifier.height(12.dp))
         Box(
-            Modifier.fillMaxWidth().height(60.dp).testTag("tool-strip").clip(RoundedCornerShape(10.dp)).background(Am.Card).alpha(if (enabled) 1f else 0.5f).pointerInput(durationUs, enabled) {
+            Modifier.fillMaxWidth().height(60.dp).testTag("tool-strip").onGloballyPositioned { stripBox = it.boundsInRoot() }.clip(RoundedCornerShape(10.dp)).background(Am.Card).alpha(if (enabled) 1f else 0.5f).pointerInput(durationUs, enabled) {
                 if (!enabled) return@pointerInput
                 awaitEachGesture {
                     val down = awaitFirstDown()

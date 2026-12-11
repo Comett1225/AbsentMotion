@@ -1,6 +1,7 @@
 package app.absentmotion
 
 import android.content.Context
+import app.absentmotion.ui.AppDialog
 import android.net.Uri
 import android.provider.OpenableColumns
 import androidx.compose.foundation.Image
@@ -13,7 +14,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -109,7 +109,7 @@ internal fun SharedMediaDialog(media: List<SharedMedia>, store: ProjectStore, ch
         SharedMediaKind.Sound -> R.plurals.share_sounds
         null -> R.plurals.share_files
     }
-    AlertDialog(
+    AppDialog(
         onDismissRequest = onCancel,
         title = { Text(stringResource(R.string.share_add_to_project), color = Am.Navy) },
         text = {

@@ -111,7 +111,10 @@ fun main(args: Array<String>) {
             onPreviewKeyEvent = { it.type == KeyEventType.KeyDown && it.key == Key.Escape && DeskTyping.active == 0 && DeskBack.back() || DeskKeys.handle(desk, it) },
             onKeyEvent = { it.type == KeyEventType.KeyDown && it.key == Key.Escape && DeskTyping.active > 0 && DeskBack.back() || app.absentmotion.desk.DeskGlobalKeys.handle(desk, it) }) {
             DeskFiles.window = window
-            remember(window) { window.minimumSize = java.awt.Dimension(820, 560) }
+            LaunchedEffect(window, app.absentmotion.desk.DeskScale.percent) {
+                val factor = app.absentmotion.desk.DeskScale.percent / 100f
+                window.minimumSize = java.awt.Dimension((820 * factor).roundToInt(), (560 * factor).roundToInt())
+            }
             remember(window) { DeskWindow.attach(window) }
             LaunchedEffect(window) { app.absentmotion.desk.copyDrops(window) }
             if (DeskOs.mac) DeskMenus(desk)

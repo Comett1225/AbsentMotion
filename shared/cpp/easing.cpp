@@ -74,13 +74,32 @@ double Elastic(double a, double c, double d, double u) {
     return fade * ring(u) + (1 - fade) * ring(a) * (1 - std::cos(kPi * x)) / 2;
 }
 
-double Cyclic(double a, double b, double c, double d, double u) {
+double Cyclic(double a, double b, double c, double d, double pause, double alt, double u) {
     if (!(a > 0)) return u;
-    double phase = u / a;
-    phase -= std::floor(phase);
-    const double s = phase < c ? phase / c : (1 - phase) / (1 - c);
-    const double wave = (1 - b) * (1 - std::cos(kPi * s)) / 2 + b * s;
-    return d * u + (1 - d * u) * wave;
+    const double scaled = u / a;
+    const long long cycle = (long long)std::floor(scaled);
+    const double phase = scaled - (double)cycle;
+    const double hold = std::fmin(std::fmax(pause, 0.0), 0.9);
+    const double active = 1.0 - hold;
+    double wave;
+    if (alt >= 0.5) {
+        if (phase >= active) {
+            wave = 0.5;
+        } else {
+            const double lp = active > 1e-6 ? phase / active : 0.0;
+            const double eased = (1.0 - b) * (1.0 - std::cos(kPi * lp)) / 2.0 + b * lp;
+            wave = (cycle & 1LL) == 0 ? 0.5 * (1.0 - eased) : 0.5 * (1.0 + eased);
+        }
+    } else {
+        if (phase >= active) {
+            wave = 0.0;
+        } else {
+            const double lp = active > 1e-6 ? phase / active : 0.0;
+            const double s = c >= 1.0 - 1e-6 ? lp : (lp < c ? lp / c : (1.0 - lp) / (1.0 - c));
+            wave = (1.0 - b) * (1.0 - std::cos(kPi * s)) / 2.0 + b * s;
+        }
+    }
+    return d * u + (1.0 - d * u) * wave;
 }
 
 double Random(const Easing& e, double u) {
@@ -126,7 +145,7 @@ double Curve(const Easing& e, double u) {
         case Easing::kCubicBezier: return CubicBezier(p[0], p[1], p[2], p[3], u);
         case Easing::kBounce: return Bounce(p[0], p[1], u);
         case Easing::kElastic: return Elastic(p[0], p[2], p[3], u);
-        case Easing::kCyclic: return Cyclic(p[0], p[1], p[2], p[3], u);
+        case Easing::kCyclic: return Cyclic(p[0], p[1], p[2], p[3], e.count > 5 ? p[5] : 0.0, e.count > 6 ? p[6] : 0.0, u);
         case Easing::kRandom: return Random(e, u);
         case Easing::kStep: return Step(p[0], p[1], u);
         case Easing::kElasticStep: return ElasticStep(p[0], p[1], u);

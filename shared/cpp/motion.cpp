@@ -21,7 +21,7 @@ constexpr double kTau = 6.283185307179586;
 const char* const kMotionIds[] = {"absent.autoshake", "absent.randomdisplace", "absent.randomjitter", "absent.oscillate",
                                   "absent.swing", "absent.spin", "absent.pulsesize", "absent.pulseopacity",
                                   "absent.echo", "absent.videofeedback", "absent.timequant", "absent.shutterblur", "absent.motionblur", "absent.movealongpath",
-                                  "absent.scaleassist", "absent.parenthelper", "absent.facetrack", "absent.stabilizer"};
+                                  "absent.scaleassist", "absent.parenthelper", "absent.facetrack", "absent.objecttrack", "absent.stabilizer"};
 
 thread_local bool gFastShutter = false;
 thread_local bool gShutterAnyTime = false;
@@ -85,7 +85,7 @@ double Sum120(const LayerEffect& e, const char* name, const Layer& l, double sec
     long from = first, to = last + 1;
     double sum = 0;
     const float head = f->keys.empty() ? 0 : f->keys.front().t, tail = f->keys.empty() ? 0 : std::max(head, f->keys.back().t);
-    if (f->links.empty() && !f->hasLead && !f->keys.empty() && std::isfinite(head) && std::isfinite(tail) && first <= last) {
+    if (f->links.empty() && !f->hasLead && f->loopMode == 0 && !f->keys.empty() && std::isfinite(head) && std::isfinite(tail) && first <= last) {
         const auto split = [&](long lo, long hi, auto past) {
             while (lo < hi) {
                 const long mid = lo + (hi - lo) / 2;
@@ -404,6 +404,7 @@ void OnPath(const LayerEffect& e, float t, const RepeatSpace& space, std::vector
     std::vector<std::pair<float, float>> placed;
     for (int i = 0; i < n; i++) {
         float f = start + phase + spacing * i;
+        if (!std::isfinite(f)) continue;
         if (closed) f -= std::floor(f);
         else if (f < -1e-4f || f > 1 + 1e-4f) continue;
         placed.push_back({std::clamp(f, 0.0f, 1.0f) * total, n > 1 ? (float)i / (n - 1) : 0});
@@ -607,7 +608,7 @@ void ApplyMotion(const Layer& l, double timeMs, Placement* p, size_t from) {
             const float lo = Param(e, "shrink", t, 0.9f), hi = Param(e, "grow", t, 1.1f);
             const float k = (float)std::max(0.0, (lo + hi) / 2 + (hi - lo) / 2 * w);
             p->scale = {p->scale.fX * k, p->scale.fY * k};
-        } else if (id == "facetrack") {
+        } else if (id == "facetrack" || id == "objecttrack") {
             FaceTrack(l, e, t, p);
         } else if (id == "scaleassist") {
             const float s = Param(e, "scale", t, 1), damp = Param(e, "damp", t, 1);

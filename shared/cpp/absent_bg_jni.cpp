@@ -18,6 +18,7 @@ Java_app_absentmotion_ai_BackgroundRemoval_nativeLoad(JNIEnv* env, jobject, jstr
 #ifdef AM_DESKTOP
     std::string file = DesktopString(env, path);
 #else
+    if (!path) return 0;
     const char* chars = env->GetStringUTFChars(path, nullptr);
     if (!chars) return 0;
     std::string file(chars);

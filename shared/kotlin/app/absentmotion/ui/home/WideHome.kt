@@ -14,6 +14,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import app.absentmotion.ui.editor.scrollShade
 import app.absentmotion.ui.theme.Am
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -51,7 +52,7 @@ internal fun AccentPill(
 internal fun DialogPill(text: String, modifier: Modifier = Modifier, primary: Boolean = true, enabled: Boolean = true, editor: Boolean = false, onClick: () -> Unit) {
     val ink = when { primary -> Am.OnAccent; editor -> Am.OnDark; else -> Am.Navy }
     AccentPill(
-        text, modifier, enabled, primary, fill = when { primary -> Am.Accent; editor -> Am.FieldHi; else -> Am.HomeLine },
+        text, if (app.absentmotion.ui.LocalDialogButtonFill.current) Modifier.fillMaxWidth().then(modifier) else modifier, enabled, primary, fill = when { primary -> Am.Accent; editor -> Am.FieldHi; else -> Am.HomeLine },
         ink = if (enabled) ink else ink.copy(alpha = 0.5f), onClick = onClick,
     )
 }
@@ -59,7 +60,7 @@ internal fun DialogPill(text: String, modifier: Modifier = Modifier, primary: Bo
 @Composable
 internal fun ProjectGrid(rows: List<ListRow>, state: androidx.compose.foundation.lazy.grid.LazyGridState, card: @Composable (ProjectInfo, Int, Modifier) -> Unit) {
     LazyVerticalGrid(
-        if (app.absentmotion.ui.editor.LocalTablet.current && !app.absentmotion.ui.adaptive.deskLayout) GridCells.Adaptive(520.dp) else GridCells.Adaptive(340.dp), Modifier.fillMaxSize(), state,
+        if (app.absentmotion.ui.editor.LocalTablet.current && !app.absentmotion.ui.adaptive.deskLayout) GridCells.Adaptive(520.dp) else GridCells.Adaptive(340.dp), Modifier.fillMaxSize().scrollShade(state.canScrollBackward, state.canScrollForward, depth = 36.dp, color = Am.HomeBg), state,
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 28.dp),
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {

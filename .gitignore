@@ -23,6 +23,7 @@ hs_err_pid*.log
 *.pem
 *.pfx
 signing.properties
+/ios/App/Signing.xcconfig
 .env
 .env.*
 google-services.json

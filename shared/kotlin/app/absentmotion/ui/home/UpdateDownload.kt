@@ -223,6 +223,7 @@ internal fun retryable(failure: UpdateFailure) =
     failure == UpdateFailure.Connection || failure == UpdateFailure.Offline || (failure is UpdateFailure.Server && transient(failure.code))
 
 internal const val RETRY_LIMIT = 8
+internal const val RETRY_CAP = 40
 internal val RETRY_WAITS = listOf(2_000L, 5_000L, 10_000L)
 
 internal suspend fun <T> patiently(size: Long, have: () -> Long, wait: suspend (Long) -> Unit, attempt: suspend () -> T): T {
@@ -242,8 +243,8 @@ internal suspend fun <T> patiently(size: Long, have: () -> Long, wait: suspend (
                 restarted = true
                 continue
             }
-            stalled = if (have() > before) 0 else stalled + 1
-            if (!retryable(failure) || tries >= RETRY_LIMIT || stalled > RETRY_WAITS.size) throw e
+            stalled = if (have() != before) 0 else stalled + 1
+            if (!retryable(failure) || tries >= RETRY_CAP || tries >= RETRY_LIMIT && stalled > 0 || stalled > RETRY_WAITS.size) throw e
             wait(RETRY_WAITS[(stalled - 1).coerceAtLeast(0)])
         }
     }

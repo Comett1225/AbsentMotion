@@ -55,7 +55,7 @@ Any value (position, size, rotation, 3D tilt, skew, opacity, colour, shape and e
 </details>
 
 <details>
-<summary><strong>213 effects</strong></summary>
+<summary><strong>242 effects</strong></summary>
 
 Colour, blur, distort, stylize, noise, keying, Move (Auto-Shake, Oscillate, Swing, Spin, Random Displacement, Random Jitter, Pulse, Echo, Offset, Move Along Path, true motion blur, Parenting Helper, Scale Assist), Repeat (linear, radial, grid, along a path, scatter, with a delay and random variation per copy), 3D objects (cube, sphere, torus, prisms, raster extrude and more), Text (typewriter reveal, per-letter transforms, shaking letters, talking blips, font weight, scramble, count up, timecode), ASCII art, Copy Background (an adjustment layer), VHS, Datamosh, Glass, Displacement Map and many more, with animated previews, presets and a "New" category. [Check out all the effects](https://absentmotion.com/effects/index.html).
 

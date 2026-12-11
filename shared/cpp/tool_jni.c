@@ -15,6 +15,7 @@ typedef struct {
     jfieldID stop;
     char* names[MAX_FILES];
     uint8_t* files[MAX_FILES];
+    size_t lengths[MAX_FILES];
     int file_count;
 } Bridge;
 
@@ -52,6 +53,13 @@ static int bridge_stopped(void* opaque) {
 static int bridge_file(void* opaque, const char* name, const uint8_t** data, size_t* length) {
     Bridge* b = opaque;
     JNIEnv* env = b->env;
+    for (int i = 0; i < b->file_count; i++) {
+        if (strcmp(b->names[i], name) == 0) {
+            *data = b->files[i];
+            *length = b->lengths[i];
+            return 0;
+        }
+    }
     if (b->file_count >= MAX_FILES) return -1;
     jstring text = (*env)->NewStringUTF(env, name);
     if (!text) {
@@ -66,12 +74,17 @@ static int bridge_file(void* opaque, const char* name, const uint8_t** data, siz
     }
     jsize size = (*env)->GetArrayLength(env, out);
     uint8_t* copy = malloc(size > 0 ? (size_t)size : 1);
-    if (!copy) {
+    char* label = strdup(name);
+    if (!copy || !label) {
+        free(copy);
+        free(label);
         (*env)->DeleteLocalRef(env, out);
         return -1;
     }
     (*env)->GetByteArrayRegion(env, out, 0, size, (jbyte*)copy);
     (*env)->DeleteLocalRef(env, out);
+    b->names[b->file_count] = label;
+    b->lengths[b->file_count] = (size_t)size;
     b->files[b->file_count++] = copy;
     *data = copy;
     *length = (size_t)size;
@@ -118,9 +131,9 @@ JNIEXPORT jbyteArray JNICALL Java_app_absentmotion_tools_custom_ToolJs_nativeRun
     b.host = host;
     jclass hostClass = (*env)->GetObjectClass(env, host);
     b.call = (*env)->GetMethodID(env, hostClass, "call", "(I[B)[B");
-    b.file = (*env)->GetMethodID(env, hostClass, "file", "(Ljava/lang/String;)[B");
-    b.print = (*env)->GetMethodID(env, hostClass, "print", "([B)V");
-    b.stop = (*env)->GetFieldID(env, hostClass, "stop", "Z");
+    if (b.call) b.file = (*env)->GetMethodID(env, hostClass, "file", "(Ljava/lang/String;)[B");
+    if (b.file) b.print = (*env)->GetMethodID(env, hostClass, "print", "([B)V");
+    if (b.print) b.stop = (*env)->GetFieldID(env, hostClass, "stop", "Z");
     if (!b.call || !b.file || !b.print || !b.stop) {
         (*env)->ExceptionClear(env);
         return bytes_of(env, "Ethe app could not start the tool", 33);
@@ -155,13 +168,17 @@ JNIEXPORT jbyteArray JNICALL Java_app_absentmotion_tools_custom_ToolJs_nativeRun
         out = answer ? bytes_of(env, answer, length) : bytes_of(env, "Eout of memory", 14);
         free(answer);
     } else {
+        (*env)->ExceptionClear(env);
         out = bytes_of(env, "Eout of memory", 14);
     }
     if (fn) (*env)->ReleaseStringUTFChars(env, function, fn);
     free(code);
     free(data);
     for (int i = 0; i < got; i++) free(names[i]);
-    for (int i = 0; i < b.file_count; i++) free(b.files[i]);
+    for (int i = 0; i < b.file_count; i++) {
+        free(b.files[i]);
+        free(b.names[i]);
+    }
     if ((*env)->ExceptionCheck(env)) (*env)->ExceptionClear(env);
     return out;
 }

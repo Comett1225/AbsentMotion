@@ -30,6 +30,8 @@ data class XmlNode(
         sceneCache ?: SceneCache().also { sceneCache = it }
     }
 
+    internal fun dropSceneCache() { sceneCache = null }
+
     override fun hashCode(): Int {
         val cached = hashCache
         if (cached != 0) return cached
@@ -101,14 +103,20 @@ data class XmlNode(
         write(out, 0)
     }
 
-    private fun write(out: Appendable, depth: Int) {
-        repeat(depth) { out.append("  ") }
+    internal fun writeOpenTag(out: Appendable) {
         out.append('<').append(name)
         for ((key, value) in attrs) {
             out.append(' ').append(key).append("=\"")
             escape(out, value)
             out.append('"')
         }
+    }
+
+    internal fun writeAt(out: Appendable, depth: Int) = write(out, depth)
+
+    private fun write(out: Appendable, depth: Int) {
+        repeat(depth) { out.append("  ") }
+        writeOpenTag(out)
         if (children.isEmpty() && text.isEmpty()) {
             out.append(" />\n")
             return
@@ -155,17 +163,26 @@ data class XmlNode(
                     for (i in 0 until count) put(parser.getAttributeName(i), parser.getAttributeValue(i))
                 }
             }
-            val children = ArrayList<XmlNode>()
-            val text = StringBuilder()
+            var children: ArrayList<XmlNode>? = null
+            var text: StringBuilder? = null
             while (true) {
                 when (parser.next()) {
-                    XmlPullParser.START_TAG -> children += read(parser, depth + 1, budget)
-                    XmlPullParser.TEXT -> text.append(parser.text)
+                    XmlPullParser.START_TAG -> {
+                        val child = read(parser, depth + 1, budget)
+                        (children ?: ArrayList<XmlNode>().also { children = it }).add(child)
+                    }
+                    XmlPullParser.TEXT -> {
+                        val chunk = parser.text ?: ""
+                        if (chunk.isNotEmpty() && (name == "content" || !(chunk.isBlank() && (chunk.indexOf('\n') >= 0 || chunk.indexOf('\t') >= 0)))) {
+                            (text ?: StringBuilder().also { text = it }).append(chunk)
+                        }
+                    }
                     XmlPullParser.END_TAG -> break
                     XmlPullParser.END_DOCUMENT -> throw IllegalArgumentException(AppText.get(R.string.xml_err_unexpected_end, name))
                 }
             }
-            return if (children.isEmpty()) XmlNode(name, attrs, text = text.toString()) else XmlNode(name, attrs, children)
+            val childList = children
+            return if (childList == null) XmlNode(name, attrs, text = text?.toString() ?: "") else XmlNode(name, attrs, childList)
         }
 
         private fun escape(out: Appendable, s: String) {

@@ -2189,9 +2189,95 @@ static JSValue js_text(JSContext* ctx, JSValueConst this_val, int argc, JSValueC
     return JS_NewStringLen(ctx, (const char*)m->mem + ptr, len);
 }
 
+static JSValue js_answer_error(JSContext* ctx, char* answer, size_t size) {
+    char text[300];
+    size_t n = size > 1 ? size - 1 : 0;
+    if (n >= sizeof text) n = sizeof text - 1;
+    if (n) memcpy(text, answer + 1, n);
+    text[n] = 0;
+    free(answer);
+    return js_fail(ctx, n ? text : "the app could not answer");
+}
+
+static JSValue js_read_file(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv, int magic, JSValueConst* data) {
+    M* m = js_inst(data);
+    uint32_t ptr;
+    size_t handle_length = 0, size = 0;
+    const char* handle;
+    char* answer;
+    (void)this_val;
+    (void)argc;
+    (void)magic;
+    if (!m) return js_fail(ctx, "bad module");
+    if (!m->limits.exchange) return js_fail(ctx, "files are not available here");
+    if (js_index(ctx, argv[1], 4294967295.0, &ptr, "pointer")) return JS_EXCEPTION;
+    if (!m->mem_exported) return js_fail(ctx, "the module has no exported memory");
+    handle = JS_ToCStringLen(ctx, &handle_length, argv[0]);
+    if (!handle) return JS_EXCEPTION;
+    answer = m->limits.exchange(m->limits.opaque, TOOL_READ_FILE, handle, handle_length, &size);
+    JS_FreeCString(ctx, handle);
+    if (!answer || size < 1) {
+        free(answer);
+        return js_fail(ctx, "the app could not answer");
+    }
+    if (answer[0] != 'R') return js_answer_error(ctx, answer, size);
+    if (!m->mem_exported || (uint64_t)ptr + (size - 1) > m->mem_size) {
+        free(answer);
+        return js_fail(ctx, TRAPS[T_MEM]);
+    }
+    if (size > 1) memcpy(m->mem + ptr, answer + 1, size - 1);
+    free(answer);
+    return JS_NewInt64(ctx, (int64_t)(size - 1));
+}
+
+static JSValue js_write_file(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv, int magic, JSValueConst* data) {
+    M* m = js_inst(data);
+    uint32_t ptr, length;
+    size_t name_length = 0, size = 0;
+    const char* name;
+    char* payload;
+    char* answer;
+    JSValue result;
+    (void)this_val;
+    (void)argc;
+    (void)magic;
+    if (!m) return js_fail(ctx, "bad module");
+    if (!m->limits.exchange) return js_fail(ctx, "files are not available here");
+    if (js_index(ctx, argv[0], 4294967295.0, &ptr, "pointer") || js_index(ctx, argv[1], 4294967295.0, &length, "length")) return JS_EXCEPTION;
+    if (!m->mem_exported) return js_fail(ctx, "the module has no exported memory");
+    if ((uint64_t)ptr + length > m->mem_size) return js_fail(ctx, TRAPS[T_MEM]);
+    if (length > (256u << 20)) return js_fail(ctx, "the file is too big to write");
+    name = JS_ToCStringLen(ctx, &name_length, argv[2]);
+    if (!name) return JS_EXCEPTION;
+    if (name_length == 0 || name_length > 64 || strlen(name) != name_length) {
+        JS_FreeCString(ctx, name);
+        return js_fail(ctx, "bad file name");
+    }
+    payload = malloc(name_length + 1 + (size_t)length);
+    if (!payload) {
+        JS_FreeCString(ctx, name);
+        return JS_ThrowOutOfMemory(ctx);
+    }
+    memcpy(payload, name, name_length);
+    payload[name_length] = 0;
+    if (length) memcpy(payload + name_length + 1, m->mem + ptr, length);
+    JS_FreeCString(ctx, name);
+    answer = m->limits.exchange(m->limits.opaque, TOOL_WRITE_FILE, payload, name_length + 1 + (size_t)length, &size);
+    free(payload);
+    if (!answer || size < 1) {
+        free(answer);
+        return js_fail(ctx, "the app could not answer");
+    }
+    if (answer[0] != 'R') return js_answer_error(ctx, answer, size);
+    result = JS_NewStringLen(ctx, answer + 1, size - 1);
+    free(answer);
+    return result;
+}
+
 JSValue tool_wasm_bind(JSContext* ctx, const uint8_t* bytes, size_t length, const ToolWasmLimits* limits) {
     static const struct { const char* name; JSCFunctionData* fn; int length; } METHODS[] = {
         { "call", js_call, 1 }, { "read", js_read, 3 }, { "write", js_write, 3 }, { "text", js_text, 2 },
+        { "readFile", js_read_file, 2 }, { "writeFile", js_write_file, 3 },
     };
     char err[200];
     JSClassID id = js_class(ctx);

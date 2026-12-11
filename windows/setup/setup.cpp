@@ -235,7 +235,9 @@ Payload ReadPayload(const std::wstring& self) {
     p.size = t.size;
     memcpy(p.sha, t.sha256, sizeof p.sha);
     ReadAt(h.Get(), p.base, &p.header, sizeof p.header);
-    if (memcmp(p.header.magic, kMagic, sizeof kMagic) != 0 || p.header.dataOffset > p.size || p.header.dataOffset < sizeof(Header)) Fail(Tr(Id::Damaged));
+    if (memcmp(p.header.magic, kMagic, sizeof kMagic) != 0 || p.header.dataOffset > p.size || p.header.dataOffset < sizeof(Header) ||
+        p.header.dataOffset - sizeof(Header) > (64u << 20))
+        Fail(Tr(Id::Damaged));
     std::vector<uint8_t> table((size_t)(p.header.dataOffset - sizeof(Header)));
     if (!table.empty()) ReadAt(h.Get(), p.base + sizeof(Header), table.data(), (uint32_t)table.size());
     size_t at = 0;
@@ -247,24 +249,29 @@ Payload ReadPayload(const std::wstring& self) {
     std::string v(p.header.versionBytes, '\0');
     if (!v.empty()) take(v.data(), v.size());
     p.version = Widen(v);
+    if ((uint64_t)p.header.files * sizeof(FileEntry) > table.size() || (uint64_t)p.header.chunks * sizeof(ChunkEntry) > table.size()) Fail(Tr(Id::Damaged));
     p.files.resize(p.header.files);
     p.paths.resize(p.header.files);
     for (uint32_t i = 0; i < p.header.files; ++i) {
         take(&p.files[i], sizeof(FileEntry));
         std::wstring s(p.files[i].pathChars, L'\0');
         take(s.data(), s.size() * sizeof(wchar_t));
-        if (s.empty() || s.find(L"..") != std::wstring::npos || s.find(L':') != std::wstring::npos || s[0] == L'\\' || s.find(L'/') != std::wstring::npos)
+        if (s.empty() || s.find(L"..") != std::wstring::npos || s.find(L':') != std::wstring::npos || s[0] == L'\\' || s.find(L'/') != std::wstring::npos ||
+            s.find(L'\0') != std::wstring::npos || s.back() == L'\\')
             Fail(Tr(Id::Damaged));
         p.paths[i] = s;
     }
     p.chunks.resize(p.header.chunks);
     if (!p.chunks.empty()) take(p.chunks.data(), p.chunks.size() * sizeof(ChunkEntry));
     for (const ChunkEntry& c : p.chunks)
-        if (c.file >= p.files.size() || c.raw > kChunk || c.packed > kChunk + kChunk / 2 || c.offset + c.packed > p.size || c.fileOffset + c.raw > p.files[c.file].size)
+        if (c.file >= p.files.size() || c.raw > kChunk || c.packed > kChunk + kChunk / 2 || c.packed > p.size || c.offset > p.size - c.packed ||
+            c.raw > p.files[c.file].size || c.fileOffset > p.files[c.file].size - c.raw)
             Fail(Tr(Id::Damaged));
+    std::vector<uint32_t> owned(p.files.size());
+    for (const ChunkEntry& c : p.chunks) ++owned[c.file];
     for (uint32_t i = 0; i < p.header.files; ++i) {
         const FileEntry& f = p.files[i];
-        if ((uint64_t)f.firstChunk + f.chunkCount > p.chunks.size()) Fail(Tr(Id::Damaged));
+        if ((uint64_t)f.firstChunk + f.chunkCount > p.chunks.size() || owned[i] != f.chunkCount) Fail(Tr(Id::Damaged));
         for (uint32_t k = f.firstChunk; k < f.firstChunk + f.chunkCount; ++k)
             if (p.chunks[k].file != i) Fail(Tr(Id::Damaged));
     }
@@ -964,7 +971,7 @@ bool RemoveMsi(const std::wstring& code, const std::wstring& root, const std::ws
     std::wstring msiexec = SystemFile(L"msiexec.exe"), log = Join(logDir, L"update-msi-remove.log");
     bool rollback = true;
     for (int attempt = 0;; ++attempt) {
-        std::wstring cmd = Quote(msiexec) + L" /x " + code + L" INSTALLDIR=" + Quote(root + L"\\") + L" MSIRESTARTMANAGERCONTROL=Disable" + (rollback ? L"" : L" DISABLEROLLBACK=1") +
+        std::wstring cmd = Quote(msiexec) + L" /x " + code + L" INSTALLDIR=" + Quote(root) + L" MSIRESTARTMANAGERCONTROL=Disable" + (rollback ? L"" : L" DISABLEROLLBACK=1") +
                            L" /qn /norestart /L*v " + Quote(log);
         DWORD exit = RunAndWait(msiexec, cmd, 900000);
         Log(L"msiexec /x " + code + (rollback ? L"" : L" without rollback") + L" exit " + std::to_wstring(exit));
