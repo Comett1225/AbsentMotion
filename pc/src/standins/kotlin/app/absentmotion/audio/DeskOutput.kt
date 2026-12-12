@@ -5,7 +5,11 @@ import javax.sound.sampled.AudioSystem
 import javax.sound.sampled.DataLine
 import javax.sound.sampled.SourceDataLine
 
-internal class DeskOutput {
+internal class DeskOutput(
+    private val openLine: (AudioFormat, Int) -> SourceDataLine = { format, size ->
+        AudioSystem.getSourceDataLine(format).also { it.open(format, size) }
+    },
+) {
     @Volatile private var line: SourceDataLine? = null
     @Volatile private var accepting = false
     private var bytes = ByteArray(0)
@@ -16,10 +20,7 @@ internal class DeskOutput {
         val opened = line ?: run {
             val r = nativeRate
             val format = AudioFormat(r.toFloat(), 16, 2, true, false)
-            AudioSystem.getSourceDataLine(format).also {
-                it.open(format, r * BUFFER_MS / 1000 * 4)
-                line = it
-            }
+            openLine(format, r * BUFFER_MS / 1000 * 4).also { line = it }
         }
         opened.flush()
         written = opened.longFramePosition
@@ -38,9 +39,18 @@ internal class DeskOutput {
             bytes[2 * i + 1] = (v shr 8).toByte()
         }
         var off = 0
+        var restarted = false
         while (off < frames * 4 && accepting) {
             val n = l.write(bytes, off, frames * 4 - off)
             if (!accepting) return false
+            if (n == 0 && !restarted && !l.isRunning) {
+                restarted = true
+                synchronized(this) {
+                    if (!accepting || line !== l) return false
+                    if (!l.isRunning) l.start()
+                }
+                continue
+            }
             check(n > 0) { "Audio output closed" }
             off += n
         }

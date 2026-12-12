@@ -355,4 +355,101 @@ class DeskAudioTest {
         for (i in 1L..6L) clock.observe(i * 480, i * 10_000_000)
         assertEquals(1100.0, clock.positionMs(3_000_000_000L)!!, 1e-6)
     }
+
+    @Test fun desktopOutputRestartsStoppedLineWhenWriteReturnsZero() {
+        var running = false
+        var doIo = true
+        var dead = false
+        var starts = 0
+        var framesWritten = 0L
+        lateinit var output: DeskOutput
+        var stopOnWrite = false
+        val fake = java.lang.reflect.Proxy.newProxyInstance(
+            javax.sound.sampled.SourceDataLine::class.java.classLoader,
+            arrayOf(javax.sound.sampled.SourceDataLine::class.java),
+        ) { _, method, args ->
+            when (method.name) {
+                "start" -> { starts++; running = true; doIo = true; null }
+                "stop" -> { running = false; doIo = false; null }
+                "flush", "close", "open" -> null
+                "isRunning" -> running
+                "getLongFramePosition" -> framesWritten
+                "write" -> {
+                    val len = args[2] as Int
+                    if (stopOnWrite) { stopOnWrite = false; output.stop(); 0 }
+                    else if (dead || !doIo) 0
+                    else { framesWritten += len / 4; len }
+                }
+                else -> error("Unexpected call: ${method.name}")
+            }
+        } as javax.sound.sampled.SourceDataLine
+        output = DeskOutput { _, _ -> fake }
+        val block = FloatArray(512 * 2)
+
+        output.open()
+        assertTrue(output.write(block, 512))
+        assertEquals(1, starts)
+        assertEquals(512L, output.written)
+        output.stop()
+
+        output.open()
+        assertTrue(output.write(block, 512))
+        assertEquals(2, starts)
+        assertEquals(1024L, output.written)
+
+        stopOnWrite = true
+        assertTrue(!output.write(block, 512))
+        assertEquals(2, starts)
+
+        output.open()
+        dead = true
+        val failed = runCatching { output.write(block, 512) }
+        assertTrue(failed.exceptionOrNull() is IllegalStateException)
+        assertEquals(3, starts)
+        output.close()
+    }
+
+    @Test fun desktopOutputSurvivesRepeatedPauseAndResume() {
+        val probe = runCatching {
+            val rate = DeskOutput.nativeRate
+            val format = javax.sound.sampled.AudioFormat(rate.toFloat(), 16, 2, true, false)
+            javax.sound.sampled.AudioSystem.getSourceDataLine(format).apply { open(format, rate * DeskOutput.BUFFER_MS / 1000 * 4); close() }
+            true
+        }.getOrDefault(false)
+        org.junit.Assume.assumeTrue("requires an audio output device", probe)
+        DeskOutput.capture = { _, _ -> }
+        val output = DeskOutput()
+        val block = FloatArray(512 * 2)
+        try {
+            repeat(8) { round ->
+                val stop = java.util.concurrent.atomic.AtomicBoolean(false)
+                val wrote = java.util.concurrent.atomic.AtomicInteger(0)
+                val failure = java.util.concurrent.atomic.AtomicReference<Throwable?>()
+                val writer = Thread({
+                    try {
+                        output.open()
+                        while (!stop.get()) {
+                            if (!output.write(block, 512)) break
+                            wrote.incrementAndGet()
+                        }
+                    } catch (e: Throwable) {
+                        if (!stop.get()) failure.set(e)
+                    }
+                }, "am-output-test")
+                writer.start()
+                Thread.sleep(160)
+                stop.set(true)
+                output.stop()
+                writer.join(3000)
+                assertTrue("writer hung on round $round", !writer.isAlive)
+                val error = failure.get()
+                assertTrue("round $round failed: $error", error == null)
+                assertTrue("round $round wrote no blocks", wrote.get() > 0)
+                Thread.sleep(40)
+            }
+        } finally {
+            DeskOutput.capture = null
+            output.close()
+        }
+    }
 }
