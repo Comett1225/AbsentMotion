@@ -9,6 +9,10 @@ open class View(val context: Context = Desk.context) {
     val resources: android.content.res.Resources get() = android.content.res.Resources
     open var isEnabled = true
     var keepScreenOn = false
+        set(value) {
+            field = value
+            app.absentmotion.ios.Main.post { platform.UIKit.UIApplication.sharedApplication.idleTimerDisabled = value }
+        }
     var systemGestureExclusionRects: List<android.graphics.Rect> = emptyList()
     open val width: Int get() = 0
     open val height: Int get() = 0

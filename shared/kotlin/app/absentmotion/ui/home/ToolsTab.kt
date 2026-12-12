@@ -620,7 +620,7 @@ internal fun DownloaderScreen(store: ProjectStore, settings: AppSettings, onOpen
     @Suppress("DEPRECATION") val deskClipboard = androidx.compose.ui.platform.LocalClipboardManager.current
     var save by rememberSaveable { mutableIntStateOf(0) }
     var choice by remember { mutableIntStateOf(-1) }
-    var engine by remember { mutableStateOf(if (!downloader.available) Engine.Unavailable else if (downloader.installed(context)) Engine.Ready else Engine.Missing) }
+    var engine by remember { mutableStateOf(if (installPercent != null) Engine.Getting(installPercent!!) else if (!downloader.available) Engine.Unavailable else if (downloader.installed(context)) Engine.Ready else Engine.Missing) }
     var check by remember { mutableStateOf<Check>(Check.Idle) }
     var fetch by remember { mutableStateOf<Fetch>(Fetch.Ready) }
     var work by remember { mutableStateOf<Job?>(null) }
@@ -661,12 +661,21 @@ internal fun DownloaderScreen(store: ProjectStore, settings: AppSettings, onOpen
         }
     }
 
+    LaunchedEffect(installPercent) {
+        val percent = installPercent
+        if (percent != null) engine = Engine.Getting(percent)
+        else if (engine is Engine.Getting) engine = if (downloader.installed(context)) Engine.Ready else Engine.Missing
+    }
+
     fun getEngine() {
+        if (installPercent != null) return
         engine = Engine.Getting(0)
+        installPercent = 0
         scope.launch {
             engine = try {
                 downloader.install(context) { fraction ->
                     val percent = (fraction * 100).toInt().coerceIn(0, 100)
+                    installPercent = percent
                     if (engine != Engine.Getting(percent)) engine = Engine.Getting(percent)
                 }
                 Engine.Ready
@@ -675,6 +684,8 @@ internal fun DownloaderScreen(store: ProjectStore, settings: AppSettings, onOpen
                 throw e
             } catch (e: Exception) {
                 Engine.Failed(problem(e).takeIf { it != R.string.downloader_error_unknown } ?: R.string.downloader_engine_failed)
+            } finally {
+                installPercent = null
             }
         }
     }

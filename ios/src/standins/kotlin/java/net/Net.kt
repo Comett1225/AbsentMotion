@@ -4,7 +4,6 @@ package java.net
 
 import java.io.ByteArrayOutputStream
 import java.io.File
-import java.io.FileInputStream
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
@@ -17,7 +16,6 @@ import kotlinx.cinterop.toKString
 import kotlinx.cinterop.value
 import platform.Foundation.NSDateFormatter
 import platform.Foundation.NSError
-import platform.Foundation.NSFileManager
 import platform.Foundation.NSHTTPURLResponse
 import platform.Foundation.NSLocale
 import platform.Foundation.NSMutableURLRequest
@@ -34,22 +32,21 @@ import platform.Foundation.NSURLRequest
 import platform.Foundation.NSURLResponse
 import platform.Foundation.NSURLSession
 import platform.Foundation.NSURLSessionConfiguration
-import platform.Foundation.NSURLSessionDownloadTask
 import platform.Foundation.NSURLSessionTask
-import platform.Foundation.NSURLSessionTaskDelegateProtocol
+import platform.Foundation.NSURLSessionDataTask
+import platform.Foundation.NSURLSessionDataDelegateProtocol
+import platform.Foundation.NSURLSessionResponseAllow
+import platform.Foundation.NSURLSessionResponseDisposition
+import platform.Foundation.NSCondition
+import platform.Foundation.NSData
 import platform.Foundation.NSUUID
 import platform.Foundation.create
-import platform.Foundation.downloadTaskWithRequest
 import platform.Foundation.setHTTPBodyStream
 import platform.Foundation.inputStreamWithFileAtPath
 import platform.Foundation.setHTTPMethod
 import platform.Foundation.setValue
 import platform.Foundation.timeIntervalSince1970
-import platform.darwin.DISPATCH_TIME_FOREVER
 import platform.darwin.NSObject
-import platform.darwin.dispatch_semaphore_create
-import platform.darwin.dispatch_semaphore_signal
-import platform.darwin.dispatch_semaphore_wait
 
 open class URISyntaxException(val input: String, val reason: String) : Exception("$reason: $input")
 open class MalformedURLException(message: String?) : IOException(message)
@@ -241,19 +238,147 @@ private fun httpDate(text: String): Long? = NSDateFormatter().apply {
     dateFormat = "EEE, dd MMM yyyy HH:mm:ss zzz"
 }.dateFromString(text)?.let { (it.timeIntervalSince1970 * 1000).toLong() }
 
-private class ManualRedirects : NSObject(), NSURLSessionTaskDelegateProtocol {
+private fun httpFailure(e: NSError): IOException {
+    val text = e.localizedDescription
+    return when {
+        e.domain != NSURLErrorDomain -> IOException(text)
+        e.code == NSURLErrorTimedOut -> SocketTimeoutException(text)
+        e.code == NSURLErrorCannotFindHost -> UnknownHostException(text)
+        e.code == NSURLErrorCannotConnectToHost || e.code == NSURLErrorNotConnectedToInternet -> ConnectException(text)
+        e.code == NSURLErrorServerCertificateUntrusted || e.code == NSURLErrorSecureConnectionFailed -> javax.net.ssl.SSLHandshakeException(text)
+        else -> IOException(text)
+    }
+}
+
+private class HttpBody(private val task: NSURLSessionDataTask) {
+    private val state = NSCondition()
+    private val chunks = ArrayDeque<ByteArray>()
+    private var head = 0
+    private var held = 0L
+    private var paused = false
+    private var response: NSURLResponse? = null
+    private var failure: NSError? = null
+    private var complete = false
+    private var closed = false
+
+    private inline fun <T> locked(block: () -> T): T {
+        state.lock()
+        try {
+            return block()
+        } finally {
+            state.unlock()
+        }
+    }
+
+    fun received(reply: NSURLResponse) = locked {
+        response = reply
+        state.broadcast()
+    }
+
+    fun received(data: NSData) {
+        val bytes = data.bytes?.reinterpret<kotlinx.cinterop.ByteVar>()?.readBytes(data.length.toInt()) ?: return
+        locked {
+            if (closed) return
+            chunks.addLast(bytes)
+            held += bytes.size
+            if (held > LIMIT && !paused) {
+                paused = true
+                task.suspend()
+            }
+            state.broadcast()
+        }
+    }
+
+    fun finished(error: NSError?) = locked {
+        failure = error
+        complete = true
+        state.broadcast()
+    }
+
+    fun awaitResponse(): NSURLResponse = locked {
+        while (response == null && !complete && !closed) state.wait()
+        if (closed) throw IOException("HTTP connection closed")
+        response ?: throw failure?.let(::httpFailure) ?: IOException("Missing HTTP response")
+    }
+
+    fun read(b: ByteArray, off: Int, len: Int): Int {
+        if (len == 0) return 0
+        return locked { readLocked(b, off, len) }
+    }
+
+    private fun readLocked(b: ByteArray, off: Int, len: Int): Int {
+        while (chunks.isEmpty() && !complete && !closed) state.wait()
+        if (closed) throw IOException("Stream closed")
+        val first = chunks.firstOrNull() ?: throw failure?.let(::httpFailure) ?: return -1
+        val n = minOf(len, first.size - head)
+        first.copyInto(b, off, head, head + n)
+        head += n
+        if (head == first.size) {
+            chunks.removeFirst()
+            head = 0
+        }
+        held -= n
+        if (paused && held < LIMIT / 2) {
+            paused = false
+            task.resume()
+        }
+        return n
+    }
+
+    fun available(): Int = locked { if (chunks.isEmpty()) 0 else held.coerceAtMost(Int.MAX_VALUE.toLong()).toInt() }
+
+    fun close() {
+        locked {
+            if (closed) return
+            closed = true
+            chunks.clear()
+            held = 0
+            state.broadcast()
+        }
+        task.cancel()
+    }
+
+    companion object {
+        const val LIMIT = 4L shl 20
+    }
+}
+
+private class HttpRouter(private val follow: Boolean) : NSObject(), NSURLSessionDataDelegateProtocol {
+    private val bodies = HashMap<ULong, HttpBody>()
+
+    fun start(task: NSURLSessionDataTask, body: HttpBody) {
+        synchronized(bodies) { bodies[task.taskIdentifier] = body }
+        task.resume()
+    }
+
+    private fun body(task: NSURLSessionTask): HttpBody? = synchronized(bodies) { bodies[task.taskIdentifier] }
+
+    override fun URLSession(session: NSURLSession, dataTask: NSURLSessionDataTask, didReceiveResponse: NSURLResponse, completionHandler: (NSURLSessionResponseDisposition) -> Unit) {
+        body(dataTask)?.received(didReceiveResponse)
+        completionHandler(NSURLSessionResponseAllow)
+    }
+
+    override fun URLSession(session: NSURLSession, dataTask: NSURLSessionDataTask, didReceiveData: NSData) {
+        body(dataTask)?.received(didReceiveData)
+    }
+
+    override fun URLSession(session: NSURLSession, task: NSURLSessionTask, didCompleteWithError: NSError?) {
+        synchronized(bodies) { bodies.remove(task.taskIdentifier) }?.finished(didCompleteWithError)
+    }
+
     override fun URLSession(
         session: NSURLSession,
         task: NSURLSessionTask,
         willPerformHTTPRedirection: NSHTTPURLResponse,
         newRequest: NSURLRequest,
         completionHandler: (NSURLRequest?) -> Unit,
-    ) = completionHandler(null)
+    ) = completionHandler(if (follow) newRequest else null)
 }
 
-private val manualRedirectSession by lazy {
-    NSURLSession.sessionWithConfiguration(NSURLSessionConfiguration.defaultSessionConfiguration, ManualRedirects(), null)
-}
+private val followRouter = HttpRouter(true)
+private val manualRouter = HttpRouter(false)
+private val followSession by lazy { NSURLSession.sessionWithConfiguration(NSURLSessionConfiguration.defaultSessionConfiguration, followRouter, null) }
+private val manualRedirectSession by lazy { NSURLSession.sessionWithConfiguration(NSURLSessionConfiguration.defaultSessionConfiguration, manualRouter, null) }
 
 open class HttpURLConnection(url: URL) : URLConnection(url) {
     var requestMethod: String = "GET"
@@ -265,9 +390,8 @@ open class HttpURLConnection(url: URL) : URLConnection(url) {
     private var status = -1
     private var message: String? = null
     private var headers: Map<String, String> = emptyMap()
-    private var bodyFile: File? = null
     private val transfer = Any()
-    private var activeTask: NSURLSessionDownloadTask? = null
+    private var body: HttpBody? = null
     private var disconnected = false
 
     fun setRequestProperty(key: String, value: String) {
@@ -297,61 +421,31 @@ open class HttpURLConnection(url: URL) : URLConnection(url) {
             if (requestHeaders.keys.none { it.equals("Content-Length", true) }) request.setValue(sent.length().toString(), forHTTPHeaderField = "Content-Length")
             request.setHTTPBodyStream(platform.Foundation.NSInputStream.inputStreamWithFileAtPath(sent.path))
         }
-        val target = File(System.getProperty("java.io.tmpdir")!!, "http-" + NSUUID().UUIDString)
-        val semaphore = dispatch_semaphore_create(0)
-        var failure: NSError? = null
-        var reply: NSURLResponse? = null
-        var saved = false
-        val session = if (instanceFollowRedirects) NSURLSession.sharedSession else manualRedirectSession
-        val task = session.downloadTaskWithRequest(request) { location: NSURL?, response: NSURLResponse?, error: NSError? ->
-            reply = response
-            failure = error
-            if (location != null && error == null) {
-                saved = NSFileManager.defaultManager.moveItemAtURL(location, toURL = NSURL.fileURLWithPath(target.path), error = null)
-            }
-            dispatch_semaphore_signal(semaphore)
-        }
+        val session = if (instanceFollowRedirects) followSession else manualRedirectSession
+        val router = if (instanceFollowRedirects) followRouter else manualRouter
+        val task = session.dataTaskWithRequest(request)
+        val pipe = HttpBody(task)
         try {
             synchronized(transfer) {
                 if (disconnected) throw IOException("HTTP connection closed")
-                activeTask = task
-                task.resume()
+                body = pipe
+                router.start(task, pipe)
             }
-            dispatch_semaphore_wait(semaphore, DISPATCH_TIME_FOREVER)
-            failure?.let { e ->
-                val text = e.localizedDescription
-                throw when {
-                    e.domain != NSURLErrorDomain -> IOException(text)
-                    e.code == NSURLErrorTimedOut -> SocketTimeoutException(text)
-                    e.code == NSURLErrorCannotFindHost -> UnknownHostException(text)
-                    e.code == NSURLErrorCannotConnectToHost || e.code == NSURLErrorNotConnectedToInternet -> ConnectException(text)
-                    e.code == NSURLErrorServerCertificateUntrusted || e.code == NSURLErrorSecureConnectionFailed -> javax.net.ssl.SSLHandshakeException(text)
-                    else -> IOException(text)
-                }
-            }
-            val http = reply as? NSHTTPURLResponse ?: throw IOException("Missing HTTP response")
+            val http = pipe.awaitResponse() as? NSHTTPURLResponse ?: throw IOException("Missing HTTP response")
             status = http.statusCode.toInt()
             headers = http.allHeaderFields.entries.associate { it.key.toString() to it.value.toString() }
-            if (!saved && status in 200..299 && status != HTTP_NO_CONTENT && status != 205 && requestMethod != "HEAD") {
-                throw IOException("Could not save HTTP response body")
-            }
-            if (saved && headers.entries.any { it.key.equals("Content-Encoding", true) && it.value.equals("gzip", true) }) {
-                val gzip = target.inputStream().use { it.read() == 0x1f && it.read() == 0x8b }
-                if (!gzip) headers = headers.filterKeys { !it.equals("Content-Encoding", true) && !it.equals("Content-Length", true) } +
-                    ("Content-Length" to target.length().toString())
+            if (headers.keys.any { it.equals("Content-Encoding", true) }) {
+                headers = headers.filterKeys { !it.equals("Content-Encoding", true) && !it.equals("Content-Length", true) }
             }
             http.URL?.absoluteString?.let { url = URL(it) }
             synchronized(transfer) {
                 if (disconnected) throw IOException("HTTP connection closed")
-                if (saved) bodyFile = target
                 done = true
             }
         } catch (error: Throwable) {
-            task.cancel()
-            target.delete()
+            pipe.close()
             throw error
         } finally {
-            synchronized(transfer) { activeTask = null }
             upload?.delete()
             upload = null
         }
@@ -373,24 +467,26 @@ open class HttpURLConnection(url: URL) : URLConnection(url) {
         }
 
     private fun bodyStream(): InputStream {
-        val f = bodyFile ?: return java.io.ByteArrayInputStream(ByteArray(0))
-        if (!f.exists()) return java.io.ByteArrayInputStream(ByteArray(0))
-        return object : java.io.FilterInputStream(FileInputStream(f)) {
-            override fun close() {
-                super.close()
-                f.delete()
+        val pipe = synchronized(transfer) { body } ?: return java.io.ByteArrayInputStream(ByteArray(0))
+        return object : InputStream() {
+            override fun read(): Int {
+                val one = ByteArray(1)
+                return if (read(one, 0, 1) <= 0) -1 else one[0].toInt() and 0xff
             }
+            override fun read(b: ByteArray, off: Int, len: Int): Int = pipe.read(b, off, len)
+            override fun available(): Int = pipe.available()
+            override fun close() = pipe.close()
         }
     }
 
     override fun getHeaderField(name: String): String? = connect().let { headers.entries.firstOrNull { it.key.equals(name, true) }?.value }
     override val headerFields: Map<String?, List<String>> get() = connect().let { headers.mapKeys { it.key as String? }.mapValues { listOf(it.value) } }
     fun disconnect() {
-        synchronized(transfer) {
+        val pipe = synchronized(transfer) {
             disconnected = true
-            activeTask?.cancel()
-            bodyFile?.delete()
+            body
         }
+        pipe?.close()
     }
 
     fun usingProxy(): Boolean = false

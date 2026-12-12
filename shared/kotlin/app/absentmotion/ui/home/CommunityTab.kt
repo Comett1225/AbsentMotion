@@ -61,6 +61,8 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -1028,8 +1030,7 @@ internal fun CommunityItemSheet(
             if (item.thumbnail == null && rel == null) return@produceState
             value = withContext(Dispatchers.IO) {
                 runCatching {
-                    (if (item.thumbnail != null) client.thumbnail(item) else client.effectPicture(item, checkNotNull(rel), hero = true)?.readBytes())
-                        ?.let { BitmapFactory.decodeByteArray(it, 0, it.size)?.asImageBitmap() }
+                    decodeCommunityThumb(if (item.thumbnail != null) client.thumbnail(item) else client.effectPicture(item, checkNotNull(rel), hero = true)?.readBytes(), 1600)
                 }.getOrNull()
             }
         }
@@ -1174,13 +1175,247 @@ private fun CommunityEffectTiles(item: CommunityItem, client: CommunityClient, e
 }
 
 @Composable
+internal fun CommunityPackBundleSheet(
+    name: String,
+    title: String,
+    packs: List<CommunityItem>,
+    client: CommunityClient,
+    engine: (() -> EngineThread)?,
+    onDismiss: () -> Unit,
+    onBundle: ((List<Pair<CommunityItem, File>>) -> Unit)?,
+) {
+    val context = LocalContext.current
+    val view = LocalView.current
+    val catalog = engine?.let { it().effects.collectAsState().value }
+    val missing = remember(packs, catalog) { if (catalog == null) packs else packs.filterNot { it.installedIn(catalog) } }
+    val installed = catalog != null && missing.isEmpty()
+    val scope = rememberCoroutineScope()
+    var activeDownload by remember(name, packs) { mutableStateOf<ActiveDownload?>(null) }
+    val activeHttp = remember(name, packs) { arrayOfNulls<TrustedHttp>(1) }
+    val downloading = activeDownload != null
+    val addLabel = stringResource(R.string.community_add)
+
+    fun stopDownload() {
+        val active = activeDownload ?: return
+        active.cancelled.set(true)
+        activeHttp[0]?.abort()
+        active.http.abort()
+        active.job.cancel()
+        activeDownload = null
+        activeHttp[0] = null
+    }
+
+    val closeSheet: () -> Unit = {
+        stopDownload()
+        onDismiss()
+    }
+
+    fun startDownload() {
+        val targets = if (missing.isNotEmpty()) missing else packs
+        if (activeDownload != null || onBundle == null || targets.isEmpty()) return
+        val cancelled = AtomicBoolean(false)
+        val initialHttp = TrustedHttp(communityDownloadSource(targets.first()))
+        activeHttp[0] = initialHttp
+        val job = scope.launch {
+            val me = coroutineContext.job
+            try {
+                val files = withContext(Dispatchers.IO) {
+                    targets.mapIndexed { idx, item ->
+                        val http = if (idx == 0) initialHttp else TrustedHttp(communityDownloadSource(item)).also { activeHttp[0] = it }
+                        if (cancelled.get()) throw CancellationException()
+                        val downloaded = runInterruptible { CommunityClient(context.cacheDir) { http }.download(item) }
+                        item to downloaded
+                    }
+                }
+                if (cancelled.get()) return@launch
+                if (activeDownload?.job === me) activeDownload = null
+                onDismiss()
+                onBundle(files)
+            } catch (e: CancellationException) {
+                if (activeDownload?.job === me) activeDownload = null
+                throw e
+            } catch (_: CommunityDamagedException) {
+                if (activeDownload?.job === me) activeDownload = null
+                if (!cancelled.get()) {
+                    Toast.makeText(context, context.getString(R.string.community_download_damaged), Toast.LENGTH_LONG).show()
+                }
+            } catch (e: Exception) {
+                if (activeDownload?.job === me) activeDownload = null
+                if (!cancelled.get()) {
+                    val reason = when (e) {
+                        is MobileDataRefused -> R.string.mobile_data_refused
+                        is CommunityItemUnavailable -> R.string.added_effect_community_unavailable
+                        is CommunityWriteException -> R.string.added_effect_save_failed
+                        else -> R.string.added_effect_community_unreachable
+                    }
+                    Toast.makeText(context, context.getString(reason), Toast.LENGTH_LONG).show()
+                }
+            }
+        }
+        if (!job.isCompleted) {
+            activeDownload = ActiveDownload(initialHttp, job, cancelled)
+        }
+    }
+
+    ThemeFade.Hold(downloading)
+    DisposableEffect(downloading) {
+        view.keepScreenOn = downloading
+        onDispose { view.keepScreenOn = false }
+    }
+    DisposableEffect(name, packs) {
+        onDispose { stopDownload() }
+    }
+
+    val totalBytes = remember(packs) { packs.sumOf { it.bytes } }
+    val allTags = remember(packs) { packs.flatMap { it.tags }.distinct() }
+    val allEffects = remember(packs) { packs.flatMap { pack -> pack.contents.map { pack to it } } }
+    val total = remember(packs) { packs.sumOf { it.contents.size } }
+    val parts = remember(packs) { packs.joinToString(", ") { "${it.title.ifEmpty { it.name }} (${it.contents.size})" } }
+    val summary = pluralStringResource(R.plurals.effects_count, total, total) + ": " + parts
+
+    ToolSheet(
+        title = title,
+        onBack = closeSheet,
+        bottom = {
+            Column(Modifier.fillMaxWidth().background(Am.Card).padding(16.dp)) {
+                Box(Modifier.fillMaxWidth().height(48.dp), contentAlignment = Alignment.CenterStart) {
+                    if (downloading) {
+                        Column(Modifier.fillMaxWidth()) {
+                            Text(
+                                text = stringResource(R.string.community_adding),
+                                color = Am.Navy,
+                                fontSize = 15.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            LinearProgressIndicator(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(top = 10.dp)
+                                    .clip(RoundedCornerShape(4.dp)),
+                                color = Am.Accent,
+                                trackColor = Am.Navy.copy(alpha = 0.12f)
+                            )
+                        }
+                    }
+                }
+                Spacer(Modifier.height(10.dp))
+                Row(
+                    Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    BigButton(
+                        label = stringResource(R.string.cancel),
+                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                        primary = false
+                    ) {
+                        if (downloading) stopDownload() else closeSheet()
+                    }
+                    BigButton(
+                        label = if (installed) stringResource(R.string.community_downloaded) else addLabel,
+                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                        icon = if (installed) null else HomeIcons.Plus,
+                        enabled = !installed && !downloading && onBundle != null
+                    ) {
+                        startDownload()
+                    }
+                }
+            }
+        },
+        side = {
+            Column(Modifier.fillMaxWidth()) {
+                Spacer(Modifier.height(16.dp))
+                Text(
+                    text = formatBytes(totalBytes),
+                    color = Am.HomeDim,
+                    fontSize = 13.sp
+                )
+                Spacer(Modifier.height(14.dp))
+                Text(
+                    text = summary,
+                    color = Am.Navy,
+                    fontSize = 15.sp,
+                    lineHeight = 22.sp
+                )
+                if (allTags.isNotEmpty()) {
+                    Spacer(Modifier.height(14.dp))
+                    Text(
+                        text = allTags.joinToString("  \u00B7  "),
+                        color = Am.HomeDim,
+                        fontSize = 13.sp,
+                        lineHeight = 19.sp
+                    )
+                }
+                if (allEffects.isNotEmpty()) {
+                    Spacer(Modifier.height(14.dp))
+                    Text(stringResource(R.string.community_effects_included), color = Am.Navy, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    Spacer(Modifier.height(8.dp))
+                    CommunityBundleEffectTiles(allEffects, client)
+                }
+                Spacer(Modifier.height(24.dp))
+            }
+        }
+    ) {
+        Spacer(Modifier.height(16.dp))
+        val hero by produceState<ImageBitmap?>(null, name) {
+            value = withContext(Dispatchers.IO) {
+                runCatching { context.assets.open("effect-packs/$name.png").use { it.readBytes() } }.getOrNull()
+                    ?.let { decodeCommunityThumb(it) }
+            }
+        }
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .aspectRatio(1f)
+                .clip(RoundedCornerShape(12.dp))
+                .background(Am.HomePanel),
+            Alignment.Center
+        ) {
+            if (hero != null) {
+                Image(hero!!, title, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+            } else {
+                Icon(HomeIcons.CommunityTab, null, Modifier.size(48.dp), tint = Am.OnScrim.copy(alpha = 0.7f))
+            }
+        }
+        Spacer(Modifier.height(14.dp))
+    }
+}
+
+@Composable
+private fun CommunityBundleEffectTiles(effects: List<Pair<CommunityItem, app.absentmotion.library.CommunityEffectContent>>, client: CommunityClient) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val gap = 8.dp
+        val columns = ((maxWidth + gap) / ((if (PlatformFeatures.desktop) 96.dp else 76.dp) + gap)).toInt().coerceAtLeast(3)
+        val tile = with(LocalDensity.current) { ((constraints.maxWidth - gap.roundToPx() * (columns - 1)) / columns).toDp() }
+        val shape = RoundedCornerShape(8.dp)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(gap), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            for ((pack, effect) in effects) {
+                val label = if (effect.version == 1L) effect.name else stringResource(R.string.community_effect_version, effect.name, effect.version)
+                Column(Modifier.width(tile), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Box(Modifier.size(tile).clip(shape).background(Am.HomePanel)) {
+                        if (effect.thumbnail != null) {
+                            CommunityEffectThumb(client, pack, effect.thumbnail, shape)
+                        }
+                    }
+                    Text(label, Modifier.fillMaxWidth().padding(top = 4.dp), color = Am.Navy, fontSize = 12.sp, lineHeight = 15.sp,
+                        textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun CommunityEffectThumb(client: CommunityClient, item: CommunityItem, rel: String, shape: RoundedCornerShape) {
     val file by produceState<Result<String>?>(null, item.sha256, rel) {
         value = withContext(Dispatchers.IO) { runCatching { requireNotNull(client.effectPicture(item, rel, hero = false)).path } }
     }
-    when (val shown = file) {
-        null -> Box(Modifier.fillMaxSize().shimmer(shape))
-        else -> shown.getOrNull()?.let { EffectPicture(communityFiles, it, ContentScale.Crop) }
+    var onScreen by remember { mutableStateOf(false) }
+    Box(Modifier.fillMaxSize().onGloballyPositioned { onScreen = !it.boundsInWindow().isEmpty }) {
+        when (val shown = file) {
+            null -> Box(Modifier.fillMaxSize().shimmer(shape))
+            else -> if (onScreen) shown.getOrNull()?.let { EffectPicture(communityFiles, it, ContentScale.Crop) }
+        }
     }
 }
 
@@ -1237,14 +1472,14 @@ internal suspend fun <T> withRetries(tries: Int, pause: Long, load: suspend () -
     return result
 }
 
-internal fun decodeCommunityThumb(bytes: ByteArray?): ImageBitmap? {
+internal fun decodeCommunityThumb(bytes: ByteArray?, limit: Int = 512): ImageBitmap? {
     if (bytes == null || bytes.isEmpty()) return null
     return try {
         val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
         if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
         val sampled = android.graphics.BitmapFactory.Options().apply {
-            inSampleSize = pictureSample(maxOf(bounds.outWidth, bounds.outHeight), 512)
+            inSampleSize = pictureSample(maxOf(bounds.outWidth, bounds.outHeight), limit)
         }
         BitmapFactory.decodeByteArray(bytes, 0, bytes.size, sampled)?.asImageBitmap()
     } catch (_: Throwable) {

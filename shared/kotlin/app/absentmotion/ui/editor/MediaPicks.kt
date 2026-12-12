@@ -120,6 +120,7 @@ internal suspend fun EditorState.addSounds(context: Context, uris: List<Uri>) {
         for (uri in uris) {
             val declared = audioDeclaration(context, uri)
             val media = if (declared == null) null else keepCopy(context, declared)
+            if (media != null && app.absentmotion.editor.inCache(context, media.uri)) continue
             if (media == null || media.duration <= 0) Toast.makeText(context, mediaTroubleOf(context, uri) ?: AppText.get(R.string.library_err_unsupported_type), Toast.LENGTH_LONG).show()
             else addAudio(media)
         }
@@ -127,11 +128,12 @@ internal suspend fun EditorState.addSounds(context: Context, uris: List<Uri>) {
 }
 
 internal suspend fun EditorState.keepPickedCopy(context: Context, media: MediaDeclaration, alwaysCopy: Boolean): MediaDeclaration? =
-    keepCopy(context, media, always = alwaysCopy).takeIf { !alwaysCopy || store.inMediaFolder(it.uri) }
+    keepCopy(context, media, always = alwaysCopy).takeIf { (!alwaysCopy || store.inMediaFolder(it.uri)) && !app.absentmotion.editor.inCache(context, it.uri) }
 
 internal suspend fun EditorState.pickBlipSound(context: Context, uri: Uri, layerId: Long, effect: Int) {
     keepAccess(context, listOf(uri))
     val media = audioDeclaration(context, uri)?.let { keepCopy(context, it) }?.takeIf { it.duration > 0 }
+    if (media != null && app.absentmotion.editor.inCache(context, media.uri)) return
     if (media == null) {
         Toast.makeText(context, mediaTroubleOf(context, uri) ?: AppText.get(R.string.library_err_unsupported_type), Toast.LENGTH_LONG).show()
         return

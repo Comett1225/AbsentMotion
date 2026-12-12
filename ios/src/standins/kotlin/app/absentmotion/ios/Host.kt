@@ -64,18 +64,19 @@ object IosBack {
 object IosGallery {
     private class Item(val id: String, val name: String, val video: Boolean, val durationMs: Long, val added: Long, val modified: Long, val albumId: String, val album: String, val mime: String)
 
-    private val byKey = java.util.concurrent.ConcurrentHashMap<Long, Item>()
+    @Volatile private var byKey: Map<Long, Item> = emptyMap()
+    private val fileLocks = java.util.concurrent.ConcurrentHashMap<Long, Any>()
     private var listed: Pair<Long, List<Item>>? = null
 
     private fun key(id: String): Long = id.fold(1125899906842597L) { h, c -> 31 * h + c.code } and Long.MAX_VALUE
 
     private fun items(): List<Item> {
-        synchronized(this) { listed?.takeIf { System.currentTimeMillis() - it.first < 2000 }?.second }?.let { return it }
+        synchronized(this) { listed?.takeIf { System.currentTimeMillis() - it.first < 2000 }?.second ?: run { listed = null; null } }?.let { return it }
         val list = IosHost.native?.galleryList().orEmpty().mapNotNull { row ->
             val f = row.split('\t')
             if (f.size < 9) null else Item(f[0], f[1], f[2] == "1", f[3].toLongOrNull() ?: 0, f[4].toLongOrNull() ?: 0, f[5].toLongOrNull() ?: 0, f[6], f[7], f[8])
         }
-        list.forEach { byKey[key(it.id)] = it }
+        byKey = list.associateBy { key(it.id) }
         synchronized(this) { listed = System.currentTimeMillis() to list }
         return list
     }
@@ -97,26 +98,38 @@ object IosGallery {
             else -> return null
         }
         val columns = projection ?: arrayOf("_id", "_display_name", "mime_type")
-        val rows = (if (IosGalleryAccess.level() >= IosGalleryAccess.Limited) items() else emptyList()).filter { it.video == video }.map { item ->
-            Array<Any?>(columns.size) { i ->
-                when (columns[i]) {
-                    "_id" -> key(item.id); "_display_name" -> item.name; "bucket_id" -> item.albumId; "bucket_display_name" -> item.album
-                    "date_added" -> item.added; "date_modified" -> item.modified; "mime_type" -> item.mime; "duration" -> item.durationMs
-                    "_size" -> 0L; else -> null
-                }
-            }
-        }
+        val wanted = selection?.split(" AND ")?.mapIndexed { i, part -> part.substringBefore('=').trim() to args?.getOrNull(i) }.orEmpty()
+        val none = IosGalleryAccess.level() < IosGalleryAccess.Limited || wanted.any { (column, arg) -> column == "_size" && arg != "0" }
+        val rows = (if (none) emptyList() else items()).filter { item -> item.video == video && wanted.all { (column, arg) -> value(item, column)?.toString() == arg } }
+            .map { item -> Array(columns.size) { i -> value(item, columns[i]) } }
         return android.database.DeskCursor(columns, rows)
+    }
+
+    private fun value(item: Item, column: String): Any? = when (column) {
+        "_id" -> key(item.id); "_display_name" -> item.name; "bucket_id" -> item.albumId; "bucket_display_name" -> item.album
+        "date_added" -> item.added; "date_modified" -> item.modified; "mime_type" -> item.mime; "duration" -> item.durationMs
+        "_size" -> 0L; else -> null
     }
 
     fun mime(uri: android.net.Uri): String? = item(uri)?.mime
 
     fun fileOf(uri: android.net.Uri): File? {
         val item = item(uri) ?: return null
-        val dir = File(IosOs.cacheDir, "gallery/" + key(item.id))
+        val k = key(item.id)
+        val dir = File(IosOs.cacheDir, "gallery/$k")
         dir.listFiles()?.firstOrNull { it.isFile && !it.name.startsWith(".") }?.let { return it }
-        dir.mkdirs()
-        return IosHost.native?.galleryFile(item.id, dir.path)?.let(::File)?.takeIf { it.isFile }
+        val lock = fileLocks.computeIfAbsent(k) { Any() }
+        synchronized(lock) {
+            dir.listFiles()?.firstOrNull { it.isFile && !it.name.startsWith(".") }?.let { return it }
+            val staging = File(dir, ".tmp-${java.util.UUID.randomUUID()}").apply { mkdirs() }
+            return try {
+                val built = IosHost.native?.galleryFile(item.id, staging.path)?.let(::File)?.takeIf { it.isFile } ?: return null
+                val dest = File(dir, built.name)
+                if (built.renameTo(dest)) dest else built.takeIf { it.isFile }
+            } finally {
+                staging.deleteRecursively()
+            }
+        }
     }
 
     fun thumbnail(uri: android.net.Uri, side: Int): android.graphics.Bitmap? {

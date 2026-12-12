@@ -85,10 +85,23 @@ std::string Ansi(const std::wstring& w) {
     return s;
 }
 
-std::wstring Plain(const std::wstring& path) {
+bool Lossy(const std::wstring& s) {
     BOOL lossy = FALSE;
-    if (GetACP() == CP_UTF8 || !WideCharToMultiByte(CP_ACP, WC_NO_BEST_FIT_CHARS, path.data(), (int)path.size(), nullptr, 0, nullptr, &lossy) || !lossy)
-        return path;
+    return GetACP() != CP_UTF8 && WideCharToMultiByte(CP_ACP, WC_NO_BEST_FIT_CHARS, s.data(), (int)s.size(), nullptr, 0, nullptr, &lossy) && lossy;
+}
+
+std::wstring Hex(const std::wstring& w) {
+    static const wchar_t digits[] = L"0123456789abcdef";
+    std::wstring out;
+    for (unsigned char c : Narrow(w)) {
+        out += digits[c >> 4];
+        out += digits[c & 15];
+    }
+    return out;
+}
+
+std::wstring Plain(const std::wstring& path) {
+    if (!Lossy(path)) return path;
     std::wstring shorter(GetShortPathNameW(path.c_str(), nullptr, 0), L'\0');
     const DWORD n = shorter.empty() ? 0 : GetShortPathNameW(path.c_str(), shorter.data(), (DWORD)shorter.size());
     return n && n < shorter.size() ? shorter.substr(0, n) : path;
@@ -255,13 +268,17 @@ int Run() {
     GuardArchive(cfg.options, extra);
     args.insert(args.end(), cfg.options.begin(), cfg.options.end());
     args.insert(args.end(), extra.begin(), extra.end());
-    args.push_back(L"-Djpackage.app-path=" + exe);
-    if (!cfg.mainClass.empty()) args.push_back(cfg.mainClass);
+    std::vector<std::wstring> user;
     int count = 0;
     if (wchar_t** given = CommandLineToArgvW(GetCommandLineW(), &count)) {
-        for (int i = (std::min)(count, 1); i < count; i++) args.push_back(Plain(given[i]));
+        for (int i = (std::min)(count, 1); i < count; i++) user.push_back(Plain(given[i]));
         LocalFree(given);
     }
+    for (size_t i = 0; i < user.size(); i++)
+        if (Lossy(user[i])) args.push_back(L"-Dam.arg" + std::to_wstring(i) + L"=" + Hex(user[i]));
+    args.push_back(L"-Djpackage.app-path=" + exe);
+    if (!cfg.mainClass.empty()) args.push_back(cfg.mainClass);
+    args.insert(args.end(), user.begin(), user.end());
     std::vector<std::string> narrow;
     for (const std::wstring& a : args) narrow.push_back(Ansi(a));
     std::vector<char*> argv;

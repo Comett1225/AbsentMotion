@@ -67,6 +67,7 @@ object VideoDownloader : VideoFetcher {
         23_027_305, "423c80b957330cf0ebb92b9b20f2294c292144a441bdb0ceb8c69d14928e569b",
     )
     private val lock = Mutex()
+    private val installLock = Mutex()
     private val changes = MutableStateFlow(0)
     override val revision = changes.asStateFlow()
     @Volatile private var running = false
@@ -94,7 +95,7 @@ object VideoDownloader : VideoFetcher {
         changes.value += 1
     }
 
-    override suspend fun install(context: Context, progress: (Float) -> Unit): Unit = withContext(Dispatchers.IO) {
+    override suspend fun install(context: Context, progress: (Float) -> Unit): Unit = withContext(Dispatchers.IO) { installLock.withLock {
         app.absentmotion.platform.MobileData.check()
         val dir = folder(context)
         check(dir.isDirectory || dir.mkdirs()) { context.getString(R.string.downloader_engine_failed) }
@@ -120,7 +121,7 @@ object VideoDownloader : VideoFetcher {
             prefs(context).edit().putString("engine", tag).putLong("checked", System.currentTimeMillis()).apply()
         }
         progress(1f)
-    }
+    } }
 
     override suspend fun updateIfDue(context: Context): Unit = withContext(Dispatchers.IO) {
         if (!installed(context)) return@withContext

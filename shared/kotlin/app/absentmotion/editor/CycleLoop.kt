@@ -12,6 +12,8 @@ import kotlin.math.abs
 
 internal enum class CycleMode { Repeat, PingPong }
 
+internal const val MAX_LOOP_KEYS = 20_000
+
 internal data class CycleSettings(
     val mode: CycleMode = CycleMode.Repeat,
     val repeats: Int = 3,
@@ -68,6 +70,7 @@ internal fun Layer.withCycleLoop(ref: PropRef, settings: CycleSettings): Layer? 
     val repeats = settings.repeats.coerceIn(1, 20)
     var pause = (settings.pauseMs.toFloat() / length).coerceIn(0f, 0.9f)
     val blocks = if (settings.mode == CycleMode.PingPong) repeats * 2 else repeats
+    if (keys.size.toLong() * blocks > MAX_LOOP_KEYS) return null
     val available = (1f - first).coerceAtLeast(0f)
     val required = blocks * span + (blocks - 1) * pause
     val factor = if (required > available && available > 0f) available / required else 1f

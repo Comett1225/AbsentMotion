@@ -32,7 +32,7 @@ class DateTimeFormatter private constructor(private val pattern: String?, privat
     fun format(temporal: TemporalAccessor): String {
         val zone = ZoneId.systemDefault()
         val f = NSDateFormatter()
-        f.locale = NSLocale(localeIdentifier = locale.toLanguageTag().replace('-', '_') + if (ascii) "@numbers=latn" else "")
+        f.locale = NSLocale(localeIdentifier = locale.toLanguageTag().replace('-', '_') + if (pattern != null) "@calendar=gregorian;numbers=latn" else if (ascii) "@numbers=latn" else "")
         f.timeZone = (temporal as? java.time.ZonedDateTime)?.zone?.let { ZoneId.of(it.id) }?.let { platform.Foundation.NSTimeZone.timeZoneWithName(it.id) } ?: platform.Foundation.NSTimeZone.localTimeZone
         if (pattern != null) f.dateFormat = pattern else {
             f.dateStyle = when (style) {

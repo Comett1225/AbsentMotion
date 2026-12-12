@@ -421,6 +421,7 @@ void DrawModel(SkCanvas* canvas, const Layer& l, double timeMs, float alpha, con
     if (!l.tints.empty() && !m.parts.empty()) {
         int most = -1;
         for (const auto& [index, tint] : l.tints) most = std::max(most, index);
+        most = std::min(most, *std::max_element(m.parts.begin(), m.parts.end()));
         if (most >= 0) tints.assign((size_t)most + 1, 0xffffffff);
         for (const auto& [index, tint] : l.tints) if (index >= 0 && (size_t)index < tints.size()) tints[(size_t)index] = tint;
     }

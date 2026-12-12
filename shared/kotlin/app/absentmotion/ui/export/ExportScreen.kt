@@ -1540,7 +1540,7 @@ private fun FormatFields(kind: ExportKind, scene: Scene, s: ExportSettings, onRe
         }
     }
     if (moving) {
-        FrameRateField(if (images) VideoFrameRates + scene.fps else GifFrameRates, s, onChange)
+        FrameRateField(if (images) VideoFrameRates + scene.fps + s.fps else GifFrameRates, s, onChange)
         SmoothingFields(scene, s, w, h, kind == ExportKind.Video, onChange, onReason, onHelp)
     }
     val lossy = images && s.image.lossy
@@ -1837,27 +1837,47 @@ private fun DeskExport(
                     }
                 }
                 Divider()
-                Row(Modifier.fillMaxWidth().height(68.dp).background(Am.Card).padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-                    val space = when (storage) {
-                        StorageStatus.Enough -> null
-                        is StorageStatus.Low -> stringResource(R.string.export_space_low)
-                        is StorageStatus.NotEnough -> stringResource(R.string.export_space_not_enough)
-                    }
-                    DeskStat(stringResource(R.string.export_available_space), freeText(free), space)
-                    DeskStat(stringResource(R.string.export_estimated_size), if (estimate < 0) stringResource(if (calculating) R.string.export_calculating else R.string.export_time_unknown) else formatBytes(estimate), null)
-                    DeskStat(stringResource(R.string.export_estimated_time), timeMs?.let { timeLabel(it).text() } ?: stringResource(if (calculating) R.string.export_calculating else R.string.export_time_unknown), null)
-                    Spacer(Modifier.weight(1f))
-                    if (!single) Row(Modifier.clip(RoundedCornerShape(8.dp)).deskPress(8.dp).clickable { onTemplate(!asTemplate) }.padding(start = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(stringResource(R.string.also_keep_a_copy_as_a), color = Navy, fontSize = 13.sp, maxLines = 1)
+                val space = when (storage) {
+                    StorageStatus.Enough -> null
+                    is StorageStatus.Low -> stringResource(R.string.export_space_low)
+                    is StorageStatus.NotEnough -> stringResource(R.string.export_space_not_enough)
+                }
+                val sizeValue = if (estimate < 0) stringResource(if (calculating) R.string.export_calculating else R.string.export_time_unknown) else formatBytes(estimate)
+                val timeValue = timeMs?.let { timeLabel(it).text() } ?: stringResource(if (calculating) R.string.export_calculating else R.string.export_time_unknown)
+                val statsRow: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {
+                    DeskStat(stringResource(R.string.export_available_space), freeText(free), space, Modifier.weight(1f, fill = false))
+                    DeskStat(stringResource(R.string.export_estimated_size), sizeValue, null, Modifier.weight(1f, fill = false))
+                    DeskStat(stringResource(R.string.export_estimated_time), timeValue, null, Modifier.weight(1f, fill = false))
+                }
+                val templateControl: @Composable (Modifier) -> Unit = { m ->
+                    Row(m.clip(RoundedCornerShape(8.dp)).deskPress(8.dp).clickable { onTemplate(!asTemplate) }.padding(start = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(stringResource(R.string.also_keep_a_copy_as_a), Modifier.weight(1f, fill = false), color = Navy, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Box(Modifier.size(32.dp).clickable(onClick = onTemplateInfo), Alignment.Center) {
                             Icon(ExportIcons.Info, stringResource(R.string.export_info), Modifier.size(18.dp), tint = Am.HomeDim)
                             HoldName(stringResource(R.string.export_info))
                         }
                         ExportSwitch(asTemplate, onTemplate, Am.HomeAccent, Am.HomeAccent.copy(alpha = 0.5f))
                     }
+                }
+                val exportAction: @Composable () -> Unit = {
                     Column(horizontalAlignment = Alignment.End) {
                         if (blocked != null) Text(blocked.text(), Modifier.widthIn(max = 220.dp), color = Alert, fontSize = 12.sp, lineHeight = 15.sp, maxLines = 2, textAlign = TextAlign.End)
                         DeskButton(stringResource(R.string.export), true, onStart, enabled = idle && (blocked == null || storage is StorageStatus.NotEnough))
+                    }
+                }
+                if (width >= 960.dp) {
+                    Row(Modifier.fillMaxWidth().heightIn(min = 68.dp).background(Am.Card).padding(horizontal = 20.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically, content = statsRow)
+                        if (!single) templateControl(Modifier.widthIn(max = 310.dp))
+                        exportAction()
+                    }
+                } else {
+                    Column(Modifier.fillMaxWidth().background(Am.Card).padding(horizontal = 20.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically, content = statsRow)
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                            if (!single) templateControl(Modifier.weight(1f)) else Spacer(Modifier.weight(1f))
+                            exportAction()
+                        }
                     }
                 }
             }
@@ -1866,10 +1886,10 @@ private fun DeskExport(
 }
 
 @Composable
-private fun DeskStat(label: String, value: String, warn: String?) {
-    Column {
-        Text(label, color = NoteGrey, fontSize = 12.sp, maxLines = 1)
-        Text(value + (warn?.let { " \u00B7 $it" } ?: ""), color = if (warn != null) Alert else Navy, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1, style = Mixed)
+private fun DeskStat(label: String, value: String, warn: String?, modifier: Modifier = Modifier) {
+    Column(modifier) {
+        Text(label, color = NoteGrey, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(value + (warn?.let { " \u00B7 $it" } ?: ""), color = if (warn != null) Alert else Navy, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis, style = Mixed)
     }
 }
 
@@ -1959,6 +1979,7 @@ private fun BundleFields(
 
 @Composable
 private fun SaveInField(settings: app.absentmotion.library.AppSettings) {
+    if (!app.absentmotion.platform.PlatformFeatures.exportFolders) return
     val folder = settings.bundlesFolder
     val view = app.absentmotion.ui.home.folderView(folder)
     val pick = app.absentmotion.ui.home.rememberBundleFolderPicker(settings)

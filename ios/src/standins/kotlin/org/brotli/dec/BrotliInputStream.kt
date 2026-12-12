@@ -26,7 +26,7 @@ class BrotliInputStream(private val source: InputStream) : InputStream() {
 
     private companion object {
         fun decode(input: ByteArray): ByteArray = memScoped {
-            val size = alloc<size_tVar>()
+            val size = alloc<size_tVar>().apply { value = app.absentmotion.fonts.MAX_FONT_BYTES.toULong() }
             val out = input.usePinned { am_jni_brotli(if (input.isEmpty()) null else it.addressOf(0).reinterpret(), input.size.toULong(), size.ptr) }
                 ?: throw IOException("Broken Brotli data")
             try { out.readBytes(size.value.toInt()) } finally { platform.posix.free(out) }

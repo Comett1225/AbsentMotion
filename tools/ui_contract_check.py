@@ -161,7 +161,8 @@ class UiContracts(unittest.TestCase):
         self.assertLess(text.index('if (fromMs > layer.endTime || toMs < layer.startTime) return null'), text.index('produceState('))
 
     def test_camera_selection_resets_transform_tabs(self):
-        self.assertIn('var tab by remember(selected.kind)', source('ui/editor/LayerTools.kt'))
+        self.assertIn('if (oldKind != newKind) transformTab = 0', source('editor/EditorState.kt'))
+        self.assertIn('val shown = state.transformTab.takeIf(usableTab) ?: 0', source('ui/editor/LayerTools.kt'))
 
     def test_animation_button_floats_over_the_preview_in_both_layouts(self):
         tools = source('ui/editor/LayerTools.kt')
@@ -204,8 +205,10 @@ class UiContracts(unittest.TestCase):
         reset = source('editor/EditorActions.kt').split('internal fun Scene.resetTransform', 1)[1].split('\nfun EditorState.toggleKeyframe', 1)[0]
         for tab, ref in [(1, 'PropRef.Rotation'), (2, 'PropRef.Scale'), (3, 'PropRef.Tilt')]:
             self.assertTrue(any(line.strip().startswith(f'{tab} -> ') and f'resetValue({ref}' in line for line in reset.splitlines()))
-        self.assertIn('val usable = i <= SIZE_TAB || selected.kind != "camera"', text)
-        self.assertIn('PanelIcon(icon, tint, size = 17.dp)\n                    Text(\n                        stringResource(names[if (i == 0 && shown == PIVOT_TAB) PIVOT_TAB else i])', text)
+        self.assertIn('val usableTab: (Int) -> Boolean = { i -> i <= SIZE_TAB || selected.kind != "camera" || (i == TILT_TAB && state.scene.depthOrder) }', text)
+        self.assertIn('val usable = usableTab(i)', text)
+        self.assertIn('val pivotShown = i == 0 && canPivot && shown == PIVOT_TAB', text)
+        self.assertIn('PanelIcon(icon, tint, size = 17.dp)\n                    Text(\n                        stringResource(names[if (pivotShown) PIVOT_TAB else i])', text)
         self.assertIn('2 -> if (layer.kind == "camera") CameraSizeTab(state, layer) else SizeTab(state, layer)', source('ui/editor/panels/MoveTransformPanel.kt'))
 
     def test_scale_link_is_saved_on_the_layer_and_the_ruler_glides(self):

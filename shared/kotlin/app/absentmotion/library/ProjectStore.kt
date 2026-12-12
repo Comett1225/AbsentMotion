@@ -321,8 +321,9 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
         val ids = all.toSet()
         val ownUris = LinkedHashSet<String>()
         for (id in ids) {
-            val own = listOfNotNull(text(id)) + versions.list(id).mapNotNull { runCatching { it.file.readText() }.getOrNull() }
-            own.flatMapTo(ownUris) { runCatching { Scene.parse(it).node.keptUris() }.getOrDefault(emptySet()) }
+            for (file in listOf(sceneFile(id)) + versions.list(id).map { it.file }) {
+                runCatching { file.bufferedReader().use { Scene.parse(it) }.node.keptUris() }.getOrNull()?.let(ownUris::addAll)
+            }
         }
         val owners = (ids + ownUris.mapNotNull(::ownerOf)).distinct()
         for (id in ids) {

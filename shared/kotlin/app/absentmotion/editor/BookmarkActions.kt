@@ -34,6 +34,8 @@ internal fun hasBookmarkNear(sorted: List<Int>, time: Int, tolerance: Double): B
     return next < sorted.size && abs(sorted[next] - time) <= tolerance || next > 0 && abs(sorted[next - 1] - time) <= tolerance
 }
 
+internal fun Scene.isClipBeat(layer: Layer, t: Int): Boolean = frameAt(t) in frameAt(layer.startTime)..frameAt(layer.endTime)
+
 internal suspend fun analyzeLayerBeats(context: Context, scene: Scene, layer: Layer): BeatAnalysis {
     if (layer.soundUri == null) error(AppText.get(R.string.edit_beats_select_layer))
     val lengthMs = layer.endTime - layer.startTime
@@ -101,7 +103,7 @@ internal fun EditorState.applyBeatMarkers(
             Scene(
                 s.node.copy(
                     children = s.node.children.filterNot { c ->
-                        c.name == "bookmark" && c["beat"] == "1" && c["t"]?.toIntOrNull()?.let { it in layer.startTime..layer.endTime } == true
+                        c.name == "bookmark" && c["beat"] == "1" && c["t"]?.toIntOrNull()?.let { s.isClipBeat(layer, it) } == true
                     },
                 ),
             )
@@ -118,7 +120,7 @@ internal fun EditorState.clearClipBookmarks(layer: Layer): Int {
     var removed = 0
     edit { s ->
         val filtered = s.node.children.filterNot { c ->
-            val drop = c.name == "bookmark" && c["t"]?.toIntOrNull()?.let { it in layer.startTime..layer.endTime } == true
+            val drop = c.name == "bookmark" && c["beat"] == "1" && c["t"]?.toIntOrNull()?.let { s.isClipBeat(layer, it) } == true
             if (drop) removed++
             drop
         }

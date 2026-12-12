@@ -95,7 +95,7 @@ internal fun ColorFillPanel(state: EditorState, layer: Layer, mediaTab: Boolean,
                 val media = mediaDeclaration(context, uri)?.takeIf { !it.type.startsWith("video/") || it.duration > 0 }
                 if (media == null) unsupportedPick(context, uri) else {
                     val kept = state.keepCopy(context, media)
-                    if (state.groupPath == group) state.fillWithMedia(id, kept)
+                    if (state.groupPath == group && !app.absentmotion.editor.inCache(context, kept.uri)) state.fillWithMedia(id, kept)
                 }
             }
         }

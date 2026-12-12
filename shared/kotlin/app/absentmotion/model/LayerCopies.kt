@@ -18,10 +18,21 @@ fun copyLayers(
             result = result.withSiblingRefs(ids::get)
         }
         if (node.name == "valueLink") node["layer"]?.toLongOrNull()?.let { id -> ids[id]?.let { result = result.with("layer", "$it") } }
-        return result.copy(children = node.children.map(::remap))
+        if (node.name == "beatLink") node["target"]?.toLongOrNull()?.let { id -> ids[id]?.let { result = result.with("target", "$it") } }
+        if (node.name == "kf") node["gen"]?.let { retaggedBeatKey(it, ids) }?.let { result = result.with("gen", it) }
+        val children = node.children.filterNot { it.name == "beatLink" && it["target"]?.toLongOrNull()?.let(ids::containsKey) != true }
+        return result.copy(children = children.map(::remap))
     }
     val shift = if (startTime == null || layers.isEmpty()) 0 else startTime - layers.minOf { it.startTime }
     return layers.map { move(Layer(remap(it.node)), it.startTime + shift) }
+}
+
+internal fun retaggedBeatKey(gen: String, ids: Map<Long, Long>): String? {
+    val parts = gen.split(':')
+    if (parts.size < 2 || parts[0] != "beatlink") return null
+    val source = parts[1].toLongOrNull()?.let(ids::get) ?: return null
+    val target = parts.getOrNull(3)?.let { it.toLongOrNull()?.let(ids::get)?.toString() ?: it }
+    return (listOf("beatlink", "$source") + parts.subList(2, minOf(parts.size, 3)) + listOfNotNull(target)).joinToString(":")
 }
 
 internal fun Scene.withCopiedLayerIds(): Scene {

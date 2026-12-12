@@ -1493,6 +1493,12 @@
     <string name="beat_strength">Intensidad</string>
     <string name="beat_markers">Añadir marcadores</string>
     <string name="beat_found">%1$s pulsos encontrados</string>
+    <string name="beat_add">Agregar beat</string>
+    <string name="beat_delete">Eliminar beat</string>
+    <string name="beat_auto_generate">Generar automáticamente</string>
+    <string name="beat_intensity_light">Leve</string>
+    <string name="beat_intensity_intense">Intenso</string>
+    <string name="beat_shift">Desfase</string>
     <string name="beat_none">No se encontraron pulsos</string>
     <string name="beat_bass">Graves</string>
     <string name="beat_mid">Medios</string>
@@ -2503,6 +2509,8 @@
     <string name="export_filename_generated">Se genera al exportar</string>
     <string name="export_filename_random">Nombre de archivo numérico aleatorio</string>
     <string name="settings_transition_in_preview">Botón de transición en la vista previa</string>
+    <string name="settings_packs_in_categories">Mostrar Más efectos en las categorías</string>
+    <string name="effects_section_default">Predeterminado</string>
     <string name="transition_hide">Ocultar botón de transición</string>
     <string name="caption_scope_clip">Los subtítulos usarán solo el clip seleccionado.</string>
     <string name="caption_intro">Genera subtítulos automáticos para tu proyecto o para un solo clip.</string>

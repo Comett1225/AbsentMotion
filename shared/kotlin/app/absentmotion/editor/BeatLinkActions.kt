@@ -20,9 +20,10 @@ internal fun EditorState.applyBeatLinkHits(
 ): Int {
     val source = scene.layer(sourceId)?.takeIf { it.soundUri != null } ?: return 0
     if (scene.layer(targetId) == null || hits.isEmpty()) return 0
+    val fps = scene.fps
     val project = hits.map { hit ->
-        Beat((source.startTime + hit.atMs).roundToInt(), hit.strength)
-    }
+        Beat(scene.frameStart(((source.startTime + hit.atMs) * fps / 1000.0).roundToInt()), hit.strength)
+    }.distinctBy { it.atMs }
     var applied = 0
     edit { s ->
         var next = s
@@ -35,17 +36,19 @@ internal fun EditorState.applyBeatLinkHits(
         val target = next.layer(targetId) ?: return@edit next
         val keyedBefore = target.hasBeatKeys(property)
         val base = if (keyedBefore) null else target.beatBase(property) ?: return@edit next
-        next = next.withBeatLink(targetId, project, property, strength, tag = beatTag(sourceId, property))
+        next = next.withBeatLink(targetId, project, property, strength, tag = beatTag(sourceId, property, targetId))
         if (next.layer(targetId)?.hasBeatKeys(property) != true) return@edit next
         val times = project.map { it.atMs }
-        val markerTimes = if (markers) times.map { next.frameStart(next.frameAt(it)) }.distinct() else times
+        val had = next.bookmarks.toHashSet()
+        val markerTimes = times
+        val owned = if (markers) markerTimes.filter { it !in had } else markerTimes
         val record = BeatLinkRecord(
             targetId = targetId,
             property = property,
             band = band,
             strength = strength,
             markers = markers,
-            beats = markerTimes,
+            beats = owned,
             base = base,
             mode = mode,
             sensitivity = sensitivity,

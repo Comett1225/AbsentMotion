@@ -2177,7 +2177,7 @@
    "name": "ultra-motion",
    "title": "Ultra Motion",
    "creator": "Ultra Motion",
-   "description": "207 effects collected by Ultra Motion from Alight Motion modders: colour grading, glows and flares, blurs and sharpening, glitches and VHS looks, warps and water, wipes and keys, shakes, tunnels, space scenes and 3D rooms. Effects that reuse shader code name its authors in their description (Inigo Quilez, David Hoskins, Nikita Miropolskiy, Pascal Gilcher, Mårten Rånge, mercury, P_Malin, Ruofei Du).",
+   "description": "209 effects collected by Ultra Motion from Alight Motion modders: colour grading, glows and flares, blurs and sharpening, glitches and VHS looks, warps and water, wipes and keys, shakes, tunnels, space scenes and 3D rooms. Effects that reuse shader code name its authors in their description (Inigo Quilez, David Hoskins, Nikita Miropolskiy, Pascal Gilcher, Mårten Rånge, mercury, P_Malin, Ruofei Du).",
    "tags": [
     "Color",
     "Glow",
@@ -2190,8 +2190,8 @@
    ],
    "added": "2026-12-03T14:18:16Z",
    "file": "effects/ultra-motion/ultra-motion.abmfx",
-   "bytes": 1040401,
-   "sha256": "340cddf91f2bfbba5a41c9af83f2bc97309b4875ca206b872b3e9a45c857b6a7",
+   "bytes": 1046121,
+   "sha256": "50c0d93a779ffff8b956919020c1c11563a1ed5ed41f321e31c6ca7cf714b631",
    "minVersion": 61,
    "credit": "Collected by Ultra Motion from many modders (github.com/Hibandd122/AlightMotionUltra); no licence given",
    "contents": [
@@ -3748,9 +3748,3432 @@
      "minVersion": 63,
      "thumbnail": "effects/ultra-motion/thumbs/zoom-blur-trails.webp",
      "hero": "effects/ultra-motion/thumbs/zoom-blur-trails.hero.webp"
+    },
+    {
+     "id": "ultra-motion.colorista",
+     "name": "Three-Way Color Wheels",
+     "version": 1,
+     "minVersion": 67,
+     "thumbnail": "effects/ultra-motion/thumbs/colorista.webp",
+     "hero": "effects/ultra-motion/thumbs/colorista.hero.webp"
+    },
+    {
+     "id": "ultra-motion.advanced-color-grading-2",
+     "name": "Advanced Color Grading 2",
+     "version": 1,
+     "minVersion": 67,
+     "thumbnail": "effects/ultra-motion/thumbs/advanced-color-grading-2.webp",
+     "hero": "effects/ultra-motion/thumbs/advanced-color-grading-2.hero.webp"
     }
    ],
    "cover": "ultra-motion.neon-fractal-rings",
+   "official": true
+  },
+  {
+   "kind": "effect",
+   "name": "studio-fx",
+   "title": "AE Studio",
+   "creator": "AbsentMotion",
+   "description": "247 effects inspired by the Sapphire plugins for After Effects: glows, glints, flares and light leaks, blurs and defocus, distortions and warps, kaleidoscopes, textures and generators, lightning, film and video damage looks, and dozens of transitions and wipes. Each effect's description names the effect it is based on.",
+   "tags": [
+    "Glow",
+    "Blur",
+    "Distort",
+    "Transition",
+    "Color",
+    "Texture",
+    "Procedural",
+    "Film"
+   ],
+   "added": "2026-12-10T10:32:16Z",
+   "file": "effects/studio-fx/studio-fx.abmfx",
+   "bytes": 392079,
+   "sha256": "693686fa5465c0839cd14240bbbae464f5a0da48c851bf63d79c660b690b1f99",
+   "minVersion": 61,
+   "credit": "Effect list from krutkrutaya's pull request #81; every shader written new by the AbsentMotion team",
+   "contents": [
+    {
+     "id": "studio-fx.advanced-defocus",
+     "name": "Iris Defocus",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/advanced-defocus.webp",
+     "hero": "effects/studio-fx/thumbs/advanced-defocus.hero.webp"
+    },
+    {
+     "id": "studio-fx.aurora",
+     "name": "Northern Aurora",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/aurora.webp",
+     "hero": "effects/studio-fx/thumbs/aurora.hero.webp"
+    },
+    {
+     "id": "studio-fx.auto-paint",
+     "name": "Auto Paint",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/auto-paint.webp",
+     "hero": "effects/studio-fx/thumbs/auto-paint.hero.webp"
+    },
+    {
+     "id": "studio-fx.band-pass",
+     "name": "Band Pass Filter",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/band-pass.webp",
+     "hero": "effects/studio-fx/thumbs/band-pass.hero.webp"
+    },
+    {
+     "id": "studio-fx.beauty",
+     "name": "Skin Beauty Smooth",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/beauty.webp",
+     "hero": "effects/studio-fx/thumbs/beauty.hero.webp"
+    },
+    {
+     "id": "studio-fx.blur-channels",
+     "name": "Channel Blur",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/blur-channels.webp",
+     "hero": "effects/studio-fx/thumbs/blur-channels.hero.webp"
+    },
+    {
+     "id": "studio-fx.blur-chroma",
+     "name": "Luma Chroma Blur",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/blur-chroma.webp",
+     "hero": "effects/studio-fx/thumbs/blur-chroma.hero.webp"
+    },
+    {
+     "id": "studio-fx.blur-mo-curves",
+     "name": "Curved Motion Blur",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/blur-mo-curves.webp",
+     "hero": "effects/studio-fx/thumbs/blur-mo-curves.hero.webp"
+    },
+    {
+     "id": "studio-fx.blur-motion",
+     "name": "Directional Motion Blur",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/blur-motion.webp",
+     "hero": "effects/studio-fx/thumbs/blur-motion.hero.webp"
+    },
+    {
+     "id": "studio-fx.bokeh-lights",
+     "name": "Bokeh Lights",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/bokeh-lights.webp",
+     "hero": "effects/studio-fx/thumbs/bokeh-lights.hero.webp"
+    },
+    {
+     "id": "studio-fx.brush-chalk",
+     "name": "Chalk Pastel",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/brush-chalk.webp",
+     "hero": "effects/studio-fx/thumbs/brush-chalk.hero.webp"
+    },
+    {
+     "id": "studio-fx.brush-oil",
+     "name": "Oil Paint",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/brush-oil.webp",
+     "hero": "effects/studio-fx/thumbs/brush-oil.hero.webp"
+    },
+    {
+     "id": "studio-fx.card-flip",
+     "name": "Card Flip",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/card-flip.webp",
+     "hero": "effects/studio-fx/thumbs/card-flip.hero.webp"
+    },
+    {
+     "id": "studio-fx.cartoon-paint",
+     "name": "Cartoon Paint",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/cartoon-paint.webp",
+     "hero": "effects/studio-fx/thumbs/cartoon-paint.hero.webp"
+    },
+    {
+     "id": "studio-fx.caustics",
+     "name": "Water Caustics",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/caustics.webp",
+     "hero": "effects/studio-fx/thumbs/caustics.hero.webp"
+    },
+    {
+     "id": "studio-fx.channel-switcher",
+     "name": "Channel Switcher",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/channel-switcher.webp",
+     "hero": "effects/studio-fx/thumbs/channel-switcher.hero.webp"
+    },
+    {
+     "id": "studio-fx.clamp-chroma",
+     "name": "Clamp Chroma",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/clamp-chroma.webp",
+     "hero": "effects/studio-fx/thumbs/clamp-chroma.hero.webp"
+    },
+    {
+     "id": "studio-fx.clouds-color-smooth",
+     "name": "Smooth Color Clouds",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/clouds-color-smooth.webp",
+     "hero": "effects/studio-fx/thumbs/clouds-color-smooth.hero.webp"
+    },
+    {
+     "id": "studio-fx.clouds-mult-color",
+     "name": "Multiply Color Clouds",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/clouds-mult-color.webp",
+     "hero": "effects/studio-fx/thumbs/clouds-mult-color.hero.webp"
+    },
+    {
+     "id": "studio-fx.clouds-perspective",
+     "name": "Perspective Clouds",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/clouds-perspective.webp",
+     "hero": "effects/studio-fx/thumbs/clouds-perspective.hero.webp"
+    },
+    {
+     "id": "studio-fx.clouds-psyko",
+     "name": "Psychedelic Clouds",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/clouds-psyko.webp",
+     "hero": "effects/studio-fx/thumbs/clouds-psyko.hero.webp"
+    },
+    {
+     "id": "studio-fx.clouds-vortex",
+     "name": "Vortex Clouds",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/clouds-vortex.webp",
+     "hero": "effects/studio-fx/thumbs/clouds-vortex.hero.webp"
+    },
+    {
+     "id": "studio-fx.color-fuse",
+     "name": "Color Fuse",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/color-fuse.webp",
+     "hero": "effects/studio-fx/thumbs/color-fuse.hero.webp"
+    },
+    {
+     "id": "studio-fx.convolve",
+     "name": "Optical Convolve",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/convolve.webp",
+     "hero": "effects/studio-fx/thumbs/convolve.hero.webp"
+    },
+    {
+     "id": "studio-fx.crosshatch",
+     "name": "Crosshatch Sketch",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/crosshatch.webp",
+     "hero": "effects/studio-fx/thumbs/crosshatch.hero.webp"
+    },
+    {
+     "id": "studio-fx.defocus-prism",
+     "name": "Prism Defocus",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/defocus-prism.webp",
+     "hero": "effects/studio-fx/thumbs/defocus-prism.hero.webp"
+    },
+    {
+     "id": "studio-fx.diffuse",
+     "name": "Stipple Diffuse",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/diffuse.webp",
+     "hero": "effects/studio-fx/thumbs/diffuse.hero.webp"
+    },
+    {
+     "id": "studio-fx.digital-damage",
+     "name": "Digital Damage",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/digital-damage.webp",
+     "hero": "effects/studio-fx/thumbs/digital-damage.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve-auto-paint",
+     "name": "Paint Dissolve",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve-auto-paint.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve-auto-paint.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve-bubble",
+     "name": "Bubble Dissolve",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve-bubble.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve-bubble.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve-defocus",
+     "name": "Defocus Dissolve",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve-defocus.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve-defocus.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve-diffuse",
+     "name": "Diffuse Dissolve",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve-diffuse.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve-diffuse.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve-digital-damage",
+     "name": "Glitch Dissolve",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve-digital-damage.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve-digital-damage.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve-distort",
+     "name": "Distort Dissolve",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve-distort.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve-distort.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve-edge-rays",
+     "name": "Edge Rays Dissolve",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve-edge-rays.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve-edge-rays.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve-film",
+     "name": "Film Dissolve",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve-film.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve-film.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve-flashbulbs",
+     "name": "Flashbulb Dissolve",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve-flashbulbs.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve-flashbulbs.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve-glare",
+     "name": "Glare Dissolve",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve-glare.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve-glare.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve-glint-rainbow",
+     "name": "Rainbow Glint Dissolve",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve-glint-rainbow.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve-glint-rainbow.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve-glint",
+     "name": "Glint Dissolve",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve-glint.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve-glint.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve-glow",
+     "name": "Glow Dissolve",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve-glow.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve-glow.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve-lens-flare",
+     "name": "Lens Flare Dissolve",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve-lens-flare.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve-lens-flare.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve-light-leak",
+     "name": "Light Leak Dissolve",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve-light-leak.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve-light-leak.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve-luma",
+     "name": "Luma Dissolve",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve-luma.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve-luma.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve-pixel-mosh",
+     "name": "Pixel Mosh Dissolve",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve-pixel-mosh.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve-pixel-mosh.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve-pixel-sort",
+     "name": "Pixel Sort Dissolve",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve-pixel-sort.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve-pixel-sort.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve-puddle",
+     "name": "Puddle Dissolve",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve-puddle.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve-puddle.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve-rays",
+     "name": "Light Rays Dissolve",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve-rays.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve-rays.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve-speckle",
+     "name": "Speckle Dissolve",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve-speckle.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve-speckle.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve-static",
+     "name": "Static Dissolve",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve-static.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve-static.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve-tiles",
+     "name": "Tile Dissolve",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve-tiles.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve-tiles.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve-ultra-glow",
+     "name": "Ultra Glow Dissolve",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve-ultra-glow.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve-ultra-glow.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve-vortex",
+     "name": "Vortex Dissolve",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve-vortex.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve-vortex.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve-waves",
+     "name": "Wave Dissolve",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve-waves.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve-waves.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve-zap",
+     "name": "Electric Zap Dissolve",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve-zap.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve-zap.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve",
+     "name": "Smooth Dissolve",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve.hero.webp"
+    },
+    {
+     "id": "studio-fx.distort-blur",
+     "name": "Distort Blur",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/distort-blur.webp",
+     "hero": "effects/studio-fx/thumbs/distort-blur.hero.webp"
+    },
+    {
+     "id": "studio-fx.distort-chroma",
+     "name": "Chromatic Distort",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/distort-chroma.webp",
+     "hero": "effects/studio-fx/thumbs/distort-chroma.hero.webp"
+    },
+    {
+     "id": "studio-fx.distort-rgb",
+     "name": "RGB Distort",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/distort-rgb.webp",
+     "hero": "effects/studio-fx/thumbs/distort-rgb.hero.webp"
+    },
+    {
+     "id": "studio-fx.distort",
+     "name": "Luminance Distort",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/distort.webp",
+     "hero": "effects/studio-fx/thumbs/distort.hero.webp"
+    },
+    {
+     "id": "studio-fx.dog-vision",
+     "name": "Dog Vision",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/dog-vision.webp",
+     "hero": "effects/studio-fx/thumbs/dog-vision.hero.webp"
+    },
+    {
+     "id": "studio-fx.edge-aware-blur",
+     "name": "Edge Aware Blur",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/edge-aware-blur.webp",
+     "hero": "effects/studio-fx/thumbs/edge-aware-blur.hero.webp"
+    },
+    {
+     "id": "studio-fx.edge-blur",
+     "name": "Edge Blur",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/edge-blur.webp",
+     "hero": "effects/studio-fx/thumbs/edge-blur.hero.webp"
+    },
+    {
+     "id": "studio-fx.edge-detect-double",
+     "name": "Double Edge Detect",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/edge-detect-double.webp",
+     "hero": "effects/studio-fx/thumbs/edge-detect-double.hero.webp"
+    },
+    {
+     "id": "studio-fx.edge-detect",
+     "name": "Edge Detect",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/edge-detect.webp",
+     "hero": "effects/studio-fx/thumbs/edge-detect.hero.webp"
+    },
+    {
+     "id": "studio-fx.edge-flash",
+     "name": "Edge Flash",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/edge-flash.webp",
+     "hero": "effects/studio-fx/thumbs/edge-flash.hero.webp"
+    },
+    {
+     "id": "studio-fx.edges-in-direction",
+     "name": "Directional Edges",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/edges-in-direction.webp",
+     "hero": "effects/studio-fx/thumbs/edges-in-direction.hero.webp"
+    },
+    {
+     "id": "studio-fx.emboss-distort",
+     "name": "Emboss Distort",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/emboss-distort.webp",
+     "hero": "effects/studio-fx/thumbs/emboss-distort.hero.webp"
+    },
+    {
+     "id": "studio-fx.emboss-glass",
+     "name": "Glass Emboss",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/emboss-glass.webp",
+     "hero": "effects/studio-fx/thumbs/emboss-glass.hero.webp"
+    },
+    {
+     "id": "studio-fx.emboss-shiny",
+     "name": "Shiny Emboss",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/emboss-shiny.webp",
+     "hero": "effects/studio-fx/thumbs/emboss-shiny.hero.webp"
+    },
+    {
+     "id": "studio-fx.etching",
+     "name": "Copper Etching",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/etching.webp",
+     "hero": "effects/studio-fx/thumbs/etching.hero.webp"
+    },
+    {
+     "id": "studio-fx.film-burn-transition",
+     "name": "Film Burn Transition",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/film-burn-transition.webp",
+     "hero": "effects/studio-fx/thumbs/film-burn-transition.hero.webp"
+    },
+    {
+     "id": "studio-fx.film-burn",
+     "name": "Film Burn",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/film-burn.webp",
+     "hero": "effects/studio-fx/thumbs/film-burn.hero.webp"
+    },
+    {
+     "id": "studio-fx.film-damage",
+     "name": "Film Damage",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/film-damage.webp",
+     "hero": "effects/studio-fx/thumbs/film-damage.hero.webp"
+    },
+    {
+     "id": "studio-fx.film-roll",
+     "name": "Film Roll Transition",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/film-roll.webp",
+     "hero": "effects/studio-fx/thumbs/film-roll.hero.webp"
+    },
+    {
+     "id": "studio-fx.flashbulbs",
+     "name": "Camera Flashbulbs",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/flashbulbs.webp",
+     "hero": "effects/studio-fx/thumbs/flashbulbs.hero.webp"
+    },
+    {
+     "id": "studio-fx.flys-eye-circles",
+     "name": "Circular Fly Eye",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/flys-eye-circles.webp",
+     "hero": "effects/studio-fx/thumbs/flys-eye-circles.hero.webp"
+    },
+    {
+     "id": "studio-fx.flys-eye-hex",
+     "name": "Hexagonal Fly Eye",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/flys-eye-hex.webp",
+     "hero": "effects/studio-fx/thumbs/flys-eye-hex.hero.webp"
+    },
+    {
+     "id": "studio-fx.flys-eye-rect",
+     "name": "Grid Fly Eye",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/flys-eye-rect.webp",
+     "hero": "effects/studio-fx/thumbs/flys-eye-rect.hero.webp"
+    },
+    {
+     "id": "studio-fx.free-lens",
+     "name": "Free Lens",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/free-lens.webp",
+     "hero": "effects/studio-fx/thumbs/free-lens.hero.webp"
+    },
+    {
+     "id": "studio-fx.glare",
+     "name": "Optical Glare",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/glare.webp",
+     "hero": "effects/studio-fx/thumbs/glare.hero.webp"
+    },
+    {
+     "id": "studio-fx.glint-rainbow",
+     "name": "Rainbow Glint",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/glint-rainbow.webp",
+     "hero": "effects/studio-fx/thumbs/glint-rainbow.hero.webp"
+    },
+    {
+     "id": "studio-fx.glow-aura",
+     "name": "Glow Aura",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/glow-aura.webp",
+     "hero": "effects/studio-fx/thumbs/glow-aura.hero.webp"
+    },
+    {
+     "id": "studio-fx.glow-darks",
+     "name": "Dark Glow",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/glow-darks.webp",
+     "hero": "effects/studio-fx/thumbs/glow-darks.hero.webp"
+    },
+    {
+     "id": "studio-fx.glow-dist",
+     "name": "Distant Glow",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/glow-dist.webp",
+     "hero": "effects/studio-fx/thumbs/glow-dist.hero.webp"
+    },
+    {
+     "id": "studio-fx.glow-noise",
+     "name": "Noisy Glow",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/glow-noise.webp",
+     "hero": "effects/studio-fx/thumbs/glow-noise.hero.webp"
+    },
+    {
+     "id": "studio-fx.glow-orthicon",
+     "name": "Orthicon Glow",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/glow-orthicon.webp",
+     "hero": "effects/studio-fx/thumbs/glow-orthicon.hero.webp"
+    },
+    {
+     "id": "studio-fx.glow-rainbow",
+     "name": "Rainbow Glow",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/glow-rainbow.webp",
+     "hero": "effects/studio-fx/thumbs/glow-rainbow.hero.webp"
+    },
+    {
+     "id": "studio-fx.glow-rings",
+     "name": "Ring Glow",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/glow-rings.webp",
+     "hero": "effects/studio-fx/thumbs/glow-rings.hero.webp"
+    },
+    {
+     "id": "studio-fx.gradient-multi",
+     "name": "Four Point Gradient",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/gradient-multi.webp",
+     "hero": "effects/studio-fx/thumbs/gradient-multi.hero.webp"
+    },
+    {
+     "id": "studio-fx.gradient-radial",
+     "name": "Radial Gradient",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/gradient-radial.webp",
+     "hero": "effects/studio-fx/thumbs/gradient-radial.hero.webp"
+    },
+    {
+     "id": "studio-fx.gradient",
+     "name": "Linear Gradient",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/gradient.webp",
+     "hero": "effects/studio-fx/thumbs/gradient.hero.webp"
+    },
+    {
+     "id": "studio-fx.grain-remove",
+     "name": "Grain Remove",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/grain-remove.webp",
+     "hero": "effects/studio-fx/thumbs/grain-remove.hero.webp"
+    },
+    {
+     "id": "studio-fx.grain-static",
+     "name": "Static Grain",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/grain-static.webp",
+     "hero": "effects/studio-fx/thumbs/grain-static.hero.webp"
+    },
+    {
+     "id": "studio-fx.grain",
+     "name": "Film Grain",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/grain.webp",
+     "hero": "effects/studio-fx/thumbs/grain.hero.webp"
+    },
+    {
+     "id": "studio-fx.grunge",
+     "name": "Distressed Grunge",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/grunge.webp",
+     "hero": "effects/studio-fx/thumbs/grunge.hero.webp"
+    },
+    {
+     "id": "studio-fx.halation",
+     "name": "Film Halation",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/halation.webp",
+     "hero": "effects/studio-fx/thumbs/halation.hero.webp"
+    },
+    {
+     "id": "studio-fx.half-tone-color",
+     "name": "Color Halftone",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/half-tone-color.webp",
+     "hero": "effects/studio-fx/thumbs/half-tone-color.hero.webp"
+    },
+    {
+     "id": "studio-fx.half-tone-rings",
+     "name": "Halftone Rings",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/half-tone-rings.webp",
+     "hero": "effects/studio-fx/thumbs/half-tone-rings.hero.webp"
+    },
+    {
+     "id": "studio-fx.half-tone",
+     "name": "Halftone Dots",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/half-tone.webp",
+     "hero": "effects/studio-fx/thumbs/half-tone.hero.webp"
+    },
+    {
+     "id": "studio-fx.hotspots",
+     "name": "Bright Hotspots",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/hotspots.webp",
+     "hero": "effects/studio-fx/thumbs/hotspots.hero.webp"
+    },
+    {
+     "id": "studio-fx.hyper-pull",
+     "name": "Hyper Pull Transition",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/hyper-pull.webp",
+     "hero": "effects/studio-fx/thumbs/hyper-pull.hero.webp"
+    },
+    {
+     "id": "studio-fx.hyper-push",
+     "name": "Hyper Push Transition",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/hyper-push.webp",
+     "hero": "effects/studio-fx/thumbs/hyper-push.hero.webp"
+    },
+    {
+     "id": "studio-fx.jpeg-damage",
+     "name": "JPEG Damage",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/jpeg-damage.webp",
+     "hero": "effects/studio-fx/thumbs/jpeg-damage.hero.webp"
+    },
+    {
+     "id": "studio-fx.kaleido-diamonds",
+     "name": "Diamond Kaleidoscope",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/kaleido-diamonds.webp",
+     "hero": "effects/studio-fx/thumbs/kaleido-diamonds.hero.webp"
+    },
+    {
+     "id": "studio-fx.kaleido-oct",
+     "name": "Octagon Kaleidoscope",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/kaleido-oct.webp",
+     "hero": "effects/studio-fx/thumbs/kaleido-oct.hero.webp"
+    },
+    {
+     "id": "studio-fx.kaleido-polar",
+     "name": "Polar Kaleidoscope",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/kaleido-polar.webp",
+     "hero": "effects/studio-fx/thumbs/kaleido-polar.hero.webp"
+    },
+    {
+     "id": "studio-fx.kaleido-radial",
+     "name": "Radial Kaleidoscope",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/kaleido-radial.webp",
+     "hero": "effects/studio-fx/thumbs/kaleido-radial.hero.webp"
+    },
+    {
+     "id": "studio-fx.kaleido-squares",
+     "name": "Square Kaleidoscope",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/kaleido-squares.webp",
+     "hero": "effects/studio-fx/thumbs/kaleido-squares.hero.webp"
+    },
+    {
+     "id": "studio-fx.kaleido-triangles",
+     "name": "Triangle Kaleidoscope",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/kaleido-triangles.webp",
+     "hero": "effects/studio-fx/thumbs/kaleido-triangles.hero.webp"
+    },
+    {
+     "id": "studio-fx.laser-beam",
+     "name": "Laser Beam",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/laser-beam.webp",
+     "hero": "effects/studio-fx/thumbs/laser-beam.hero.webp"
+    },
+    {
+     "id": "studio-fx.lens-flare",
+     "name": "Optical Lens Flare",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/lens-flare.webp",
+     "hero": "effects/studio-fx/thumbs/lens-flare.hero.webp"
+    },
+    {
+     "id": "studio-fx.light-leak",
+     "name": "Vintage Light Leak",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/light-leak.webp",
+     "hero": "effects/studio-fx/thumbs/light-leak.hero.webp"
+    },
+    {
+     "id": "studio-fx.light3d",
+     "name": "3D Surface Light",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/light3d.webp",
+     "hero": "effects/studio-fx/thumbs/light3d.hero.webp"
+    },
+    {
+     "id": "studio-fx.luna",
+     "name": "Procedural Moon",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/luna.webp",
+     "hero": "effects/studio-fx/thumbs/luna.hero.webp"
+    },
+    {
+     "id": "studio-fx.math-ops",
+     "name": "Color Math Ops",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/math-ops.webp",
+     "hero": "effects/studio-fx/thumbs/math-ops.hero.webp"
+    },
+    {
+     "id": "studio-fx.matte-ops",
+     "name": "Matte Refine",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/matte-ops.webp",
+     "hero": "effects/studio-fx/thumbs/matte-ops.hero.webp"
+    },
+    {
+     "id": "studio-fx.median",
+     "name": "Median Filter",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/median.webp",
+     "hero": "effects/studio-fx/thumbs/median.hero.webp"
+    },
+    {
+     "id": "studio-fx.monochrome",
+     "name": "Monochrome Mixer",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/monochrome.webp",
+     "hero": "effects/studio-fx/thumbs/monochrome.hero.webp"
+    },
+    {
+     "id": "studio-fx.mosaic",
+     "name": "Pixel Mosaic",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/mosaic.webp",
+     "hero": "effects/studio-fx/thumbs/mosaic.hero.webp"
+    },
+    {
+     "id": "studio-fx.multi-tone",
+     "name": "Multi Tone Grade",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/multi-tone.webp",
+     "hero": "effects/studio-fx/thumbs/multi-tone.hero.webp"
+    },
+    {
+     "id": "studio-fx.muzzle-flash",
+     "name": "Muzzle Flash",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/muzzle-flash.webp",
+     "hero": "effects/studio-fx/thumbs/muzzle-flash.hero.webp"
+    },
+    {
+     "id": "studio-fx.nearest-color",
+     "name": "Nearest Color",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/nearest-color.webp",
+     "hero": "effects/studio-fx/thumbs/nearest-color.hero.webp"
+    },
+    {
+     "id": "studio-fx.night-sky",
+     "name": "Starry Night Sky",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/night-sky.webp",
+     "hero": "effects/studio-fx/thumbs/night-sky.hero.webp"
+    },
+    {
+     "id": "studio-fx.aura",
+     "name": "Energy Aura",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/aura.webp",
+     "hero": "effects/studio-fx/thumbs/aura.hero.webp"
+    },
+    {
+     "id": "studio-fx.bleach-bypass",
+     "name": "Bleach Bypass",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/bleach-bypass.webp",
+     "hero": "effects/studio-fx/thumbs/bleach-bypass.hero.webp"
+    },
+    {
+     "id": "studio-fx.blur-directional",
+     "name": "Directional Blur",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/blur-directional.webp",
+     "hero": "effects/studio-fx/thumbs/blur-directional.hero.webp"
+    },
+    {
+     "id": "studio-fx.chroma-blur",
+     "name": "Chroma Blur",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/chroma-blur.webp",
+     "hero": "effects/studio-fx/thumbs/chroma-blur.hero.webp"
+    },
+    {
+     "id": "studio-fx.contrast",
+     "name": "Contrast",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/contrast.webp",
+     "hero": "effects/studio-fx/thumbs/contrast.hero.webp"
+    },
+    {
+     "id": "studio-fx.de-band",
+     "name": "Deband",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/de-band.webp",
+     "hero": "effects/studio-fx/thumbs/de-band.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve-blur",
+     "name": "Blur Dissolve",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve-blur.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve-blur.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve-flash",
+     "name": "Flash Dissolve",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve-flash.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve-flash.hero.webp"
+    },
+    {
+     "id": "studio-fx.dissolve-shake",
+     "name": "Shake Dissolve",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/dissolve-shake.webp",
+     "hero": "effects/studio-fx/thumbs/dissolve-shake.hero.webp"
+    },
+    {
+     "id": "studio-fx.drop-shadow3d",
+     "name": "3D Drop Shadow",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/drop-shadow3d.webp",
+     "hero": "effects/studio-fx/thumbs/drop-shadow3d.hero.webp"
+    },
+    {
+     "id": "studio-fx.dust",
+     "name": "Film Dust",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/dust.webp",
+     "hero": "effects/studio-fx/thumbs/dust.hero.webp"
+    },
+    {
+     "id": "studio-fx.edge-colorize",
+     "name": "Edge Colorize",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/edge-colorize.webp",
+     "hero": "effects/studio-fx/thumbs/edge-colorize.hero.webp"
+    },
+    {
+     "id": "studio-fx.edge-rays",
+     "name": "Edge Rays",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/edge-rays.webp",
+     "hero": "effects/studio-fx/thumbs/edge-rays.hero.webp"
+    },
+    {
+     "id": "studio-fx.exposure",
+     "name": "Exposure",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/exposure.webp",
+     "hero": "effects/studio-fx/thumbs/exposure.hero.webp"
+    },
+    {
+     "id": "studio-fx.film-effect",
+     "name": "Film Stock",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/film-effect.webp",
+     "hero": "effects/studio-fx/thumbs/film-effect.hero.webp"
+    },
+    {
+     "id": "studio-fx.gamma",
+     "name": "Gamma",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/gamma.webp",
+     "hero": "effects/studio-fx/thumbs/gamma.hero.webp"
+    },
+    {
+     "id": "studio-fx.glint",
+     "name": "Star Glint",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/glint.webp",
+     "hero": "effects/studio-fx/thumbs/glint.hero.webp"
+    },
+    {
+     "id": "studio-fx.glow-edges",
+     "name": "Glowing Edges",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/glow-edges.webp",
+     "hero": "effects/studio-fx/thumbs/glow-edges.hero.webp"
+    },
+    {
+     "id": "studio-fx.hue-sat-bright",
+     "name": "Hue Saturation",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/hue-sat-bright.webp",
+     "hero": "effects/studio-fx/thumbs/hue-sat-bright.hero.webp"
+    },
+    {
+     "id": "studio-fx.infinite-zoom",
+     "name": "Infinite Zoom",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/infinite-zoom.webp",
+     "hero": "effects/studio-fx/thumbs/infinite-zoom.hero.webp"
+    },
+    {
+     "id": "studio-fx.parallax-strips-transition",
+     "name": "Parallax Strips Wipe",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/parallax-strips-transition.webp",
+     "hero": "effects/studio-fx/thumbs/parallax-strips-transition.hero.webp"
+    },
+    {
+     "id": "studio-fx.parallax-strips",
+     "name": "Parallax Strips",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/parallax-strips.webp",
+     "hero": "effects/studio-fx/thumbs/parallax-strips.hero.webp"
+    },
+    {
+     "id": "studio-fx.pixel-mosh",
+     "name": "Pixel Mosh",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/pixel-mosh.webp",
+     "hero": "effects/studio-fx/thumbs/pixel-mosh.hero.webp"
+    },
+    {
+     "id": "studio-fx.pixel-sort",
+     "name": "Pixel Sort",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/pixel-sort.webp",
+     "hero": "effects/studio-fx/thumbs/pixel-sort.hero.webp"
+    },
+    {
+     "id": "studio-fx.posterize",
+     "name": "Posterize",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/posterize.webp",
+     "hero": "effects/studio-fx/thumbs/posterize.hero.webp"
+    },
+    {
+     "id": "studio-fx.prism-lens",
+     "name": "Prism Lens",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/prism-lens.webp",
+     "hero": "effects/studio-fx/thumbs/prism-lens.hero.webp"
+    },
+    {
+     "id": "studio-fx.pseudo-color",
+     "name": "Pseudo Color",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/pseudo-color.webp",
+     "hero": "effects/studio-fx/thumbs/pseudo-color.hero.webp"
+    },
+    {
+     "id": "studio-fx.psyko-blobs",
+     "name": "Psychedelic Blobs",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/psyko-blobs.webp",
+     "hero": "effects/studio-fx/thumbs/psyko-blobs.hero.webp"
+    },
+    {
+     "id": "studio-fx.psyko-stripes",
+     "name": "Psychedelic Stripes",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/psyko-stripes.webp",
+     "hero": "effects/studio-fx/thumbs/psyko-stripes.hero.webp"
+    },
+    {
+     "id": "studio-fx.quad-tone",
+     "name": "Quad Tone",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/quad-tone.webp",
+     "hero": "effects/studio-fx/thumbs/quad-tone.hero.webp"
+    },
+    {
+     "id": "studio-fx.rack-defocus",
+     "name": "Rack Defocus",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/rack-defocus.webp",
+     "hero": "effects/studio-fx/thumbs/rack-defocus.hero.webp"
+    },
+    {
+     "id": "studio-fx.rgbnoise",
+     "name": "RGB Noise",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/rgbnoise.webp",
+     "hero": "effects/studio-fx/thumbs/rgbnoise.hero.webp"
+    },
+    {
+     "id": "studio-fx.roman-tile",
+     "name": "Roman Mosaic",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/roman-tile.webp",
+     "hero": "effects/studio-fx/thumbs/roman-tile.hero.webp"
+    },
+    {
+     "id": "studio-fx.scan-lines-mono",
+     "name": "Mono Scan Lines",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/scan-lines-mono.webp",
+     "hero": "effects/studio-fx/thumbs/scan-lines-mono.hero.webp"
+    },
+    {
+     "id": "studio-fx.scratches",
+     "name": "Film Scratches",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/scratches.webp",
+     "hero": "effects/studio-fx/thumbs/scratches.hero.webp"
+    },
+    {
+     "id": "studio-fx.shake",
+     "name": "Camera Shake",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/shake.webp",
+     "hero": "effects/studio-fx/thumbs/shake.hero.webp"
+    },
+    {
+     "id": "studio-fx.show-bad-colors",
+     "name": "Show Bad Colors",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/show-bad-colors.webp",
+     "hero": "effects/studio-fx/thumbs/show-bad-colors.hero.webp"
+    },
+    {
+     "id": "studio-fx.sketch",
+     "name": "Pencil Sketch",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/sketch.webp",
+     "hero": "effects/studio-fx/thumbs/sketch.hero.webp"
+    },
+    {
+     "id": "studio-fx.soft-focus",
+     "name": "Soft Focus",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/soft-focus.webp",
+     "hero": "effects/studio-fx/thumbs/soft-focus.hero.webp"
+    },
+    {
+     "id": "studio-fx.solarize",
+     "name": "Solarize",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/solarize.webp",
+     "hero": "effects/studio-fx/thumbs/solarize.hero.webp"
+    },
+    {
+     "id": "studio-fx.sparkles-color",
+     "name": "Prismatic Sparkles",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/sparkles-color.webp",
+     "hero": "effects/studio-fx/thumbs/sparkles-color.hero.webp"
+    },
+    {
+     "id": "studio-fx.sparkles",
+     "name": "Highlight Sparkles",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/sparkles.webp",
+     "hero": "effects/studio-fx/thumbs/sparkles.hero.webp"
+    },
+    {
+     "id": "studio-fx.streaks",
+     "name": "Light Streaks",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/streaks.webp",
+     "hero": "effects/studio-fx/thumbs/streaks.hero.webp"
+    },
+    {
+     "id": "studio-fx.stretch-frame-edges",
+     "name": "Stretch Frame Edges",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/stretch-frame-edges.webp",
+     "hero": "effects/studio-fx/thumbs/stretch-frame-edges.hero.webp"
+    },
+    {
+     "id": "studio-fx.strip-slide-transition",
+     "name": "Strip Slide Wipe",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/strip-slide-transition.webp",
+     "hero": "effects/studio-fx/thumbs/strip-slide-transition.hero.webp"
+    },
+    {
+     "id": "studio-fx.strip-slide",
+     "name": "Strip Slide",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/strip-slide.webp",
+     "hero": "effects/studio-fx/thumbs/strip-slide.hero.webp"
+    },
+    {
+     "id": "studio-fx.strobe",
+     "name": "Strobe Light",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/strobe.webp",
+     "hero": "effects/studio-fx/thumbs/strobe.hero.webp"
+    },
+    {
+     "id": "studio-fx.swish-pan",
+     "name": "Swish Pan",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/swish-pan.webp",
+     "hero": "effects/studio-fx/thumbs/swish-pan.hero.webp"
+    },
+    {
+     "id": "studio-fx.swish3d",
+     "name": "Swish 3D",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/swish3d.webp",
+     "hero": "effects/studio-fx/thumbs/swish3d.hero.webp"
+    },
+    {
+     "id": "studio-fx.texture-cells",
+     "name": "Cellular Texture",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/texture-cells.webp",
+     "hero": "effects/studio-fx/thumbs/texture-cells.hero.webp"
+    },
+    {
+     "id": "studio-fx.texture-chroma-spiral",
+     "name": "Chroma Spiral",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/texture-chroma-spiral.webp",
+     "hero": "effects/studio-fx/thumbs/texture-chroma-spiral.hero.webp"
+    },
+    {
+     "id": "studio-fx.texture-flux",
+     "name": "Flux Texture",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/texture-flux.webp",
+     "hero": "effects/studio-fx/thumbs/texture-flux.hero.webp"
+    },
+    {
+     "id": "studio-fx.texture-folded",
+     "name": "Folded Texture",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/texture-folded.webp",
+     "hero": "effects/studio-fx/thumbs/texture-folded.hero.webp"
+    },
+    {
+     "id": "studio-fx.texture-loops",
+     "name": "Loops Texture",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/texture-loops.webp",
+     "hero": "effects/studio-fx/thumbs/texture-loops.hero.webp"
+    },
+    {
+     "id": "studio-fx.texture-micro",
+     "name": "Micro Texture",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/texture-micro.webp",
+     "hero": "effects/studio-fx/thumbs/texture-micro.hero.webp"
+    },
+    {
+     "id": "studio-fx.texture-moire",
+     "name": "Moire Texture",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/texture-moire.webp",
+     "hero": "effects/studio-fx/thumbs/texture-moire.hero.webp"
+    },
+    {
+     "id": "studio-fx.texture-neurons",
+     "name": "Neurons Texture",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/texture-neurons.webp",
+     "hero": "effects/studio-fx/thumbs/texture-neurons.hero.webp"
+    },
+    {
+     "id": "studio-fx.texture-noise-emboss",
+     "name": "Embossed Noise",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/texture-noise-emboss.webp",
+     "hero": "effects/studio-fx/thumbs/texture-noise-emboss.hero.webp"
+    },
+    {
+     "id": "studio-fx.texture-noise-paint",
+     "name": "Painted Noise",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/texture-noise-paint.webp",
+     "hero": "effects/studio-fx/thumbs/texture-noise-paint.hero.webp"
+    },
+    {
+     "id": "studio-fx.texture-plasma",
+     "name": "Plasma Texture",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/texture-plasma.webp",
+     "hero": "effects/studio-fx/thumbs/texture-plasma.hero.webp"
+    },
+    {
+     "id": "studio-fx.texture-ridges",
+     "name": "Ridges Texture",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/texture-ridges.webp",
+     "hero": "effects/studio-fx/thumbs/texture-ridges.hero.webp"
+    },
+    {
+     "id": "studio-fx.texture-spots",
+     "name": "Spots Texture",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/texture-spots.webp",
+     "hero": "effects/studio-fx/thumbs/texture-spots.hero.webp"
+    },
+    {
+     "id": "studio-fx.texture-tiles",
+     "name": "Tiles Texture",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/texture-tiles.webp",
+     "hero": "effects/studio-fx/thumbs/texture-tiles.hero.webp"
+    },
+    {
+     "id": "studio-fx.texture-weave",
+     "name": "Weave Texture",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/texture-weave.webp",
+     "hero": "effects/studio-fx/thumbs/texture-weave.hero.webp"
+    },
+    {
+     "id": "studio-fx.threshold",
+     "name": "Threshold",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/threshold.webp",
+     "hero": "effects/studio-fx/thumbs/threshold.hero.webp"
+    },
+    {
+     "id": "studio-fx.tile-scramble",
+     "name": "Tile Scramble",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/tile-scramble.webp",
+     "hero": "effects/studio-fx/thumbs/tile-scramble.hero.webp"
+    },
+    {
+     "id": "studio-fx.tilt-shift",
+     "name": "Tilt Shift",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/tilt-shift.webp",
+     "hero": "effects/studio-fx/thumbs/tilt-shift.hero.webp"
+    },
+    {
+     "id": "studio-fx.tint",
+     "name": "Color Tint",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/tint.webp",
+     "hero": "effects/studio-fx/thumbs/tint.hero.webp"
+    },
+    {
+     "id": "studio-fx.tvchannel-change",
+     "name": "TV Channel Change",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/tvchannel-change.webp",
+     "hero": "effects/studio-fx/thumbs/tvchannel-change.hero.webp"
+    },
+    {
+     "id": "studio-fx.tvdamage",
+     "name": "TV Damage",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/tvdamage.webp",
+     "hero": "effects/studio-fx/thumbs/tvdamage.hero.webp"
+    },
+    {
+     "id": "studio-fx.ultra-glow",
+     "name": "Ultra Glow",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/ultra-glow.webp",
+     "hero": "effects/studio-fx/thumbs/ultra-glow.hero.webp"
+    },
+    {
+     "id": "studio-fx.ultra-grain",
+     "name": "Organic Grain",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/ultra-grain.webp",
+     "hero": "effects/studio-fx/thumbs/ultra-grain.hero.webp"
+    },
+    {
+     "id": "studio-fx.ultra-zap",
+     "name": "Forked Lightning",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/ultra-zap.webp",
+     "hero": "effects/studio-fx/thumbs/ultra-zap.hero.webp"
+    },
+    {
+     "id": "studio-fx.vhsdamage",
+     "name": "VHS Damage",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/vhsdamage.webp",
+     "hero": "effects/studio-fx/thumbs/vhsdamage.hero.webp"
+    },
+    {
+     "id": "studio-fx.vintage-color2strip",
+     "name": "Two-Strip Vintage",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/vintage-color2strip.webp",
+     "hero": "effects/studio-fx/thumbs/vintage-color2strip.hero.webp"
+    },
+    {
+     "id": "studio-fx.vintage-color3strip",
+     "name": "Three-Strip Vintage",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/vintage-color3strip.webp",
+     "hero": "effects/studio-fx/thumbs/vintage-color3strip.hero.webp"
+    },
+    {
+     "id": "studio-fx.warp-bubble",
+     "name": "Bubble Warp",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/warp-bubble.webp",
+     "hero": "effects/studio-fx/thumbs/warp-bubble.hero.webp"
+    },
+    {
+     "id": "studio-fx.warp-bubble2",
+     "name": "Dual Bubble Warp",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/warp-bubble2.webp",
+     "hero": "effects/studio-fx/thumbs/warp-bubble2.hero.webp"
+    },
+    {
+     "id": "studio-fx.warp-chroma",
+     "name": "Chromatic Warp",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/warp-chroma.webp",
+     "hero": "effects/studio-fx/thumbs/warp-chroma.hero.webp"
+    },
+    {
+     "id": "studio-fx.warp-corner-pin",
+     "name": "Corner Pin",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/warp-corner-pin.webp",
+     "hero": "effects/studio-fx/thumbs/warp-corner-pin.hero.webp"
+    },
+    {
+     "id": "studio-fx.warp-drops",
+     "name": "Raindrop Warp",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/warp-drops.webp",
+     "hero": "effects/studio-fx/thumbs/warp-drops.hero.webp"
+    },
+    {
+     "id": "studio-fx.warp-fish-eye",
+     "name": "Fisheye Warp",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/warp-fish-eye.webp",
+     "hero": "effects/studio-fx/thumbs/warp-fish-eye.hero.webp"
+    },
+    {
+     "id": "studio-fx.warp-magnify",
+     "name": "Magnify Warp",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/warp-magnify.webp",
+     "hero": "effects/studio-fx/thumbs/warp-magnify.hero.webp"
+    },
+    {
+     "id": "studio-fx.warp-perspective",
+     "name": "Perspective Warp",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/warp-perspective.webp",
+     "hero": "effects/studio-fx/thumbs/warp-perspective.hero.webp"
+    },
+    {
+     "id": "studio-fx.warp-polar",
+     "name": "Polar Warp",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/warp-polar.webp",
+     "hero": "effects/studio-fx/thumbs/warp-polar.hero.webp"
+    },
+    {
+     "id": "studio-fx.warp-puddle",
+     "name": "Puddle Warp",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/warp-puddle.webp",
+     "hero": "effects/studio-fx/thumbs/warp-puddle.hero.webp"
+    },
+    {
+     "id": "studio-fx.warp-puff",
+     "name": "Puff Warp",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/warp-puff.webp",
+     "hero": "effects/studio-fx/thumbs/warp-puff.hero.webp"
+    },
+    {
+     "id": "studio-fx.warp-repeat",
+     "name": "Echo Warp",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/warp-repeat.webp",
+     "hero": "effects/studio-fx/thumbs/warp-repeat.hero.webp"
+    },
+    {
+     "id": "studio-fx.warp-transform",
+     "name": "Transform Warp",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/warp-transform.webp",
+     "hero": "effects/studio-fx/thumbs/warp-transform.hero.webp"
+    },
+    {
+     "id": "studio-fx.warp-vortex",
+     "name": "Vortex Warp",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/warp-vortex.webp",
+     "hero": "effects/studio-fx/thumbs/warp-vortex.hero.webp"
+    },
+    {
+     "id": "studio-fx.warp-waves",
+     "name": "Waves Warp",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/warp-waves.webp",
+     "hero": "effects/studio-fx/thumbs/warp-waves.hero.webp"
+    },
+    {
+     "id": "studio-fx.warp-waves2",
+     "name": "Dual Waves Warp",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/warp-waves2.webp",
+     "hero": "effects/studio-fx/thumbs/warp-waves2.hero.webp"
+    },
+    {
+     "id": "studio-fx.whip-lash",
+     "name": "Whip Lash",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/whip-lash.webp",
+     "hero": "effects/studio-fx/thumbs/whip-lash.hero.webp"
+    },
+    {
+     "id": "studio-fx.wipe-blobs",
+     "name": "Blobs Wipe",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/wipe-blobs.webp",
+     "hero": "effects/studio-fx/thumbs/wipe-blobs.hero.webp"
+    },
+    {
+     "id": "studio-fx.wipe-bubble",
+     "name": "Bubble Wipe",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/wipe-bubble.webp",
+     "hero": "effects/studio-fx/thumbs/wipe-bubble.hero.webp"
+    },
+    {
+     "id": "studio-fx.wipe-cells",
+     "name": "Cells Wipe",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/wipe-cells.webp",
+     "hero": "effects/studio-fx/thumbs/wipe-cells.hero.webp"
+    },
+    {
+     "id": "studio-fx.wipe-checker",
+     "name": "Checker Wipe",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/wipe-checker.webp",
+     "hero": "effects/studio-fx/thumbs/wipe-checker.hero.webp"
+    },
+    {
+     "id": "studio-fx.wipe-circle",
+     "name": "Circle Wipe",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/wipe-circle.webp",
+     "hero": "effects/studio-fx/thumbs/wipe-circle.hero.webp"
+    },
+    {
+     "id": "studio-fx.wipe-clock",
+     "name": "Clock Wipe",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/wipe-clock.webp",
+     "hero": "effects/studio-fx/thumbs/wipe-clock.hero.webp"
+    },
+    {
+     "id": "studio-fx.wipe-clouds",
+     "name": "Clouds Wipe",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/wipe-clouds.webp",
+     "hero": "effects/studio-fx/thumbs/wipe-clouds.hero.webp"
+    },
+    {
+     "id": "studio-fx.wipe-diffuse",
+     "name": "Diffuse Wipe",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/wipe-diffuse.webp",
+     "hero": "effects/studio-fx/thumbs/wipe-diffuse.hero.webp"
+    },
+    {
+     "id": "studio-fx.wipe-dots",
+     "name": "Dots Wipe",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/wipe-dots.webp",
+     "hero": "effects/studio-fx/thumbs/wipe-dots.hero.webp"
+    },
+    {
+     "id": "studio-fx.wipe-double-wedge",
+     "name": "Double Wedge Wipe",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/wipe-double-wedge.webp",
+     "hero": "effects/studio-fx/thumbs/wipe-double-wedge.hero.webp"
+    },
+    {
+     "id": "studio-fx.wipe-flux",
+     "name": "Flux Wipe",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/wipe-flux.webp",
+     "hero": "effects/studio-fx/thumbs/wipe-flux.hero.webp"
+    },
+    {
+     "id": "studio-fx.wipe-four-wedges",
+     "name": "Four Wedges Wipe",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/wipe-four-wedges.webp",
+     "hero": "effects/studio-fx/thumbs/wipe-four-wedges.hero.webp"
+    },
+    {
+     "id": "studio-fx.wipe-line",
+     "name": "Linear Wipe",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/wipe-line.webp",
+     "hero": "effects/studio-fx/thumbs/wipe-line.hero.webp"
+    },
+    {
+     "id": "studio-fx.wipe-moire",
+     "name": "Moire Wipe",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/wipe-moire.webp",
+     "hero": "effects/studio-fx/thumbs/wipe-moire.hero.webp"
+    },
+    {
+     "id": "studio-fx.wipe-pixelate",
+     "name": "Pixelate Wipe",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/wipe-pixelate.webp",
+     "hero": "effects/studio-fx/thumbs/wipe-pixelate.hero.webp"
+    },
+    {
+     "id": "studio-fx.wipe-plasma",
+     "name": "Plasma Wipe",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/wipe-plasma.webp",
+     "hero": "effects/studio-fx/thumbs/wipe-plasma.hero.webp"
+    },
+    {
+     "id": "studio-fx.wipe-pointalize",
+     "name": "Pointalize Wipe",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/wipe-pointalize.webp",
+     "hero": "effects/studio-fx/thumbs/wipe-pointalize.hero.webp"
+    },
+    {
+     "id": "studio-fx.wipe-rectangle",
+     "name": "Rectangle Wipe",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/wipe-rectangle.webp",
+     "hero": "effects/studio-fx/thumbs/wipe-rectangle.hero.webp"
+    },
+    {
+     "id": "studio-fx.wipe-rings",
+     "name": "Rings Wipe",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/wipe-rings.webp",
+     "hero": "effects/studio-fx/thumbs/wipe-rings.hero.webp"
+    },
+    {
+     "id": "studio-fx.wipe-star",
+     "name": "Star Wipe",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/wipe-star.webp",
+     "hero": "effects/studio-fx/thumbs/wipe-star.hero.webp"
+    },
+    {
+     "id": "studio-fx.wipe-stripes",
+     "name": "Stripes Wipe",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/wipe-stripes.webp",
+     "hero": "effects/studio-fx/thumbs/wipe-stripes.hero.webp"
+    },
+    {
+     "id": "studio-fx.wipe-tiles",
+     "name": "Tiles Wipe",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/wipe-tiles.webp",
+     "hero": "effects/studio-fx/thumbs/wipe-tiles.hero.webp"
+    },
+    {
+     "id": "studio-fx.wipe-weave",
+     "name": "Weave Wipe",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/wipe-weave.webp",
+     "hero": "effects/studio-fx/thumbs/wipe-weave.hero.webp"
+    },
+    {
+     "id": "studio-fx.wipe-wedge",
+     "name": "Wedge Wipe",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/wipe-wedge.webp",
+     "hero": "effects/studio-fx/thumbs/wipe-wedge.hero.webp"
+    },
+    {
+     "id": "studio-fx.zap-from",
+     "name": "Edge Lightning",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/zap-from.webp",
+     "hero": "effects/studio-fx/thumbs/zap-from.hero.webp"
+    },
+    {
+     "id": "studio-fx.zap-to",
+     "name": "Targeting Lightning",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/zap-to.webp",
+     "hero": "effects/studio-fx/thumbs/zap-to.hero.webp"
+    },
+    {
+     "id": "studio-fx.zap",
+     "name": "Lightning Bolt",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/zap.webp",
+     "hero": "effects/studio-fx/thumbs/zap.hero.webp"
+    },
+    {
+     "id": "studio-fx.zebra",
+     "name": "Exposure Zebra",
+     "version": 1,
+     "thumbnail": "effects/studio-fx/thumbs/zebra.webp",
+     "hero": "effects/studio-fx/thumbs/zebra.hero.webp"
+    },
+    {
+     "id": "studio-fx.zebrafy-color",
+     "name": "Chroma Zebra Contours",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/zebrafy-color.webp",
+     "hero": "effects/studio-fx/thumbs/zebrafy-color.hero.webp"
+    },
+    {
+     "id": "studio-fx.zebrafy",
+     "name": "Zebra Contours",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/studio-fx/thumbs/zebrafy.webp",
+     "hero": "effects/studio-fx/thumbs/zebrafy.hero.webp"
+    }
+   ],
+   "cover": "studio-fx.kaleido-polar",
+   "official": true
+  },
+  {
+   "kind": "effect",
+   "name": "compositor-fx",
+   "title": "AE Compositor",
+   "creator": "AbsentMotion",
+   "description": "147 effects inspired by the effects that come with After Effects: colour correction, keying and mattes, blurs and sharpening, distortions, noise and generators, stylize looks, simulations and transitions. Each effect's description names the effect it is based on.",
+   "tags": [
+    "Color",
+    "Key",
+    "Blur",
+    "Distort",
+    "Generate",
+    "Stylize",
+    "Noise",
+    "Transition"
+   ],
+   "added": "2026-12-10T10:32:16Z",
+   "file": "effects/compositor-fx/compositor-fx.abmfx",
+   "bytes": 156907,
+   "sha256": "9390f07d57432a1dbea6a6e57435d0918a9eb333275a4d4a8a6511614d881fba",
+   "minVersion": 61,
+   "credit": "Effect list from krutkrutaya's pull request #81; every shader written new by the AbsentMotion team",
+   "contents": [
+    {
+     "id": "compositor-fx.3d-glasses",
+     "name": "Anaglyph 3D",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/3d-glasses.webp",
+     "hero": "effects/compositor-fx/thumbs/3d-glasses.hero.webp"
+    },
+    {
+     "id": "compositor-fx.4-color-gradient",
+     "name": "Four Color Gradient",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/4-color-gradient.webp",
+     "hero": "effects/compositor-fx/thumbs/4-color-gradient.hero.webp"
+    },
+    {
+     "id": "compositor-fx.add-grain",
+     "name": "Film Grain",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/add-grain.webp",
+     "hero": "effects/compositor-fx/thumbs/add-grain.hero.webp"
+    },
+    {
+     "id": "compositor-fx.advanced-lightning",
+     "name": "Lightning Bolt",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/advanced-lightning.webp",
+     "hero": "effects/compositor-fx/thumbs/advanced-lightning.hero.webp"
+    },
+    {
+     "id": "compositor-fx.advanced-spill-suppressor",
+     "name": "Advanced Spill Suppressor",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/advanced-spill-suppressor.webp",
+     "hero": "effects/compositor-fx/thumbs/advanced-spill-suppressor.hero.webp"
+    },
+    {
+     "id": "compositor-fx.arithmetic",
+     "name": "Channel Arithmetic",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/arithmetic.webp",
+     "hero": "effects/compositor-fx/thumbs/arithmetic.hero.webp"
+    },
+    {
+     "id": "compositor-fx.auto-color",
+     "name": "Auto Color",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/compositor-fx/thumbs/auto-color.webp",
+     "hero": "effects/compositor-fx/thumbs/auto-color.hero.webp"
+    },
+    {
+     "id": "compositor-fx.auto-levels",
+     "name": "Auto Levels",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/compositor-fx/thumbs/auto-levels.webp",
+     "hero": "effects/compositor-fx/thumbs/auto-levels.hero.webp"
+    },
+    {
+     "id": "compositor-fx.basic-3d",
+     "name": "Basic 3D",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/basic-3d.webp",
+     "hero": "effects/compositor-fx/thumbs/basic-3d.hero.webp"
+    },
+    {
+     "id": "compositor-fx.beam",
+     "name": "Beam",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/beam.webp",
+     "hero": "effects/compositor-fx/thumbs/beam.hero.webp"
+    },
+    {
+     "id": "compositor-fx.bevel-alpha",
+     "name": "Bevel Alpha",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/bevel-alpha.webp",
+     "hero": "effects/compositor-fx/thumbs/bevel-alpha.hero.webp"
+    },
+    {
+     "id": "compositor-fx.bevel-edges",
+     "name": "Bevel Edges",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/bevel-edges.webp",
+     "hero": "effects/compositor-fx/thumbs/bevel-edges.hero.webp"
+    },
+    {
+     "id": "compositor-fx.bezier-warp",
+     "name": "Bezier Warp",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/bezier-warp.webp",
+     "hero": "effects/compositor-fx/thumbs/bezier-warp.hero.webp"
+    },
+    {
+     "id": "compositor-fx.bilateral-blur",
+     "name": "Bilateral Blur",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/bilateral-blur.webp",
+     "hero": "effects/compositor-fx/thumbs/bilateral-blur.hero.webp"
+    },
+    {
+     "id": "compositor-fx.black-and-white",
+     "name": "Black & White",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/black-and-white.webp",
+     "hero": "effects/compositor-fx/thumbs/black-and-white.hero.webp"
+    },
+    {
+     "id": "compositor-fx.block-dissolve",
+     "name": "Block Dissolve",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/block-dissolve.webp",
+     "hero": "effects/compositor-fx/thumbs/block-dissolve.hero.webp"
+    },
+    {
+     "id": "compositor-fx.brightness-and-contrast",
+     "name": "Brightness & Contrast",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/brightness-and-contrast.webp",
+     "hero": "effects/compositor-fx/thumbs/brightness-and-contrast.hero.webp"
+    },
+    {
+     "id": "compositor-fx.broadcast-colors",
+     "name": "Broadcast Safe Colors",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/broadcast-colors.webp",
+     "hero": "effects/compositor-fx/thumbs/broadcast-colors.hero.webp"
+    },
+    {
+     "id": "compositor-fx.brush-strokes",
+     "name": "Brush Strokes",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/brush-strokes.webp",
+     "hero": "effects/compositor-fx/thumbs/brush-strokes.hero.webp"
+    },
+    {
+     "id": "compositor-fx.bulge",
+     "name": "Bulge",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/bulge.webp",
+     "hero": "effects/compositor-fx/thumbs/bulge.hero.webp"
+    },
+    {
+     "id": "compositor-fx.camera-lens-blur",
+     "name": "Lens Blur",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/compositor-fx/thumbs/camera-lens-blur.webp",
+     "hero": "effects/compositor-fx/thumbs/camera-lens-blur.hero.webp"
+    },
+    {
+     "id": "compositor-fx.card-dance",
+     "name": "Card Dance",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/card-dance.webp",
+     "hero": "effects/compositor-fx/thumbs/card-dance.hero.webp"
+    },
+    {
+     "id": "compositor-fx.card-wipe",
+     "name": "Card Wipe",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/card-wipe.webp",
+     "hero": "effects/compositor-fx/thumbs/card-wipe.hero.webp"
+    },
+    {
+     "id": "compositor-fx.caustics",
+     "name": "Caustics",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/caustics.webp",
+     "hero": "effects/compositor-fx/thumbs/caustics.hero.webp"
+    },
+    {
+     "id": "compositor-fx.cell-pattern",
+     "name": "Cell Pattern",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/cell-pattern.webp",
+     "hero": "effects/compositor-fx/thumbs/cell-pattern.hero.webp"
+    },
+    {
+     "id": "compositor-fx.change-color",
+     "name": "Change Color",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/change-color.webp",
+     "hero": "effects/compositor-fx/thumbs/change-color.hero.webp"
+    },
+    {
+     "id": "compositor-fx.change-to-color",
+     "name": "Change to Color",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/change-to-color.webp",
+     "hero": "effects/compositor-fx/thumbs/change-to-color.hero.webp"
+    },
+    {
+     "id": "compositor-fx.channel-blur",
+     "name": "Channel Blur",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/compositor-fx/thumbs/channel-blur.webp",
+     "hero": "effects/compositor-fx/thumbs/channel-blur.hero.webp"
+    },
+    {
+     "id": "compositor-fx.channel-combiner",
+     "name": "Channel Combiner",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/channel-combiner.webp",
+     "hero": "effects/compositor-fx/thumbs/channel-combiner.hero.webp"
+    },
+    {
+     "id": "compositor-fx.channel-mixer",
+     "name": "Channel Mixer",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/channel-mixer.webp",
+     "hero": "effects/compositor-fx/thumbs/channel-mixer.hero.webp"
+    },
+    {
+     "id": "compositor-fx.checkerboard",
+     "name": "Checkerboard",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/checkerboard.webp",
+     "hero": "effects/compositor-fx/thumbs/checkerboard.hero.webp"
+    },
+    {
+     "id": "compositor-fx.circle",
+     "name": "Circle",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/circle.webp",
+     "hero": "effects/compositor-fx/thumbs/circle.hero.webp"
+    },
+    {
+     "id": "compositor-fx.color-balance-hls",
+     "name": "Color Balance (HLS)",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/color-balance-hls.webp",
+     "hero": "effects/compositor-fx/thumbs/color-balance-hls.hero.webp"
+    },
+    {
+     "id": "compositor-fx.color-balance",
+     "name": "Color Balance",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/color-balance.webp",
+     "hero": "effects/compositor-fx/thumbs/color-balance.hero.webp"
+    },
+    {
+     "id": "compositor-fx.color-difference-key",
+     "name": "Color Difference Key",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/color-difference-key.webp",
+     "hero": "effects/compositor-fx/thumbs/color-difference-key.hero.webp"
+    },
+    {
+     "id": "compositor-fx.color-emboss",
+     "name": "Color Emboss",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/color-emboss.webp",
+     "hero": "effects/compositor-fx/thumbs/color-emboss.hero.webp"
+    },
+    {
+     "id": "compositor-fx.color-key",
+     "name": "Color Key",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/color-key.webp",
+     "hero": "effects/compositor-fx/thumbs/color-key.hero.webp"
+    },
+    {
+     "id": "compositor-fx.color-range",
+     "name": "Color Range",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/color-range.webp",
+     "hero": "effects/compositor-fx/thumbs/color-range.hero.webp"
+    },
+    {
+     "id": "compositor-fx.colorama",
+     "name": "Colorama",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/colorama.webp",
+     "hero": "effects/compositor-fx/thumbs/colorama.hero.webp"
+    },
+    {
+     "id": "compositor-fx.corner-pin",
+     "name": "Corner Pin",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/corner-pin.webp",
+     "hero": "effects/compositor-fx/thumbs/corner-pin.hero.webp"
+    },
+    {
+     "id": "compositor-fx.curves",
+     "name": "Curves",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/curves.webp",
+     "hero": "effects/compositor-fx/thumbs/curves.hero.webp"
+    },
+    {
+     "id": "compositor-fx.dust-and-scratches",
+     "name": "Dust & Scratches",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/dust-and-scratches.webp",
+     "hero": "effects/compositor-fx/thumbs/dust-and-scratches.hero.webp"
+    },
+    {
+     "id": "compositor-fx.ellipse",
+     "name": "Ellipse",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/ellipse.webp",
+     "hero": "effects/compositor-fx/thumbs/ellipse.hero.webp"
+    },
+    {
+     "id": "compositor-fx.equalize",
+     "name": "Equalize",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/compositor-fx/thumbs/equalize.webp",
+     "hero": "effects/compositor-fx/thumbs/equalize.hero.webp"
+    },
+    {
+     "id": "compositor-fx.exposure",
+     "name": "Exposure",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/exposure.webp",
+     "hero": "effects/compositor-fx/thumbs/exposure.hero.webp"
+    },
+    {
+     "id": "compositor-fx.extract",
+     "name": "Extract",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/extract.webp",
+     "hero": "effects/compositor-fx/thumbs/extract.hero.webp"
+    },
+    {
+     "id": "compositor-fx.eyedropper-fill",
+     "name": "Eyedropper Fill",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/compositor-fx/thumbs/eyedropper-fill.webp",
+     "hero": "effects/compositor-fx/thumbs/eyedropper-fill.hero.webp"
+    },
+    {
+     "id": "compositor-fx.fast-blur",
+     "name": "Fast Blur",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/compositor-fx/thumbs/fast-blur.webp",
+     "hero": "effects/compositor-fx/thumbs/fast-blur.hero.webp"
+    },
+    {
+     "id": "compositor-fx.fast-box-blur",
+     "name": "Box Blur",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/compositor-fx/thumbs/fast-box-blur.webp",
+     "hero": "effects/compositor-fx/thumbs/fast-box-blur.hero.webp"
+    },
+    {
+     "id": "compositor-fx.fill",
+     "name": "Fill",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/fill.webp",
+     "hero": "effects/compositor-fx/thumbs/fill.hero.webp"
+    },
+    {
+     "id": "compositor-fx.find-edges",
+     "name": "Find Edges",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/find-edges.webp",
+     "hero": "effects/compositor-fx/thumbs/find-edges.hero.webp"
+    },
+    {
+     "id": "compositor-fx.foam",
+     "name": "Foam",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/foam.webp",
+     "hero": "effects/compositor-fx/thumbs/foam.hero.webp"
+    },
+    {
+     "id": "compositor-fx.fractal-noise",
+     "name": "Fractal Noise",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/fractal-noise.webp",
+     "hero": "effects/compositor-fx/thumbs/fractal-noise.hero.webp"
+    },
+    {
+     "id": "compositor-fx.fractal",
+     "name": "Fractal",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/fractal.webp",
+     "hero": "effects/compositor-fx/thumbs/fractal.hero.webp"
+    },
+    {
+     "id": "compositor-fx.gamma-pedestal-gain",
+     "name": "Gamma Pedestal Gain",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/gamma-pedestal-gain.webp",
+     "hero": "effects/compositor-fx/thumbs/gamma-pedestal-gain.hero.webp"
+    },
+    {
+     "id": "compositor-fx.gaussian-blur",
+     "name": "Gaussian Blur",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/compositor-fx/thumbs/gaussian-blur.webp",
+     "hero": "effects/compositor-fx/thumbs/gaussian-blur.hero.webp"
+    },
+    {
+     "id": "compositor-fx.gradient-ramp",
+     "name": "Gradient Ramp",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/gradient-ramp.webp",
+     "hero": "effects/compositor-fx/thumbs/gradient-ramp.hero.webp"
+    },
+    {
+     "id": "compositor-fx.gradient-wipe",
+     "name": "Gradient Wipe",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/gradient-wipe.webp",
+     "hero": "effects/compositor-fx/thumbs/gradient-wipe.hero.webp"
+    },
+    {
+     "id": "compositor-fx.hue-saturation",
+     "name": "Hue Saturation",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/hue-saturation.webp",
+     "hero": "effects/compositor-fx/thumbs/hue-saturation.hero.webp"
+    },
+    {
+     "id": "compositor-fx.iris-wipe",
+     "name": "Iris Wipe",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/iris-wipe.webp",
+     "hero": "effects/compositor-fx/thumbs/iris-wipe.hero.webp"
+    },
+    {
+     "id": "compositor-fx.key-cleaner",
+     "name": "Key Cleaner",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/key-cleaner.webp",
+     "hero": "effects/compositor-fx/thumbs/key-cleaner.hero.webp"
+    },
+    {
+     "id": "compositor-fx.keylight-1-2",
+     "name": "Screen Key",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/keylight-1-2.webp",
+     "hero": "effects/compositor-fx/thumbs/keylight-1-2.hero.webp"
+    },
+    {
+     "id": "compositor-fx.leave-color",
+     "name": "Leave Color",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/leave-color.webp",
+     "hero": "effects/compositor-fx/thumbs/leave-color.hero.webp"
+    },
+    {
+     "id": "compositor-fx.lens-flare",
+     "name": "Lens Flare",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/lens-flare.webp",
+     "hero": "effects/compositor-fx/thumbs/lens-flare.hero.webp"
+    },
+    {
+     "id": "compositor-fx.levels-individual-controls",
+     "name": "Levels Per Channel",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/levels-individual-controls.webp",
+     "hero": "effects/compositor-fx/thumbs/levels-individual-controls.hero.webp"
+    },
+    {
+     "id": "compositor-fx.lightning",
+     "name": "Lightning",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/lightning.webp",
+     "hero": "effects/compositor-fx/thumbs/lightning.hero.webp"
+    },
+    {
+     "id": "compositor-fx.linear-color-key",
+     "name": "Linear Color Key",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/linear-color-key.webp",
+     "hero": "effects/compositor-fx/thumbs/linear-color-key.hero.webp"
+    },
+    {
+     "id": "compositor-fx.luma-key",
+     "name": "Luma Key",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/luma-key.webp",
+     "hero": "effects/compositor-fx/thumbs/luma-key.hero.webp"
+    },
+    {
+     "id": "compositor-fx.lumetri-color",
+     "name": "Color Grade Panel",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/lumetri-color.webp",
+     "hero": "effects/compositor-fx/thumbs/lumetri-color.hero.webp"
+    },
+    {
+     "id": "compositor-fx.magnify",
+     "name": "Magnify",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/magnify.webp",
+     "hero": "effects/compositor-fx/thumbs/magnify.hero.webp"
+    },
+    {
+     "id": "compositor-fx.median",
+     "name": "Median",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/compositor-fx/thumbs/median.webp",
+     "hero": "effects/compositor-fx/thumbs/median.hero.webp"
+    },
+    {
+     "id": "compositor-fx.minimax",
+     "name": "Minimax",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/compositor-fx/thumbs/minimax.webp",
+     "hero": "effects/compositor-fx/thumbs/minimax.hero.webp"
+    },
+    {
+     "id": "compositor-fx.mirror",
+     "name": "Mirror",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/mirror.webp",
+     "hero": "effects/compositor-fx/thumbs/mirror.hero.webp"
+    },
+    {
+     "id": "compositor-fx.mosaic",
+     "name": "Mosaic",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/mosaic.webp",
+     "hero": "effects/compositor-fx/thumbs/mosaic.hero.webp"
+    },
+    {
+     "id": "compositor-fx.motion-tile",
+     "name": "Motion Tile",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/motion-tile.webp",
+     "hero": "effects/compositor-fx/thumbs/motion-tile.hero.webp"
+    },
+    {
+     "id": "compositor-fx.noise-alpha",
+     "name": "Noise Alpha",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/noise-alpha.webp",
+     "hero": "effects/compositor-fx/thumbs/noise-alpha.hero.webp"
+    },
+    {
+     "id": "compositor-fx.noise-hls-auto",
+     "name": "Noise HLS Auto",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/noise-hls-auto.webp",
+     "hero": "effects/compositor-fx/thumbs/noise-hls-auto.hero.webp"
+    },
+    {
+     "id": "compositor-fx.noise-hls",
+     "name": "Noise HLS",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/noise-hls.webp",
+     "hero": "effects/compositor-fx/thumbs/noise-hls.hero.webp"
+    },
+    {
+     "id": "compositor-fx.noise",
+     "name": "Noise",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/noise.webp",
+     "hero": "effects/compositor-fx/thumbs/noise.hero.webp"
+    },
+    {
+     "id": "compositor-fx.offset",
+     "name": "Offset",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/offset.webp",
+     "hero": "effects/compositor-fx/thumbs/offset.hero.webp"
+    },
+    {
+     "id": "compositor-fx.optics-compensation",
+     "name": "Optics Compensation",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/optics-compensation.webp",
+     "hero": "effects/compositor-fx/thumbs/optics-compensation.hero.webp"
+    },
+    {
+     "id": "compositor-fx.particle-playground",
+     "name": "Particle Cannon",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/particle-playground.webp",
+     "hero": "effects/compositor-fx/thumbs/particle-playground.hero.webp"
+    },
+    {
+     "id": "compositor-fx.photo-filter",
+     "name": "Photo Filter",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/photo-filter.webp",
+     "hero": "effects/compositor-fx/thumbs/photo-filter.hero.webp"
+    },
+    {
+     "id": "compositor-fx.polar-coordinates",
+     "name": "Polar Coordinates",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/polar-coordinates.webp",
+     "hero": "effects/compositor-fx/thumbs/polar-coordinates.hero.webp"
+    },
+    {
+     "id": "compositor-fx.posterize",
+     "name": "Posterize",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/posterize.webp",
+     "hero": "effects/compositor-fx/thumbs/posterize.hero.webp"
+    },
+    {
+     "id": "compositor-fx.radial-shadow",
+     "name": "Radial Shadow",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/radial-shadow.webp",
+     "hero": "effects/compositor-fx/thumbs/radial-shadow.hero.webp"
+    },
+    {
+     "id": "compositor-fx.radio-waves",
+     "name": "Radio Waves",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/radio-waves.webp",
+     "hero": "effects/compositor-fx/thumbs/radio-waves.hero.webp"
+    },
+    {
+     "id": "compositor-fx.refine-hard-matte",
+     "name": "Refine Hard Matte",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/refine-hard-matte.webp",
+     "hero": "effects/compositor-fx/thumbs/refine-hard-matte.hero.webp"
+    },
+    {
+     "id": "compositor-fx.refine-soft-matte",
+     "name": "Refine Soft Matte",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/refine-soft-matte.webp",
+     "hero": "effects/compositor-fx/thumbs/refine-soft-matte.hero.webp"
+    },
+    {
+     "id": "compositor-fx.remove-color-matting",
+     "name": "Remove Color Matting",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/remove-color-matting.webp",
+     "hero": "effects/compositor-fx/thumbs/remove-color-matting.hero.webp"
+    },
+    {
+     "id": "compositor-fx.remove-grain",
+     "name": "Remove Grain",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/remove-grain.webp",
+     "hero": "effects/compositor-fx/thumbs/remove-grain.hero.webp"
+    },
+    {
+     "id": "compositor-fx.ripple",
+     "name": "Ripple",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/ripple.webp",
+     "hero": "effects/compositor-fx/thumbs/ripple.hero.webp"
+    },
+    {
+     "id": "compositor-fx.sa-color-finesse-3",
+     "name": "Three-Way Color Corrector",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/sa-color-finesse-3.webp",
+     "hero": "effects/compositor-fx/thumbs/sa-color-finesse-3.hero.webp"
+    },
+    {
+     "id": "compositor-fx.scatter",
+     "name": "Scatter",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/scatter.webp",
+     "hero": "effects/compositor-fx/thumbs/scatter.hero.webp"
+    },
+    {
+     "id": "compositor-fx.selective-color",
+     "name": "Selective Color",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/selective-color.webp",
+     "hero": "effects/compositor-fx/thumbs/selective-color.hero.webp"
+    },
+    {
+     "id": "compositor-fx.set-channels",
+     "name": "Set Channels",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/set-channels.webp",
+     "hero": "effects/compositor-fx/thumbs/set-channels.hero.webp"
+    },
+    {
+     "id": "compositor-fx.shadow-highlight",
+     "name": "Shadow Highlight",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/compositor-fx/thumbs/shadow-highlight.webp",
+     "hero": "effects/compositor-fx/thumbs/shadow-highlight.hero.webp"
+    },
+    {
+     "id": "compositor-fx.alpha-levels",
+     "name": "Alpha Levels",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/alpha-levels.webp",
+     "hero": "effects/compositor-fx/thumbs/alpha-levels.hero.webp"
+    },
+    {
+     "id": "compositor-fx.auto-contrast",
+     "name": "Auto Contrast",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/compositor-fx/thumbs/auto-contrast.webp",
+     "hero": "effects/compositor-fx/thumbs/auto-contrast.hero.webp"
+    },
+    {
+     "id": "compositor-fx.blur",
+     "name": "Simple Blur",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/compositor-fx/thumbs/blur.webp",
+     "hero": "effects/compositor-fx/thumbs/blur.hero.webp"
+    },
+    {
+     "id": "compositor-fx.cartoon",
+     "name": "Cartoon",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/cartoon.webp",
+     "hero": "effects/compositor-fx/thumbs/cartoon.hero.webp"
+    },
+    {
+     "id": "compositor-fx.chroma-key",
+     "name": "Chroma Key",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/chroma-key.webp",
+     "hero": "effects/compositor-fx/thumbs/chroma-key.hero.webp"
+    },
+    {
+     "id": "compositor-fx.clouds",
+     "name": "Clouds",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/clouds.webp",
+     "hero": "effects/compositor-fx/thumbs/clouds.hero.webp"
+    },
+    {
+     "id": "compositor-fx.colorize",
+     "name": "Colorize",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/colorize.webp",
+     "hero": "effects/compositor-fx/thumbs/colorize.hero.webp"
+    },
+    {
+     "id": "compositor-fx.directional-blur",
+     "name": "Directional Blur",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/directional-blur.webp",
+     "hero": "effects/compositor-fx/thumbs/directional-blur.hero.webp"
+    },
+    {
+     "id": "compositor-fx.drop-shadow",
+     "name": "Drop Shadow",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/compositor-fx/thumbs/drop-shadow.webp",
+     "hero": "effects/compositor-fx/thumbs/drop-shadow.hero.webp"
+    },
+    {
+     "id": "compositor-fx.duotone",
+     "name": "Duotone",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/duotone.webp",
+     "hero": "effects/compositor-fx/thumbs/duotone.hero.webp"
+    },
+    {
+     "id": "compositor-fx.emboss",
+     "name": "Emboss",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/emboss.webp",
+     "hero": "effects/compositor-fx/thumbs/emboss.hero.webp"
+    },
+    {
+     "id": "compositor-fx.flicker",
+     "name": "Flicker",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/flicker.webp",
+     "hero": "effects/compositor-fx/thumbs/flicker.hero.webp"
+    },
+    {
+     "id": "compositor-fx.glass",
+     "name": "Glass",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/glass.webp",
+     "hero": "effects/compositor-fx/thumbs/glass.hero.webp"
+    },
+    {
+     "id": "compositor-fx.glow",
+     "name": "Glow",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/compositor-fx/thumbs/glow.webp",
+     "hero": "effects/compositor-fx/thumbs/glow.hero.webp"
+    },
+    {
+     "id": "compositor-fx.grid",
+     "name": "Grid",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/grid.webp",
+     "hero": "effects/compositor-fx/thumbs/grid.hero.webp"
+    },
+    {
+     "id": "compositor-fx.invert",
+     "name": "Invert",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/invert.webp",
+     "hero": "effects/compositor-fx/thumbs/invert.hero.webp"
+    },
+    {
+     "id": "compositor-fx.levels",
+     "name": "Levels",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/levels.webp",
+     "hero": "effects/compositor-fx/thumbs/levels.hero.webp"
+    },
+    {
+     "id": "compositor-fx.linear-wipe",
+     "name": "Linear Wipe",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/linear-wipe.webp",
+     "hero": "effects/compositor-fx/thumbs/linear-wipe.hero.webp"
+    },
+    {
+     "id": "compositor-fx.matte-choker",
+     "name": "Matte Choker",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/compositor-fx/thumbs/matte-choker.webp",
+     "hero": "effects/compositor-fx/thumbs/matte-choker.hero.webp"
+    },
+    {
+     "id": "compositor-fx.radial-blur",
+     "name": "Radial Blur",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/radial-blur.webp",
+     "hero": "effects/compositor-fx/thumbs/radial-blur.hero.webp"
+    },
+    {
+     "id": "compositor-fx.radial-wipe",
+     "name": "Radial Wipe",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/radial-wipe.webp",
+     "hero": "effects/compositor-fx/thumbs/radial-wipe.hero.webp"
+    },
+    {
+     "id": "compositor-fx.rays",
+     "name": "Light Rays",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/rays.webp",
+     "hero": "effects/compositor-fx/thumbs/rays.hero.webp"
+    },
+    {
+     "id": "compositor-fx.roughen-edges",
+     "name": "Roughen Edges",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/compositor-fx/thumbs/roughen-edges.webp",
+     "hero": "effects/compositor-fx/thumbs/roughen-edges.hero.webp"
+    },
+    {
+     "id": "compositor-fx.scanlines",
+     "name": "Scanlines",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/scanlines.webp",
+     "hero": "effects/compositor-fx/thumbs/scanlines.hero.webp"
+    },
+    {
+     "id": "compositor-fx.set-matte",
+     "name": "Set Matte",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/set-matte.webp",
+     "hero": "effects/compositor-fx/thumbs/set-matte.hero.webp"
+    },
+    {
+     "id": "compositor-fx.sharpen",
+     "name": "Sharpen",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/sharpen.webp",
+     "hero": "effects/compositor-fx/thumbs/sharpen.hero.webp"
+    },
+    {
+     "id": "compositor-fx.shatter",
+     "name": "Shatter",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/shatter.webp",
+     "hero": "effects/compositor-fx/thumbs/shatter.hero.webp"
+    },
+    {
+     "id": "compositor-fx.shift-channels",
+     "name": "Shift Channels",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/shift-channels.webp",
+     "hero": "effects/compositor-fx/thumbs/shift-channels.hero.webp"
+    },
+    {
+     "id": "compositor-fx.simple-choker",
+     "name": "Simple Choker",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/simple-choker.webp",
+     "hero": "effects/compositor-fx/thumbs/simple-choker.hero.webp"
+    },
+    {
+     "id": "compositor-fx.smart-blur",
+     "name": "Smart Blur",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/smart-blur.webp",
+     "hero": "effects/compositor-fx/thumbs/smart-blur.hero.webp"
+    },
+    {
+     "id": "compositor-fx.smear",
+     "name": "Smear",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/smear.webp",
+     "hero": "effects/compositor-fx/thumbs/smear.hero.webp"
+    },
+    {
+     "id": "compositor-fx.solid-composite",
+     "name": "Solid Composite",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/solid-composite.webp",
+     "hero": "effects/compositor-fx/thumbs/solid-composite.hero.webp"
+    },
+    {
+     "id": "compositor-fx.spherize",
+     "name": "Spherize",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/spherize.webp",
+     "hero": "effects/compositor-fx/thumbs/spherize.hero.webp"
+    },
+    {
+     "id": "compositor-fx.spill-suppressor",
+     "name": "Spill Suppressor",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/spill-suppressor.webp",
+     "hero": "effects/compositor-fx/thumbs/spill-suppressor.hero.webp"
+    },
+    {
+     "id": "compositor-fx.strobe-light",
+     "name": "Strobe Light",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/strobe-light.webp",
+     "hero": "effects/compositor-fx/thumbs/strobe-light.hero.webp"
+    },
+    {
+     "id": "compositor-fx.threshold",
+     "name": "Threshold",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/threshold.webp",
+     "hero": "effects/compositor-fx/thumbs/threshold.hero.webp"
+    },
+    {
+     "id": "compositor-fx.tint",
+     "name": "Tint",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/tint.webp",
+     "hero": "effects/compositor-fx/thumbs/tint.hero.webp"
+    },
+    {
+     "id": "compositor-fx.transform",
+     "name": "Transform",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/transform.webp",
+     "hero": "effects/compositor-fx/thumbs/transform.hero.webp"
+    },
+    {
+     "id": "compositor-fx.tritone",
+     "name": "Tritone",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/tritone.webp",
+     "hero": "effects/compositor-fx/thumbs/tritone.hero.webp"
+    },
+    {
+     "id": "compositor-fx.turbulent-displace",
+     "name": "Turbulent Displace",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/turbulent-displace.webp",
+     "hero": "effects/compositor-fx/thumbs/turbulent-displace.hero.webp"
+    },
+    {
+     "id": "compositor-fx.turbulent-noise",
+     "name": "Turbulent Noise",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/turbulent-noise.webp",
+     "hero": "effects/compositor-fx/thumbs/turbulent-noise.hero.webp"
+    },
+    {
+     "id": "compositor-fx.twirl",
+     "name": "Twirl",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/twirl.webp",
+     "hero": "effects/compositor-fx/thumbs/twirl.hero.webp"
+    },
+    {
+     "id": "compositor-fx.unsharp-mask",
+     "name": "Unsharp Mask",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/unsharp-mask.webp",
+     "hero": "effects/compositor-fx/thumbs/unsharp-mask.hero.webp"
+    },
+    {
+     "id": "compositor-fx.venetian-blinds",
+     "name": "Venetian Blinds",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/venetian-blinds.webp",
+     "hero": "effects/compositor-fx/thumbs/venetian-blinds.hero.webp"
+    },
+    {
+     "id": "compositor-fx.vibrance",
+     "name": "Vibrance",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/vibrance.webp",
+     "hero": "effects/compositor-fx/thumbs/vibrance.hero.webp"
+    },
+    {
+     "id": "compositor-fx.vignette",
+     "name": "Vignette",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/vignette.webp",
+     "hero": "effects/compositor-fx/thumbs/vignette.hero.webp"
+    },
+    {
+     "id": "compositor-fx.warp",
+     "name": "Warp",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/warp.webp",
+     "hero": "effects/compositor-fx/thumbs/warp.hero.webp"
+    },
+    {
+     "id": "compositor-fx.wave-warp",
+     "name": "Wave Warp",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/wave-warp.webp",
+     "hero": "effects/compositor-fx/thumbs/wave-warp.hero.webp"
+    },
+    {
+     "id": "compositor-fx.wave-world",
+     "name": "Water Waves",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/wave-world.webp",
+     "hero": "effects/compositor-fx/thumbs/wave-world.hero.webp"
+    },
+    {
+     "id": "compositor-fx.zblur",
+     "name": "Depth Blur",
+     "version": 1,
+     "thumbnail": "effects/compositor-fx/thumbs/zblur.webp",
+     "hero": "effects/compositor-fx/thumbs/zblur.hero.webp"
+    }
+   ],
+   "cover": "compositor-fx.lens-flare",
+   "official": true
+  },
+  {
+   "kind": "effect",
+   "name": "classic-fx",
+   "title": "AE Classic",
+   "creator": "AbsentMotion",
+   "description": "69 effects inspired by the CC effects in After Effects: bends, spheres and other distortions, transitions and wipes, particle systems, rain and snow, light bursts and rays, and stylize looks. Each effect's description names the effect it is based on.",
+   "tags": [
+    "Distort",
+    "Transition",
+    "Particles",
+    "Blur",
+    "Light",
+    "Stylize",
+    "Weather",
+    "3D"
+   ],
+   "added": "2026-12-10T10:32:16Z",
+   "file": "effects/classic-fx/classic-fx.abmfx",
+   "bytes": 79810,
+   "sha256": "e5af510ed6d38a7b3f98d98986b30a8340eb62ae925907c4896498b3fccf274a",
+   "minVersion": 61,
+   "credit": "Effect list from krutkrutaya's pull request #81; every shader written new by the AbsentMotion team",
+   "contents": [
+    {
+     "id": "classic-fx.ball-action",
+     "name": "Ball Action",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/ball-action.webp",
+     "hero": "effects/classic-fx/thumbs/ball-action.hero.webp"
+    },
+    {
+     "id": "classic-fx.bend-it",
+     "name": "Bend It",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/bend-it.webp",
+     "hero": "effects/classic-fx/thumbs/bend-it.hero.webp"
+    },
+    {
+     "id": "classic-fx.bender",
+     "name": "Bender",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/bender.webp",
+     "hero": "effects/classic-fx/thumbs/bender.hero.webp"
+    },
+    {
+     "id": "classic-fx.blobbylize",
+     "name": "Blobbylize",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/classic-fx/thumbs/blobbylize.webp",
+     "hero": "effects/classic-fx/thumbs/blobbylize.hero.webp"
+    },
+    {
+     "id": "classic-fx.block-load",
+     "name": "Block Load",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/block-load.webp",
+     "hero": "effects/classic-fx/thumbs/block-load.hero.webp"
+    },
+    {
+     "id": "classic-fx.bubbles",
+     "name": "Bubbles",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/bubbles.webp",
+     "hero": "effects/classic-fx/thumbs/bubbles.hero.webp"
+    },
+    {
+     "id": "classic-fx.burn-film",
+     "name": "Burn Film",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/burn-film.webp",
+     "hero": "effects/classic-fx/thumbs/burn-film.hero.webp"
+    },
+    {
+     "id": "classic-fx.color-neutralizer",
+     "name": "Color Neutralizer",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/color-neutralizer.webp",
+     "hero": "effects/classic-fx/thumbs/color-neutralizer.hero.webp"
+    },
+    {
+     "id": "classic-fx.color-offset",
+     "name": "Color Offset",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/color-offset.webp",
+     "hero": "effects/classic-fx/thumbs/color-offset.hero.webp"
+    },
+    {
+     "id": "classic-fx.cross-blur",
+     "name": "Cross Blur",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/cross-blur.webp",
+     "hero": "effects/classic-fx/thumbs/cross-blur.hero.webp"
+    },
+    {
+     "id": "classic-fx.cylinder",
+     "name": "Cylinder",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/cylinder.webp",
+     "hero": "effects/classic-fx/thumbs/cylinder.hero.webp"
+    },
+    {
+     "id": "classic-fx.drizzle",
+     "name": "Drizzle",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/drizzle.webp",
+     "hero": "effects/classic-fx/thumbs/drizzle.hero.webp"
+    },
+    {
+     "id": "classic-fx.flo-motion",
+     "name": "Flo Motion",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/flo-motion.webp",
+     "hero": "effects/classic-fx/thumbs/flo-motion.hero.webp"
+    },
+    {
+     "id": "classic-fx.glass-wipe",
+     "name": "Glass Wipe",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/classic-fx/thumbs/glass-wipe.webp",
+     "hero": "effects/classic-fx/thumbs/glass-wipe.hero.webp"
+    },
+    {
+     "id": "classic-fx.glass",
+     "name": "Glass",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/classic-fx/thumbs/glass.webp",
+     "hero": "effects/classic-fx/thumbs/glass.hero.webp"
+    },
+    {
+     "id": "classic-fx.glue-gun",
+     "name": "Glue Gun",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/glue-gun.webp",
+     "hero": "effects/classic-fx/thumbs/glue-gun.hero.webp"
+    },
+    {
+     "id": "classic-fx.grid-wipe",
+     "name": "Grid Wipe",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/grid-wipe.webp",
+     "hero": "effects/classic-fx/thumbs/grid-wipe.hero.webp"
+    },
+    {
+     "id": "classic-fx.griddler",
+     "name": "Griddler",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/griddler.webp",
+     "hero": "effects/classic-fx/thumbs/griddler.hero.webp"
+    },
+    {
+     "id": "classic-fx.hair",
+     "name": "Hair",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/hair.webp",
+     "hero": "effects/classic-fx/thumbs/hair.hero.webp"
+    },
+    {
+     "id": "classic-fx.hex-tile",
+     "name": "Hex Tile",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/hex-tile.webp",
+     "hero": "effects/classic-fx/thumbs/hex-tile.hero.webp"
+    },
+    {
+     "id": "classic-fx.image-wipe",
+     "name": "Image Wipe",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/classic-fx/thumbs/image-wipe.webp",
+     "hero": "effects/classic-fx/thumbs/image-wipe.hero.webp"
+    },
+    {
+     "id": "classic-fx.jaws",
+     "name": "Jaws",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/jaws.webp",
+     "hero": "effects/classic-fx/thumbs/jaws.hero.webp"
+    },
+    {
+     "id": "classic-fx.kaleida",
+     "name": "Kaleida",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/kaleida.webp",
+     "hero": "effects/classic-fx/thumbs/kaleida.hero.webp"
+    },
+    {
+     "id": "classic-fx.kernel",
+     "name": "Kernel",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/kernel.webp",
+     "hero": "effects/classic-fx/thumbs/kernel.hero.webp"
+    },
+    {
+     "id": "classic-fx.lens",
+     "name": "Lens",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/lens.webp",
+     "hero": "effects/classic-fx/thumbs/lens.hero.webp"
+    },
+    {
+     "id": "classic-fx.light-burst-2-5",
+     "name": "Light Burst",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/light-burst-2-5.webp",
+     "hero": "effects/classic-fx/thumbs/light-burst-2-5.hero.webp"
+    },
+    {
+     "id": "classic-fx.light-rays",
+     "name": "Light Rays",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/light-rays.webp",
+     "hero": "effects/classic-fx/thumbs/light-rays.hero.webp"
+    },
+    {
+     "id": "classic-fx.light-sweep",
+     "name": "Light Sweep",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/light-sweep.webp",
+     "hero": "effects/classic-fx/thumbs/light-sweep.hero.webp"
+    },
+    {
+     "id": "classic-fx.light-wipe",
+     "name": "Light Wipe",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/light-wipe.webp",
+     "hero": "effects/classic-fx/thumbs/light-wipe.hero.webp"
+    },
+    {
+     "id": "classic-fx.line-sweep",
+     "name": "Line Sweep",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/line-sweep.webp",
+     "hero": "effects/classic-fx/thumbs/line-sweep.hero.webp"
+    },
+    {
+     "id": "classic-fx.mr-mercury",
+     "name": "Liquid Mercury",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/mr-mercury.webp",
+     "hero": "effects/classic-fx/thumbs/mr-mercury.hero.webp"
+    },
+    {
+     "id": "classic-fx.mr-smoothie",
+     "name": "Smoothie",
+     "version": 1,
+     "minVersion": 63,
+     "thumbnail": "effects/classic-fx/thumbs/mr-smoothie.webp",
+     "hero": "effects/classic-fx/thumbs/mr-smoothie.hero.webp"
+    },
+    {
+     "id": "classic-fx.overbrights",
+     "name": "Overbrights",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/overbrights.webp",
+     "hero": "effects/classic-fx/thumbs/overbrights.hero.webp"
+    },
+    {
+     "id": "classic-fx.page-turn",
+     "name": "Page Turn",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/page-turn.webp",
+     "hero": "effects/classic-fx/thumbs/page-turn.hero.webp"
+    },
+    {
+     "id": "classic-fx.particle-systems-ii",
+     "name": "Particle System",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/particle-systems-ii.webp",
+     "hero": "effects/classic-fx/thumbs/particle-systems-ii.hero.webp"
+    },
+    {
+     "id": "classic-fx.particle-world",
+     "name": "Particle World",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/particle-world.webp",
+     "hero": "effects/classic-fx/thumbs/particle-world.hero.webp"
+    },
+    {
+     "id": "classic-fx.pixel-polly",
+     "name": "Pixel Shatter",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/pixel-polly.webp",
+     "hero": "effects/classic-fx/thumbs/pixel-polly.hero.webp"
+    },
+    {
+     "id": "classic-fx.plastic",
+     "name": "Plastic",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/plastic.webp",
+     "hero": "effects/classic-fx/thumbs/plastic.hero.webp"
+    },
+    {
+     "id": "classic-fx.power-pin",
+     "name": "Power Pin",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/power-pin.webp",
+     "hero": "effects/classic-fx/thumbs/power-pin.hero.webp"
+    },
+    {
+     "id": "classic-fx.ps-classic",
+     "name": "Particle Fountain",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/ps-classic.webp",
+     "hero": "effects/classic-fx/thumbs/ps-classic.hero.webp"
+    },
+    {
+     "id": "classic-fx.ps-le-classic",
+     "name": "Particle Burst Lite",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/ps-le-classic.webp",
+     "hero": "effects/classic-fx/thumbs/ps-le-classic.hero.webp"
+    },
+    {
+     "id": "classic-fx.radial-blur",
+     "name": "Radial Blur",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/radial-blur.webp",
+     "hero": "effects/classic-fx/thumbs/radial-blur.hero.webp"
+    },
+    {
+     "id": "classic-fx.radial-fast-blur",
+     "name": "Radial Fast Blur",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/radial-fast-blur.webp",
+     "hero": "effects/classic-fx/thumbs/radial-fast-blur.hero.webp"
+    },
+    {
+     "id": "classic-fx.radial-scale-wipe",
+     "name": "Radial Scale Wipe",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/radial-scale-wipe.webp",
+     "hero": "effects/classic-fx/thumbs/radial-scale-wipe.hero.webp"
+    },
+    {
+     "id": "classic-fx.rain",
+     "name": "Rain",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/rain.webp",
+     "hero": "effects/classic-fx/thumbs/rain.hero.webp"
+    },
+    {
+     "id": "classic-fx.rainfall",
+     "name": "Rainfall",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/rainfall.webp",
+     "hero": "effects/classic-fx/thumbs/rainfall.hero.webp"
+    },
+    {
+     "id": "classic-fx.repe-tile",
+     "name": "Repeat Tile",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/repe-tile.webp",
+     "hero": "effects/classic-fx/thumbs/repe-tile.hero.webp"
+    },
+    {
+     "id": "classic-fx.ripple-pulse",
+     "name": "Ripple Pulse",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/ripple-pulse.webp",
+     "hero": "effects/classic-fx/thumbs/ripple-pulse.hero.webp"
+    },
+    {
+     "id": "classic-fx.scale-wipe",
+     "name": "Scale Wipe",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/scale-wipe.webp",
+     "hero": "effects/classic-fx/thumbs/scale-wipe.hero.webp"
+    },
+    {
+     "id": "classic-fx.scatterize",
+     "name": "Scatterize",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/scatterize.webp",
+     "hero": "effects/classic-fx/thumbs/scatterize.hero.webp"
+    },
+    {
+     "id": "classic-fx.simple-wire-removal",
+     "name": "Wire Removal",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/simple-wire-removal.webp",
+     "hero": "effects/classic-fx/thumbs/simple-wire-removal.hero.webp"
+    },
+    {
+     "id": "classic-fx.slant",
+     "name": "Slant",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/slant.webp",
+     "hero": "effects/classic-fx/thumbs/slant.hero.webp"
+    },
+    {
+     "id": "classic-fx.smear",
+     "name": "Smear",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/smear.webp",
+     "hero": "effects/classic-fx/thumbs/smear.hero.webp"
+    },
+    {
+     "id": "classic-fx.snow",
+     "name": "Snow",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/snow.webp",
+     "hero": "effects/classic-fx/thumbs/snow.hero.webp"
+    },
+    {
+     "id": "classic-fx.snowfall",
+     "name": "Snowfall",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/snowfall.webp",
+     "hero": "effects/classic-fx/thumbs/snowfall.hero.webp"
+    },
+    {
+     "id": "classic-fx.sphere",
+     "name": "Sphere",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/sphere.webp",
+     "hero": "effects/classic-fx/thumbs/sphere.hero.webp"
+    },
+    {
+     "id": "classic-fx.split-2",
+     "name": "Split Uneven",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/split-2.webp",
+     "hero": "effects/classic-fx/thumbs/split-2.hero.webp"
+    },
+    {
+     "id": "classic-fx.split",
+     "name": "Split",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/split.webp",
+     "hero": "effects/classic-fx/thumbs/split.hero.webp"
+    },
+    {
+     "id": "classic-fx.spotlight",
+     "name": "Spotlight",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/spotlight.webp",
+     "hero": "effects/classic-fx/thumbs/spotlight.hero.webp"
+    },
+    {
+     "id": "classic-fx.star-burst",
+     "name": "Star Burst",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/star-burst.webp",
+     "hero": "effects/classic-fx/thumbs/star-burst.hero.webp"
+    },
+    {
+     "id": "classic-fx.threads",
+     "name": "Threads",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/threads.webp",
+     "hero": "effects/classic-fx/thumbs/threads.hero.webp"
+    },
+    {
+     "id": "classic-fx.threshold-rgb",
+     "name": "Threshold RGB",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/threshold-rgb.webp",
+     "hero": "effects/classic-fx/thumbs/threshold-rgb.hero.webp"
+    },
+    {
+     "id": "classic-fx.threshold",
+     "name": "Threshold",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/threshold.webp",
+     "hero": "effects/classic-fx/thumbs/threshold.hero.webp"
+    },
+    {
+     "id": "classic-fx.tiler",
+     "name": "Tiler",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/tiler.webp",
+     "hero": "effects/classic-fx/thumbs/tiler.hero.webp"
+    },
+    {
+     "id": "classic-fx.toner",
+     "name": "Toner",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/toner.webp",
+     "hero": "effects/classic-fx/thumbs/toner.hero.webp"
+    },
+    {
+     "id": "classic-fx.twister",
+     "name": "Twister",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/twister.webp",
+     "hero": "effects/classic-fx/thumbs/twister.hero.webp"
+    },
+    {
+     "id": "classic-fx.vector-blur",
+     "name": "Vector Blur",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/vector-blur.webp",
+     "hero": "effects/classic-fx/thumbs/vector-blur.hero.webp"
+    },
+    {
+     "id": "classic-fx.vignette",
+     "name": "Vignette",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/vignette.webp",
+     "hero": "effects/classic-fx/thumbs/vignette.hero.webp"
+    },
+    {
+     "id": "classic-fx.warpo-matic",
+     "name": "Warp Dissolve",
+     "version": 1,
+     "thumbnail": "effects/classic-fx/thumbs/warpo-matic.webp",
+     "hero": "effects/classic-fx/thumbs/warpo-matic.hero.webp"
+    }
+   ],
+   "cover": "classic-fx.ball-action",
    "official": true
   }
  ]

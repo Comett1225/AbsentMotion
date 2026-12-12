@@ -386,7 +386,9 @@ private fun Page(
                 }
                 SettingsSection.Projects -> {
                     Appear(1) { SettingsBubble { Column(Modifier.padding(vertical = 4.dp)) { ProjectFileRows(settings) } } }
-                    Appear(2) { SettingsBubble { Column(Modifier.padding(vertical = 4.dp)) { ExportFolderRows(settings) } } }
+                    if (app.absentmotion.platform.PlatformFeatures.exportFolders) {
+                        Appear(2) { SettingsBubble { Column(Modifier.padding(vertical = 4.dp)) { ExportFolderRows(settings) } } }
+                    }
                     if (!app.absentmotion.ui.adaptive.deskLayout) {
                         Appear(3) { SettingsBubble { Column(Modifier.padding(vertical = 4.dp)) { MobileDataRow(settings) } } }
                     }

@@ -1514,6 +1514,14 @@
     <string name="beat_prop_flash">Flash</string>
     <string name="beat_unlink_all">Unlink all</string>
     <string name="beat_clear">Clear</string>
+    <string name="beat_add">Add beat</string>
+    <string name="beat_delete">Delete beat</string>
+    <string name="beat_auto_generate">Auto-generate</string>
+    <string name="beat_intensity_light">Light</string>
+    <string name="beat_intensity_intense">Intense</string>
+    <string name="beat_tempo_half" translatable="false">½×</string>
+    <string name="beat_tempo_double" translatable="false">2×</string>
+    <string name="beat_shift">Shift</string>
     <string name="a11y_move_to_playhead">Move the clip to the playhead</string>
     <string name="a11y_add_keyframe">Add keyframe</string>
     <string name="a11y_remove_keyframe">Remove keyframe</string>
@@ -2507,6 +2515,8 @@
     <string name="export_filename_generated">Generated on export</string>
     <string name="export_filename_random">Random numeric filename</string>
     <string name="settings_transition_in_preview">Transition button in preview</string>
+    <string name="settings_packs_in_categories">Show More Effects in categories</string>
+    <string name="effects_section_default">Default</string>
     <string name="transition_hide">Hide transition button</string>
     <string name="caption_scope_clip">Captions will use only the selected clip.</string>
     <string name="caption_intro">Generate automatic captions for your project or a single clip.</string>

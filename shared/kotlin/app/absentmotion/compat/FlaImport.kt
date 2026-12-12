@@ -276,11 +276,12 @@ private class FlaReader(private val files: Map<String, String>, private val maxL
     private val building = HashSet<String>()
     private val audio = ArrayList<XmlNode>()
     private var fps = 24
+    private var frameRate = 24.0
     private var layers = 0
 
     private fun count(part: FlaPart, n: Int = 1) { if (n > 0) counts[part] = (counts[part] ?: 0) + n }
 
-    private fun ms(frame: Int): Int = floor(frame * 1000.0 / fps).toInt()
+    private fun ms(frame: Int): Int = floor(frame * 1000.0 / frameRate).toInt()
 
     private fun endMs(frame: Int): Int = ms(frame) - 1
 
@@ -290,7 +291,8 @@ private class FlaReader(private val files: Map<String, String>, private val maxL
         val doc = parse("DOMDocument.xml") ?: throw IllegalArgumentException("DOMDocument.xml")
         val width = (doc["width"]?.toDoubleOrNull() ?: 550.0).roundToInt().coerceIn(1, 16384)
         val height = (doc["height"]?.toDoubleOrNull() ?: 400.0).roundToInt().coerceIn(1, 16384)
-        fps = (doc["frameRate"]?.toDoubleOrNull() ?: 24.0).roundToInt().coerceIn(1, 240)
+        frameRate = (doc["frameRate"]?.toDoubleOrNull()?.takeIf { it.isFinite() } ?: 24.0).coerceIn(1.0, 240.0)
+        fps = frameRate.roundToInt()
         val background = color(doc["backgroundColor"] ?: "#FFFFFF", 1.0)
         doc.child("media")?.children?.forEach { item -> item["name"]?.let { items[it] = item } }
         for (path in files.keys.filter { it.startsWith("LIBRARY/") }.sorted()) {

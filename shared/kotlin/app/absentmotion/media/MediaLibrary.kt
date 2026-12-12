@@ -36,6 +36,7 @@ class MediaLibrary(context: Context, private val engine: EngineThread) {
     private val loaded = mutableMapOf<String, Triple<MediaDeclaration?, String?, Pair<Int, Int>>>()
     private val models = mutableMapOf<String, Triple<String?, Pair<Pair<Int, Int>, Int>, Int>>()
     private val versions = VersionCache()
+    private val pictureBudget = runCatching { android.app.ActivityManager.MemoryInfo().also { appContext.getSystemService(android.app.ActivityManager::class.java).getMemoryInfo(it) }.totalMem / 8 }.getOrDefault(0L)
     @Volatile var pinned: Scene? = null
 
     suspend fun update(scene: Scene) = lock.withLock {
@@ -69,7 +70,10 @@ class MediaLibrary(context: Context, private val engine: EngineThread) {
     }
 
     private suspend fun prepareLocked(scene: Scene) {
-        val limit = pictureLimit(engine.maxPictureSize(), listOfNotNull(scene, pinned).maxOf { maxOf(it.width, it.height) }, pinned == null && app.absentmotion.library.AppSettings.lighterPreview(appContext))
+        val scenes = listOfNotNull(scene, pinned)
+        val canvas = scenes.maxOf { maxOf(it.width, it.height) }
+        val limit = sharedPictureLimit(pictureLimit(engine.maxPictureSize(), canvas, pinned == null && app.absentmotion.library.AppSettings.lighterPreview(appContext)),
+            canvas, scenes.flatMapTo(HashSet()) { it.node.imageUris() }.size, pictureBudget)
         val generation = engine.generation to limit
         val alight = scene.fromAlight
         loadPictures(scene.node.imageUris(), loaded,
@@ -118,6 +122,13 @@ internal fun pictureIdentity(version: String?, generation: Int?, instance: Long)
 internal fun pictureLimit(maxTexture: Int, canvas: Int, lighter: Boolean = false): Int =
     minOf(maxTexture, if (lighter) maxOf(MIN_PICTURE_LIMIT / 2, canvas) else maxOf(MIN_PICTURE_LIMIT, 2 * canvas))
 
+internal fun sharedPictureLimit(limit: Int, canvas: Int, count: Int, budget: Long): Int {
+    val floor = minOf(limit, maxOf(MIN_PICTURE_LIMIT / 2, canvas))
+    var side = limit
+    while (side > floor && budget > 0 && count * 3L * side * side > budget) side = side * 3 / 4
+    return maxOf(side, floor)
+}
+
 internal fun pictureSample(side: Int, limit: Int): Int {
     var sample = 1
     while (side / (sample * 2) >= limit.coerceAtLeast(1)) sample *= 2
@@ -135,12 +146,7 @@ internal fun decodePicture(resolver: ContentResolver, uri: Uri, limit: Int, keep
             inSampleSize = pictureSample(maxOf(bounds.outWidth, bounds.outHeight), limit)
         }
         val raw = resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) }
-        val sized = if (raw == null || maxOf(raw.width, raw.height) <= limit) raw else {
-            val scale = limit.toFloat() / maxOf(raw.width, raw.height)
-            Bitmap.createScaledBitmap(raw, (raw.width * scale).toInt().coerceAtLeast(1),
-                (raw.height * scale).toInt().coerceAtLeast(1), true).also { if (it !== raw) raw.recycle() }
-        }
-        sized?.mirroredByExif(resolver, uri)
+        raw?.fittedTo(limit)?.mirroredByExif(resolver, uri)
     }
 } catch (e: Exception) {
     Log.w("AMMedia", "cannot read $uri", e)
@@ -150,13 +156,20 @@ internal fun decodePicture(resolver: ContentResolver, uri: Uri, limit: Int, keep
     null
 }
 
+private fun Bitmap.fittedTo(limit: Int): Bitmap = if (maxOf(width, height) <= limit) this else {
+    val scale = limit.toFloat() / maxOf(width, height)
+    Bitmap.createScaledBitmap(this, (width * scale).toInt().coerceAtLeast(1),
+        (height * scale).toInt().coerceAtLeast(1), true).also { if (it !== this) recycle() }
+}
+
 internal const val MAX_MODEL_BYTES = 256L shl 20
 
 internal fun modelFiles(resolver: ContentResolver, uri: String): Pair<ByteArray, (String) -> ByteArray?> {
     val parsed = Uri.parse(uri)
-    if (parsed.scheme != "file") return requireNotNull(resolver.openInputStream(parsed)?.use { it.readAtMost(MAX_MODEL_BYTES.toInt() + 1) }?.also { require(it.size <= MAX_MODEL_BYTES) { "the model file is too large" } }) { "cannot open $uri" } to { _ -> null }
+    val most = modelByteLimit()
+    if (parsed.scheme != "file") return requireNotNull(resolver.openInputStream(parsed)?.use { it.readAtMost(most.toInt() + 1) }?.also { require(it.size <= most) { "the model file is too large" } }) { "cannot open $uri" } to { _ -> null }
     val file = java.io.File(requireNotNull(parsed.path))
-    require(file.length() <= MAX_MODEL_BYTES) { "the model file is too large" }
+    require(file.length() <= most) { "the model file is too large" }
     val folder = file.parentFile!!.canonicalFile
     return file.readBytes() to { name ->
         companionName(name, folder.list()?.toList().orEmpty())?.let { java.io.File(folder, it).canonicalFile }
@@ -218,13 +231,12 @@ internal fun copyModelPicture(resolver: ContentResolver, folder: java.io.File, u
 private fun decodeBytes(bytes: ByteArray, limit: Int): Bitmap? = try {
     val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
     BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
-    val ratio = maxOf(bounds.outWidth, bounds.outHeight).toDouble() / limit.coerceAtLeast(1)
     BitmapFactory.decodeByteArray(bytes, 0, bytes.size, BitmapFactory.Options().apply {
         inPreferredConfig = Bitmap.Config.ARGB_8888
         inPreferredColorSpace = android.graphics.ColorSpace.get(android.graphics.ColorSpace.Named.SRGB)
         inScaled = false
-        inSampleSize = Integer.highestOneBit(kotlin.math.ceil(ratio).toInt().coerceAtLeast(1))
-    })
+        inSampleSize = pictureSample(maxOf(bounds.outWidth, bounds.outHeight), limit)
+    })?.fittedTo(limit)
 } catch (_: Exception) { null } catch (_: OutOfMemoryError) { null }
 
 internal fun fileVersion(resolver: ContentResolver, uri: Uri): String? = try {
@@ -266,11 +278,12 @@ suspend fun deviceMedia(context: Context, demoOnly: Boolean = false): List<Devic
     }
     MediaLibrarySource.linkedMedia?.invoke(context)?.let { linked ->
         val known = found.mapTo(HashSet()) { it.name to it.modified }
-        found += linked.filterNot { it.name to it.modified in known }
+        found += linked.distinctBy { it.uri }.filterNot { it.name to it.modified in known }
     }
     refreshThumbnailVersions(found)
-    found.filter { !demoOnly || it.album.contains("demo", ignoreCase = true) }
-        .sortedWith(compareByDescending<DeviceMedia> { it.date }.thenByDescending { it.uri.lastPathSegment?.toLongOrNull() ?: 0L }.thenBy { it.name })
+    if (demoOnly) found.retainAll { it.album.contains("demo", ignoreCase = true) }
+    found.sortWith(compareByDescending<DeviceMedia> { it.date }.thenByDescending { it.uri.lastPathSegment?.toLongOrNull() ?: 0L }.thenBy { it.name })
+    found
 }
 
 private val thumbnailCache = object : android.util.LruCache<String, Bitmap>((if (app.absentmotion.platform.PlatformFeatures.desktop) 96 else 12) * 1024 * 1024) {

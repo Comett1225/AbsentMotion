@@ -77,6 +77,8 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.first
 import platform.UIKit.UIViewController
+import app.absentmotion.ui.home.OpenFailedDialog
+import app.absentmotion.ui.home.ClosedDialog
 
 class IosAppState {
     val context = android.content.Desk.context
@@ -100,6 +102,9 @@ class IosAppState {
     var editor by mutableStateOf<EditorState?>(null)
     var opening by globalState { mutableStateOf(false) }
     var openFailed by mutableStateOf<String?>(null)
+    var saveFailed by mutableStateOf(false)
+    internal var closeAnyway = false
+    var recovered by mutableStateOf<app.absentmotion.library.RecoveryOffer?>(null)
     var projectsChanged by globalState { mutableIntStateOf(0) }
     private val closeLock = Mutex()
     private val migration by lazy { app.absentmotion.compat.EffectMigration.read(context) }
@@ -118,7 +123,7 @@ class IosAppState {
     fun afterUpdate() {
         val existingUser = settings.onboarding >= ONBOARDING_DONE ||
             !settings.whatsNewSeen.isNullOrEmpty() ||
-            store.list(includeDamaged = true).isNotEmpty()
+            File(context.filesDir, "projects").list()?.isNotEmpty() == true
         if (existingUser) {
             if (settings.onboarding < ONBOARDING_DONE) settings.onboarding = ONBOARDING_DONE
             if (!settings.lookChosen) settings.lookChosen = true
@@ -153,7 +158,7 @@ class IosAppState {
         ) { editor?.projectId }
         IosFolders.start()
         IosSideButtons.watch()
-        IosPick.forgetOld()
+        scope?.launch(Dispatchers.IO) { runCatching { IosPick.forgetOld() } }
     }
 
     suspend fun exportFromList(id: String) {
@@ -300,7 +305,7 @@ class IosAppState {
         if (manageOpening) opening = true
         return try {
             withContext(DiskThread.dispatcher) {
-                store.text(id)?.let { runCatching { store.versions.snapshot(id, it) } }
+                runCatching { store.snapshot(id) }
                 store.load(id)
             }?.let { scene ->
                 withContext(Dispatchers.IO) {
@@ -328,6 +333,26 @@ class IosAppState {
         }
     }
 
+    suspend fun checkRecovery() {
+        recovered = withContext(DiskThread.dispatcher) { runCatching { recovery.pending(store) }.getOrNull() }
+    }
+
+    fun answerRecovery(offer: app.absentmotion.library.RecoveryOffer, restore: Boolean) {
+        recovered = null
+        scope?.launch {
+            val done = withContext(DiskThread.dispatcher) {
+                runCatching { if (restore) recovery.restore(store, offer) else recovery.discard(store, offer) }
+                    .onFailure { android.util.Log.e("AMStore", "cannot answer the recovery of ${offer.id}", it) }.isSuccess
+            }
+            projectsChanged++
+            when {
+                !done -> android.widget.Toast.makeText(context, context.getString(app.absentmotion.R.string.home_restore_edits_failed), android.widget.Toast.LENGTH_LONG).show()
+                restore -> open(offer.id)
+                else -> checkRecovery()
+            }
+        }
+    }
+
     private val openLock = Mutex()
     var scope: kotlinx.coroutines.CoroutineScope? = null
 
@@ -342,6 +367,11 @@ class IosAppState {
         state.leaveGroups()
         val scene = state.scene
         withContext(Dispatchers.IO) { runCatching { state.saver.flush().get() } }
+        if (state.saver.failing && !closeAnyway) {
+            saveFailed = true
+            return@withLock
+        }
+        closeAnyway = false
         try {
             state.saver.snapshot(scene)
             engine.audio?.release()
@@ -461,8 +491,15 @@ fun IosApp(app: IosAppState) {
                                 }
                             }
                             app.exportingFromList?.let { scene -> ExportScreen(scene, 0, app.engine, app.settings, fromProjectList = true) { app.exportingFromList = null } }
-                            val whatsNewReady = !app.opening && app.editingTemplate == null && app.exportingFromList == null &&
-                                app.imported.isEmpty() && app.projectLinkInput == null && app.importFailed == null &&
+                            val offer = app.recovered
+                            if (offer != null && !app.opening) ClosedDialog(
+                                null, offer.title, null,
+                                onRestore = { app.answerRecovery(offer, true) },
+                                onDiscard = { app.answerRecovery(offer, false) },
+                                onClose = {},
+                            )
+                            val whatsNewReady = offer == null && !app.opening && app.editingTemplate == null && app.exportingFromList == null &&
+                                app.imported.isEmpty() && app.projectLinkInput == null && app.importFailed == null && app.openFailed == null &&
                                 app.addedEffects.idle && !HomeChrome.covered
                             if (whatsNewReady) {
                                 app.whatsNew?.let { notes ->
@@ -495,7 +532,7 @@ fun IosApp(app: IosAppState) {
                         TutorialHost(
                             open, app.store, app.settings,
                             homeFree = open == null && first == null && !app.opening && app.editingTemplate == null && app.exportingFromList == null &&
-                                app.imported.isEmpty() && app.projectLinkInput == null && app.importFailed == null && app.whatsNew == null,
+                                app.imported.isEmpty() && app.projectLinkInput == null && app.importFailed == null && app.openFailed == null && app.recovered == null && app.whatsNew == null,
                             onOpen = { id -> scope.launch { app.open(id) } }, onCloseEditor = { scope.launch { app.close() } }, onChanged = { app.projectsChanged++ },
                         )
                         if (first == null && app.whatsNew == null) IosUpdateAlert(app.settings)
@@ -507,6 +544,14 @@ fun IosApp(app: IosAppState) {
                                 text = { androidx.compose.material3.Text(reason, color = Am.HomeInk) },
                             )
                         }
+                        app.openFailed?.let { OpenFailedDialog(null, null) { app.openFailed = null } }
+                        if (app.saveFailed && open != null) AppDialog(
+                            onDismissRequest = { app.saveFailed = false },
+                            text = { androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(R.string.home_close_save_failed)) },
+                            confirmButton = { DialogPill(androidx.compose.ui.res.stringResource(R.string.home_save_failed_retry)) { app.saveFailed = false; scope.launch { app.close() } } },
+                            dismissButton = { DialogPill(androidx.compose.ui.res.stringResource(R.string.home_save_failed_leave), primary = false, editor = true) { app.saveFailed = false; app.closeAnyway = true; scope.launch { app.close() } } },
+                            containerColor = Am.Field, textContentColor = Am.OnDark,
+                        )
                     }
                 }
             }
@@ -517,6 +562,7 @@ fun IosApp(app: IosAppState) {
         app.installPicks()
         IosHooks.start(app, scope)
         IosHost.takeWaiting().takeIf { it.isNotEmpty() }?.let(app::openLater)
+        app.checkRecovery()
     }
     LaunchedEffect(app.firstRun) {
         if (app.firstRun == null) IosSamples.install(app.store, app.context) { app.projectsChanged++ }
@@ -524,7 +570,7 @@ fun IosApp(app: IosAppState) {
     val editing = app.editor
     LaunchedEffect(Unit) {
         androidx.compose.runtime.snapshotFlow {
-            app.editor != null || app.opening || app.exportingFromList != null || app.importFailed != null || HomeChrome.covered || app.firstRun != null
+            app.editor != null || app.opening || app.exportingFromList != null || app.importFailed != null || app.openFailed != null || app.recovered != null || HomeChrome.covered || app.firstRun != null
         }.collect { hidden -> IosHost.onChrome?.invoke(!hidden) }
     }
     LaunchedEffect(editing) {
@@ -544,7 +590,17 @@ private fun Throwable.causes(): String {
 
 @OptIn(kotlin.experimental.ExperimentalNativeApi::class)
 fun MainViewController(): UIViewController {
-    setUnhandledExceptionHook { platform.Foundation.NSLog(("AMCrash " + it.causes()).replace("%", "%%")) }
+    setUnhandledExceptionHook { error ->
+        platform.Foundation.NSLog(("AMCrash " + error.causes()).replace("%", "%%"))
+        runCatching {
+            val trace = error.stackTraceToString()
+            app.absentmotion.library.writeCrash(
+                File(android.content.Desk.context.filesDir, "crashlogs"), System.currentTimeMillis(), app.absentmotion.library.crashReason(error, CrashLogs.doing),
+                "AbsentMotion\nKind: Kotlin exception\nDoing: ${CrashLogs.doing}", "${app.absentmotion.library.errorLines(trace)}\n\n${trace.take(64 * 1024)}",
+            )
+        }
+        terminateWithUnhandledException(error)
+    }
     app.absentmotion.model.Scene.platform = "ios"
     val app = try {
         IosAppState().also { IosHost.state = it }
@@ -553,6 +609,9 @@ fun MainViewController(): UIViewController {
         throw e
     }
     platform.Foundation.NSNotificationCenter.defaultCenter.addObserverForName(platform.UIKit.UIApplicationDidReceiveMemoryWarningNotification, null, platform.Foundation.NSOperationQueue.mainQueue) { _ -> app.freeMemory() }
+    platform.Foundation.NSNotificationCenter.defaultCenter.addObserverForName(platform.UIKit.UIApplicationDidEnterBackgroundNotification, null, platform.Foundation.NSOperationQueue.mainQueue) { _ ->
+        app.editor?.let { it.playing = false; app.engine.audio?.stop() }
+    }
     return ComposeUIViewController(configure = { onFocusBehavior = androidx.compose.ui.uikit.OnFocusBehavior.DoNothing }) {
         IosApp(app)
     }

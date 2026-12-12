@@ -1457,6 +1457,12 @@
     <string name="beat_strength">Kekuatan</string>
     <string name="beat_markers">Tambah penanda</string>
     <string name="beat_found">%1$s rentak ditemui</string>
+    <string name="beat_add">Tambah beat</string>
+    <string name="beat_delete">Padam beat</string>
+    <string name="beat_auto_generate">Jana automatik</string>
+    <string name="beat_intensity_light">Ringan</string>
+    <string name="beat_intensity_intense">Intensif</string>
+    <string name="beat_shift">Anjak</string>
     <string name="beat_none">Tiada rentak ditemui</string>
     <string name="beat_bass">Bass</string>
     <string name="beat_mid">Pertengahan</string>
@@ -2443,6 +2449,8 @@
     <string name="export_filename_generated">Dijana semasa eksport</string>
     <string name="export_filename_random">Nama fail nombor rawak</string>
     <string name="settings_transition_in_preview">Butang peralihan dalam pratonton</string>
+    <string name="settings_packs_in_categories">Tunjukkan Lagi Kesan dalam kategori</string>
+    <string name="effects_section_default">Lalai</string>
     <string name="transition_hide">Sembunyikan butang peralihan</string>
     <string name="caption_scope_clip">Kapsyen hanya akan menggunakan klip yang dipilih.</string>
     <string name="caption_intro">Jana kapsyen automatik untuk projek anda atau satu klip.</string>

@@ -32,7 +32,7 @@ import platform.WebKit.WKWebView
 fun HelpScreen(page: String = "index.html", onClose: () -> Unit) {
     val clean = page.substringBefore('#').takeIf { !it.startsWith("/") && !it.contains("..") } ?: "index.html"
     val root = File(android.content.AssetManager.root(), "help")
-    val language = app.absentmotion.ios.Strings.loaded.tag.substringBefore('-')
+    val language = app.absentmotion.ios.Strings.loaded.tag
     val file = File(root, "$language/$clean").takeIf { language != "en" && it.isFile } ?: File(root, clean)
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         app.absentmotion.ui.editor.panels.NativeOverlayLayer {

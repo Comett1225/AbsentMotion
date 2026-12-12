@@ -25,9 +25,9 @@ class MediaStoreExport(context: Context) : ExportStore {
             val listed = if (pending.exists()) pending.readLines().filter { it.isNotBlank() } else emptyList()
             val left = listed.filter { it in mine || File(it).let { f -> f.exists() && !(f.name.endsWith(".part") && f.delete()) } }
             if (left.isEmpty()) pending.delete() else pending.writeText(left.joinToString("\n", postfix = "\n"))
-            val old = System.currentTimeMillis() - 3_600_000L
-            listed.mapNotNull { File(it).absoluteFile.parentFile }.distinct().forEach { dir ->
-                dir.listFiles()?.filter { it.isFile && it.name.startsWith(".part-") && it.lastModified() < old }?.forEach { it.delete() }
+            val busy = mine.mapNotNull { File(it).absoluteFile.parentFile }.toSet()
+            listed.filter { it !in mine }.mapNotNull { File(it).absoluteFile.parentFile }.distinct().filter { it !in busy }.forEach { dir ->
+                dir.listFiles()?.filter { it.isFile && it.name.startsWith(".part-") }?.forEach { it.delete() }
             }
         }
         val stale = System.currentTimeMillis() - 3_600_000L

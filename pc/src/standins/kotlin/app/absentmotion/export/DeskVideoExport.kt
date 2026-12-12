@@ -65,7 +65,8 @@ private const val WriterGraceMs = 5_000L
 
 internal fun frameBufferCount(width: Int, height: Int): Int {
     val cap = if (app.absentmotion.platform.PlatformFeatures.desktop) 192L shl 20 else 48L shl 20
-    return (cap / (width.toLong() * height * 4)).toInt().coerceIn(2, FrameBuffers)
+    val minBuffers = if (app.absentmotion.platform.PlatformFeatures.desktop) 2 else 1
+    return (cap / (width.toLong() * height * 4)).toInt().coerceIn(minBuffers, FrameBuffers)
 }
 
 internal suspend fun <T> holdingVideo(hold: () -> Job?, release: () -> Job?, block: suspend () -> T): T {
@@ -275,6 +276,7 @@ internal suspend fun exportVideo(
         val mixed = if (pcm != null) 0.05f else 0f
         if (audio != null && pcm != null) writePcm(audio, (scene.totalTime + 1) * 1000L, s.audio.effectiveRate, pcm) { progress(it * mixed) }
         var trouble: Throwable? = null
+        var readBack = true
         while (true) {
             val encoder = firstEncoder ?: withContext(Dispatchers.IO) { DeskEncoders.pick(names, s, width, height) }
                 ?: throw trouble ?: ExportError(txt(R.string.desk_export_no_encoder, s.codec.label, "${width}x$height"))
@@ -291,7 +293,16 @@ internal suspend fun exportVideo(
             val failure = AtomicReference<Throwable>()
             val written = AtomicInteger()
             val writing = java.util.concurrent.atomic.AtomicLong(0L)
+            val wasPaused = AtomicBoolean()
             fun stuck(): Boolean {
+                if (app.absentmotion.platform.exportGpuPaused()) {
+                    wasPaused.set(true)
+                    return false
+                }
+                if (wasPaused.compareAndSet(true, false) && writing.get() != 0L) {
+                    writing.set(System.nanoTime())
+                    return false
+                }
                 val since = writing.get()
                 if (since == 0L || System.nanoTime() - since < writeStallMs * 1_000_000L) return false
                 Log.w("AMExport", "$encoder took over ${writeStallMs / 1000} s to accept frame ${written.get()}")
@@ -309,6 +320,7 @@ internal suspend fun exportVideo(
                     while (true) {
                         val pixels = queue.take()
                         if (pixels === end) break
+                        while (app.absentmotion.platform.exportGpuPaused() && failure.get() == null) Thread.sleep(100)
                         app.absentmotion.platform.withAutoReleasePool {
                             writing.set(System.nanoTime())
                             stdin.write(pixels)
@@ -327,21 +339,39 @@ internal suspend fun exportVideo(
             }
             var drawnFirst: FloatArray? = null
             var drawnLooks: FrameLooks? = null
+            var misread = false
             val ok = try {
                 try {
                     repeat(buffers) { free.add(ByteArray(width * height * 4)) }
                     engine.exportSession(scene, s.smoothing, s.fps) {
                         suspend fun buffer() = runInterruptible(Dispatchers.IO) { waitFor { free.poll(50, java.util.concurrent.TimeUnit.MILLISECONDS) } }
                         suspend fun send(pixels: ByteArray) { runInterruptible(Dispatchers.IO) { waitFor { pixels.takeIf { queue.offer(it, 50, java.util.concurrent.TimeUnit.MILLISECONDS) } } } }
+                        suspend fun waitGpu() {
+                            while (app.absentmotion.platform.exportGpuPaused()) {
+                                currentCoroutineContext().ensureActive()
+                                delay(100)
+                            }
+                        }
                         try {
                             val count = sample?.size ?: frames
                             for (i in 0 until count) {
                                 val k = sample?.get(i) ?: i
                                 currentCoroutineContext().ensureActive()
+                                waitGpu()
                                 failure.get()?.let { throw ExportError(txt(R.string.library_text_value, running.problem()), it) }
                                 val pixels = buffer() ?: continue
+                                waitGpu()
                                 val drawing = System.nanoTime()
-                                when (frameInto(frameTimeMs(scene, s.fps, k), width, height, pixels)) {
+                                val at = frameTimeMs(scene, s.fps, k)
+                                val got = if (readBack) frameInto(at, width, height, pixels) else if (stillInto(at, width, height, pixels)) 1 else -1
+                                if (got == 1 && readBack && sample == null) (if (k == 1) drawnFirst else if (k == frames / 2 + 1) drawnLooks?.middle else null)?.let { drawn ->
+                                    val read = rgbaLook(pixels, width, height, premultiplied = true)
+                                    if (lostPicture(drawn, read)) {
+                                        misread = true
+                                        throw IllegalStateException("frame ${k - 1} read back from the graphics card does not match the drawn frame").also { failure.compareAndSet(null, it) }
+                                    }
+                                }
+                                when (got) {
                                     1 -> send(pixels)
                                     0 -> free.offer(pixels)
                                     else -> throw ExportError(txt(R.string.export_error_draw_frame, k.toString()))
@@ -357,7 +387,8 @@ internal suspend fun exportVideo(
                                 if (i % 30 == 0) tempExportSpace(result).requireStorage()
                                 exportThermalPauseMs(pauseMs(), frameNs).takeIf { it > 0 }?.let { delay(it) }
                             }
-                            buffer()?.let { pixels ->
+                            if (readBack) buffer()?.let { pixels ->
+                                waitGpu()
                                 if (lastFrameInto(pixels) != 1) throw ExportError(txt(R.string.export_error_draw_frame, (frames - 1).toString()))
                                 send(pixels)
                             }
@@ -377,17 +408,29 @@ internal suspend fun exportVideo(
             }
             val problem = failure.get()?.let { ExportError(txt(R.string.library_text_value, running.problem()), it) }
                 ?: if (!ok) ExportError(txt(R.string.library_text_value, running.problem())) else null
+            if (misread && !writer.isAlive) {
+                Log.w("AMExport", "frames read back from the graphics card are wrong, exporting again with direct reads", problem)
+                running.close()
+                File(result.path + ".part").delete()
+                result.delete()
+                readBack = false
+                firstEncoder = encoder
+                note(txt(R.string.export_note_retry))
+                continue
+            }
             if (problem != null) storageFailure(problem) { tempExportSpace(result) }?.let { throw it }
-            if (problem != null && failure.get() is ExportStalled && names.any { !DeskEncoders.hardware(it) } && DeskEncoders.hardware(encoder) && !writer.isAlive && result.delete()) {
+            if (problem != null && failure.get() is ExportStalled && names.any { !DeskEncoders.hardware(it) } && DeskEncoders.hardware(encoder) && !writer.isAlive) {
                 Log.w("AMExport", "$encoder stopped taking frames, exporting again with the software encoder", problem)
                 running.close()
+                File(result.path + ".part").delete()
+                result.delete()
                 EncoderTrouble.blame(encoder, s.codec, width, height)
                 names.retainAll { !DeskEncoders.hardware(it) }
                 note(txt(R.string.export_note_retry))
                 trouble = problem
                 continue
             }
-            if (problem != null && result.length() == 0L && names.isNotEmpty() && !writer.isAlive) {
+            if (problem != null && written.get() <= buffers && names.isNotEmpty() && !writer.isAlive) {
                 Log.w("AMExport", "$encoder failed at start, trying the next encoder", problem)
                 running.close()
                 EncoderTrouble.blame(encoder, s.codec, width, height)
@@ -413,7 +456,7 @@ internal suspend fun exportVideo(
         withContext(NonCancellable + Dispatchers.IO) {
             ExportPriority.leave()
             sink?.close()
-            result.delete(); log.delete(); pcm?.delete()
+            result.delete(); File(result.path + ".part").delete(); log.delete(); pcm?.delete()
             (audio as? java.io.Closeable)?.close()
         }
     }

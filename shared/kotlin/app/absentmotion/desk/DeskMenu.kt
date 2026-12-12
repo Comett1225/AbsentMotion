@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import app.absentmotion.R
+import app.absentmotion.audio.soundUri
 import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.MultiSelect
 import app.absentmotion.editor.StylePart
@@ -152,6 +153,8 @@ fun deskMenus(host: DeskMenuHost): List<DeskMenuItem> {
             DeskMenuItem(t(R.string.timeline_split), picked, action = Shortcut.Split) { editor?.split() },
             DeskMenuItem(t(R.string.a11y_trim_start), picked, action = Shortcut.TrimStart) { editor?.let { DeskShortcuts.run(it, Shortcut.TrimStart) {} } },
             DeskMenuItem(t(R.string.a11y_trim_end), picked, action = Shortcut.TrimEnd) { editor?.let { DeskShortcuts.run(it, Shortcut.TrimEnd) {} } },
+            DeskMenuItem(t(R.string.beat_markers_title) + "…", editor?.selectedLayer?.let { it.soundUri != null } == true && !MultiSelect.active, menuKey(Shortcut.BeatMarkers), action = Shortcut.BeatMarkers) { editor?.let { DeskShortcuts.run(it, Shortcut.BeatMarkers) {} } },
+            DeskMenuItem(t(R.string.beat_link) + "…", editor?.selectedLayer?.let { it.soundUri != null } == true && !MultiSelect.active, menuKey(Shortcut.BeatLink), action = Shortcut.BeatLink) { editor?.let { DeskShortcuts.run(it, Shortcut.BeatLink) {} } },
             DeskMenuItem(t(R.string.quick_effects_title) + "…", picked, menuKey(Shortcut.QuickEffects), action = Shortcut.QuickEffects) { editor?.let { DeskShortcuts.run(it, Shortcut.QuickEffects) {} } },
             DeskMenuItem(t(R.string.delete), picked, action = Shortcut.Delete) { editor?.let { if (MultiSelect.active) it.deleteChosen() else it.deleteSelected() } },
         )),

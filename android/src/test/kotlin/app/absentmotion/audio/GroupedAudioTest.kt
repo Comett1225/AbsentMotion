@@ -83,7 +83,7 @@ class GroupedAudioTest {
         val clips = AudioClip.of(whole.update(1) { first }.add(second))
         assertEquals(2, clips.map { it.id }.toSet().size)
         val chains = mutableListOf<CountingFx>()
-        OfflineMix({ ToneSource(440.0) }, clips, Resampler.ULTRA, { _, _ -> CountingFx().also { chains += it } }, SafeLimiter(44_100), 44_100)
+        OfflineMix({ ToneSource(440.0) }, clips, Resampler.ULTRA, { _, _ -> CountingFx().also { chains += it } }, FullScale, 44_100)
             .use { it(0, 2_000_000) }
         assertEquals(2, chains.size)
         assertTrue(chains.all { it.frames <= 88_200 + 2048 })
@@ -107,7 +107,7 @@ class GroupedAudioTest {
         var opened = 0
         val clips = AudioClip.of(scene)
         assertEquals(12, clips.size)
-        OfflineMix({ opened++; ToneSource(440.0) }, clips, Resampler.ULTRA, master = SafeLimiter(44_100))
+        OfflineMix({ opened++; ToneSource(440.0) }, clips, Resampler.ULTRA, master = FullScale)
             .use { mix ->
                 mix(0, 17_000_000)
                 assertEquals(0, opened)

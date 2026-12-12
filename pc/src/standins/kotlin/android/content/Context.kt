@@ -146,8 +146,8 @@ class SharedPreferences private constructor(private val file: File) {
     private val backup = File(file.parentFile, file.name + ".bak")
     private val loaded: Boolean
     private val props = Properties().apply {
-        val candidate = listOf(file, backup).firstOrNull { it.isFile && it.length() > 0 }
-        loaded = candidate == null || runCatching { candidate.inputStream().use(::load) }.isSuccess
+        val candidates = listOf(file, backup).filter { it.isFile && it.length() > 0 }
+        loaded = candidates.isEmpty() || candidates.any { f -> runCatching { clear(); f.inputStream().use(::load) }.isSuccess }
     }
 
     fun getString(key: String, default: String?): String? = synchronized(props) { props.getProperty(key) ?: default }
@@ -195,7 +195,7 @@ class SharedPreferences private constructor(private val file: File) {
                     }.isSuccess
                 }
                 if (!moved) file.outputStream().use { props.store(it, null) }
-                runCatching { file.copyTo(backup, overwrite = true) }
+                if (loaded) runCatching { file.copyTo(backup, overwrite = true) }
             }.isSuccess
         }
         fun apply() { commit() }

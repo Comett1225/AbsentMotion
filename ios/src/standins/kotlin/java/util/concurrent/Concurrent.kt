@@ -552,7 +552,16 @@ class CopyOnWriteArrayList<E>(initial: Collection<E> = emptyList()) : AbstractMu
     override fun add(index: Int, element: E) = synchronized(this) { items = items.toMutableList().apply { add(index, element) } }
     override fun removeAt(index: Int): E = synchronized(this) { val m = items.toMutableList(); val r = m.removeAt(index); items = m; r }
     override fun set(index: Int, element: E): E = synchronized(this) { val m = items.toMutableList(); val r = m.set(index, element); items = m; r }
-    override fun iterator(): MutableIterator<E> = items.toMutableList().iterator()
+    override fun add(element: E): Boolean = synchronized(this) { items = items + element; true }
+    override fun remove(element: E): Boolean = synchronized(this) { val m = items.toMutableList(); m.remove(element).also { if (it) items = m } }
+    override fun clear() = synchronized(this) { items = emptyList() }
+    override fun iterator(): MutableIterator<E> = items.iterator().let { snapshot ->
+        object : MutableIterator<E> {
+            override fun hasNext() = snapshot.hasNext()
+            override fun next(): E = snapshot.next()
+            override fun remove() = throw UnsupportedOperationException()
+        }
+    }
 }
 
 class CopyOnWriteArraySet<E> : AbstractMutableSet<E>() {

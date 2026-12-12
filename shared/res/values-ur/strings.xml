@@ -1475,6 +1475,12 @@
     <string name="beat_strength">شدت</string>
     <string name="beat_markers">مارکر شامل کریں</string>
     <string name="beat_found">‏%1$s بیٹس ملے</string>
+    <string name="beat_add">بیٹ شامل کریں</string>
+    <string name="beat_delete">بیٹ حذف کریں</string>
+    <string name="beat_auto_generate">خودکار بنائیں</string>
+    <string name="beat_intensity_light">ہلکا</string>
+    <string name="beat_intensity_intense">شدید</string>
+    <string name="beat_shift">شفٹ</string>
     <string name="beat_none">کوئی بیٹ نہیں ملا</string>
     <string name="beat_bass">باس</string>
     <string name="beat_mid">درمیانہ</string>
@@ -2473,6 +2479,8 @@
     <string name="export_filename_generated">ایکسپورٹ پر بنایا جائے گا</string>
     <string name="export_filename_random">بےترتیب عددی فائل کا نام</string>
     <string name="settings_transition_in_preview">پری ویو میں ٹرانزیشن بٹن</string>
+    <string name="settings_packs_in_categories">زمروں میں مزید ایفیکٹس دکھائیں</string>
+    <string name="effects_section_default">ڈیفالٹ</string>
     <string name="transition_hide">ٹرانزیشن بٹن چھپائیں</string>
     <string name="caption_scope_clip">کیپشن صرف منتخب کلپ پر لاگو ہوں گے۔</string>
     <string name="caption_intro">اپنے پروجیکٹ یا ایک کلپ کے لیے خودکار کیپشن بنائیں۔</string>

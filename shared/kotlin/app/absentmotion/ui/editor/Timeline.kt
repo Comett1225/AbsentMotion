@@ -155,6 +155,7 @@ import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.PreviewCache
 import app.absentmotion.editor.toggleBookmark
 import app.absentmotion.editor.removeAllBookmarks
+import app.absentmotion.audio.soundUri
 import app.absentmotion.editor.toggleHidden
 import app.absentmotion.editor.toggleLock
 import app.absentmotion.editor.setLock
@@ -384,7 +385,7 @@ fun Timeline(state: EditorState, modifier: Modifier = Modifier) {
         modifier
             .then(if (deskLayout) Modifier else app.absentmotion.platform.wheel { delta, at, zoom ->
                 if (zoom) return@wheel view.zoomBy(1.1f.pow(-delta.y))
-                view.stopMotion(); state.playing = false
+                view.startWheelScrub(); state.playing = false
                 val horizontal = kotlin.math.abs(delta.x) > kotlin.math.abs(delta.y) || at.y < view.rulerH
                 view.dragBy(if (horizontal) Drag.Scrub else Drag.Scroll, if (horizontal) Offset(-(if (delta.x != 0f) delta.x else delta.y) * 18f, 0f) else Offset(0f, -delta.y * 18f), at)
                 view.finishWheelScrub()
@@ -501,6 +502,12 @@ private fun DesktopTimelineMenu(view: TimelineView) {
                     val proxied = rememberProxied(video.uri)
                     DropdownMenuItem(colors = menuColors, text = { Text(stringResource(if (proxied) R.string.menu_remove_proxy else R.string.menu_create_proxy), fontSize = 14.sp) },
                         onClick = { close { toggleProxy(context, video.uri, proxied) } }, enabled = proxied || rememberProxyMakeable(video.uri))
+                }
+                if (layer?.soundUri != null && !MultiSelect.active) {
+                    DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.beat_markers_title), fontSize = 14.sp) },
+                        onClick = { close { state.playing = false; state.beatMarkersOpen = true } })
+                    DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.beat_link), fontSize = 14.sp) },
+                        onClick = { close { state.playing = false; state.beatLinkOpen = true } })
                 }
             } else {
                 DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.timeline_add_bookmark), fontSize = 14.sp) }, onClick = { close { if (state.scene.bookmarks.none { state.scene.frameAt(it) == state.frame }) state.toggleBookmark() } })
@@ -1020,7 +1027,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
     val slider: (Boolean) -> Unit = { slide(it) }
 
     fun slide(later: Boolean) {
-        stopMotion()
+        startWheelScrub()
         if (deskLayout) return setViewStart(TimelineMath.slid(viewStartMs, visibleMs, panMax, later))
         state.playing = false
         dragBy(Drag.Scrub, Offset(size.width / (if (later) -4f else 4f), 0f), Offset.Zero)
@@ -1638,7 +1645,22 @@ private class TimelineView(val state: EditorState, density: Density, private val
         return scroll == wanted
     }
 
-    fun finishWheelScrub() { motion = scope.launch { kotlinx.coroutines.delay(120); settle() } }
+    fun startWheelScrub() {
+        if (motion?.isActive != true) {
+            scrubRawMs = null
+            snapTargets = TimelineMath.scrubSnapTargets(state.scene, deskLayout, state.settings.scrubSnap)
+        }
+        stopMotion()
+    }
+
+    fun finishWheelScrub() {
+        motion = scope.launch {
+            kotlinx.coroutines.delay(120)
+            scrubRawMs = null
+            snapAt = null
+            settle()
+        }
+    }
 
     private suspend fun settle() {
         val from = scrubMs ?: return
@@ -1954,7 +1976,7 @@ private suspend fun PointerInputScope.sideButtons(view: TimelineView) = awaitPoi
         when (event.type) {
             PointerEventType.Enter, PointerEventType.Move -> if (event.changes.any { it.type == PointerType.Mouse }) DeskTimelineControls.slide = view.slider
             PointerEventType.Exit -> if (DeskTimelineControls.slide === view.slider) DeskTimelineControls.slide = null
-            PointerEventType.Press -> if (!PlatformFeatures.nativeSideButtons && (event.buttons.isBackPressed || event.buttons.isForwardPressed)) {
+            PointerEventType.Press -> if (PlatformFeatures.timelineSideButtons && (event.buttons.isBackPressed || event.buttons.isForwardPressed)) {
                 view.slide(event.buttons.isForwardPressed)
                 event.changes.forEach { it.consume() }
             }

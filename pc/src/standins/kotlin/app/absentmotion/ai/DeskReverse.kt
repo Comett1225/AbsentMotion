@@ -37,9 +37,11 @@ internal suspend fun desktopReverse(context: Context, layer: Layer, media: Media
     val perPart = (128_000_000.0 / frameBytes).toInt().coerceIn(1, (2.0 * fps).toInt().coerceAtLeast(1))
     val count = ceil(total.toDouble() / perPart).toInt()
     check(count in 1..2000) { AppText.get(R.string.ai_unable_to_process) }
+    val output = aiFile(context, "mp4")
+    val needed = (input.length().toDouble() * (last - first) / end * 2).toLong() + 100_000_000L
+    check(output.parentFile!!.usableSpace >= needed) { AppText.get(R.string.ai_not_enough_storage, (needed / 1_000_000).toString()) }
     val folder = File(context.cacheDir, "reverse-${UUID.randomUUID()}")
     check(folder.mkdirs()) { AppText.get(R.string.ai_unable_to_process) }
-    val output = aiFile(context, "mp4")
     var success = false
     try {
         val parts = ReverseParts(input, output, folder, first, last, fps, total, perPart, probe.audio != null)

@@ -1457,6 +1457,12 @@
     <string name="beat_strength">Kekuatan</string>
     <string name="beat_markers">Tambah penanda</string>
     <string name="beat_found">%1$s ketukan ditemukan</string>
+    <string name="beat_add">Tambah beat</string>
+    <string name="beat_delete">Hapus beat</string>
+    <string name="beat_auto_generate">Buat otomatis</string>
+    <string name="beat_intensity_light">Ringan</string>
+    <string name="beat_intensity_intense">Intens</string>
+    <string name="beat_shift">Geser</string>
     <string name="beat_none">Tidak ada ketukan ditemukan</string>
     <string name="beat_bass">Bass</string>
     <string name="beat_mid">Tengah</string>
@@ -2443,6 +2449,8 @@
     <string name="export_filename_generated">Dibuat saat ekspor</string>
     <string name="export_filename_random">Nama file angka acak</string>
     <string name="settings_transition_in_preview">Tombol transisi di pratinjau</string>
+    <string name="settings_packs_in_categories">Tampilkan Efek Lainnya di kategori</string>
+    <string name="effects_section_default">Bawaan</string>
     <string name="transition_hide">Sembunyikan tombol transisi</string>
     <string name="caption_scope_clip">Takarir hanya akan memakai klip yang dipilih.</string>
     <string name="caption_intro">Buat takarir otomatis untuk proyek atau satu klip.</string>

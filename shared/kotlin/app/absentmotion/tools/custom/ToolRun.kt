@@ -512,6 +512,7 @@ internal class ToolSession(
         "save" -> {
             val f = fileOf(a.opt(0))
             val file = f.file ?: throw ToolStop("only files the tool made can be saved")
+            if (f.mime == "application/octet-stream" || runnable(file)) throw ToolStop("this kind of file can't be saved")
             if (++saves > MAX_SAVES) throw ToolStop("too many saves")
             blocking { app.absentmotion.tools.saveToGallery(context, Compressed(file, f.mime, f.mime.startsWith("video/"))) }
         }
@@ -532,7 +533,7 @@ internal class ToolSession(
                 List(list.length()) { (list.optDouble(it, 0.0).takeIf { v -> v.isFinite() } ?: 0.0).times(1000).toLong() }
             } else {
                 val from = ms(o, "from", 0).coerceAtLeast(0) * 1000
-                val to = ms(o, "to", stamps.last() / 1000) * 1000
+                val to = if (o.has("to")) ms(o, "to", 0) * 1000 + 999 else stamps.last()
                 val step = ms(o, "step", 0) * 1000
                 if (step <= 0) stamps.filter { it in from..to }
                 else generateSequence(from) { it + step }.takeWhile { it <= to }.take(MAX_FRAMES + 1).toList()
@@ -718,7 +719,7 @@ internal fun fileBeats(context: Context, uri: Uri): List<Double> = PcmDecoder(co
     var mono = FloatArray(0)
     while (true) {
         val chunk = decoder.next() ?: break
-        val s = stream ?: Beats.Stream(chunk.rate).also { stream = it }
+        val s = stream ?: Beats.Stream(chunk.rate.coerceAtLeast(1)).also { stream = it }
         if (mono.size < chunk.frames) mono = FloatArray(chunk.frames)
         for (i in 0 until chunk.frames) mono[i] = (chunk.pcm[2 * i] + chunk.pcm[2 * i + 1]) / 65536f
         s.add(mono, chunk.frames)

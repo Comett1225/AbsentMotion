@@ -159,6 +159,44 @@ internal class AddedEffectImport(private val context: Context, private val getEn
         }
     }
 
+    suspend fun pickCommunityBundle(title: String, packs: List<Pair<CommunityItem, File>>) {
+        if (loading != null || packs.isEmpty()) return
+        loading = PackLoading(title, packs.sumOf { it.first.contents.size }, 0)
+        loadingJob = kotlinx.coroutines.currentCoroutineContext()[kotlinx.coroutines.Job]
+        try {
+            val loaded = withContext(Dispatchers.IO) {
+                packs.map { (item, file) ->
+                    val name = item.title.ifBlank { item.name }
+                    val all = runCatching {
+                        file.inputStream().use { readAddedEffectEntries(item.file.substringAfterLast('/'), it, context.cacheDir, item.official) }
+                    }.getOrElse { listOf(name to Result.failure(it)) }
+                    item to item.runnable(all)
+                }
+            }
+            val rejected = loaded.flatMap { (_, entries) -> entries.filter { it.second.isFailure }.map { it.first } }
+            val picturedPacks = loaded.map { (item, entries) ->
+                val wanted = entries.mapNotNullTo(hashSetOf()) { it.second.getOrNull()?.definition?.key }
+                item.copy(contents = item.contents.filter { it.id in wanted })
+            }
+            val totalPictures = picturedPacks.sumOf { it.contents.size }
+            loading = PackLoading(title, totalPictures, 0)
+            val pictures = HashMap<String, Pair<ByteArray?, ByteArray?>>()
+            var baseDone = 0
+            for (pack in picturedPacks) {
+                pictures.putAll(communityPictures(pack) { done -> loading = PackLoading(title, totalPictures, baseDone + done) })
+                baseDone += pack.contents.size
+            }
+            val tagged = loaded.flatMap { (item, entries) ->
+                val source = AddedEffectSource(item.name, item.sha256)
+                entries.map { (_, effect) -> effect.map { listOf(it.from(source)) } }
+            }
+            present(tagged, skipped(rejected), pictures)
+        } finally {
+            loading = null
+            loadingJob = null
+        }
+    }
+
     fun cancelLoading() {
         loadingJob?.cancel()
     }

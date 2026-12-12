@@ -1511,6 +1511,12 @@
     <string name="beat_strength">Siła</string>
     <string name="beat_markers">Dodaj znaczniki</string>
     <string name="beat_found">Znaleziono %1$s uderzeń</string>
+    <string name="beat_add">Dodaj beat</string>
+    <string name="beat_delete">Usuń beat</string>
+    <string name="beat_auto_generate">Auto-generuj</string>
+    <string name="beat_intensity_light">Lekki</string>
+    <string name="beat_intensity_intense">Intensywny</string>
+    <string name="beat_shift">Przesuń</string>
     <string name="beat_none">Nie znaleziono uderzeń</string>
     <string name="beat_bass">Basy</string>
     <string name="beat_mid">Średnie</string>
@@ -2533,6 +2539,8 @@
     <string name="export_filename_generated">Generowana podczas eksportu</string>
     <string name="export_filename_random">Losowa numeryczna nazwa pliku</string>
     <string name="settings_transition_in_preview">Przycisk przejścia w podglądzie</string>
+    <string name="settings_packs_in_categories">Pokaż Więcej efektów w kategoriach</string>
+    <string name="effects_section_default">Domyślne</string>
     <string name="transition_hide">Ukryj przycisk przejścia</string>
     <string name="caption_scope_clip">Napisy będą używać tylko wybranego klipu.</string>
     <string name="caption_intro">Wygeneruj automatyczne napisy dla projektu lub pojedynczego klipu.</string>

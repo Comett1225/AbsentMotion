@@ -1475,6 +1475,12 @@
     <string name="beat_strength">Güç</string>
     <string name="beat_markers">İşaretçi ekle</string>
     <string name="beat_found">%1$s vuruş bulundu</string>
+    <string name="beat_add">Vuruş ekle</string>
+    <string name="beat_delete">Vuruş sil</string>
+    <string name="beat_auto_generate">Otomatik oluştur</string>
+    <string name="beat_intensity_light">Hafif</string>
+    <string name="beat_intensity_intense">Yoğun</string>
+    <string name="beat_shift">Kaydır</string>
     <string name="beat_none">Vuruş bulunamadı</string>
     <string name="beat_bass">Bas</string>
     <string name="beat_mid">Orta</string>
@@ -2473,6 +2479,8 @@
     <string name="export_filename_generated">Dışa aktarılırken oluşturulur</string>
     <string name="export_filename_random">Rastgele sayısal dosya adı</string>
     <string name="settings_transition_in_preview">Önizlemede geçiş düğmesi</string>
+    <string name="settings_packs_in_categories">Kategorilerde Daha Fazla Efekt göster</string>
+    <string name="effects_section_default">Varsayılan</string>
     <string name="transition_hide">Geçiş düğmesini gizle</string>
     <string name="caption_scope_clip">Altyazılar yalnızca seçili klibi kullanacak.</string>
     <string name="caption_intro">Projen veya tek bir klip için otomatik altyazı oluştur.</string>

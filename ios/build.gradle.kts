@@ -35,6 +35,12 @@ val syncPcStandins = tasks.register<Sync>("syncPcStandins") {
     from("../pc/src/main/kotlin/app/absentmotion/pc/engine") { include("VideoSource.kt"); into("pcengine") }
     into(layout.buildDirectory.dir("generated/pc/app/absentmotion"))
     outputs.upToDateWhen { false }
+    doLast {
+        destinationDir.walkTopDown().filter { it.isFile && it.extension == "kt" }.forEach { f ->
+            val text = f.readText()
+            if ("@Synchronized" in text) f.writeText(lockedBodies(text))
+        }
+    }
 }
 
 fun closing(text: String, open: Int): Int {

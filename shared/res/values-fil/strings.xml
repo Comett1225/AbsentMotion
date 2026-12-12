@@ -1475,6 +1475,12 @@
     <string name="beat_strength">Lakas</string>
     <string name="beat_markers">Magdagdag ng marker</string>
     <string name="beat_found">%1$s beat ang natagpuan</string>
+    <string name="beat_add">Magdagdag ng beat</string>
+    <string name="beat_delete">Burahin ang beat</string>
+    <string name="beat_auto_generate">Awtomatikong gumawa</string>
+    <string name="beat_intensity_light">Magaan</string>
+    <string name="beat_intensity_intense">Matindi</string>
+    <string name="beat_shift">Ilipat</string>
     <string name="beat_none">Walang beat na natagpuan</string>
     <string name="beat_bass">Bass</string>
     <string name="beat_mid">Mids</string>
@@ -2473,6 +2479,8 @@
     <string name="export_filename_generated">Gagawin sa pag-export</string>
     <string name="export_filename_random">Random na numerong filename</string>
     <string name="settings_transition_in_preview">Transition button sa preview</string>
+    <string name="settings_packs_in_categories">Ipakita ang Higit pang Effect sa mga kategorya</string>
+    <string name="effects_section_default">Default</string>
     <string name="transition_hide">Itago ang transition button</string>
     <string name="caption_scope_clip">Ang napiling clip lang ang gagamitin ng mga kapsyon.</string>
     <string name="caption_intro">Gumawa ng awtomatikong mga kapsyon para sa proyekto mo o sa isang clip.</string>

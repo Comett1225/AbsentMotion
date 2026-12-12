@@ -106,7 +106,11 @@ object Files {
         while (true) {
             val candidate = File(dir.toFile(), prefix + kotlin.random.Random.nextLong().toULong().toString(36))
             if (candidate.mkdir()) return candidate.toPath()
-            if (!dir.toFile().isDirectory) throw NoSuchFileException(dir.text)
+            if (platform.posix.errno != platform.posix.EEXIST) {
+                val problem = java.io.posixError("createTempDirectory")
+                if (!dir.toFile().isDirectory) throw NoSuchFileException(dir.text)
+                throw IOException(problem)
+            }
         }
     }
 

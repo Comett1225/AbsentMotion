@@ -1457,6 +1457,12 @@
     <string name="beat_strength">ความแรง</string>
     <string name="beat_markers">เพิ่มเครื่องหมาย</string>
     <string name="beat_found">พบ %1$s จังหวะ</string>
+    <string name="beat_add">เพิ่มบีต</string>
+    <string name="beat_delete">ลบบีต</string>
+    <string name="beat_auto_generate">สร้างอัตโนมัติ</string>
+    <string name="beat_intensity_light">เบา</string>
+    <string name="beat_intensity_intense">เข้มข้น</string>
+    <string name="beat_shift">เลื่อน</string>
     <string name="beat_none">ไม่พบจังหวะ</string>
     <string name="beat_bass">เบส</string>
     <string name="beat_mid">กลาง</string>
@@ -2443,6 +2449,8 @@
     <string name="export_filename_generated">สร้างเมื่อส่งออก</string>
     <string name="export_filename_random">ชื่อไฟล์เป็นตัวเลขสุ่ม</string>
     <string name="settings_transition_in_preview">ปุ่มเปลี่ยนฉากในตัวอย่าง</string>
+    <string name="settings_packs_in_categories">แสดงเอฟเฟกต์เพิ่มเติมในหมวดหมู่</string>
+    <string name="effects_section_default">ค่าเริ่มต้น</string>
     <string name="transition_hide">ซ่อนปุ่มเปลี่ยนฉาก</string>
     <string name="caption_scope_clip">คำบรรยายจะใช้เฉพาะคลิปที่เลือก</string>
     <string name="caption_intro">สร้างคำบรรยายอัตโนมัติสำหรับโปรเจกต์หรือคลิปเดียว</string>

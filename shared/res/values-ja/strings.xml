@@ -1457,6 +1457,12 @@
     <string name="beat_strength">強さ</string>
     <string name="beat_markers">マーカーを追加</string>
     <string name="beat_found">%1$s 個のビート</string>
+    <string name="beat_add">ビートを追加</string>
+    <string name="beat_delete">ビートを削除</string>
+    <string name="beat_auto_generate">自動生成</string>
+    <string name="beat_intensity_light">控えめ</string>
+    <string name="beat_intensity_intense">強め</string>
+    <string name="beat_shift">ずらす</string>
     <string name="beat_none">ビートが見つかりません</string>
     <string name="beat_bass">低音</string>
     <string name="beat_mid">中音</string>
@@ -2443,6 +2449,8 @@
     <string name="export_filename_generated">書き出し時に生成</string>
     <string name="export_filename_random">ランダムな数字のファイル名</string>
     <string name="settings_transition_in_preview">プレビューのトランジションボタン</string>
+    <string name="settings_packs_in_categories">カテゴリ内にその他のエフェクトを表示</string>
+    <string name="effects_section_default">標準</string>
     <string name="transition_hide">トランジションボタンを隠す</string>
     <string name="caption_scope_clip">キャプションは選択したクリップのみを使用します。</string>
     <string name="caption_intro">プロジェクト全体または1つのクリップのキャプションを自動生成します。</string>

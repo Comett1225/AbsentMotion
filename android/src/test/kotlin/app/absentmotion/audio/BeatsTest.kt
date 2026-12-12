@@ -276,4 +276,170 @@ class BeatsTest {
         assertEquals("found $found", hits.size, found.size)
         for (i in hits.indices) assertEquals(hits[i], found[i], 35.0)
     }
+
+    @Test
+    fun phonkTrap140BpmWithSyncopated808CowbellAndFastHiHatsTracksTrueBeats() {
+        val hiRate = Beats.ANALYSIS_RATE
+        val seconds = 20
+        val pcm = FloatArray(seconds * hiRate)
+        val random = Random(42)
+        val stepMs = 60_000.0 / 140.0
+        val truth = generateSequence(400.0) { it + stepMs }.takeWhile { it < seconds * 1000 - 500 }.toList()
+        for ((idx, b) in truth.withIndex()) {
+            val beatInBar = idx % 4
+            val start = (b * hiRate / 1000).toInt()
+            if (beatInBar == 0 || beatInBar == 2 || (beatInBar == 3 && idx % 8 == 7)) {
+                for (k in 0 until minOf((0.28 * hiRate).toInt(), pcm.size - start)) {
+                    val t = k.toDouble() / hiRate
+                    val pitch = 52.0 + 78.0 * exp(-t * 48.0)
+                    pcm[start + k] += (0.9 * sin(2 * PI * pitch * t) * exp(-t * 5.5)).toFloat()
+                }
+            }
+            if (beatInBar == 1 || beatInBar == 3) {
+                for (k in 0 until minOf((0.09 * hiRate).toInt(), pcm.size - start)) {
+                    val t = k.toDouble() / hiRate
+                    val body = sin(2 * PI * 210.0 * t) * exp(-t * 35.0)
+                    val snap = random.nextGaussian() * exp(-t * 50.0)
+                    pcm[start + k] += (0.55 * body + 0.45 * snap).toFloat()
+                }
+            }
+            val cowbellHz = if (beatInBar % 2 == 0) 560.0 else 845.0
+            for (k in 0 until minOf((0.12 * hiRate).toInt(), pcm.size - start)) {
+                val t = k.toDouble() / hiRate
+                pcm[start + k] += (0.28 * sin(2 * PI * cowbellHz * t) * exp(-t * 22.0)).toFloat()
+            }
+            for (sub in 0 until 4) {
+                val hStart = ((b + sub * stepMs * 0.25) * hiRate / 1000).toInt()
+                for (k in 0 until minOf((0.025 * hiRate).toInt(), pcm.size - hStart)) {
+                    val t = k.toDouble() / hiRate
+                    pcm[hStart + k] += (0.14 * random.nextGaussian() * exp(-t * 140.0)).toFloat()
+                }
+            }
+        }
+        for (i in pcm.indices) pcm[i] = kotlin.math.tanh(pcm[i] * 1.9).toFloat()
+        val analysis = Beats.analyze(pcm, hiRate)
+        assertEquals("phonk bpm ${analysis.bpm}", 140.0, analysis.bpm, 4.0)
+        val found = analysis.pick(BeatBand.All, BeatMode.Beats, 0.5f).map { it.atMs }
+        val matched = truth.count { t -> found.any { abs(it - t) <= 35.0 } }
+        val precision = found.count { f -> truth.any { abs(f - it) <= 35.0 } }.toDouble() / found.size.coerceAtLeast(1)
+        val recall = matched.toDouble() / truth.size
+        val f1 = if (precision + recall > 0) 2 * precision * recall / (precision + recall) else 0.0
+        assertTrue("phonk F1=$f1 P=$precision R=$recall bpm=${analysis.bpm}", f1 >= 0.95)
+    }
+
+    @Test
+    fun edmTrackWithSilentIntroAndDropPlacesNoBeatsInSilenceAndLocksDrop() {
+        val hiRate = Beats.ANALYSIS_RATE
+        val seconds = 20
+        val pcm = FloatArray(seconds * hiRate)
+        val random = Random(99)
+        val stepMs = 60_000.0 / 128.0
+        val dropMs = 3000.0
+        val truth = generateSequence(dropMs) { it + stepMs }.takeWhile { it < seconds * 1000 - 500 }.toList()
+        for ((idx, b) in truth.withIndex()) {
+            val start = (b * hiRate / 1000).toInt()
+            for (k in 0 until minOf((0.18 * hiRate).toInt(), pcm.size - start)) {
+                val t = k.toDouble() / hiRate
+                val pitch = 50.0 + 110.0 * exp(-t * 55.0)
+                pcm[start + k] += (0.95 * sin(2 * PI * pitch * t) * exp(-t * 14.0)).toFloat()
+                if (idx % 2 == 1 && k < (0.08 * hiRate).toInt()) {
+                    pcm[start + k] += (0.35 * random.nextGaussian() * exp(-t * 45.0)).toFloat()
+                }
+            }
+            val offStart = ((b + stepMs * 0.5) * hiRate / 1000).toInt()
+            for (k in 0 until minOf((0.05 * hiRate).toInt(), pcm.size - offStart)) {
+                val t = k.toDouble() / hiRate
+                pcm[offStart + k] += (0.18 * random.nextGaussian() * exp(-t * 70.0)).toFloat()
+            }
+        }
+        val analysis = Beats.analyze(pcm, hiRate)
+        assertEquals("edm bpm ${analysis.bpm}", 128.0, analysis.bpm, 3.0)
+        val found = analysis.pick(BeatBand.All, BeatMode.Beats, 0.5f).map { it.atMs }
+        assertTrue("false beats in silent intro: ${found.filter { it < dropMs - 50.0 }}", found.none { it < dropMs - 50.0 })
+        assertTrue("missed drop at $dropMs: ${found.take(4)}", found.any { abs(it - dropMs) <= 35.0 })
+        val matched = truth.count { t -> found.any { abs(it - t) <= 35.0 } }
+        assertTrue("edm recall $matched/${truth.size}", matched >= truth.size - 1)
+    }
+
+    @Test
+    fun sensitivitySmoothlyControlsBeatDensity() {
+        val (pcm, _) = track(20, 300.0, 11L, 180.0, 35.0)
+        val analysis = Beats.analyze(pcm, rate)
+        val low = analysis.pick(BeatBand.All, BeatMode.Beats, 0.1f)
+        val mid = analysis.pick(BeatBand.All, BeatMode.Beats, 0.5f)
+        val high = analysis.pick(BeatBand.All, BeatMode.Beats, 0.9f)
+        assertTrue("expected low(${low.size}) < mid(${mid.size}) < high(${high.size})", low.size < mid.size && mid.size < high.size)
+    }
+
+    private fun ping(pcm: FloatArray, ms: Double, amplitude: Double, hz: Double, decayMs: Double, sampleRate: Int = rate) {
+        val start = (ms * sampleRate / 1000).toInt()
+        for (k in 0 until minOf((decayMs * 5 * sampleRate / 1000).toInt(), pcm.size - start)) {
+            val t = k.toDouble() / sampleRate
+            pcm[start + k] += (amplitude * sin(2 * PI * hz * t) * exp(-t * 1000 / decayMs)).toFloat()
+        }
+    }
+
+    @Test
+    fun everyIntensityStepKeepsTheMarkersOfTheStepBelow() {
+        val (pcm, _) = track(24, 300.0, 12L, 180.0, 35.0)
+        val levels = Beats.analyze(pcm, rate).levels()
+        assertEquals(Beats.LEVELS, levels.size)
+        for (i in 0 until levels.size - 1) {
+            val lower = levels[i].map { it.atMs }
+            val upper = levels[i + 1].map { it.atMs }
+            assertTrue("step ${i + 1} (${lower.size}) has more markers than step ${i + 2} (${upper.size})", lower.size <= upper.size)
+            val lost = lower.filter { t -> upper.none { abs(it - t) < 1.0 } }
+            assertTrue("step ${i + 2} dropped $lost", lost.isEmpty())
+        }
+    }
+
+    @Test
+    fun halfDoubleAndShiftMoveTheBeatGrid() {
+        val (pcm, truth) = track(24, 300.0, 13L, 180.0, 35.0)
+        val analysis = Beats.analyze(pcm, rate)
+        val normal = analysis.levels()[2].map { it.atMs }
+        val half = analysis.levels(tempo = -1)[2].map { it.atMs }
+        val double = analysis.levels(tempo = 1)[2].map { it.atMs }
+        val shifted = analysis.levels(shift = true)[2].map { it.atMs }
+        assertTrue("normal ${normal.size} vs truth ${truth.size}", abs(normal.size - truth.size) <= 2)
+        assertTrue("half ${half.size} vs ${normal.size}", abs(half.size * 2 - normal.size) <= 2)
+        assertTrue("double ${double.size} vs ${normal.size}", abs(double.size - (normal.size * 2 - 1)) <= 2)
+        val offbeats = truth.map { it + 250.0 }
+        val onOffbeat = shifted.count { t -> offbeats.any { abs(it - t) <= frameMs } }
+        assertTrue("shifted beats on the offbeat: $onOffbeat of ${shifted.size}", onOffbeat >= shifted.size - 1)
+    }
+
+    @Test
+    fun whiteNoiseGetsNoTempoAndAlmostNoMarkers() {
+        val appRate = Beats.ANALYSIS_RATE
+        val pcm = FloatArray(20 * appRate)
+        val random = Random(21)
+        for (i in pcm.indices) pcm[i] = (random.nextGaussian() * 0.2).toFloat()
+        val analysis = Beats.analyze(pcm, appRate)
+        assertEquals(0.0, analysis.bpm, 0.0)
+        val markers = analysis.levels()[2]
+        assertTrue("noise got ${markers.size} markers", markers.size <= 4)
+    }
+
+    @Test
+    fun kicksBeatALouderOffbeatBellForTheBeatPhase() {
+        val pcm = FloatArray(30 * rate)
+        val random = Random(22)
+        for (i in pcm.indices) pcm[i] = (random.nextGaussian() * 0.002).toFloat()
+        val truth = generateSequence(400.0) { it + 60_000 / 140.0 }.takeWhile { it < 29_000 }.toList()
+        for ((i, beat) in truth.withIndex()) {
+            ping(pcm, beat, 0.5, 55.0, 90.0)
+            if (i % 2 == 1) {
+                val start = (beat * rate / 1000).toInt()
+                for (k in 0 until minOf((0.06 * rate).toInt(), pcm.size - start)) {
+                    pcm[start + k] += (0.25 * random.nextGaussian() * exp(-k.toDouble() / rate * 40.0)).toFloat()
+                }
+            }
+            ping(pcm, beat + 30_000 / 140.0, 0.8, 880.0, 70.0)
+            ping(pcm, beat + 30_000 / 140.0, 0.4, 1320.0, 50.0)
+        }
+        val found = Beats.analyze(pcm, rate).levels()[2].map { it.atMs }
+        val onKick = found.count { t -> truth.any { abs(it - t) <= 35.0 } }
+        assertTrue("beats on the kicks: $onKick of ${found.size}", onKick >= found.size * 0.9 && found.size >= truth.size - 3)
+    }
 }

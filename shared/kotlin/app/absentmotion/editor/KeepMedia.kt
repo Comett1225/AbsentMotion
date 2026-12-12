@@ -18,9 +18,11 @@ import kotlinx.coroutines.withContext
 suspend fun EditorState.keepCopy(context: Context, media: MediaDeclaration, always: Boolean = false): MediaDeclaration =
     keepCopy(context, settings, store, projectId, media, scene, always)
 
+fun inCache(context: Context, uri: String) = uri.startsWith("file:") && Uri.parse(uri).path?.startsWith(context.cacheDir.path + "/") == true
+
 suspend fun keepCopy(context: Context, settings: AppSettings, store: ProjectStore, projectId: String, media: MediaDeclaration, scene: Scene?, always: Boolean = false): MediaDeclaration {
-    val inCache = media.uri.startsWith("file:") && Uri.parse(media.uri).path?.startsWith(context.cacheDir.path + "/") == true
-    if (!always && !inCache && !settings.keepMediaCopies) return media
+    val strict = always || inCache(context, media.uri)
+    if (!strict && !settings.keepMediaCopies) return media
     val name = media.title.ifEmpty { context.getString(R.string.edit_keep_this_file) }
     if (media.size > BIG_FILE && !store.inMediaFolder(media.uri)) Toast.makeText(context, context.getString(R.string.edit_keep_copying, name), Toast.LENGTH_SHORT).show()
     val keeper = MediaKeeper(store, { uri -> context.contentResolver.openInputStream(Uri.parse(uri)) })
@@ -29,11 +31,11 @@ suspend fun keepCopy(context: Context, settings: AppSettings, store: ProjectStor
     } catch (e: CancellationException) {
         throw e
     } catch (e: MediaKeeper.NoSpace) {
-        Toast.makeText(context, context.getString(if (always) R.string.edit_keep_not_added else R.string.edit_keep_no_space, name), Toast.LENGTH_LONG).show()
+        Toast.makeText(context, context.getString(if (strict) R.string.edit_keep_not_added else R.string.edit_keep_no_space, name), Toast.LENGTH_LONG).show()
         media.alsoKeepingAccess(context)
     } catch (e: Exception) {
         Log.w("AMStore", "cannot keep a copy of ${media.uri}", e)
-        Toast.makeText(context, context.getString(if (always) R.string.edit_keep_not_added else R.string.edit_keep_failed, name), Toast.LENGTH_LONG).show()
+        Toast.makeText(context, context.getString(if (strict) R.string.edit_keep_not_added else R.string.edit_keep_failed, name), Toast.LENGTH_LONG).show()
         media.alsoKeepingAccess(context)
     }
 }

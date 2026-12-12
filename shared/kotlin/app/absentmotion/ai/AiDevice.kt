@@ -262,17 +262,22 @@ internal object AiDevice {
 
     private fun learnedRates(context: Context) = context.getSharedPreferences("ai_rates", Context.MODE_PRIVATE)
 
+    private fun learnedKey(model: AiModel, gpu: Boolean) = "${model.folder}:${if (gpu) "gpu" else "cpu"}"
+
     fun learn(context: Context, model: AiModel, gmac: Double, seconds: Double) {
-        if (gmac > 0 && seconds >= LEARN_SECONDS) learnedRates(context).edit().putFloat(model.folder, (gmac / seconds).toFloat()).apply()
+        if (gmac > 0 && seconds >= LEARN_SECONDS) {
+            val gpu = gpuUsable(context) && gpuProven(context, model)
+            learnedRates(context).edit().putFloat(learnedKey(model, gpu), (gmac / seconds).toFloat()).apply()
+        }
     }
 
     suspend fun benchmark(context: Context, model: AiModel): Double? {
         if (!model.installed(context)) return null
-        learnedRates(context).getFloat(model.folder, 0f).takeIf { it > 0f }?.let { return it.toDouble() }
+        val gpu = probeGpu(context, model)
+        learnedRates(context).getFloat(learnedKey(model, gpu), 0f).takeIf { it > 0f }?.let { return it.toDouble() }
         val smooth = SmoothLevel.entries.firstOrNull { it.model == model }
         val side = smooth?.let { maxOf(it.padding * 2, SMOOTH_BENCH_SIDE) } ?: BENCH_SIDE
         val input = IntArray(side * side) { 0xFF000000.toInt() or ((it * 2654435761L).toInt() and 0xFFFFFF) }
-        val gpu = probeGpu(context, model)
         rates[model to gpu]?.let { return it }
         return try {
             withContext(Dispatchers.IO) {

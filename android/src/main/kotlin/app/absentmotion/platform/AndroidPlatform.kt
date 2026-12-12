@@ -296,6 +296,8 @@ fun exportEngine(engine: app.absentmotion.engine.EngineThread): app.absentmotion
 
 fun exportDone(result: app.absentmotion.export.ExportResult) {}
 
+fun exportGpuPaused(): Boolean = false
+
 fun stagedExportDir(context: Context): java.io.File? = context.getExternalFilesDir(null)?.let { java.io.File(it, "export-staged") }
 
 fun stagedExportUri(context: Context, file: java.io.File): Uri = androidx.core.content.FileProvider.getUriForFile(context, context.packageName + ".files", file)
@@ -319,7 +321,7 @@ object PlatformFeatures {
     const val ai = true
     const val aiFaces = true
     const val dragPastEdge = false
-    const val nativeSideButtons = true
+    const val timelineSideButtons = false
     const val camera = true
     const val tools = true
     const val userFiles = false
@@ -327,6 +329,8 @@ object PlatformFeatures {
     const val deviceSend = true
     val ffamp = android.os.Process.is64Bit()
     const val opticalFlow = false
+    const val exportFolders = true
+    const val graphicsChoice = true
 }
 
 fun textFieldFocused(): Boolean = app.absentmotion.desk.DeskTyping.active > 0

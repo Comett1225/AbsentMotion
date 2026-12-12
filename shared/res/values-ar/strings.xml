@@ -1547,6 +1547,12 @@
     <string name="beat_strength">الشدة</string>
     <string name="beat_markers">إضافة علامات</string>
     <string name="beat_found">تم العثور على %1$s نبضات</string>
+    <string name="beat_add">إضافة نبضة</string>
+    <string name="beat_delete">حذف نبضة</string>
+    <string name="beat_auto_generate">توليد تلقائي</string>
+    <string name="beat_intensity_light">خفيف</string>
+    <string name="beat_intensity_intense">مكثف</string>
+    <string name="beat_shift">إزاحة</string>
     <string name="beat_none">لم يتم العثور على نبضات</string>
     <string name="beat_bass">الجهير</string>
     <string name="beat_mid">المتوسط</string>
@@ -2593,6 +2599,8 @@
     <string name="export_filename_generated">يُنشأ عند التصدير</string>
     <string name="export_filename_random">اسم ملف بأرقام عشوائية</string>
     <string name="settings_transition_in_preview">زر الانتقال في المعاينة</string>
+    <string name="settings_packs_in_categories">عرض المزيد من التأثيرات في الفئات</string>
+    <string name="effects_section_default">افتراضي</string>
     <string name="transition_hide">إخفاء زر الانتقال</string>
     <string name="caption_scope_clip">ستستخدم التسميات التوضيحية المقطع المحدد فقط.</string>
     <string name="caption_intro">أنشئ تسميات توضيحية تلقائية لمشروعك أو لمقطع واحد.</string>

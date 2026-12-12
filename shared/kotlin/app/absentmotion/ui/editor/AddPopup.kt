@@ -147,7 +147,7 @@ internal fun AddPopup(state: EditorState, modifier: Modifier = Modifier, library
                         Column(Modifier.padding(top = 4.dp).railSlide(Tabs.size, 58.dp) { i ->
                             if (i != selectedTab) {
                                 selectedTab = i
-                                haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.SegmentFrequentTick)
+                                if (state.settings.vibration) haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.SegmentFrequentTick)
                             }
                         }) {
                             Tabs.forEachIndexed { i, tab -> TabButton(tab, active = i == selectedTab, enabled = true, Modifier.fillMaxWidth().height(58.dp), rail = true) { selectedTab = i } }

@@ -332,6 +332,8 @@ private:
     EGLConfig fConfig = nullptr;
     EGLContext fContext = EGL_NO_CONTEXT;
     EGLSurface fPbuffer = EGL_NO_SURFACE;
+    EGLContext fPrevContext = EGL_NO_CONTEXT;
+    EGLSurface fPrevDraw = EGL_NO_SURFACE, fPrevRead = EGL_NO_SURFACE;
     PFNEGLPRESENTATIONTIMEANDROIDPROC fPresentationTime = nullptr;
     GlYuv fYuv;
 
@@ -566,6 +568,9 @@ bool EngineImpl::initGl(std::string* error) {
     const EGLint size[] = {EGL_WIDTH, 1, EGL_HEIGHT, 1, EGL_NONE};
     fPbuffer = eglCreatePbufferSurface(fDisplay, fConfig, size);
     if (fPbuffer == EGL_NO_SURFACE) return fail("OpenGL pbuffer");
+    fPrevContext = eglGetCurrentContext();
+    fPrevDraw = eglGetCurrentSurface(EGL_DRAW);
+    fPrevRead = eglGetCurrentSurface(EGL_READ);
     if (!eglMakeCurrent(fDisplay, fPbuffer, fPbuffer, fContext)) return fail("OpenGL eglMakeCurrent");
     fPresentationTime = (PFNEGLPRESENTATIONTIMEANDROIDPROC)eglGetProcAddress("eglPresentationTimeANDROID");
     sk_sp<const GrGLInterface> gl = GrGLInterfaces::MakeEGL();
@@ -671,10 +676,13 @@ EngineImpl::~EngineImpl() {
     }
     if (fInstance) vkDestroyInstance(fInstance, nullptr);
     if (fDisplay != EGL_NO_DISPLAY) {
+        EGLContext back = eglGetCurrentContext();
+        EGLSurface draw = eglGetCurrentSurface(EGL_DRAW), read = eglGetCurrentSurface(EGL_READ);
+        if (back == fContext) back = fPrevContext, draw = fPrevDraw, read = fPrevRead;
         eglMakeCurrent(fDisplay, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
         if (fPbuffer != EGL_NO_SURFACE) eglDestroySurface(fDisplay, fPbuffer);
         if (fContext != EGL_NO_CONTEXT) eglDestroyContext(fDisplay, fContext);
-        eglReleaseThread();
+        if (back == EGL_NO_CONTEXT || !eglMakeCurrent(fDisplay, draw, read, back)) eglReleaseThread();
     }
 }
 

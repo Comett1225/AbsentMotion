@@ -52,7 +52,8 @@ object DeskOpen {
         return zip
     }
 
-    fun fromArguments(args: Array<String>): List<File> = args.filter { !it.startsWith("--") && it.isNotBlank() }.map(::File)
+    fun fromArguments(args: Array<String>): List<File> = args.mapIndexed { i, a -> System.getProperty("am.arg$i")?.let { hex -> runCatching { String(hex.chunked(2).map { it.toInt(16).toByte() }.toByteArray(), Charsets.UTF_8) }.getOrNull() } ?: a }
+        .filter { !it.startsWith("--") && it.isNotBlank() }.map(::File)
 
     fun listenForFiles() {
         val desktop = runCatching { java.awt.Desktop.getDesktop().takeIf { java.awt.Desktop.isDesktopSupported() && it.isSupported(java.awt.Desktop.Action.APP_OPEN_FILE) } }.getOrNull()

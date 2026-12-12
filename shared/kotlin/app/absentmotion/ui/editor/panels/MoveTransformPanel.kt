@@ -140,13 +140,14 @@ private fun PositionTab(state: EditorState, layer: Layer, onFlip: (() -> Unit)?)
             fun done() { state.snapGuides = emptyList(); state.endGesture(); rulerTip(context) }
             detectDragGestures(
                 onDragStart = {
-                    scale = if (timing.heldBeforeMoving(android.os.SystemClock.uptimeMillis(), viewConfiguration.longPressTimeoutMillis)) FINE_FACTOR else 1f
+                    scale = 0f
                     axes = if (state.playing) SnapAxis(emptyList()) to SnapAxis(emptyList()) else start(); origin = now.location; travel = Offset.Zero; shown = Offset.Zero
                     state.snapGuides = if (deep || state.playing) emptyList() else axes.first.guidesAt(0f) + axes.second.guidesAt(0f)
                 },
                 onDragEnd = ::done, onDragCancel = ::done,
             ) { change, drag ->
                 change.consume()
+                if (scale == 0f) scale = if (timing.heldBeforeMoving(change.uptimeMillis, viewConfiguration.longPressTimeoutMillis)) FINE_FACTOR else 1f
                 if (deep) {
                     travel += drag / density * scale
                     state.editSelected(key = "move-z") { l -> l.withTransform("location", origin[0], origin[1], origin[2] - travel.y) }
@@ -658,13 +659,14 @@ private fun PivotTab(state: EditorState, layer: Layer, onFlip: (() -> Unit)?) {
             fun done() { state.endGesture(); rulerTip(context) }
             detectDragGestures(
                 onDragStart = {
-                    scale = if (timing.heldBeforeMoving(android.os.SystemClock.uptimeMillis(), viewConfiguration.longPressTimeoutMillis)) FINE_FACTOR else 1f
+                    scale = 0f
                     origin = now.pivot.let { Pt(it[0], it[1]) }
                     travel = Offset.Zero
                 },
                 onDragEnd = ::done, onDragCancel = ::done,
             ) { change, drag ->
                 change.consume()
+                if (scale == 0f) scale = if (timing.heldBeforeMoving(change.uptimeMillis, viewConfiguration.longPressTimeoutMillis)) FINE_FACTOR else 1f
                 travel += drag / density * scale
                 val local = seen?.local(origin, Pt(travel.x, travel.y)) ?: return@detectDragGestures
                 state.setPivot(origin.x + local.x, origin.y + local.y, "pivot-pad")

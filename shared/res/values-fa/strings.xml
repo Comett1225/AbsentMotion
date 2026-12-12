@@ -1475,6 +1475,12 @@
     <string name="beat_strength">شدت</string>
     <string name="beat_markers">افزودن نشانگرها</string>
     <string name="beat_found">‏%1$s ضربه پیدا شد</string>
+    <string name="beat_add">افزودن ضرب</string>
+    <string name="beat_delete">حذف ضرب</string>
+    <string name="beat_auto_generate">ساخت خودکار</string>
+    <string name="beat_intensity_light">ملایم</string>
+    <string name="beat_intensity_intense">شدید</string>
+    <string name="beat_shift">جابجایی</string>
     <string name="beat_none">ضربه‌ای پیدا نشد</string>
     <string name="beat_bass">بیس</string>
     <string name="beat_mid">میانه</string>
@@ -2473,6 +2479,8 @@
     <string name="export_filename_generated">هنگام خروجی گرفتن ساخته می‌شود</string>
     <string name="export_filename_random">نام فایل با ارقام تصادفی</string>
     <string name="settings_transition_in_preview">دکمهٔ گذار در پیش‌نمایش</string>
+    <string name="settings_packs_in_categories">نمایش افکت‌های بیشتر در دسته‌ها</string>
+    <string name="effects_section_default">پیش‌فرض</string>
     <string name="transition_hide">پنهان کردن دکمهٔ گذار</string>
     <string name="caption_scope_clip">زیرنویس فقط از کلیپ انتخاب‌شده استفاده می‌کند.</string>
     <string name="caption_intro">برای پروژه یا یک کلیپ، زیرنویس خودکار بسازید.</string>

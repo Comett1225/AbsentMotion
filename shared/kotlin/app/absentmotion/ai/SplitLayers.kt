@@ -275,9 +275,9 @@ internal class SplitEditSession private constructor(
         val oldA = touchedOldAlpha.copyOf(n)
         val newO = ByteArray(n) { k -> owner[indices[k]] }
         val newA = ByteArray(n) { k -> alpha[indices[k]] }
-        undoStack += SplitEditStep(indices, oldO, oldA, newO, newA)
-        if (undoStack.size > MAX_UNDO_STEPS) undoStack.removeAt(0)
         redoStack.clear()
+        undoStack += SplitEditStep(indices, oldO, oldA, newO, newA)
+        while (undoStack.size > MAX_UNDO_STEPS || undoStack.size > 1 && undoStack.sumOf { it.indices.size * 8L } > MAX_UNDO_BYTES) undoStack.removeAt(0)
         touchedSize = 0
     }
 
@@ -458,6 +458,7 @@ internal class SplitEditSession private constructor(
 
     companion object {
         private const val MAX_UNDO_STEPS = 40
+        private const val MAX_UNDO_BYTES = 64L shl 20
 
         private fun frameToViewPoint(u: Float, v: Float, quarters: Int): Pair<Float, Float> = when (quarters) {
             1 -> 1f - v to u

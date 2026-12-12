@@ -19,6 +19,7 @@ import kotlin.native.identityHashCode
 import platform.Foundation.NSCondition
 import platform.Foundation.NSDate
 import platform.Foundation.NSHomeDirectory
+import platform.Foundation.NSLock
 import platform.Foundation.NSProcessInfo
 import platform.Foundation.NSRecursiveLock
 import platform.Foundation.NSTemporaryDirectory
@@ -34,9 +35,32 @@ import platform.posix.pthread_create
 import platform.posix.pthread_detach
 import platform.posix.pthread_tVar
 
-private val jvmMonitors = Array(1024) { NSRecursiveLock() }
+private class JvmMonitor(owner: Any) {
+    val owner = kotlin.native.ref.WeakReference(owner)
+    val lock = NSRecursiveLock()
+}
 
-fun jvmMonitor(lock: Any): NSRecursiveLock = jvmMonitors[(lock.identityHashCode() * -1640531527) ushr 22]
+private val jvmMonitors = HashMap<Int, MutableList<JvmMonitor>>()
+private val jvmMonitorsGuard = NSLock()
+private var jvmMonitorsSweepAt = 4096
+
+fun jvmMonitor(lock: Any): NSRecursiveLock {
+    val hash = lock.identityHashCode()
+    jvmMonitorsGuard.lock()
+    try {
+        jvmMonitors[hash]?.firstOrNull { it.owner.value === lock }?.let { return it.lock }
+        if (jvmMonitors.size >= jvmMonitorsSweepAt) {
+            jvmMonitors.values.forEach { same -> same.removeAll { it.owner.value == null } }
+            jvmMonitors.values.removeAll { it.isEmpty() }
+            jvmMonitorsSweepAt = maxOf(4096, jvmMonitors.size * 2)
+        }
+        val same = jvmMonitors.getOrPut(hash) { ArrayList(1) }
+        same.removeAll { it.owner.value == null }
+        return JvmMonitor(lock).also { same += it }.lock
+    } finally {
+        jvmMonitorsGuard.unlock()
+    }
+}
 
 inline fun <R> synchronized(lock: Any, block: () -> R): R {
     val monitor = jvmMonitor(lock)

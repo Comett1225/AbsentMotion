@@ -1,7 +1,6 @@
 package app.absentmotion.ui.editor.effects
 
 import android.content.Context
-import android.graphics.BitmapFactory
 import android.net.Uri
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
@@ -9,6 +8,7 @@ import app.absentmotion.effects.MediaLook
 import app.absentmotion.effects.mediaLook
 import app.absentmotion.effects.screenFromName
 import app.absentmotion.library.openableUri
+import app.absentmotion.media.decodePicture
 import app.absentmotion.model.MediaFill
 import app.absentmotion.ui.editor.videoFrameSample
 import kotlinx.coroutines.CancellationException
@@ -35,12 +35,5 @@ internal suspend fun mediaLookOf(context: Context, media: MediaFill): MediaLook 
 
 private fun lookKey(media: MediaFill) = "${media.uri}#${media.inTime}"
 
-private fun smallPicture(context: Context, uri: String): ImageBitmap? {
-    val bytes = context.contentResolver.openInputStream(Uri.parse(openableUri(uri)))?.use { it.readBytes() } ?: return null
-    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-    BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
-    if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
-    var sample = 1
-    while (bounds.outWidth / sample > 160 || bounds.outHeight / sample > 160) sample *= 2
-    return BitmapFactory.decodeByteArray(bytes, 0, bytes.size, BitmapFactory.Options().apply { inSampleSize = sample })?.asImageBitmap()
-}
+private fun smallPicture(context: Context, uri: String): ImageBitmap? =
+    decodePicture(context.contentResolver, Uri.parse(openableUri(uri)), 160)?.asImageBitmap()

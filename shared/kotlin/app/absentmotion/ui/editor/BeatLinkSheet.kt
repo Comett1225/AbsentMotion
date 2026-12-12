@@ -10,6 +10,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -34,6 +37,7 @@ import androidx.compose.ui.unit.sp
 import app.absentmotion.R
 import app.absentmotion.audio.BeatAnalysis
 import app.absentmotion.audio.BeatBand
+import app.absentmotion.audio.BeatHit
 import app.absentmotion.audio.BeatMode
 import app.absentmotion.editor.BeatProperty
 import app.absentmotion.editor.EditorState
@@ -47,6 +51,10 @@ import app.absentmotion.model.shownName
 import app.absentmotion.ui.editor.panels.PanelSwitch
 import app.absentmotion.ui.theme.Am
 import kotlin.math.roundToInt
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 
 @Composable
 internal fun BeatLinkSheet(state: EditorState, source: Layer, onClose: () -> Unit) {
@@ -59,13 +67,10 @@ internal fun BeatLinkSheet(state: EditorState, source: Layer, onClose: () -> Uni
     val properties = listOf(BeatProperty.Scale, BeatProperty.Position, BeatProperty.Rotation, BeatProperty.Opacity)
     val links = source.beatLinks
     val firstLink = remember(source.id) { links.firstOrNull() }
-    var target by remember(source.id, candidates) {
-        mutableStateOf(
-            firstLink?.let { link -> candidates.firstOrNull { it.id == link.targetId } }
-                ?: candidates.firstOrNull { it.id == source.id }
-                ?: candidates.lastOrNull(),
-        )
-    }
+    var targetId by remember(source.id) { mutableStateOf(firstLink?.targetId) }
+    val target = candidates.firstOrNull { it.id == targetId }
+        ?: candidates.firstOrNull { it.id == source.id }
+        ?: candidates.lastOrNull()
     var property by remember(source.id) {
         mutableIntStateOf(firstLink?.let { properties.indexOf(it.property) }?.coerceAtLeast(0) ?: 0)
     }
@@ -85,16 +90,28 @@ internal fun BeatLinkSheet(state: EditorState, source: Layer, onClose: () -> Uni
     var analysis by remember(source.id) { mutableStateOf<BeatAnalysis?>(null) }
     var error by remember(source.id) { mutableStateOf<String?>(null) }
     val noSoundText = stringResource(R.string.menu_beats_not_found)
-    LaunchedEffect(source.node) {
+    val audioKey = remember(source.node) { beatAudioKey(source) }
+    LaunchedEffect(audioKey) {
         analysis = null
         error = null
         val result = runCatching { analyzeLayerBeats(context, state.scene, source) }
+        (result.exceptionOrNull() as? CancellationException)?.let { throw it }
         analysis = result.getOrNull()
         if (result.isFailure) error = noSoundText
     }
-    val hits = remember(analysis, mode, band, sensitivity) {
-        analysis?.pick(bands[band], modes[mode], sensitivity).orEmpty()
+    val pickKey = listOf(analysis, mode, band, sensitivity)
+    var picked by remember(source.id) { mutableStateOf<Pair<List<Any?>, List<BeatHit>>?>(null) }
+    LaunchedEffect(pickKey) {
+        val ready = analysis
+        if (ready == null) {
+            picked = null
+            return@LaunchedEffect
+        }
+        if (picked != null) delay(120)
+        val chosen = withContext(Dispatchers.Default) { ready.pick(bands[band], modes[mode], sensitivity) }
+        picked = pickKey to chosen
     }
+    val hits = picked?.second.orEmpty()
     val propLabels = listOf(
         stringResource(R.string.panel_size),
         stringResource(R.string.beat_prop_shake),
@@ -103,12 +120,12 @@ internal fun BeatLinkSheet(state: EditorState, source: Layer, onClose: () -> Uni
     )
     val status = when {
         error != null -> ""
-        analysis == null -> stringResource(R.string.beat_reading)
+        analysis == null || picked == null -> stringResource(R.string.beat_reading)
         hits.isEmpty() -> stringResource(R.string.beat_none)
         analysis!!.bpm >= 40.0 -> stringResource(R.string.beat_bpm_count, analysis!!.bpm.roundToInt().toString(), hits.size.toString())
         else -> stringResource(R.string.beat_found, hits.size.toString())
     }
-    BeatSheetShell(onClose) {
+    BeatSheetShell(onClose, content = {
         BeatSheetHeader(
             title = stringResource(R.string.beat_link),
             subtitle = source.shownName(),
@@ -145,9 +162,10 @@ internal fun BeatLinkSheet(state: EditorState, source: Layer, onClose: () -> Uni
         Spacer(Modifier.height(12.dp))
         Text(stringResource(R.string.beat_target), color = Am.OnDarkDim, fontSize = 12.sp, fontWeight = FontWeight.Medium)
         Spacer(Modifier.height(6.dp))
-        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            for (layer in candidates.takeLast(24)) {
-                BeatTagPill(layer.shownName(), selected = layer.id == target?.id) { target = layer }
+        val targetRow = rememberLazyListState(candidates.indexOfFirst { it.id == target?.id }.coerceAtLeast(0))
+        LazyRow(Modifier.fillMaxWidth(), state = targetRow, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            items(candidates) { layer ->
+                BeatTagPill(layer.shownName(), selected = layer.id == target?.id) { targetId = layer.id }
             }
         }
         Spacer(Modifier.height(12.dp))
@@ -203,6 +221,7 @@ internal fun BeatLinkSheet(state: EditorState, source: Layer, onClose: () -> Uni
             Text(stringResource(R.string.beat_markers), color = Am.OnDark, fontSize = 14.sp, fontWeight = FontWeight.Medium)
             PanelSwitch(markers) { markers = it }
         }
+    }, footer = {
         Spacer(Modifier.height(14.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Action(stringResource(R.string.cancel), Modifier.weight(1f), onClick = onClose)
@@ -210,7 +229,7 @@ internal fun BeatLinkSheet(state: EditorState, source: Layer, onClose: () -> Uni
                 label = stringResource(R.string.apply),
                 modifier = Modifier.weight(1.4f),
                 primary = true,
-                enabled = target != null && analysis != null && hits.isNotEmpty(),
+                enabled = target != null && analysis != null && picked?.first == pickKey && hits.isNotEmpty(),
             ) {
                 val chosen = target ?: return@Action
                 state.applyBeatLinkHits(
@@ -227,7 +246,7 @@ internal fun BeatLinkSheet(state: EditorState, source: Layer, onClose: () -> Uni
                 onClose()
             }
         }
-    }
+    })
 }
 
 @Composable

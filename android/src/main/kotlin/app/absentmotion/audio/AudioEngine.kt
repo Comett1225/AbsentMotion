@@ -204,7 +204,7 @@ class AudioEngine(context: Context) {
         val rate = AudioTrack.getNativeOutputSampleRate(AudioManager.STREAM_MUSIC).takeIf { it > 0 } ?: 48_000
         val clock = AudioClock(startMs, rate).apply { submittedFrames = 0 }
         private val rack = FxRack(rate)
-        private val limiter = SafeLimiter(rate)
+        private val limiter = FullScale
         private val outputLock = Any()
         private var output: AudioTrack? = null
 

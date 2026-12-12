@@ -79,7 +79,7 @@ internal fun EffectRuler(
                                     AnimationState(0f, vx).animateDecay(exponentialDecay(frictionMultiplier = 1.6f)) {
                                         val dx = this.value - prev
                                         prev = this.value
-                                        carry -= dx / spacing * s
+                                        carry = (carry - dx / spacing * s).coerceIn(min, max)
                                         val next = clamp(carry)
                                         if (next != current) change(next)
                                         if (carry <= min || carry >= max) cancelAnimation()
@@ -97,7 +97,7 @@ internal fun EffectRuler(
             ) { change2, dx ->
                 if (!PlatformFeatures.desktop) tracker.addPosition(change2.uptimeMillis, change2.position)
                 change2.consume()
-                carry -= dx / spacing * s
+                carry = (carry - dx / spacing * s).coerceIn(min, max)
                 val next = clamp(carry)
                 if (next != current) change(next)
             }

@@ -1511,6 +1511,12 @@
     <string name="beat_strength">Сила</string>
     <string name="beat_markers">Добавить маркеры</string>
     <string name="beat_found">Найдено ударов: %1$s</string>
+    <string name="beat_add">Добавить бит</string>
+    <string name="beat_delete">Удалить бит</string>
+    <string name="beat_auto_generate">Автогенерация</string>
+    <string name="beat_intensity_light">Мягко</string>
+    <string name="beat_intensity_intense">Интенсивно</string>
+    <string name="beat_shift">Сдвиг</string>
     <string name="beat_none">Удары не найдены</string>
     <string name="beat_bass">Низкие</string>
     <string name="beat_mid">Средние</string>
@@ -2533,6 +2539,8 @@
     <string name="export_filename_generated">Создаётся при экспорте</string>
     <string name="export_filename_random">Случайное числовое имя файла</string>
     <string name="settings_transition_in_preview">Кнопка перехода в предпросмотре</string>
+    <string name="settings_packs_in_categories">Показывать Больше эффектов в категориях</string>
+    <string name="effects_section_default">Стандартные</string>
     <string name="transition_hide">Скрыть кнопку перехода</string>
     <string name="caption_scope_clip">Субтитры будут созданы только для выбранного клипа.</string>
     <string name="caption_intro">Создайте автоматические субтитры для проекта или одного клипа.</string>

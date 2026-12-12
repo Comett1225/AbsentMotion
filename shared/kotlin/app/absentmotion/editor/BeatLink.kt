@@ -157,8 +157,11 @@ private fun Scene.withoutBookmarksAt(times: Set<Int>): Scene =
     if (times.isEmpty()) this
     else Scene(node.copy(children = node.children.filterNot { it.name == "bookmark" && it["t"]?.toIntOrNull()?.let { t -> t in times } == true }))
 
-internal fun beatTag(sourceId: Long, property: BeatProperty? = null): String =
-    if (property == null) "beatlink:$sourceId" else "beatlink:$sourceId:${property.name}"
+internal fun beatTag(sourceId: Long, property: BeatProperty? = null, targetId: Long? = null): String = when {
+    property == null -> "beatlink:$sourceId"
+    targetId == null -> "beatlink:$sourceId:${property.name}"
+    else -> "beatlink:$sourceId:${property.name}:$targetId"
+}
 
 private fun Layer.legacyBeatKeyTimes(beats: List<Int>, holdMs: Int = 90): Set<Long> {
     val length = endTime - startTime
@@ -176,28 +179,33 @@ private fun Layer.legacyBeatKeyTimes(beats: List<Int>, holdMs: Int = 90): Set<Lo
 
 internal fun Scene.unlinkBeatLink(sourceId: Long, record: BeatLinkRecord): Scene {
     var next = this
-    val target = layer(record.targetId)
-    if (target != null) {
-        val ref = propertyRef(record.property)
-        val element = target.element(ref)
-        if (element != null) {
-            val specificTag = beatTag(sourceId, record.property)
-            val legacyTag = beatTag(sourceId)
-            val legacyTimes = target.legacyBeatKeyTimes(record.beats)
-            val remaining = element.keyframes.filterNot { kf ->
-                kf.gen == specificTag ||
-                    kf.gen == legacyTag ||
-                    (kf.gen == null && legacyTimes.contains(Math.round(kf.t * 1_000_000f).toLong()))
-            }
-            val cleaned = if (remaining.isEmpty()) {
-                element.copy(children = element.children.filterNot { it.name == "kf" })
-            } else element.withKeyframes(remaining)
-            val restored = if (remaining.isEmpty() && record.base != null) cleaned.with("value", record.base) else cleaned
-            next = next.update(record.targetId) { layer -> layer.withElement(ref, restored) }
-        }
+    val ref = propertyRef(record.property)
+    val specificTag = beatTag(sourceId, record.property, record.targetId)
+    val propertyTag = beatTag(sourceId, record.property)
+    val legacyTag = beatTag(sourceId)
+    val otherTargets = layer(sourceId)?.beatLinks.orEmpty()
+        .filter { it.property == record.property && it.targetId != record.targetId }
+        .mapTo(HashSet()) { it.targetId }
+    for (candidate in layers) {
+        val element = candidate.element(ref) ?: continue
+        val isTarget = candidate.id == record.targetId
+        val ownsOldTags = candidate.id !in otherTargets
+        val legacyTimes = if (isTarget) candidate.legacyBeatKeyTimes(record.beats) else emptySet()
+        fun owned(kf: Keyframe) = kf.gen == specificTag ||
+            (ownsOldTags && (kf.gen == propertyTag || kf.gen == legacyTag)) ||
+            (isTarget && kf.gen == null && legacyTimes.contains(Math.round(kf.t * 1_000_000f).toLong()))
+        if (element.keyframes.none(::owned)) continue
+        val remaining = element.keyframes.filterNot(::owned)
+        val cleaned = if (remaining.isEmpty()) {
+            element.copy(children = element.children.filterNot { it.name == "kf" })
+        } else element.withKeyframes(remaining)
+        val restored = if (remaining.isEmpty() && record.base != null) cleaned.with("value", record.base) else cleaned
+        next = next.update(candidate.id) { layer -> layer.withElement(ref, restored) }
     }
     if (record.markers) {
-        val keep = layers.flatMap { it.beatLinks }.filter { it != record && it.markers }.flatMap { it.beats }.toHashSet()
+        val keep = layers.flatMap { l ->
+            l.beatLinks.filter { (l.id != sourceId || it.targetId != record.targetId || it.property != record.property) && it.markers }
+        }.flatMap { it.beats }.toHashSet()
         next = next.withoutBookmarksAt(record.beats.filterNot { it in keep }.toHashSet())
     }
     return next.update(sourceId) { layer -> layer.withoutBeatLinkRecord(record.targetId, record.property) }

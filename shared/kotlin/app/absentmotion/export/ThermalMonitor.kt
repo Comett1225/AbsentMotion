@@ -81,13 +81,13 @@ class ThermalMonitor private constructor(context: Context) {
 
     @Volatile var forced: ThermalLevel? = null
 
-    fun refresh(): ThermalState {
+    @Synchronized fun refresh(): ThermalState {
         val status = if (Build.VERSION.SDK_INT >= 29) power?.currentThermalStatus ?: 0 else 0
         val now = System.currentTimeMillis()
         val headroom = if (Build.VERSION.SDK_INT >= 30) {
             if (now - lastHeadroomAt >= HEADROOM_INTERVAL_MS) {
                 lastHeadroomAt = now
-                cachedHeadroom = runCatching { power?.getThermalHeadroom(10) ?: Float.NaN }.getOrDefault(Float.NaN)
+                cachedHeadroom = runCatching { power?.getThermalHeadroom(10) ?: Float.NaN }.getOrDefault(Float.NaN).takeUnless { it.isNaN() } ?: cachedHeadroom
             }
             cachedHeadroom
         } else Float.NaN

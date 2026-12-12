@@ -106,7 +106,8 @@ class File(path: String) : Comparable<File> {
     val extension: String get() = name.substringAfterLast('.', "")
     val nameWithoutExtension: String get() = name.substringBeforeLast('.')
     val invariantSeparatorsPath: String get() = path
-    val usableSpace: Long get() = space(platform.Foundation.NSFileSystemFreeSize)
+    val usableSpace: Long get() = (platform.Foundation.NSURL.fileURLWithPath(path).resourceValuesForKeys(listOf(platform.Foundation.NSURLVolumeAvailableCapacityForImportantUsageKey), null)
+        ?.get(platform.Foundation.NSURLVolumeAvailableCapacityForImportantUsageKey) as? platform.Foundation.NSNumber)?.longLongValue?.takeIf { it > 0 } ?: space(platform.Foundation.NSFileSystemFreeSize)
     val freeSpace: Long get() = space(platform.Foundation.NSFileSystemFreeSize)
     val totalSpace: Long get() = space(platform.Foundation.NSFileSystemSize)
 
@@ -1009,9 +1010,21 @@ abstract class Writer : Appendable, Closeable, Flushable {
 }
 
 open class OutputStreamWriter(private val out: OutputStream, private val charset: Charset = Charsets.UTF_8) : Writer() {
-    override fun write(cbuf: CharArray, off: Int, len: Int) = out.write(charset.encode(cbuf.concatToString(off, off + len)))
+    private var high: Char? = null
+
+    override fun write(cbuf: CharArray, off: Int, len: Int) {
+        if (len <= 0) return
+        var text = cbuf.concatToString(off, off + len)
+        high?.let { text = it + text }
+        high = text.last().takeIf { it.isHighSurrogate() }
+        if (high != null) text = text.dropLast(1)
+        if (text.isNotEmpty()) out.write(charset.encode(text))
+    }
+
     override fun flush() = out.flush()
     override fun close() {
+        high?.let { out.write(charset.encode(it.toString())) }
+        high = null
         flush()
         out.close()
     }

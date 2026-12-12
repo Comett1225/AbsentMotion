@@ -63,6 +63,7 @@ suspend fun EditorState.screenshotFrame(context: Context, scope: CoroutineScope)
             runCatching { MediaKeeper(store, { uri -> context.contentResolver.openInputStream(Uri.parse(uri)) }).keep(projectId, picture, scene) }.getOrNull()
         }
         val kept = own?.takeIf { store.inMediaFolder(it.uri) } ?: keepCopy(context, picture)
+        if (inCache(context, kept.uri)) return false
         addImage(kept)
         val added = selectedId ?: return true
         if (kept.uri != saved.toString()) scope.launch { dropIfRemoved(added, saved, gallery) }

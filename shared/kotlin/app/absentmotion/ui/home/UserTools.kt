@@ -230,6 +230,8 @@ internal fun ToolReviewDialog(review: Review, onDone: (InstalledTool?) -> Unit) 
                         throw e
                     } catch (e: ToolProblem) {
                         Toast.makeText(context, e.text.resolve(context), Toast.LENGTH_LONG).show()
+                    } catch (_: Exception) {
+                        Toast.makeText(context, context.getString(R.string.ctool_write_failed), Toast.LENGTH_LONG).show()
                     } finally {
                         busy = false
                     }
@@ -330,7 +332,15 @@ internal fun ToolPage(tool: InstalledTool, onClose: () -> Unit) {
                 SwitchRow(stringResource(R.string.ctool_on), enabled, enabled = true) { on ->
                     enabled = on
                     scope.launch {
-                        withContext(Dispatchers.IO) { ToolStore(context).setEnabled(tool, on) }
+                        try {
+                            withContext(Dispatchers.IO) { ToolStore(context).setEnabled(tool, on) }
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (_: Exception) {
+                            enabled = !on
+                            Toast.makeText(context, context.getString(R.string.ctool_write_failed), Toast.LENGTH_LONG).show()
+                            return@launch
+                        }
                         if (!on) ToolEffects.forget(context, tool.key)
                         ToolsChanged.bump()
                     }
@@ -347,7 +357,15 @@ internal fun ToolPage(tool: InstalledTool, onClose: () -> Unit) {
                 ToolField(field, values[field.id], true) { v ->
                     values[field.id] = v
                     val saved = values.toMap()
-                    scope.launch(SettingsWriter) { ToolSettings.save(context, tool, saved) }
+                    scope.launch(SettingsWriter) {
+                        try {
+                            ToolSettings.save(context, tool, saved)
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (_: Exception) {
+                            withContext(Dispatchers.Main) { Toast.makeText(context, context.getString(R.string.ctool_write_failed), Toast.LENGTH_LONG).show() }
+                        }
+                    }
                 }
             }
         }

@@ -99,7 +99,11 @@ enum Opened {
             NSFileCoordinator().coordinate(readingItemAt: url, options: .withoutChanges, error: nil) { readable in
                 copied = Files.copyIn(readable, to: inbox, name: url.lastPathComponent)
             }
-            if let copied { IosHost.shared.opened(paths: [copied.path]) }
+            guard let copied else { return }
+            let systemInbox = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+                .appendingPathComponent("Inbox").resolvingSymlinksInPath().path + "/"
+            if url.resolvingSymlinksInPath().path.hasPrefix(systemInbox) { try? FileManager.default.removeItem(at: url) }
+            IosHost.shared.opened(paths: [copied.path])
         }
     }
 }

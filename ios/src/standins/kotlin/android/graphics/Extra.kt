@@ -39,8 +39,10 @@ object ImageDecoder {
     class Decoder internal constructor() {
         var allocator: Int = 0
         var isMutableRequired: Boolean = false
-        fun setTargetSize(width: Int, height: Int) = Unit
-        fun setTargetSampleSize(sample: Int) = Unit
+        internal var sample = 1
+        internal var target: android.util.Size? = null
+        fun setTargetSize(width: Int, height: Int) { target = android.util.Size(width, height) }
+        fun setTargetSampleSize(sample: Int) { this.sample = sample.coerceAtLeast(1) }
     }
     const val ALLOCATOR_SOFTWARE = 1
     fun createSource(file: java.io.File): Source = Source { runCatching { file.readBytes() }.getOrNull() }
@@ -48,8 +50,22 @@ object ImageDecoder {
     fun createSource(resolver: android.content.ContentResolver, uri: android.net.Uri): Source = Source { resolver.openInputStream(uri)?.use { it.readBytes() } }
     fun createSource(buffer: java.nio.ByteBuffer): Source = Source { ByteArray(buffer.remaining()).also { buffer.duplicate().get(it) } }
     fun decodeBitmap(source: Source): Bitmap = decodeBitmap(source, null)
-    fun decodeBitmap(source: Source, listener: OnHeaderDecodedListener?): Bitmap =
-        source.read()?.let { BitmapFactory.decodeByteArray(it, 0, it.size) } ?: throw java.io.IOException("Cannot decode image")
-    fun decodeDrawable(source: Source): android.graphics.drawable.Drawable = android.graphics.drawable.BitmapDrawable(null, decodeBitmap(source))
-    fun decodeDrawable(source: Source, listener: OnHeaderDecodedListener?): android.graphics.drawable.Drawable = decodeDrawable(source)
+    fun decodeBitmap(source: Source, listener: OnHeaderDecodedListener?): Bitmap {
+        val bytes = source.read() ?: throw java.io.IOException("Cannot decode image")
+        val options = BitmapFactory.Options()
+        var target: android.util.Size? = null
+        if (listener != null) {
+            options.inJustDecodeBounds = true
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
+            options.inJustDecodeBounds = false
+            val decoder = Decoder()
+            listener.onHeaderDecoded(decoder, ImageInfo(android.util.Size(options.outWidth, options.outHeight), options.outMimeType ?: "image/*"), source)
+            target = decoder.target?.takeIf { it.width > 0 && it.height > 0 }
+            options.inSampleSize = target?.let { maxOf(1, minOf(options.outWidth / it.width, options.outHeight / it.height)) } ?: decoder.sample
+        }
+        val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options) ?: throw java.io.IOException("Cannot decode image")
+        return if (target != null && (bitmap.width != target.width || bitmap.height != target.height)) Bitmap.createScaledBitmap(bitmap, target.width, target.height, true) else bitmap
+    }
+    fun decodeDrawable(source: Source): android.graphics.drawable.Drawable = decodeDrawable(source, null)
+    fun decodeDrawable(source: Source, listener: OnHeaderDecodedListener?): android.graphics.drawable.Drawable = android.graphics.drawable.BitmapDrawable(null, decodeBitmap(source, listener))
 }

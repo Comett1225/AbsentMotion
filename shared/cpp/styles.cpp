@@ -832,7 +832,8 @@ Drawn DrawLayerBody(SkCanvas* canvas, const Layer& l, double timeMs, float t, co
         else canvas->drawPath(path, FillPaint(fill));
     } else if (l.fillType == "media" || l.fillType == "gradient") {
         drawn.fill = true;
-        const bool masked = l.text && TextAnimated(l);
+        const LayerEffect* dp = l.text ? l.effect("absent.drawingprogress") : nullptr;
+        const bool masked = l.text && (TextAnimated(l) || (dp && dp->value("style", t, 0) >= 0.5f));
         canvas->save();
         if (masked) {
             SkPaint inside;

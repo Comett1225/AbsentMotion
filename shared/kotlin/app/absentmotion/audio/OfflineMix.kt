@@ -17,7 +17,7 @@ internal class OfflineMix(
     master: ClipFx? = null,
     private val rate: Int = ExportAudio.SAMPLE_RATE,
 ) : AudioMix, FloatMix, Closeable {
-    private val limiter: ClipFx = master ?: NativeFx.limiter(rate) ?: SafeLimiter(rate)
+    private val limiter: ClipFx = master ?: FullScale
     private val sources = HashMap<Long, OfflineSource>()
     val unreadable: MutableSet<String> = java.util.Collections.synchronizedSet(LinkedHashSet())
     private val voices = HashMap<Long, Voice>()

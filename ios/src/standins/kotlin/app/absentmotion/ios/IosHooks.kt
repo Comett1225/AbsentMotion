@@ -7,11 +7,15 @@ import app.absentmotion.brushes.CustomBrush
 import app.absentmotion.editor.EditorPanel
 import app.absentmotion.editor.KeyTarget
 import app.absentmotion.export.Codec
-import app.absentmotion.model.PropRef
-import app.absentmotion.model.Scene
 import app.absentmotion.export.DeskEncoders
 import app.absentmotion.export.EncoderTrouble
 import app.absentmotion.export.ExportDebug
+import app.absentmotion.export.ExportKind
+import app.absentmotion.export.ExportSettings
+import app.absentmotion.export.Exporter
+import app.absentmotion.export.MediaStoreExport
+import app.absentmotion.model.PropRef
+import app.absentmotion.model.Scene
 import app.absentmotion.media.deviceMedia
 import app.absentmotion.tools.custom.ToolHttp
 import app.absentmotion.tools.custom.signed
@@ -179,6 +183,33 @@ object IosHooks {
                         delay(200)
                         st.beatLinkOpen = true
                     }
+                    "effectbrowser" -> {
+                        st.selectedId = 1L
+                        st.panel = EditorPanel.Effects
+                        st.effectBrowserOpen = true
+                    }
+                }
+            }
+            "exportvideo" -> app.editor?.let { st ->
+                val settings = ExportSettings(shortSide = 720, fps = 30, codec = Codec.H264)
+                val exporter = Exporter(app.context, app.engine, MediaStoreExport(app.context))
+                val started = System.currentTimeMillis()
+                val res = exporter.export(ExportKind.Video, st.project, settings, st.exportFrame, "qa-sim") { }
+                val bytes = res.uris.sumOf { it.toFile()?.length() ?: 0L }
+                say("exportvideo ok bytes=$bytes where=${res.where} ms=${System.currentTimeMillis() - started}")
+            }
+            "exportcancel" -> app.editor?.let { st ->
+                val rounds = arg.toIntOrNull()?.coerceIn(1, 10) ?: 3
+                val settings = ExportSettings(shortSide = 720, fps = 60, codec = Codec.H264)
+                val exporter = Exporter(app.context, app.engine, MediaStoreExport(app.context))
+                repeat(rounds) { r ->
+                    val job = kotlinx.coroutines.CoroutineScope(Dispatchers.Default).launch {
+                        runCatching { exporter.export(ExportKind.Video, st.project, settings, st.exportFrame, "qa-cancel-$r") { } }
+                    }
+                    delay(250)
+                    job.cancel()
+                    job.join()
+                    say("exportcancel round=${r + 1}/$rounds ok")
                 }
             }
             "openfile" -> app.openFiles(listOf(File(arg)))

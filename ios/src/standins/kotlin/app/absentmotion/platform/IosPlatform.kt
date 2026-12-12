@@ -20,7 +20,6 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.asSkiaPath
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.graphics.asComposeImageBitmap
 import androidx.compose.ui.graphics.asSkiaBitmap
 import androidx.compose.ui.input.pointer.PointerEventType
@@ -63,7 +62,7 @@ object ViewConfiguration {
 
 val LocalContext get() = androidx.compose.ui.platform.LocalContext
 
-fun Bitmap.asImageBitmap(): ImageBitmap = image.toComposeImageBitmap()
+fun Bitmap.asImageBitmap(): ImageBitmap = toSkia().asComposeImageBitmap()
 
 private val astralReference = Regex("&#(?:[xX]([0-9A-Fa-f]{1,8})|([0-9]{1,8}));")
 
@@ -161,7 +160,7 @@ fun <I, O> rememberLauncherForActivityResult(contract: androidx.activity.result.
     androidx.activity.compose.rememberLauncherForActivityResult(contract, onResult)
 
 internal fun android.media.MediaFormat.intOr(key: String, default: Int): Int = if (containsKey(key)) getInteger(key) else default
-internal fun android.media.MediaFormat.numberOf(key: String): Number? = if (!containsKey(key)) null else runCatching<Number> { getInteger(key) }.getOrNull()
+internal fun android.media.MediaFormat.numberOf(key: String): Number? = getNumber(key)
 internal val android.media.MediaCodecInfo.hardware: Boolean get() = false
 internal val android.media.MediaCodecInfo.alias: Boolean get() = false
 internal val android.content.pm.PackageInfo.versionCodeLong: Long get() = versionCode.toLong()
@@ -281,6 +280,8 @@ fun exportEngine(engine: app.absentmotion.engine.EngineThread): app.absentmotion
 
 fun exportDone(result: app.absentmotion.export.ExportResult) = app.absentmotion.ios.IosExports.toPhotos(result)
 
+fun exportGpuPaused(): Boolean = app.absentmotion.ios.IosHost.native?.exportGpuPaused() == true
+
 const val platformSdk: Int = Int.MAX_VALUE
 
 object PlatformFeatures {
@@ -290,7 +291,7 @@ object PlatformFeatures {
     const val ai = true
     val aiFaces = true
     val dragPastEdge = false
-    const val nativeSideButtons = true
+    const val timelineSideButtons = false
     const val camera = true
     const val tools = true
     const val userFiles = true
@@ -298,6 +299,8 @@ object PlatformFeatures {
     const val deviceSend = false
     val ffamp: Boolean = false
     const val opticalFlow = false
+    const val exportFolders = false
+    const val graphicsChoice = false
 }
 
 fun textFieldFocused(): Boolean = false
@@ -383,7 +386,7 @@ internal fun captionDownloadDescription(context: Context, name: String, bytes: L
     context.getString(app.absentmotion.R.string.platform_caption_download, name, app.absentmotion.export.formatBytes(bytes))
 
 class Speech(private val context: Context) {
-    val noVoices: Int get() = app.absentmotion.R.string.platform_caption_download
+    val noVoices: Int get() = app.absentmotion.R.string.voice_none_offline
     private val native get() = app.absentmotion.ios.IosHost.native
     suspend fun voices(): List<app.absentmotion.ui.editor.SpeechVoice> = native?.speechVoices().orEmpty().mapNotNull { row ->
         row.split('\t').takeIf { it.size >= 3 }?.let { app.absentmotion.ui.editor.SpeechVoice(it[0], it[1], it[2]) }
@@ -548,11 +551,12 @@ fun layerCopyOnClipboard(context: Context?): Boolean = false
 internal suspend fun clipboardMedia(context: Context): app.absentmotion.ui.editor.Incoming? = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
     val board = platform.UIKit.UIPasteboard.generalPasteboard
     if (board.numberOfItems == 0L) return@withContext null
-    val gif = board.dataForPasteboardType("com.compuserve.gif")
-    val data = gif ?: board.image?.let { platform.UIKit.UIImagePNGRepresentation(it) }
-    if (data != null) {
-        val out = java.io.File(mediaInbox(context).apply { mkdirs() }, "pasted-${System.currentTimeMillis()}.${if (gif != null) "gif" else "png"}")
-        if (data.writeToFile(out.path, true)) return@withContext app.absentmotion.ui.editor.Incoming(listOf(android.net.Uri.fromFile(out)))
+    val original = pastedData(board, "com.compuserve.gif" to "gif", "public.jpeg" to "jpg", "public.png" to "png")
+    val image = if (original == null) board.image else null
+    val picked = original ?: image?.let { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { platform.UIKit.UIImagePNGRepresentation(it) } }?.let { it to "png" }
+    if (picked != null) {
+        val out = java.io.File(mediaInbox(context).apply { mkdirs() }, "pasted-${System.currentTimeMillis()}.${picked.second}")
+        if (kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { picked.first.writeToFile(out.path, true) }) return@withContext app.absentmotion.ui.editor.Incoming(listOf(android.net.Uri.fromFile(out)))
     }
     app.absentmotion.ui.editor.Incoming(links = app.absentmotion.ui.editor.mediaLinks(null, board.URL?.absoluteString, board.string))
 }
@@ -586,10 +590,14 @@ internal suspend fun copyPictureToClipboard(context: Context, picture: java.io.F
 fun clipboardPicture(context: android.content.Context): android.net.Uri? {
     val board = platform.UIKit.UIPasteboard.generalPasteboard
     if (!board.hasImages) return null
-    val data = board.image?.let { platform.UIKit.UIImagePNGRepresentation(it) } ?: return null
-    val out = java.io.File(context.cacheDir, "clipboard-picture.png")
+    val (data, kind) = pastedData(board, "public.jpeg" to "jpg", "public.png" to "png", "public.heic" to "heic", "com.compuserve.gif" to "gif")
+        ?: board.image?.let { platform.UIKit.UIImagePNGRepresentation(it) }?.let { it to "png" } ?: return null
+    val out = java.io.File(context.cacheDir, "clipboard-picture.$kind")
     return if (data.writeToFile(out.path, true)) android.net.Uri.fromFile(out) else null
 }
+
+private fun pastedData(board: platform.UIKit.UIPasteboard, vararg types: Pair<String, String>): Pair<platform.Foundation.NSData, String>? =
+    types.firstNotNullOfOrNull { (type, kind) -> board.dataForPasteboardType(type)?.let { it to kind } }
 
 fun takeQrPhoto(onPhoto: (android.net.Uri) -> Unit): Boolean {
     if (app.absentmotion.ios.IosHost.native == null) return false

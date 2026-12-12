@@ -27,6 +27,7 @@ internal class DeskInterpolation(private val context: Context, private val smoot
 
     suspend fun apply(scene: Scene, timeMs: Int, engine: NativeEngine) {
         if (fps <= 0) return
+        val used = HashSet<String>()
         for (track in scene.layerTracks()) {
             val layer = track.layer
             val childScene = track.scene
@@ -42,15 +43,16 @@ internal class DeskInterpolation(private val context: Context, private val smoot
             val frame = layer.smoothFrame(mapped, childScene, times, fps, position.rate, smoothing) {
                 shown?.let { times.ptsAt(layer.videoTimeUs(it, childScene, timing)) }
             } ?: continue
+            used += fill.uri
             val reader = readers.getOrPut(fill.uri) { MediaEngine.current.videoSource(file, 8192, 16_000_000) }
             val variable = variableRates.getOrPut(fill.uri) { times.variableRate() }
             fun read(stamp: Long) = if (variable) reader.frameExact(stamp) else reader.frame((stamp + 999) / 1000)
-            val cache = frameCache.getOrPut(fill.uri) { ArrayList(3) }
+            val cache = frameCache.getOrPut(fill.uri) { ArrayList(2) }
             fun cached(stamp: Long): CachedFrame {
                 cache.firstOrNull { it.pts == stamp }?.let { return it }
                 val decoded = checkNotNull(read(stamp))
                 val entry = CachedFrame(stamp, decoded.width, decoded.height, decoded.rgba.copyOf())
-                if (cache.size >= 3) cache.removeAt(0)
+                if (cache.size >= 2) cache.removeAt(0)
                 cache.add(entry)
                 return entry
             }
@@ -99,6 +101,7 @@ internal class DeskInterpolation(private val context: Context, private val smoot
             val params = smoothing.flowParams(floatArrayOf(4f, 5f, 6f, 1f, 0.15f, 4f))
             check(engine.interpolate(fill.uri, layer.id, width, height, before, after, previous, following, null, t, mode, blur, params))
         }
+        if (!app.absentmotion.platform.PlatformFeatures.desktop) (readers.keys - used).forEach { uri -> readers.remove(uri)?.close(); frameCache.remove(uri) }
     }
 
     override fun close() { frameCache.clear(); readers.values.forEach { it.close() }; net?.close() }

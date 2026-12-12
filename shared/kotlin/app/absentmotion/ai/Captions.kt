@@ -581,11 +581,13 @@ internal object CaptionModel {
     private const val PRECISE_NAME = "ggml-large-v3-turbo-q8_0.bin"
     private const val PRECISE_BYTES = 874_188_075L
     private const val PRECISE_SHA256 = "317eb69c11673c9de1e1f0d459b253999804ec71ac4c23c17ecf5fbe24e259a1"
+    private const val PRECISE_RAM = 5L shl 30
     private val OLD_NAMES = listOf("ggml-base-q5_1.bin", "ggml-base-q8_0.bin")
 
     fun name(highPrecision: Boolean) = if (highPrecision) PRECISE_NAME else NAME
     fun bytes(highPrecision: Boolean) = if (highPrecision) PRECISE_BYTES else BYTES
     fun heads(highPrecision: Boolean) = if (highPrecision) 2 else 1
+    fun preciseFits(context: Context) = aiRam(context).let { it <= 0L || it >= PRECISE_RAM }
     private fun hash(highPrecision: Boolean) = if (highPrecision) PRECISE_SHA256 else SHA256
 
     fun file(context: Context, highPrecision: Boolean = false) = File(context.filesDir, "models/${name(highPrecision)}")

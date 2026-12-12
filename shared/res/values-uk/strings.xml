@@ -1511,6 +1511,12 @@
     <string name="beat_strength">Сила</string>
     <string name="beat_markers">Додати маркери</string>
     <string name="beat_found">Знайдено ударів: %1$s</string>
+    <string name="beat_add">Додати біт</string>
+    <string name="beat_delete">Видалити біт</string>
+    <string name="beat_auto_generate">Автогенерація</string>
+    <string name="beat_intensity_light">М\'яко</string>
+    <string name="beat_intensity_intense">Інтенсивно</string>
+    <string name="beat_shift">Зсув</string>
     <string name="beat_none">Удари не знайдено</string>
     <string name="beat_bass">Низькі</string>
     <string name="beat_mid">Середні</string>
@@ -2533,6 +2539,8 @@
     <string name="export_filename_generated">Створюється під час експорту</string>
     <string name="export_filename_random">Випадкова числова назва файлу</string>
     <string name="settings_transition_in_preview">Кнопка переходу в попередньому перегляді</string>
+    <string name="settings_packs_in_categories">Показувати Більше ефектів у категоріях</string>
+    <string name="effects_section_default">Стандартні</string>
     <string name="transition_hide">Сховати кнопку переходу</string>
     <string name="caption_scope_clip">Субтитри буде створено лише для вибраного кліпу.</string>
     <string name="caption_intro">Створіть автоматичні субтитри для проєкту або окремого кліпу.</string>

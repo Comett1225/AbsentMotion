@@ -131,12 +131,12 @@ class DeskCameraController(private val folder: File, private val scope: Coroutin
         if (record == null) { phase = CameraPhase.Starting; frame = null }
         try {
             val input = CameraInput(chosen, if (record != null) audio else null)
-            val opened = withContext(NonCancellable + Dispatchers.IO) {
-                MediaEngine.current.camera(input, record, { pixels, width, height -> if (generation == mine) show(pixels, width, height) }) { _, log ->
+            withContext(NonCancellable + Dispatchers.IO) {
+                val opened = MediaEngine.current.camera(input, record, { pixels, width, height -> if (generation == mine) show(pixels, width, height) }) { _, log ->
                     if (generation == mine && session?.stopping != true) scope.launch { fail(log, record != null) }
                 }
+                synchronized(this@DeskCameraController) { if (generation == mine) { session = opened; null } else opened }?.let { it.stop(); record?.delete() }
             }
-            if (generation == mine) session = opened else withContext(NonCancellable + Dispatchers.IO) { opened.stop() }
         } catch (e: java.io.IOException) {
             if (generation == mine) {
                 problem = e.message.orEmpty()
@@ -227,11 +227,9 @@ class DeskCameraController(private val folder: File, private val scope: Coroutin
     }
 
     fun close() {
-        generation++
+        val active = synchronized(this) { generation++; session.also { session = null } }
         val partial = target.takeIf { (recording || starting) && !busy }
         if (partial != null) { target = null; recording = false }
-        val active = session
-        session = null
         if (active != null) stopping = Thread({ active.stop(); partial?.delete() }, "am-camera-stop").apply { start() } else partial?.delete()
     }
 

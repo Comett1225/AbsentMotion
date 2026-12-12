@@ -1457,6 +1457,12 @@
     <string name="beat_strength">强度</string>
     <string name="beat_markers">添加标记</string>
     <string name="beat_found">找到 %1$s 个节拍</string>
+    <string name="beat_add">添加节拍</string>
+    <string name="beat_delete">删除节拍</string>
+    <string name="beat_auto_generate">自动生成</string>
+    <string name="beat_intensity_light">轻度</string>
+    <string name="beat_intensity_intense">强烈</string>
+    <string name="beat_shift">偏移</string>
     <string name="beat_none">未找到节拍</string>
     <string name="beat_bass">低音</string>
     <string name="beat_mid">中音</string>
@@ -2443,6 +2449,8 @@
     <string name="export_filename_generated">导出时生成</string>
     <string name="export_filename_random">随机数字文件名</string>
     <string name="settings_transition_in_preview">预览中的转场按钮</string>
+    <string name="settings_packs_in_categories">在分类中显示更多特效</string>
+    <string name="effects_section_default">默认</string>
     <string name="transition_hide">隐藏转场按钮</string>
     <string name="caption_scope_clip">字幕将仅使用所选片段。</string>
     <string name="caption_intro">为项目或单个片段自动生成字幕。</string>

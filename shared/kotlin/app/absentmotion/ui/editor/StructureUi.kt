@@ -113,6 +113,7 @@ import app.absentmotion.media.MAX_MODEL_BYTES
 import app.absentmotion.media.MODEL_HIGH_DETAIL_BUDGET
 import app.absentmotion.media.MODEL_TRIANGLE_BUDGET
 import app.absentmotion.media.ModelDetail
+import app.absentmotion.media.modelByteLimit
 import app.absentmotion.media.triangles
 import app.absentmotion.media.modelFiles
 import app.absentmotion.media.modelFileName
@@ -282,6 +283,7 @@ private suspend fun importModel(context: Context, state: EditorState, picked: Li
                     }
                 }
             }
+            if (File(folder, names[main]).length() > modelByteLimit()) throw ModelTooLarge()
             val uri = File(folder, names[main]).toURI().toString()
             val (bytes, open) = modelFiles(resolver, uri)
             val mesh = parseModel(names[main], bytes, open)

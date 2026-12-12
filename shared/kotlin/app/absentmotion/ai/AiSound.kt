@@ -50,10 +50,28 @@ internal class AiSound(val uri: String, private val temp: File?) : Closeable {
 }
 
 internal class PcmFeed(private val source: PcmSource, first: PcmChunk, private val rate: Int, private val alive: () -> Unit = {}) {
-    private var pending = first.pcm.copyOf(first.frames * 2)
+    private var pending = ShortArray(0)
     private var at = 0
-    private var silence = first.ptsUs.coerceAtLeast(0) * rate / 1_000_000
+    private var silence = 0L
+    private var placed = 0L
     private var ended = false
+
+    init {
+        place(first, 0)
+    }
+
+    private fun place(chunk: PcmChunk, least: Long) {
+        val start = (chunk.ptsUs * rate + 500_000L) / 1_000_000L
+        val gap = start - placed
+        if (gap > least && gap <= rate * 600L) {
+            silence = gap
+            placed += gap
+        }
+        val skip = (placed - start).coerceIn(0L, chunk.frames.toLong()).toInt()
+        pending = chunk.pcm.copyOfRange(skip * 2, chunk.frames * 2)
+        at = 0
+        placed += chunk.frames - skip
+    }
 
     fun read(frames: Int): ShortArray {
         val out = ShortArray(frames * 2)
@@ -76,8 +94,7 @@ internal class PcmFeed(private val source: PcmSource, first: PcmChunk, private v
                     break
                 }
                 check(next.rate == rate) { AppText.get(R.string.ai_sample_rate_changed) }
-                pending = next.pcm.copyOf(next.frames * 2)
-                at = 0
+                place(next, 64)
             }
         }
         return out

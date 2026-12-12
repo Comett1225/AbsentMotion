@@ -63,20 +63,19 @@ static size_t Footprint() {
     return std::max((size_t)info.phys_footprint, AmMetalAllocated());
 }
 static bool MemoryHeavy(size_t used) { return used > Ram() / 8; }
-static size_t MemoryLeft() {
-#if TARGET_OS_IPHONE
-    return os_proc_available_memory();
+static bool MemoryTight(size_t used) {
+#if TARGET_OS_IPHONE && !TARGET_OS_SIMULATOR
+    return os_proc_available_memory() < (size_t(1) << 30);
 #else
-    return 0;
+    return used > Ram() / 5 * 2;
 #endif
 }
-static bool MemoryTight(size_t used) {
-    if (const size_t left = MemoryLeft()) return left < (size_t(1) << 30);
-    return used > Ram() / 5 * 2;
-}
 static bool MemoryCritical(size_t used) {
-    if (const size_t left = MemoryLeft()) return left < (size_t(1) << 29);
+#if TARGET_OS_IPHONE && !TARGET_OS_SIMULATOR
+    return os_proc_available_memory() < (size_t(1) << 29);
+#else
     return used > Ram() / 20 * 11;
+#endif
 }
 #else
 struct AutoReleaseScope {};

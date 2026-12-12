@@ -1475,6 +1475,12 @@
     <string name="beat_strength">Stärke</string>
     <string name="beat_markers">Marker hinzufügen</string>
     <string name="beat_found">%1$s Beats gefunden</string>
+    <string name="beat_add">Beat hinzufügen</string>
+    <string name="beat_delete">Beat löschen</string>
+    <string name="beat_auto_generate">Automatisch erzeugen</string>
+    <string name="beat_intensity_light">Leicht</string>
+    <string name="beat_intensity_intense">Intensiv</string>
+    <string name="beat_shift">Versatz</string>
     <string name="beat_none">Keine Beats gefunden</string>
     <string name="beat_bass">Bass</string>
     <string name="beat_mid">Mitten</string>
@@ -2473,6 +2479,8 @@
     <string name="export_filename_generated">Beim Export erzeugt</string>
     <string name="export_filename_random">Zufälliger numerischer Dateiname</string>
     <string name="settings_transition_in_preview">Übergangsschaltfläche in der Vorschau</string>
+    <string name="settings_packs_in_categories">Mehr Effekte in Kategorien anzeigen</string>
+    <string name="effects_section_default">Standard</string>
     <string name="transition_hide">Übergangsschaltfläche ausblenden</string>
     <string name="caption_scope_clip">Untertitel verwenden nur den ausgewählten Clip.</string>
     <string name="caption_intro">Erstelle automatische Untertitel für dein Projekt oder einen einzelnen Clip.</string>

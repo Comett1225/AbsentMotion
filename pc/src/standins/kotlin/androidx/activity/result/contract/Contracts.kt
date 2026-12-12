@@ -22,15 +22,22 @@ object ActivityResultContracts {
         override fun desktop(input: String): Uri? = DeskFiles.chooseSave(input)?.let(Uri::fromFile)
     }
     class PickVisualMedia : ActivityResultContract<PickVisualMediaRequest, Uri?>() {
-        override fun desktop(input: PickVisualMediaRequest): Uri? = DeskFiles.chooseFiles(media = true, multiple = false).firstOrNull()?.let(Uri::fromFile)
+        override fun desktop(input: PickVisualMediaRequest): Uri? = pick(input, false).firstOrNull()?.let(Uri::fromFile)
         interface VisualMediaType
         object ImageAndVideo : VisualMediaType
         object ImageOnly : VisualMediaType
         object VideoOnly : VisualMediaType
         class SingleMimeType(val mimeType: String) : VisualMediaType
+        companion object {
+            internal fun pick(input: PickVisualMediaRequest, multiple: Boolean): List<java.io.File> {
+                val type = input.mediaType
+                val mime = (type as? SingleMimeType)?.mimeType.orEmpty()
+                return DeskFiles.chooseFiles(media = true, multiple = multiple, videoOnly = type is VideoOnly || mime.startsWith("video/"), imageOnly = type is ImageOnly || mime.startsWith("image/"))
+            }
+        }
     }
     class PickMultipleVisualMedia(val max: Int = 100) : ActivityResultContract<PickVisualMediaRequest, List<Uri>>() {
-        override fun desktop(input: PickVisualMediaRequest): List<Uri> = DeskFiles.chooseFiles(media = true, multiple = true).map(Uri::fromFile)
+        override fun desktop(input: PickVisualMediaRequest): List<Uri> = PickVisualMedia.pick(input, true).map(Uri::fromFile)
     }
     class RequestPermission : ActivityResultContract<String, Boolean>() {
         override fun desktop(input: String): Boolean = true

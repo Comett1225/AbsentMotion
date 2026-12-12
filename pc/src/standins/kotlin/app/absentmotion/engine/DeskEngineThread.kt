@@ -84,7 +84,7 @@ object EngineDebug {
 }
 
 class EngineThread(private val background: Int, private val context: Context? = null, private val preferOpenGl: () -> Boolean = { false }) {
-    private val executor = Executors.newSingleThreadExecutor { Thread(it, "am-engine").apply { isDaemon = true } }
+    private val executor = Executors.newSingleThreadExecutor { Thread(null, it, "am-engine", 8L shl 20).apply { isDaemon = true } }
     private val dispatcher = executor.asCoroutineDispatcher()
     private val mediaScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     val fonts = context?.let { FontLibrary(it) }
@@ -316,12 +316,13 @@ class EngineThread(private val background: Int, private val context: Context? = 
         val models = scene.node.modelUris()
         val missing = HashSet<String>()
         var changed = false
+        val files = withContext(Dispatchers.IO) { pictures.associateWith { file(it) } }
         val (models0, clips0) = withContext(dispatcher) {
             val native = engine()
             val kept = HashMap<String, String>()
             for (uri in pictures) {
                 val before = loadedPictures[uri]
-                val f = file(uri)
+                val f = files[uri]
                 if (f == null) { missing += uri; before?.let { kept[uri] = it }; continue }
                 val version = "${f.length()}:${f.lastModified()}:${scene.fromAlight}"
                 if (before == version) { kept[uri] = version; continue }

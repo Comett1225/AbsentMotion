@@ -1493,6 +1493,12 @@
     <string name="beat_strength">Intensidade</string>
     <string name="beat_markers">Adicionar marcadores</string>
     <string name="beat_found">%1$s batidas encontradas</string>
+    <string name="beat_add">Adicionar batida</string>
+    <string name="beat_delete">Excluir batida</string>
+    <string name="beat_auto_generate">Gerar automaticamente</string>
+    <string name="beat_intensity_light">Leve</string>
+    <string name="beat_intensity_intense">Intenso</string>
+    <string name="beat_shift">Deslocar</string>
     <string name="beat_none">Nenhuma batida encontrada</string>
     <string name="beat_bass">Graves</string>
     <string name="beat_mid">Médios</string>
@@ -2503,6 +2509,8 @@
     <string name="export_filename_generated">Gerado ao exportar</string>
     <string name="export_filename_random">Nome de arquivo numérico aleatório</string>
     <string name="settings_transition_in_preview">Botão de transição na prévia</string>
+    <string name="settings_packs_in_categories">Mostrar Mais efeitos nas categorias</string>
+    <string name="effects_section_default">Padrão</string>
     <string name="transition_hide">Ocultar botão de transição</string>
     <string name="caption_scope_clip">As legendas usarão apenas o clipe selecionado.</string>
     <string name="caption_intro">Gere legendas automáticas para o seu projeto ou para um único clipe.</string>

@@ -73,11 +73,13 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
                 when (kind) {
                     ExportKind.Video -> s.fixedFormat(app.absentmotion.platform.platformSdk).let { f ->
                         formatProblem(f, false, app.absentmotion.platform.platformSdk)?.let { throw ExportError(it) }
-                        val started = android.os.SystemClock.elapsedRealtime()
+                        var started = android.os.SystemClock.elapsedRealtime()
                         var paused = 0L
                         var mix: AudioMix? = null
                         var looks: FrameLooks? = null
                         val written = retryingEncoder(note) {
+                            started = android.os.SystemClock.elapsedRealtime()
+                            paused = 0L
                             progress(0f)
                             mix = ExportAudio.mixFor?.invoke(scene, f.audio.effectiveRate)
                             closingUnlessAbandoned(mix) {
@@ -211,7 +213,7 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
             withContext(Dispatchers.IO) { saved.add(file.publish()) }
         } catch (t: Throwable) {
             val error = storageFailure(t) { used.storage(mime) }
-            if (!abandoned(t)) withContext(NonCancellable + Dispatchers.IO) { file.discard() }
+            if (!abandoned(t) || app.absentmotion.platform.PlatformFeatures.desktopAi) withContext(NonCancellable + Dispatchers.IO) { file.discard() }
             throw error ?: t
         }
         return ExportResult(saved, mime, used.location(where))
@@ -291,7 +293,7 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
                         currentCoroutineContext().ensureActive()
                         val pixels = still(frameTimeMs(scene, s.fps, k), width, height) ?: throw ExportError(txt(R.string.export_error_draw_frame, k.toString()))
                         saving += async(Dispatchers.IO) {
-                            val bitmap = if (app.absentmotion.platform.PlatformFeatures.desktop) null else bitmaps.poll() ?: app.absentmotion.platform.makeBitmap(width, height)
+                            val bitmap = if (app.absentmotion.platform.PlatformFeatures.desktopAi) null else bitmaps.poll() ?: app.absentmotion.platform.makeBitmap(width, height)
                             try {
                                 val uri = store.save(folder, sequenceFrameName(k, s.image.ext), s.image.mime) { encode(pixels, width, height, s, bitmap, it) }
                                 uris[k] = uri
@@ -399,10 +401,17 @@ internal suspend fun <T> watched(stallMs: Long = StallMs, block: suspend (alive:
     val alive: () -> Unit = { last.accumulateAndGet(System.nanoTime()) { a, b -> maxOf(a, b) } }
     val work = CoroutineScope(Dispatchers.Default).async { block(alive) }
     var worked = app.absentmotion.platform.exportWork()
+    var wasPaused = false
     try {
         while (!work.isCompleted) {
-            withTimeoutOrNull(minOf(1_000L, stallMs)) { work.join() }
+            val wait = minOf(1_000L, stallMs)
+            val before = System.nanoTime()
+            withTimeoutOrNull(wait) { work.join() }
+            if (System.nanoTime() - before > wait * 5_000_000L) alive()
             app.absentmotion.platform.exportWork().let { if (it != worked) { worked = it; alive() } }
+            val paused = app.absentmotion.platform.exportGpuPaused()
+            if (paused || wasPaused) alive()
+            wasPaused = paused
             if (!work.isCompleted && System.nanoTime() - last.get() > stallMs * 1_000_000L) {
                 work.cancel()
                 val ended = withTimeoutOrNull(StallGraceMs) { work.join() } != null

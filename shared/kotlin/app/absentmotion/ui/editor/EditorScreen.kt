@@ -130,10 +130,17 @@ private fun EditorBody(state: EditorState, onExit: () -> Unit) {
     BackHandler { if (state.previewPanelOpen) state.previewPanelOpen = false else if (!state.stepBack() && !app.absentmotion.platform.PlatformFeatures.desktop) onExit() }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(lifecycle, state) {
-        val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_STOP) state.endGesture() }
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_STOP) {
+                state.playing = false
+                state.engine.audio?.stop()
+                state.endGesture()
+            }
+        }
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer) }
     }
+    LaunchedEffect(state.playing) { state.engine.setPlaying(state.playing) }
     if (!deskLayout && !wide && state.panel == EditorPanel.EditText && state.selectedId?.let { state.scene.layer(it) }?.kind == "text") {
         PhoneScreen(plain = true) { TextEditor(state) }
         return
@@ -145,7 +152,6 @@ private fun EditorBody(state: EditorState, onExit: () -> Unit) {
     PointSession(state)
     val addLibrary = rememberAddLibrary(state.settings.demoMode)
     Playback(state)
-    LaunchedEffect(state.playing) { state.engine.setPlaying(state.playing) }
     LaunchedEffect(state) { app.absentmotion.media.ModelDetail.budget.drop(1).collect { state.engine.refreshMedia() } }
     LaunchedEffect(state.selectedId) {
         state.beatMarkersOpen = false

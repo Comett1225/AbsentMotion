@@ -350,7 +350,7 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
                 awaitEachGesture {
                     val down = awaitFirstDown()
                     tapGeneration++
-                    if (deskLayout && app.absentmotion.platform.textFieldFocused()) focusManager.clearFocus()
+                    if (deskLayout && state.livePanel != EditorPanel.EditText && app.absentmotion.platform.textFieldFocused()) focusManager.clearFocus()
                     val canvasGesture = (state.selectedId == null && MultiSelect.ids.isEmpty()) || state.panZoomMode || state.livePanel == EditorPanel.Crop
                     val multi = MultiSelect.ids.takeIf { it.isNotEmpty() && state.selectedId == null && !canvasGesture && !state.playing && state.drawing == null }
                     val multiFrom = multi?.let { state.scene }

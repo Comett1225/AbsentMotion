@@ -2,6 +2,7 @@ package app.absentmotion.ios
 
 import android.net.Uri
 import java.io.File
+import kotlinx.coroutines.launch
 
 interface IosNative {
     fun pickMedia(kind: Int, limit: Int, inbox: String, done: (List<String>) -> Unit)
@@ -17,7 +18,8 @@ interface IosNative {
     fun videoPlayer(path: String): platform.UIKit.UIViewController
     fun releasePlayer(controller: platform.UIKit.UIViewController)
     fun gifView(path: String): platform.UIKit.UIView
-    fun openBookmark(bookmark: String): String?
+    fun openBookmark(bookmark: String): List<String>
+    fun closeBookmark(path: String)
     fun photosAccess(): Int
     fun askPhotos(done: (Int) -> Unit)
     fun morePhotos(done: () -> Unit)
@@ -28,6 +30,7 @@ interface IosNative {
     fun saveToPhotos(path: String, done: (String?) -> Unit)
     fun openSettings()
     fun exportStarted()
+    fun exportGpuPaused(): Boolean
     fun speechVoices(): List<String>
     fun speak(text: String, voice: String, rate: Float, pitch: Float)
     fun speechToFile(text: String, voice: String, rate: Float, pitch: Float, path: String, done: (Boolean) -> Unit)
@@ -106,13 +109,20 @@ object IosFolders {
 
     fun start() {
         val native = IosHost.native ?: return
-        synchronized(open) { bookmarks().forEach { b -> native.openBookmark(b)?.let { open[b] = it } } }
         app.absentmotion.media.MediaLibrarySource.linkedMedia = { listVisual() }
+        val saved = bookmarks()
+        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
+            val opened = saved.mapNotNull { b -> native.openBookmark(b).takeIf { it.isNotEmpty() }?.let { b to it } }
+            synchronized(open) { opened.forEach { (b, found) -> open[found.getOrElse(1) { b }] = found[0] } }
+            val stale = opened.filter { it.second.size > 1 }
+            if (stale.isNotEmpty()) prefs.edit().putStringSet("bookmarks", bookmarks() - stale.map { it.first }.toSet() + stale.map { it.second[1] }).apply()
+            if (opened.isNotEmpty()) Main.post { app.absentmotion.media.MediaLibrarySource.revision.value++ }
+        }
     }
 
     fun link() {
         IosHost.native?.pickFolder { bookmark ->
-            val path = bookmark?.let { IosHost.native?.openBookmark(it) } ?: return@pickFolder
+            val path = bookmark?.let { IosHost.native?.openBookmark(it)?.firstOrNull() } ?: return@pickFolder
             synchronized(open) { open[bookmark] = path }
             prefs.edit().putStringSet("bookmarks", bookmarks() + bookmark).apply()
             Main.post { app.absentmotion.media.MediaLibrarySource.revision.value++ }
@@ -124,6 +134,7 @@ object IosFolders {
     fun unlink(path: String) {
         val gone = synchronized(open) { open.filterValues { it == path }.keys.toList().onEach { open.remove(it) } }
         prefs.edit().putStringSet("bookmarks", bookmarks() - gone.toSet()).apply()
+        if (gone.isNotEmpty()) IosHost.native?.closeBookmark(path)
         app.absentmotion.media.MediaLibrarySource.revision.value++
     }
 
@@ -138,8 +149,17 @@ object IosFolders {
 object IosExports {
     private fun files(result: app.absentmotion.export.ExportResult) = result.uris.mapNotNull { it.toFile()?.takeIf(File::isFile) }
 
+    private fun tell(text: String) = Main.post { android.widget.Toast.makeText(android.content.Desk.context, text, android.widget.Toast.LENGTH_LONG).show() }
+
     fun share(result: app.absentmotion.export.ExportResult) {
-        IosHost.native?.share(files(result).map { it.path })
+        val native = IosHost.native ?: return
+        val context = android.content.Desk.context
+        if (result.uris.size > app.absentmotion.platform.MAX_SHARED_PICTURES) return tell(context.getString(app.absentmotion.R.string.export_share_too_many, result.where))
+        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
+            val paths = files(result).map { it.path }
+            if (paths.isEmpty()) tell(context.getString(app.absentmotion.R.string.editor_missing_media, result.uris.mapNotNull { it.lastPathSegment }.joinToString("\n")))
+            else native.share(paths)
+        }
     }
 
     fun toPhotos(result: app.absentmotion.export.ExportResult) {
@@ -147,7 +167,8 @@ object IosExports {
         val native = IosHost.native ?: return
         for (file in files(result)) native.saveToPhotos(file.path) { problem ->
             android.util.Log.i("AMExport", "Photos: ${problem ?: "saved"} ${file.name}")
-            if (problem == null) Main.post { android.widget.Toast.makeText(android.content.Desk.context, android.content.Desk.context.getString(app.absentmotion.R.string.compress_saved_to, "Photos"), android.widget.Toast.LENGTH_SHORT).show() }
+            val where = if (problem == null) "Photos" else "AbsentMotion/Exports"
+            Main.post { android.widget.Toast.makeText(android.content.Desk.context, android.content.Desk.context.getString(app.absentmotion.R.string.compress_saved_to, where), android.widget.Toast.LENGTH_SHORT).show() }
         }
     }
 }

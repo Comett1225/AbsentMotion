@@ -117,6 +117,14 @@ class DeskWrapTest {
         assertTrue(steps(first.seen) { it.x }.all { it == 7 })
     }
 
+    @Test fun linuxWrapsOnlyInX11Sessions() {
+        assertTrue(app.absentmotion.desk.DeskOs.x11Session("x11", null, ":0"))
+        assertTrue(app.absentmotion.desk.DeskOs.x11Session(null, null, ":0"))
+        assertFalse(app.absentmotion.desk.DeskOs.x11Session("wayland", "wayland-0", ":0"))
+        assertFalse(app.absentmotion.desk.DeskOs.x11Session(null, "wayland-0", ":0"))
+        assertFalse(app.absentmotion.desk.DeskOs.x11Session("tty", null, null))
+    }
+
     @Test fun nothingWarpsWhenSwitchedOffOrNotArmedAndReleaseEndsIt() {
         val off = Mouse(listOf(Rectangle(0, 0, 800, 600)), 780, 300)
         off.edges.on = false

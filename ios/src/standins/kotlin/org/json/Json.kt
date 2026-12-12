@@ -358,7 +358,7 @@ class JSONTokener(private val text: String) {
                     when (val e = text[pos++]) {
                         'u' -> {
                             if (pos + 4 > text.length) throw syntaxError("Unterminated escape sequence")
-                            sb.append(text.substring(pos, pos + 4).toInt(16).toChar())
+                            sb.append((text.substring(pos, pos + 4).toIntOrNull(16) ?: throw syntaxError("Invalid escape sequence")).toChar())
                             pos += 4
                         }
                         't' -> sb.append('\t')

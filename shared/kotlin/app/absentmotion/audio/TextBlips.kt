@@ -30,19 +30,20 @@ internal object TextBlips {
     private const val KEEP = 200
     private const val BLOCK = RATE
     private const val GRACE_MS = 3_600_000L
+    private const val RETRY_MS = 30_000L
     private val lock = Any()
     @Volatile var dir: File? = null
     @Volatile var context: android.content.Context? = null
     val listeners = java.util.concurrent.CopyOnWriteArraySet<() -> Unit>()
-    private val pending = LinkedHashMap<Long, () -> Unit>()
+    private val pending = LinkedHashMap<Long, () -> Boolean>()
+    private val failed = java.util.concurrent.ConcurrentHashMap<String, Long>()
     private val blipCache = BlipCache()
     private val worker = java.util.concurrent.Executors.newSingleThreadExecutor { Thread(it, "text-blips").apply { isDaemon = true } }
 
     private fun drain() {
         val jobs = synchronized(pending) { pending.values.toList().also { pending.clear() } }
         if (jobs.isEmpty()) return
-        jobs.forEach { it() }
-        listeners.forEach { it() }
+        if (jobs.map { it() }.any { it }) listeners.forEach { it() }
     }
 
     fun clip(layer: Layer, track: LayerTrack?, wait: Boolean = true, id: Long = layer.id or (1L shl 62)): AudioClip? {
@@ -69,6 +70,7 @@ internal object TextBlips {
         val file = File(folder, "blips-${Integer.toHexString(key.hashCode())}-${key.length}.wav")
         fun build(): Boolean {
             if (file.isFile) { file.setLastModified(System.currentTimeMillis()); return true }
+            failed[file.path]?.let { if (System.currentTimeMillis() - it < RETRY_MS) return false }
             return synchronized(lock) {
                 if (!file.isFile) runCatching {
                     val sound = custom?.let { uri -> context?.let { soundOf(it, uri) } ?: return@runCatching }
@@ -82,7 +84,7 @@ internal object TextBlips {
                         temp.delete()
                     }
                 }
-                file.isFile
+                file.isFile.also { if (it) failed.remove(file.path) else failed[file.path] = System.currentTimeMillis() }
             }
         }
         if (!file.isFile && !wait) {

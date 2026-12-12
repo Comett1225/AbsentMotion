@@ -68,17 +68,17 @@ fun CrashLogsScreen(onClose: () -> Unit) {
                 val shown = open
                 if (LocalAdaptiveSpace.current?.wide == true && shown != null) {
                     Row(Modifier.fillMaxSize()) {
-                        Box(Modifier.weight(0.42f).fillMaxSize()) { CrashList(onClose) { open = it } }
+                        Box(Modifier.weight(0.42f).fillMaxSize()) { CrashList(onClose, { open = null }) { open = it } }
                         Box(Modifier.weight(0.58f).fillMaxSize()) { CrashDetails(shown) { open = null } }
                     }
-                } else if (shown == null) CrashList(onClose) { open = it } else CrashDetails(shown) { open = null }
+                } else if (shown == null) CrashList(onClose, { open = null }) { open = it } else CrashDetails(shown) { open = null }
             }
         }
     }
 }
 
 @Composable
-private fun CrashList(onClose: () -> Unit, onOpen: (CrashEntry) -> Unit) {
+private fun CrashList(onClose: () -> Unit, onCleared: () -> Unit, onOpen: (CrashEntry) -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var cleared by remember { mutableIntStateOf(0) }
@@ -93,6 +93,7 @@ private fun CrashList(onClose: () -> Unit, onOpen: (CrashEntry) -> Unit) {
                 scope.launch {
                     withContext(Dispatchers.IO) { CrashLogs.clear(context) }
                     cleared++
+                    onCleared()
                 }
             }
         },

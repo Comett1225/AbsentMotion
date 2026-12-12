@@ -67,6 +67,13 @@ object ModelDetail {
 }
 
 internal const val MODEL_WORK_LIMIT = 16_000_000L
+private const val MODEL_BYTES_PER_WORK = 96L
+private const val MODEL_MIN_WORK = 1_000_000L
+private const val MODEL_MIN_BYTES = 16L shl 20
+
+internal fun modelFreeBytes(): Long = Runtime.getRuntime().let { it.maxMemory() - (it.totalMemory() - it.freeMemory()) }
+internal fun modelWorkLimit(free: Long = modelFreeBytes()): Long = (free / MODEL_BYTES_PER_WORK).coerceIn(MODEL_MIN_WORK, MODEL_WORK_LIMIT)
+internal fun modelByteLimit(free: Long = modelFreeBytes()): Long = (free / 4).coerceIn(MODEL_MIN_BYTES, MAX_MODEL_BYTES)
 
 internal fun modelFileName(value: String): String = value.substringAfterLast('/').substringAfterLast('\\').replace('\u0000', '_')
     .takeUnless { it.isBlank() || it == "." || it == ".." } ?: "model"
@@ -86,7 +93,8 @@ fun modelLooks(key: String): Map<Int, String> = key.substringAfter(LOOKS, "").sp
 }.toMap()
 
 fun parseModel(name: String, bytes: ByteArray, open: (String) -> ByteArray?, skin: Boolean = false, looks: Map<Int, String> = emptyMap()): Mesh {
-    val mesh = if (name.substringAfterLast('.').lowercase() == "obj") ObjReader.read(bytes.toString(Charsets.UTF_8), open, looks = looks) else GltfReader.read(bytes, open, skin = skin, looks = looks)
+    val limit = modelWorkLimit()
+    val mesh = if (name.substringAfterLast('.').lowercase() == "obj") ObjReader.read(bytes.toString(Charsets.UTF_8), open, limit, looks) else GltfReader.read(bytes, open, limit, skin, looks)
     require(mesh.triangleCount > 0) { AppText.get(R.string.model_err_no_triangles) }
     return mesh
 }

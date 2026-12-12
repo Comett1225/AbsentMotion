@@ -275,8 +275,8 @@ internal fun SmoothSlowmoScreen(
                                 onClose()
                             } catch (e: CancellationException) {
                                 throw e
-                            } catch (_: Exception) {
-                                app.absentmotion.platform.Toast.makeText(context, context.getString(R.string.ai_unable_to_process), app.absentmotion.platform.Toast.LENGTH_LONG).show()
+                            } catch (e: Exception) {
+                                app.absentmotion.platform.Toast.makeText(context, app.absentmotion.i18n.failureText(context.getString(R.string.ai_unable_to_process), e), app.absentmotion.platform.Toast.LENGTH_LONG).show()
                             } finally {
                                 applying = false
                             }

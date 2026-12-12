@@ -679,6 +679,13 @@ object PreviewCache {
                 cancel()
                 Log.i(TAG, "rendering stopped early at trim level $level")
             }
+            if (level == RUNNING_CRITICAL && automatic) {
+                generation++
+                store?.removeWhere { true }
+                player?.drop()
+                slowUntilNs = System.nanoTime() + 30_000_000_000L
+                revise(force = true)
+            }
             return
         }
         if (level < BACKGROUND) {

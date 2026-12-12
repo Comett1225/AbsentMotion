@@ -357,8 +357,36 @@ private fun dosTime(millis: Long): Int {
     return ((d.year - 1980) shl 25) or (d.monthValue shl 21) or (d.dayOfMonth shl 16) or (t.hour shl 11) or (t.minute shl 5) or (t.second shr 1)
 }
 
+private fun javaTime(dos: Long): Long {
+    val d = dos.toInt()
+    val month = (d ushr 21) and 0xf
+    val day = (d ushr 16) and 0x1f
+    if (month !in 1..12 || day == 0) return -1
+    val date = java.time.LocalDate.of((d ushr 25) + 1980, month, day)
+    return java.time.LocalDateTime(date, (d ushr 11) and 0x1f, (d ushr 5) and 0x3f, (d and 0x1f) * 2, 0).epochMillis(java.time.ZoneId.systemDefault())
+}
+
+private const val ZIP64_MAGIC = 0xFFFFFFFFL
+
 private fun le16(b: ByteArray, at: Int): Int = (b[at].toInt() and 0xff) or ((b[at + 1].toInt() and 0xff) shl 8)
 private fun le32(b: ByteArray, at: Int): Long = le16(b, at).toLong() or (le16(b, at + 2).toLong() shl 16)
+private fun le64(b: ByteArray, at: Int): Long = le32(b, at) or (le32(b, at + 4) shl 32)
+
+private fun readZip64(extra: ByteArray, e: ZipEntry) {
+    var p = 0
+    while (p + 4 <= extra.size) {
+        val id = le16(extra, p)
+        val end = p + 4 + le16(extra, p + 2)
+        if (end > extra.size) return
+        if (id == 1) {
+            var q = p + 4
+            if (e.size == ZIP64_MAGIC && q + 8 <= end) e.size = le64(extra, q).also { q += 8 }
+            if (e.compressedSize == ZIP64_MAGIC && q + 8 <= end) e.compressedSize = le64(extra, q).also { q += 8 }
+            return
+        }
+        p = end
+    }
+}
 
 open class ZipInputStream(input: InputStream, private val charset: Charset = Charsets.UTF_8) : InputStream() {
     private val src = java.io.PushbackInputStream(input, 65536)
@@ -386,10 +414,12 @@ open class ZipInputStream(input: InputStream, private val charset: Charset = Cha
         val e = ZipEntry(if (flags and 0x800 != 0) nameBytes.decodeToString() else String(nameBytes, charset))
         e.flags = flags
         e.method = method
+        e.time = javaTime(le32(head, 10))
         e.crc = le32(head, 14)
         e.compressedSize = le32(head, 18)
         e.size = le32(head, 22)
         e.extra = extra
+        readZip64(extra, e)
         entry = e
         entryEof = false
         crc.reset()
@@ -429,7 +459,7 @@ open class ZipInputStream(input: InputStream, private val charset: Charset = Cha
             if (inf.finished()) {
                 val rest = inf.getRemaining()
                 if (rest > 0) src.unread(buffer, lastFill - rest, rest)
-                if (e.flags and 8 != 0) readDescriptor(e)
+                if (e.flags and 8 != 0) readDescriptor(e, inf.bytesRead >= ZIP64_MAGIC || inf.bytesWritten >= ZIP64_MAGIC)
                 entryEof = true
                 checkCrc(e)
                 return -1
@@ -459,17 +489,23 @@ open class ZipInputStream(input: InputStream, private val charset: Charset = Cha
         if (e.crc >= 0 && crc.value != e.crc) throw ZipException("invalid entry CRC (expected 0x${e.crc.toString(16)} but got 0x${crc.value.toString(16)})")
     }
 
-    private fun readDescriptor(e: ZipEntry) {
-        val d = ByteArray(16)
+    private fun readDescriptor(e: ZipEntry, wide: Boolean) {
+        val d = ByteArray(24)
         if (src.readNBytes(d, 0, 4) < 4) return
+        val body = if (wide) 20 else 12
         var at = 0
         if (le32(d, 0) == 0x08074b50L) {
-            src.readNBytes(d, 4, 12)
+            src.readNBytes(d, 4, body)
             at = 4
-        } else src.readNBytes(d, 4, 8)
+        } else src.readNBytes(d, 4, body - 4)
         e.crc = le32(d, at)
-        e.compressedSize = le32(d, at + 4)
-        e.size = le32(d, at + 8)
+        if (wide) {
+            e.compressedSize = le64(d, at + 4)
+            e.size = le64(d, at + 12)
+        } else {
+            e.compressedSize = le32(d, at + 4)
+            e.size = le32(d, at + 8)
+        }
     }
 
     fun closeEntry() {
@@ -518,11 +554,14 @@ open class ZipOutputStream(private val target: OutputStream, private val charset
         val name = if (charset == Charsets.UTF_8) e.name.encodeToByteArray() else e.name.toByteArray(charset)
         e.flags = 0x800 or if (e.method == ZipEntry.DEFLATED) 8 else 0
         if (e.method == ZipEntry.STORED && (e.size < 0 || e.crc < 0)) throw ZipException("STORED entry missing size or crc: ${e.name}")
+        val big = e.method == ZipEntry.STORED && e.size >= ZIP64_MAGIC
         e.offset = out.count
-        out.write(le(0x04034b50L, 4) + le(20, 2) + le(e.flags.toLong(), 2) + le(e.method.toLong(), 2) + le(dosTime(e.time).toLong(), 4))
-        if (e.method == ZipEntry.STORED) out.write(le(e.crc, 4) + le(e.size, 4) + le(e.size, 4)) else out.write(ByteArray(12))
-        out.write(le(name.size.toLong(), 2) + le(0, 2))
+        out.write(le(0x04034b50L, 4) + le(if (big) 45L else 20L, 2) + le(e.flags.toLong(), 2) + le(e.method.toLong(), 2) + le(dosTime(e.time).toLong(), 4))
+        val sizes = if (big) ZIP64_MAGIC else e.size
+        if (e.method == ZipEntry.STORED) out.write(le(e.crc, 4) + le(sizes, 4) + le(sizes, 4)) else out.write(ByteArray(12))
+        out.write(le(name.size.toLong(), 2) + le(if (big) 20L else 0L, 2))
         out.write(name)
+        if (big) out.write(le(1, 2) + le(16, 2) + le(e.size, 8) + le(e.size, 8))
         current = e
         crc.reset()
         written = 0
@@ -560,7 +599,8 @@ open class ZipOutputStream(private val target: OutputStream, private val charset
             e.crc = crc.value
             e.size = written
             e.compressedSize = out.count - compressedStart
-            out.write(le(0x08074b50L, 4) + le(e.crc, 4) + le(e.compressedSize, 4) + le(e.size, 4))
+            val wide = if (e.compressedSize >= ZIP64_MAGIC || e.size >= ZIP64_MAGIC) 8 else 4
+            out.write(le(0x08074b50L, 4) + le(e.crc, 4) + le(e.compressedSize, wide) + le(e.size, wide))
         } else {
             if (written != e.size || crc.value != e.crc) throw ZipException("invalid entry size or crc: ${e.name}")
             e.compressedSize = e.size
@@ -575,12 +615,22 @@ open class ZipOutputStream(private val target: OutputStream, private val charset
         val start = out.count
         for (e in entries) {
             val name = if (charset == Charsets.UTF_8) e.name.encodeToByteArray() else e.name.toByteArray(charset)
-            out.write(le(0x02014b50L, 4) + le(20, 2) + le(20, 2) + le(e.flags.toLong(), 2) + le(e.method.toLong(), 2) + le(dosTime(e.time).toLong(), 4))
-            out.write(le(e.crc, 4) + le(e.compressedSize, 4) + le(e.size, 4) + le(name.size.toLong(), 2) + le(0, 2) + le(0, 2) + le(0, 2) + le(0, 2) + le(0, 4) + le(e.offset, 4))
+            val wide = listOf(e.size, e.compressedSize, e.offset).filter { it >= ZIP64_MAGIC }
+            val extra = if (wide.isEmpty()) ByteArray(0) else wide.fold(le(1, 2) + le(wide.size * 8L, 2)) { b, v -> b + le(v, 8) }
+            val version = if (wide.isEmpty()) 20L else 45L
+            out.write(le(0x02014b50L, 4) + le(version, 2) + le(version, 2) + le(e.flags.toLong(), 2) + le(e.method.toLong(), 2) + le(dosTime(e.time).toLong(), 4))
+            out.write(le(e.crc, 4) + le(minOf(e.compressedSize, ZIP64_MAGIC), 4) + le(minOf(e.size, ZIP64_MAGIC), 4) + le(name.size.toLong(), 2) + le(extra.size.toLong(), 2) + le(0, 2) + le(0, 2) + le(0, 2) + le(0, 4) + le(minOf(e.offset, ZIP64_MAGIC), 4))
             out.write(name)
+            out.write(extra)
         }
         val size = out.count - start
-        out.write(le(0x06054b50L, 4) + le(0, 2) + le(0, 2) + le(entries.size.toLong(), 2) + le(entries.size.toLong(), 2) + le(size, 4) + le(start, 4) + le(0, 2))
+        if (entries.size >= 0xFFFF || size >= ZIP64_MAGIC || start >= ZIP64_MAGIC) {
+            val at = out.count
+            out.write(le(0x06064b50L, 4) + le(44, 8) + le(45, 2) + le(45, 2) + le(0, 4) + le(0, 4) + le(entries.size.toLong(), 8) + le(entries.size.toLong(), 8) + le(size, 8) + le(start, 8))
+            out.write(le(0x07064b50L, 4) + le(0, 4) + le(at, 8) + le(1, 4))
+        }
+        val count = minOf(entries.size, 0xFFFF).toLong()
+        out.write(le(0x06054b50L, 4) + le(0, 2) + le(0, 2) + le(count, 2) + le(count, 2) + le(minOf(size, ZIP64_MAGIC), 4) + le(minOf(start, ZIP64_MAGIC), 4) + le(0, 2))
         out.flush()
         finished = true
     }

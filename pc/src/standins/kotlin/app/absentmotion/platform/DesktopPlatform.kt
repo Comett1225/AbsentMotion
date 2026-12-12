@@ -147,7 +147,7 @@ fun <I, O> rememberLauncherForActivityResult(contract: androidx.activity.result.
     androidx.activity.compose.rememberLauncherForActivityResult(contract, onResult)
 
 internal fun android.media.MediaFormat.intOr(key: String, default: Int): Int = if (containsKey(key)) getInteger(key) else default
-internal fun android.media.MediaFormat.numberOf(key: String): Number? = if (!containsKey(key)) null else runCatching<Number> { getInteger(key) }.getOrNull()
+internal fun android.media.MediaFormat.numberOf(key: String): Number? = getNumber(key)
 internal val android.media.MediaCodecInfo.hardware: Boolean get() = false
 internal val android.media.MediaCodecInfo.alias: Boolean get() = false
 internal val android.content.pm.PackageInfo.versionCodeLong: Long get() = versionCode.toLong()
@@ -255,6 +255,8 @@ fun exportEngine(engine: app.absentmotion.engine.EngineThread): app.absentmotion
 
 fun exportDone(result: app.absentmotion.export.ExportResult) = app.absentmotion.export.DeskExports.saved(result)
 
+fun exportGpuPaused(): Boolean = false
+
 const val platformSdk: Int = Int.MAX_VALUE
 
 object PlatformFeatures {
@@ -263,8 +265,8 @@ object PlatformFeatures {
     const val desktopAi = true
     const val ai = true
     val aiFaces = app.absentmotion.desk.DeskOs.mac
-    val dragPastEdge = app.absentmotion.desk.DeskOs.mac || app.absentmotion.desk.DeskOs.windows
-    const val nativeSideButtons = false
+    val dragPastEdge = app.absentmotion.desk.DeskOs.mac || app.absentmotion.desk.DeskOs.windows || app.absentmotion.desk.DeskOs.x11
+    const val timelineSideButtons = true
     const val camera = true
     const val tools = true
     const val userFiles = true
@@ -272,6 +274,8 @@ object PlatformFeatures {
     const val deviceSend = true
     val ffamp: Boolean by lazy { runCatching { app.absentmotion.media.FfampNative.divxDecoder() }.isSuccess }
     val opticalFlow: Boolean by lazy { app.absentmotion.media.FfampEngine.opticalFlow() }
+    const val exportFolders = true
+    const val graphicsChoice = false
 }
 
 fun textFieldFocused(): Boolean = app.absentmotion.desk.DeskTyping.active > 0

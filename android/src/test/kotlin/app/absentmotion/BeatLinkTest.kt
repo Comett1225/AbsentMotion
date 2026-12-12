@@ -211,4 +211,27 @@ class BeatLinkTest {
         assertTrue(scale.keyframes.isEmpty())
         assertEquals("1,1", scale["value"])
     }
+
+    @Test fun unlinkingCleansSplitTargetHalvesAndKeepsUnownedBookmarks() {
+        val beats = listOf(Beat(1000, 1f), Beat(3000, 1f))
+        val scene = Scene(XmlNode.parse("""
+            <scene width="100" height="100" fps="30" totalTime="5000">
+              <bookmark t="1000"/>
+              <audio id="5" startTime="0" endTime="4000" src="file:///a.mp3"/>
+              <shape id="2" startTime="0" endTime="2000"><transform><scale value="1,1"/></transform></shape>
+              <shape id="3" startTime="2000" endTime="4000"><transform><scale value="1,1"/></transform></shape>
+            </scene>
+        """))
+        val tag = beatTag(5, BeatProperty.Scale)
+        val record = BeatLinkRecord(2, BeatProperty.Scale, BeatBand.All, 0.5f, true, listOf(3000), "1,1")
+        val linked = scene
+            .withBeatLink(2, listOf(beats[0]), BeatProperty.Scale, 0.5f, tag = tag)
+            .withBeatLink(3, listOf(beats[1]), BeatProperty.Scale, 0.5f, tag = tag)
+            .withBookmarks(listOf(3000))
+            .update(5) { it.withBeatLinkRecord(record) }
+        val unlinked = linked.unlinkBeatLink(5, record)
+        assertTrue(unlinked.layer(2)!!.element(PropRef(PropRef.Kind.Transform, "scale"))!!.keyframes.isEmpty())
+        assertTrue(unlinked.layer(3)!!.element(PropRef(PropRef.Kind.Transform, "scale"))!!.keyframes.isEmpty())
+        assertEquals(listOf(1000), unlinked.bookmarks)
+    }
 }

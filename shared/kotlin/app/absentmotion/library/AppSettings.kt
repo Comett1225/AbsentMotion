@@ -123,10 +123,10 @@ class AppSettings(private val context: Context) {
             app.absentmotion.media.VideoProxies.settingChanged()
         }
 
-    val quickerWhileMoving: Boolean get() = previewQualityState == null && lighterPreview
+    val quickerWhileMoving: Boolean get() = previewQualityState == null && lighterPreview && app.absentmotion.platform.PlatformFeatures.desktop
 
     var previewQuality: PreviewQuality
-        get() = previewQualityState ?: if (lighterPreview) PreviewQuality.Half else PreviewQuality.Full
+        get() = previewQualityState ?: if (lighterPreview && app.absentmotion.platform.PlatformFeatures.desktop) PreviewQuality.Half else PreviewQuality.Full
         set(value) { previewQualityState = value; prefs.edit().putString("previewQuality", value.name).apply() }
 
     var defaultLayerDuration: Int
@@ -214,6 +214,12 @@ class AppSettings(private val context: Context) {
     var dragPastEdge: Boolean
         get() = dragPastEdgeState
         set(value) { dragPastEdgeState = value; prefs.edit().putBoolean("dragPastEdge", value).apply() }
+
+    private var packsInCategoriesState by mutableStateOf(prefs.getBoolean("packsInCategories", false))
+
+    var packsInCategories: Boolean
+        get() = packsInCategoriesState
+        set(value) { packsInCategoriesState = value; prefs.edit().putBoolean("packsInCategories", value).apply() }
 
     private var androidEmojiState by mutableStateOf(prefs.getBoolean(app.absentmotion.fonts.FontLibrary.ANDROID_EMOJI, false))
 

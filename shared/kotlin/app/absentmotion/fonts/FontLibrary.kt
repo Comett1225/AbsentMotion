@@ -264,7 +264,7 @@ class FontLibrary(context: Context) {
                 try { fonts += store(name, bytes) } catch (e: FontImportError) { failures += name to e.problem }
             }
         } catch (e: FontImportError) {
-            return@withContext Imported(emptyList(), listOf(filename to e.problem))
+            return@withContext Imported(fonts, failures + (filename to e.problem))
         }
         if (!any) return@withContext Imported(emptyList(), listOf(filename to FontProblem.NoFonts))
         Imported(fonts, failures)

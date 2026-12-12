@@ -134,7 +134,8 @@ class ToolStore internal constructor(private val root: File, private val appVers
             .takeIf { toolKey(manifest) == folder.name }
     }.getOrNull()
 
-    fun find(key: String): InstalledTool? = list().firstOrNull { it.key == key }
+    fun find(key: String): InstalledTool? = File(root, key).takeIf { !key.startsWith(".") && it.parentFile == root && it.isDirectory }?.let(::load)
+        ?.takeUnless { it.signed && it.key in BuiltInToolKeys }
 
     fun seen(): Map<String, Long> = runCatching {
         val json = JSONObject(seenFile.readText())
@@ -185,20 +186,25 @@ class ToolStore internal constructor(private val root: File, private val appVers
         root.mkdirs()
         val key = toolKey(review.manifest)
         val staging = File(root, ".new-$key").apply { deleteRecursively(); mkdirs() }
-        val dir = File(staging, "files").apply { mkdirs() }
-        review.files.forEach { (name, bytes) ->
-            require(allowedFile(name) && !audioAsset(name))
-            File(dir, name).writeBytes(bytes)
+        try {
+            val dir = File(staging, "files").apply { mkdirs() }
+            review.files.forEach { (name, bytes) ->
+                require(allowedFile(name) && !audioAsset(name))
+                File(dir, name).writeBytes(bytes)
+            }
+            review.assets.forEach { (name, blob) ->
+                require(audioAsset(name))
+                val target = File(dir, name)
+                val from = blob.file
+                if (from == null || !from.renameTo(target)) blob.open().use { input -> target.outputStream().use { input.copyTo(it) } }
+                if (target.length() != blob.size) problem(R.string.ctool_write_failed)
+            }
+            review.assets.values.mapNotNull { it.file?.parentFile }.distinct().forEach { if (it.name.startsWith(".incoming-")) it.deleteRecursively() }
+            writeRecord(staging, review.hash, review.manifest.perms, review.manifest.hosts, enabled = true, revoked = false, source = review.source, assets = review.assets)
+        } catch (e: Exception) {
+            staging.deleteRecursively()
+            throw e
         }
-        review.assets.forEach { (name, blob) ->
-            require(audioAsset(name))
-            val target = File(dir, name)
-            val from = blob.file
-            if (from == null || !from.renameTo(target)) blob.open().use { input -> target.outputStream().use { input.copyTo(it) } }
-            if (target.length() != blob.size) { staging.deleteRecursively(); problem(R.string.ctool_write_failed) }
-        }
-        review.assets.values.mapNotNull { it.file?.parentFile }.distinct().forEach { if (it.name.startsWith(".incoming-")) it.deleteRecursively() }
-        writeRecord(staging, review.hash, review.manifest.perms, review.manifest.hosts, enabled = true, revoked = false, source = review.source, assets = review.assets)
         val target = File(root, key)
         val old = File(root, ".old-$key")
         old.deleteRecursively()

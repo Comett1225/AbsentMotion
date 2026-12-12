@@ -3,6 +3,7 @@
 #include <mach/mach.h>
 #include <os/proc.h>
 
+#include <algorithm>
 #include <string>
 
 static AmJniEnv Env;
@@ -45,17 +46,18 @@ extern "C" void am_jni_free(AmJni* value) {
 }
 
 extern "C" uint8_t* am_jni_brotli(const uint8_t* input, size_t size, size_t* outSize) {
+    size_t limit = *outSize ? *outSize : ((size_t)256 << 20);
     compression_stream stream;
     if (compression_stream_init(&stream, COMPRESSION_STREAM_DECODE, COMPRESSION_BROTLI) != COMPRESSION_STATUS_OK) return nullptr;
-    size_t capacity = size * 4 + 4096, used = 0;
+    size_t capacity = std::min(size * 4 + 4096, limit + 65536), used = 0;
     auto* out = (uint8_t*)std::malloc(capacity);
     stream.src_ptr = input;
     stream.src_size = size;
     compression_status status = COMPRESSION_STATUS_OK;
     while (out && status == COMPRESSION_STATUS_OK) {
         if (capacity - used < 65536) {
-            if (capacity > ((size_t)256 << 20)) break;
-            auto* grown = (uint8_t*)std::realloc(out, capacity *= 2);
+            if (used > limit) break;
+            auto* grown = (uint8_t*)std::realloc(out, capacity = std::min(capacity * 2, limit + 131072));
             if (!grown) break;
             out = grown;
         }
@@ -65,7 +67,7 @@ extern "C" uint8_t* am_jni_brotli(const uint8_t* input, size_t size, size_t* out
         used = capacity - stream.dst_size;
     }
     compression_stream_destroy(&stream);
-    if (status != COMPRESSION_STATUS_END) { std::free(out); return nullptr; }
+    if (status != COMPRESSION_STATUS_END || used > limit) { std::free(out); return nullptr; }
     *outSize = used;
     return out;
 }

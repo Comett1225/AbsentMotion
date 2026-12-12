@@ -1475,6 +1475,12 @@
     <string name="beat_strength">Sterkte</string>
     <string name="beat_markers">Markeringen toevoegen</string>
     <string name="beat_found">%1$s beats gevonden</string>
+    <string name="beat_add">Beat toevoegen</string>
+    <string name="beat_delete">Beat verwijderen</string>
+    <string name="beat_auto_generate">Automatisch genereren</string>
+    <string name="beat_intensity_light">Licht</string>
+    <string name="beat_intensity_intense">Intens</string>
+    <string name="beat_shift">Offset</string>
     <string name="beat_none">Geen beats gevonden</string>
     <string name="beat_bass">Laag</string>
     <string name="beat_mid">Midden</string>
@@ -2473,6 +2479,8 @@
     <string name="export_filename_generated">Wordt bij exporteren gemaakt</string>
     <string name="export_filename_random">Willekeurige numerieke bestandsnaam</string>
     <string name="settings_transition_in_preview">Overgangsknop in voorbeeld</string>
+    <string name="settings_packs_in_categories">Meer effecten tonen in categorieën</string>
+    <string name="effects_section_default">Standaard</string>
     <string name="transition_hide">Overgangsknop verbergen</string>
     <string name="caption_scope_clip">Ondertitels gebruiken alleen de geselecteerde clip.</string>
     <string name="caption_intro">Maak automatische ondertitels voor je hele project of één clip.</string>

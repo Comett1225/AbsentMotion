@@ -7,6 +7,13 @@ object DeskOs {
     val mac = name.startsWith("mac")
     val windows = name.startsWith("windows")
     val linux = !mac && !windows
+    val x11 = linux && x11Session(System.getenv("XDG_SESSION_TYPE"), System.getenv("WAYLAND_DISPLAY"), System.getenv("DISPLAY"))
+
+    fun x11Session(type: String?, wayland: String?, display: String?): Boolean = when (type?.lowercase()) {
+        "x11" -> true
+        "wayland" -> false
+        else -> wayland.isNullOrEmpty() && !display.isNullOrEmpty()
+    }
     val home: File get() = File(System.getProperty("user.home"))
 
     fun systemDark(): Boolean = runCatching {
@@ -125,7 +132,7 @@ object DeskOs {
         if (shell) runCatching {
             when {
                 mac -> ProcessBuilder("open", "-R", file.absolutePath).start()
-                windows -> ProcessBuilder("explorer.exe", "/select,", file.absolutePath).start()
+                windows -> ProcessBuilder("explorer.exe", "/select,", "\"" + file.absolutePath + "\"").start()
                 else -> kotlin.concurrent.thread(isDaemon = true) {
                     val shown = runCatching { ProcessBuilder(showItemsCommand(file)).redirectErrorStream(true).redirectOutput(ProcessBuilder.Redirect.DISCARD).start().waitFor() == 0 }.getOrDefault(false)
                     if (!shown) open(file.parentFile)

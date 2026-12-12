@@ -100,6 +100,7 @@ private val TileShape = RoundedCornerShape(6.dp)
 private const val HANDLE_KEY = "easing-handle"
 private const val SAMPLES = 201
 private const val DIM = 0.35f
+private const val MAX_PAUSE = 0.85f
 
 @Composable
 internal fun EasingPanel(state: EditorState, modifier: Modifier = Modifier) {
@@ -196,7 +197,7 @@ private fun Easing.withCyclic(crest: Float? = null, pause: Float? = null, alt: B
     val c = crest ?: (p.getOrNull(2) ?: 0.5f)
     val d = p.getOrNull(3) ?: 0f
     val unused = p.getOrNull(4)?.takeIf { it.isFinite() } ?: 0f
-    val hold = (pause ?: (p.getOrNull(5) ?: 0f)).coerceIn(0f, 0.85f)
+    val hold = (pause ?: (p.getOrNull(5) ?: 0f)).coerceIn(0f, MAX_PAUSE)
     val inv = alt ?: ((p.getOrNull(6) ?: 0f) >= 0.5f)
     return copy(p = when {
         inv -> listOf(a, b, c, d, unused, hold, 1f)
@@ -270,7 +271,7 @@ private fun Graph(state: EditorState, easing: Easing, overshoot: Boolean, loopCo
 @Composable
 private fun CyclicBar(state: EditorState, easing: Easing) {
     val crest = easing.p.getOrNull(2) ?: 0.5f
-    val pause = (easing.p.getOrNull(5) ?: 0f).coerceIn(0f, 0.85f)
+    val pause = (easing.p.getOrNull(5) ?: 0f).coerceIn(0f, MAX_PAUSE)
     val alt = (easing.p.getOrNull(6) ?: 0f) >= 0.5f
     val latest by rememberUpdatedState(easing)
     Column(Modifier.fillMaxWidth().background(Am.Field).padding(horizontal = 6.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -294,7 +295,7 @@ private fun CyclicBar(state: EditorState, easing: Easing) {
                         fun apply(x: Float) {
                             val pad = 6.dp.toPx()
                             val f = ((x - pad) / (size.width - 2 * pad).coerceAtLeast(1f)).coerceIn(0f, 1f)
-                            val p = ((f * 0.8f * 100f).roundToInt() / 100f).coerceIn(0f, 0.8f)
+                            val p = ((f * MAX_PAUSE * 100f).roundToInt() / 100f).coerceIn(0f, MAX_PAUSE)
                             state.setEasing(latest.withCyclic(pause = p), HANDLE_KEY)
                         }
                         down.consume()
@@ -306,7 +307,7 @@ private fun CyclicBar(state: EditorState, easing: Easing) {
             ) {
                 val pad = 6.dp.toPx()
                 val cy = size.height / 2f
-                val fillX = pad + (size.width - 2 * pad) * (pause / 0.8f).coerceIn(0f, 1f)
+                val fillX = pad + (size.width - 2 * pad) * (pause / MAX_PAUSE).coerceIn(0f, 1f)
                 val thick = 2.5.dp.toPx()
                 drawLine(Am.Well, Offset(pad, cy), Offset(size.width - pad, cy), thick, StrokeCap.Round)
                 drawLine(Am.Accent, Offset(pad, cy), Offset(fillX, cy), thick, StrokeCap.Round)
@@ -320,7 +321,7 @@ private fun CyclicBar(state: EditorState, easing: Easing) {
 @Composable
 private fun CyclicRow(easing: Easing, onOpen: () -> Unit) {
     val crest = easing.p.getOrNull(2) ?: 0.5f
-    val pause = (easing.p.getOrNull(5) ?: 0f).coerceIn(0f, 0.85f)
+    val pause = (easing.p.getOrNull(5) ?: 0f).coerceIn(0f, MAX_PAUSE)
     val mode = when {
         (easing.p.getOrNull(6) ?: 0f) >= 0.5f -> R.string.loop_alternating
         crest >= 0.9f -> R.string.loop_repeat

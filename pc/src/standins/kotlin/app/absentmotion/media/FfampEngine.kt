@@ -121,7 +121,7 @@ private class UnitOutput(private val unit: Int, private val send: (ByteArray, In
 internal abstract class NativeSink(unit: Int) : MediaSink() {
     protected var handle = 0L
     private var said = ""
-    private var busy = false
+    private var busy = 0
     private var closed = false
     protected abstract fun send(data: ByteArray, count: Int): Boolean
     protected abstract fun end(): String?
@@ -129,11 +129,11 @@ internal abstract class NativeSink(unit: Int) : MediaSink() {
     protected open fun stop() {}
     protected open fun reason(): String = ""
 
-    private fun enter(): Boolean = synchronized(this) { (handle != 0L && !closed).also { busy = it } }
+    private fun enter(): Boolean = synchronized(this) { (handle != 0L && !closed).also { if (it) busy++ } }
 
     private fun leave() = synchronized(this) {
-        busy = false
-        if (closed) release()
+        busy--
+        if (closed && busy == 0) release()
     }
 
     private fun release() {
@@ -150,12 +150,14 @@ internal abstract class NativeSink(unit: Int) : MediaSink() {
         return told == null
     }
 
-    @Synchronized override fun problem(): String = said.ifEmpty { if (handle != 0L && !busy) reason() else "" }.ifEmpty { "the encoder stopped" }
+    override fun problem(): String = synchronized(this) { said.ifEmpty { if (handle != 0L && busy == 0) reason() else "" }.ifEmpty { "the encoder stopped" } }
 
-    @Synchronized override fun close() {
-        if (closed) return
-        closed = true
-        if (busy) stop() else release()
+    override fun close() {
+        synchronized(this) {
+            if (closed) return
+            closed = true
+            if (busy > 0) stop() else release()
+        }
     }
 }
 

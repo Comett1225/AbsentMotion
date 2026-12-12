@@ -199,7 +199,10 @@ private fun PaletteEditor(library: PaletteLibrary, palette: ColourPalette, curre
     var name by remember(palette.id) { mutableStateOf(palette.name) }
     val latest by rememberUpdatedState(palette)
     LaunchedEffect(palette.id, name) { if (name != latest.name) { delay(500); library.put(latest.renamed(name)) } }
-    DisposableEffect(palette.id) { onDispose { if (name != latest.name) library.put(latest.renamed(name)) } }
+    DisposableEffect(palette.id) {
+        val id = palette.id
+        onDispose { library[id]?.let { p -> if (name != p.name) library.put(p.renamed(name)) } }
+    }
     var sortMenu by remember { mutableStateOf(false) }
     var exportMenu by remember { mutableStateOf(false) }
     var askDelete by remember { mutableStateOf(false) }

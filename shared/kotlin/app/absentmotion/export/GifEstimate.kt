@@ -75,8 +75,14 @@ internal suspend fun measureVideoDraw(engine: EngineThread, scene: Scene, settin
     }
 }
 
+private suspend fun EngineThread.checkSample(width: Int, height: Int) {
+    val side = maxPictureSize()
+    check(width <= side && height <= side && stillFits(width, height)) { "Too large to sample ${width}x$height" }
+}
+
 internal suspend fun measureSequence(engine: EngineThread, scene: Scene, settings: ExportSettings): SequenceSample {
     val (width, height) = exportSize(scene, settings.shortSide, even = false)
+    engine.checkSample(width, height)
     val frames = frameCount(scene, settings.fps)
     return engine.exportSession(scene, settings.smoothing, settings.fps) {
         suspend fun encoded(index: Int): Long {
@@ -95,6 +101,7 @@ internal suspend fun measureSequence(engine: EngineThread, scene: Scene, setting
 
 internal suspend fun measureGif(engine: EngineThread, scene: Scene, settings: ExportSettings): GifSample {
     val (width, height) = exportSize(scene, settings.shortSide, false)
+    engine.checkSample(width, height)
     val frames = frameCount(scene, settings.fps)
     return engine.exportSession(scene, settings.smoothing, settings.fps) {
         val renderMs = ArrayList<Double>()

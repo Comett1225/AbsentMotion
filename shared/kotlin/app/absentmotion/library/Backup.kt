@@ -147,13 +147,13 @@ object Backup {
                     changed = true
                 }
             } while (changed)
-            val nodes = unsure.mapValues { (_, text) -> runCatching { Scene.parse(text.readText()).node }.getOrNull() }
-            val open = if (final) HashSet() else nodes.filterValues { node ->
-                node?.values("font")?.any { font -> FontName.parse(font).takeIf { it.source == "imported" }?.family?.let { safeSegment(it) && File(root, "fonts/imported/$it").exists() } == true } == true
+            val refs = unsure.mapValues { (_, text) -> runCatching { text.bufferedReader().use { Scene.parse(it) }.node.let { it.values("font").toSet() to it.values("link").toSet() } }.getOrNull() }
+            val open = if (final) HashSet() else refs.filterValues { ref ->
+                ref?.first?.any { font -> FontName.parse(font).takeIf { it.source == "imported" }?.family?.let { safeSegment(it) && File(root, "fonts/imported/$it").exists() } == true } == true
             }.keys.toHashSet()
             do {
                 val links = open.map(store::linkOf).toSet()
-                val more = nodes.filter { (id, node) -> id !in open && node?.values("link")?.any(links::contains) == true }.keys
+                val more = refs.filter { (id, ref) -> id !in open && ref?.second?.any(links::contains) == true }.keys
                 open += more
             } while (more.isNotEmpty())
             skipped += unsure.keys - open

@@ -256,7 +256,7 @@
     "polardisplacement": {"photo": "colour", "under": "landscape", "half": 150, "shape": ".circle", "params": {"angle": 40, "reach": 20}},
     "bend": {"photo": "colour", "layout": "move", "half": [40, 150], "params": {"amount": [0, 120, 0], "start": 0.1}, "animate": 16},
     "curl": {"photo": "colour", "layout": "move", "half": [150, 30], "params": {"offset": [1.0, 0.3, 1.0], "radius": 1.4}, "animate": 24},
-    "pagecurl": {"photo": "colour", "params": {"progress": [0.05, 0.35], "radius": 0.12}, "animate": 16},
+    "pagecurl": {"photo": "colour", "params": {"progress": [0.05, 0.35], "radius": 0.12}, "animate": 16, "bounce": true},
     "puppet": {"photo": "colour", "half": 150, "pins": [[[-110, 110], [-110, 110]], [[110, 110], [110, 110]], [[0, 30], [0, 30]], [[0, -95], [[0, -95], [-55, -80], [0, -95], [55, -80], [0, -95]]]], "animate": 24},
     "electricedges": {"photo": "colour", "layout": "move", "params": {"blur": 40, "evolution": [0, 0.5]}, "animate": 16},
     "contourstrips": {"photo": "portrait", "params": {"count": 24, "height": 2.5, "thickness": 0.4}},

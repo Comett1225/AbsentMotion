@@ -1,31 +1,42 @@
 package java.util.concurrent.atomic
 
 open class AtomicBoolean(initial: Boolean = false) {
-    private var v = initial
-    fun get(): Boolean = synchronized(this) { v }
-    fun set(value: Boolean) = synchronized(this) { v = value }
+    private val v = kotlin.concurrent.AtomicInt(if (initial) 1 else 0)
+    fun get(): Boolean = v.value != 0
+    fun set(value: Boolean) { v.value = if (value) 1 else 0 }
     fun lazySet(value: Boolean) = set(value)
-    fun getAndSet(value: Boolean): Boolean = synchronized(this) { v.also { v = value } }
-    fun compareAndSet(expect: Boolean, update: Boolean): Boolean = synchronized(this) { if (v == expect) { v = update; true } else false }
+    fun getAndSet(value: Boolean): Boolean = v.getAndSet(if (value) 1 else 0) != 0
+    fun compareAndSet(expect: Boolean, update: Boolean): Boolean = v.compareAndSet(if (expect) 1 else 0, if (update) 1 else 0)
     override fun toString() = get().toString()
 }
 
 open class AtomicInteger(initial: Int = 0) : Number() {
-    private var v = initial
-    fun get(): Int = synchronized(this) { v }
-    fun set(value: Int) = synchronized(this) { v = value }
+    private val v = kotlin.concurrent.AtomicInt(initial)
+    fun get(): Int = v.value
+    fun set(value: Int) { v.value = value }
     fun lazySet(value: Int) = set(value)
-    fun getAndSet(value: Int): Int = synchronized(this) { v.also { v = value } }
-    fun compareAndSet(expect: Int, update: Int): Boolean = synchronized(this) { if (v == expect) { v = update; true } else false }
-    fun incrementAndGet(): Int = synchronized(this) { ++v }
-    fun decrementAndGet(): Int = synchronized(this) { --v }
-    fun getAndIncrement(): Int = synchronized(this) { v++ }
-    fun getAndDecrement(): Int = synchronized(this) { v-- }
-    fun addAndGet(delta: Int): Int = synchronized(this) { v += delta; v }
-    fun getAndAdd(delta: Int): Int = synchronized(this) { v.also { v += delta } }
-    fun updateAndGet(f: (Int) -> Int): Int = synchronized(this) { v = f(v); v }
-    fun getAndUpdate(f: (Int) -> Int): Int = synchronized(this) { v.also { v = f(v) } }
-    fun accumulateAndGet(x: Int, f: (Int, Int) -> Int): Int = synchronized(this) { v = f(v, x); v }
+    fun getAndSet(value: Int): Int = v.getAndSet(value)
+    fun compareAndSet(expect: Int, update: Int): Boolean = v.compareAndSet(expect, update)
+    fun incrementAndGet(): Int = v.incrementAndGet()
+    fun decrementAndGet(): Int = v.decrementAndGet()
+    fun getAndIncrement(): Int = v.getAndIncrement()
+    fun getAndDecrement(): Int = v.getAndDecrement()
+    fun addAndGet(delta: Int): Int = v.addAndGet(delta)
+    fun getAndAdd(delta: Int): Int = v.getAndAdd(delta)
+    fun updateAndGet(f: (Int) -> Int): Int {
+        while (true) {
+            val old = v.value
+            val new = f(old)
+            if (v.compareAndSet(old, new)) return new
+        }
+    }
+    fun getAndUpdate(f: (Int) -> Int): Int {
+        while (true) {
+            val old = v.value
+            if (v.compareAndSet(old, f(old))) return old
+        }
+    }
+    fun accumulateAndGet(x: Int, f: (Int, Int) -> Int): Int = updateAndGet { f(it, x) }
     override fun toByte(): Byte = get().toByte()
     override fun toShort(): Short = get().toShort()
     override fun toInt(): Int = get()
@@ -36,21 +47,32 @@ open class AtomicInteger(initial: Int = 0) : Number() {
 }
 
 open class AtomicLong(initial: Long = 0) : Number() {
-    private var v = initial
-    fun get(): Long = synchronized(this) { v }
-    fun set(value: Long) = synchronized(this) { v = value }
+    private val v = kotlin.concurrent.AtomicLong(initial)
+    fun get(): Long = v.value
+    fun set(value: Long) { v.value = value }
     fun lazySet(value: Long) = set(value)
-    fun getAndSet(value: Long): Long = synchronized(this) { v.also { v = value } }
-    fun compareAndSet(expect: Long, update: Long): Boolean = synchronized(this) { if (v == expect) { v = update; true } else false }
-    fun incrementAndGet(): Long = synchronized(this) { ++v }
-    fun decrementAndGet(): Long = synchronized(this) { --v }
-    fun getAndIncrement(): Long = synchronized(this) { v++ }
-    fun getAndDecrement(): Long = synchronized(this) { v-- }
-    fun addAndGet(delta: Long): Long = synchronized(this) { v += delta; v }
-    fun getAndAdd(delta: Long): Long = synchronized(this) { v.also { v += delta } }
-    fun updateAndGet(f: (Long) -> Long): Long = synchronized(this) { v = f(v); v }
-    fun getAndUpdate(f: (Long) -> Long): Long = synchronized(this) { v.also { v = f(v) } }
-    fun accumulateAndGet(x: Long, f: (Long, Long) -> Long): Long = synchronized(this) { v = f(v, x); v }
+    fun getAndSet(value: Long): Long = v.getAndSet(value)
+    fun compareAndSet(expect: Long, update: Long): Boolean = v.compareAndSet(expect, update)
+    fun incrementAndGet(): Long = v.incrementAndGet()
+    fun decrementAndGet(): Long = v.decrementAndGet()
+    fun getAndIncrement(): Long = v.getAndIncrement()
+    fun getAndDecrement(): Long = v.getAndDecrement()
+    fun addAndGet(delta: Long): Long = v.addAndGet(delta)
+    fun getAndAdd(delta: Long): Long = v.getAndAdd(delta)
+    fun updateAndGet(f: (Long) -> Long): Long {
+        while (true) {
+            val old = v.value
+            val new = f(old)
+            if (v.compareAndSet(old, new)) return new
+        }
+    }
+    fun getAndUpdate(f: (Long) -> Long): Long {
+        while (true) {
+            val old = v.value
+            if (v.compareAndSet(old, f(old))) return old
+        }
+    }
+    fun accumulateAndGet(x: Long, f: (Long, Long) -> Long): Long = updateAndGet { f(it, x) }
     override fun toByte(): Byte = get().toByte()
     override fun toShort(): Short = get().toShort()
     override fun toInt(): Int = get().toInt()
@@ -61,14 +83,25 @@ open class AtomicLong(initial: Long = 0) : Number() {
 }
 
 open class AtomicReference<V>(initial: V) {
-    private var v = initial
-    fun get(): V = synchronized(this) { v }
-    fun set(value: V) = synchronized(this) { v = value }
+    private val v = kotlin.concurrent.AtomicReference(initial)
+    fun get(): V = v.value
+    fun set(value: V) { v.value = value }
     fun lazySet(value: V) = set(value)
-    fun getAndSet(value: V): V = synchronized(this) { v.also { v = value } }
-    fun compareAndSet(expect: V, update: V): Boolean = synchronized(this) { if (v === expect) { v = update; true } else false }
-    fun updateAndGet(f: (V) -> V): V = synchronized(this) { v = f(v); v }
-    fun getAndUpdate(f: (V) -> V): V = synchronized(this) { v.also { v = f(v) } }
+    fun getAndSet(value: V): V = v.getAndSet(value)
+    fun compareAndSet(expect: V, update: V): Boolean = v.compareAndSet(expect, update)
+    fun updateAndGet(f: (V) -> V): V {
+        while (true) {
+            val old = v.value
+            val new = f(old)
+            if (v.compareAndSet(old, new)) return new
+        }
+    }
+    fun getAndUpdate(f: (V) -> V): V {
+        while (true) {
+            val old = v.value
+            if (v.compareAndSet(old, f(old))) return old
+        }
+    }
     override fun toString() = get().toString()
 }
 

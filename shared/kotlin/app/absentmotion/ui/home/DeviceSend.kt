@@ -247,12 +247,11 @@ internal object DeviceSend {
         listener.job = scope.launch {
             val me = withContext(Dispatchers.IO) { me(app) }
             val server = try {
-                withContext(Dispatchers.IO) { LinkServer(me.name, me.computer, me.sends, sendWifiName(app), serverHosts ?: ::lanHosts, bind = serverAddress) }
+                withContext(Dispatchers.IO) { LinkServer(me.name, me.computer, me.sends, sendWifiName(app), serverHosts ?: ::lanHosts, bind = serverAddress).also { listener.server = it; if (listener.stopped) it.close() } }
             } catch (e: IOException) {
                 fail(problemFor(LinkFailure(LinkProblem.Unreachable), ""))
                 return@launch
             }
-            listener.server = server
             if (listener.stopped) { server.close(); return@launch }
             val refresh = launch { while (true) { code = withContext(Dispatchers.IO) { server.issue() }; delay(CodeRefreshMs) } }
             val link = try {

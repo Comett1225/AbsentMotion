@@ -10,6 +10,7 @@ import app.absentmotion.i18n.txt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
+import org.jetbrains.skia.makeFromFileName
 import java.io.File
 import kotlin.math.abs
 
@@ -44,19 +45,24 @@ internal const val LookSide = 32
 
 internal fun lookDistance(a: FloatArray, b: FloatArray): Float = a.indices.sumOf { abs(a[it] - b[it]).toDouble() }.toFloat() / a.size.coerceAtLeast(1)
 
-internal fun firstLooksRight(drawn: FrameLooks, decodedFirst: FloatArray): Boolean = lookDistance(drawn.first, decodedFirst) <= 0.2f
+internal fun flatLook(look: FloatArray): Boolean = (look.maxOrNull() ?: 0f) - (look.minOrNull() ?: 0f) <= 0.02f
+
+internal fun lostPicture(drawn: FloatArray, seen: FloatArray): Boolean = flatLook(seen) && (drawn.maxOrNull() ?: 0f) - (drawn.minOrNull() ?: 0f) >= 0.06f
+
+internal fun firstLooksRight(drawn: FrameLooks, decodedFirst: FloatArray): Boolean = lookDistance(drawn.first, decodedFirst) <= 0.2f && !lostPicture(drawn.first, decodedFirst)
 
 internal fun middleLooksRight(drawn: FrameLooks, decodedFirst: FloatArray, decodedMiddle: FloatArray): Boolean {
     if (lookDistance(drawn.middle, decodedMiddle) > 0.2f) return false
+    if (flatLook(decodedFirst) && lostPicture(drawn.middle, decodedMiddle)) return false
     return !(lookDistance(decodedFirst, decodedMiddle) < 0.01f && lookDistance(drawn.first, drawn.middle) > 0.06f)
 }
 
-internal fun rgbaLook(rgba: ByteArray, width: Int, height: Int): FloatArray {
+internal fun rgbaLook(rgba: ByteArray, width: Int, height: Int, premultiplied: Boolean = false): FloatArray {
     val sums = FloatArray(LookCells * LookCells)
     val counts = IntArray(LookCells * LookCells)
     for (y in 0 until height) for (x in 0 until width) {
         val i = (y * width + x) * 4
-        val a = (rgba[i + 3].toInt() and 255) / 255f
+        val a = if (premultiplied) 1f else (rgba[i + 3].toInt() and 255) / 255f
         val luma = (0.2126f * (rgba[i].toInt() and 255) + 0.7152f * (rgba[i + 1].toInt() and 255) + 0.0722f * (rgba[i + 2].toInt() and 255)) / 255f * a
         val cell = y * LookCells / height * LookCells + x * LookCells / width
         sums[cell] += luma
@@ -168,24 +174,26 @@ internal fun pictureExpectationFor(kind: ExportKind, scene: app.absentmotion.mod
 suspend fun verifyPicture(context: Context, uri: Uri, expect: PictureExpectation): Verification = withContext(Dispatchers.IO) {
     val start = SystemClock.elapsedRealtime()
     try {
-        val bytes = uri.toFile()?.readBytes() ?: throw java.io.FileNotFoundException(uri.toString())
-        val codec = runCatching { org.jetbrains.skia.Codec.makeFromData(org.jetbrains.skia.Data.makeFromBytes(bytes)) }.getOrNull()
-        val problems = ArrayList<UiText>()
-        var durationUs = 0L
-        if (codec == null) problems += txt(R.string.export_verify_picture)
-        else codec.use {
-            if (it.width != expect.width || it.height != expect.height) problems += txt(R.string.export_verify_size, "${it.width}x${it.height}", "${expect.width}x${expect.height}")
-            if (expect.animated) {
-                val frames = it.framesInfo
-                durationUs = frames.sumOf { f -> f.duration.toLong() } * 1000
-                if (frames.any { f -> !f.isFullyReceived }) problems += txt(R.string.export_verify_picture)
-                if (frames.size != expect.frames) problems += txt(R.string.export_verify_frames, frames.size.toString(), expect.frames.toString())
-                if (abs(durationUs - expect.durationUs) > expect.frameUs + 10_000) {
-                    problems += txt(R.string.export_verify_duration, "%.3f".format(java.util.Locale.ROOT, durationUs / 1e6), "%.3f".format(java.util.Locale.ROOT, expect.durationUs / 1e6))
+        val file = uri.toFile()?.takeIf { it.isFile } ?: throw java.io.FileNotFoundException(uri.toString())
+        (runCatching { org.jetbrains.skia.Data.makeFromFileName(file.path) }.getOrNull() ?: org.jetbrains.skia.Data.makeFromBytes(file.readBytes())).use { data ->
+            val codec = runCatching { org.jetbrains.skia.Codec.makeFromData(data) }.getOrNull()
+            val problems = ArrayList<UiText>()
+            var durationUs = 0L
+            if (codec == null) problems += txt(R.string.export_verify_picture)
+            else codec.use {
+                if (it.width != expect.width || it.height != expect.height) problems += txt(R.string.export_verify_size, "${it.width}x${it.height}", "${expect.width}x${expect.height}")
+                if (expect.animated) {
+                    val frames = it.framesInfo
+                    durationUs = frames.sumOf { f -> f.duration.toLong() } * 1000
+                    if (frames.any { f -> !f.isFullyReceived }) problems += txt(R.string.export_verify_picture)
+                    if (frames.size != expect.frames) problems += txt(R.string.export_verify_frames, frames.size.toString(), expect.frames.toString())
+                    if (abs(durationUs - expect.durationUs) > expect.frameUs + 10_000) {
+                        problems += txt(R.string.export_verify_duration, "%.3f".format(java.util.Locale.ROOT, durationUs / 1e6), "%.3f".format(java.util.Locale.ROOT, expect.durationUs / 1e6))
+                    }
                 }
             }
+            Verification(problems, durationUs, codec != null, null, SystemClock.elapsedRealtime() - start)
         }
-        Verification(problems, durationUs, codec != null, null, SystemClock.elapsedRealtime() - start)
     } catch (e: Exception) {
         Verification(listOf(txt(R.string.export_verify_unreadable, e.message ?: e.javaClass.simpleName)), 0, null, null, SystemClock.elapsedRealtime() - start)
     } catch (e: OutOfMemoryError) {

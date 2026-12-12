@@ -104,7 +104,6 @@ object DeskWrap {
 
     fun install() {
         if (GraphicsEnvironment.isHeadless() || !app.absentmotion.platform.PlatformFeatures.dragPastEdge) return
-        if (System.getenv("XDG_SESSION_TYPE").equals("wayland", ignoreCase = true)) return
         Toolkit.getDefaultToolkit().systemEventQueue.push(object : EventQueue() {
             override fun dispatchEvent(event: AWTEvent) {
                 if (event is WindowEvent && (event.id == WindowEvent.WINDOW_LOST_FOCUS || event.id == WindowEvent.WINDOW_DEACTIVATED)) edges.cancel()

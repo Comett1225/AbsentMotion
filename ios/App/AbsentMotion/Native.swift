@@ -92,6 +92,7 @@ final class MediaPick: NSObject, PHPickerViewControllerDelegate {
     let inbox: URL
     let stillsOnly: Bool
     let done: ([String]) -> Void
+    private let serial = DispatchQueue(label: "app.absentmotion.pick")
 
     init(inbox: URL, stillsOnly: Bool, done: @escaping ([String]) -> Void) {
         self.inbox = inbox
@@ -127,8 +128,13 @@ final class MediaPick: NSObject, PHPickerViewControllerDelegate {
             provider.loadFileRepresentation(forTypeIdentifier: type.identifier) { url, _ in
                 guard let url else { return done(nil) }
                 let stem = name ?? "picked-\(index + 1)"
-                let copied = Files.copyIn(url, to: self.inbox, name: url.pathExtension.isEmpty ? stem : "\(stem).\(url.pathExtension)")
-                done(copied.map { Files.usablePicture($0).path })
+                let path: String? = self.serial.sync {
+                    autoreleasepool {
+                        Files.copyIn(url, to: self.inbox, name: url.pathExtension.isEmpty ? stem : "\(stem).\(url.pathExtension)")
+                            .map { Files.usablePicture($0).path }
+                    }
+                }
+                done(path)
             }
         }
         if provider.hasItemConformingToTypeIdentifier(UTType.gif.identifier) { return file(.gif) }
@@ -137,10 +143,15 @@ final class MediaPick: NSObject, PHPickerViewControllerDelegate {
             _ = provider.loadObject(ofClass: PHLivePhoto.self) { object, _ in
                 guard let live = object as? PHLivePhoto,
                       let motion = PHAssetResource.assetResources(for: live).first(where: { $0.type == .pairedVideo }) else { return file(.image) }
-                let target = Files.free((name ?? "live-\(index + 1)") + ".mov", in: self.inbox)
-                PHAssetResourceManager.default().writeData(for: motion, toFile: target, options: nil) { error in
-                    if error == nil { done(target.path) } else { file(.image) }
+                let path: String? = self.serial.sync {
+                    let target = Files.free((name ?? "live-\(index + 1)") + ".mov", in: self.inbox)
+                    let wait = DispatchSemaphore(value: 0)
+                    var failed: Error?
+                    PHAssetResourceManager.default().writeData(for: motion, toFile: target, options: nil) { failed = $0; wait.signal() }
+                    wait.wait()
+                    return failed == nil ? target.path : nil
                 }
+                if let path { done(path) } else { file(.image) }
             }
             return
         }
@@ -160,11 +171,14 @@ final class FilePick: NSObject, UIDocumentPickerDelegate {
 
     func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
         guard let inbox else { return done(urls) }
-        done(urls.compactMap { url in
-            let target = Files.free(url.lastPathComponent, in: inbox)
-            do { try FileManager.default.moveItem(at: url, to: target) } catch { return Files.copyIn(url, to: inbox) }
-            return target
-        })
+        DispatchQueue.global(qos: .userInitiated).async {
+            let copied = urls.compactMap { url -> URL? in
+                let target = Files.free(url.lastPathComponent, in: inbox)
+                do { try FileManager.default.moveItem(at: url, to: target) } catch { return Files.copyIn(url, to: inbox) }
+                return target
+            }
+            self.done(copied)
+        }
     }
 
     func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) { done([]) }
@@ -222,14 +236,18 @@ final class CameraTake: NSObject, UIImagePickerControllerDelegate, UINavigationC
     func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {
         picker.dismiss(animated: true)
         let stamp = Int(Date().timeIntervalSince1970)
-        if let movie = info[.mediaURL] as? URL {
-            let target = inbox.appendingPathComponent("VID_\(stamp).\(movie.pathExtension.isEmpty ? "mov" : movie.pathExtension)")
-            do { try FileManager.default.moveItem(at: movie, to: target); done(target.path, 2) } catch { done(nil, 3) }
-        } else if let image = info[.originalImage] as? UIImage, let data = image.jpegData(compressionQuality: 0.95) {
-            let target = inbox.appendingPathComponent("IMG_\(stamp).jpg")
-            do { try data.write(to: target); done(target.path, 1) } catch { done(nil, 3) }
-        } else {
-            done(nil, 3)
+        let movie = info[.mediaURL] as? URL
+        let image = info[.originalImage] as? UIImage
+        DispatchQueue.global(qos: .userInitiated).async {
+            if let movie {
+                let target = self.inbox.appendingPathComponent("VID_\(stamp).\(movie.pathExtension.isEmpty ? "mov" : movie.pathExtension)")
+                do { try FileManager.default.moveItem(at: movie, to: target); self.done(target.path, 2) } catch { self.done(nil, 3) }
+            } else if let image, let data = image.jpegData(compressionQuality: 0.95) {
+                let target = self.inbox.appendingPathComponent("IMG_\(stamp).jpg")
+                do { try data.write(to: target); self.done(target.path, 1) } catch { self.done(nil, 3) }
+            } else {
+                self.done(nil, 3)
+            }
         }
     }
 }
@@ -237,8 +255,42 @@ final class CameraTake: NSObject, UIImagePickerControllerDelegate, UINavigationC
 final class NativeHost: NSObject, IosNative, PHPhotoLibraryChangeObserver {
     private var held: [NSObject] = []
     private var names: [String: (String, String)] = [:]
+    private var scoped: [String: URL] = [:]
+    private let scopedLock = NSLock()
     private let gallery = DispatchQueue(label: "app.absentmotion.gallery")
     private var watching = false
+    private let stateLock = NSLock()
+    private var inBackground = false
+    private var continuedGpu = false
+
+    override init() {
+        super.init()
+        NotificationCenter.default.addObserver(self, selector: #selector(didEnterBackground), name: UIApplication.didEnterBackgroundNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(willEnterForeground), name: UIApplication.willEnterForegroundNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(willEnterForeground), name: UIApplication.didBecomeActiveNotification, object: nil)
+    }
+
+    @objc private func didEnterBackground() {
+        stateLock.lock()
+        inBackground = true
+        stateLock.unlock()
+    }
+
+    @objc private func willEnterForeground() {
+        stateLock.lock()
+        inBackground = false
+        stateLock.unlock()
+        if ExportRun.shared.running && background == .invalid {
+            exportStarted()
+        }
+    }
+
+    func exportGpuPaused() -> Bool {
+        stateLock.lock()
+        let paused = inBackground && !continuedGpu
+        stateLock.unlock()
+        return paused
+    }
 
     func photoLibraryDidChange(_ changeInstance: PHChange) {
         IosHost.shared.galleryChanged()
@@ -410,12 +462,22 @@ final class NativeHost: NSObject, IosNative, PHPhotoLibraryChangeObserver {
         }
     }
 
-    func openBookmark(bookmark: String) -> String? {
-        guard let data = Data(base64Encoded: bookmark) else { return nil }
+    func openBookmark(bookmark: String) -> [String] {
+        guard let data = Data(base64Encoded: bookmark) else { return [] }
         var stale = false
-        guard let url = try? URL(resolvingBookmarkData: data, bookmarkDataIsStale: &stale) else { return nil }
-        _ = url.startAccessingSecurityScopedResource()
-        return url.path
+        guard let url = try? URL(resolvingBookmarkData: data, bookmarkDataIsStale: &stale) else { return [] }
+        scopedLock.lock()
+        if scoped[url.path] == nil, url.startAccessingSecurityScopedResource() { scoped[url.path] = url }
+        scopedLock.unlock()
+        guard stale, let fresh = try? url.bookmarkData() else { return [url.path] }
+        return [url.path, fresh.base64EncodedString()]
+    }
+
+    func closeBookmark(path: String) {
+        scopedLock.lock()
+        let url = scoped.removeValue(forKey: path)
+        scopedLock.unlock()
+        url?.stopAccessingSecurityScopedResource()
     }
 
     private static func level(_ status: PHAuthorizationStatus) -> Int32 {
@@ -459,6 +521,7 @@ final class NativeHost: NSObject, IosNative, PHPhotoLibraryChangeObserver {
             let options = PHFetchOptions()
             options.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
             var rows: [String] = []
+            var seen: [String: (String, String)] = [:]
             PHAsset.fetchAssets(with: options).enumerateObjects { asset, _, _ in
                 guard asset.mediaType == .image || asset.mediaType == .video else { return }
                 let id = asset.localIdentifier
@@ -467,16 +530,16 @@ final class NativeHost: NSObject, IosNative, PHPhotoLibraryChangeObserver {
                     let fallbackMime = asset.mediaType == .video ? "video/quicktime" : "image/jpeg"
                     let ext = (rawName as NSString).pathExtension.lowercased()
                     let guessedMime = ext.isEmpty ? fallbackMime : (UTType(filenameExtension: ext)?.preferredMIMEType ?? fallbackMime)
-                    let found = (rawName, guessedMime)
-                    self.names[id] = found
-                    return found
+                    return (rawName, guessedMime)
                 }()
+                seen[id] = (name, mime)
                 let album = albumOf[id] ?? recents
                 let fields = [id, name, asset.mediaType == .video ? "1" : "0", String(Int64(asset.duration * 1000)),
                               String(Int64(asset.creationDate?.timeIntervalSince1970 ?? 0)), String(Int64((asset.modificationDate ?? asset.creationDate)?.timeIntervalSince1970 ?? 0)),
                               album.0, album.1, mime]
                 rows.append(fields.map { $0.replacingOccurrences(of: "\t", with: " ") }.joined(separator: "\t"))
             }
+            self.names = seen
             return rows
         }
     }
@@ -506,15 +569,27 @@ final class NativeHost: NSObject, IosNative, PHPhotoLibraryChangeObserver {
         let target = Files.free(resource.originalFilename, in: URL(fileURLWithPath: dir))
         let options = PHAssetResourceRequestOptions()
         options.isNetworkAccessAllowed = true
+        let moved = NSLock()
+        var progressed = false
+        options.progressHandler = { _ in moved.lock(); progressed = true; moved.unlock() }
         let wait = DispatchSemaphore(value: 0)
         var failed: Error?
         PHAssetResourceManager.default().writeData(for: resource, toFile: target, options: options) { failed = $0; wait.signal() }
-        wait.wait()
+        while wait.wait(timeout: .now() + 30) == .timedOut {
+            moved.lock()
+            let alive = progressed
+            progressed = false
+            moved.unlock()
+            if !alive { return nil }
+        }
         return failed == nil ? Files.usablePicture(target).path : nil
     }
 
     func share(paths: [String]) {
-        Present.show(UIActivityViewController(activityItems: paths.map { URL(fileURLWithPath: $0) }, applicationActivities: nil))
+        guard !paths.isEmpty else { return }
+        DispatchQueue.main.async {
+            Present.show(UIActivityViewController(activityItems: paths.map { URL(fileURLWithPath: $0) }, applicationActivities: nil))
+        }
     }
 
     func saveToPhotos(path: String, done: @escaping (String?) -> Void) {
@@ -534,15 +609,17 @@ final class NativeHost: NSObject, IosNative, PHPhotoLibraryChangeObserver {
 
     private var continued: AnyObject?
 
+    private var exportWatched = false
+
     func exportStarted() {
         DispatchQueue.main.async {
-            guard self.background == .invalid else { return }
-            self.background = UIApplication.shared.beginBackgroundTask(withName: "Export") {
-                if self.continued == nil && UIApplication.shared.applicationState == .background && ExportRun.shared.running {
-                    IosHost.shared.cancelExport()
+            if self.background == .invalid {
+                self.background = UIApplication.shared.beginBackgroundTask(withName: "Export") {
+                    self.endBackgroundTaskOnly()
                 }
-                self.endBackground()
             }
+            guard !self.exportWatched else { return }
+            self.exportWatched = true
             UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
             if #available(iOS 26.0, *) { self.continueInBackground() }
             self.watchExport(quietFor: 0)
@@ -551,28 +628,28 @@ final class NativeHost: NSObject, IosNative, PHPhotoLibraryChangeObserver {
 
     @available(iOS 26.0, *)
     private func continueInBackground() {
+        guard continued == nil, BGTaskScheduler.supportedResources.contains(.gpu) else { return }
         let identifier = (Bundle.main.bundleIdentifier ?? "app.absentmotion.ios") + ".export." + UUID().uuidString
         let registered = BGTaskScheduler.shared.register(forTaskWithIdentifier: identifier, using: .main) { task in
             guard let task = task as? BGContinuedProcessingTask else { return task.setTaskCompleted(success: false) }
             task.progress.totalUnitCount = 1000
-            task.expirationHandler = {
-                if ExportRun.shared.running { IosHost.shared.cancelExport() }
-                self.finishContinued(success: false)
+            task.expirationHandler = { [weak task] in
+                DispatchQueue.main.async { if let task, self.continued === task { self.finishContinued(success: false) } }
             }
             self.continued = task
+            self.stateLock.lock()
+            self.continuedGpu = true
+            self.stateLock.unlock()
             self.updateContinued()
         }
         guard registered else { return }
-        func submit(_ resources: BGContinuedProcessingTaskRequest.Resources) throws {
-            let request = BGContinuedProcessingTaskRequest(identifier: identifier, title: IosHost.shared.exportTitle(), subtitle: "0%")
-            request.strategy = .fail
-            request.requiredResources = resources
-            try BGTaskScheduler.shared.submit(request)
-        }
+        let request = BGContinuedProcessingTaskRequest(identifier: identifier, title: IosHost.shared.exportTitle(), subtitle: "0%")
+        request.strategy = .fail
+        request.requiredResources = .gpu
         do {
-            try submit(BGTaskScheduler.supportedResources.contains(.gpu) ? .gpu : [])
+            try BGTaskScheduler.shared.submit(request)
         } catch {
-            do { try submit([]) } catch { NSLog("AMExport continued task not started: %@", error.localizedDescription) }
+            NSLog("AMExport continued GPU task not started: %@", error.localizedDescription)
         }
     }
 
@@ -584,6 +661,9 @@ final class NativeHost: NSObject, IosNative, PHPhotoLibraryChangeObserver {
     }
 
     private func finishContinued(success: Bool) {
+        stateLock.lock()
+        continuedGpu = false
+        stateLock.unlock()
         guard #available(iOS 26.0, *), let task = continued as? BGContinuedProcessingTask else { return }
         continued = nil
         if success { task.progress.completedUnitCount = task.progress.totalUnitCount }
@@ -592,7 +672,6 @@ final class NativeHost: NSObject, IosNative, PHPhotoLibraryChangeObserver {
 
     private func watchExport(quietFor: Int) {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-            guard self.background != .invalid else { return }
             let quiet = ExportRun.shared.running ? 0 : quietFor + 1
             if quiet == 0 { self.updateContinued() } else if quiet == 1 { self.finishContinued(success: IosHost.shared.exportSucceeded()); self.noticeIfAway() }
             if quiet >= 3 { self.endBackground() } else { self.watchExport(quietFor: quiet) }
@@ -607,11 +686,16 @@ final class NativeHost: NSObject, IosNative, PHPhotoLibraryChangeObserver {
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "export", content: content, trigger: nil))
     }
 
-    private func endBackground() {
-        finishContinued(success: IosHost.shared.exportSucceeded())
+    private func endBackgroundTaskOnly() {
         guard background != .invalid else { return }
         UIApplication.shared.endBackgroundTask(background)
         background = .invalid
+    }
+
+    private func endBackground() {
+        exportWatched = false
+        finishContinued(success: IosHost.shared.exportSucceeded())
+        endBackgroundTaskOnly()
     }
 
     private let talker = AVSpeechSynthesizer()
@@ -645,7 +729,21 @@ final class NativeHost: NSObject, IosNative, PHPhotoLibraryChangeObserver {
             self.writers.append(writer)
             var file: AVAudioFile?
             var finished = false
+            let lock = NSLock()
+            DispatchQueue.main.asyncAfter(deadline: .now() + 30 + 0.2 * Double(text.count)) {
+                lock.lock()
+                let open = !finished
+                finished = true
+                file = nil
+                lock.unlock()
+                guard open else { return }
+                writer.stopSpeaking(at: .immediate)
+                done(KotlinBoolean(bool: false))
+                self.writers.removeAll { $0 === writer }
+            }
             writer.write(self.utterance(text, voice, rate, pitch)) { buffer in
+                lock.lock()
+                defer { lock.unlock() }
                 guard !finished, let pcm = buffer as? AVAudioPCMBuffer else { return }
                 if pcm.frameLength == 0 {
                     finished = true
@@ -667,7 +765,17 @@ final class NativeHost: NSObject, IosNative, PHPhotoLibraryChangeObserver {
     }
 
     func qrCodes(path: String) -> [String] {
-        guard let image = UIImage(contentsOfFile: path)?.cgImage else { return [] }
+        autoreleasepool { qrCodesCapped(path) }
+    }
+
+    private func qrCodesCapped(_ path: String) -> [String] {
+        guard let source = CGImageSourceCreateWithURL(URL(fileURLWithPath: path) as CFURL, nil),
+              let props = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+              let width = props[kCGImagePropertyPixelWidth] as? Int, let height = props[kCGImagePropertyPixelHeight] as? Int,
+              width > 0, height > 0, width * height <= 100_000_000 else { return [] }
+        let thumb: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceCreateThumbnailWithTransform: true,
+                                      kCGImageSourceThumbnailMaxPixelSize: 3000, kCGImageSourceShouldCacheImmediately: true]
+        guard let image = CGImageSourceCreateThumbnailAtIndex(source, 0, thumb as CFDictionary) else { return [] }
         let request = VNDetectBarcodesRequest()
         request.symbologies = [.qr]
         let handler = VNImageRequestHandler(cgImage: image, options: [:])

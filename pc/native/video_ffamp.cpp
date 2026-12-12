@@ -158,7 +158,11 @@ struct Lane {
         if (!lane->decoder || !lane->decoder->frames()) return nullptr;
         lane->total = lane->decoder->frames();
         Lane* raw = lane.get();
-        lane->worker = std::thread([raw] { raw->run(); });
+        try {
+            lane->worker = std::thread([raw] { raw->run(); });
+        } catch (...) {
+            return nullptr;
+        }
         return lane;
     }
 
@@ -214,11 +218,16 @@ struct Lane {
                 picture = nullptr;
             }
             hold.lock();
-            if (!frame) failed.insert(next);
-            else {
-                frames[next] = frame;
-                if (picture) pictures[next] = std::move(picture);
-                else if (convert && Converted(frame)) failed.insert(next);
+            try {
+                if (!frame) failed.insert(next);
+                else {
+                    frames[next] = frame;
+                    if (picture) pictures[next] = std::move(picture);
+                    else if (convert && Converted(frame)) failed.insert(next);
+                }
+            } catch (...) {
+                frames.clear();
+                pictures.clear();
             }
             const int64_t reach = want + ahead * std::max<int64_t>(1, stride);
             const auto below = frames.lower_bound(want);

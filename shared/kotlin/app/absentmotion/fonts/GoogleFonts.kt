@@ -30,7 +30,8 @@ fun googleFontFor(fileName: String, families: List<GoogleFamily>): FontName? {
         .split(Regex("[^A-Za-z0-9]+")).filter { it.isNotEmpty() }.map { it.lowercase() }.toMutableList()
     var weight = 400
     var italic = false
-    while (words.size > 1) {
+    fun family() = GoogleFonts.key(words.joinToString("")).let { key -> families.firstOrNull { GoogleFonts.key(it.family) == key } }
+    while (words.size > 1 && family() == null) {
         val last = words.last()
         val pair = words[words.size - 2] + last
         when {
@@ -43,9 +44,8 @@ fun googleFontFor(fileName: String, families: List<GoogleFamily>): FontName? {
         }
         words.removeAt(words.size - 1)
     }
-    val key = GoogleFonts.key(words.joinToString(""))
-    if (key.isEmpty()) return null
-    return families.firstOrNull { GoogleFonts.key(it.family) == key }?.let { it.nearest(weight, italic) ?: it.regular }
+    if (GoogleFonts.key(words.joinToString("")).isEmpty()) return null
+    return family()?.let { it.nearest(weight, italic) ?: it.regular }
 }
 
 object GoogleFonts {

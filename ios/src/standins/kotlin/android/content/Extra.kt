@@ -15,9 +15,11 @@ open class ContentValues {
 }
 
 open class ClipboardManager {
-    var primaryClip: ClipData? = null
+    var primaryClip: ClipData?
+        get() = platform.UIKit.UIPasteboard.generalPasteboard.string?.let { ClipData.newPlainText(null, it) }
+        set(value) { platform.UIKit.UIPasteboard.generalPasteboard.string = value?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(null)?.toString() }
     fun setPrimaryClip(clip: ClipData) { primaryClip = clip }
-    fun hasPrimaryClip(): Boolean = primaryClip != null
+    fun hasPrimaryClip(): Boolean = platform.UIKit.UIPasteboard.generalPasteboard.hasStrings
     fun clearPrimaryClip() { primaryClip = null }
     fun addPrimaryClipChangedListener(listener: OnPrimaryClipChangedListener) = Unit
     fun removePrimaryClipChangedListener(listener: OnPrimaryClipChangedListener) = Unit

@@ -457,6 +457,22 @@ fun EditorState.resetPivot() {
     edit { it.withPivotReset(id, sampleMs, timeMs) }
 }
 
+internal fun Layer.changedMs(old: XmlNode, new: XmlNode): Pair<Double, Double>? {
+    if (old["loop"] != null || new["loop"] != null || endTime <= startTime) return null
+    val a = old.keyframes
+    val b = new.keyframes
+    if (a.isEmpty() || b.isEmpty()) return null
+    val most = minOf(a.size, b.size)
+    var same = 0
+    while (same < most && a[same] == b[same]) same++
+    if (same == a.size && same == b.size) return msOf(a[0].t).let { it to it }
+    var tail = 0
+    while (tail < most - same && a[a.size - 1 - tail] == b[b.size - 1 - tail]) tail++
+    val lo = if (same > 0) msOf(a[same - 1].t) else Double.NEGATIVE_INFINITY
+    val hi = if (tail > 0) msOf(a[a.size - tail].t) else Double.POSITIVE_INFINITY
+    return lo to hi
+}
+
 internal fun Scene.withRecordedPivot(id: Long, pivot: XmlNode): Scene {
     val layer = layer(id) ?: return this
     val oldPivot = layer.element(PropRef.Pivot) ?: return this
@@ -467,13 +483,24 @@ internal fun Scene.withRecordedPivot(id: Long, pivot: XmlNode): Scene {
         val after = floats(pivot.valueAt(t), floatArrayOf(0f, 0f, 0f))
         pull(layer, ms, after[0] - before[0], after[1] - before[1])
     }
+    val span = layer.changedMs(oldPivot, pivot)
     fun compensate(target: Layer, ref: PropRef, fallback: FloatArray, pick: (Pull) -> DoubleArray): Layer {
         val element = target.element(ref) ?: XmlNode(ref.name, mapOf("value" to formatFloats(fallback)))
-        val first = frameAt(target.startTime)
-        val last = frameAt(target.endTime)
-        val times = ((first..last).map { frameTime(it).toDouble().coerceIn(target.startTime.toDouble(), target.endTime.toDouble()) } +
-            element.keyframes.map { target.msOf(it.t) } + pivot.keyframes.map { layer.msOf(it.t) } +
-            listOf(target.startTime.toDouble(), target.endTime.toDouble())).distinct().sorted()
+        val originals = element.keyframes
+        val keyMs = originals.map { target.msOf(it.t) }
+        val start = target.startTime.toDouble()
+        val end = target.endTime.toDouble()
+        val near = span?.takeIf { element["loop"] == null }?.let { (a, b) ->
+            (keyMs.lastOrNull { it <= a } ?: a).coerceIn(start, end) to (keyMs.firstOrNull { it >= b } ?: b).coerceIn(start, end)
+        }
+        val full = near == null || (near.first <= start && near.second >= end)
+        val lo = if (full) start else near.first
+        val hi = if (full) end else near.second
+        val first = frameAt(lo.toInt())
+        val last = frameAt(hi.toInt())
+        val times = ((first..last).map { frameTime(it).toDouble().coerceIn(lo, hi) } +
+            (keyMs + pivot.keyframes.map { layer.msOf(it.t) }).filter { full || it in lo..hi } +
+            listOf(lo, hi)).distinct().sorted()
         var moved = false
         var tolerance = 0.05f
         val samples = times.mapIndexed { index, ms ->
@@ -486,8 +513,12 @@ internal fun Scene.withRecordedPivot(id: Long, pivot: XmlNode): Scene {
             RecordedSample(index, t, value, t, t)
         }
         if (!moved) return target
-        val keys = simplifyRecording(samples, tolerance).map { Keyframe(it.time, it.value) }
-        return target.withElement(ref, element.withKeyframes(keys))
+        val simplified = simplifyRecording(samples, tolerance).map { Keyframe(it.time, it.value) }
+        if (full) return target.withElement(ref, element.withKeyframes(simplified))
+        val from = target.tOf(lo) + 1e-6f
+        val to = target.tOf(hi) - 1e-6f
+        val kept = originals.filter { it.t <= from || it.t >= to }
+        return target.withElement(ref, element.withKeyframes(kept + simplified.filter { s -> kept.none { abs(it.t - s.t) < 1e-6f } }))
     }
     var next = update(id) { compensate(it, PropRef.Location, floatArrayOf(0f, 0f, 0f), Pull::own).withElement(PropRef.Pivot, pivot) }
     if (layer.followsPath(this)) {

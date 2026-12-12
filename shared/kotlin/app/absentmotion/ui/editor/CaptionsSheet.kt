@@ -169,9 +169,10 @@ internal fun CaptionsSheet(state: EditorState, clipId: Long? = null, onClose: ()
     val sources = remember { snapshot.layers.filter { it.soundUri != null }.reversed() }
     val locked = clipId != null
     var chosen by remember { mutableStateOf(listOfNotNull(clipId)) }
+    val preciseFits = remember { CaptionModel.preciseFits(context) }
     var style by remember {
         val have = listOf(false, true).filter { CaptionModel.installed(context, it) }
-        mutableStateOf(lastStyle.let { if (have.size == 1) it.copy(highPrecision = have[0]) else it })
+        mutableStateOf(lastStyle.let { if (have.size == 1) it.copy(highPrecision = have[0]) else it }.let { if (preciseFits) it else it.copy(highPrecision = false) })
     }
     var phase by remember { mutableStateOf(Phase.Choose) }
     val installed = remember(phase) { listOf(false, true).map { CaptionModel.installed(context, it) } }
@@ -336,6 +337,8 @@ private fun SetupScreen(
     onImport: () -> Unit,
     onClose: () -> Unit,
 ) {
+    val context = LocalContext.current
+    val preciseFits = remember { CaptionModel.preciseFits(context) }
     Column(Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.auto_captions), Modifier.weight(1f), color = Am.OnDark, fontSize = 18.sp, fontWeight = FontWeight.Bold)
@@ -362,7 +365,7 @@ private fun SetupScreen(
                         Text(if (style.effectiveLanguage == "auto") stringResource(R.string.caption_language_auto) else langLabel, color = Am.Accent, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
                         Icon(ChromeIcons.ChevronRight, null, Modifier.padding(start = 4.dp).size(22.dp), tint = Am.OnDarkDim)
                     }
-                    Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+                    if (preciseFits) Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
                         Text(stringResource(R.string.caption_model), color = Am.OnDark, fontSize = 14.sp)
                         Spacer(Modifier.height(8.dp))
                         Row(Modifier.horizontalScroll(rememberScrollState())) {
@@ -504,7 +507,7 @@ private fun PreviewSample(style: CaptionStyle, library: FontLibrary?) {
             stringResource(R.string.caption_preview_text),
             color = Color(style.color),
             fontSize = (style.sizePercent / 100f * 16f).sp,
-            fontFamily = app.absentmotion.platform.fontFamily(fonts, style.font),
+            fontFamily = rememberFontFamily(fonts, style.font, download = false),
             style = androidx.compose.ui.text.TextStyle(shadow = if (style.outline) androidx.compose.ui.graphics.Shadow(Color(style.outlineColor), blurRadius = style.outlineThickness.toFloat()) else null),
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,

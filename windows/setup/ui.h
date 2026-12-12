@@ -81,9 +81,11 @@ public:
         std::lock_guard<std::mutex> l(m_);
         screen_ = s;
         choice_ = 0;
+        ++serial_;
     }
-    Screen Current() {
+    Screen Current(uint64_t* serial = nullptr) {
         std::lock_guard<std::mutex> l(m_);
+        if (serial) *serial = serial_;
         return screen_;
     }
     void Progress(uint64_t done, uint64_t total) {
@@ -99,6 +101,14 @@ public:
     void Choose(int c) {
         {
             std::lock_guard<std::mutex> l(m_);
+            choice_ = c;
+        }
+        cv_.notify_all();
+    }
+    void Choose(int c, uint64_t serial) {
+        {
+            std::lock_guard<std::mutex> l(m_);
+            if (serial != serial_) return;
             choice_ = c;
         }
         cv_.notify_all();
@@ -134,6 +144,7 @@ private:
     std::condition_variable cv_;
     Screen screen_;
     int choice_ = 0;
+    uint64_t serial_ = 0;
     bool headless_ = false;
     std::atomic<uint64_t> done_{0};
     std::atomic<uint64_t> total_{0};

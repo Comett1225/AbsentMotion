@@ -105,7 +105,8 @@ public:
         SetWindowPos(hwnd_, nullptr, 0, 0, 0, 0, SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
         Place();
         last_ = std::chrono::steady_clock::now();
-        screen_ = s_.Current();
+        screen_ = s_.Current(&serial_);
+        shownAt_ = GetTickCount64();
         ShowWindow(hwnd_, SW_SHOW);
         SetForegroundWindow(hwnd_);
         SetTimer(hwnd_, kTimer, 15, nullptr);
@@ -233,23 +234,25 @@ private:
     }
 
     void Press(int id) {
+        if (id != 1 && GetTickCount64() - shownAt_ < 300) return;
         if (id == 1 && screen_.closable) s_.RequestClose();
-        if (id == 2 && !screen_.primary.empty() && !screen_.primaryOff) s_.Choose(1);
-        if (id == 3 && !screen_.secondary.empty()) s_.Choose(2);
+        if (id == 2 && !screen_.primary.empty() && !screen_.primaryOff) s_.Choose(1, serial_);
+        if (id == 3 && !screen_.secondary.empty()) s_.Choose(2, serial_);
         if (id == 4 && screen_.kind == Kind::Language) LanguageMenu();
-        if ((id == 4 || id == 5) && screen_.kind == Kind::Folder) s_.Choose(4);
+        if ((id == 4 || id == 5) && screen_.kind == Kind::Folder) s_.Choose(4, serial_);
     }
 
     void LanguageMenu() {
         HMENU menu = CreatePopupMenu();
         if (!menu) return;
+        const uint64_t serial = serial_;
         for (int i = 0; i < kLanguageCount; ++i) AppendMenuW(menu, MF_STRING | (i == lang_ ? MF_CHECKED : 0), (UINT_PTR)i + 1, kLanguages[i].name);
         POINT p{(LONG)std::lround((rtl_ ? field_.right : field_.left) * (float)dpi_ / 96.f), (LONG)std::lround(field_.bottom * (float)dpi_ / 96.f)};
         ClientToScreen(hwnd_, &p);
         const UINT flags = TPM_RETURNCMD | TPM_NONOTIFY | TPM_TOPALIGN | (rtl_ ? TPM_RIGHTALIGN | TPM_LAYOUTRTL : TPM_LEFTALIGN);
         const int pick = (int)TrackPopupMenuEx(menu, flags, p.x, p.y, hwnd_, nullptr);
         DestroyMenu(menu);
-        if (pick > 0) s_.Choose(100 + pick - 1);
+        if (pick > 0) s_.Choose(100 + pick - 1, serial);
     }
 
     D2D1_RECT_F M(float l, float t, float r, float b) const { return rtl_ ? D2D1::RectF(kWidth - r, t, kWidth - l, b) : D2D1::RectF(l, t, r, b); }
@@ -376,7 +379,12 @@ private:
         auto now = std::chrono::steady_clock::now();
         double dt = std::min(0.1, std::chrono::duration<double>(now - last_).count());
         last_ = now;
-        screen_ = s_.Current();
+        uint64_t serial = 0;
+        screen_ = s_.Current(&serial);
+        if (serial != serial_) {
+            serial_ = serial;
+            shownAt_ = GetTickCount64();
+        }
         if (lang_ != g_lang.load()) {
             lang_ = g_lang;
             rtl_ = Lang().rtl;
@@ -589,6 +597,8 @@ private:
     int lang_ = -1;
     bool rtl_ = false;
     Screen screen_;
+    uint64_t serial_ = 0;
+    ULONGLONG shownAt_ = 0;
 };
 
 }

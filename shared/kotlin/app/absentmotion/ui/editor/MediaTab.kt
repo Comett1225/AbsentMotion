@@ -487,8 +487,12 @@ internal fun EditorCamera(state: EditorState, scope: kotlinx.coroutines.Coroutin
         scope.launch {
             try {
                 val media = mediaDeclaration(context, uri)?.let { state.keepCopy(context, it) }
-                if (media == null) android.widget.Toast.makeText(context, context.getString(R.string.mediatab_capture_failed), android.widget.Toast.LENGTH_LONG).show()
-                else if (video) state.addVideo(media) else state.addImage(media)
+                when {
+                    media == null -> android.widget.Toast.makeText(context, context.getString(R.string.mediatab_capture_failed), android.widget.Toast.LENGTH_LONG).show()
+                    app.absentmotion.editor.inCache(context, media.uri) -> Unit
+                    video -> state.addVideo(media)
+                    else -> state.addImage(media)
+                }
             } finally {
                 state.cameraOpen = false
             }

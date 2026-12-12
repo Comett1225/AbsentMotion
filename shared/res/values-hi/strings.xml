@@ -1475,6 +1475,12 @@
     <string name="beat_strength">तीव्रता</string>
     <string name="beat_markers">मार्कर जोड़ें</string>
     <string name="beat_found">%1$s बीट मिलीं</string>
+    <string name="beat_add">बीट जोड़ें</string>
+    <string name="beat_delete">बीट हटाएं</string>
+    <string name="beat_auto_generate">स्वतः बनाएं</string>
+    <string name="beat_intensity_light">हल्का</string>
+    <string name="beat_intensity_intense">तीव्र</string>
+    <string name="beat_shift">ऑफ़सेट</string>
     <string name="beat_none">कोई बीट नहीं मिली</string>
     <string name="beat_bass">बास</string>
     <string name="beat_mid">मिड</string>
@@ -2473,6 +2479,8 @@
     <string name="export_filename_generated">एक्सपोर्ट करते समय बनाया जाएगा</string>
     <string name="export_filename_random">यादृच्छिक अंकों वाला फ़ाइल नाम</string>
     <string name="settings_transition_in_preview">प्रीव्यू में ट्रांज़िशन बटन</string>
+    <string name="settings_packs_in_categories">श्रेणियों में और इफ़ेक्ट दिखाएँ</string>
+    <string name="effects_section_default">डिफ़ॉल्ट</string>
     <string name="transition_hide">ट्रांज़िशन बटन छिपाएँ</string>
     <string name="caption_scope_clip">कैप्शन सिर्फ़ चुनी हुई क्लिप के लिए बनेंगे।</string>
     <string name="caption_intro">अपने प्रोजेक्ट या किसी एक क्लिप के लिए अपने-आप कैप्शन बनाएँ।</string>

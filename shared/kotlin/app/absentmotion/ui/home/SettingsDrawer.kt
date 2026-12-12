@@ -339,6 +339,8 @@ internal fun EditorBehaviorRows(settings: AppSettings) {
     }
     Divider(16.dp)
     SwitchRow(stringResource(R.string.settings_transition_in_preview), settings.transitionInPreview, enabled = true) { settings.transitionInPreview = it }
+    Divider(16.dp)
+    SwitchRow(stringResource(R.string.settings_packs_in_categories), settings.packsInCategories, enabled = true) { settings.packsInCategories = it }
     if (DESK && app.absentmotion.platform.PlatformFeatures.dragPastEdge) {
         Divider(16.dp)
         SwitchRow(stringResource(R.string.settings_drag_past_edge), settings.dragPastEdge, enabled = true) { settings.dragPastEdge = it }
@@ -401,7 +403,7 @@ internal fun PlaybackAdvancedRows(settings: AppSettings) {
     Text(stringResource(R.string.settings_model_detail_note, triangles(MODEL_HIGH_DETAIL_BUDGET), triangles(MODEL_TRIANGLE_BUDGET)), Modifier.padding(horizontal = 10.dp),
         color = Am.HomeMid, fontSize = 12.sp, lineHeight = 16.sp)
     Divider(10.dp)
-    if (!DESK) {
+    if (app.absentmotion.platform.PlatformFeatures.graphicsChoice) {
         val now = stringResource(R.string.settings_graphics_note, if (app.absentmotion.Tier.openGl) "OpenGL" else "Vulkan")
         ChoicesBlock(R.string.settings_graphics, note = {
             Text(if (settings.openGl) now else now + " " + stringResource(R.string.settings_graphics_hint), Modifier.padding(horizontal = 10.dp),
@@ -431,7 +433,7 @@ internal fun PlaybackAdvancedRows(settings: AppSettings) {
 internal fun ProjectsSettings(settings: AppSettings, onDemoMode: (Boolean) -> Unit) {
     if (!DESK) SwitchRow(stringResource(R.string.settings_open_xml), settings.xmlUpload, enabled = true) { settings.xmlUpload = it }
     SwitchRow(stringResource(R.string.settings_keep_media_copies), settings.keepMediaCopies, enabled = true) { settings.keepMediaCopies = it }
-    ExportFolderRows(settings)
+    if (app.absentmotion.platform.PlatformFeatures.exportFolders) ExportFolderRows(settings)
     DemoModeRow(settings, onDemoMode)
     if (!DESK) SwitchRow(stringResource(R.string.settings_ask_mobile_data), settings.askMobileData, enabled = true) { settings.askMobileData = it }
     AiRows()
@@ -441,8 +443,10 @@ internal fun ProjectsSettings(settings: AppSettings, onDemoMode: (Boolean) -> Un
 @Composable
 internal fun ProjectRows(settings: AppSettings) {
     ProjectFileRows(settings)
-    Divider(16.dp)
-    ExportFolderRows(settings)
+    if (app.absentmotion.platform.PlatformFeatures.exportFolders) {
+        Divider(16.dp)
+        ExportFolderRows(settings)
+    }
     if (!DESK) {
         Divider(16.dp)
         MobileDataRow(settings)

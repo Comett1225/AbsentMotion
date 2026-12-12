@@ -48,7 +48,7 @@ class RemainingContracts(unittest.TestCase):
     def test_wheel_scrubbing_settles_after_the_last_event(self):
         text = kotlin('ui/editor/Timeline.kt')
         self.assertIn('\n                view.finishWheelScrub()\n', text)
-        self.assertIn('fun finishWheelScrub() { motion = scope.launch { kotlinx.coroutines.delay(120); settle() } }', text)
+        self.assertRegex(text, r'fun finishWheelScrub\(\) \{\s*motion = scope\.launch \{\s*kotlinx\.coroutines\.delay\(120\)[^}]*settle\(\)')
 
     def test_test_intents_handle_closed_engines_and_preserve_cancellation(self):
         text = source('android/src/debug/kotlin/app/absentmotion/TestHooks.kt')
@@ -58,7 +58,7 @@ class RemainingContracts(unittest.TestCase):
     def test_border_state_lives_above_the_easing_navigation(self):
         text = kotlin('ui/editor/LayerTools.kt')
         self.assertIn('BorderShadowLifetime(state, selected.id, panel)', text)
-        self.assertLess(text.index('BorderShadowLifetime'), text.index('if (state.easingOpen)'))
+        self.assertLess(text.index('BorderShadowLifetime'), text.index('if (state.easingOpen'))
         text = kotlin('ui/editor/panels/BorderShadowPanel.kt')
         self.assertIn('DisposableEffect(owner, layerId, panel)', text)
         panel = text.split('internal fun BorderShadowPanel', 1)[1].split('private fun editColour', 1)[0]
