@@ -8,6 +8,27 @@ Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stan
 
 ## [Unreleased]
 
+## [5.6.2]
+
+### Added
+- 2D Sprite Controller effect: sprite states for standing and walking in four or two directions, a controller page with a joystick, Record writes position keyframes for the recorded range at walk, run or sprint speed with a short ramp; arrow keys, WASD and Shift on computers; the state follows the movement. Recorded keyframes carry gen="sprite"; recording again replaces the controller and other keyframes in the recorded range, and an older controller take that ran past the stop point is moved to continue from the new end. The controller page has a time bar with a scrubber that marks recorded parts, a drag handle that resizes the joystick area or hides it completely (tap to toggle), and a pixel-style thumbstick. Four-direction walking picks the side walk on diagonals and up/down only when vertical speed is over 1.25 times the sideways speed.
+- 2D Collider effect: square, triangle or circle walls on any layer (nulls included) that a steered character slides along; the outline shows only in the editor.
+- Transparent background export: WebM with VP9 alpha (alpha stream in BlockAdditions) and MOV with ProRes 4444, using FFamp's new ProRes 4444 encoder; software encoders first; ProRes on 64-bit Android phones.
+
+### Changed
+- Community: the section bar wraps to two rows of three when one row would shrink the names (phones); computers keep one row up to 640 dp wide.
+- Desktop: media dropped onto a timeline row is placed at that row in the layer stack (one undo step), with a line showing where it will land.
+- Pack effects in categories: a pack's page has a three-dots menu that shows the whole pack, or one of its categories, inside the built-in effect categories, each pack in its own titled section after the built-in effects; an added effect's Show in places just that effect in its pack's section; the built-in effects no longer sit under a Default heading.
+- Community has a Themes tab: theme cards drawn from the theme's colours, Apply installs it as the custom theme; theme files are checked with the same parser as Import theme and limited to 64 KB. The submission form takes themes.
+- Reduce Noise: a Quality / Fast choice (Fast splits the clip across up to 8 cores with a 2 s warm-up per piece, Quality keeps the single-pass result), and only the clip's used range plus 1 s on each side is decoded and cleaned.
+
+### Fixed
+- Bend stopped bending at a curvature of 2 / the layer's short side (about 115 to 145° depending on the picture shape) and at ±180°; it now bends up to ±360° and the curled end wraps past the start, matching Alight on pictures (Tune Head and Tune Tail have no effect on pictures in Alight either).
+- Pasting effects onto null and camera layers did nothing.
+- Raster Extrude in its Alight-matched style (used by imported Alight Extrude) drew no side walls for shapes, text and cut-outs; it now marches through transparent pixels to find the outline.
+- ProRes 4444 alpha was dropped on Android import.
+- Swap media file kept a picture fill when the new file was a video (it showed one still frame), and a video fill when the new file was a picture.
+
 ## [5.6.1]
 
 ### Changed

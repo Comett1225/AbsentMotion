@@ -30,6 +30,7 @@ internal fun codecCost(codec: Codec): Double = when (codec) {
     Codec.Hevc -> 1.3
     Codec.Vp9 -> 2.0
     Codec.Av1 -> 2.5
+    Codec.ProRes -> 1.5
 }
 
 internal fun estimateExportMs(

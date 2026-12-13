@@ -27,7 +27,7 @@ internal fun settingsToJson(s: ExportSettings): JSONObject = JSONObject()
     .put("interpolation", s.interpolation.name).put("container", s.container.name).put("audioFormat", s.audioFormat.name)
     .put("audioCodec", s.audio.codec.name).put("audioKbps", s.audio.bitrateKbps).put("audioRate", s.audio.sampleRate)
     .put("audioChannels", s.audio.channels).put("interpolationLevel", s.interpolationLevel.name).put("motionBlur", s.motionBlur.name)
-    .put("hardwareInterpolation", s.hardwareInterpolation)
+    .put("hardwareInterpolation", s.hardwareInterpolation).put("transparent", s.transparent)
 
 internal fun settingsFromJson(o: JSONObject, fallback: ExportSettings): ExportSettings {
     fun <E : Enum<E>> pick(key: String, values: List<E>, default: E): E = values.firstOrNull { it.name == o.optString(key) } ?: default
@@ -52,5 +52,6 @@ internal fun settingsFromJson(o: JSONObject, fallback: ExportSettings): ExportSe
         pick("interpolationLevel", SmoothLevel.entries, fallback.interpolationLevel),
         pick("motionBlur", MotionBlur.entries, fallback.motionBlur),
         hardwareInterpolation = o.optBoolean("hardwareInterpolation", fallback.hardwareInterpolation),
+        transparent = o.optBoolean("transparent", fallback.transparent),
     ).fixedFormat(app.absentmotion.platform.platformSdk)
 }

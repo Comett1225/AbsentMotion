@@ -15,4 +15,5 @@ internal object NoiseReductionJni {
     fun nativeOpenDpdfnet(param: ByteArray, weights: ByteArray): Long = jni { Java_app_absentmotion_ai_NoiseReduction_nativeOpenDpdfnet(jniEnv, null, b(param), b(weights)) }
     fun nativeDpdfnetProcess(handle: Long, pcm: FloatArray): FloatArray = jni { jniFloats(Java_app_absentmotion_ai_NoiseReduction_nativeDpdfnetProcess(jniEnv, null, handle, f(pcm))) ?: FloatArray(0) }
     fun nativeCloseDpdfnet(handle: Long): Unit = jni { Java_app_absentmotion_ai_NoiseReduction_nativeCloseDpdfnet(jniEnv, null, handle) }
+    fun nativeForkDpdfnet(handle: Long): Long = jni { Java_app_absentmotion_ai_NoiseReduction_nativeForkDpdfnet(jniEnv, null, handle) }
 }

@@ -11,7 +11,9 @@ fun Layer.withEffect(index: Int, change: (XmlNode) -> XmlNode): Layer {
 
 fun Layer.addEffect(effect: XmlNode) = copy(node = node.copy(children = node.children + effect.with("gen", null)))
 
-fun Scene.effectTargets(ids: Set<Long>): List<Layer> = layers.filter { it.id in ids && it.canAnimate }
+val Layer.takesEffects: Boolean get() = kind != "audio" && kind != "light"
+
+fun Scene.effectTargets(ids: Set<Long>): List<Layer> = layers.filter { it.id in ids && it.takesEffects }
 
 fun Scene.withEffectsPasted(ids: Set<Long>, effects: List<XmlNode>): Scene =
     effectTargets(ids).fold(this) { scene, target ->

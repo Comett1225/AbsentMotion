@@ -441,6 +441,6 @@ private fun DeskLayerArea(state: EditorState, modifier: Modifier) {
 
 internal fun finishDeskDrop(state: EditorState, at: Offset, add: () -> Unit) {
     val frame = DeskDrop.frameAt(at)
-    if (frame != null) { state.frame = frame.coerceAtLeast(0); add() }
+    if (frame != null) { state.frame = frame.coerceAtLeast(0); state.landNext(DeskDrop.slotAt(at), 1); add() }
     else if (DeskPreviewBounds.bounds.contains(at)) add()
 }

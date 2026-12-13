@@ -1,0 +1,44 @@
+{
+ "id": "collider2d",
+ "name": "2D Collider",
+ "aliases": [
+  "Collider",
+  "Wall",
+  "Hitbox"
+ ],
+ "category": "other",
+ "since": "5.6.2",
+ "native": true,
+ "description": "An invisible wall for a 2D Sprite Controller character. Add it to any layer, a null layer works well, and pick a square, triangle or circle with its own width and height; it also moves, turns and scales with the layer. While you steer a character with the joystick it cannot walk into the collider and slides along its edge. The outline shows only while the layer is selected or the controller is open, and the collider never changes how the layer looks or exports.",
+ "params": [
+  {
+   "id": "shape",
+   "label": "Shape",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Square",
+    "Triangle",
+    "Circle"
+   ]
+  },
+  {
+   "id": "width",
+   "label": "Width",
+   "type": "float",
+   "default": 200,
+   "min": 1,
+   "max": 20000,
+   "step": 1
+  },
+  {
+   "id": "height",
+   "label": "Height",
+   "type": "float",
+   "default": 200,
+   "min": 1,
+   "max": 20000,
+   "step": 1
+  }
+ ]
+}

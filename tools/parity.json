@@ -1744,6 +1744,16 @@
       "windows": "untested",
       "linux": "untested",
       "note": "Phone: saved sizes are tiles on a second page of the aspect row, hold a tile for Rename or Delete; any number can be saved. PC: chips, right-click"
+    },
+    {
+      "id": "editor.sprite_controller",
+      "name": "2D Sprite Controller and 2D Collider effects (sprite states, sprite sheet slicer, joystick recording with walk, run and sprint speeds, collider walls)",
+      "where": "model/SpriteController.kt, editor/SpriteSteer.kt, ui/editor/panels/SpriteControllerPanel.kt, shared/cpp/scene.cpp",
+      "android": "works",
+      "macos": "works",
+      "windows": "untested",
+      "linux": "untested",
+      "note": "Effects with a bigger controller page: on-screen joystick (arrow keys or WASD and Shift on computers), Record writes position keyframes at the character's speed, colliders block and slide; 4-way, 2-way and keyframed states, sprite sheet slicing and crisp pixel-art sampling in the C++ renderer."
     }
   ],
   "android_only": {

@@ -20,13 +20,13 @@ class EffectPasteTest {
 
     private fun ids(layer: Long) = scene.layer(layer)!!.effects.map { it["id"] }
 
-    @Test fun everyVisualLayerGetsTheEffectsInOrderAndTheRestAreSkipped() {
+    @Test fun everyLayerWithAnEffectsPanelGetsTheEffectsInOrderAndAudioIsSkipped() {
         val ids = setOf(1L, 2L, 3L, 4L, 5L)
-        assertEquals(listOf(1L, 2L), scene.effectTargets(ids).map { it.id })
+        assertEquals(listOf(1L, 2L, 4L, 5L), scene.effectTargets(ids).map { it.id })
         val out = scene.withEffectsPasted(ids, listOf(glow, shake))
         assertEquals(listOf("absent.old", "absent.glow", "absent.shake"), out.layer(1)!!.effects.map { it["id"] })
-        assertEquals(listOf("absent.glow", "absent.shake"), out.layer(2)!!.effects.map { it["id"] })
-        for (skipped in 3L..5L) assertEquals(emptyList<XmlNode>(), out.layer(skipped)!!.effects)
+        for (taken in listOf(2L, 4L, 5L)) assertEquals(listOf("absent.glow", "absent.shake"), out.layer(taken)!!.effects.map { it["id"] })
+        assertEquals(emptyList<XmlNode>(), out.layer(3)!!.effects)
         assertEquals(emptyList<XmlNode>(), out.layer(6)!!.effects)
         assertEquals(scene.layers.map { it.id }, out.layers.map { it.id })
     }
@@ -39,7 +39,7 @@ class EffectPasteTest {
     }
 
     @Test fun nothingChangesWhenNoSelectedLayerCanTakeEffects() {
-        assertEquals(scene, scene.withEffectsPasted(setOf(3L, 4L, 5L), listOf(glow)))
+        assertEquals(scene, scene.withEffectsPasted(setOf(3L), listOf(glow)))
         assertEquals(scene, scene.withEffectsPasted(setOf(1L, 2L), emptyList()))
     }
 

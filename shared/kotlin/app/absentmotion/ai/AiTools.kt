@@ -108,6 +108,7 @@ class AiTools(private val context: Context, private val state: EditorState, priv
     var noiseSetup by mutableStateOf<Layer?>(null)
     var noiseSource by mutableStateOf(NoiseSource.Voice)
     var noiseAmount by mutableIntStateOf(100)
+    var noiseFast by mutableStateOf(false)
     var smoothSetup by mutableStateOf<Layer?>(null)
     var smoothing by mutableStateOf(Smoothing(FrameInterpolation.Flow))
     var videoSide by mutableIntStateOf(MatteSides[1])
@@ -314,6 +315,8 @@ class AiTools(private val context: Context, private val state: EditorState, priv
                     val source = if (action == AiAction.Noise) layer.node["src"]!! else mark?.original ?: layer.node["fillImage"]!!
                     val original = state.scene.media(source) ?: mark?.media
                     val cutout = Cutout(subject, edge)
+                    val window = if (action == AiAction.Noise) layer.noiseWindow else NoiseWindow()
+                    val fast = noiseFast
                     var note: Int? = null
                     withContext(Dispatchers.IO) {
                         result = when (action) {
@@ -353,7 +356,7 @@ class AiTools(private val context: Context, private val state: EditorState, priv
                                         null
                                     }
                                 }
-                                NoiseReduction.run(context, source, noiseSource, noiseAmount / 100.0, model, report)
+                                NoiseReduction.run(context, source, noiseSource, noiseAmount / 100.0, model, fast, window, report)
                             }
                         }
                     }
@@ -364,6 +367,7 @@ class AiTools(private val context: Context, private val state: EditorState, priv
                     val used = noiseSource
                     state.edit { scene ->
                         scene.update(layer.id) { current ->
+                            if (kind == AiKind.Noise) return@update current.withCleanedSound(output.declaration.uri, used.xml, original, window)
                             val base = if (kind == AiKind.Background && mark == null) current.withoutAiMark(kind) else current
                             base.copy(node = base.node.with(kind.attribute!!, output.declaration.uri))
                                 .withAiMark(kind, base.node[kind.attribute], output.declaration.uri, if (kind == AiKind.Noise) used.xml else cutout.option, original)

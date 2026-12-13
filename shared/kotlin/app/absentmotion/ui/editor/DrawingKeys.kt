@@ -28,6 +28,7 @@ object DrawingKeys {
     private val digits = listOf(Key.One, Key.Two, Key.Three, Key.Four, Key.Five, Key.Six, Key.Seven, Key.Eight, Key.Nine, Key.Zero)
 
     fun handle(state: EditorState, event: KeyEvent): Boolean {
+        if (app.absentmotion.ui.editor.panels.SpriteInput.key(event)) return true
         val mode = state.drawing
         if (mode !is FreehandMode && mode !is PointMode) { space = false; return false }
         if (DeskModals.open > (if (mode is FreehandMode) 1 else 0) || state.keypad != null || state.fullColor != null || !DeskShortcuts.bindable(event)) return false

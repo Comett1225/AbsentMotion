@@ -1350,6 +1350,31 @@
     }
    }
   },
+  "collider2d": {
+   "aliases": [
+    "Colisor",
+    "Parede",
+    "Hitbox"
+   ],
+   "description": "Uma parede invisível para um personagem do 2D Sprite Controller. Adicione a qualquer camada (uma camada nula funciona bem) e escolha quadrado, triângulo ou círculo, cada um com largura e altura próprias; ela também se move, gira e escala com a camada. Enquanto você conduz um personagem com o joystick, ele não consegue atravessar o colisor e desliza pela borda. O contorno só aparece enquanto a camada está selecionada ou o controlador está aberto, e o colisor nunca muda a aparência nem a exportação da camada.",
+   "name": "Colisor 2D",
+   "params": {
+    "height": {
+     "label": "Altura"
+    },
+    "shape": {
+     "label": "Forma",
+     "options": [
+      "Quadrado",
+      "Triângulo",
+      "Círculo"
+     ]
+    },
+    "width": {
+     "label": "Largura"
+    }
+   }
+  },
   "coloradjust": {
    "description": "Ajusta brilho, contraste, saturação e vibração em uma etapa; a vibração reforça mais as cores mais apagadas.",
    "name": "Ajuste de cor",
@@ -8374,6 +8399,56 @@
     },
     "threshold": {
      "label": "Limiar"
+    }
+   }
+  },
+  "spritecontroller": {
+   "aliases": [
+    "Sprite Controller",
+    "Joystick",
+    "Personagem de jogo"
+   ],
+   "description": "Transforma uma camada de imagem em um personagem de jogo 2D. Toque em Abrir controlador para dar a ele sprites parado e andando para cima, para baixo, para a esquerda e para a direita; depois toque em Gravar e conduza-o com o joystick (setas ou WASD no computador, Shift para correr). O personagem anda na própria velocidade em pixels por segundo e o caminho é guardado como keyframes de posição, então toca e exporta como qualquer outro movimento. O sprite certo toca sozinho enquanto ele se move. Correr e Sprint adicionam velocidades maiores, e as paredes do Colisor 2D o impedem de passar.",
+   "name": "2D Sprite Controller",
+   "params": {
+    "directions": {
+     "label": "Direções",
+     "options": [
+      "Cima, baixo, esquerda, direita",
+      "Esquerda e direita",
+      "Só keyframes"
+     ]
+    },
+    "hitSize": {
+     "label": "Tamanho da colisão"
+    },
+    "moveFrom": {
+     "label": "Movendo de"
+    },
+    "pixelArt": {
+     "label": "Pixels nítidos"
+    },
+    "run": {
+     "label": "Correr"
+    },
+    "runSpeed": {
+     "label": "Velocidade de corrida"
+    },
+    "sprint": {
+     "label": "Sprint"
+    },
+    "sprintSpeed": {
+     "label": "Velocidade de sprint"
+    },
+    "stopped": {
+     "label": "Quando parado",
+     "options": [
+      "Olhar para o último lado",
+      "Parado"
+     ]
+    },
+    "walkSpeed": {
+     "label": "Velocidade de caminhada"
     }
    }
   },

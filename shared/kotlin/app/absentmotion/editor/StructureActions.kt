@@ -334,6 +334,20 @@ private fun Scene.pose(layer: Layer, timeMs: Int, depth: Int = 0): Pose {
 
 private fun Pose.pulled(pull: ParentPull?) = if (pull == null) turn else mul(spin(2, (pull.rotation(place.rot) - place.rot).toDouble()), turn)
 
+internal fun Scene.screenStepToOwn(layer: Layer, timeMs: Int): (Float, Float) -> Pair<Float, Float> {
+    if (parentOf(layer) == null) return { x, y -> x to y }
+    val base = place(layer, timeMs)
+    val ux = place(layer.copy(node = layer.node.shifted("location", floatArrayOf(1f, 0f))), timeMs)
+    val uy = place(layer.copy(node = layer.node.shifted("location", floatArrayOf(0f, 1f))), timeMs)
+    val a = ux.x - base.x
+    val c = ux.y - base.y
+    val b = uy.x - base.x
+    val d = uy.y - base.y
+    val det = a * d - b * c
+    if (!det.isFinite() || kotlin.math.abs(det) < 1e-6f) return { x, y -> x to y }
+    return { x, y -> (d * x - b * y) / det to (a * y - c * x) / det }
+}
+
 internal fun Scene.chain(layer: Layer?): List<Layer> = generateSequence(layer) { parentOf(it) }.take(17).toList()
 
 internal fun Layer.moves(): Boolean = PLACED.any { node.child("transform")?.child(it)?.isKeyframed == true }

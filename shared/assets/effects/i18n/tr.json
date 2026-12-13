@@ -1350,6 +1350,31 @@
     }
    }
   },
+  "collider2d": {
+   "aliases": [
+    "Çarpıştırıcı",
+    "Duvar",
+    "Hitbox"
+   ],
+   "description": "2D Sprite Controller karakteri için görünmez bir duvar. Herhangi bir katmana ekleyin (boş katman iyi çalışır) ve her biri kendi genişliği ve yüksekliğiyle kare, üçgen veya daire seçin; katmanla birlikte hareket eder, döner ve ölçeklenir. Karakteri joystick ile yönlendirirken çarpıştırıcının içine giremez ve kenarı boyunca kayar. Dış çizgi yalnızca katman seçiliyken veya kontrolcü açıkken görünür; çarpıştırıcı katmanın görünümünü ve dışa aktarımını asla değiştirmez.",
+   "name": "2D Çarpıştırıcı",
+   "params": {
+    "height": {
+     "label": "Yükseklik"
+    },
+    "shape": {
+     "label": "Şekil",
+     "options": [
+      "Kare",
+      "Üçgen",
+      "Daire"
+     ]
+    },
+    "width": {
+     "label": "Genişlik"
+    }
+   }
+  },
   "coloradjust": {
    "description": "Parlaklık, kontrast, doygunluk ve canlılığı tek adımda ayarlar; canlılık en çok soluk renkleri güçlendirir.",
    "name": "Renk Ayarı",
@@ -8374,6 +8399,56 @@
     },
     "threshold": {
      "label": "Eşik"
+    }
+   }
+  },
+  "spritecontroller": {
+   "aliases": [
+    "Sprite Controller",
+    "Joystick",
+    "Oyun Karakteri"
+   ],
+   "description": "Bir resim katmanını 2D oyun karakterine dönüştürür. Yerinde durma ile yukarı, aşağı, sola ve sağa yürüme için sprite eklemek üzere Kontrolcüyü Aç'a dokunun, ardından Kayıt'a basıp karakteri joystick ile yönlendirin (bilgisayarda ok tuşları veya WASD, koşmak için Shift). Karakter saniyede piksel cinsinden kendi hızıyla yürür ve yol konum anahtar kareleri olarak saklanır; böylece diğer hareketler gibi oynatılır ve dışa aktarılır. Doğru sprite hareket ederken kendiliğinden oynar. Koş ve Sprint daha yüksek hızlar ekler, 2D Çarpıştırıcı duvarları ise karakteri durdurur.",
+   "name": "2D Sprite Controller",
+   "params": {
+    "directions": {
+     "label": "Yönler",
+     "options": [
+      "Yukarı, Aşağı, Sol, Sağ",
+      "Sol ve Sağ",
+      "Yalnızca Anahtar Kareler"
+     ]
+    },
+    "hitSize": {
+     "label": "Çarpışma Boyutu"
+    },
+    "moveFrom": {
+     "label": "Hareketin Kaynağı"
+    },
+    "pixelArt": {
+     "label": "Net Pikseller"
+    },
+    "run": {
+     "label": "Koş"
+    },
+    "runSpeed": {
+     "label": "Koşma Hızı"
+    },
+    "sprint": {
+     "label": "Sprint"
+    },
+    "sprintSpeed": {
+     "label": "Sprint Hızı"
+    },
+    "stopped": {
+     "label": "Durunca",
+     "options": [
+      "Son Yöne Bak",
+      "Boşta"
+     ]
+    },
+    "walkSpeed": {
+     "label": "Yürüme Hızı"
     }
    }
   },

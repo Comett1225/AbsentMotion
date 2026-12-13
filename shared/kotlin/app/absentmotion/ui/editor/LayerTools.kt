@@ -509,6 +509,7 @@ fun LayerPanel(state: EditorState, modifier: Modifier = Modifier) {
         panel == EditorPanel.Blending -> KeyTarget(OpacityRef, "1.000000")
         panel == EditorPanel.Speed && layer.node.child("timeRemap") != null -> KeyTarget(app.absentmotion.model.RemapRef, "0.000000")
         panel == EditorPanel.Frame && layer.picksFrames -> KeyTarget(FrameRef, formatFloats(floatArrayOf(layer.shownFrame(state.sampleMs.toDouble(), state.scene.fps).toFloat())))
+        panel == EditorPanel.SpriteController -> KeyTarget(app.absentmotion.model.SpriteStateRef, "0")
         else -> null
     }
     if (named) SideEffect { if (state.keyTarget != known) state.keyTarget = known }
@@ -567,6 +568,7 @@ fun LayerPanel(state: EditorState, modifier: Modifier = Modifier) {
             EditorPanel.Frame -> app.absentmotion.ui.editor.panels.FramePanel(state, layer, Modifier.fillMaxSize())
             EditorPanel.Textures -> app.absentmotion.ui.editor.panels.TexturesPanel(state, layer, Modifier.fillMaxSize())
             EditorPanel.Pose -> app.absentmotion.ui.editor.panels.PosePanel(state, layer, Modifier.fillMaxSize())
+            EditorPanel.SpriteController -> app.absentmotion.ui.editor.panels.SpriteControllerPanel(state, layer, Modifier.fillMaxSize())
             EditorPanel.Tools, EditorPanel.EditText, EditorPanel.Effects, EditorPanel.Crop -> {}
         }
         Box(Modifier.width(2.px).fillMaxHeight().background(PanelDark))

@@ -86,7 +86,7 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
                                 direct(saved, name, f.container.ext, f.container.mime, "Movies/$AppFolder", targetFor(kind)) { fd, checkStorage ->
                                     watched { alive ->
                                         cool { thermal ->
-                                            exportVideo(engine, scene, f, fd, mix, thermal.hot, { thermal.pauseMs().also { paused += it } }, note, { looks = it }, checkStorage = checkStorage) { alive(); progress(it) }
+                                            exportVideo(engine, if (f.clear) Scene(scene.node.with("bgcolor", "#00000000")) else scene, f, fd, mix, thermal.hot, { thermal.pauseMs().also { paused += it } }, note, { looks = it }, checkStorage = checkStorage) { alive(); progress(it) }
                                         }
                                     }
                                 }

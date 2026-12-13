@@ -77,6 +77,7 @@ fun EditorState.stepBack(): Boolean {
         selectedId == null -> if (inGroup) exitGroup() else return false
         easingOpen -> easingOpen = false
         panel == EditorPanel.Effects && effectIndex >= 0 -> effectIndex = -1
+        panel == EditorPanel.SpriteController -> panel = EditorPanel.Effects
         panel != EditorPanel.Tools -> {
             if (panel == EditorPanel.Crop && cropPage == 1) discardUntouchedAddedCrop()
             panel = EditorPanel.Tools

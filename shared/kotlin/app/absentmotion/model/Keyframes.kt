@@ -212,6 +212,18 @@ fun XmlNode.withValueAt(t: Float, value: String, snap: ClosedFloatingPointRange<
     }
     if (!isKeyframed) return with("value", value)
     val keys = keyframes
+    if (keys.any { it.gen == "sprite" }) {
+        val was = valueAt(t)?.split(",")?.map { it.trim().toFloatOrNull() }
+        val now = value.split(",").map { it.trim().toFloatOrNull() }
+        if (was != null && was.size == now.size && was.none { it == null } && now.none { it == null }) {
+            val shift = now.indices.map { now[it]!! - was[it]!! }
+            return withKeyframes(keys.map { key ->
+                val v = key.v.split(",").map { it.trim().toFloatOrNull() }
+                if (key.gen != "sprite" || v.size != shift.size || v.any { it == null }) key
+                else key.copy(v = formatFloats(FloatArray(v.size) { v[it]!! + shift[it] }))
+            })
+        }
+    }
     val here = keys.indexOfFirst { it.t in snap }
     return withKeyframes(if (here >= 0) keys.toMutableList().also { it[here] = it[here].copy(v = value) } else keys + Keyframe(t, value))
 }

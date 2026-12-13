@@ -388,7 +388,8 @@ internal fun LowerPanels(state: EditorState, addLibrary: AddLibrary, top: Boolea
     ) {
         val rail = LocalRail.current
         val lower = Modifier.align(if (top) Alignment.TopCenter else Alignment.BottomCenter).fillMaxWidth().pointerInput(Unit) {}.tutorialGuard(any = true)
-        val tall = top && (rail || !state.easingOpen) && (state.panel == EditorPanel.Blending || state.panel == EditorPanel.Effects || state.panel == EditorPanel.MoveTransform || (rail && state.panel == EditorPanel.BorderShadow))
+        val tall = (top && (rail || !state.easingOpen) && (state.panel == EditorPanel.Blending || state.panel == EditorPanel.Effects || state.panel == EditorPanel.MoveTransform || (rail && state.panel == EditorPanel.BorderShadow))) ||
+            (state.panel == EditorPanel.SpriteController && !state.easingOpen)
         val nativeScale = rail && (state.panel == EditorPanel.Effects || state.panel == EditorPanel.BorderShadow || state.panel == EditorPanel.Blending)
         when {
             state.sourcePick != null -> SourcePickBar(state, lower)

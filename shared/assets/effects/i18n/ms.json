@@ -1350,6 +1350,31 @@
     }
    }
   },
+  "collider2d": {
+   "aliases": [
+    "Collider",
+    "Dinding",
+    "Hitbox"
+   ],
+   "description": "Dinding tidak kelihatan untuk watak 2D Sprite Controller. Tambahkan pada mana-mana lapisan, lapisan nol sesuai digunakan, dan pilih segi empat sama, segi tiga atau bulatan dengan lebar dan tinggi tersendiri; ia juga bergerak, berputar dan berskala bersama lapisan. Semasa anda mengawal watak dengan joystick, ia tidak boleh masuk ke dalam collider dan meluncur di sepanjang tepinya. Garis besar hanya kelihatan semasa lapisan dipilih atau controller dibuka, dan collider tidak pernah mengubah rupa atau eksport lapisan.",
+   "name": "Collider 2D",
+   "params": {
+    "height": {
+     "label": "Tinggi"
+    },
+    "shape": {
+     "label": "Bentuk",
+     "options": [
+      "Segi Empat Sama",
+      "Segi tiga",
+      "Bulatan"
+     ]
+    },
+    "width": {
+     "label": "Lebar"
+    }
+   }
+  },
   "coloradjust": {
    "description": "Melaraskan kecerahan, kontras, ketepuan dan kerancakan dalam satu langkah; kerancakan paling menguatkan warna yang lebih pudar.",
    "name": "Pelarasan Warna",
@@ -8374,6 +8399,56 @@
     },
     "threshold": {
      "label": "Ambang"
+    }
+   }
+  },
+  "spritecontroller": {
+   "aliases": [
+    "Sprite Controller",
+    "Joystick",
+    "Watak Permainan"
+   ],
+   "description": "Menukarkan lapisan gambar menjadi watak permainan 2D. Ketik Buka Controller untuk memberinya sprite ketika diam dan ketika berjalan ke atas, bawah, kiri dan kanan, kemudian tekan Rakam dan kawal dengan joystick (kekunci anak panah atau WASD pada komputer, Shift untuk berlari). Watak berjalan pada kelajuannya sendiri dalam piksel sesaat dan laluannya disimpan sebagai kerangka kunci kedudukan, jadi ia dimainkan dan dieksport seperti gerakan lain. Sprite yang betul dimainkan sendiri semasa ia bergerak. Lari dan Pecut menambah kelajuan, dan dinding 2D Collider akan menghalangnya.",
+   "name": "2D Sprite Controller",
+   "params": {
+    "directions": {
+     "label": "Arah",
+     "options": [
+      "Atas, Bawah, Kiri, Kanan",
+      "Kiri dan Kanan",
+      "Kerangka Kunci Sahaja"
+     ]
+    },
+    "hitSize": {
+     "label": "Saiz Pelanggaran"
+    },
+    "moveFrom": {
+     "label": "Bergerak Dari"
+    },
+    "pixelArt": {
+     "label": "Piksel Tajam"
+    },
+    "run": {
+     "label": "Lari"
+    },
+    "runSpeed": {
+     "label": "Kelajuan Berlari"
+    },
+    "sprint": {
+     "label": "Pecut"
+    },
+    "sprintSpeed": {
+     "label": "Kelajuan Pecut"
+    },
+    "stopped": {
+     "label": "Apabila Berhenti",
+     "options": [
+      "Hadap Arah Terakhir",
+      "Diam"
+     ]
+    },
+    "walkSpeed": {
+     "label": "Kelajuan Berjalan"
     }
    }
   },

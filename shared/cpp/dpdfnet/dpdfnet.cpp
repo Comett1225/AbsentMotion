@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 
+#include "allocator.h"
 #include "datareader.h"
 #include "net.h"
 
@@ -57,11 +58,17 @@ private:
 
 }
 
-struct State {
+struct Model {
     std::vector<std::uint8_t> weights;
     ncnn::Net net;
-    kiss_fft_state* fft = nullptr;
+    std::vector<float> init = std::vector<float>(kNorms);
     std::vector<float> window = std::vector<float>(kFft);
+};
+
+struct State {
+    std::shared_ptr<const Model> model;
+    ncnn::UnlockedPoolAllocator blobs, work;
+    kiss_fft_state* fft = nullptr;
     std::vector<float> analysis = std::vector<float>(kHop), synthesis = std::vector<float>(kHop);
     std::vector<DpComplex> in = std::vector<DpComplex>(kFft), out = std::vector<DpComplex>(kFft);
     std::vector<float> state = std::vector<float>(kState);
@@ -72,10 +79,25 @@ struct State {
     ~State() { if (fft) rnn_fft_free(fft, 0); }
 };
 
-std::unique_ptr<Denoiser> Denoiser::Load(const char* param, std::size_t paramSize, std::vector<std::uint8_t> weights, int threads) {
+namespace {
+
+std::unique_ptr<State> Start(std::shared_ptr<const Model> model) {
     auto s = std::make_unique<State>();
-    s->weights = std::move(weights);
-    ncnn::Option& opt = s->net.opt;
+    s->blobs.set_size_compare_ratio(0.f);
+    s->work.set_size_compare_ratio(0.f);
+    std::copy(model->init.begin(), model->init.end(), s->state.begin());
+    s->model = std::move(model);
+    s->fft = rnn_fft_alloc(kFft, nullptr, nullptr, 0);
+    if (!s->fft) return nullptr;
+    return s;
+}
+
+}
+
+std::unique_ptr<Denoiser> Denoiser::Load(const char* param, std::size_t paramSize, std::vector<std::uint8_t> weights, int threads) {
+    auto m = std::make_shared<Model>();
+    m->weights = std::move(weights);
+    ncnn::Option& opt = m->net.opt;
     opt.num_threads = std::max(1, threads);
     opt.lightmode = true;
     opt.use_vulkan_compute = false;
@@ -84,22 +106,30 @@ std::unique_ptr<Denoiser> Denoiser::Load(const char* param, std::size_t paramSiz
     opt.use_fp16_arithmetic = false;
     opt.use_bf16_storage = false;
     const std::string text(param, paramSize);
-    if (s->net.load_param_mem(text.c_str()) != 0) return nullptr;
-    Weights reader(s->weights);
-    if (s->net.load_model(reader) != 0 || !reader.done()) return nullptr;
+    if (m->net.load_param_mem(text.c_str()) != 0) return nullptr;
+    Weights reader(m->weights);
+    if (m->net.load_model(reader) != 0 || !reader.done()) return nullptr;
     {
-        ncnn::Extractor ex = s->net.create_extractor();
+        ncnn::Extractor ex = m->net.create_extractor();
         ncnn::Mat init;
         if (ex.extract("init", init) != 0 || init.dims != 1 || init.w != kNorms) return nullptr;
-        std::copy(static_cast<const float*>(init.data), static_cast<const float*>(init.data) + kNorms, s->state.begin());
-        for (int i = 0; i < kNorms; ++i) if (!std::isfinite(s->state[i])) return nullptr;
+        std::copy(static_cast<const float*>(init.data), static_cast<const float*>(init.data) + kNorms, m->init.begin());
+        for (float v : m->init) if (!std::isfinite(v)) return nullptr;
     }
     for (int i = 0; i < kFft; ++i) {
         const double v = std::sin(0.5 * kPi * (i + 0.5) / kHop);
-        s->window[i] = float(std::sin(0.5 * kPi * v * v));
+        m->window[i] = float(std::sin(0.5 * kPi * v * v));
     }
-    s->fft = rnn_fft_alloc(kFft, nullptr, nullptr, 0);
-    if (!s->fft) return nullptr;
+    auto s = Start(std::move(m));
+    if (!s) return nullptr;
+    std::unique_ptr<Denoiser> d(new Denoiser());
+    d->state_ = std::move(s);
+    return d;
+}
+
+std::unique_ptr<Denoiser> Denoiser::Fork() const {
+    auto s = Start(state_->model);
+    if (!s) return nullptr;
     std::unique_ptr<Denoiser> d(new Denoiser());
     d->state_ = std::move(s);
     return d;
@@ -109,9 +139,10 @@ Denoiser::~Denoiser() = default;
 
 void Denoiser::Process(const float* input, float* output) {
     State& s = *state_;
+    const std::vector<float>& window = s.model->window;
     for (int i = 0; i < kHop; ++i) {
-        s.in[i] = {s.analysis[i] * s.window[i], 0.0f};
-        s.in[kHop + i] = {input[i] * s.window[kHop + i], 0.0f};
+        s.in[i] = {s.analysis[i] * window[i], 0.0f};
+        s.in[kHop + i] = {input[i] * window[kHop + i], 0.0f};
     }
     std::copy(input, input + kHop, s.analysis.begin());
     rnn_fft_c(s.fft, s.in.data(), s.out.data());
@@ -123,7 +154,9 @@ void Denoiser::Process(const float* input, float* output) {
     std::copy(s.state.begin(), s.state.end(), static_cast<float*>(state.data));
     ncnn::Mat mask, coefs, next;
     {
-        ncnn::Extractor ex = s.net.create_extractor();
+        ncnn::Extractor ex = s.model->net.create_extractor();
+        ex.set_blob_allocator(&s.blobs);
+        ex.set_workspace_allocator(&s.work);
         ex.input("in0", spec);
         ex.input("in1", state);
         if (ex.extract("out0", mask) != 0 || ex.extract("out1", coefs) != 0 || ex.extract("out2", next) != 0 ||
@@ -169,8 +202,8 @@ void Denoiser::Process(const float* input, float* output) {
     }
     rnn_ifft_c(s.fft, s.in.data(), s.out.data());
     for (int i = 0; i < kHop; ++i) {
-        output[i] = s.out[i].r * s.window[i] + s.synthesis[i];
-        s.synthesis[i] = s.out[kHop + i].r * s.window[kHop + i];
+        output[i] = s.out[i].r * window[i] + s.synthesis[i];
+        s.synthesis[i] = s.out[kHop + i].r * window[kHop + i];
     }
 }
 

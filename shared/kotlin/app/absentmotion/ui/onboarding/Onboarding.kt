@@ -336,7 +336,7 @@ private fun Results(result: PhoneCheckResult?, running: Boolean, progress: () ->
             progress, Modifier.fillMaxWidth().padding(bottom = 8.dp).alpha(if (running) 1f else 0f), color = Am.Navy, trackColor = Am.HomeLine,
         )
         Label(stringResource(R.string.onboarding_check_formats))
-        for (format in result?.formats ?: Codec.entries.map { FormatSupport(it.label, 0, false) }) {
+        for (format in result?.formats ?: Codec.entries.filter { it != Codec.ProRes }.map { FormatSupport(it.label, 0, false) }) {
             Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(format.name, Modifier.weight(1f), color = Am.HomeInk, fontSize = 15.sp, fontWeight = FontWeight.Medium)
                 Text(

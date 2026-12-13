@@ -96,10 +96,13 @@ uint32_t CodecOf(const std::string& name) {
     if (name == "h264") return absent::fourcc("avc1");
     if (name == "hevc") return absent::fourcc("hvc1");
     if (name == "av1") return absent::fourcc("av01");
-    if (name == "vp9") return absent::fourcc("vp09");
+    if (name == "vp9" || name == "vp9a") return absent::fourcc("vp09");
     if (name == "apv") return absent::fourcc("apv1");
+    if (name == "prores") return absent::fourcc("ap4h");
     return 0;
 }
+
+bool Clear(const std::string& name) { return name == "vp9a" || name == "prores"; }
 
 absent::EncodeSpec SpecOf(const std::string& codec, int width, int height, int fps, int bitrate, int gop) {
     absent::EncodeSpec spec;
@@ -133,6 +136,7 @@ std::unique_ptr<absent::VideoEncoder> OpenNamed(const absent::EncodeSpec& spec) 
 struct Export {
     std::string path;
     std::unique_ptr<absent::VideoEncoder> encoder;
+    std::unique_ptr<absent::AlphaEncoder> clear;
     std::unique_ptr<absent::Writer> writer;
     std::unique_ptr<absent::AacEncoder> aac;
     std::unique_ptr<absent::OpusEncoder> opus;
@@ -159,6 +163,13 @@ struct Export {
 
     bool drain() {
         absent::Packet packet;
+        if (clear) {
+            while (clear->take(packet))
+                if (!writer->writeAlpha(videoTrack, packet.data.data(), packet.data.size(), packet.alpha, packet.pts, packet.dts, packet.duration ? packet.duration : 1, packet.sync))
+                    return fail("writing the video failed");
+            configured = true;
+            return true;
+        }
         while (encoder->take(packet)) {
             if (!configured) {
                 writer->configure(videoTrack, encoder->configType(), encoder->config());
@@ -201,14 +212,14 @@ struct Export {
 
     bool frame(const uint8_t* pixels) {
         if (stopping.load(std::memory_order_acquire)) return false;
-        if (!encoder->encodeBGRA(pixels, frames * tick, tick, true)) return fail("the video encoder refused a frame");
+        if (!(clear ? clear->encodeRGBA(pixels, true, frames * tick, tick) : encoder->encodeBGRA(pixels, frames * tick, tick, true))) return fail("the video encoder refused a frame");
         ++frames;
         if (!feed(std::min(soundFrames, frames * rate / fps), false)) return false;
         return drain();
     }
 
     bool finish() {
-        if (!encoder->finish()) return fail("the video encoder failed");
+        if (!(clear ? clear->finish() : encoder->finish())) return fail("the video encoder failed");
         if (!drain()) return false;
         if (frames > 0 && !configured) return fail("the video encoder gave no pictures");
         if (!feed(soundFrames, true)) return false;
@@ -400,7 +411,9 @@ JNIEXPORT jstring JNICALL JNI(encoders)(JNIEnv* e, jobject) {
 JNIEXPORT jboolean JNICALL JNI(encoderWorks)(JNIEnv* e, jobject, jstring codec, jint width, jint height, jint fps, jint bitrate, jboolean software) {
     absent::EncodeSpec spec = SpecOf(DesktopString(e, codec), width, height, fps, bitrate, fps);
     spec.software = software == JNI_TRUE;
+    const bool clear = Clear(DesktopString(e, codec));
     return spec.codec && Guarded(false, [&] {
+        if (clear) return absent::AlphaEncoder::open(spec) != nullptr;
         if (!OpenNamed(spec)) return false;
         return absent::encoderWorks(spec);
     }) ? JNI_TRUE : JNI_FALSE;
@@ -437,9 +450,10 @@ static jlong exportOpened(JNIEnv* e, jstring path, jstring codec, jint width, ji
             x.tick = 2;
         }
         if (!spec.codec) return 0;
-        x.encoder = OpenNamed(spec);
+        if (Clear(name)) x.clear = absent::AlphaEncoder::open(spec);
+        else x.encoder = OpenNamed(spec);
         x.writer = absent::Writer::open(file);
-        if (!x.encoder || !x.writer) return 0;
+        if ((!x.encoder && !x.clear) || !x.writer) return 0;
         absent::TrackSpec picture;
         picture.kind = absent::Kind::Video;
         picture.codec = spec.codec;
@@ -447,6 +461,7 @@ static jlong exportOpened(JNIEnv* e, jstring path, jstring codec, jint width, ji
         picture.width = width;
         picture.height = height;
         picture.color.known = true;
+        picture.alpha = x.clear != nullptr;
         x.videoTrack = x.writer->add(picture);
         if (sound && !samples.empty()) {
             x.rate = rate;

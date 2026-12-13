@@ -150,6 +150,7 @@ internal object DeskEncoders {
         Codec.Av1 -> listOf("av1_nvenc", "av1_qsv", "av1_amf", "av1_vaapi", "libsvtav1", "libaom-av1")
         Codec.Vp9 -> listOf("vp9_qsv", "libvpx-vp9")
         Codec.Apv -> listOf("liboapv")
+        Codec.ProRes -> listOf("prores_ffamp")
     }.filter { it in available }
 
     fun audio(codec: AudioCodec, kbps: Int = 0): List<String> = when (codec) {
@@ -263,7 +264,7 @@ internal suspend fun exportVideo(
     val (width, height) = exportSize(scene, s.shortSide, even = true)
     val frames = frameCount(scene, s.fps)
     EncoderTrouble.last = null
-    val names = DeskEncoders.video(s.codec).filter { !EncoderTrouble.isBad(it, s.codec, width, height) && !(ExportDebug.refuseHardware && DeskEncoders.hardware(it)) }.toMutableList()
+    val names = DeskEncoders.video(s.codec).filter { !EncoderTrouble.isBad(it, s.codec, width, height) && !((ExportDebug.refuseHardware || s.clear) && DeskEncoders.hardware(it)) }.toMutableList()
     val result = exportTemp(s.container.ext, exportDestinationDir(out))
     checkStorage()
     val log = exportTemp("log")
@@ -364,7 +365,7 @@ internal suspend fun exportVideo(
                                 val drawing = System.nanoTime()
                                 val at = frameTimeMs(scene, s.fps, k)
                                 val got = if (readBack) frameInto(at, width, height, pixels) else if (stillInto(at, width, height, pixels)) 1 else -1
-                                if (got == 1 && readBack && sample == null) (if (k == 1) drawnFirst else if (k == frames / 2 + 1) drawnLooks?.middle else null)?.let { drawn ->
+                                if (got == 1 && readBack && sample == null && !s.clear) (if (k == 1) drawnFirst else if (k == frames / 2 + 1) drawnLooks?.middle else null)?.let { drawn ->
                                     val read = rgbaLook(pixels, width, height, premultiplied = true)
                                     if (lostPicture(drawn, read)) {
                                         misread = true
@@ -378,7 +379,7 @@ internal suspend fun exportVideo(
                                 }
                                 val frameNs = System.nanoTime() - drawing
                                 val (lookWidth, lookHeight) = lookSize(width, height)
-                                if (sample == null && (k == 0 || k == frames / 2)) still(frameTimeMs(scene, s.fps, k), lookWidth, lookHeight)?.let { rgba ->
+                                if (sample == null && !s.clear && (k == 0 || k == frames / 2)) still(frameTimeMs(scene, s.fps, k), lookWidth, lookHeight)?.let { rgba ->
                                     val seen = rgbaLook(rgba, lookWidth, lookHeight)
                                     if (k == 0) drawnFirst = seen
                                     if (k == frames / 2) drawnFirst?.let { drawnLooks = FrameLooks(k * 1_000_000L / s.fps, it, seen) }

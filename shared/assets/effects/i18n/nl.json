@@ -1350,6 +1350,31 @@
     }
    }
   },
+  "collider2d": {
+   "aliases": [
+    "Collider",
+    "Muur",
+    "Hitbox"
+   ],
+   "description": "Een onzichtbare muur voor een 2D Sprite Controller-personage. Voeg hem toe aan elke laag, een nullaag werkt goed, en kies een vierkant, driehoek of cirkel met eigen breedte en hoogte; hij beweegt, draait en schaalt ook mee met de laag. Terwijl je een personage met de joystick bestuurt, kan het niet in de collider lopen en glijdt het langs de rand. De omtrek is alleen zichtbaar als de laag is geselecteerd of de controller open is, en de collider verandert nooit hoe de laag eruitziet of exporteert.",
+   "name": "2D Collider",
+   "params": {
+    "height": {
+     "label": "Hoogte"
+    },
+    "shape": {
+     "label": "Vorm",
+     "options": [
+      "Vierkant",
+      "Driehoek",
+      "Cirkel"
+     ]
+    },
+    "width": {
+     "label": "Breedte"
+    }
+   }
+  },
   "coloradjust": {
    "description": "Past helderheid, contrast, verzadiging en levendigheid in één keer aan; levendigheid versterkt vooral de doffere kleuren.",
    "name": "Kleur aanpassen",
@@ -8374,6 +8399,56 @@
     },
     "threshold": {
      "label": "Drempel"
+    }
+   }
+  },
+  "spritecontroller": {
+   "aliases": [
+    "Sprite Controller",
+    "Joystick",
+    "Gamepersonage"
+   ],
+   "description": "Verandert een afbeeldingslaag in een 2D-gamepersonage. Tik op Controller openen om sprites toe te voegen voor stilstaan en lopen naar boven, onder, links en rechts, druk dan op Opnemen en bestuur het met de joystick (pijltjestoetsen of WASD op een computer, Shift om te rennen). Het personage loopt met een eigen snelheid in pixels per seconde en het pad wordt bewaard als positiekeyframes, dus het speelt af en exporteert zoals elke andere beweging. De juiste sprite speelt vanzelf af tijdens het bewegen. Rennen en Sprinten voegen hogere snelheden toe en 2D Collider-muren houden het tegen.",
+   "name": "2D Sprite Controller",
+   "params": {
+    "directions": {
+     "label": "Richtingen",
+     "options": [
+      "Omhoog, omlaag, links, rechts",
+      "Links en rechts",
+      "Alleen keyframes"
+     ]
+    },
+    "hitSize": {
+     "label": "Hitgrootte"
+    },
+    "moveFrom": {
+     "label": "Beweging vanuit"
+    },
+    "pixelArt": {
+     "label": "Scherpe pixels"
+    },
+    "run": {
+     "label": "Rennen"
+    },
+    "runSpeed": {
+     "label": "Rensnelheid"
+    },
+    "sprint": {
+     "label": "Sprinten"
+    },
+    "sprintSpeed": {
+     "label": "Sprintsnelheid"
+    },
+    "stopped": {
+     "label": "Bij stilstand",
+     "options": [
+      "Laatste richting houden",
+      "Idle"
+     ]
+    },
+    "walkSpeed": {
+     "label": "Loopsnelheid"
     }
    }
   },

@@ -15,6 +15,7 @@ struct State;
 class Denoiser {
 public:
     static std::unique_ptr<Denoiser> Load(const char* param, std::size_t paramSize, std::vector<std::uint8_t> weights, int threads);
+    std::unique_ptr<Denoiser> Fork() const;
     ~Denoiser();
     void Process(const float* input, float* output);
 

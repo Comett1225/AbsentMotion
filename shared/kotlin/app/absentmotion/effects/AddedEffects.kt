@@ -251,9 +251,10 @@ internal class AddedEffectStore(private val filesDir: File, private val preferen
 
     val shownEffects: Set<String> get() = preferences?.getStringSet("shown_added_effects", emptySet()).orEmpty().toSet()
     val shownCreators: Set<String> get() = preferences?.getStringSet("shown_added_creators", emptySet()).orEmpty().toSet()
+    val mergedPacks: Set<String> get() = preferences?.getStringSet("merged_added_packs", emptySet()).orEmpty().toSet()
 
-    fun savePlacement(effects: Set<String>, creators: Set<String>) {
-        preferences?.edit()?.putStringSet("shown_added_effects", effects)?.putStringSet("shown_added_creators", creators)?.apply()
+    fun savePlacement(effects: Set<String>, creators: Set<String>, packs: Set<String>) {
+        preferences?.edit()?.putStringSet("shown_added_effects", effects)?.putStringSet("shown_added_creators", creators)?.putStringSet("merged_added_packs", packs)?.apply()
     }
 
     private val directory = File(filesDir, "effects-added")

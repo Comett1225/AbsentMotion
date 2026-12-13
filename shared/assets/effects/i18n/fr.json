@@ -1350,6 +1350,31 @@
     }
    }
   },
+  "collider2d": {
+   "aliases": [
+    "Collision",
+    "Mur",
+    "Zone de contact"
+   ],
+   "description": "Un mur invisible pour un personnage du contrôleur de sprite 2D. Ajoutez-le à n'importe quel calque, un calque nul convient bien, et choisissez un carré, un triangle ou un cercle avec sa propre largeur et hauteur ; il se déplace, pivote et change d'échelle avec le calque. Quand vous dirigez un personnage avec le joystick, il ne peut pas entrer dans la collision et glisse le long de son bord. Le contour n'apparaît que lorsque le calque est sélectionné ou que le contrôleur est ouvert, et la collision ne change jamais l'aspect ni l'export du calque.",
+   "name": "Collision 2D",
+   "params": {
+    "height": {
+     "label": "Hauteur"
+    },
+    "shape": {
+     "label": "Forme",
+     "options": [
+      "Carré",
+      "Triangle",
+      "Cercle"
+     ]
+    },
+    "width": {
+     "label": "Largeur"
+    }
+   }
+  },
   "coloradjust": {
    "description": "Règle la luminosité, le contraste, la saturation et la vibrance en une seule étape ; la vibrance renforce surtout les couleurs les plus ternes.",
    "name": "Réglage des couleurs",
@@ -8374,6 +8399,56 @@
     },
     "threshold": {
      "label": "Seuil"
+    }
+   }
+  },
+  "spritecontroller": {
+   "aliases": [
+    "Contrôleur de sprite",
+    "Joystick",
+    "Personnage de jeu"
+   ],
+   "description": "Transforme un calque image en personnage de jeu 2D. Touchez Ouvrir le contrôleur pour lui donner des sprites à l'arrêt et en marche vers le haut, le bas, la gauche et la droite, puis appuyez sur Enregistrer et dirigez-le avec le joystick (flèches ou WASD sur ordinateur, Maj pour courir). Le personnage marche à sa propre vitesse en pixels par seconde et le trajet est conservé sous forme d'images clés de position, il se lit et s'exporte donc comme n'importe quel autre mouvement. Le bon sprite s'anime tout seul pendant le déplacement. Course et Sprint ajoutent des vitesses plus rapides, et les murs Collision 2D l'arrêtent.",
+   "name": "Contrôleur de sprite 2D",
+   "params": {
+    "directions": {
+     "label": "Directions",
+     "options": [
+      "Haut, bas, gauche, droite",
+      "Gauche et droite",
+      "Images clés uniquement"
+     ]
+    },
+    "hitSize": {
+     "label": "Taille de contact"
+    },
+    "moveFrom": {
+     "label": "Déplacement depuis"
+    },
+    "pixelArt": {
+     "label": "Pixels nets"
+    },
+    "run": {
+     "label": "Course"
+    },
+    "runSpeed": {
+     "label": "Vitesse de course"
+    },
+    "sprint": {
+     "label": "Sprint"
+    },
+    "sprintSpeed": {
+     "label": "Vitesse de sprint"
+    },
+    "stopped": {
+     "label": "À l'arrêt",
+     "options": [
+      "Garder la dernière direction",
+      "Repos"
+     ]
+    },
+    "walkSpeed": {
+     "label": "Vitesse de marche"
     }
    }
   },

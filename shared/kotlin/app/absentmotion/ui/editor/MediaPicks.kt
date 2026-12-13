@@ -60,7 +60,7 @@ internal object MediaPicks {
 
     private class SharedPicks(val project: String, val media: List<Pair<Uri, String>>)
 
-    private class Drop(val project: String, val incoming: Incoming, val frame: Int?, val layer: Boolean, val at: Long = System.currentTimeMillis())
+    private class Drop(val project: String, val incoming: Incoming, val frame: Int?, val layer: Boolean, val slot: Int?, val at: Long = System.currentTimeMillis())
 
     private val pastes = globalState { mutableStateListOf<Pair<String, Long>>() }
     private val drops = globalState { mutableStateListOf<Drop>() }
@@ -69,7 +69,9 @@ internal object MediaPicks {
 
     fun paste(project: String) { pastes += project to System.currentTimeMillis() }
 
-    fun drop(project: String, incoming: Incoming, frame: Int?, layer: Boolean) { drops += Drop(project, incoming, frame, layer) }
+    fun drop(project: String, incoming: Incoming, frame: Int?, layer: Boolean, slot: Int? = null) { drops += Drop(project, incoming, frame, layer, slot) }
+
+    var slot: Int? = null
 
     fun addPictures(uris: List<Uri>) { pictures += uris.map { it to System.currentTimeMillis() } }
 
@@ -83,7 +85,9 @@ internal object MediaPicks {
         val now = System.currentTimeMillis()
         val pictures = take(pictures, now)
         val sounds = take(sounds, now)
+        val slot = slot.also { slot = null }
         if (target == null || target == state.projectId) {
+            if (pictures.size + sounds.size > 0) state.landNext(slot, pictures.size + sounds.size)
             if (pictures.isNotEmpty()) state.addPictures(context, pictures)
             if (sounds.isNotEmpty()) state.addSounds(context, sounds)
         }
@@ -99,7 +103,10 @@ internal object MediaPicks {
         repeat(pasted) { state.pasteClipboard(context) }
         while (drops.isNotEmpty()) {
             val drop = drops.removeAt(0)
-            if (drop.project == state.projectId && now - drop.at <= FRESH_MS) state.receive(context, drop.incoming, drop.frame, drop.layer)
+            if (drop.project == state.projectId && now - drop.at <= FRESH_MS) {
+                if (drop.layer) state.landNext(drop.slot, drop.incoming.files.size + drop.incoming.links.size + (if (drop.incoming.picture != null) 1 else 0))
+                state.receive(context, drop.incoming, drop.frame, drop.layer)
+            }
         }
     }
 

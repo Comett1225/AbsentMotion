@@ -87,6 +87,8 @@ import app.absentmotion.editor.switchLayer
 import app.absentmotion.editor.viewedCamera
 import app.absentmotion.editor.MultiSelect
 import app.absentmotion.editor.place
+import app.absentmotion.editor.colliderOutline
+import app.absentmotion.model.effects
 import app.absentmotion.editor.withWorldLocation
 import app.absentmotion.editor.movedTogether
 import app.absentmotion.editor.setCrop
@@ -621,6 +623,7 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
         CropOverlay(state, quad.takeUnless { state.playing }, scale, Offset(dx, dy))
         CropAutoView(state, quad.takeUnless { state.playing }, size, with(LocalDensity.current) { reserveEnd.toPx() }, touching)
         state.layerPoints?.let { points -> (world ?: FlatPlane.takeIf { points.scene })?.takeUnless { state.playing }?.let { LayerPointsOverlay(points, it, scale, Offset(dx, dy)) } }
+        if (state.drawing == null && !editingText) ColliderOverlay(state, scale, Offset(dx, dy))
         if (editingText) Canvas(Modifier.fillMaxSize()) {
             val q = frame ?: return@Canvas
             val points = List(4) { Offset(q[2 * it] * scale + dx, q[2 * it + 1] * scale + dy) }
@@ -852,6 +855,34 @@ private fun inside(quad: List<Offset>, at: Offset): Boolean {
         if (s != 0) { if (sign != 0 && s != sign) return false; sign = s }
     }
     return true
+}
+
+@Composable
+private fun ColliderOverlay(state: EditorState, scale: Float, offset: Offset) {
+    val scene = state.scene
+    val ms = state.sampleMs
+    val page = state.panel == EditorPanel.SpriteController
+    val chosen = state.selectedId
+    val outlines = remember(scene, ms, page, chosen) {
+        scene.layers.filter { (page || it.id == chosen) && it.activeAt(ms) }.flatMap { layer ->
+            layer.effects.filter { it["id"] == app.absentmotion.model.COLLIDER_EFFECT && it["hidden"] != "true" }.map { scene.colliderOutline(layer, it, ms) }
+        }
+    }
+    if (outlines.isEmpty()) return
+    val line = Am.Gold
+    Canvas(Modifier.fillMaxSize()) {
+        for (outline in outlines) {
+            val path = androidx.compose.ui.graphics.Path()
+            for (i in 0 until outline.size / 2) {
+                val x = outline[2 * i] * scale + offset.x
+                val y = outline[2 * i + 1] * scale + offset.y
+                if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+            }
+            path.close()
+            drawPath(path, Color.Black.copy(alpha = 0.45f), style = Stroke(3.dp.toPx()))
+            drawPath(path, line, style = Stroke(1.5.dp.toPx()))
+        }
+    }
 }
 
 @Composable

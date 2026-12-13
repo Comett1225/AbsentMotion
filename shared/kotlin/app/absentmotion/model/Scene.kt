@@ -157,6 +157,15 @@ value class Scene(val node: XmlNode) {
         return block.fold(moved) { scene, layer -> if (layer.node["pathLayer"] == null) scene else scene.update(layer.id) { it.copy(node = it.node.with("pathLayer", null)) } }
     }
 
+    fun landed(ids: List<Long>, slot: Int): Scene {
+        val list = layers
+        val block = list.filter { it.id in ids }
+        if (block.isEmpty()) return this
+        val rest = list.filterNot { it.id in ids }
+        val at = slot.coerceIn(0, rest.size)
+        return withLayers(rest.subList(0, at) + block + rest.subList(at, rest.size))
+    }
+
     fun move(id: Long, index: Int): Scene {
         val moving = layer(id) ?: return this
         val others = layers.filterNot { it.id == id }.toMutableList()

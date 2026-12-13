@@ -449,7 +449,7 @@ object FfampEngine : MediaEngine {
 
     private val listed: Set<String> by lazy { FfampNative.encoders().lines().filter { it.isNotBlank() }.toSet() }
 
-    private fun codec(s: ExportSettings) = when (s.codec) { Codec.H264 -> "h264"; Codec.Hevc -> "hevc"; Codec.Av1 -> "av1"; Codec.Vp9 -> "vp9"; Codec.Apv -> "apv" }
+    private fun codec(s: ExportSettings) = when (s.codec) { Codec.H264 -> "h264"; Codec.Hevc -> "hevc"; Codec.Av1 -> "av1"; Codec.Vp9 -> if (s.clear) "vp9a" else "vp9"; Codec.Apv -> "apv"; Codec.ProRes -> "prores" }
 
     fun opticalFlow(): Boolean = runCatching { FfampNative.opticalFlow() }.getOrDefault(false)
 

@@ -177,7 +177,10 @@ object VideoProxies {
     fun has(context: Context, uri: String): Boolean =
         synchronized(stateLock) { clearing == 0 && uri !in removing } && ProxyRules.key(uri, mediaVersion(context, uri), shortSide(context))?.let { File(dir(context), "$it.mp4").isFile } == true
 
-    fun makeable(context: Context, uri: String): Boolean = PlatformFeatures.proxies && (!PlatformFeatures.desktop || runCatching { sourceInfo(context, uri).let { !it.hdr && !it.alpha } }.getOrDefault(true))
+    fun makeable(context: Context, uri: String): Boolean = PlatformFeatures.proxies && !alphaVideo(context, uri) && (!PlatformFeatures.desktop || runCatching { !sourceInfo(context, uri).hdr }.getOrDefault(true))
+
+    private fun alphaVideo(context: Context, uri: String): Boolean =
+        runCatching { sourceInfo(context, uri).alpha }.getOrDefault(false) || !PlatformFeatures.desktop && runCatching { ffampAlpha(context, Uri.parse(openableUri(uri))) }.getOrDefault(false)
 
     fun among(context: Context, uris: Collection<String>): Set<String> = uris.filterTo(HashSet()) { has(context, it) }
 
@@ -352,7 +355,7 @@ object VideoProxies {
         val failed = File(folder, "$base.failed")
         val off = File(folder, "$base.off")
         if (cancelled()) return
-        if (PlatformFeatures.desktop && runCatching { sourceInfo(context, uri).alpha }.getOrDefault(false)) {
+        if (alphaVideo(context, uri)) {
             (listOf(done) + ProxyRules.SHORT_SIDES.mapNotNull { ProxyRules.key(uri, version, it) }.map { File(folder, "$it.mp4") }).forEach { it.delete() }
             synchronized(stateLock) { settled += uri }
             return

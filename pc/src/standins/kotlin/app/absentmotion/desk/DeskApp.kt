@@ -824,11 +824,12 @@ private class DeskDrop(private val app: DeskAppState, private val run: (suspend 
         val at = event.at
         val toLibrary = zone.library.contains(at)
         val frame = if (toLibrary) null else zone.frameAt(at)
+        val slot = if (frame == null) null else zone.slotAt(at)
         val dropped = event.droppedFiles()
         if (dropped.isEmpty()) {
             val editor = app.editor ?: return false
             val incoming = DeskTransfer.read(event.fileTransfer(), mediaInbox(app.context))?.takeIf { !it.empty } ?: return false
-            MediaPicks.drop(editor.projectId, incoming, frame, !toLibrary)
+            MediaPicks.drop(editor.projectId, incoming, frame, !toLibrary, slot)
             return true
         }
         val files = app.takePalettes(dropped)
@@ -846,6 +847,7 @@ private class DeskDrop(private val app: DeskAppState, private val run: (suspend 
                 if (media.isNotEmpty() && !toLibrary) {
                     frame?.let { f -> app.editor?.frame = f }
                     app.queueMedia(media.map(Uri::fromFile))
+                    MediaPicks.slot = slot
                 }
             }
         }

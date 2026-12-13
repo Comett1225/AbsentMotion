@@ -32,6 +32,7 @@ object DeskDrop {
         if ((event.isCtrlPressed || event.isMetaPressed) && !event.isAltPressed && (key == Key.One || key == Key.Two)) key == Key.One else null
     }
     var frameAt: (Offset) -> Int? = { null }
+    var slotAt: (Offset) -> Int? = { null }
 
     fun DrawScope.dropOutline() {
         drawRect(Am.Accent.copy(alpha = 0.1f))

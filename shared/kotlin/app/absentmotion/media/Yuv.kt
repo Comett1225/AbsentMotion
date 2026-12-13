@@ -7,6 +7,7 @@ internal class Yuv(
     val y: ByteBuffer, val yRow: Int, val yPixel: Int,
     val u: ByteBuffer, val v: ByteBuffer, val uvRow: Int, val uvPixel: Int,
     val left: Int, val top: Int, val width: Int, val height: Int,
+    val alpha: ByteBuffer? = null,
 )
 
 internal class LumaFrame(

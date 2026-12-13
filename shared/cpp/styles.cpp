@@ -845,7 +845,7 @@ Drawn DrawLayerBody(SkCanvas* canvas, const Layer& l, double timeMs, float t, co
             canvas->clipPath(TextGlyphPath(l), true);
         }
         if (l.fillType == "media") {
-            DrawMedia(canvas, l, path, alpha, pictures, t);
+            DrawMedia(canvas, l, path, alpha, pictures, t, timeMs);
         } else {
             SkPaint paint;
             paint.setAntiAlias(true);
@@ -1655,7 +1655,7 @@ static bool StillGroup(const std::vector<Layer>& siblings, const Layer& l, doubl
 }
 
 bool Steady(const std::vector<Layer>& siblings, const Layer& l, double from, double to) {
-    if ((l.kind != "shape" && l.kind != "text") || l.keyedPoints || TextAnimated(l)) return false;
+    if ((l.kind != "shape" && l.kind != "text") || l.keyedPoints || TextAnimated(l) || l.sprite) return false;
     if (!SteadyPlacement(siblings, l, from, to, 0)) return false;
     const float a = l.localTime(from), b = l.localTime(to);
     const auto still = [&](const Anim& x) { return x.steady(a, b); };
@@ -1935,10 +1935,19 @@ static SkVector LeadOffset(const Layer& l, double ms) {
     return {step(0), step(1)};
 }
 
+static bool HasMediaPicture(const std::vector<Layer>& siblings, const Layer& l, double timeMs, const MediaPictures& pictures) {
+    if (l.fillType != "media") return true;
+    if (l.sprite) {
+        const ResolvedSprite s = ResolveSprite(&siblings, l, timeMs);
+        if (s.active && pictures(s.uri, l.id)) return true;
+    }
+    return pictures(l.mediaUri, l.id) != nullptr;
+}
+
 void DrawOne(SkCanvas* canvas, const std::vector<Layer>& siblings, const Layer& l, double timeMs,
              const MediaPictures& pictures, const Override& ov) {
     if ((!l.activeAt(timeMs) && !(ov.shuttered && ShutterAnyTime())) || l.kind == "nullobj" || l.kind == "camera" || l.kind == "light") return;
-    if (l.fillType == "media" && !pictures(l.mediaUri, l.id)) return;
+    if (!HasMediaPicture(siblings, l, timeMs, pictures)) return;
     if (!ov.feedback) for (const LayerEffect& e : l.effects) {
         if (e.hidden || e.id != "absent.videofeedback") continue;
         const float t = l.localTime(timeMs);
@@ -2632,7 +2641,7 @@ void Collect(SkCanvas* canvas, const std::vector<Layer>& layers, const Layer& l,
     if (!l.activeAt(timeMs)) return;
     const float t = l.localTime(timeMs);
     const float opacity = std::clamp(l.opacity.get(0, t, 1) * MotionOpacity(l, timeMs), 0.0f, 1.0f);
-    if (!(opacity > 0) || (l.fillType == "media" && !pictures(l.mediaUri, l.id))) return;
+    if (!(opacity > 0) || !HasMediaPicture(layers, l, timeMs, pictures)) return;
     pass->target = &l;
     pass->depth = l.sight.depth;
     pass->perPixel = DepthPerPixel(l, timeMs);
@@ -2671,7 +2680,7 @@ void DrawList(SkCanvas* canvas, const std::vector<Layer>& listed, int width, int
         SetBlend(&stack, base.blending, PremulOpacity(base, timeMs));
         Echo echo;
         const bool seeded = SeesPrevious(layers, base) && !EchoOf(base, timeMs, &echo) && !base.effect("absent.videofeedback") &&
-                            (base.fillType != "media" || pictures(base.mediaUri, base.id));
+                            HasMediaPicture(layers, base, timeMs, pictures);
         canvas->saveLayer(SkCanvas::SaveLayerRec(nullptr, &stack, seeded ? SkCanvas::kInitWithPrevious_SaveLayerFlag : 0));
         Override plain;
         plain.blend = true;

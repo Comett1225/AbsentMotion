@@ -129,6 +129,9 @@ internal class AddedEffectImport(private val context: Context, private val getEn
     suspend fun showCreatorCategory(slug: String, show: Boolean) =
         engine.updateAddedEffectPlacement { it.placeAddedCreator(store, slug, show) }
 
+    suspend fun mergePacks(entries: Collection<String>, merge: Boolean) =
+        engine.updateAddedEffectPlacement { it.mergePacks(store, entries, merge) }
+
     suspend fun pick(uris: List<Uri>) {
         if (uris.isEmpty()) return
         present(withContext(Dispatchers.IO) { uris.mapNotNull { readAddedEffectUri(context, it, fromPicker = true) } })

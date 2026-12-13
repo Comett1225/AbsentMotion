@@ -1350,6 +1350,31 @@
     }
    }
   },
+  "collider2d": {
+   "aliases": [
+    "Collider",
+    "Muro",
+    "Hitbox"
+   ],
+   "description": "Un muro invisibile per un personaggio 2D Sprite Controller. Aggiungilo a qualsiasi livello, un livello nullo va bene, e scegli un quadrato, un triangolo o un cerchio con larghezza e altezza proprie; si sposta, ruota e scala anche insieme al livello. Mentre guidi un personaggio con il joystick, questo non può entrare nel collider e scivola lungo il bordo. Il contorno si vede solo quando il livello è selezionato o il controller è aperto, e il collider non cambia mai l'aspetto del livello né l'esportazione.",
+   "name": "Collider 2D",
+   "params": {
+    "height": {
+     "label": "Altezza"
+    },
+    "shape": {
+     "label": "Forma",
+     "options": [
+      "Quadrato",
+      "Triangolo",
+      "Cerchio"
+     ]
+    },
+    "width": {
+     "label": "Larghezza"
+    }
+   }
+  },
   "coloradjust": {
    "description": "Regola luminosità, contrasto, saturazione e vividezza in un solo passaggio; la vividezza rafforza soprattutto i colori più spenti.",
    "name": "Regolazione colore",
@@ -8374,6 +8399,56 @@
     },
     "threshold": {
      "label": "Soglia"
+    }
+   }
+  },
+  "spritecontroller": {
+   "aliases": [
+    "Sprite Controller",
+    "Joystick",
+    "Personaggio di gioco"
+   ],
+   "description": "Trasforma un livello immagine in un personaggio di gioco 2D. Tocca Apri controller per assegnargli gli sprite da fermo e per camminare in su, in giù, a sinistra e a destra, poi premi Registra e guidalo con il joystick (tasti freccia o WASD su computer, Shift per correre). Il personaggio cammina alla sua velocità in pixel al secondo e il percorso viene salvato come keyframe di posizione, quindi si riproduce ed esporta come qualsiasi altro movimento. Lo sprite giusto parte da solo mentre si muove. Corri e Scatto aggiungono velocità maggiori, e i muri 2D Collider lo fermano.",
+   "name": "2D Sprite Controller",
+   "params": {
+    "directions": {
+     "label": "Direzioni",
+     "options": [
+      "Su, giù, sinistra, destra",
+      "Sinistra e destra",
+      "Solo keyframe"
+     ]
+    },
+    "hitSize": {
+     "label": "Dimensione area d'impatto"
+    },
+    "moveFrom": {
+     "label": "Movimento da"
+    },
+    "pixelArt": {
+     "label": "Pixel nitidi"
+    },
+    "run": {
+     "label": "Corri"
+    },
+    "runSpeed": {
+     "label": "Velocità di corsa"
+    },
+    "sprint": {
+     "label": "Scatto"
+    },
+    "sprintSpeed": {
+     "label": "Velocità di scatto"
+    },
+    "stopped": {
+     "label": "Da fermo",
+     "options": [
+      "Resta nell'ultima direzione",
+      "Inattivo"
+     ]
+    },
+    "walkSpeed": {
+     "label": "Velocità di camminata"
     }
    }
   },

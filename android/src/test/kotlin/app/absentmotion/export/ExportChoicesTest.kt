@@ -179,7 +179,7 @@ class ExportChoicesTest {
     }
 
     @Test fun shortLabels() {
-        assertEquals(listOf("H.264", "H.265", "AV1", "VP9", "APV"), Codec.entries.map { it.shortName })
+        assertEquals(listOf("H.264", "H.265", "AV1", "VP9", "APV", "ProRes 4444"), Codec.entries.map { it.shortName })
         assertEquals("4K", sizeLabel(2160))
         assertEquals("44.1 kHz", khz(44100))
         assertEquals("48 kHz", khz(48000))

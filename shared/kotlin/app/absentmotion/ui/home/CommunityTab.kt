@@ -51,9 +51,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -81,7 +83,6 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.absentmotion.R
@@ -89,6 +90,8 @@ import app.absentmotion.effects.EffectCatalog
 import app.absentmotion.engine.EngineThread
 import app.absentmotion.export.formatBytes
 import app.absentmotion.library.CommunityClient
+import app.absentmotion.library.communityThemeText
+import app.absentmotion.ui.theme.ThemeError
 import app.absentmotion.library.CommunityDamagedException
 import app.absentmotion.library.COMMUNITY_COUNTS_TTL_MS
 import app.absentmotion.library.communityDownloadSource
@@ -245,12 +248,15 @@ internal fun CommunityBrowseControls(state: CommunityBrowseState, items: List<Co
     }
 }
 
+private val NewNeon = Brush.linearGradient(listOf(Color(0xFFFF7A1A), Color(0xFFFF2D95), Color(0xFFB84DFF)))
+
 private enum class CommunityCategory(val labelRes: Int, val kind: CommunityKind?) {
     New(R.string.community_filter_new, null),
     Projects(R.string.community_filter_projects, CommunityKind.Bundle),
     Presets(R.string.community_filter_presets, CommunityKind.Preset),
     Effects(R.string.community_filter_effects, CommunityKind.Effect),
-    Tools(R.string.community_filter_tools, CommunityKind.Tool)
+    Tools(R.string.community_filter_tools, CommunityKind.Tool),
+    Themes(R.string.community_filter_themes, CommunityKind.Theme)
 }
 
 private class ActiveDownload(
@@ -307,7 +313,7 @@ private fun CommunityFormLine(modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun CommunityTab(modifier: Modifier, engine: (() -> EngineThread)? = null, onImport: (File) -> Unit) {
+fun CommunityTab(modifier: Modifier, engine: (() -> EngineThread)? = null, onTheme: ((String) -> Unit)? = null, onImport: (File) -> Unit) {
     val browse = sessionBrowse
     val context = LocalContext.current
     val isDesktop = PlatformFeatures.desktop
@@ -388,7 +394,7 @@ fun CommunityTab(modifier: Modifier, engine: (() -> EngineThread)? = null, onImp
             currentPage = pager.currentPage,
             pageOffset = { pager.currentPage + pager.currentPageOffsetFraction },
             onSelect = { category -> scope.launch { pager.animateScrollToPage(category.ordinal) } },
-            modifier = Modifier.padding(horizontal = pad).widthIn(max = 420.dp).fillMaxWidth()
+            modifier = Modifier.padding(horizontal = pad).widthIn(max = if (isDesktop) 640.dp else 420.dp).fillMaxWidth()
         )
         Spacer(Modifier.height(4.dp))
     }
@@ -498,6 +504,19 @@ fun CommunityTab(modifier: Modifier, engine: (() -> EngineThread)? = null, onImp
                     }
                 }
             },
+            onTheme = onTheme?.let { apply ->
+                { file ->
+                    scope.launch {
+                        try {
+                            apply(withContext(Dispatchers.IO) { communityThemeText(file) })
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (e: Exception) {
+                            Toast.makeText(context, (e as? ThemeError)?.text?.resolve(context) ?: context.getString(R.string.settings_theme_read_failed), Toast.LENGTH_LONG).show()
+                        }
+                    }
+                }
+            },
             onPresetBundle = effectImport?.let { importer ->
                 { file ->
                     scope.launch {
@@ -525,6 +544,27 @@ internal fun ToolCommunityLogo(item: CommunityItem, modifier: Modifier, tint: an
         value = withContext(Dispatchers.IO) { runCatching { CommunityClient(context.cacheDir).thumbnail(item)?.decodeToString()?.let(app.absentmotion.tools.custom.ToolLogo::parse) }.getOrNull() }
     }
     Icon(logo ?: HomeIcons.ToolsTab, null, modifier, tint = tint)
+}
+
+@Composable
+private fun ThemeCommunityPreview(item: CommunityItem, modifier: Modifier) {
+    val context = LocalContext.current
+    val palette by produceState<app.absentmotion.ui.theme.Palette?>(null, item.sha256) {
+        value = withContext(Dispatchers.IO) { runCatching { CommunityClient(context.cacheDir).themePreview(item).paletteFor(app.absentmotion.ui.theme.Themes.device) }.getOrNull() }
+    }
+    val p = palette ?: return
+    androidx.compose.foundation.Canvas(modifier) {
+        val w = size.width
+        val h = size.height
+        drawRect(p.PreviewBg)
+        drawRect(p.TopBar, size = Size(w, h * .14f))
+        drawCircle(p.Accent, h * .1f, Offset(w * .5f, h * .33f))
+        drawRect(p.TimelineBg, Offset(0f, h * .52f), Size(w, h * .48f))
+        listOf(p.LayerBar to .78f, p.TextBar to .6f, p.AudioBar to .7f).forEachIndexed { i, (colour, length) ->
+            drawRoundRect(colour, Offset(w * .08f, h * (.59f + i * .12f)), Size(w * length, h * .08f), CornerRadius(h * .02f, h * .02f))
+        }
+        drawRect(p.Accent, Offset(w * .45f, h * .54f), Size(h * .012f, h * .44f))
+    }
 }
 
 @Composable
@@ -622,53 +662,39 @@ private fun CommunityCategoryBar(
     val idleColor = Am.HomeMid
     val count = categories.size
     val pos by remember { derivedStateOf { (pageOffset().coerceIn(0f, (count - 1).toFloat()) * 12f).roundToInt() / 12f } }
-    Row(
-        modifier
-            .background(Am.Card, barShape)
-            .border(1.dp, Am.HomeLine, barShape)
-            .padding(3.dp)
-            .height(34.dp)
-            .drawBehind {
-                val gapPx = gap.toPx()
-                val segWidth = (size.width - gapPx * (count - 1)) / count
-                val step = segWidth + gapPx
-                val drawPos = pageOffset().coerceIn(0f, (count - 1).toFloat())
-                val x = if (layoutDirection == LayoutDirection.Rtl) {
-                    size.width - segWidth - drawPos * step
-                } else {
-                    drawPos * step
+    BoxWithConstraints(modifier.background(Am.Card, barShape).border(1.dp, Am.HomeLine, barShape).padding(3.dp)) {
+        val columns = if (maxWidth / count >= 84.dp) count else (count + 1) / 2
+        Column(verticalArrangement = Arrangement.spacedBy(gap)) {
+            categories.withIndex().chunked(columns).forEach { row ->
+                Row(Modifier.fillMaxWidth().height(34.dp), horizontalArrangement = Arrangement.spacedBy(gap)) {
+                    row.forEach { (index, category) ->
+                        val weight = (1f - abs(pos - index)).coerceIn(0f, 1f)
+                        Box(
+                            Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                                .clip(segShape)
+                                .background(highlightColor.copy(alpha = highlightColor.alpha * weight))
+                                .deskPress(6.dp)
+                                .semantics { selected = currentPage == index }
+                                .clickable(role = Role.Tab) { onSelect(category) },
+                            Alignment.Center
+                        ) {
+                            val neon = category == CommunityCategory.New && weight < 0.5f
+                            Text(
+                                text = stringResource(category.labelRes),
+                                modifier = Modifier.padding(horizontal = 4.dp),
+                                color = lerp(idleColor, onHighlightColor, weight),
+                                style = if (neon) TextStyle(brush = NewNeon, shadow = Shadow(Color(0xAAFF2D95), blurRadius = 10f)) else TextStyle.Default,
+                                fontWeight = if (neon) FontWeight.Bold else FontWeight.SemiBold,
+                                maxLines = 1,
+                                softWrap = false,
+                                autoSize = TextAutoSize.StepBased(10.sp, 14.sp, 0.5.sp)
+                            )
+                        }
+                    }
+                    repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                 }
-                val r = 6.dp.toPx()
-                drawRoundRect(
-                    color = highlightColor,
-                    topLeft = Offset(x, 0f),
-                    size = Size(segWidth, size.height),
-                    cornerRadius = CornerRadius(r, r)
-                )
-            },
-        horizontalArrangement = Arrangement.spacedBy(gap)
-    ) {
-        categories.forEachIndexed { index, category ->
-            val weight = (1f - abs(pos - index)).coerceIn(0f, 1f)
-            Box(
-                Modifier
-                    .weight(1f)
-                    .fillMaxHeight()
-                    .clip(segShape)
-                    .deskPress(6.dp)
-                    .semantics { selected = currentPage == index }
-                    .clickable(role = Role.Tab) { onSelect(category) },
-                Alignment.Center
-            ) {
-                Text(
-                    text = stringResource(category.labelRes),
-                    modifier = Modifier.padding(horizontal = 4.dp),
-                    color = lerp(idleColor, onHighlightColor, weight),
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
-                    softWrap = false,
-                    autoSize = TextAutoSize.StepBased(9.sp, 13.sp, 0.5.sp)
-                )
             }
         }
     }
@@ -733,7 +759,7 @@ private fun CommunityItemsPage(
                                     CommunityKind.Effect -> own ?: file?.readBytes() ?: engine?.let {
                                         client.renderedEffectPictures(item, it(), context).let { rendered -> rendered[first?.id] ?: rendered.values.firstOrNull() }
                                     }
-                                    CommunityKind.Brush, CommunityKind.Tool -> null
+                                    CommunityKind.Brush, CommunityKind.Tool, CommunityKind.Theme -> null
                                 }
                                 val still = decodeCommunityThumb(bytes)
                                 if (bytes != null && still == null) {
@@ -818,6 +844,7 @@ private fun CommunityGridCard(
             Alignment.Center
         ) {
             if (item.kind == CommunityKind.Tool) ToolCommunityLogo(item, Modifier.fillMaxSize(0.5f))
+            else if (item.kind == CommunityKind.Theme) ThemeCommunityPreview(item, Modifier.fillMaxSize())
             else androidx.compose.animation.Crossfade(thumb, animationSpec = androidx.compose.animation.core.tween(180), label = "thumb") { shown ->
                 if (file != null) {
                     EffectPicture(communityFiles, file, ContentScale.Fit)
@@ -863,6 +890,7 @@ internal fun CommunityItemSheet(
     onEffect: ((File) -> Unit)?,
     onPresetBundle: ((File) -> Unit)?,
     onTool: ((File) -> Unit)? = null,
+    onTheme: ((File) -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val view = LocalView.current
@@ -872,6 +900,7 @@ internal fun CommunityItemSheet(
     val downloading = activeDownload != null
     val addLabel = stringResource(
         if (item.kind == CommunityKind.Preset) R.string.community_add_preset
+        else if (item.kind == CommunityKind.Theme) R.string.apply
         else R.string.community_add
     )
 
@@ -889,7 +918,7 @@ internal fun CommunityItemSheet(
     }
 
     fun startDownload() {
-        if (activeDownload != null || (item.kind == CommunityKind.Effect && onEffect == null)) return
+        if (activeDownload != null || (item.kind == CommunityKind.Effect && onEffect == null) || (item.kind == CommunityKind.Theme && onTheme == null)) return
         val http = TrustedHttp(communityDownloadSource(item))
         val cancelled = AtomicBoolean(false)
         val job = scope.launch {
@@ -917,6 +946,7 @@ internal fun CommunityItemSheet(
                     }
                     CommunityKind.Brush -> {}
                     CommunityKind.Tool -> onTool?.invoke(file)
+                    CommunityKind.Theme -> onTheme?.invoke(file)
                 }
             } catch (e: CancellationException) {
                 if (activeDownload?.job === me) {
@@ -1010,7 +1040,7 @@ internal fun CommunityItemSheet(
                         label = if (installed) stringResource(R.string.community_downloaded) else addLabel,
                         modifier = Modifier.weight(1f).fillMaxHeight(),
                         icon = if (installed) null else HomeIcons.Plus,
-                        enabled = !installed && !downloading && (item.kind != CommunityKind.Effect || onEffect != null)
+                        enabled = !installed && !downloading && (item.kind != CommunityKind.Effect || onEffect != null) && (item.kind != CommunityKind.Theme || onTheme != null)
                     ) {
                         startDownload()
                     }
@@ -1051,6 +1081,8 @@ internal fun CommunityItemSheet(
         ) {
             if (item.kind == CommunityKind.Tool) {
                 ToolCommunityLogo(item, Modifier.size(72.dp), Am.OnScrim)
+            } else if (item.kind == CommunityKind.Theme) {
+                ThemeCommunityPreview(item, Modifier.fillMaxSize())
             } else if (picture != null) {
                 Image(picture, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
             } else {

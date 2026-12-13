@@ -104,11 +104,11 @@ class CommunityBrowseDeskTest {
         sessionIndex = CommunityIndex(projects)
         val shots = File("build/ui-shots/community").also { it.mkdirs() }
         try {
-            for ((name, size) in listOf("phone-large-text" to Size(390f, 844f), "tablet-large-text" to Size(900f, 1100f), "desktop" to Size(1280f, 800f))) {
+            for ((name, size) in listOf("phone" to Size(390f, 844f), "phone-large-text" to Size(390f, 844f), "tablet-large-text" to Size(900f, 1100f), "desktop" to Size(1280f, 800f))) {
                 runSkikoComposeUiTest(size = size) {
                     sessionAllowed = false
                     setContent {
-                        CompositionLocalProvider(LocalDensity provides Density(1f, if (name == "desktop") 1f else 1.7f)) {
+                        CompositionLocalProvider(LocalDensity provides Density(1f, if (name == "desktop" || name == "phone") 1f else 1.7f)) {
                             CommunityTab(Modifier.fillMaxSize().background(Am.HomeBg)) {}
                         }
                     }

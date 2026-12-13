@@ -365,14 +365,18 @@ fun Timeline(state: EditorState, modifier: Modifier = Modifier) {
         val zoom: (Float) -> Unit = { view.zoomBy(it) }
         val fit = { view.fit() }
         val frameAt: (Offset) -> Int? = { point -> view.frameAtWindow(point) }
+        val slotAt: (Offset) -> Int? = { point -> view.slotAtWindow(point) }
         val before = Triple(DeskTimelineControls.zoom, DeskTimelineControls.fit, DeskDrop.frameAt)
+        val slotBefore = DeskDrop.slotAt
         DeskTimelineControls.zoom = zoom
         DeskTimelineControls.fit = fit
         DeskDrop.frameAt = frameAt
+        DeskDrop.slotAt = slotAt
         onDispose {
             if (DeskTimelineControls.zoom === zoom) DeskTimelineControls.zoom = before.first
             if (DeskTimelineControls.fit === fit) DeskTimelineControls.fit = before.second
             if (DeskDrop.frameAt === frameAt) DeskDrop.frameAt = before.third
+            if (DeskDrop.slotAt === slotAt) DeskDrop.slotAt = slotBefore
         }
     }
 
@@ -928,6 +932,16 @@ private class TimelineView(val state: EditorState, density: Density, private val
         val origin = if (deskLayout) headerWidth + (nowMs - viewStartMs) * pxPerMs else (size.width - PlayheadWidth.px) / 2f
         return TimeScale(nowMs, origin, pxPerMs)
     }
+
+    private fun dropRow(point: Offset): Int? {
+        val local = coordinates?.takeIf { it.isAttached }?.windowToLocal(point) ?: return null
+        if (local.x < 0f || local.x >= size.width || local.y < rulerH || local.y >= size.height) return null
+        return rowAt(local.y).coerceIn(0, layers.size)
+    }
+
+    fun slotAtWindow(point: Offset): Int? = dropRow(point)?.let { layers.size - it }
+
+    fun dropLineAt(point: Offset): Float? = dropRow(point)?.let { rulerH + it * rowH - scroll }
 
     fun frameAtWindow(point: Offset): Int? {
         val local = coordinates?.takeIf { it.isAttached }?.windowToLocal(point) ?: return null
@@ -2311,6 +2325,7 @@ private fun DrawScope.drawTimeline(view: TimelineView, measurer: TextMeasurer, s
         if ((DeskDrop.item != null || DeskDrop.outside) && DeskDrop.at.isSpecified) view.frameAtWindow(DeskDrop.at)?.let { frame ->
             val x = time.x(state.scene.frameStart(frame).toFloat())
             drawLine(Am.Accent, Offset(x, view.rulerH), Offset(x, size.height), 2.dp.toPx())
+            view.dropLineAt(DeskDrop.at)?.let { y -> drawLine(Am.Accent, Offset(0f, y), Offset(size.width, y), 2.dp.toPx()) }
         }
     }
     val marks = state.scene.bookmarks

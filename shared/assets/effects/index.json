@@ -188,6 +188,8 @@
  "stabilizer",
  "echo",
  "timequant",
+ "spritecontroller",
+ "collider2d",
  "shutterblur",
  "beatzoom",
  "beatshake",

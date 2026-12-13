@@ -1350,6 +1350,31 @@
     }
    }
   },
+  "collider2d": {
+   "aliases": [
+    "Collider",
+    "Tường",
+    "Hitbox"
+   ],
+   "description": "Một bức tường vô hình cho nhân vật 2D Sprite Controller. Thêm vào bất kỳ lớp nào, lớp null dùng rất tốt, rồi chọn hình vuông, tam giác hoặc hình tròn với chiều rộng và chiều cao riêng; nó cũng di chuyển, xoay và co giãn theo lớp. Khi bạn điều khiển nhân vật bằng joystick, nhân vật không thể đi xuyên collider và sẽ trượt dọc theo cạnh. Đường viền chỉ hiện khi lớp được chọn hoặc bộ điều khiển đang mở, và collider không bao giờ thay đổi giao diện hay kết quả xuất của lớp.",
+   "name": "2D Collider",
+   "params": {
+    "height": {
+     "label": "Chiều cao"
+    },
+    "shape": {
+     "label": "Hình dạng",
+     "options": [
+      "Hình vuông",
+      "Hình tam giác",
+      "Hình tròn"
+     ]
+    },
+    "width": {
+     "label": "Chiều rộng"
+    }
+   }
+  },
   "coloradjust": {
    "description": "Chỉnh độ sáng, độ tương phản, độ bão hòa và độ rực trong một bước; độ rực tăng mạnh nhất cho các màu nhạt.",
    "name": "Chỉnh màu",
@@ -8374,6 +8399,56 @@
     },
     "threshold": {
      "label": "Ngưỡng"
+    }
+   }
+  },
+  "spritecontroller": {
+   "aliases": [
+    "Sprite Controller",
+    "Joystick",
+    "Nhân vật game"
+   ],
+   "description": "Biến một lớp hình ảnh thành nhân vật game 2D. Chạm Mở bộ điều khiển để thêm sprite cho lúc đứng yên và lúc đi lên, xuống, trái, phải, rồi nhấn Ghi và điều khiển bằng joystick (phím mũi tên hoặc WASD trên máy tính, Shift để chạy). Nhân vật đi với tốc độ riêng tính bằng pixel mỗi giây và đường đi được lưu thành keyframe vị trí, nên phát lại và xuất giống như mọi chuyển động khác. Sprite phù hợp tự phát khi nhân vật di chuyển. Chạy và Chạy nước rút thêm các tốc độ nhanh hơn, còn tường 2D Collider sẽ chặn nhân vật lại.",
+   "name": "2D Sprite Controller",
+   "params": {
+    "directions": {
+     "label": "Hướng",
+     "options": [
+      "Lên, Xuống, Trái, Phải",
+      "Trái và Phải",
+      "Chỉ keyframe"
+     ]
+    },
+    "hitSize": {
+     "label": "Kích thước va chạm"
+    },
+    "moveFrom": {
+     "label": "Di chuyển từ"
+    },
+    "pixelArt": {
+     "label": "Điểm ảnh sắc nét"
+    },
+    "run": {
+     "label": "Chạy"
+    },
+    "runSpeed": {
+     "label": "Tốc độ chạy"
+    },
+    "sprint": {
+     "label": "Chạy nước rút"
+    },
+    "sprintSpeed": {
+     "label": "Tốc độ chạy nước rút"
+    },
+    "stopped": {
+     "label": "Khi dừng",
+     "options": [
+      "Nhìn hướng cuối",
+      "Đứng yên"
+     ]
+    },
+    "walkSpeed": {
+     "label": "Tốc độ đi bộ"
     }
    }
   },

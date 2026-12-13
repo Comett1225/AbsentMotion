@@ -351,6 +351,15 @@ internal fun AiNoiseDialog(tools: AiTools) {
                 Box(Modifier.padding(top = 8.dp)) {
                     EdgeSlider(stringResource(R.string.audio_param_amount), tools.noiseAmount, 0..100) { tools.noiseAmount = it }
                 }
+                Row(Modifier.padding(top = 4.dp).fillMaxWidth().height(44.dp).clip(RoundedCornerShape(6.dp)).background(Am.PanelInset).padding(3.dp).selectableGroup()) {
+                    for ((fast, label) in listOf(false to R.string.ai_noise_quality, true to R.string.ai_noise_fast)) {
+                        val on = tools.noiseFast == fast
+                        Box(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(5.dp)).background(if (on) Am.FieldHi else Color.Transparent)
+                            .selectable(on, role = Role.RadioButton) { tools.noiseFast = fast }, contentAlignment = Alignment.Center) {
+                            Text(stringResource(label), color = if (on) Am.Accent else Am.OnDark, fontSize = 14.sp, maxLines = 1)
+                        }
+                    }
+                }
                 if (missing > 0) Text(stringResource(R.string.ai_download_once, formatBytes(missing)), color = Am.Caption, fontSize = 12.sp, lineHeight = 17.sp)
             }
         },

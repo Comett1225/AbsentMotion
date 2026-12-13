@@ -63,4 +63,29 @@ class MediaDeclarationTest {
         val swapped = scene.replaceMedia("amproj:clip.mp4", MediaDeclaration(XmlNode("media", mapOf("uri" to "amproj:other.mp4", "type" to "video/mp4"))), dropMarks = true)
         assertEquals(null, swapped.node.children.first { it.name == "shape" }.children.first().children.firstOrNull { it.name == "stabpath" })
     }
+
+    @Test fun swappingAPictureForAVideoPlaysTheVideoAndBack() {
+        val scene = Scene.parse(
+            """<scene width="100" height="100">
+                <media uri="amproj:pic.png" filename="pic.png" type="image/png"/>
+                <shape id="1" fillType="media" fillImage="amproj:pic.png"/>
+            </scene>""",
+        )
+        val video = MediaDeclaration(XmlNode("media", mapOf("uri" to "amproj:clip.mp4", "type" to "video/mp4", "duration" to "4000000")))
+        val toVideo = scene.replaceMedia("amproj:pic.png", video).layers.first().node
+        assertEquals(null, toVideo["fillImage"])
+        assertEquals("amproj:clip.mp4", toVideo["fillVideo"])
+        assertEquals("4000", toVideo["outTime"])
+        val unknown = MediaDeclaration(XmlNode("media", mapOf("uri" to "amproj:clip.mp4", "type" to "video/mp4", "duration" to "0")))
+        val noLength = scene.replaceMedia("amproj:pic.png", unknown).layers.first().node
+        assertEquals("amproj:clip.mp4", noLength["fillVideo"])
+        assertEquals(null, noLength["outTime"])
+        val picture = MediaDeclaration(XmlNode("media", mapOf("uri" to "amproj:still.png", "type" to "image/png")))
+        val back = Scene(scene.node).replaceMedia("amproj:pic.png", video).replaceMedia("amproj:clip.mp4", picture).layers.first().node
+        assertEquals("amproj:still.png", back["fillImage"])
+        assertEquals(null, back["fillVideo"])
+        assertEquals(null, back["outTime"])
+        val same = scene.replaceMedia("amproj:pic.png", picture).layers.first().node
+        assertEquals("amproj:still.png", same["fillImage"])
+    }
 }

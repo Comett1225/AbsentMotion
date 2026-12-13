@@ -34,6 +34,7 @@ enum class Codec(val label: String, val mime: String, val bitsVsH264: Double) {
     Av1("AV1", "video/av01", 0.5),
     Vp9("VP9", "video/x-vnd.on2.vp9", 0.65),
     Apv("APV", "video/apv", 8.0),
+    ProRes("ProRes 4444", "video/prores", 56.0),
 }
 
 enum class Container(val label: String, val ext: String, val mime: String) {
@@ -72,10 +73,12 @@ enum class AudioFormat(@StringRes val label: Int, val ext: String, val mime: Str
 
 fun videoCodecsFor(container: Container): List<Codec> = when (container) {
     Container.Mp4 -> listOf(Codec.H264, Codec.Hevc, Codec.Av1, Codec.Apv)
-    Container.Mov -> listOf(Codec.H264, Codec.Hevc)
+    Container.Mov -> listOf(Codec.H264, Codec.Hevc, Codec.ProRes)
     Container.WebM -> listOf(Codec.Vp9, Codec.Av1)
     Container.Mkv -> listOf(Codec.H264, Codec.Hevc, Codec.Av1, Codec.Vp9)
 }
+
+fun canBeClear(container: Container, codec: Codec): Boolean = codec == Codec.ProRes || container == Container.WebM && codec == Codec.Vp9
 
 fun audioCodecsFor(container: Container): List<AudioCodec> = when (container) {
     Container.Mp4 -> listOf(AudioCodec.Aac)
@@ -182,8 +185,10 @@ data class ExportSettings(
     val motionBlur: MotionBlur = MotionBlur.Off,
     val bitrate: Int = 0,
     val hardwareInterpolation: Boolean = false,
+    val transparent: Boolean = false,
 ) {
     val smoothing: Smoothing get() = Smoothing(interpolation, interpolationLevel, motionBlur)
+    val clear: Boolean get() = transparent && canBeClear(container, codec)
 }
 
 fun defaultSettings(kind: ExportKind, scene: Scene): ExportSettings = when (kind) {

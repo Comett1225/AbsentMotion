@@ -16,6 +16,12 @@ Java_app_absentmotion_ai_NoiseReduction_nativeOpenDpdfnet(JNIEnv* env, jobject, 
     return reinterpret_cast<intptr_t>(dpdfnet::Denoiser::Load(text.data(), text.size(), std::move(bytes), 1).release());
 }
 
+extern "C" JNIEXPORT jlong JNICALL
+Java_app_absentmotion_ai_NoiseReduction_nativeForkDpdfnet(JNIEnv*, jobject, jlong handle) {
+    if (!handle) return 0;
+    return reinterpret_cast<intptr_t>(reinterpret_cast<dpdfnet::Denoiser*>(static_cast<intptr_t>(handle))->Fork().release());
+}
+
 extern "C" JNIEXPORT jfloatArray JNICALL
 Java_app_absentmotion_ai_NoiseReduction_nativeDpdfnetProcess(JNIEnv* env, jobject, jlong handle, jfloatArray pcm) {
     if (!handle || !pcm || env->GetArrayLength(pcm) != dpdfnet::kHop) {

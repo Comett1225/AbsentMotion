@@ -98,8 +98,246 @@ internal suspend fun exportVideo(
     val frames = frameCount(scene, s.fps)
     EncoderTrouble.last = null
     holdingVideo({ engine.holdVideo(active = true) }, { engine.releaseVideo(active = true) }) {
-        encode(engine, scene, s, out, audio, width, height, frames, hotAtStart, pauseMs, note, looks, sample, checkStorage, progress)
+        if (s.codec == Codec.ProRes) exportProRes(engine, scene, s, out, audio, width, height, frames, sample, pauseMs, checkStorage, progress)
+        else if (s.clear) exportClearVp9(engine, scene, s, out, audio, width, height, frames, sample, pauseMs, checkStorage, progress)
+        else encode(engine, scene, s, out, audio, width, height, frames, hotAtStart, pauseMs, note, looks, sample, checkStorage, progress)
     }
+}
+
+private suspend fun drawClear(
+    engine: EngineThread, scene: Scene, s: ExportSettings, width: Int, height: Int, frames: Int, sample: IntArray?,
+    pauseMs: () -> Long, checkStorage: () -> Unit, progress: (Float) -> Unit, take: (Int, ByteArray) -> Unit,
+) = engine.exportSession(scene, s.smoothing, s.fps) {
+    val count = sample?.size ?: frames
+    for (i in 0 until count) {
+        val k = sample?.get(i) ?: i
+        currentCoroutineContext().ensureActive()
+        val drawing = System.nanoTime()
+        val rgba = still(frameTimeMs(scene, s.fps, k), width, height) ?: throw ExportError(txt(R.string.export_error_draw_frame, k.toString()))
+        take(k, rgba)
+        progress((i + 1f) / count)
+        if (i % 30 == 0) checkStorage()
+        exportThermalPauseMs(pauseMs(), System.nanoTime() - drawing).takeIf { it > 0 }?.let { delay(it) }
+    }
+}
+
+private suspend fun exportProRes(
+    engine: EngineThread, scene: Scene, s: ExportSettings, out: FileDescriptor, audio: AudioMix?, width: Int, height: Int, frames: Int,
+    sample: IntArray?, pauseMs: () -> Long, checkStorage: () -> Unit, progress: (Float) -> Unit,
+) {
+    if (!PlatformFeatures.ffamp) throw ExportError(txt(R.string.export_support_no_encoder, s.codec.label))
+    val picture = File.createTempFile("export", ".mov")
+    try {
+        val handle = app.absentmotion.ffamp.FfampNative.clearOpen(picture.path, width, height, s.fps)
+        if (handle == 0L) throw ExportError(txt(R.string.export_error_cannot_encode, s.codec.label, "${width}x$height"))
+        try {
+            drawClear(engine, scene, s, width, height, frames, sample, pauseMs, checkStorage, { progress(it * MovDrawnShare) }) { k, rgba ->
+                exportCheck(app.absentmotion.ffamp.FfampNative.clearFrame(handle, rgba)) { txt(R.string.export_error_draw_frame, k.toString()) }
+            }
+            app.absentmotion.ffamp.FfampNative.clearFinish(handle)?.let { throw ExportError(txt(R.string.library_text_value, it)) }
+        } finally {
+            app.absentmotion.ffamp.FfampNative.clearClose(handle)
+        }
+        writeMov(picture, audio, s, (scene.totalTime + 1) * 1000L, out, checkStorage) { progress(MovDrawnShare + it * (1f - MovDrawnShare)) }
+    } finally {
+        picture.delete()
+        (audio as? java.io.Closeable)?.close()
+    }
+    progress(1f)
+}
+
+private fun openClearEncoder(s: ExportSettings, width: Int, height: Int, bitrate: Int, only: String?): MediaCodec {
+    val flexible = MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420Flexible
+    val names = only?.let(::listOf) ?: MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos
+        .filter { it.isEncoder && !it.alias && s.codec.mime in it.supportedTypes && runCatching { flexible in it.getCapabilitiesForType(s.codec.mime).colorFormats }.getOrDefault(false) }
+        .sortedBy { it.hardware }.map { it.name }
+    for (name in names) {
+        val codec = try { MediaCodec.createByCodecName(name) } catch (e: Exception) { continue }
+        try {
+            codec.configure(MediaFormat.createVideoFormat(s.codec.mime, width, height).apply {
+                setInteger(MediaFormat.KEY_COLOR_FORMAT, flexible)
+                setInteger(MediaFormat.KEY_BIT_RATE, bitrate)
+                setInteger(MediaFormat.KEY_FRAME_RATE, s.fps)
+                setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 1)
+            }, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
+            codec.start()
+            return codec
+        } catch (e: Exception) {
+            Log.w("AMExport", "$name refused a transparent ${width}x$height export", e)
+            codec.release()
+        }
+    }
+    throw ExportError(txt(R.string.export_error_cannot_encode, s.codec.label, "${width}x$height"))
+}
+
+internal fun clearPlanes(rgba: ByteArray, width: Int, height: Int, colour: ByteArray, matte: ByteArray) {
+    val cw = (width + 1) / 2
+    val ch = (height + 1) / 2
+    val u = width * height
+    val v = u + cw * ch
+    for (y in 0 until height) for (x in 0 until width) {
+        val i = (y * width + x) * 4
+        val r = rgba[i].toInt() and 0xFF
+        val g = rgba[i + 1].toInt() and 0xFF
+        val b = rgba[i + 2].toInt() and 0xFF
+        colour[y * width + x] = ((11966 * r + 40254 * g + 4064 * b + (16 shl 16) + 32768) shr 16).toByte()
+        matte[y * width + x] = rgba[i + 3]
+    }
+    for (cy in 0 until ch) for (cx in 0 until cw) {
+        var r = 0
+        var g = 0
+        var b = 0
+        for (dy in 0..1) for (dx in 0..1) {
+            val i = (minOf(2 * cy + dy, height - 1) * width + minOf(2 * cx + dx, width - 1)) * 4
+            r += rgba[i].toInt() and 0xFF
+            g += rgba[i + 1].toInt() and 0xFF
+            b += rgba[i + 2].toInt() and 0xFF
+        }
+        colour[u + cy * cw + cx] = ((-6596 * r - 22188 * g + 28784 * b + (128 shl 18) + (1 shl 17)) shr 18).toByte()
+        colour[v + cy * cw + cx] = ((28784 * r - 26145 * g - 2639 * b + (128 shl 18) + (1 shl 17)) shr 18).toByte()
+    }
+    matte.fill(128.toByte(), u, matte.size)
+}
+
+private fun fillImage(image: android.media.Image, planes: ByteArray, width: Int, height: Int) {
+    val cw = (width + 1) / 2
+    val ch = (height + 1) / 2
+    val offsets = intArrayOf(0, width * height, width * height + cw * ch)
+    for (p in 0..2) {
+        val plane = image.planes[p]
+        val w = if (p == 0) width else cw
+        val h = if (p == 0) height else ch
+        val buffer = plane.buffer
+        for (y in 0 until h) {
+            val row = y * plane.rowStride
+            if (plane.pixelStride == 1) {
+                buffer.position(row)
+                buffer.put(planes, offsets[p] + y * w, w)
+            } else for (x in 0 until w) buffer.put(row + x * plane.pixelStride, planes[offsets[p] + y * w + x])
+        }
+    }
+}
+
+private suspend fun exportClearVp9(
+    engine: EngineThread, scene: Scene, s: ExportSettings, out: FileDescriptor, audio: AudioMix?, width: Int, height: Int, frames: Int,
+    sample: IntArray?, pauseMs: () -> Long, checkStorage: () -> Unit, progress: (Float) -> Unit,
+) {
+    val bitrate = videoBitrate(width, height, s)
+    val colour = openClearEncoder(s, width, height, bitrate, null)
+    val matte = try { openClearEncoder(s, width, height, maxOf(bitrate / 2, 100_000), colour.name) } catch (t: Throwable) { colour.release(); throw t }
+    val stop = AtomicBoolean()
+    val failure = AtomicReference<Throwable>()
+    fun fail(t: Throwable) { failure.compareAndSet(null, t); stop.set(true) }
+    val sink = MatroskaSink(out, s.fps, webm = true)
+    val mux = Mux(sink, if (audio != null) 2 else 1, MuxBudgetBytes, stop::get, ::fail)
+    val workers = ArrayList<Thread>()
+    var audioEncoder: MediaCodec? = null
+    fun worker(name: String, body: () -> Unit) { workers += thread(name = "am-export-$name") { try { body() } catch (t: Throwable) { fail(t) } } }
+    val pending = ArrayDeque<Pair<ByteArray, MediaCodec.BufferInfo>>()
+    val mattes = HashMap<Long, ByteArray>()
+    var track = -1
+    var colourDone = false
+    var matteDone = false
+    fun take(codec: MediaCodec, isColour: Boolean, waitUs: Long): Boolean {
+        val info = MediaCodec.BufferInfo()
+        val index = codec.dequeueOutputBuffer(info, waitUs)
+        if (index == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED && isColour) track = mux.addTrack(codec.outputFormat.apply { setInteger(AlphaKey, 1) })
+        if (index < 0) return false
+        if (info.size > 0 && info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG == 0) {
+            val bytes = ByteArray(info.size)
+            codec.getOutputBuffer(index)!!.duplicate().apply { position(info.offset); limit(info.offset + info.size) }.get(bytes)
+            if (isColour) pending.addLast(bytes to MediaCodec.BufferInfo().also { it.set(0, info.size, info.presentationTimeUs, info.flags) })
+            else mattes[info.presentationTimeUs] = bytes
+        }
+        codec.releaseOutputBuffer(index, false)
+        if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) { if (isColour) colourDone = true else matteDone = true }
+        return true
+    }
+    fun flushPairs() {
+        while (pending.isNotEmpty()) {
+            val (bytes, info) = pending.first()
+            val alpha = mattes.remove(info.presentationTimeUs) ?: if (matteDone) ByteArray(0) else return
+            pending.removeFirst()
+            if (alpha.isNotEmpty()) sink.alphas[info.presentationTimeUs] = alpha
+            mux.write(track, java.nio.ByteBuffer.wrap(bytes), info)
+        }
+    }
+    fun queue(codec: MediaCodec, planes: ByteArray?, ptsUs: Long, k: Int) {
+        while (true) {
+            failure.get()?.let { throw it }
+            val index = codec.dequeueInputBuffer(10_000)
+            if (index < 0) {
+                while (take(colour, true, 0) || take(matte, false, 0)) continue
+                flushPairs()
+                continue
+            }
+            if (planes == null) {
+                codec.queueInputBuffer(index, 0, 0, ptsUs, MediaCodec.BUFFER_FLAG_END_OF_STREAM)
+                return
+            }
+            if (k % s.fps == 0) codec.setParameters(android.os.Bundle().apply { putInt(MediaCodec.PARAMETER_KEY_REQUEST_SYNC_FRAME, 0) })
+            fillImage(codec.getInputImage(index) ?: throw ExportError(txt(R.string.export_error_draw_frame, k.toString())), planes, width, height)
+            codec.queueInputBuffer(index, 0, planes.size, ptsUs, 0)
+            return
+        }
+    }
+    try {
+        if (audio != null) {
+            val sound = s.audio
+            val coder = createAudioEncoder(sound).also { audioEncoder = it }
+            val delay = EncoderDelay(OpusLookaheadFrames, settled = true)
+            val totalUs = (scene.totalTime + 1) * 1000L
+            worker("audio-out") { drain(coder, mux, stop, 0, null, totalUs, rate = sound.effectiveRate, zeroStart = true) }
+            worker("audio-in") { feedAudio(coder, audio, totalUs, stop, delay, sound.effectiveRate, sound.channels) }
+        }
+        val size = width * height + 2 * ((width + 1) / 2) * ((height + 1) / 2)
+        val colourPlanes = ByteArray(size)
+        val mattePlanes = ByteArray(size)
+        drawClear(engine, scene, s, width, height, frames, sample, pauseMs, checkStorage, { progress(it * 0.98f) }) { k, rgba ->
+            clearPlanes(rgba, width, height, colourPlanes, mattePlanes)
+            val ptsUs = k * 1_000_000L / s.fps
+            queue(colour, colourPlanes, ptsUs, k)
+            queue(matte, mattePlanes, ptsUs, k)
+            while (take(colour, true, 0) || take(matte, false, 0)) continue
+            flushPairs()
+        }
+        val endUs = frames * 1_000_000L / s.fps
+        queue(colour, null, endUs, frames)
+        queue(matte, null, endUs, frames)
+        val deadline = System.nanoTime() + FRAME_WAIT_MS * 1_000_000L
+        while (!(colourDone && matteDone)) {
+            failure.get()?.let { throw it }
+            if (System.nanoTime() > deadline) throw ExportError(txt(R.string.export_error_stalled, (FRAME_WAIT_MS / 1000).toString()), ExportStalled())
+            take(colour, true, 10_000)
+            take(matte, false, 10_000)
+            flushPairs()
+        }
+        flushPairs()
+        if (track >= 0) mux.end(track)
+        val joinJob = currentCoroutineContext().job
+        runInterruptible(Dispatchers.IO) {
+            while (workers.any { it.isAlive }) {
+                joinJob.ensureActive()
+                failure.get()?.let { throw it }
+                workers.firstOrNull { it.isAlive }?.join(250)
+            }
+        }
+        failure.get()?.let { throw it }
+        mux.finish()
+    } finally {
+        withContext(NonCancellable + Dispatchers.IO) {
+            stop.set(true)
+            if (!joinBounded(workers, 1_500L)) {
+                audioEncoder?.let { runCatching { it.stop() } }
+                joinBounded(workers, 1_000L)
+            }
+            for (codec in listOf(colour, matte)) { runCatching { codec.stop() }; codec.release() }
+            audioEncoder?.let { runCatching { it.stop() }; it.release() }
+            mux.release()
+            (audio as? java.io.Closeable)?.close()
+        }
+    }
+    progress(1f)
 }
 
 
@@ -439,11 +677,12 @@ internal fun movScratchBytes(scene: Scene, s: ExportSettings, width: Int, height
 internal fun movStep(done: Double, sound: Boolean): Float = if (sound) 0.3f + 0.5f * done.toFloat() else 0.8f * done.toFloat()
 
 private suspend fun writeMov(picture: File, pcm: AudioMix?, s: ExportSettings, totalUs: Long, out: FileDescriptor, checkStorage: () -> Unit, progress: (Float) -> Unit) {
-    val sound = File.createTempFile("export", ".wav")
-    val joined = File(sound.path.removeSuffix(".wav") + ".mov")
+    val aac = s.audio.codec == AudioCodec.Aac
+    val sound = File.createTempFile("export", if (aac) ".m4a" else ".wav")
+    val joined = File(sound.path.substringBeforeLast('.') + ".mov")
     val job = currentCoroutineContext().job
     try {
-        if (pcm != null) RandomAccessFile(sound, "rw").use { exportAudio(s.copy(audioFormat = AudioFormat.Wav16), totalUs, pcm, it.fd, checkStorage) { done -> progress(0.3f * done) } }
+        if (pcm != null) RandomAccessFile(sound, "rw").use { exportAudio(s.copy(audioFormat = if (aac) AudioFormat.M4a else AudioFormat.Wav16), totalUs, pcm, it.fd, checkStorage) { done -> progress(0.3f * done) } }
         withContext(Dispatchers.IO) {
             val step = java.util.function.DoublePredicate { done -> progress(movStep(done, pcm != null)); job.isActive }
             val problem = if (pcm != null) app.absentmotion.ffamp.FfampNative.merge(picture.path, sound.path, joined.path, step)

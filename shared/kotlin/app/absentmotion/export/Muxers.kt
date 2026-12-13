@@ -76,8 +76,9 @@ internal class MatroskaSink(fd: FileDescriptor, private val fps: Int, webm: Bool
     private val writer = MatroskaWriter(FileOutputStream(fd).channel, if (webm) "webm" else "matroska")
     private val tracks = ArrayList<MatroskaWriter.Track>()
     private val mimes = ArrayList<String>()
-    private val queues = Interleaver(writer::write)
+    private val queues = Interleaver { track, data, timeUs, key -> writer.write(track, data, timeUs, key, if (tracks[track].alpha) alphas.remove(timeUs) else null) }
     private val shiftUs = ArrayList<Long>()
+    val alphas = java.util.concurrent.ConcurrentHashMap<Long, ByteArray>()
 
     override fun addTrack(format: MediaFormat): Int {
         val mime = format.getString(MediaFormat.KEY_MIME)!!
@@ -85,6 +86,7 @@ internal class MatroskaSink(fd: FileDescriptor, private val fps: Int, webm: Bool
         val nals = (0..2).mapNotNull(::csd).flatMap { NalUnits.split(it) }
         fun video(id: String, private: ByteArray?) = MatroskaWriter.Track(
             true, id, private, format.getInteger(MediaFormat.KEY_WIDTH), format.getInteger(MediaFormat.KEY_HEIGHT), frameDurationNs(fps), bt601 = bt601,
+            alpha = format.containsKey(AlphaKey),
         )
         fun audio(id: String, private: ByteArray?, delayNs: Long = 0, preRollNs: Long = 0) = MatroskaWriter.Track(
             false, id, private, sampleRate = format.getInteger(MediaFormat.KEY_SAMPLE_RATE).toDouble(),
@@ -222,6 +224,7 @@ internal fun markQuickTime(fd: FileDescriptor) {
 }
 
 internal const val MuxBudgetBytes = 24L shl 20
+internal const val AlphaKey = "absentmotion-alpha"
 
 internal class Mux(
     private val sink: SampleSink, private val tracks: Int, private val budget: Long = Long.MAX_VALUE,

@@ -1350,6 +1350,31 @@
     }
    }
   },
+  "collider2d": {
+   "aliases": [
+    "Collider",
+    "Dinding",
+    "Hitbox"
+   ],
+   "description": "Dinding tak terlihat untuk karakter 2D Sprite Controller. Tambahkan ke layer apa pun, layer null cocok dipakai, lalu pilih persegi, segitiga, atau lingkaran dengan lebar dan tinggi sendiri; collider juga ikut bergerak, berputar, dan berubah skala bersama layer. Saat karakter diarahkan dengan joystick, ia tidak bisa masuk ke collider dan meluncur di sepanjang tepinya. Garis tepi hanya terlihat saat layer dipilih atau controller terbuka, dan collider tidak pernah mengubah tampilan atau hasil ekspor layer.",
+   "name": "Collider 2D",
+   "params": {
+    "height": {
+     "label": "Tinggi"
+    },
+    "shape": {
+     "label": "Bentuk",
+     "options": [
+      "Persegi",
+      "Segitiga",
+      "Lingkaran"
+     ]
+    },
+    "width": {
+     "label": "Lebar"
+    }
+   }
+  },
   "coloradjust": {
    "description": "Menyesuaikan kecerahan, kontras, saturasi, dan vibrance dalam satu langkah; vibrance paling menguatkan warna yang lebih pudar.",
    "name": "Penyesuaian Warna",
@@ -8374,6 +8399,56 @@
     },
     "threshold": {
      "label": "Ambang"
+    }
+   }
+  },
+  "spritecontroller": {
+   "aliases": [
+    "Sprite Controller",
+    "Joystick",
+    "Karakter Game"
+   ],
+   "description": "Mengubah layer gambar menjadi karakter game 2D. Ketuk Buka Controller untuk memberinya sprite saat diam dan saat berjalan ke atas, bawah, kiri, dan kanan, lalu tekan Rekam dan arahkan dengan joystick (tombol panah atau WASD di komputer, Shift untuk lari). Karakter berjalan dengan kecepatannya sendiri dalam piksel per detik dan jalurnya disimpan sebagai keyframe posisi, jadi bisa diputar dan diekspor seperti gerakan lainnya. Sprite yang sesuai diputar otomatis saat karakter bergerak. Lari dan Sprint menambah kecepatan, dan dinding 2D Collider akan menghentikannya.",
+   "name": "2D Sprite Controller",
+   "params": {
+    "directions": {
+     "label": "Arah",
+     "options": [
+      "Atas, Bawah, Kiri, Kanan",
+      "Kiri dan Kanan",
+      "Hanya Keyframe"
+     ]
+    },
+    "hitSize": {
+     "label": "Ukuran Hit"
+    },
+    "moveFrom": {
+     "label": "Bergerak Dari"
+    },
+    "pixelArt": {
+     "label": "Piksel Tajam"
+    },
+    "run": {
+     "label": "Lari"
+    },
+    "runSpeed": {
+     "label": "Kecepatan Lari"
+    },
+    "sprint": {
+     "label": "Sprint"
+    },
+    "sprintSpeed": {
+     "label": "Kecepatan Sprint"
+    },
+    "stopped": {
+     "label": "Saat Berhenti",
+     "options": [
+      "Hadap Arah Terakhir",
+      "Diam"
+     ]
+    },
+    "walkSpeed": {
+     "label": "Kecepatan Jalan"
     }
    }
   },

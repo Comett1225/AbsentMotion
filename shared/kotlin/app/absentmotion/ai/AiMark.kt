@@ -3,6 +3,7 @@ package app.absentmotion.ai
 import androidx.annotation.StringRes
 import app.absentmotion.R
 import app.absentmotion.model.Layer
+import app.absentmotion.model.MediaFill
 import app.absentmotion.model.MediaDeclaration
 import app.absentmotion.model.Scene
 import app.absentmotion.model.XmlNode
@@ -73,7 +74,7 @@ internal fun Layer.aiBuried(kind: AiKind): Boolean = aiStack(kind).size > 1
 internal val Layer.backgroundMark: AiMark? get() = aiMarks.firstOrNull { it.kind == AiKind.Background }?.takeIf { aiStack(AiKind.Background).isNotEmpty() }
 
 internal fun Layer.shiftedMedia(by: Int): Layer {
-    val fill = mediaFill
+    val fill = mediaFill ?: node["src"]?.let { MediaFill(it, inTime = node["inTime"]?.toIntOrNull() ?: 0, outTime = node["outTime"]?.toIntOrNull() ?: Int.MAX_VALUE) }
     if (by == 0 || fill == null) return this
     val inTime = (fill.inTime.toLong() + by).coerceAtLeast(0)
     val looped = node["loopIn"]?.toLongOrNull()?.takeIf { it <= fill.inTime && node["loop"] == "true" }?.let { node.with("loopIn", "${(it + inTime - fill.inTime).coerceAtLeast(0)}") } ?: node

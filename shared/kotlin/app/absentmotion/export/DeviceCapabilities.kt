@@ -406,7 +406,8 @@ internal val ProbeSizes = VideoResolutions.map { it.shortSide }.flatMap { side -
 internal fun analyseEncoders(): List<EncoderCaps> = MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos
     .filter { it.isEncoder && !it.alias }
     .flatMap { info -> info.supportedTypes.mapNotNull { mime -> runCatching { encoderCaps(info, mime) }.getOrNull() } } +
-    listOfNotNull(EncoderCaps("ffamp-pcm", AudioCodec.Pcm.mime, false, maxChannels = 2).takeIf { app.absentmotion.platform.PlatformFeatures.ffamp })
+    if (app.absentmotion.platform.PlatformFeatures.ffamp) listOf(EncoderCaps("ffamp-pcm", AudioCodec.Pcm.mime, false, maxChannels = 2),
+        EncoderCaps("ffamp-prores", Codec.ProRes.mime, false, 2..8192, 2..8192, 2, 2, listOf(SizePoint(8192, 8192, 240.0)), 10_000..800_000_000)) else emptyList()
 
 private fun encoderCaps(info: MediaCodecInfo, mime: String): EncoderCaps? {
     val caps = info.getCapabilitiesForType(mime)

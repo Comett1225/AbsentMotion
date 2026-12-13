@@ -318,6 +318,102 @@ void BrushMasks() {
     Expect(Near(At(Render(scene, false, 200, 200), 200, 75, 100), 0, 0, 255), "mask: switched off shows the whole layer");
 }
 
+void SpriteControllers() {
+    auto solid = [](uint8_t r, uint8_t g, uint8_t b) -> sk_sp<SkImage> {
+        SkImageInfo info = SkImageInfo::Make(4, 4, kRGBA_8888_SkColorType, kPremul_SkAlphaType);
+        std::vector<uint8_t> px(4 * 4 * 4);
+        for (size_t i = 0; i < px.size(); i += 4) { px[i] = r; px[i + 1] = g; px[i + 2] = b; px[i + 3] = 255; }
+        return SkImages::RasterFromData(info, SkData::MakeWithCopy(px.data(), px.size()), 16);
+    };
+    auto split = []() -> sk_sp<SkImage> {
+        SkImageInfo info = SkImageInfo::Make(4, 4, kRGBA_8888_SkColorType, kPremul_SkAlphaType);
+        std::vector<uint8_t> px(4 * 4 * 4, 255);
+        for (int y = 0; y < 4; y++) for (int x = 0; x < 4; x++) {
+            const size_t i = (size_t)(y * 4 + x) * 4;
+            px[i] = x < 2 ? 255 : 0;
+            px[i + 1] = 0;
+            px[i + 2] = x < 2 ? 0 : 255;
+            px[i + 3] = 255;
+        }
+        return SkImages::RasterFromData(info, SkData::MakeWithCopy(px.data(), px.size()), 16);
+    };
+    std::map<std::string, sk_sp<SkImage>> bank = {
+        {"idle", solid(255, 255, 255)},
+        {"r0", solid(255, 0, 0)},
+        {"r1", solid(255, 160, 0)},
+        {"l0", solid(0, 0, 255)},
+        {"l1", solid(0, 200, 255)},
+        {"u0", solid(0, 255, 0)},
+        {"sheet", split()},
+    };
+    am::MediaPictures pics = [&](const std::string& uri, int64_t) -> sk_sp<SkImage> {
+        auto it = bank.find(uri);
+        return it == bank.end() ? nullptr : it->second;
+    };
+    const std::string xml =
+        "<scene width=\"200\" height=\"200\" fps=\"30\" totalTime=\"4000\" bgcolor=\"#ff000000\">"
+        "<shape id=\"1\" s=\".rect\" startTime=\"0\" endTime=\"4000\" fillType=\"media\" fillImage=\"idle\">"
+        "<transform><location>"
+        "<kf t=\"0.0\" v=\"40,100,0\"/>"
+        "<kf t=\"0.25\" v=\"160,100,0\"/>"
+        "<kf t=\"0.50\" v=\"160,100,0\"/>"
+        "<kf t=\"0.75\" v=\"40,100,0\"/>"
+        "<kf t=\"1.0\" v=\"40,40,0\"/>"
+        "</location></transform>"
+        "<property name=\"size\" type=\"vec2\" value=\"20,20\"/>"
+        "<property name=\"spriteState\" type=\"float\"><kf t=\"0.0\" v=\"0\"/><kf t=\"0.9\" v=\"1\"/></property>"
+        "<effect id=\"absent.spritecontroller\" hidden=\"false\"><property name=\"moveFrom\" type=\"float\" value=\"15\"/>"
+        "<spriteState id=\"idle\" name=\"Idle\" trigger=\"idle\" fps=\"4\" loop=\"true\"><spriteFrame uri=\"idle\"/></spriteState>"
+        "<spriteState id=\"right\" name=\"Right\" trigger=\"right\" fps=\"4\" loop=\"true\"><spriteFrame uri=\"r0\"/><spriteFrame uri=\"r1\"/></spriteState>"
+        "<spriteState id=\"left\" name=\"Left\" trigger=\"left\" fps=\"4\" loop=\"true\"><spriteFrame uri=\"l0\"/><spriteFrame uri=\"l1\"/></spriteState>"
+        "<spriteState id=\"up\" name=\"Up\" trigger=\"up\" fps=\"4\" loop=\"true\"><spriteFrame uri=\"u0\"/></spriteState>"
+        "</effect></shape></scene>";
+    am::Scene scene;
+    std::string error;
+    Expect(am::ParseScene(xml, &scene, &error) && scene.layers.size() == 1 && scene.layers[0].sprite, "sprite: parses controller");
+    auto drawAt = [&](double ms) {
+        std::vector<uint8_t> rgba(200 * 200 * 4);
+        SkImageInfo info = SkImageInfo::Make(200, 200, kRGBA_8888_SkColorType, kPremul_SkAlphaType);
+        sk_sp<SkSurface> s = SkSurfaces::Raster(info);
+        s->getCanvas()->clear(SK_ColorBLACK);
+        am::DrawScene(s->getCanvas(), scene, ms, pics);
+        s->readPixels(info, rgba.data(), 200 * 4, 0, 0);
+        return rgba;
+    };
+    const auto r0 = drawAt(100);
+    Expect(Near(At(r0, 200, 52, 100), 255, 0, 0), "sprite: moving right frame 0 draws r0");
+    const auto r1 = drawAt(350);
+    Expect(Near(At(r1, 200, 82, 100), 255, 160, 0), "sprite: moving right frame 1 draws r1");
+    const auto stopR = drawAt(1500);
+    Expect(Near(At(stopR, 200, 160, 100), 255, 0, 0), "sprite: stopping holds last direction frame 0");
+    const auto l0 = drawAt(2100);
+    Expect(Near(At(l0, 200, 148, 100), 0, 0, 255), "sprite: moving left frame 0 draws l0");
+    const auto l1 = drawAt(2350);
+    Expect(Near(At(l1, 200, 118, 100), 0, 200, 255), "sprite: moving left frame 1 draws l1");
+    const auto u0 = drawAt(3200);
+    Expect(Near(At(u0, 200, 40, 88), 0, 255, 0), "sprite: moving up draws u0");
+    const auto manual = drawAt(3800);
+    Expect(Near(At(manual, 200, 40, 52), 255, 255, 255), "sprite: manual keyframe overrides auto movement");
+
+    const std::string mirrorXml =
+        "<scene width=\"100\" height=\"100\" fps=\"30\" totalTime=\"1000\" bgcolor=\"#ff000000\">"
+        "<shape id=\"1\" s=\".rect\" startTime=\"0\" endTime=\"1000\" fillType=\"media\" fillImage=\"sheet\">"
+        "<transform><location><kf t=\"0.0\" v=\"80,50,0\"/><kf t=\"1.0\" v=\"20,50,0\"/></location></transform>"
+        "<property name=\"size\" type=\"vec2\" value=\"20,20\"/>"
+        "<effect id=\"absent.spritecontroller\" hidden=\"false\"><property name=\"directions\" type=\"float\" value=\"1\"/><property name=\"moveFrom\" type=\"float\" value=\"10\"/>"
+        "<spriteState id=\"right\" name=\"Right\" trigger=\"right\" fps=\"4\" loop=\"true\"><spriteFrame uri=\"sheet\"/></spriteState>"
+        "</effect></shape></scene>";
+    am::Scene mirrorScene;
+    Expect(am::ParseScene(mirrorXml, &mirrorScene, &error), "sprite: mirror scene parses");
+    std::vector<uint8_t> mrgba(100 * 100 * 4);
+    SkImageInfo minfo = SkImageInfo::Make(100, 100, kRGBA_8888_SkColorType, kPremul_SkAlphaType);
+    sk_sp<SkSurface> ms = SkSurfaces::Raster(minfo);
+    ms->getCanvas()->clear(SK_ColorBLACK);
+    am::DrawScene(ms->getCanvas(), mirrorScene, 500, pics);
+    ms->readPixels(minfo, mrgba.data(), 100 * 4, 0, 0);
+    Expect(Near(At(mrgba, 100, 42, 50), 0, 0, 255) && Near(At(mrgba, 100, 58, 50), 255, 0, 0), "sprite: auto-mirrors right sprite when moving left");
+}
+
 }
 
 int main() {
@@ -328,6 +424,7 @@ int main() {
     AddedEffectImages();
     SpinSums();
     HugeNumbers();
+    SpriteControllers();
     std::printf("engine_test: %d failures\n", failures);
     return failures ? 1 : 0;
 }

@@ -1350,6 +1350,31 @@
     }
    }
   },
+  "collider2d": {
+   "aliases": [
+    "Kollider",
+    "Wand",
+    "Hitbox"
+   ],
+   "description": "Eine unsichtbare Wand für eine Figur des 2D-Sprite-Controllers. Füge sie einer beliebigen Ebene hinzu, eine Nullebene eignet sich gut, und wähle Quadrat, Dreieck oder Kreis mit eigener Breite und Höhe. Sie bewegt, dreht und skaliert sich mit der Ebene. Wenn du eine Figur mit dem Joystick steuerst, kann sie nicht in den Kollider laufen und gleitet an seinem Rand entlang. Der Umriss erscheint nur, solange die Ebene ausgewählt oder der Controller geöffnet ist, und der Kollider ändert nie das Aussehen oder den Export der Ebene.",
+   "name": "2D-Kollider",
+   "params": {
+    "height": {
+     "label": "Höhe"
+    },
+    "shape": {
+     "label": "Form",
+     "options": [
+      "Quadrat",
+      "Dreieck",
+      "Kreis"
+     ]
+    },
+    "width": {
+     "label": "Breite"
+    }
+   }
+  },
   "coloradjust": {
    "description": "Passt Helligkeit, Kontrast, Sättigung und Dynamik in einem Schritt an; Dynamik verstärkt vor allem die blasseren Farben.",
    "name": "Farbanpassung",
@@ -8374,6 +8399,56 @@
     },
     "threshold": {
      "label": "Schwellenwert"
+    }
+   }
+  },
+  "spritecontroller": {
+   "aliases": [
+    "Sprite-Controller",
+    "Joystick",
+    "Spielfigur"
+   ],
+   "description": "Macht aus einer Bildebene eine 2D-Spielfigur. Tippe auf Controller öffnen und gib ihr Sprites für Stehen sowie für Laufen nach oben, unten, links und rechts. Drücke dann Aufnehmen und steuere sie mit dem Joystick (am Computer mit den Pfeiltasten oder WASD, Shift zum Rennen). Die Figur läuft mit eigener Geschwindigkeit in Pixeln pro Sekunde, und der Weg wird als Positions-Keyframes gespeichert, sodass er wie jede andere Bewegung abgespielt und exportiert wird. Der passende Sprite läuft beim Bewegen automatisch. Rennen und Sprinten bringen höhere Geschwindigkeiten, und 2D-Kollider-Wände stoppen die Figur.",
+   "name": "2D-Sprite-Controller",
+   "params": {
+    "directions": {
+     "label": "Richtungen",
+     "options": [
+      "Oben, unten, links, rechts",
+      "Links und rechts",
+      "Nur Keyframes"
+     ]
+    },
+    "hitSize": {
+     "label": "Treffergröße"
+    },
+    "moveFrom": {
+     "label": "Bewegt sich von"
+    },
+    "pixelArt": {
+     "label": "Scharfe Pixel"
+    },
+    "run": {
+     "label": "Rennen"
+    },
+    "runSpeed": {
+     "label": "Renngeschwindigkeit"
+    },
+    "sprint": {
+     "label": "Sprinten"
+    },
+    "sprintSpeed": {
+     "label": "Sprintgeschwindigkeit"
+    },
+    "stopped": {
+     "label": "Beim Stehen",
+     "options": [
+      "Letzte Richtung zeigen",
+      "Idle"
+     ]
+    },
+    "walkSpeed": {
+     "label": "Gehgeschwindigkeit"
     }
    }
   },

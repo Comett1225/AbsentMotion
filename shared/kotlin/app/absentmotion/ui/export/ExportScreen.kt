@@ -221,6 +221,7 @@ import app.absentmotion.export.betterChoice
 import app.absentmotion.export.bitrateChoices
 import app.absentmotion.export.fitBitrate
 import app.absentmotion.export.channelsLabel
+import app.absentmotion.export.canBeClear
 import app.absentmotion.export.codecChoices
 import app.absentmotion.export.codecWarning
 import app.absentmotion.export.containerChoices
@@ -1227,6 +1228,9 @@ private fun VideoFields(
     }
     Field(stringResource(R.string.export_format)) { Segments(containerChoices(s, check), s.container, { it.label }, onReason) { onChange(withContainer(s, it, check)) } }
     Field(stringResource(R.string.export_codec)) { Segments(codecChoices(s, check), s.codec, { it.shortName }, onReason) { onChange(s.copy(codec = it)) } }
+    if (canBeClear(s.container, s.codec)) Field(stringResource(R.string.export_transparent_background)) {
+        ExportSwitch(s.transparent, { onChange(s.copy(transparent = it)) }, Am.OnNavy, Navy)
+    }
     FrameRateField(rates, s, onChange)
     SmoothingFields(scene, s, w, h, true, onChange, onReason, onHelp)
     val context = LocalContext.current

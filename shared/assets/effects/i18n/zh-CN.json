@@ -1350,6 +1350,31 @@
     }
    }
   },
+  "collider2d": {
+   "aliases": [
+    "碰撞体",
+    "墙",
+    "碰撞盒"
+   ],
+   "description": "给 2D Sprite Controller 角色用的隐形墙。可添加到任意图层（空图层很合适），并选择方形、三角形或圆形，各自有宽度和高度；它也会随图层移动、旋转和缩放。用摇杆操控角色时，角色无法走进碰撞体，而是沿着边缘滑动。轮廓仅在选中该图层或打开控制器时显示，碰撞体不会改变图层的外观和导出结果。",
+   "name": "2D 碰撞体",
+   "params": {
+    "height": {
+     "label": "高度"
+    },
+    "shape": {
+     "label": "形状",
+     "options": [
+      "方形",
+      "三角形",
+      "圆形"
+     ]
+    },
+    "width": {
+     "label": "宽度"
+    }
+   }
+  },
   "coloradjust": {
    "description": "一步调整亮度、对比度、饱和度和自然饱和度；自然饱和度对较暗淡的颜色增强最多。",
    "name": "颜色调整",
@@ -8374,6 +8399,56 @@
     },
     "threshold": {
      "label": "阈值"
+    }
+   }
+  },
+  "spritecontroller": {
+   "aliases": [
+    "Sprite Controller",
+    "摇杆",
+    "游戏角色"
+   ],
+   "description": "把图片图层变成 2D 游戏角色。点按“打开控制器”，为它设置站立不动以及向上、向下、向左、向右行走的精灵，然后点“录制”，用摇杆操控（电脑上用方向键或 WASD，按 Shift 跑步）。角色以自己的速度行走，单位为像素/秒，路径会保存为位置关键帧，因此可以像其他运动一样播放和导出。移动时会自动播放对应的精灵。“跑步”和“冲刺”提供更快的速度，2D 碰撞体的墙会挡住角色。",
+   "name": "2D Sprite Controller",
+   "params": {
+    "directions": {
+     "label": "方向",
+     "options": [
+      "上、下、左、右",
+      "仅左右",
+      "仅关键帧"
+     ]
+    },
+    "hitSize": {
+     "label": "碰撞大小"
+    },
+    "moveFrom": {
+     "label": "移动来源"
+    },
+    "pixelArt": {
+     "label": "清晰像素"
+    },
+    "run": {
+     "label": "跑步"
+    },
+    "runSpeed": {
+     "label": "跑步速度"
+    },
+    "sprint": {
+     "label": "冲刺"
+    },
+    "sprintSpeed": {
+     "label": "冲刺速度"
+    },
+    "stopped": {
+     "label": "停下时",
+     "options": [
+      "朝向最后方向",
+      "待机"
+     ]
+    },
+    "walkSpeed": {
+     "label": "行走速度"
     }
    }
   },

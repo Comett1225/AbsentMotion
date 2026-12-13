@@ -21,6 +21,7 @@ data class EffectCatalog(
     private val addedPictures: Map<String, java.io.File> = emptyMap(),
     private val shownAddedEffects: Set<String> = emptySet(),
     internal val shownAddedCreators: Set<String> = emptySet(),
+    internal val mergedPacks: Set<String> = emptySet(),
 ) {
     private val byId by lazy(LazyThreadSafetyMode.PUBLICATION) { definitions.associateBy { it.id } }
 
@@ -41,27 +42,39 @@ data class EffectCatalog(
 
     internal fun isShownInCategory(effect: EffectDefinition) = effect.category != null && effect.id in shownAddedEffects
 
+    internal fun isPackMerged(effect: EffectDefinition) = effect.addedCreator in mergedPacks || mergedKey(effect.addedCreator, effect.category) in mergedPacks
+
+    internal fun isMerged(effect: EffectDefinition, all: Boolean) =
+        effect.isAdded && effect.category in Categories && (all || isPackMerged(effect) || isShownInCategory(effect))
+
+    internal fun packSections(category: String, packs: Map<String, List<EffectDefinition>>, name: (String) -> String, all: Boolean): List<Pair<String, List<EffectDefinition>>> =
+        packs.mapNotNull { (key, effects) -> effects.filter { it.category == category && isMerged(it, all) }.takeIf { it.isNotEmpty() }?.let { key to it } }
+            .sortedWith(compareBy({ name(it.first).lowercase() }, { it.first }))
+
+    internal fun mergePacks(store: AddedEffectStore, entries: Collection<String>, merge: Boolean): EffectCatalog =
+        savePlacement(store, shownAddedEffects, shownAddedCreators, if (merge) mergedPacks + entries else mergedPacks - entries.toSet())
+
     internal fun placeAddedEffect(store: AddedEffectStore, id: String, show: Boolean): EffectCatalog {
         if (show && find(id)?.let { it.isAdded && it.category in Categories } != true) return this
-        return savePlacement(store, if (show) shownAddedEffects + id else shownAddedEffects - id, shownAddedCreators)
+        return savePlacement(store, if (show) shownAddedEffects + id else shownAddedEffects - id, shownAddedCreators, mergedPacks)
     }
 
     internal fun placeAddedCreator(store: AddedEffectStore, slug: String, show: Boolean): EffectCatalog {
         if (show && definitions.none { it.isAdded && it.addedCreator == slug }) return this
-        return savePlacement(store, shownAddedEffects, if (show) shownAddedCreators + slug else shownAddedCreators - slug)
+        return savePlacement(store, shownAddedEffects, if (show) shownAddedCreators + slug else shownAddedCreators - slug, mergedPacks)
     }
 
     internal fun clearAddedPlacement(store: AddedEffectStore, effect: EffectDefinition): EffectCatalog {
-        val creators = if (definitions.any { it.isAdded && it.addedCreator == effect.addedCreator }) {
-            shownAddedCreators
-        } else shownAddedCreators - effect.addedCreator
-        return savePlacement(store, shownAddedEffects - effect.id, creators)
+        val left = definitions.any { it.isAdded && it.addedCreator == effect.addedCreator }
+        val creators = if (left) shownAddedCreators else shownAddedCreators - effect.addedCreator
+        val packs = if (left) mergedPacks else mergedPacks.filterNot { it == effect.addedCreator || it.startsWith(mergedKey(effect.addedCreator, "")) }.toSet()
+        return savePlacement(store, shownAddedEffects - effect.id, creators, packs)
     }
 
-    private fun savePlacement(store: AddedEffectStore, effects: Set<String>, creators: Set<String>): EffectCatalog {
-        if (effects == shownAddedEffects && creators == shownAddedCreators) return this
-        store.savePlacement(effects, creators)
-        return copy(shownAddedEffects = effects, shownAddedCreators = creators)
+    private fun savePlacement(store: AddedEffectStore, effects: Set<String>, creators: Set<String>, packs: Set<String>): EffectCatalog {
+        if (effects == shownAddedEffects && creators == shownAddedCreators && packs == mergedPacks) return this
+        store.savePlacement(effects, creators, packs)
+        return copy(shownAddedEffects = effects, shownAddedCreators = creators, mergedPacks = packs)
     }
 
     fun search(query: String): List<EffectDefinition> {
@@ -85,7 +98,7 @@ data class EffectCatalog(
             effect.copy(addedPicture = path(store.picture(effect.key), "webp"), addedHero = path(store.hero(effect.key), "hero.webp"))
         }
         return copy(definitions = definitions.filterNot { it.isAdded } + added, addedPictures = pictures,
-            shownAddedEffects = store.shownEffects, shownAddedCreators = store.shownCreators)
+            shownAddedEffects = store.shownEffects, shownAddedCreators = store.shownCreators, mergedPacks = store.mergedPacks)
     }
 
     fun bytes(path: String?): ByteArray? = path?.let { p -> runCatching { (addedPictures[p]?.inputStream() ?: open?.invoke(p))?.use { it.readBytes() } }.getOrNull() }
@@ -107,10 +120,12 @@ data class EffectCatalog(
         val status = previous.definitions.associate { it.id to it.status }
         return copy(definitions = definitions.filterNot { it.isAdded }.map { it.copy(status = status[it.id] ?: it.status) } +
             previous.definitions.filter { it.isAdded }, addedPictures = previous.addedPictures,
-            shownAddedEffects = previous.shownAddedEffects, shownAddedCreators = previous.shownAddedCreators)
+            shownAddedEffects = previous.shownAddedEffects, shownAddedCreators = previous.shownAddedCreators, mergedPacks = previous.mergedPacks)
     }
 
     companion object {
+        internal fun mergedKey(slug: String, category: String?) = "$slug|$category"
+
         val Categories = linkedMapOf("color" to "Color & Light", "drawing" to "Drawing & Edge", "blur" to "Blur", "distort" to "Distortion/Warp",
             "procedural" to "Procedural", "3d" to "3D", "move" to "Move/Transform", "repeat" to "Repeat", "key" to "Matte/Mask/Key",
             "opacity" to "Opacity/Visibility", "text" to "Text", "other" to "Other")

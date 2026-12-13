@@ -72,6 +72,9 @@ private fun ffampFormats(context: Context, uri: Uri): List<MediaFormat>? = Media
 internal fun ffampHasTrack(context: Context, uri: Uri, kind: String): Boolean? =
     ffampFormats(context, uri)?.any { it.getString(MediaFormat.KEY_MIME)?.startsWith(kind) == true }
 
+internal fun ffampAlpha(context: Context, uri: Uri): Boolean =
+    ffampFormats(context, uri)?.any { it.containsKey("am-pixels") && it.getString("am-pixels").orEmpty().startsWith("yuva") } == true
+
 internal fun ffampTrackUs(context: Context, uri: Uri, kind: String): Long? =
     ffampFormats(context, uri)?.firstOrNull { it.getString(MediaFormat.KEY_MIME)?.startsWith(kind) == true }
         ?.let { if (it.containsKey(MediaFormat.KEY_DURATION)) it.getLong(MediaFormat.KEY_DURATION) else 0L }

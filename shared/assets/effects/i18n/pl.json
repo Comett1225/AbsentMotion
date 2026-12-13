@@ -1350,6 +1350,31 @@
     }
    }
   },
+  "collider2d": {
+   "aliases": [
+    "Collider",
+    "Ściana",
+    "Hitbox"
+   ],
+   "description": "Niewidzialna ściana dla postaci 2D Sprite Controller. Dodaj ją do dowolnej warstwy, dobrze sprawdza się warstwa zerowa, i wybierz kwadrat, trójkąt lub koło z własną szerokością i wysokością; porusza się, obraca i skaluje razem z warstwą. Gdy sterujesz postacią joystickiem, nie wejdzie ona w collider i ślizga się wzdłuż jego krawędzi. Kontur widać tylko przy zaznaczonej warstwie lub otwartym kontrolerze, a collider nigdy nie zmienia wyglądu warstwy ani eksportu.",
+   "name": "Collider 2D",
+   "params": {
+    "height": {
+     "label": "Wysokość"
+    },
+    "shape": {
+     "label": "Kształt",
+     "options": [
+      "Kwadrat",
+      "Trójkąt",
+      "Koło"
+     ]
+    },
+    "width": {
+     "label": "Szerokość"
+    }
+   }
+  },
   "coloradjust": {
    "description": "Zmienia jasność, kontrast, nasycenie i jaskrawość w jednym kroku; jaskrawość najbardziej wzmacnia bardziej matowe kolory.",
    "name": "Korekta kolorów",
@@ -8374,6 +8399,56 @@
     },
     "threshold": {
      "label": "Próg"
+    }
+   }
+  },
+  "spritecontroller": {
+   "aliases": [
+    "Sprite Controller",
+    "Joystick",
+    "Postać z gry"
+   ],
+   "description": "Zamienia warstwę obrazu w postać z gry 2D. Stuknij Otwórz kontroler, aby przypisać jej sprite'y dla stania w miejscu i chodzenia w górę, w dół, w lewo i w prawo, potem naciśnij Nagraj i steruj nią joystickiem (strzałki lub WASD na komputerze, Shift, aby biec). Postać chodzi z własną prędkością w pikselach na sekundę, a trasa zapisuje się jako klatki kluczowe pozycji, więc odtwarza się i eksportuje jak każdy inny ruch. Odpowiedni sprite odtwarza się sam podczas ruchu. Bieg i Sprint dodają większe prędkości, a ściany 2D Collider ją zatrzymują.",
+   "name": "2D Sprite Controller",
+   "params": {
+    "directions": {
+     "label": "Kierunki",
+     "options": [
+      "Góra, dół, lewo, prawo",
+      "Lewo i prawo",
+      "Tylko klatki kluczowe"
+     ]
+    },
+    "hitSize": {
+     "label": "Rozmiar trafienia"
+    },
+    "moveFrom": {
+     "label": "Ruch z"
+    },
+    "pixelArt": {
+     "label": "Ostre piksele"
+    },
+    "run": {
+     "label": "Bieg"
+    },
+    "runSpeed": {
+     "label": "Prędkość biegu"
+    },
+    "sprint": {
+     "label": "Sprint"
+    },
+    "sprintSpeed": {
+     "label": "Prędkość sprintu"
+    },
+    "stopped": {
+     "label": "Po zatrzymaniu",
+     "options": [
+      "Ostatni kierunek",
+      "Bezczynność"
+     ]
+    },
+    "walkSpeed": {
+     "label": "Prędkość chodu"
     }
    }
   },

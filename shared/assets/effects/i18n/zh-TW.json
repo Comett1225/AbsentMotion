@@ -1350,6 +1350,31 @@
     }
    }
   },
+  "collider2d": {
+   "aliases": [
+    "碰撞體",
+    "牆",
+    "碰撞盒"
+   ],
+   "description": "給 2D Sprite Controller 角色用的隱形牆。可新增到任何圖層（空圖層很合適），並選擇方形、三角形或圓形，各自有寬度和高度；它也會隨圖層移動、旋轉和縮放。用搖桿操控角色時，角色無法走進碰撞體，而是沿著邊緣滑動。輪廓僅在選取該圖層或開啟控制器時顯示，碰撞體不會改變圖層的外觀和匯出結果。",
+   "name": "2D 碰撞體",
+   "params": {
+    "height": {
+     "label": "高度"
+    },
+    "shape": {
+     "label": "形狀",
+     "options": [
+      "方形",
+      "三角形",
+      "圓形"
+     ]
+    },
+    "width": {
+     "label": "寬度"
+    }
+   }
+  },
   "coloradjust": {
    "description": "一次調整亮度、對比、飽和度和細節飽和度；細節飽和度對較黯淡的顏色增強最多。",
    "name": "色彩調整",
@@ -8374,6 +8399,56 @@
     },
     "threshold": {
      "label": "閾值"
+    }
+   }
+  },
+  "spritecontroller": {
+   "aliases": [
+    "Sprite Controller",
+    "搖桿",
+    "遊戲角色"
+   ],
+   "description": "把圖片圖層變成 2D 遊戲角色。點選「開啟控制器」，為它設定站立不動以及向上、向下、向左、向右行走的精靈，然後點「錄製」，用搖桿操控（電腦上用方向鍵或 WASD，按 Shift 跑步）。角色以自己的速度行走，單位為像素/秒，路徑會儲存為位置關鍵影格，因此可以像其他動態一樣播放和匯出。移動時會自動播放對應的精靈。「跑步」和「衝刺」提供更快的速度，2D 碰撞體的牆會擋住角色。",
+   "name": "2D Sprite Controller",
+   "params": {
+    "directions": {
+     "label": "方向",
+     "options": [
+      "上、下、左、右",
+      "僅左右",
+      "僅關鍵影格"
+     ]
+    },
+    "hitSize": {
+     "label": "碰撞大小"
+    },
+    "moveFrom": {
+     "label": "移動來源"
+    },
+    "pixelArt": {
+     "label": "清晰像素"
+    },
+    "run": {
+     "label": "跑步"
+    },
+    "runSpeed": {
+     "label": "跑步速度"
+    },
+    "sprint": {
+     "label": "衝刺"
+    },
+    "sprintSpeed": {
+     "label": "衝刺速度"
+    },
+    "stopped": {
+     "label": "停下時",
+     "options": [
+      "朝向最後方向",
+      "待機"
+     ]
+    },
+    "walkSpeed": {
+     "label": "行走速度"
     }
    }
   },

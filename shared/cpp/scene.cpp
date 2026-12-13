@@ -681,6 +681,56 @@ bool ParseLayer(const XmlNode& node, int fps, Layer* out) {
                 effect.props.push_back(std::move(zoom));
                 break;
             }
+            if (effect.id == "absent.spritecontroller" && !effect.hidden && !l.sprite) {
+                auto sc = std::make_shared<SpriteController>();
+                const auto setting = [&](const char* name) -> const std::string* {
+                    for (const Property& p : effect.props) if (p.name == name) return &p.text;
+                    return nullptr;
+                };
+                const auto number = [&](const char* name, float fallback) {
+                    const std::string* text = setting(name);
+                    const float v = text ? strtof(text->c_str(), nullptr) : fallback;
+                    return std::isfinite(v) ? v : fallback;
+                };
+                const long directions = std::lround(std::clamp(number("directions", 0), -8.0f, 8.0f));
+                sc->mode = directions == 1 ? "auto2" : directions == 2 ? "manual" : "auto4";
+                sc->idleMode = std::lround(std::clamp(number("stopped", 0), -8.0f, 8.0f)) == 1 ? "idle" : "lastDir";
+                sc->threshold = std::max(0.0f, number("moveFrom", 20));
+                const std::string* pixels = setting("pixelArt");
+                sc->pixelArt = !pixels || *pixels != "false";
+                for (const auto& s : c->children) {
+                    if (s->name != "spriteState") continue;
+                    SpriteState st;
+                    st.id = StrAttr(*s, "id");
+                    st.name = StrAttr(*s, "name");
+                    st.trigger = StrAttr(*s, "trigger");
+                    if (const char* f = s->attr("fps")) {
+                        const float v = strtof(f, nullptr);
+                        if (std::isfinite(v) && v > 0.0f) st.fps = std::clamp(v, 0.25f, 120.0f);
+                    }
+                    st.loop = StrAttr(*s, "loop") != "false";
+                    st.flipX = StrAttr(*s, "flipX") == "true";
+                    for (const auto& fr : s->children) {
+                        if (fr->name != "spriteFrame") continue;
+                        SpriteFrame frame;
+                        frame.uri = StrAttr(*fr, "uri");
+                        if (frame.uri.empty()) continue;
+                        if (const auto crop = ParseValue(fr->attr("crop")); crop.size() == 4) {
+                            const float left = std::clamp(crop[0], 0.0f, 0.999f);
+                            const float top = std::clamp(crop[1], 0.0f, 0.999f);
+                            const float right = std::clamp(crop[2], left + 0.001f, 1.0f);
+                            const float bottom = std::clamp(crop[3], top + 0.001f, 1.0f);
+                            if (std::isfinite(left) && std::isfinite(top) && std::isfinite(right) && std::isfinite(bottom)) {
+                                frame.crop = {left, top, right, bottom};
+                                frame.hasCrop = true;
+                            }
+                        }
+                        st.frames.push_back(std::move(frame));
+                    }
+                    sc->states.push_back(std::move(st));
+                }
+                if (!sc->states.empty()) l.sprite = std::move(sc);
+            }
             l.effects.push_back(std::move(effect));
         }
         if (c->name != "property") continue;
@@ -970,16 +1020,230 @@ static bool Steadied(const Layer& layer, float t, const SkRect& dst, SkMatrix* m
     return false;
 }
 
+static int FindSpriteStateByTrigger(const SpriteController& sc, const std::string& trigger) {
+    for (size_t i = 0; i < sc.states.size(); i++) {
+        if (sc.states[i].trigger == trigger && !sc.states[i].frames.empty()) return (int)i;
+    }
+    return -1;
+}
+
+static int FindSpriteStateForDir(const SpriteController& sc, const std::string& dir, bool* autoFlip) {
+    *autoFlip = false;
+    int idx = FindSpriteStateByTrigger(sc, dir);
+    if (idx >= 0) return idx;
+    if (dir == "left") {
+        idx = FindSpriteStateByTrigger(sc, "right");
+        if (idx >= 0) { *autoFlip = true; return idx; }
+    } else if (dir == "right") {
+        idx = FindSpriteStateByTrigger(sc, "left");
+        if (idx >= 0) { *autoFlip = true; return idx; }
+    }
+    return -1;
+}
+
+static int FindFallbackSpriteState(const SpriteController& sc) {
+    int idx = FindSpriteStateByTrigger(sc, "idle");
+    if (idx >= 0) return idx;
+    idx = FindSpriteStateByTrigger(sc, "down");
+    if (idx >= 0) return idx;
+    for (size_t i = 0; i < sc.states.size(); i++) {
+        if (!sc.states[i].frames.empty()) return (int)i;
+    }
+    return -1;
+}
+
+static SkPoint SpritePosAt(const std::vector<Layer>* siblings, const Layer& layer, double ms) {
+    const Layer* src = layer.placed && layer.sight.layer ? layer.sight.layer : &layer;
+    const std::vector<Layer>* list = layer.placed && layer.sight.layers ? layer.sight.layers : siblings;
+    if (list && !list->empty()) return EffectivePlacement(*list, *src, ms).location;
+    const float u = src->localTime(ms);
+    return {src->location.get(0, u, 0.0f), src->location.get(1, u, 0.0f)};
+}
+
+static SkVector SpriteVelocityAt(const std::vector<Layer>* siblings, const Layer& layer, double ms) {
+    const double span = std::max(1.0, (double)(layer.endTime - layer.startTime));
+    const double eps = std::min(4.0, span * 0.25);
+    const double t0 = std::max((double)layer.startTime, ms - eps * 0.5);
+    const double t1 = std::min((double)layer.endTime, ms + eps * 0.5);
+    if (t1 - t0 < 0.1) return {0.0f, 0.0f};
+    const SkPoint p0 = SpritePosAt(siblings, layer, t0);
+    const SkPoint p1 = SpritePosAt(siblings, layer, t1);
+    const double dt = (t1 - t0) / 1000.0;
+    return {(float)((p1.fX - p0.fX) / dt), (float)((p1.fY - p0.fY) / dt)};
+}
+
+static std::string SpriteDirOf(SkVector v, const SpriteController& sc) {
+    const float speed = std::hypot(v.fX, v.fY);
+    if (!std::isfinite(speed) || speed < sc.threshold) return {};
+    if (sc.mode == "auto2") {
+        if (std::fabs(v.fY) > std::fabs(v.fX) * 1.25f) {
+            if (v.fY < 0.0f && FindSpriteStateByTrigger(sc, "up") >= 0) return "up";
+            if (v.fY > 0.0f && FindSpriteStateByTrigger(sc, "down") >= 0) return "down";
+        }
+        return v.fX < 0.0f ? "left" : "right";
+    }
+    if (std::fabs(v.fY) > std::fabs(v.fX) * 1.25f) return v.fY < 0.0f ? "up" : "down";
+    return v.fX < 0.0f ? "left" : "right";
+}
+
+ResolvedSprite ResolveSprite(const std::vector<Layer>* siblings, const Layer& layer, double timeMs) {
+    ResolvedSprite out;
+    if (!layer.sprite || layer.sprite->states.empty()) return out;
+    const SpriteController& sc = *layer.sprite;
+    out.pixelArt = sc.pixelArt;
+    int chosen = -1;
+    bool autoFlip = false;
+    bool holdFirst = false;
+    double elapsedSec = 0.0;
+
+    if (timeMs < 0.0) {
+        chosen = FindFallbackSpriteState(sc);
+        holdFirst = true;
+    } else {
+        int manual = 0;
+        double manualStartMs = layer.startTime;
+        if (const Property* p = layer.prop("spriteState")) {
+            const float u = layer.localTime(timeMs);
+            if (p->anim.keys.empty()) {
+                const float mv = p->anim.get(0, u, 0.0f);
+                manual = std::isfinite(mv) ? (int)std::lround(std::clamp(mv, -1000.0f, 1000.0f)) : 0;
+                manualStartMs = layer.startTime;
+            } else {
+                const Keyframe* active = &p->anim.keys.front();
+                for (const Keyframe& k : p->anim.keys) {
+                    if (k.t <= u + 1e-5f) active = &k;
+                    else break;
+                }
+                manual = active->v.empty() || !std::isfinite(active->v[0]) ? 0 : (int)std::lround(std::clamp(active->v[0], -1000.0f, 1000.0f));
+                manualStartMs = layer.startTime + (double)active->t * (layer.endTime - layer.startTime);
+            }
+        }
+        if (manual > 0 && manual <= (int)sc.states.size() && !sc.states[manual - 1].frames.empty()) {
+            chosen = manual - 1;
+            elapsedSec = std::max(0.0, (timeMs - manualStartMs) / 1000.0);
+        } else if (sc.mode == "manual") {
+            chosen = FindFallbackSpriteState(sc);
+            elapsedSec = std::max(0.0, (timeMs - layer.startTime) / 1000.0);
+        } else {
+            const std::string curDir = SpriteDirOf(SpriteVelocityAt(siblings, layer, timeMs), sc);
+            if (!curDir.empty()) {
+                chosen = FindSpriteStateForDir(sc, curDir, &autoFlip);
+                if (chosen < 0) chosen = FindFallbackSpriteState(sc);
+                double runStart = layer.startTime;
+                const double limit = std::max((double)layer.startTime, timeMs - 10000.0);
+                double probe = timeMs - 40.0;
+                bool foundEdge = false;
+                while (probe >= limit) {
+                    if (SpriteDirOf(SpriteVelocityAt(siblings, layer, probe), sc) != curDir) {
+                        double lo = probe, hi = std::min(timeMs, probe + 40.0);
+                        for (int b = 0; b < 6; b++) {
+                            const double mid = (lo + hi) * 0.5;
+                            if (SpriteDirOf(SpriteVelocityAt(siblings, layer, mid), sc) == curDir) hi = mid;
+                            else lo = mid;
+                        }
+                        runStart = hi;
+                        foundEdge = true;
+                        break;
+                    }
+                    probe -= 40.0;
+                }
+                for (double coarse = limit - 400.0; !foundEdge && coarse >= layer.startTime; coarse -= 400.0) {
+                    if (SpriteDirOf(SpriteVelocityAt(siblings, layer, coarse), sc) == curDir) continue;
+                    double lo = coarse, hi = coarse + 400.0;
+                    for (int b = 0; b < 9; b++) {
+                        const double mid = (lo + hi) * 0.5;
+                        if (SpriteDirOf(SpriteVelocityAt(siblings, layer, mid), sc) == curDir) hi = mid;
+                        else lo = mid;
+                    }
+                    runStart = hi;
+                    foundEdge = true;
+                }
+                if (!foundEdge) runStart = layer.startTime;
+                elapsedSec = std::max(0.0, (timeMs - runStart) / 1000.0);
+            } else {
+                std::string lastDir;
+                if (sc.idleMode == "lastDir") {
+                    const double limit = std::max((double)layer.startTime, timeMs - 10000.0);
+                    for (double probe = timeMs - 25.0; probe >= limit; probe -= 50.0) {
+                        const std::string d = SpriteDirOf(SpriteVelocityAt(siblings, layer, probe), sc);
+                        if (!d.empty()) { lastDir = d; break; }
+                    }
+                    if (lastDir.empty() && !layer.location.keys.empty() && layer.endTime > layer.startTime) {
+                        const float curT = layer.localTime(timeMs);
+                        for (int k = (int)layer.location.keys.size() - 1; k >= 1; k--) {
+                            const float tA = layer.location.keys[k - 1].t;
+                            const float tB = layer.location.keys[k].t;
+                            if (tA >= curT) continue;
+                            const double midMs = layer.startTime + (double)((tA + std::min(tB, curT)) * 0.5f) * (layer.endTime - layer.startTime);
+                            const std::string d = SpriteDirOf(SpriteVelocityAt(siblings, layer, midMs), sc);
+                            if (!d.empty()) { lastDir = d; break; }
+                        }
+                    }
+                }
+                if (!lastDir.empty()) {
+                    const int dirIdle = FindSpriteStateByTrigger(sc, "idle_" + lastDir);
+                    if (dirIdle >= 0) {
+                        chosen = dirIdle;
+                        elapsedSec = std::max(0.0, (timeMs - layer.startTime) / 1000.0);
+                    } else {
+                        chosen = FindSpriteStateForDir(sc, lastDir, &autoFlip);
+                        holdFirst = true;
+                    }
+                }
+                if (chosen < 0) {
+                    chosen = FindFallbackSpriteState(sc);
+                    if (chosen >= 0 && sc.states[chosen].trigger != "idle") holdFirst = true;
+                    elapsedSec = std::max(0.0, (timeMs - layer.startTime) / 1000.0);
+                }
+            }
+        }
+    }
+
+    if (chosen < 0 || chosen >= (int)sc.states.size() || sc.states[chosen].frames.empty()) return out;
+    const SpriteState& st = sc.states[chosen];
+    const int count = (int)st.frames.size();
+    int frameIdx = 0;
+    if (!holdFirst && count > 1) {
+        const long long raw = (long long)std::floor(elapsedSec * (double)std::max(0.1f, st.fps));
+        if (st.loop) frameIdx = (int)((raw % count + count) % count);
+        else frameIdx = (int)std::clamp<long long>(raw, 0, count - 1);
+    }
+    const SpriteFrame& fr = st.frames[frameIdx];
+    out.active = true;
+    out.uri = fr.uri;
+    out.crop = fr.crop;
+    out.hasCrop = fr.hasCrop;
+    out.flipX = st.flipX != autoFlip;
+    out.stateIndex = chosen;
+    out.frameIndex = frameIdx;
+    return out;
+}
+
 void DrawMedia(SkCanvas* canvas, const Layer& layer, const SkPath& path, float opacity,
-               const MediaPictures& pictures, float t) {
-    auto image = pictures(layer.mediaUri, layer.id);
+               const MediaPictures& pictures, float t, double timeMs) {
+    const ResolvedSprite sprite = ResolveSprite(EffectSiblings(), layer, timeMs);
+    const std::string& uri = sprite.active ? sprite.uri : layer.mediaUri;
+    auto image = pictures(uri, layer.id);
+    if (!image && sprite.active) image = pictures(layer.mediaUri, layer.id);
     if (!image) return;
     const SkRect bounds = path.getBounds();
     if (bounds.isEmpty()) return;
-    const SkRect src = MediaSourceRect(layer, image->width(), image->height());
+    SkRect src;
+    if (sprite.active && sprite.hasCrop) {
+        const float l = std::clamp(sprite.crop.left, 0.0f, 1.0f);
+        const float tp = std::clamp(sprite.crop.top, 0.0f, 1.0f);
+        const float r = std::clamp(sprite.crop.right, l, 1.0f);
+        const float b = std::clamp(sprite.crop.bottom, tp, 1.0f);
+        src = SkRect::MakeLTRB(l * image->width(), tp * image->height(), r * image->width(), b * image->height());
+    } else if (sprite.active) {
+        src = SkRect::MakeIWH(image->width(), image->height());
+    } else {
+        src = MediaSourceRect(layer, image->width(), image->height());
+    }
     if (src.isEmpty()) return;
     const SkRect dst = MediaRect(layer, bounds, src.width(), src.height());
-    const bool hard = layer.alight && path.isRect(nullptr);
+    const bool hard = (layer.alight && path.isRect(nullptr)) || (sprite.active && sprite.pixelArt);
+    const SkSamplingOptions nearest(SkFilterMode::kNearest);
     SkPaint paint;
     paint.setAntiAlias(!hard);
     paint.setAlphaf(std::clamp(opacity, 0.0f, 1.0f));
@@ -987,20 +1251,34 @@ void DrawMedia(SkCanvas* canvas, const Layer& layer, const SkPath& path, float o
     const bool steadied = Steadied(layer, t, dst, &steady);
     if (canvas->getTotalMatrix().hasPerspective()) {
         SkMatrix local = SkMatrix::RectToRect(src, dst);
+        if (sprite.active && sprite.flipX) {
+            SkMatrix flip = SkMatrix::Translate(dst.centerX(), 0.0f);
+            flip.preScale(-1.0f, 1.0f);
+            flip.preTranslate(-dst.centerX(), 0.0f);
+            local.postConcat(flip);
+        }
         if (steadied) local.postConcat(steady);
         const SkPath frame = SkPath::Rect(dst).makeTransform(steadied ? steady : SkMatrix::I());
         SkPath shape = path;
         if (!frame.conservativelyContainsRect(bounds) && !Op(path, frame, kIntersect_SkPathOp, &shape)) shape = path;
-        paint.setShader(image->makeShader(SkTileMode::kClamp, SkTileMode::kClamp, SkSamplingOptions(SkFilterMode::kLinear), &local));
+        paint.setShader(image->makeShader(SkTileMode::kClamp, SkTileMode::kClamp, sprite.active && sprite.pixelArt ? nearest : SkSamplingOptions(SkFilterMode::kLinear), &local));
         canvas->drawPath(shape, paint);
         return;
     }
     canvas->save();
     canvas->clipPath(path, !hard);
     if (steadied) canvas->concat(steady);
+    if (sprite.active && sprite.flipX) {
+        canvas->translate(dst.centerX(), 0.0f);
+        canvas->scale(-1.0f, 1.0f);
+        canvas->translate(-dst.centerX(), 0.0f);
+    }
     const float density = canvas->getTotalMatrix().getMinScale() * dst.width() / std::max(src.width(), 1.0f);
     const bool minified = !layer.alight && density > 0 && density < 0.25f && (image->hasMipmaps() || !image->isTextureBacked());
-    canvas->drawImageRect(image, src, dst, minified ? SkSamplingOptions(SkFilterMode::kLinear, SkMipmapMode::kLinear) : SkSamplingOptions(SkFilterMode::kLinear), &paint, SkCanvas::kStrict_SrcRectConstraint);
+    const SkSamplingOptions sampling = sprite.active && sprite.pixelArt
+        ? nearest
+        : (minified ? SkSamplingOptions(SkFilterMode::kLinear, SkMipmapMode::kLinear) : SkSamplingOptions(SkFilterMode::kLinear));
+    canvas->drawImageRect(image, src, dst, sampling, &paint, SkCanvas::kStrict_SrcRectConstraint);
     canvas->restore();
 }
 
