@@ -111,6 +111,7 @@
     <string name="community_by">제작: %1$s</string>
     <string name="transform_3d_rotation">3D 회전</string>
     <string name="transform_free_rotate">자유 회전</string>
+    <string name="transform_enable_xyz_rotation">XYZ 회전 활성화</string>
     <string name="transform_double_tap_pivot">두 번 탭하여 기준점 이동</string>
     <string name="transform_double_tap_layer">두 번 탭하여 레이어 이동</string>
     <string name="transform_double_click_pivot">두 번 클릭하여 기준점 이동</string>
@@ -1648,6 +1649,8 @@
     <string name="camera_move_dolly_zoom">돌리 줌</string>
     <string name="camera_move_handheld">핸드헬드</string>
     <string name="drag_to_move_along_z">위아래로 드래그하여 Z축으로 이동</string>
+    <string name="drag_left_or_right">좌우로 드래그하세요</string>
+    <string name="drag_up_or_down">상하로 드래그하세요</string>
     <string name="border_stroke">선</string>
     <string name="shadow_title">그림자</string>
     <string name="border_stroke_start">시작</string>

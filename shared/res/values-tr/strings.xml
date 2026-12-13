@@ -111,6 +111,7 @@
     <string name="community_by">%1$s tarafından</string>
     <string name="transform_3d_rotation">3D döndürme</string>
     <string name="transform_free_rotate">Serbest döndürme</string>
+    <string name="transform_enable_xyz_rotation">XYZ döndürmeyi etkinleştir</string>
     <string name="transform_double_tap_pivot">Pivotu taşımak için iki kez dokunun</string>
     <string name="transform_double_tap_layer">Katmanı taşımak için iki kez dokunun</string>
     <string name="transform_double_click_pivot">Pivotu taşımak için çift tıklayın</string>
@@ -1668,6 +1669,8 @@
     <string name="camera_move_dolly_zoom">Dolly zoom</string>
     <string name="camera_move_handheld">El kamerası</string>
     <string name="drag_to_move_along_z">Z ekseninde hareket ettirmek için yukarı veya aşağı sürükleyin</string>
+    <string name="drag_left_or_right">Sola veya sağa sürükleyin</string>
+    <string name="drag_up_or_down">Yukarı veya aşağı sürükleyin</string>
     <string name="border_stroke">Kontur</string>
     <string name="shadow_title">Gölge</string>
     <string name="border_stroke_start">Başlangıç</string>

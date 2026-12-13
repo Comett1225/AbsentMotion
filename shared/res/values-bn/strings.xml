@@ -111,6 +111,7 @@
     <string name="community_by">%1$s-এর তৈরি</string>
     <string name="transform_3d_rotation">3D রোটেশন</string>
     <string name="transform_free_rotate">ফ্রি রোটেট</string>
+    <string name="transform_enable_xyz_rotation">XYZ ঘূর্ণন সক্রিয় করুন</string>
     <string name="transform_double_tap_pivot">পিভট সরাতে দুবার ট্যাপ করুন</string>
     <string name="transform_double_tap_layer">লেয়ার সরাতে দুবার ট্যাপ করুন</string>
     <string name="transform_double_click_pivot">পিভট সরাতে ডাবল-ক্লিক করুন</string>
@@ -1668,6 +1669,8 @@
     <string name="camera_move_dolly_zoom">ডলি জুম</string>
     <string name="camera_move_handheld">হ্যান্ডহেল্ড</string>
     <string name="drag_to_move_along_z">Z বরাবর সরাতে উপরে/নিচে ড্র্যাগ করুন</string>
+    <string name="drag_left_or_right">বামে বা ডানে টানুন</string>
+    <string name="drag_up_or_down">উপরে বা নিচে টানুন</string>
     <string name="border_stroke">স্ট্রোক</string>
     <string name="shadow_title">শ্যাডো</string>
     <string name="border_stroke_start">শুরু</string>

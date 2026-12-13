@@ -111,6 +111,7 @@
     <string name="community_by">door %1$s</string>
     <string name="transform_3d_rotation">3D-rotatie</string>
     <string name="transform_free_rotate">Vrij draaien</string>
+    <string name="transform_enable_xyz_rotation">XYZ-rotatie inschakelen</string>
     <string name="transform_double_tap_pivot">Dubbeltik om het draaipunt te verplaatsen</string>
     <string name="transform_double_tap_layer">Dubbeltik om de laag te verplaatsen</string>
     <string name="transform_double_click_pivot">Dubbelklik om het draaipunt te verplaatsen</string>
@@ -1668,6 +1669,8 @@
     <string name="camera_move_dolly_zoom">Dolly-zoom</string>
     <string name="camera_move_handheld">Uit de hand</string>
     <string name="drag_to_move_along_z">Sleep omhoog of omlaag om langs Z te bewegen</string>
+    <string name="drag_left_or_right">Sleep naar links of rechts</string>
+    <string name="drag_up_or_down">Sleep omhoog of omlaag</string>
     <string name="border_stroke">Lijn</string>
     <string name="shadow_title">Schaduw</string>
     <string name="border_stroke_start">Begin</string>

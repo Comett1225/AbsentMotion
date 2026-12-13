@@ -111,6 +111,7 @@
     <string name="community_by">bởi %1$s</string>
     <string name="transform_3d_rotation">Xoay 3D</string>
     <string name="transform_free_rotate">Xoay tự do</string>
+    <string name="transform_enable_xyz_rotation">Bật xoay XYZ</string>
     <string name="transform_double_tap_pivot">Chạm hai lần để di chuyển điểm xoay</string>
     <string name="transform_double_tap_layer">Chạm hai lần để di chuyển lớp</string>
     <string name="transform_double_click_pivot">Nhấp đúp để di chuyển điểm xoay</string>
@@ -1648,6 +1649,8 @@
     <string name="camera_move_dolly_zoom">Dolly zoom</string>
     <string name="camera_move_handheld">Cầm tay</string>
     <string name="drag_to_move_along_z">Kéo lên hoặc xuống để di chuyển theo trục Z</string>
+    <string name="drag_left_or_right">Kéo sang trái hoặc phải</string>
+    <string name="drag_up_or_down">Kéo lên hoặc xuống</string>
     <string name="border_stroke">Nét</string>
     <string name="shadow_title">Bóng</string>
     <string name="border_stroke_start">Bắt đầu</string>

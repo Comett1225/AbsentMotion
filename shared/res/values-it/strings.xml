@@ -111,6 +111,7 @@
     <string name="community_by">di %1$s</string>
     <string name="transform_3d_rotation">Rotazione 3D</string>
     <string name="transform_free_rotate">Rotazione libera</string>
+    <string name="transform_enable_xyz_rotation">Attiva rotazione XYZ</string>
     <string name="transform_double_tap_pivot">Tocca due volte per spostare il perno</string>
     <string name="transform_double_tap_layer">Tocca due volte per spostare il livello</string>
     <string name="transform_double_click_pivot">Fai doppio clic per spostare il perno</string>
@@ -1688,6 +1689,8 @@
     <string name="camera_move_dolly_zoom">Zoom con carrellata</string>
     <string name="camera_move_handheld">Camera a mano</string>
     <string name="drag_to_move_along_z">Trascina verso l\'alto o il basso per muoverti lungo Z</string>
+    <string name="drag_left_or_right">Trascina a sinistra o a destra</string>
+    <string name="drag_up_or_down">Trascina su o giù</string>
     <string name="border_stroke">Contorno</string>
     <string name="shadow_title">Ombra</string>
     <string name="border_stroke_start">Inizio</string>

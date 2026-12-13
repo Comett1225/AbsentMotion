@@ -111,6 +111,7 @@
     <string name="community_by">por %1$s</string>
     <string name="transform_3d_rotation">Rotação 3D</string>
     <string name="transform_free_rotate">Rotação livre</string>
+    <string name="transform_enable_xyz_rotation">Ativar rotação XYZ</string>
     <string name="transform_double_tap_pivot">Toque duas vezes para mover o pivô</string>
     <string name="transform_double_tap_layer">Toque duas vezes para mover a camada</string>
     <string name="transform_double_click_pivot">Clique duas vezes para mover o pivô</string>
@@ -1688,6 +1689,8 @@
     <string name="camera_move_dolly_zoom">Dolly Zoom</string>
     <string name="camera_move_handheld">Câmera na mão</string>
     <string name="drag_to_move_along_z">Arraste para cima ou para baixo para mover ao longo de Z</string>
+    <string name="drag_left_or_right">Arraste para a esquerda ou direita</string>
+    <string name="drag_up_or_down">Arraste para cima ou para baixo</string>
     <string name="border_stroke">Contorno</string>
     <string name="shadow_title">Sombra</string>
     <string name="border_stroke_start">Início</string>

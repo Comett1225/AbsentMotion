@@ -130,6 +130,10 @@ import app.absentmotion.ui.editor.panels.PanelShape
 import app.absentmotion.ui.editor.panels.dimmed
 import app.absentmotion.ui.editor.panels.formatPlain
 import app.absentmotion.ui.editor.panels.px
+import app.absentmotion.ui.editor.panels.MovePadGroup
+import app.absentmotion.ui.editor.panels.MovePadState
+import app.absentmotion.ui.editor.panels.Turn
+import app.absentmotion.ui.editor.panels.movePadKeyTarget
 import app.absentmotion.ui.editor.panels.turnFor
 import app.absentmotion.ui.theme.Am
 import app.absentmotion.ui.theme.animatedColor
@@ -500,9 +504,17 @@ fun LayerPanel(state: EditorState, modifier: Modifier = Modifier) {
     val catalog by state.engine.effects.collectAsState()
     val threeD = !desk && shown == ROTATE_TAB && (state.settings.rotate3d || layer.hasTilt()) && (selected.kind != "camera" || state.scene.depthOrder)
     val turn = if (move) turnFor(selected, catalog, shown, threeD) else null
+    val moveXyz = move && shown == 0 && state.settings.moveXyzRotation
+    val moveTurn = if (moveXyz) (turnFor(selected, catalog, TILT_TAB, threeD = true) ?: Turn()) else null
+    var movePad by remember(selected.id) { mutableStateOf(MovePadState()) }
+    val moveCanTilt = selected.kind != "camera" || state.scene.depthOrder
+    if (moveXyz && !moveCanTilt && movePad.group == MovePadGroup.Rotation && (movePad.x || movePad.y)) {
+        SideEffect { movePad = MovePadState(MovePadGroup.Rotation, false, false, true) }
+    }
     var menuOpen by remember { mutableStateOf(false) }
     val named = panel != EditorPanel.EditShape && panel != EditorPanel.Camera && panel != EditorPanel.Model && panel != EditorPanel.Light && panel != EditorPanel.Pose && !(move && shown == ROTATE_TAB && turn != null)
     val known = if (!named) null else when {
+        moveXyz && moveTurn != null -> movePadKeyTarget(movePad, moveTurn)
         move -> if (selected.kind == "camera" && shown == SIZE_TAB) KeyTarget(app.absentmotion.model.CameraFov, "60.000000") else TransformTargets[shown]
         panel == EditorPanel.ColorFill && layer.fillType == "color" && !fillMedia -> KeyTarget(PropRef.FillColor, formatColor(layer.fillColor))
         panel == EditorPanel.BorderShadow -> borderShadowTarget(layer)
@@ -518,6 +530,25 @@ fun LayerPanel(state: EditorState, modifier: Modifier = Modifier) {
         return
     }
     val target = if (named) known else state.keyTarget
+    val menuTab = if (moveXyz && movePad.group == MovePadGroup.Rotation) {
+        if ((moveTurn?.effect ?: -1) >= 0 || movePad.z) ROTATE_TAB else TILT_TAB
+    } else shown
+    val menuTurn = if (moveXyz && movePad.group == MovePadGroup.Rotation && (moveTurn?.effect ?: -1) >= 0) moveTurn else turn
+    val menuExtra: @Composable (close: () -> Unit) -> Unit = { close ->
+        if (shown == 0 || shown == PIVOT_TAB) {
+            if (canPivot) MenuRow(stringResource(R.string.a11y_tab_pivot), trailing = if (shown == PIVOT_TAB) PanelIcons.Check else null, divider = false) { state.transformTab = if (shown == PIVOT_TAB) 0 else PIVOT_TAB; close() }
+            MenuRow(stringResource(R.string.transform_enable_xyz_rotation), trailing = if (state.settings.moveXyzRotation) PanelIcons.Check else null, divider = true) {
+                val next = !state.settings.moveXyzRotation
+                state.settings.moveXyzRotation = next
+                if (next && shown == PIVOT_TAB) state.transformTab = 0
+                close()
+            }
+        }
+        if (!desk && shown == ROTATE_TAB && (selected.kind != "camera" || state.scene.depthOrder)) {
+            MenuRow(stringResource(R.string.transform_3d_rotation), enabled = !layer.hasTilt() && (turn?.effect ?: -1) < 0, trailing = if (state.settings.rotate3d || turn != null) PanelIcons.Check else null, divider = turn == null) { state.settings.rotate3d = !state.settings.rotate3d; close() }
+            if (turn != null) MenuRow(stringResource(R.string.transform_free_rotate), trailing = if (state.settings.rotateFree) PanelIcons.Check else null, divider = true) { state.settings.rotateFree = !state.settings.rotateFree; close() }
+        }
+    }
     val buttons: @Composable (Modifier) -> Unit = { cell ->
         FrameButton(PanelIcons.Back, stringResource(R.string.topbar_back), cell.tutorialTarget(if (deskLayout) "back" else null)) { state.stepBack() }
         if (target == null) {
@@ -539,13 +570,7 @@ fun LayerPanel(state: EditorState, modifier: Modifier = Modifier) {
             Box(cell) {
                 FrameButton(PanelIcons.More, stringResource(R.string.effects_more), Modifier.fillMaxSize()) { menuOpen = true }
                 Presence(menuOpen) {
-                    TransformMenu(state, shown, turn, extra = { close ->
-                        if (canPivot && (shown == 0 || shown == PIVOT_TAB)) MenuRow(stringResource(R.string.a11y_tab_pivot), trailing = if (shown == PIVOT_TAB) PanelIcons.Check else null, divider = true) { state.transformTab = if (shown == PIVOT_TAB) 0 else PIVOT_TAB; close() }
-                        if (!desk && shown == ROTATE_TAB && (selected.kind != "camera" || state.scene.depthOrder)) {
-                            MenuRow(stringResource(R.string.transform_3d_rotation), enabled = !layer.hasTilt() && (turn?.effect ?: -1) < 0, trailing = if (state.settings.rotate3d || turn != null) PanelIcons.Check else null, divider = turn == null) { state.settings.rotate3d = !state.settings.rotate3d; close() }
-                            if (turn != null) MenuRow(stringResource(R.string.transform_free_rotate), trailing = if (state.settings.rotateFree) PanelIcons.Check else null, divider = true) { state.settings.rotateFree = !state.settings.rotateFree; close() }
-                        }
-                    }) { menuOpen = false }
+                    TransformMenu(state, menuTab, menuTurn, extra = menuExtra) { menuOpen = false }
                 }
             }
         } else {
@@ -555,7 +580,7 @@ fun LayerPanel(state: EditorState, modifier: Modifier = Modifier) {
     val pad: @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit = {
         if (panel == EditorPanel.BorderShadow && !LocalRail.current) BorderShadowTabs(Modifier.align(if (deskLayout) Alignment.TopEnd else Alignment.CenterEnd).width(168.px).then(if (deskLayout) Modifier.height(PanelHeight) else Modifier.fillMaxHeight()).background(Am.Panel))
         when (panel) {
-            EditorPanel.MoveTransform -> Swap(shown, Modifier.fillMaxSize().tutorialTarget("pad"), rise = 0.dp) { MoveTransformPanel(state, layer, shown, turn, Modifier.fillMaxSize(), if (canPivot) { { state.transformTab = if (shown == PIVOT_TAB) 0 else PIVOT_TAB } } else null) }
+            EditorPanel.MoveTransform -> Swap(shown, Modifier.fillMaxSize().tutorialTarget("pad"), rise = 0.dp) { MoveTransformPanel(state, layer, shown, turn, Modifier.fillMaxSize(), if (canPivot) { { state.transformTab = if (shown == PIVOT_TAB) 0 else PIVOT_TAB } } else null, moveTurn, movePad) { movePad = it } }
             EditorPanel.ColorFill -> ColorFillPanel(state, layer, fillMedia, { fillMedia = it }, Modifier.fillMaxSize())
             EditorPanel.EditShape -> EditShapePanel(state, layer, Modifier.fillMaxSize())
             EditorPanel.Speed -> SpeedPanel(state, layer, Modifier.fillMaxSize())
@@ -626,13 +651,7 @@ fun LayerPanel(state: EditorState, modifier: Modifier = Modifier) {
                             Box(Modifier.align(Alignment.CenterEnd).width(56.dp).fillMaxHeight()) {
                                 FrameButton(PanelIcons.More, stringResource(R.string.effects_more), Modifier.fillMaxSize()) { menuOpen = true }
                                 Presence(menuOpen) {
-                                    TransformMenu(state, shown, turn, extra = { close ->
-                                        if (canPivot && (shown == 0 || shown == PIVOT_TAB)) MenuRow(stringResource(R.string.a11y_tab_pivot), trailing = if (shown == PIVOT_TAB) PanelIcons.Check else null, divider = true) { state.transformTab = if (shown == PIVOT_TAB) 0 else PIVOT_TAB; close() }
-                                        if (!desk && shown == ROTATE_TAB && (selected.kind != "camera" || state.scene.depthOrder)) {
-                                            MenuRow(stringResource(R.string.transform_3d_rotation), enabled = !layer.hasTilt() && (turn?.effect ?: -1) < 0, trailing = if (state.settings.rotate3d || turn != null) PanelIcons.Check else null, divider = turn == null) { state.settings.rotate3d = !state.settings.rotate3d; close() }
-                                            if (turn != null) MenuRow(stringResource(R.string.transform_free_rotate), trailing = if (state.settings.rotateFree) PanelIcons.Check else null, divider = true) { state.settings.rotateFree = !state.settings.rotateFree; close() }
-                                        }
-                                    }) { menuOpen = false }
+                                    TransformMenu(state, menuTab, menuTurn, extra = menuExtra) { menuOpen = false }
                                 }
                             }
                         }
@@ -664,13 +683,7 @@ fun LayerPanel(state: EditorState, modifier: Modifier = Modifier) {
             Box(Modifier.width(44.dp).fillMaxHeight()) {
                 FrameButton(PanelIcons.More, stringResource(R.string.effects_more), Modifier.fillMaxSize()) { menuOpen = true }
                 Presence(menuOpen) {
-                    TransformMenu(state, shown, turn, extra = { close ->
-                        if (canPivot && (shown == 0 || shown == PIVOT_TAB)) MenuRow(stringResource(R.string.a11y_tab_pivot), trailing = if (shown == PIVOT_TAB) PanelIcons.Check else null, divider = true) { state.transformTab = if (shown == PIVOT_TAB) 0 else PIVOT_TAB; close() }
-                        if (!desk && shown == ROTATE_TAB && (selected.kind != "camera" || state.scene.depthOrder)) {
-                            MenuRow(stringResource(R.string.transform_3d_rotation), enabled = !layer.hasTilt() && (turn?.effect ?: -1) < 0, trailing = if (state.settings.rotate3d || turn != null) PanelIcons.Check else null, divider = turn == null) { state.settings.rotate3d = !state.settings.rotate3d; close() }
-                            if (turn != null) MenuRow(stringResource(R.string.transform_free_rotate), trailing = if (state.settings.rotateFree) PanelIcons.Check else null, divider = true) { state.settings.rotateFree = !state.settings.rotateFree; close() }
-                        }
-                    }) { menuOpen = false }
+                    TransformMenu(state, menuTab, menuTurn, extra = menuExtra) { menuOpen = false }
                 }
             }
         }

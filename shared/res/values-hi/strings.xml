@@ -111,6 +111,7 @@
     <string name="community_by">%1$s द्वारा</string>
     <string name="transform_3d_rotation">3D रोटेशन</string>
     <string name="transform_free_rotate">फ़्री रोटेट</string>
+    <string name="transform_enable_xyz_rotation">XYZ घुमाव सक्षम करें</string>
     <string name="transform_double_tap_pivot">पिवट मूव करने के लिए दो बार टैप करें</string>
     <string name="transform_double_tap_layer">लेयर मूव करने के लिए दो बार टैप करें</string>
     <string name="transform_double_click_pivot">पिवट मूव करने के लिए डबल क्लिक करें</string>
@@ -1668,6 +1669,8 @@
     <string name="camera_move_dolly_zoom">डॉली ज़ूम</string>
     <string name="camera_move_handheld">हैंडहेल्ड</string>
     <string name="drag_to_move_along_z">Z के साथ मूव करने के लिए ऊपर या नीचे ड्रैग करें</string>
+    <string name="drag_left_or_right">बाएं या दाएं खींचें</string>
+    <string name="drag_up_or_down">ऊपर या नीचे खींचें</string>
     <string name="border_stroke">स्ट्रोक</string>
     <string name="shadow_title">शैडो</string>
     <string name="border_stroke_start">शुरू</string>

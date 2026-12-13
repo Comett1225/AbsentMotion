@@ -111,6 +111,7 @@
     <string name="community_by">از %1$s</string>
     <string name="transform_3d_rotation">‏3D روٹیشن</string>
     <string name="transform_free_rotate">فری روٹیٹ</string>
+    <string name="transform_enable_xyz_rotation">‏XYZ گردش فعال کریں</string>
     <string name="transform_double_tap_pivot">پیوٹ ہلانے کے لیے دو بار ٹیپ کریں</string>
     <string name="transform_double_tap_layer">لیئر ہلانے کے لیے دو بار ٹیپ کریں</string>
     <string name="transform_double_click_pivot">پیوٹ ہلانے کے لیے دو بار کلک کریں</string>
@@ -1668,6 +1669,8 @@
     <string name="camera_move_dolly_zoom">ڈولی زوم</string>
     <string name="camera_move_handheld">ہینڈ ہیلڈ</string>
     <string name="drag_to_move_along_z">‏Z کے ساتھ حرکت کرنے کے لیے اوپر یا نیچے ڈریگ کریں</string>
+    <string name="drag_left_or_right">‏بائیں یا دائیں گھسیٹیں</string>
+    <string name="drag_up_or_down">‏اوپر یا نیچے گھسیٹیں</string>
     <string name="border_stroke">اسٹروک</string>
     <string name="shadow_title">شیڈو</string>
     <string name="border_stroke_start">شروع</string>

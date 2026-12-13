@@ -111,6 +111,7 @@
     <string name="community_by">โดย %1$s</string>
     <string name="transform_3d_rotation">การหมุน 3D</string>
     <string name="transform_free_rotate">หมุนอิสระ</string>
+    <string name="transform_enable_xyz_rotation">เปิดใช้งานการหมุน XYZ</string>
     <string name="transform_double_tap_pivot">แตะสองครั้งเพื่อย้ายจุดหมุน</string>
     <string name="transform_double_tap_layer">แตะสองครั้งเพื่อย้ายเลเยอร์</string>
     <string name="transform_double_click_pivot">ดับเบิลคลิกเพื่อย้ายจุดหมุน</string>
@@ -1648,6 +1649,8 @@
     <string name="camera_move_dolly_zoom">ดอลลีซูม</string>
     <string name="camera_move_handheld">ถือกล้อง</string>
     <string name="drag_to_move_along_z">ลากขึ้นหรือลงเพื่อเลื่อนตามแกน Z</string>
+    <string name="drag_left_or_right">ลากไปทางซ้ายหรือขวา</string>
+    <string name="drag_up_or_down">ลากขึ้นหรือลง</string>
     <string name="border_stroke">เส้นขอบ</string>
     <string name="shadow_title">เงา</string>
     <string name="border_stroke_start">เริ่ม</string>

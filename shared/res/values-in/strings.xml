@@ -111,6 +111,7 @@
     <string name="community_by">oleh %1$s</string>
     <string name="transform_3d_rotation">Rotasi 3D</string>
     <string name="transform_free_rotate">Putar bebas</string>
+    <string name="transform_enable_xyz_rotation">Aktifkan rotasi XYZ</string>
     <string name="transform_double_tap_pivot">Ketuk dua kali untuk memindahkan pivot</string>
     <string name="transform_double_tap_layer">Ketuk dua kali untuk memindahkan lapisan</string>
     <string name="transform_double_click_pivot">Klik dua kali untuk memindahkan pivot</string>
@@ -1648,6 +1649,8 @@
     <string name="camera_move_dolly_zoom">Dolly zoom</string>
     <string name="camera_move_handheld">Kamera genggam</string>
     <string name="drag_to_move_along_z">Seret ke atas atau ke bawah untuk memindahkan sepanjang Z</string>
+    <string name="drag_left_or_right">Seret ke kiri atau ke kanan</string>
+    <string name="drag_up_or_down">Seret ke atas atau ke bawah</string>
     <string name="border_stroke">Stroke</string>
     <string name="shadow_title">Bayangan</string>
     <string name="border_stroke_start">Awal</string>
