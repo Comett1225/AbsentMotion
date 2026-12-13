@@ -111,6 +111,7 @@
     <string name="community_by">%1$s作</string>
     <string name="transform_3d_rotation">3D回転</string>
     <string name="transform_free_rotate">自由回転</string>
+    <string name="transform_enable_xyz_rotation">XYZ回転を有効にする</string>
     <string name="transform_double_tap_pivot">ダブルタップしてピボットを移動</string>
     <string name="transform_double_tap_layer">ダブルタップしてレイヤーを移動</string>
     <string name="transform_double_click_pivot">ダブルクリックしてピボットを移動</string>
@@ -1648,6 +1649,8 @@
     <string name="camera_move_dolly_zoom">ドリーズーム</string>
     <string name="camera_move_handheld">ハンドヘルド</string>
     <string name="drag_to_move_along_z">上下にドラッグしてZ軸に沿って移動</string>
+    <string name="drag_left_or_right">左右にドラッグ</string>
+    <string name="drag_up_or_down">上下にドラッグ</string>
     <string name="border_stroke">ストローク</string>
     <string name="shadow_title">影</string>
     <string name="border_stroke_start">開始</string>

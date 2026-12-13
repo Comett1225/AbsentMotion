@@ -111,6 +111,7 @@
     <string name="community_by">Автор: %1$s</string>
     <string name="transform_3d_rotation">3D-обертання</string>
     <string name="transform_free_rotate">Вільне обертання</string>
+    <string name="transform_enable_xyz_rotation">Увімкнути обертання XYZ</string>
     <string name="transform_double_tap_pivot">Двічі торкніться, щоб перемістити опорну точку</string>
     <string name="transform_double_tap_layer">Двічі торкніться, щоб перемістити шар</string>
     <string name="transform_double_click_pivot">Двічі клацніть, щоб перемістити опорну точку</string>
@@ -1708,6 +1709,8 @@
     <string name="camera_move_dolly_zoom">Ефект Вертіго</string>
     <string name="camera_move_handheld">З рук</string>
     <string name="drag_to_move_along_z">Тягніть угору або вниз, щоб рухатися вздовж Z</string>
+    <string name="drag_left_or_right">Перетягуйте ліворуч або праворуч</string>
+    <string name="drag_up_or_down">Перетягуйте вгору або вниз</string>
     <string name="border_stroke">Обведення</string>
     <string name="shadow_title">Тінь</string>
     <string name="border_stroke_start">Початок</string>

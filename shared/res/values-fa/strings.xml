@@ -111,6 +111,7 @@
     <string name="community_by">توسط %1$s</string>
     <string name="transform_3d_rotation">چرخش سه‌بعدی</string>
     <string name="transform_free_rotate">چرخش آزاد</string>
+    <string name="transform_enable_xyz_rotation">‏فعال کردن چرخش XYZ</string>
     <string name="transform_double_tap_pivot">برای جابه‌جایی محور دو بار ضربه بزنید</string>
     <string name="transform_double_tap_layer">برای جابه‌جایی لایه دو بار ضربه بزنید</string>
     <string name="transform_double_click_pivot">برای جابه‌جایی محور دو بار کلیک کنید</string>
@@ -1668,6 +1669,8 @@
     <string name="camera_move_dolly_zoom">دالی زوم</string>
     <string name="camera_move_handheld">دستی</string>
     <string name="drag_to_move_along_z">برای حرکت در محور Z، بالا یا پایین بکشید</string>
+    <string name="drag_left_or_right">‏به چپ یا راست بکشید</string>
+    <string name="drag_up_or_down">‏به بالا یا پایین بکشید</string>
     <string name="border_stroke">استروک</string>
     <string name="shadow_title">سایه</string>
     <string name="border_stroke_start">شروع</string>

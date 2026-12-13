@@ -111,6 +111,7 @@
     <string name="community_by">von %1$s</string>
     <string name="transform_3d_rotation">3D-Drehung</string>
     <string name="transform_free_rotate">Freies Drehen</string>
+    <string name="transform_enable_xyz_rotation">XYZ-Drehung aktivieren</string>
     <string name="transform_double_tap_pivot">Doppeltippen, um den Drehpunkt zu verschieben</string>
     <string name="transform_double_tap_layer">Doppeltippen, um die Ebene zu verschieben</string>
     <string name="transform_double_click_pivot">Doppelklicken, um den Drehpunkt zu verschieben</string>
@@ -1668,6 +1669,8 @@
     <string name="camera_move_dolly_zoom">Dolly-Zoom</string>
     <string name="camera_move_handheld">Handkamera</string>
     <string name="drag_to_move_along_z">Zum Verschieben entlang der Z-Achse nach oben oder unten ziehen</string>
+    <string name="drag_left_or_right">Nach links oder rechts ziehen</string>
+    <string name="drag_up_or_down">Nach oben oder unten ziehen</string>
     <string name="border_stroke">Kontur</string>
     <string name="shadow_title">Schatten</string>
     <string name="border_stroke_start">Anfang</string>

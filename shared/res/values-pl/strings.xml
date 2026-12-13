@@ -111,6 +111,7 @@
     <string name="community_by">autor: %1$s</string>
     <string name="transform_3d_rotation">Obrót 3D</string>
     <string name="transform_free_rotate">Swobodny obrót</string>
+    <string name="transform_enable_xyz_rotation">Włącz obrót XYZ</string>
     <string name="transform_double_tap_pivot">Dotknij dwukrotnie, aby przesunąć punkt obrotu</string>
     <string name="transform_double_tap_layer">Dotknij dwukrotnie, aby przesunąć warstwę</string>
     <string name="transform_double_click_pivot">Kliknij dwukrotnie, aby przesunąć punkt obrotu</string>
@@ -1708,6 +1709,8 @@
     <string name="camera_move_dolly_zoom">Najazd z zoomem</string>
     <string name="camera_move_handheld">Z ręki</string>
     <string name="drag_to_move_along_z">Przeciągnij w górę lub w dół, aby przesunąć wzdłuż osi Z</string>
+    <string name="drag_left_or_right">Przeciągnij w lewo lub w prawo</string>
+    <string name="drag_up_or_down">Przeciągnij w górę lub w dół</string>
     <string name="border_stroke">Obrys</string>
     <string name="shadow_title">Cień</string>
     <string name="border_stroke_start">Początek</string>

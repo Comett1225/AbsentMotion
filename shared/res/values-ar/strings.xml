@@ -111,6 +111,7 @@
     <string name="community_by">بواسطة %1$s</string>
     <string name="transform_3d_rotation">تدوير 3D</string>
     <string name="transform_free_rotate">تدوير حر</string>
+    <string name="transform_enable_xyz_rotation">‏تفعيل دوران XYZ</string>
     <string name="transform_double_tap_pivot">انقر مرتين لنقل المحور</string>
     <string name="transform_double_tap_layer">انقر مرتين لنقل الطبقة</string>
     <string name="transform_double_click_pivot">انقر نقرًا مزدوجًا لنقل المحور</string>
@@ -1748,6 +1749,8 @@
     <string name="camera_move_dolly_zoom">دولي زوم</string>
     <string name="camera_move_handheld">اهتزاز يدوي</string>
     <string name="drag_to_move_along_z">اسحب لأعلى أو لأسفل للتحريك على المحور Z</string>
+    <string name="drag_left_or_right">‏اسحب لليسار أو لليمين</string>
+    <string name="drag_up_or_down">‏اسحب لأعلى أو لأسفل</string>
     <string name="border_stroke">خط</string>
     <string name="shadow_title">ظل</string>
     <string name="border_stroke_start">بداية</string>

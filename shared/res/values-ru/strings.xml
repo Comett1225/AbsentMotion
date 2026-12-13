@@ -111,6 +111,7 @@
     <string name="community_by">автор: %1$s</string>
     <string name="transform_3d_rotation">3D-поворот</string>
     <string name="transform_free_rotate">Свободный поворот</string>
+    <string name="transform_enable_xyz_rotation">Включить вращение XYZ</string>
     <string name="transform_double_tap_pivot">Дважды коснитесь, чтобы переместить опорную точку</string>
     <string name="transform_double_tap_layer">Дважды коснитесь, чтобы переместить слой</string>
     <string name="transform_double_click_pivot">Дважды щёлкните, чтобы переместить опорную точку</string>
@@ -1708,6 +1709,8 @@
     <string name="camera_move_dolly_zoom">Долли-зум</string>
     <string name="camera_move_handheld">С рук</string>
     <string name="drag_to_move_along_z">Перетащите вверх или вниз, чтобы переместить по Z</string>
+    <string name="drag_left_or_right">Перетаскивайте влево или вправо</string>
+    <string name="drag_up_or_down">Перетаскивайте вверх или вниз</string>
     <string name="border_stroke">Обводка</string>
     <string name="shadow_title">Тень</string>
     <string name="border_stroke_start">Начало</string>

@@ -111,6 +111,7 @@
     <string name="community_by">作者：%1$s</string>
     <string name="transform_3d_rotation">3D旋转</string>
     <string name="transform_free_rotate">自由旋转</string>
+    <string name="transform_enable_xyz_rotation">启用 XYZ 旋转</string>
     <string name="transform_double_tap_pivot">双击以移动锚点</string>
     <string name="transform_double_tap_layer">双击以移动图层</string>
     <string name="transform_double_click_pivot">双击以移动锚点</string>
@@ -1648,6 +1649,8 @@
     <string name="camera_move_dolly_zoom">滑动变焦</string>
     <string name="camera_move_handheld">手持</string>
     <string name="drag_to_move_along_z">上下拖动以沿Z轴移动</string>
+    <string name="drag_left_or_right">左右拖动</string>
+    <string name="drag_up_or_down">上下拖动</string>
     <string name="border_stroke">描边</string>
     <string name="shadow_title">阴影</string>
     <string name="border_stroke_start">起点</string>

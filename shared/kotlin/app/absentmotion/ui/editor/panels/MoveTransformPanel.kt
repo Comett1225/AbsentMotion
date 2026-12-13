@@ -81,12 +81,67 @@ import kotlin.math.sin
 import androidx.compose.ui.res.stringResource
 import app.absentmotion.R
 import app.absentmotion.ui.HoldName
+import app.absentmotion.ui.editor.TransformTargets
+
+internal enum class MovePadGroup { Position, Rotation }
+
+internal data class MovePadState(
+    val group: MovePadGroup = MovePadGroup.Position,
+    val x: Boolean = true,
+    val y: Boolean = true,
+    val z: Boolean = false,
+)
+
+internal fun toggleMovePadAxis(current: MovePadState, group: MovePadGroup, axis: Int): MovePadState {
+    if (group != current.group) return MovePadState(group, axis == 0, axis == 1, axis == 2)
+    if (axis == 2) return MovePadState(group, false, false, true)
+    val isX = axis == 0
+    if (current.z) return MovePadState(group, isX, !isX, false)
+    val nextX = if (isX) !current.x else current.x
+    val nextY = if (isX) current.y else !current.y
+    if (!nextX && !nextY) return current
+    return MovePadState(group, nextX, nextY, false)
+}
+
+internal fun movePadRotationDelta(pad: MovePadState, dx: Float, dy: Float, canTilt: Boolean = true): FloatArray {
+    if (pad.group != MovePadGroup.Rotation) return floatArrayOf(0f, 0f, 0f)
+    val rx = if (canTilt && pad.x) -dy * TURN_PER_DP else 0f
+    val ry = if (canTilt && pad.y) dx * TURN_PER_DP else 0f
+    val rz = if (pad.z) dx * TURN_PER_DP else 0f
+    return floatArrayOf(rx, ry, rz)
+}
+
+internal enum class MovePadAxisGuide { None, Horizontal, Vertical }
+
+internal fun movePadAxisGuide(pad: MovePadState): MovePadAxisGuide = when {
+    pad.group == MovePadGroup.Position && pad.z -> MovePadAxisGuide.Vertical
+    pad.group == MovePadGroup.Position && pad.x && !pad.y -> MovePadAxisGuide.Horizontal
+    pad.group == MovePadGroup.Position && pad.y && !pad.x -> MovePadAxisGuide.Vertical
+    pad.group == MovePadGroup.Rotation && pad.z -> MovePadAxisGuide.Horizontal
+    pad.group == MovePadGroup.Rotation && pad.x && !pad.y -> MovePadAxisGuide.Vertical
+    pad.group == MovePadGroup.Rotation && pad.y && !pad.x -> MovePadAxisGuide.Horizontal
+    else -> MovePadAxisGuide.None
+}
+
+internal fun movePadKeyTarget(pad: MovePadState, turn: Turn): app.absentmotion.editor.KeyTarget =
+    if (pad.group == MovePadGroup.Rotation) turn.target(if (pad.z) 2 else if (pad.y && !pad.x) 1 else 0)
+    else TransformTargets[0]
 
 @Composable
-internal fun MoveTransformPanel(state: EditorState, layer: Layer, tab: Int, turn: Turn?, modifier: Modifier = Modifier, onFlip: (() -> Unit)? = null) {
+internal fun MoveTransformPanel(
+    state: EditorState,
+    layer: Layer,
+    tab: Int,
+    turn: Turn?,
+    modifier: Modifier = Modifier,
+    onFlip: (() -> Unit)? = null,
+    moveTurn: Turn? = null,
+    movePad: MovePadState = MovePadState(),
+    onMovePad: (MovePadState) -> Unit = {},
+) {
     Box(modifier) {
         when (tab) {
-            0 -> PositionTab(state, layer, onFlip)
+            0 -> PositionTab(state, layer, onFlip, moveTurn, movePad, onMovePad)
             1 -> when {
                 turn == null -> RotationTab(state, layer)
                 deskLayout || state.settings.rotateFree -> TurnTab(state, layer, turn)
@@ -101,13 +156,29 @@ internal fun MoveTransformPanel(state: EditorState, layer: Layer, tab: Int, turn
 }
 
 @Composable
-private fun PositionTab(state: EditorState, layer: Layer, onFlip: (() -> Unit)?) {
+private fun PositionTab(state: EditorState, layer: Layer, onFlip: (() -> Unit)?, moveTurn: Turn? = null, movePad: MovePadState = MovePadState(), onMovePad: (MovePadState) -> Unit = {}) {
     val at = layer.location
     var depth by remember(layer.id) { mutableStateOf(false) }
     val deep by rememberUpdatedState(depth)
+    val canTilt = layer.kind != "camera" || state.scene.depthOrder
+    val padNow by rememberUpdatedState(movePad)
+    val turnNow by rememberUpdatedState(moveTurn)
+    val canTiltNow by rememberUpdatedState(canTilt)
     fun openKeypad(active: Int) {
         val fields = listOf(KeypadField("X", at[0]), KeypadField("Y", at[1]), KeypadField("Z", at[2]))
         state.keypad = KeypadRequest(fields, active) { v -> state.editSelected { it.withTransform("location", v[0], v[1], v[2]) } }
+    }
+    fun openRotKeypad(active: Int) {
+        val t = turnNow ?: return
+        val rot = t.values(layer)
+        if (canTilt) {
+            val fields = listOf(KeypadField("ROT X", rot[0], "\u00B0"), KeypadField("ROT Y", rot[1], "\u00B0"), KeypadField("ROT Z", rot[2], "\u00B0"))
+            state.keypad = KeypadRequest(fields, active) { v -> state.editSelected { t.withValues(it, v.toFloatArray()) } }
+        } else {
+            state.keypad = KeypadRequest(listOf(KeypadField("ROT Z", rot[2], "\u00B0")), 0) { v ->
+                state.editSelected { l -> t.values(l).let { cur -> t.withValues(l, floatArrayOf(cur[0], cur[1], v[0])) } }
+            }
+        }
     }
     var others by remember { mutableStateOf(emptyList<SnapOther>()) }
     LaunchedEffect(layer.id, state.scene.node) {
@@ -134,6 +205,7 @@ private fun PositionTab(state: EditorState, layer: Layer, onFlip: (() -> Unit)?)
         Modifier.fillMaxSize().holdAndDoubleTap(timing, FlipSlop, onFlip).then(app.absentmotion.platform.dragPastEdge()).pointerInput(state) {
             var axes = SnapAxis(emptyList()) to SnapAxis(emptyList())
             var origin = now.location
+            var rotOrigin = FloatArray(3)
             var travel = Offset.Zero
             var shown = Offset.Zero
             var scale = 1f
@@ -141,59 +213,173 @@ private fun PositionTab(state: EditorState, layer: Layer, onFlip: (() -> Unit)?)
             detectDragGestures(
                 onDragStart = {
                     scale = 0f
-                    axes = if (state.playing) SnapAxis(emptyList()) to SnapAxis(emptyList()) else start(); origin = now.location; travel = Offset.Zero; shown = Offset.Zero
-                    state.snapGuides = if (deep || state.playing) emptyList() else axes.first.guidesAt(0f) + axes.second.guidesAt(0f)
+                    origin = now.location
+                    rotOrigin = turnNow?.values(now) ?: FloatArray(3)
+                    travel = Offset.Zero
+                    shown = Offset.Zero
+                    val posXY = if (turnNow == null) !deep else (padNow.group == MovePadGroup.Position && (padNow.x || padNow.y))
+                    axes = if (state.playing || !posXY) SnapAxis(emptyList()) to SnapAxis(emptyList()) else start()
+                    state.snapGuides = if (state.playing || !posXY) emptyList() else {
+                        val useX = turnNow == null || padNow.x
+                        val useY = turnNow == null || padNow.y
+                        (if (useX) axes.first.guidesAt(0f) else emptyList()) + (if (useY) axes.second.guidesAt(0f) else emptyList())
+                    }
                 },
                 onDragEnd = ::done, onDragCancel = ::done,
             ) { change, drag ->
                 change.consume()
                 if (scale == 0f) scale = if (timing.heldBeforeMoving(change.uptimeMillis, viewConfiguration.longPressTimeoutMillis)) FINE_FACTOR else 1f
-                if (deep) {
+                val activeTurn = turnNow
+                if (activeTurn != null && padNow.group == MovePadGroup.Rotation) {
+                    travel += drag / density * scale
+                    val delta = movePadRotationDelta(padNow, travel.x, travel.y, canTiltNow)
+                    val next = floatArrayOf(rotOrigin[0] + delta[0], rotOrigin[1] + delta[1], rotOrigin[2] + delta[2])
+                    state.editSelected(key = "move-rot") { l -> activeTurn.withValues(l, next) }
+                    return@detectDragGestures
+                }
+                if (if (activeTurn == null) deep else padNow.z) {
                     travel += drag / density * scale
                     state.editSelected(key = "move-z") { l -> l.withTransform("location", origin[0], origin[1], origin[2] - travel.y) }
                     return@detectDragGestures
                 }
+                val useX = activeTurn == null || padNow.x
+                val useY = activeTurn == null || padNow.y
                 travel += drag / density * scale
-                val snapped = if (state.playing) travel else Offset(axes.first.map(travel.x), axes.second.map(travel.y))
+                val dx = if (useX) travel.x else 0f
+                val dy = if (useY) travel.y else 0f
+                val snapped = if (state.playing) Offset(dx, dy) else Offset(if (useX) axes.first.map(dx) else 0f, if (useY) axes.second.map(dy) else 0f)
                 val step = snapped - shown
                 shown = snapped
-                val guides = if (state.playing) emptyList() else (if (step.x == 0f) axes.first.guidesAt(snapped.x) else emptyList()) +
-                    (if (step.y == 0f) axes.second.guidesAt(snapped.y) else emptyList())
+                val guides = if (state.playing) emptyList() else (if (useX && step.x == 0f) axes.first.guidesAt(snapped.x) else emptyList()) +
+                    (if (useY && step.y == 0f) axes.second.guidesAt(snapped.y) else emptyList())
                 if (guides.any { it !in state.snapGuides }) tick(HapticFeedbackType.SegmentTick)
                 state.snapGuides = if (state.playing) emptyList() else guides
-                if (step != Offset.Zero) state.editSelected(key = "move") { l -> l.withTransform("location", origin[0] + snapped.x, origin[1] + snapped.y, l.location[2]) }
+                if (step != Offset.Zero) state.editSelected(key = "move") { l ->
+                    l.withTransform(
+                        "location",
+                        if (useX) origin[0] + snapped.x else l.location[0],
+                        if (useY) origin[1] + snapped.y else l.location[1],
+                        l.location[2],
+                    )
+                }
             }
         },
     ) {
         TrackpadCorners()
-        Box(if (deskLayout) Modifier.fillMaxWidth().height(app.absentmotion.ui.editor.PanelHeight) else Modifier.matchParentSize(), Alignment.Center) {
+        val hintBox = (if (deskLayout) Modifier.fillMaxWidth().height(app.absentmotion.ui.editor.PanelHeight) else Modifier.matchParentSize())
+            .then(if (moveTurn != null) Modifier.padding(top = 200.px) else Modifier)
+        Box(hintBox, Alignment.Center) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                TrackpadHint(stringResource(if (depth) R.string.drag_to_move_along_z else R.string.drag_here_to_move_the_layer), Modifier)
-                if (onFlip != null && !depth) FlipHint(stringResource(if (deskLayout) R.string.transform_double_click_pivot else R.string.transform_double_tap_pivot))
+                val guide = if (moveTurn == null) MovePadAxisGuide.None else movePadAxisGuide(movePad)
+                if (guide != MovePadAxisGuide.None) {
+                    MovePadGuide(guide)
+                    Spacer(Modifier.height(6.dp))
+                }
+                val hintId = if (moveTurn == null) {
+                    if (depth) R.string.drag_to_move_along_z else R.string.drag_here_to_move_the_layer
+                } else when {
+                    movePad.group == MovePadGroup.Position && movePad.z -> R.string.drag_to_move_along_z
+                    guide == MovePadAxisGuide.Horizontal -> R.string.drag_left_or_right
+                    guide == MovePadAxisGuide.Vertical -> R.string.drag_up_or_down
+                    movePad.group == MovePadGroup.Rotation -> R.string.drag_here_to_rotate_in_3d
+                    else -> R.string.drag_here_to_move_the_layer
+                }
+                TrackpadHint(stringResource(hintId), Modifier)
+                val showFlip = onFlip != null && (if (moveTurn == null) !depth else (movePad.group == MovePadGroup.Position && movePad.x && movePad.y))
+                if (showFlip) FlipHint(stringResource(if (deskLayout) R.string.transform_double_click_pivot else R.string.transform_double_tap_pivot))
             }
         }
-        Column(Modifier.align(Alignment.TopCenter).padding(top = 17.px)) {
-            Row {
-                Row(Modifier.width(354.px).height(70.px).clip(PanelShape).background(Am.Field)) {
-                    ValueCell(formatFixed(at[0], 2), if (depth) Am.OnDark else Am.Accent, Modifier.weight(1f), "X", { depth = false }) { depth = false; openKeypad(0) }
-                    ValueCell(formatFixed(at[1], 2), if (depth) Am.OnDark else Am.Accent, Modifier.weight(1f), "Y", { depth = false }) { depth = false; openKeypad(1) }
+        if (moveTurn == null) {
+            Column(Modifier.align(Alignment.TopCenter).padding(top = 17.px)) {
+                Row {
+                    Row(Modifier.width(354.px).height(70.px).clip(PanelShape).background(Am.Field)) {
+                        ValueCell(formatFixed(at[0], 2), if (depth) Am.OnDark else Am.Accent, Modifier.weight(1f), "X", { depth = false }) { depth = false; openKeypad(0) }
+                        ValueCell(formatFixed(at[1], 2), if (depth) Am.OnDark else Am.Accent, Modifier.weight(1f), "Y", { depth = false }) { depth = false; openKeypad(1) }
+                    }
+                    Spacer(Modifier.width(20.px))
+                    NumberBox(formatFixed(at[2], 2), if (depth) Am.Accent else Am.OnDark, Modifier.width(177.px).height(70.px), fontSize = 10.5f, onSelect = { depth = true }) { depth = true; openKeypad(2) }
                 }
-                Spacer(Modifier.width(20.px))
-                NumberBox(formatFixed(at[2], 2), if (depth) Am.Accent else Am.OnDark, Modifier.width(177.px).height(70.px), fontSize = 10.5f, onSelect = { depth = true }) { depth = true; openKeypad(2) }
+                Row(Modifier.height(23.px)) {
+                    Caption("X", Modifier.width(177.px).fillMaxHeight())
+                    Caption("Y", Modifier.width(177.px).fillMaxHeight())
+                    Spacer(Modifier.width(20.px))
+                    Caption("Z", Modifier.width(177.px).fillMaxHeight())
+                }
             }
-            Row(Modifier.height(23.px)) {
-                Caption("X", Modifier.width(177.px).fillMaxHeight())
-                Caption("Y", Modifier.width(177.px).fillMaxHeight())
-                Spacer(Modifier.width(20.px))
-                Caption("Z", Modifier.width(177.px).fillMaxHeight())
+        } else {
+            val rot = moveTurn.values(layer)
+            val rotXColor = if (canTilt && movePad.group == MovePadGroup.Rotation && movePad.x) Am.Accent else Am.OnDark
+            val rotYColor = if (canTilt && movePad.group == MovePadGroup.Rotation && movePad.y) Am.Accent else Am.OnDark
+            val rotZColor = if (movePad.group == MovePadGroup.Rotation && movePad.z) Am.Accent else Am.OnDark
+            Column(Modifier.align(Alignment.TopCenter).padding(top = 14.px)) {
+                Row {
+                    Row(Modifier.width(354.px).height(64.px).clip(PanelShape).background(Am.Field)) {
+                        ValueCell(formatFixed(at[0], 2), if (movePad.group == MovePadGroup.Position && movePad.x) Am.Accent else Am.OnDark, Modifier.weight(1f), "X", { onMovePad(toggleMovePadAxis(movePad, MovePadGroup.Position, 0)) }) { onMovePad(MovePadState(MovePadGroup.Position, true, false, false)); openKeypad(0) }
+                        ValueCell(formatFixed(at[1], 2), if (movePad.group == MovePadGroup.Position && movePad.y) Am.Accent else Am.OnDark, Modifier.weight(1f), "Y", { onMovePad(toggleMovePadAxis(movePad, MovePadGroup.Position, 1)) }) { onMovePad(MovePadState(MovePadGroup.Position, false, true, false)); openKeypad(1) }
+                    }
+                    Spacer(Modifier.width(20.px))
+                    NumberBox(formatFixed(at[2], 2), if (movePad.group == MovePadGroup.Position && movePad.z) Am.Accent else Am.OnDark, Modifier.width(177.px).height(64.px), fontSize = 10.5f, onSelect = { onMovePad(toggleMovePadAxis(movePad, MovePadGroup.Position, 2)) }) { onMovePad(MovePadState(MovePadGroup.Position, false, false, true)); openKeypad(2) }
+                }
+                Row(Modifier.height(20.px)) {
+                    Caption("X", Modifier.width(177.px).fillMaxHeight())
+                    Caption("Y", Modifier.width(177.px).fillMaxHeight())
+                    Spacer(Modifier.width(20.px))
+                    Caption("Z", Modifier.width(177.px).fillMaxHeight())
+                }
+                Spacer(Modifier.height(8.px))
+                Row {
+                    Row(Modifier.width(354.px).height(64.px).clip(PanelShape).background(Am.Field)) {
+                        ValueCell(formatFixed(rot[0], 1) + "\u00BA", rotXColor, if (canTilt) Modifier.weight(1f) else Modifier.weight(1f).dimmed(), "ROT X", { if (canTilt) onMovePad(toggleMovePadAxis(movePad, MovePadGroup.Rotation, 0)) }, enabled = canTilt) { if (canTilt) { onMovePad(MovePadState(MovePadGroup.Rotation, true, false, false)); openRotKeypad(0) } }
+                        ValueCell(formatFixed(rot[1], 1) + "\u00BA", rotYColor, if (canTilt) Modifier.weight(1f) else Modifier.weight(1f).dimmed(), "ROT Y", { if (canTilt) onMovePad(toggleMovePadAxis(movePad, MovePadGroup.Rotation, 1)) }, enabled = canTilt) { if (canTilt) { onMovePad(MovePadState(MovePadGroup.Rotation, false, true, false)); openRotKeypad(1) } }
+                    }
+                    Spacer(Modifier.width(20.px))
+                    NumberBox(formatFixed(rot[2], 1) + "\u00BA", rotZColor, Modifier.width(177.px).height(64.px), fontSize = 10.5f, onSelect = { onMovePad(toggleMovePadAxis(movePad, MovePadGroup.Rotation, 2)) }) { onMovePad(MovePadState(MovePadGroup.Rotation, false, false, true)); openRotKeypad(2) }
+                }
+                Row(Modifier.height(20.px)) {
+                    Caption("ROT X", Modifier.width(177.px).fillMaxHeight())
+                    Caption("ROT Y", Modifier.width(177.px).fillMaxHeight())
+                    Spacer(Modifier.width(20.px))
+                    Caption("ROT Z", Modifier.width(177.px).fillMaxHeight())
+                }
             }
         }
     }
 }
 
 @Composable
-private fun ValueCell(text: String, color: Color, modifier: Modifier, label: String? = null, onSelect: (() -> Unit)? = null, onType: () -> Unit) {
-    Box(modifier.fillMaxHeight().typeOnDoubleTap(onSelect = onSelect, onType = onType).semantics(mergeDescendants = true) { if (label != null) contentDescription = "$label, $text" }, contentAlignment = Alignment.Center) {
+private fun MovePadGuide(guide: MovePadAxisGuide) {
+    if (guide == MovePadAxisGuide.None) return
+    val color = Am.Accent.copy(alpha = 0.75f)
+    val modifier = if (guide == MovePadAxisGuide.Horizontal) Modifier.width(104.dp).height(16.dp) else Modifier.width(16.dp).height(44.dp)
+    Canvas(modifier) {
+        val stroke = 1.75.dp.toPx()
+        val arrow = 5.dp.toPx()
+        val pad = stroke
+        if (guide == MovePadAxisGuide.Horizontal) {
+            val y = size.height / 2f
+            val left = pad
+            val right = size.width - pad
+            drawLine(color, Offset(left, y), Offset(right, y), stroke, StrokeCap.Round)
+            drawLine(color, Offset(left, y), Offset(left + arrow, y - arrow), stroke, StrokeCap.Round)
+            drawLine(color, Offset(left, y), Offset(left + arrow, y + arrow), stroke, StrokeCap.Round)
+            drawLine(color, Offset(right, y), Offset(right - arrow, y - arrow), stroke, StrokeCap.Round)
+            drawLine(color, Offset(right, y), Offset(right - arrow, y + arrow), stroke, StrokeCap.Round)
+        } else {
+            val x = size.width / 2f
+            val top = pad
+            val bottom = size.height - pad
+            drawLine(color, Offset(x, top), Offset(x, bottom), stroke, StrokeCap.Round)
+            drawLine(color, Offset(x, top), Offset(x - arrow, top + arrow), stroke, StrokeCap.Round)
+            drawLine(color, Offset(x, top), Offset(x + arrow, top + arrow), stroke, StrokeCap.Round)
+            drawLine(color, Offset(x, bottom), Offset(x - arrow, bottom - arrow), stroke, StrokeCap.Round)
+            drawLine(color, Offset(x, bottom), Offset(x + arrow, bottom - arrow), stroke, StrokeCap.Round)
+        }
+    }
+}
+
+@Composable
+private fun ValueCell(text: String, color: Color, modifier: Modifier, label: String? = null, onSelect: (() -> Unit)? = null, enabled: Boolean = true, onType: () -> Unit) {
+    Box(modifier.fillMaxHeight().then(if (enabled) Modifier.typeOnDoubleTap(onSelect = onSelect, onType = onType) else Modifier).semantics(mergeDescendants = true) { if (label != null) contentDescription = "$label, $text" }, contentAlignment = Alignment.Center) {
         Text(text, color = color, fontSize = deskSp(10.5f), maxLines = 1, softWrap = false)
     }
 }
