@@ -527,6 +527,45 @@
     }
    }
   },
+  "bitwisecorruption": {
+   "description": "Erzeugt Databending-Artefakte mit bitweisen Byte-Operationen, Pixeltausch per Koordinaten-XOR, umbrechenden Blockzeilenverschiebungen, Makroblock-Quantisierung und YCbCr-Chroma-Korruption.",
+   "name": "Bitweise Korruption",
+   "params": {
+    "amount": {
+     "label": "Menge"
+    },
+    "bits": {
+     "label": "Bits"
+    },
+    "blockSize": {
+     "label": "Blockgröße"
+    },
+    "chromaShift": {
+     "label": "Chroma-Verschiebung"
+    },
+    "coordXor": {
+     "label": "Koordinaten-XOR"
+    },
+    "operation": {
+     "label": "Operation",
+     "options": [
+      "XOR",
+      "AND",
+      "OR",
+      "Verschieben"
+     ]
+    },
+    "quantize": {
+     "label": "Quantisierungsstufen"
+    },
+    "rate": {
+     "label": "Rate"
+    },
+    "seed": {
+     "label": "Zufallswert"
+    }
+   }
+  },
   "blink": {
    "description": "Schaltet die Ebene mehrmals pro Sekunde ein und aus.",
    "name": "Blinken",
@@ -1347,6 +1386,59 @@
       "Klassisch",
       "Hart"
      ]
+    }
+   }
+  },
+  "codedisintegration": {
+   "description": "Lässt eine Zerfallsfront über die Ebene laufen und wandelt Pixel in herabfallende digitale Codespalten mit leuchtenden Köpfen und verblassenden Spuren um.",
+   "name": "Code-Zerfall",
+   "params": {
+    "background": {
+     "label": "Hintergrund",
+     "options": [
+      "Transparent",
+      "Dunkel"
+     ]
+    },
+    "bandWidth": {
+     "label": "Bandbreite"
+    },
+    "cellSize": {
+     "label": "Zellengröße"
+    },
+    "changeRate": {
+     "label": "Zeichenrate"
+    },
+    "codeColor": {
+     "label": "Codefarbe"
+    },
+    "direction": {
+     "label": "Richtung",
+     "options": [
+      "Von oben nach unten",
+      "Von unten nach oben",
+      "Von links nach rechts",
+      "Auflösen",
+      "Helligkeit"
+     ]
+    },
+    "fallSpeed": {
+     "label": "Fallgeschwindigkeit"
+    },
+    "headGlow": {
+     "label": "Kopfglühen"
+    },
+    "keepColor": {
+     "label": "Bildfarbe beibehalten"
+    },
+    "progress": {
+     "label": "Fortschritt"
+    },
+    "seed": {
+     "label": "Zufallswert"
+    },
+    "trailLength": {
+     "label": "Spurlänge"
     }
    }
   },
@@ -6272,6 +6364,69 @@
     }
    }
   },
+  "pixelsort": {
+   "description": "Findet Pixelfolgen, die einer Schwellenwertmaske entsprechen, entlang von Zeilen, Spalten oder einem Winkel und sortiert jeden Abschnitt direkt nach Helligkeit, Farbton, Sättigung oder RGB-Kanal.",
+   "name": "Pixel-Sortierung",
+   "params": {
+    "amount": {
+     "label": "Menge"
+    },
+    "angle": {
+     "label": "Winkel"
+    },
+    "direction": {
+     "label": "Richtung",
+     "options": [
+      "Horizontal",
+      "Vertikal",
+      "Winkel"
+     ]
+    },
+    "jitter": {
+     "label": "Zeilenjitter"
+    },
+    "lower": {
+     "label": "Unterer Schwellenwert"
+    },
+    "maskMode": {
+     "label": "Maskenmodus",
+     "options": [
+      "Innen",
+      "Außen"
+     ]
+    },
+    "maxSpan": {
+     "label": "Max. Abschnittslänge"
+    },
+    "order": {
+     "label": "Reihenfolge",
+     "options": [
+      "Aufsteigend",
+      "Absteigend"
+     ]
+    },
+    "seed": {
+     "label": "Zufallswert"
+    },
+    "showMask": {
+     "label": "Maske anzeigen"
+    },
+    "sortBy": {
+     "label": "Sortieren nach",
+     "options": [
+      "Helligkeit",
+      "Farbton",
+      "Sättigung",
+      "Rot",
+      "Grün",
+      "Blau"
+     ]
+    },
+    "upper": {
+     "label": "Oberer Schwellenwert"
+    }
+   }
+  },
   "pixeltiles": {
    "description": "Setzt die Ebene aus kleinen Kacheln mit Pixelmustern zusammen. Die Helligkeit darunter bestimmt, wie viel des Musters jede Kachel zeigt – ähnlich einer Mischung aus ASCII-Kunst und Mosaik. Chaos durchbricht das Raster mit zufälligen Kacheln.",
    "name": "Pixelkacheln",
@@ -8452,6 +8607,48 @@
     }
    }
   },
+  "spritecorruption": {
+   "description": "Zerreißt eine Figur oder Ebene in flackernde horizontale Streifen mit RGB-Kanaltrennung, vertauschten oder invertierten Blöcken, gespiegelten Bändern und Rauschen in abrupten Schüben.",
+   "name": "Sprite-Korruption",
+   "params": {
+    "blockSize": {
+     "label": "Blockgröße"
+    },
+    "blocks": {
+     "label": "Blöcke"
+    },
+    "burst": {
+     "label": "Schub"
+    },
+    "channelSplit": {
+     "label": "Kanaltrennung"
+    },
+    "density": {
+     "label": "Dichte"
+    },
+    "offsetMax": {
+     "label": "Max. Versatz"
+    },
+    "offsetMin": {
+     "label": "Min. Versatz"
+    },
+    "pixelSnap": {
+     "label": "Pixel-Raster"
+    },
+    "rate": {
+     "label": "Rate"
+    },
+    "seed": {
+     "label": "Zufallswert"
+    },
+    "slices": {
+     "label": "Streifen"
+    },
+    "staticAmount": {
+     "label": "Rauschen"
+    }
+   }
+  },
   "squeeze": {
    "description": "Zieht die Mitte der Ebene bei positiver Stärke nach innen zusammen und wölbt sie bei negativer Stärke nach außen. „Alt“ erhält die Form älterer Projekte. „Sanduhr“ drückt zusätzlich die obere und untere Kante in der Mitte nach außen.",
    "name": "Quetschen",
@@ -10047,6 +10244,59 @@
     }
    }
   },
+  "vaporize": {
+   "description": "Löscht die Ebene zeilenweise von oben nach unten und verwandelt die gelöschte Silhouette in driftende Pixelpartikel oder zerstreute horizontale Streifen, die über die Ebenengrenzen hinaus schweben und ausblenden.",
+   "name": "Verdampfen",
+   "params": {
+    "colorMode": {
+     "label": "Farbmodus",
+     "options": [
+      "Staubfarbe",
+      "Sprite-Farbe"
+     ]
+    },
+    "density": {
+     "label": "Dichte"
+    },
+    "driftAngle": {
+     "label": "Driftrichtung"
+    },
+    "driftDistance": {
+     "label": "Driftweite"
+    },
+    "dustColor": {
+     "label": "Staubfarbe"
+    },
+    "edgeSoftness": {
+     "label": "Kantenweichheit"
+    },
+    "linesPerStep": {
+     "label": "Linien pro Schritt"
+    },
+    "pixelSize": {
+     "label": "Pixelgröße"
+    },
+    "progress": {
+     "label": "Fortschritt"
+    },
+    "seed": {
+     "label": "Zufallswert"
+    },
+    "speckLife": {
+     "label": "Partikellebensdauer"
+    },
+    "speckSize": {
+     "label": "Partikelgröße"
+    },
+    "style": {
+     "label": "Stil",
+     "options": [
+      "Staub",
+      "Linien"
+     ]
+    }
+   }
+  },
   "vhs": {
    "description": "Sieht aus wie ein altes Videoband: Farbverlauf an den Rändern, verschmierte Zeilen, Scanlines, Bandrauschen und durchlaufende Tracking-Streifen.",
    "name": "VHS",
@@ -10202,6 +10452,89 @@
     },
     "tint": {
      "label": "Tönung"
+    }
+   }
+  },
+  "volumetricclouds": {
+   "description": "Rendert 3D-Volumenwolken per Raymarching mit gerichtetem Sonnenlicht, Himmelsstreuung, Windbewegung sowie einstellbarer Qualität und Auflösung für flüssige Echtzeitwiedergabe.",
+   "name": "Volumetrische Wolken",
+   "params": {
+    "camera": {
+     "label": "Kamera XY"
+    },
+    "cameraTilt": {
+     "label": "Kameraneigung"
+    },
+    "cameraYaw": {
+     "label": "Kamerarotation"
+    },
+    "cameraZ": {
+     "label": "Kameratiefe"
+    },
+    "coverage": {
+     "label": "Abdeckung"
+    },
+    "density": {
+     "label": "Dichte"
+    },
+    "evolution": {
+     "label": "Evolution"
+    },
+    "height": {
+     "label": "Wolkenhöhe"
+    },
+    "lightColor": {
+     "label": "Lichtfarbe"
+    },
+    "quality": {
+     "label": "Qualität",
+     "options": [
+      "Niedrig",
+      "Mittel",
+      "Hoch",
+      "Ultra"
+     ]
+    },
+    "resolution": {
+     "label": "Auflösung",
+     "options": [
+      "Voll",
+      "Halb",
+      "Viertel"
+     ]
+    },
+    "scale": {
+     "label": "Skalierung"
+    },
+    "seed": {
+     "label": "Zufallswert"
+    },
+    "shadowColor": {
+     "label": "Schattenfarbe"
+    },
+    "sky": {
+     "label": "Himmel anzeigen"
+    },
+    "skyHorizon": {
+     "label": "Horizont"
+    },
+    "skyTop": {
+     "label": "Himmel oben"
+    },
+    "sunAngle": {
+     "label": "Sonnenwinkel"
+    },
+    "sunColor": {
+     "label": "Sonnenfarbe"
+    },
+    "sunElevation": {
+     "label": "Sonnenhöhe"
+    },
+    "thickness": {
+     "label": "Dicke"
+    },
+    "wind": {
+     "label": "Wind"
     }
    }
   },

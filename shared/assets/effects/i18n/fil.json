@@ -527,6 +527,45 @@
     }
    }
   },
+  "bitwisecorruption": {
+   "description": "Naglalapat ng databending artifacts gamit ang bitwise byte operations, coordinate XOR pixel swaps, wrapped block row shifts, macroblock quantization, at YCbCr chroma corruption.",
+   "name": "Bitwise Corruption",
+   "params": {
+    "amount": {
+     "label": "Dami"
+    },
+    "bits": {
+     "label": "Bits"
+    },
+    "blockSize": {
+     "label": "Laki ng Block"
+    },
+    "chromaShift": {
+     "label": "Chroma Shift"
+    },
+    "coordXor": {
+     "label": "Coordinate XOR"
+    },
+    "operation": {
+     "label": "Operasyon",
+     "options": [
+      "XOR",
+      "AND",
+      "OR",
+      "Shift"
+     ]
+    },
+    "quantize": {
+     "label": "Quantize Levels"
+    },
+    "rate": {
+     "label": "Rate"
+    },
+    "seed": {
+     "label": "Seed"
+    }
+   }
+  },
   "blink": {
    "description": "Pinapatay-sindi ang layer nang ilang beses kada segundo.",
    "name": "Kumurap",
@@ -1347,6 +1386,59 @@
       "Klasiko",
       "Matalas"
      ]
+    }
+   }
+  },
+  "codedisintegration": {
+   "description": "Nagwawalis ng disintegration front sa layer, at dine-decode ang mga pixel bilang bumabagsak na digital code columns na may kumikinang na ulo at kumukupas na bakas.",
+   "name": "Code Disintegration",
+   "params": {
+    "background": {
+     "label": "Background",
+     "options": [
+      "Transparent",
+      "Madilim"
+     ]
+    },
+    "bandWidth": {
+     "label": "Lapad ng Banda"
+    },
+    "cellSize": {
+     "label": "Laki ng Cell"
+    },
+    "changeRate": {
+     "label": "Rate ng Glyph"
+    },
+    "codeColor": {
+     "label": "Kulay ng Code"
+    },
+    "direction": {
+     "label": "Direksyon",
+     "options": [
+      "Itaas Pababa",
+      "Ibaba Pataas",
+      "Kaliwa Pakanan",
+      "Dissolve",
+      "Liwanag"
+     ]
+    },
+    "fallSpeed": {
+     "label": "Bilis ng Pagbagsak"
+    },
+    "headGlow": {
+     "label": "Glow ng Ulo"
+    },
+    "keepColor": {
+     "label": "Panatilihin ang Kulay ng Larawan"
+    },
+    "progress": {
+     "label": "Progreso"
+    },
+    "seed": {
+     "label": "Seed"
+    },
+    "trailLength": {
+     "label": "Haba ng Bakas"
     }
    }
   },
@@ -6272,6 +6364,69 @@
     }
    }
   },
+  "pixelsort": {
+   "description": "Hinahanap ang mga sunod-sunod na pixel na tumutugma sa threshold mask sa mga row, column, o anggulo, at inaayos ang bawat span sa mismong lugar ayon sa liwanag, hue, saturation, o RGB channel.",
+   "name": "Pixel Sort",
+   "params": {
+    "amount": {
+     "label": "Dami"
+    },
+    "angle": {
+     "label": "Anggulo"
+    },
+    "direction": {
+     "label": "Direksyon",
+     "options": [
+      "Pahalang",
+      "Patayo",
+      "Anggulo"
+     ]
+    },
+    "jitter": {
+     "label": "Row Jitter"
+    },
+    "lower": {
+     "label": "Mababang Threshold"
+    },
+    "maskMode": {
+     "label": "Mask Mode",
+     "options": [
+      "Sa Loob",
+      "Sa Labas"
+     ]
+    },
+    "maxSpan": {
+     "label": "Max na Span"
+    },
+    "order": {
+     "label": "Pagkakasunod",
+     "options": [
+      "Pataas",
+      "Pababa"
+     ]
+    },
+    "seed": {
+     "label": "Seed"
+    },
+    "showMask": {
+     "label": "Ipakita ang Mask"
+    },
+    "sortBy": {
+     "label": "Ayusin Ayon sa",
+     "options": [
+      "Liwanag",
+      "Hue",
+      "Saturation",
+      "Pula",
+      "Berde",
+      "Asul"
+     ]
+    },
+    "upper": {
+     "label": "Mataas na Threshold"
+    }
+   }
+  },
   "pixeltiles": {
    "description": "Binubuo muli ang layer mula sa grid ng maliliit na tile na may pixel pattern. Pinipili ng bawat tile kung gaano karami sa pattern nito ang iguguhit batay sa liwanag sa ilalim nito, parang halo ng ASCII art at mosaic. Sinisira ng Chaos ang grid gamit ang mga random na tile.",
    "name": "Pixel Tiles",
@@ -8452,6 +8607,48 @@
     }
    }
   },
+  "spritecorruption": {
+   "description": "Pinupunit ang isang character o layer sa kumikislap na pahalang na mga slice na may RGB channel splitting, pinalit o baligtad na mga block, naka-mirror na mga banda, at static noise sa biglaang mga burst.",
+   "name": "Sprite Corruption",
+   "params": {
+    "blockSize": {
+     "label": "Laki ng Block"
+    },
+    "blocks": {
+     "label": "Mga Block"
+    },
+    "burst": {
+     "label": "Burst"
+    },
+    "channelSplit": {
+     "label": "Channel Split"
+    },
+    "density": {
+     "label": "Densidad"
+    },
+    "offsetMax": {
+     "label": "Max na Offset"
+    },
+    "offsetMin": {
+     "label": "Min na Offset"
+    },
+    "pixelSnap": {
+     "label": "Pixel Snap"
+    },
+    "rate": {
+     "label": "Rate"
+    },
+    "seed": {
+     "label": "Seed"
+    },
+    "slices": {
+     "label": "Mga slice"
+    },
+    "staticAmount": {
+     "label": "Static"
+    }
+   }
+  },
   "squeeze": {
    "description": "Pinipisil papasok ang gitna ng layer kapag positibo ang Lakas at pinapaumbok ito palabas kapag negatibo ang Lakas. Pinapanatili ng Legacy ang hugis sa mga mas lumang proyekto. Itinutulak din ng Hourglass palabas ang gitna ng itaas at ibabang gilid.",
    "name": "Pisil",
@@ -10047,6 +10244,59 @@
     }
    }
   },
+  "vaporize": {
+   "description": "Binubura ang layer mula itaas pababa sa magkakahiwalay na mga row, at ginagawang lumulutang na pixel specks o kumakalat na pahalang na guhit ang binurang silhouette na lumulutang lampas sa hangganan ng layer at kumukupas.",
+   "name": "Vaporize",
+   "params": {
+    "colorMode": {
+     "label": "Color Mode",
+     "options": [
+      "Kulay ng Alikabok",
+      "Kulay ng Sprite"
+     ]
+    },
+    "density": {
+     "label": "Densidad"
+    },
+    "driftAngle": {
+     "label": "Direksyon ng Drift"
+    },
+    "driftDistance": {
+     "label": "Layo ng Drift"
+    },
+    "dustColor": {
+     "label": "Kulay ng Alikabok"
+    },
+    "edgeSoftness": {
+     "label": "Lambot ng Gilid"
+    },
+    "linesPerStep": {
+     "label": "Mga Linya kada Hakbang"
+    },
+    "pixelSize": {
+     "label": "Laki ng Pixel"
+    },
+    "progress": {
+     "label": "Progreso"
+    },
+    "seed": {
+     "label": "Seed"
+    },
+    "speckLife": {
+     "label": "Buhay ng Speck"
+    },
+    "speckSize": {
+     "label": "Laki ng Speck"
+    },
+    "style": {
+     "label": "Estilo",
+     "options": [
+      "Alikabok",
+      "Mga Linya"
+     ]
+    }
+   }
+  },
   "vhs": {
    "description": "Mukhang lumang video tape: color bleed, smeared na linya, scanlines, tape noise at gumagalaw na tracking bands.",
    "name": "VHS",
@@ -10202,6 +10452,89 @@
     },
     "tint": {
      "label": "Tint"
+    }
+   }
+  },
+  "volumetricclouds": {
+   "description": "Nagre-render ng 3D raymarched volumetric clouds na may directional na sikat ng araw, sky scattering, galaw ng hangin, at naaayos na kalidad at resolution para sa maayos na real-time playback.",
+   "name": "Volumetric Clouds",
+   "params": {
+    "camera": {
+     "label": "Camera XY"
+    },
+    "cameraTilt": {
+     "label": "Tilt ng Camera"
+    },
+    "cameraYaw": {
+     "label": "Yaw ng Camera"
+    },
+    "cameraZ": {
+     "label": "Lalim ng Camera"
+    },
+    "coverage": {
+     "label": "Saklaw"
+    },
+    "density": {
+     "label": "Densidad"
+    },
+    "evolution": {
+     "label": "Evolution"
+    },
+    "height": {
+     "label": "Taas ng Ulap"
+    },
+    "lightColor": {
+     "label": "Kulay ng ilaw"
+    },
+    "quality": {
+     "label": "Kalidad",
+     "options": [
+      "Mababa",
+      "Katamtaman",
+      "Mataas",
+      "Ultra"
+     ]
+    },
+    "resolution": {
+     "label": "Resolution",
+     "options": [
+      "Buo",
+      "Kalahati",
+      "Kapat"
+     ]
+    },
+    "scale": {
+     "label": "Scale"
+    },
+    "seed": {
+     "label": "Seed"
+    },
+    "shadowColor": {
+     "label": "Kulay ng anino"
+    },
+    "sky": {
+     "label": "Ipakita ang Langit"
+    },
+    "skyHorizon": {
+     "label": "Abot-tanaw"
+    },
+    "skyTop": {
+     "label": "Itaas ng Langit"
+    },
+    "sunAngle": {
+     "label": "Anggulo ng Araw"
+    },
+    "sunColor": {
+     "label": "Kulay ng Araw"
+    },
+    "sunElevation": {
+     "label": "Taas ng Araw"
+    },
+    "thickness": {
+     "label": "Kapal"
+    },
+    "wind": {
+     "label": "Hangin"
     }
    }
   },

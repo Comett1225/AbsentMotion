@@ -160,7 +160,7 @@ private fun EditorBody(state: EditorState, onExit: () -> Unit) {
     LaunchedEffect(state.panel, state.selectedId) {
         state.easingOpen = false
         state.keypad = null
-        if (state.panel == EditorPanel.Tools) state.keyTarget = null
+        if (state.panel == EditorPanel.Tools && state.drawing !is app.absentmotion.editor.PointMode) state.keyTarget = null
     }
     if (state.easingHint) AppDialog(
         onDismissRequest = { state.easingHint = false }, title = { Text(stringResource(if (state.easingBetween) R.string.easing_between_title else R.string.add_keyframes_first)) },
@@ -377,7 +377,7 @@ internal fun LowerPanels(state: EditorState, addLibrary: AddLibrary, top: Boolea
     Swap(
         when {
             state.sourcePick != null -> "pick"
-            state.drawing is app.absentmotion.editor.PointMode -> "points"
+            state.drawing is app.absentmotion.editor.PointMode -> "points" to state.easingOpen
             state.addOpen -> "add"
             MultiSelect.active -> "multi"
             state.selectedId == null -> "button"
@@ -393,7 +393,13 @@ internal fun LowerPanels(state: EditorState, addLibrary: AddLibrary, top: Boolea
         val nativeScale = rail && (state.panel == EditorPanel.Effects || state.panel == EditorPanel.BorderShadow || state.panel == EditorPanel.Blending)
         when {
             state.sourcePick != null -> SourcePickBar(state, lower)
-            state.drawing is app.absentmotion.editor.PointMode -> Box(lower.height(PanelHeight).background(Am.Panel).tutorialTarget("panel")) { (state.drawing as? app.absentmotion.editor.PointMode)?.let { PointPanel(state, it) } }
+            state.drawing is app.absentmotion.editor.PointMode -> if (state.easingOpen && !rail) {
+                app.absentmotion.ui.editor.panels.PhoneFit(lower.height(PanelHeight).tutorialTarget("panel")) {
+                    app.absentmotion.ui.editor.panels.EasingPanel(state, Modifier.fillMaxSize())
+                }
+            } else {
+                Box(lower.height(PanelHeight).background(Am.Panel).tutorialTarget("panel")) { (state.drawing as? app.absentmotion.editor.PointMode)?.let { PointPanel(state, it) } }
+            }
             state.addOpen -> AddPopup(state, lower.height(AddPopupHeight).tutorialTarget("add_panel"), addLibrary)
             MultiSelect.active -> MultiBar(state, lower.height(48.dp))
             state.selectedId == null -> {

@@ -527,6 +527,45 @@
     }
    }
   },
+  "bitwisecorruption": {
+   "description": "비트 연산 바이트 처리, 좌표 XOR 픽셀 교환, 순환하는 블록 행 이동, 매크로블록 양자화, YCbCr 크로마 손상으로 데이터 벤딩 아티팩트를 만듭니다.",
+   "name": "비트 연산 손상",
+   "params": {
+    "amount": {
+     "label": "양"
+    },
+    "bits": {
+     "label": "비트"
+    },
+    "blockSize": {
+     "label": "블록 크기"
+    },
+    "chromaShift": {
+     "label": "크로마 이동"
+    },
+    "coordXor": {
+     "label": "좌표 XOR"
+    },
+    "operation": {
+     "label": "연산",
+     "options": [
+      "XOR",
+      "AND",
+      "OR",
+      "시프트"
+     ]
+    },
+    "quantize": {
+     "label": "양자화 단계"
+    },
+    "rate": {
+     "label": "비율"
+    },
+    "seed": {
+     "label": "시드"
+    }
+   }
+  },
   "blink": {
    "description": "레이어를 초당 여러 번 켜고 끕니다.",
    "name": "깜박임",
@@ -1347,6 +1386,59 @@
       "클래식",
       "선명하게"
      ]
+    }
+   }
+  },
+  "codedisintegration": {
+   "description": "레이어 위로 분해 전선을 훑으며 픽셀을 빛나는 머리와 희미해지는 꼬리를 가진 떨어지는 디지털 코드 열로 바꿉니다.",
+   "name": "코드 분해",
+   "params": {
+    "background": {
+     "label": "배경",
+     "options": [
+      "투명",
+      "어둡게"
+     ]
+    },
+    "bandWidth": {
+     "label": "띠 너비"
+    },
+    "cellSize": {
+     "label": "셀 크기"
+    },
+    "changeRate": {
+     "label": "문자 변경 비율"
+    },
+    "codeColor": {
+     "label": "코드 색상"
+    },
+    "direction": {
+     "label": "방향",
+     "options": [
+      "위에서 아래로",
+      "아래에서 위로",
+      "왼쪽에서 오른쪽으로",
+      "디졸브",
+      "밝기"
+     ]
+    },
+    "fallSpeed": {
+     "label": "낙하 속도"
+    },
+    "headGlow": {
+     "label": "머리 발광"
+    },
+    "keepColor": {
+     "label": "이미지 색상 유지"
+    },
+    "progress": {
+     "label": "진행도"
+    },
+    "seed": {
+     "label": "시드"
+    },
+    "trailLength": {
+     "label": "꼬리 길이"
     }
    }
   },
@@ -6272,6 +6364,69 @@
     }
    }
   },
+  "pixelsort": {
+   "description": "행, 열 또는 각도를 따라 임계값 마스크에 맞는 픽셀 구간을 찾아 각 구간을 밝기, 색조, 채도 또는 RGB 채널 기준으로 그 자리에서 정렬합니다.",
+   "name": "픽셀 정렬",
+   "params": {
+    "amount": {
+     "label": "양"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "direction": {
+     "label": "방향",
+     "options": [
+      "가로",
+      "세로",
+      "각도"
+     ]
+    },
+    "jitter": {
+     "label": "행 지터"
+    },
+    "lower": {
+     "label": "하한 임계값"
+    },
+    "maskMode": {
+     "label": "마스크 모드",
+     "options": [
+      "안쪽",
+      "바깥쪽"
+     ]
+    },
+    "maxSpan": {
+     "label": "최대 구간"
+    },
+    "order": {
+     "label": "순서",
+     "options": [
+      "오름차순",
+      "내림차순"
+     ]
+    },
+    "seed": {
+     "label": "시드"
+    },
+    "showMask": {
+     "label": "마스크 표시"
+    },
+    "sortBy": {
+     "label": "정렬 기준",
+     "options": [
+      "밝기",
+      "색조",
+      "채도",
+      "빨강",
+      "초록",
+      "파랑"
+     ]
+    },
+    "upper": {
+     "label": "상한 임계값"
+    }
+   }
+  },
   "pixeltiles": {
    "description": "작은 픽셀 패턴 타일 격자로 레이어를 다시 만듭니다. 각 타일은 아래의 밝기에 따라 패턴을 표시하여 ASCII 아트와 모자이크를 섞은 듯한 효과를 냅니다. 혼돈은 무작위 타일로 격자를 흩뜨립니다.",
    "name": "픽셀 타일",
@@ -8452,6 +8607,48 @@
     }
    }
   },
+  "spritecorruption": {
+   "description": "캐릭터나 레이어를 깜박이는 가로 조각으로 찢습니다. RGB 채널 분리, 서로 바뀌거나 반전된 블록, 미러링된 띠, 갑작스러운 버스트의 정적 노이즈가 더해집니다.",
+   "name": "스프라이트 손상",
+   "params": {
+    "blockSize": {
+     "label": "블록 크기"
+    },
+    "blocks": {
+     "label": "블록"
+    },
+    "burst": {
+     "label": "버스트"
+    },
+    "channelSplit": {
+     "label": "채널 분리"
+    },
+    "density": {
+     "label": "밀도"
+    },
+    "offsetMax": {
+     "label": "오프셋 최대"
+    },
+    "offsetMin": {
+     "label": "오프셋 최소"
+    },
+    "pixelSnap": {
+     "label": "픽셀 스냅"
+    },
+    "rate": {
+     "label": "비율"
+    },
+    "seed": {
+     "label": "시드"
+    },
+    "slices": {
+     "label": "조각 수"
+    },
+    "staticAmount": {
+     "label": "정적 노이즈"
+    }
+   }
+  },
   "squeeze": {
    "description": "강도가 양수이면 레이어 가운데를 안쪽으로 오므리고, 음수이면 바깥쪽으로 부풀립니다. 레거시는 이전 프로젝트의 모양을 유지합니다. 모래시계는 위아래 가장자리의 가운데도 바깥으로 밀어냅니다.",
    "name": "스퀴즈",
@@ -10047,6 +10244,59 @@
     }
    }
   },
+  "vaporize": {
+   "description": "레이어를 위에서 아래로 행 단위로 지우고, 지워진 실루엣을 떠다니는 픽셀 입자나 흩어지는 가로 줄무늬로 바꿉니다. 이들은 레이어 경계 밖으로 떠가며 사라집니다.",
+   "name": "증발",
+   "params": {
+    "colorMode": {
+     "label": "색상 모드",
+     "options": [
+      "먼지 색상",
+      "스프라이트 색상"
+     ]
+    },
+    "density": {
+     "label": "밀도"
+    },
+    "driftAngle": {
+     "label": "이동 방향"
+    },
+    "driftDistance": {
+     "label": "이동 거리"
+    },
+    "dustColor": {
+     "label": "먼지 색상"
+    },
+    "edgeSoftness": {
+     "label": "가장자리 부드러움"
+    },
+    "linesPerStep": {
+     "label": "단계당 줄 수"
+    },
+    "pixelSize": {
+     "label": "픽셀 크기"
+    },
+    "progress": {
+     "label": "진행도"
+    },
+    "seed": {
+     "label": "시드"
+    },
+    "speckLife": {
+     "label": "입자 수명"
+    },
+    "speckSize": {
+     "label": "입자 크기"
+    },
+    "style": {
+     "label": "스타일",
+     "options": [
+      "먼지",
+      "선"
+     ]
+    }
+   }
+  },
   "vhs": {
    "description": "색 번짐, 번진 선, 스캔라인, 테이프 노이즈, 흐르는 트래킹 띠가 있는 오래된 비디오테이프 느낌을 냅니다.",
    "name": "VHS",
@@ -10202,6 +10452,89 @@
     },
     "tint": {
      "label": "색조"
+    }
+   }
+  },
+  "volumetricclouds": {
+   "description": "레이마칭 방식의 3D 볼류메트릭 구름을 렌더링합니다. 방향성 햇빛, 하늘 산란, 바람의 움직임을 지원하며, 품질과 해상도를 조절해 부드러운 실시간 재생이 가능합니다.",
+   "name": "볼류메트릭 구름",
+   "params": {
+    "camera": {
+     "label": "카메라 XY"
+    },
+    "cameraTilt": {
+     "label": "카메라 기울기"
+    },
+    "cameraYaw": {
+     "label": "카메라 요"
+    },
+    "cameraZ": {
+     "label": "카메라 깊이"
+    },
+    "coverage": {
+     "label": "범위"
+    },
+    "density": {
+     "label": "밀도"
+    },
+    "evolution": {
+     "label": "변화"
+    },
+    "height": {
+     "label": "구름 높이"
+    },
+    "lightColor": {
+     "label": "빛 색상"
+    },
+    "quality": {
+     "label": "품질",
+     "options": [
+      "낮음",
+      "중간",
+      "높음",
+      "울트라"
+     ]
+    },
+    "resolution": {
+     "label": "해상도",
+     "options": [
+      "전체",
+      "절반",
+      "4분의 1"
+     ]
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "seed": {
+     "label": "시드"
+    },
+    "shadowColor": {
+     "label": "그림자 색상"
+    },
+    "sky": {
+     "label": "하늘 표시"
+    },
+    "skyHorizon": {
+     "label": "하늘 수평선"
+    },
+    "skyTop": {
+     "label": "하늘 위쪽"
+    },
+    "sunAngle": {
+     "label": "태양 각도"
+    },
+    "sunColor": {
+     "label": "태양 색상"
+    },
+    "sunElevation": {
+     "label": "태양 고도"
+    },
+    "thickness": {
+     "label": "두께"
+    },
+    "wind": {
+     "label": "바람"
     }
    }
   },

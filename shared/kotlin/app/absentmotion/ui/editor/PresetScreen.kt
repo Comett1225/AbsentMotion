@@ -102,7 +102,9 @@ fun PresetScreen(state: EditorState) {
     val store = remember { PresetStore(context) }
     val scope = rememberCoroutineScope()
     var rev by remember { mutableIntStateOf(0) }
-    val loaded by produceState<List<SavedPreset>?>(null, rev) { value = withContext(Dispatchers.IO) { store.list() } }
+    val loaded by produceState<List<SavedPreset>?>(null, rev) {
+        value = withContext(Dispatchers.IO) { store.list(runCatching { app.absentmotion.compat.EffectMigration.read(context) }.getOrNull()) }
+    }
     val presets = loaded.orEmpty()
     var chosen by remember { mutableStateOf<String?>(null) }
     var renaming by remember { mutableStateOf<SavedPreset?>(null) }
@@ -120,7 +122,7 @@ fun PresetScreen(state: EditorState) {
         return
     }
     val current = presets.firstOrNull { it.id == chosen }
-    val shown = remember(current) { current?.layer?.let { applyPreset(base, it) } ?: base }
+    val shown = remember(current) { current?.layerFor(base.kind)?.let { applyPreset(base, it) } ?: base }
     val scene = remember(shown) {
         val node = state.scene.node
         val layer = shown.node.with("parent", null).with("clippingMask", null).with("hidden", null)
@@ -155,13 +157,14 @@ fun PresetScreen(state: EditorState) {
 
     val applyChosen: () -> Unit = {
         if (current != null) {
-            if (targets.isEmpty()) state.applyPreset(current) else current.layer?.let { preset ->
-                state.edit { it.applyPresetToLayers(targets, preset, current.id) }
-            }
+            val before = state.scene.node
+            if (targets.isEmpty()) state.applyPreset(current) else state.edit { it.applyPresetToLayers(targets, current) }
             state.presetsOpen = false
-            val message = if (targets.isEmpty()) context.getString(R.string.preset_applied)
-                else state.scene.layers.count { it.id in targets }.let { context.resources.getQuantityString(R.plurals.multi_applied_count, it, it.toString()) }
-            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+            if (state.scene.node !== before) {
+                val message = if (targets.isEmpty()) context.getString(R.string.preset_applied)
+                    else state.scene.layers.count { it.id in targets }.let { context.resources.getQuantityString(R.plurals.multi_applied_count, it, it.toString()) }
+                Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+            }
         }
     }
     val desk = deskLayout

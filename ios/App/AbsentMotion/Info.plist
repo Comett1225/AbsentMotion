@@ -123,6 +123,25 @@
 				<string>application/x-abmfx</string>
 			</dict>
 		</dict>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>app.absentmotion.backup</string>
+			<key>UTTypeDescription</key>
+			<string>AbsentMotion backup</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>absbackup</string>
+				</array>
+				<key>public.mime-type</key>
+				<string>application/x-absentmotion-backup</string>
+			</dict>
+		</dict>
 	</array>
 </dict>
 </plist>

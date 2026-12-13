@@ -116,7 +116,7 @@ class MediaStoreExport(context: Context) : ExportStore {
         return OpenExport(access.fd, { untrack(access) }, {
             val target = freeFile(dir, name)
             try {
-                Files.move(part.toPath(), target.toPath())
+                moveWaiting(part, target)
             } catch (e: IOException) {
                 if (DeskOs.windows && e is AccessDeniedException) throw folderError(dir, e)
                 throw ExportError(txt(R.string.export_error_write, name), e)
@@ -177,6 +177,19 @@ internal fun adoptExport(out: java.io.FileDescriptor, finished: File): Boolean {
         RandomAccessFile(file, "rw").use { copyInto(finished, it.fd) }
     }
     return true
+}
+
+internal fun moveWaiting(from: File, to: File) {
+    var left = 40
+    while (true) {
+        try {
+            Files.move(from.toPath(), to.toPath())
+            return
+        } catch (e: FileSystemException) {
+            if (!DeskOs.windows || --left <= 0 || e is java.nio.file.NoSuchFileException || e is java.nio.file.FileAlreadyExistsException) throw e
+            Thread.sleep(250)
+        }
+    }
 }
 
 internal fun freeFile(dir: File, name: String): File {

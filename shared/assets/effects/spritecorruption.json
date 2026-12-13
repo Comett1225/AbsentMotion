@@ -1,0 +1,124 @@
+{
+ "id": "spritecorruption",
+ "name": "Sprite Corruption",
+ "category": "distort",
+ "since": "5.6.3",
+ "description": "Tears a character or layer into flickering horizontal slices with RGB channel splitting, swapped or inverted blocks, mirrored bands and static noise in abrupt bursts.",
+ "params": [
+  {
+   "id": "slices",
+   "label": "Slices",
+   "type": "float",
+   "default": 12,
+   "min": 3,
+   "max": 40,
+   "step": 1
+  },
+  {
+   "id": "offsetMin",
+   "label": "Offset Min",
+   "type": "float",
+   "default": -16,
+   "min": -200,
+   "max": 200,
+   "step": 1,
+   "pixels": true
+  },
+  {
+   "id": "offsetMax",
+   "label": "Offset Max",
+   "type": "float",
+   "default": 32,
+   "min": -200,
+   "max": 200,
+   "step": 1,
+   "pixels": true
+  },
+  {
+   "id": "density",
+   "label": "Density",
+   "type": "float",
+   "default": 0.5,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "channelSplit",
+   "label": "Channel Split",
+   "type": "float",
+   "default": 6,
+   "min": 0,
+   "max": 20,
+   "step": 0.5,
+   "pixels": true
+  },
+  {
+   "id": "blockSize",
+   "label": "Block Size",
+   "type": "float",
+   "default": 16,
+   "min": 4,
+   "max": 48,
+   "step": 1,
+   "pixels": true
+  },
+  {
+   "id": "blocks",
+   "label": "Blocks",
+   "type": "float",
+   "default": 0.35,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "staticAmount",
+   "label": "Static",
+   "type": "float",
+   "default": 0.3,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "rate",
+   "label": "Rate",
+   "type": "float",
+   "default": 12,
+   "min": 2,
+   "max": 30,
+   "step": 1,
+   "unit": "Hz"
+  },
+  {
+   "id": "burst",
+   "label": "Burst",
+   "type": "float",
+   "default": 0.6,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "pixelSnap",
+   "label": "Pixel Snap",
+   "type": "switch",
+   "default": false
+  },
+  {
+   "id": "seed",
+   "label": "Seed",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 1000,
+   "step": 1
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float slices;\nuniform float offsetMin;\nuniform float offsetMax;\nuniform float density;\nuniform float channelSplit;\nuniform float blockSize;\nuniform float blocks;\nuniform float staticAmount;\nuniform float rate;\nuniform float burst;\nuniform float pixelSnap;\nuniform float seed;\n\nfloat hash12(float2 p) {\n    float3 q = fract(float3(p.xyx) * 0.1031);\n    q += dot(q, q.yzx + 33.33);\n    return fract((q.x + q.y) * q.z);\n}\n\nfloat snapVal(float v) {\n    return pixelSnap > 0.5 ? floor(v + 0.5) : v;\n}\n\nhalf4 main(float2 coord) {\n    float stepIdx = floor(time * max(rate, 0.5));\n    float win = floor(stepIdx / 4.0);\n    float hWin = hash12(float2(win + 1.0, seed * 3.17 + 11.3));\n    float hFrm = hash12(float2(stepIdx + 1.0, seed * 7.41 + 23.7));\n    float bClamped = clamp(burst, 0.0, 1.0);\n    float active = (bClamped <= 0.001 || (hWin < mix(1.0, 0.36, bClamped * bClamped) && hFrm < mix(1.0, 0.78, bClamped))) ? 1.0 : 0.0;\n    if (active < 0.5) return image.eval(coord);\n    float effStep = hFrm < 0.22 ? max(stepIdx - 1.0, 0.0) : stepIdx;\n    float2 sz = max(size, float2(1.0));\n    float nSlices = clamp(floor(slices + 0.5), 3.0, 40.0);\n    float bandH = max(sz.y / nSlices, 1.0);\n    float rawB = floor(coord.y / bandH);\n    float cutNext = (rawB + 1.0 + (hash12(float2(rawB + 1.0, effStep * 1.37 + seed)) - 0.5) * 0.72) * bandH;\n    float cutPrev = (rawB + (hash12(float2(rawB, effStep * 1.37 + seed)) - 0.5) * 0.72) * bandH;\n    float sId = coord.y >= cutNext ? rawB + 1.0 : (coord.y < cutPrev ? rawB - 1.0 : rawB);\n    float hSlice = hash12(float2(sId * 5.71 + 3.1, effStep * 2.13 + seed));\n    float2 q = coord;\n    float torn = 0.0;\n    if (hSlice < density) {\n        float dx = mix(offsetMin, offsetMax, hash12(float2(sId * 13.3 + 4.1, effStep * 3.17 + seed)));\n        q.x += snapVal(dx);\n        torn = 1.0;\n    }\n    float wfGate = hash12(float2(effStep * 2.9 + 5.0, seed + 19.1));\n    if (density > 0.1 && wfGate < 0.45 + 0.45 * density) {\n        float wfY = hash12(float2(effStep * 4.7 + 2.0, seed + 51.3)) * sz.y;\n        float wfH = (0.04 + 0.09 * hash12(float2(effStep * 6.1 + 7.0, seed + 83.7))) * sz.y;\n        if (abs(coord.y - wfY) < wfH) {\n            if (hash12(float2(effStep * 8.3 + 1.0, seed + 97.1)) < 0.5) {\n                q.x = sz.x - q.x;\n            } else {\n                float dy = (hash12(float2(effStep * 9.7 + 4.0, seed + 12.3)) - 0.5) * 0.45 * sz.y;\n                q.y = mod(q.y + snapVal(dy), sz.y);\n            }\n            torn = 1.0;\n        }\n    }\n    float bSz = clamp(floor(blockSize + 0.5), 4.0, 48.0);\n    float2 blk = floor(coord / bSz);\n    float hBlk = hash12(blk + float2(effStep * 11.3 + 2.0, seed * 5.7 + 3.0));\n    float blkHit = 0.0;\n    float invertBlk = 0.0;\n    float corruptBlk = 0.0;\n    if (hBlk < blocks * 0.48) {\n        blkHit = 1.0;\n        float hSub = hash12(blk * 1.7 + float2(effStep * 17.1 + 3.0, seed + 8.0));\n        if (hSub < 0.56) {\n            float sx = (floor(hash12(blk + float2(effStep + 1.0, seed + 7.1)) * 5.0) - 2.0) * bSz;\n            float sy = (floor(hash12(blk + float2(effStep + 4.0, seed + 19.3)) * 3.0) - 1.0) * bSz;\n            q += float2(sx, sy);\n        } else if (hSub < 0.84) {\n            invertBlk = 1.0;\n        } else {\n            corruptBlk = 1.0;\n        }\n    }\n    float splitPx = snapVal(torn > 0.5 ? channelSplit : (blkHit > 0.5 ? channelSplit * 0.65 : 0.0));\n    float2 rCoord = q + float2(splitPx, 0.0);\n    float2 gCoord = q;\n    float2 bCoord = q - float2(splitPx, 0.0);\n    if (all(greaterThanEqual(coord, float2(0.0))) && all(lessThan(coord, sz))) {\n        float2 hi = max(sz - 0.5, float2(0.5));\n        rCoord = clamp(rCoord, float2(0.5), hi);\n        gCoord = clamp(gCoord, float2(0.5), hi);\n        bCoord = clamp(bCoord, float2(0.5), hi);\n    }\n    half4 rCol = image.eval(rCoord);\n    half4 gCol = image.eval(gCoord);\n    half4 bCol = image.eval(bCoord);\n    float alpha = float(max(max(rCol.a, gCol.a), bCol.a));\n    if (alpha < 0.002) return half4(0.0);\n    float r = rCol.a > 0.001 ? float(rCol.r / rCol.a) : 0.0;\n    float g = gCol.a > 0.001 ? float(gCol.g / gCol.a) : 0.0;\n    float b = bCol.a > 0.001 ? float(bCol.b / bCol.a) : 0.0;\n    float3 rgb = float3(r, g, b);\n    if (invertBlk > 0.5) {\n        float lum = max(max(rgb.r, rgb.g), rgb.b);\n        if (lum > 0.03 || hash12(blk * 4.7 + float2(effStep, seed + 61.0)) < 0.25) rgb = 1.0 - rgb;\n    } else if (corruptBlk > 0.5) {\n        float cPick = hash12(blk * 3.1 + float2(effStep, seed + 41.0));\n        rgb = cPick < 0.33 ? float3(rgb.g, 0.0, rgb.r) : (cPick < 0.66 ? float3(1.0, 0.08, 0.85) * (0.25 + 0.75 * rgb.r) : float3(0.05, 0.95, 0.95) * (0.25 + 0.75 * rgb.b));\n    }\n    if (staticAmount > 0.001) {\n        float2 gp = pixelSnap > 0.5 ? floor(coord) : floor(coord * 0.5);\n        float sn = hash12(gp + float2(effStep * 31.7 + 1.0, seed * 13.1 + 7.0));\n        float rowSnow = hash12(float2(floor(coord.y * 0.5), effStep * 19.3 + seed));\n        float mask = (torn > 0.5 || blkHit > 0.5) ? 0.65 : (rowSnow < staticAmount * 0.25 ? 0.55 : 0.14);\n        float mixAmt = clamp(staticAmount * mask, 0.0, 0.92);\n        float3 grain = float3(sn, hash12(gp + float2(effStep * 31.7 + 17.0, seed * 13.1)), hash12(gp + float2(effStep * 31.7 + 43.0, seed * 13.1)));\n        rgb = mix(rgb, mix(float3(sn), grain, 0.35), mixAmt);\n    }\n    rgb = clamp(rgb, 0.0, 1.0);\n    return half4(half3(rgb * alpha), half(alpha));\n}\n"
+}

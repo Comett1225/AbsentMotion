@@ -241,13 +241,14 @@ fun XmlNode.withKeyframeToggled(t: Float, snap: ClosedFloatingPointRange<Float>)
     }
 }
 
-fun XmlNode.stretchAt(snap: ClosedFloatingPointRange<Float>): Int {
-    val keys = keyframes
-    val on = keys.indexOfFirst { it.t in snap }
-    if (on >= 0) return if (on > 0) on else if (keys.size > 1) 1 else -1
-    val next = keys.indexOfFirst { it.t > snap.endInclusive }
-    return if (next > 0 && keys[next - 1].t < snap.start) next else -1
+fun List<Keyframe>.stretchAt(snap: ClosedFloatingPointRange<Float>): Int {
+    val on = indexOfFirst { it.t in snap }
+    if (on >= 0) return if (on > 0) on else if (size > 1) 1 else -1
+    val next = indexOfFirst { it.t > snap.endInclusive }
+    return if (next > 0 && this[next - 1].t < snap.start) next else -1
 }
+
+fun XmlNode.stretchAt(snap: ClosedFloatingPointRange<Float>): Int = keyframes.stretchAt(snap)
 
 fun XmlNode.retimed(oldStart: Int, oldEnd: Int, newStart: Int, newEnd: Int): XmlNode {
     if (name == "speedMap" || name == "scene") return this

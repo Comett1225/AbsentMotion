@@ -421,11 +421,11 @@ class EngineThread(private val background: Int, private val context: Context? = 
 
     fun holdVideo(): Job? { VideoProxies.paused = true; return null }
 
-    fun trimMemory() {
+    fun trimMemory(all: Boolean = false) {
         if (!closed && !capturing) runCatching {
             executor.execute {
                 if (!closed && !capturing) {
-                    engine?.trim()
+                    if (all) engine?.release() else engine?.trim()
                     videos.values.forEach { (it as? NativeVideoSource)?.rest() }
                 }
             }
@@ -721,7 +721,10 @@ class EngineThread(private val background: Int, private val context: Context? = 
         suspend fun stillInto(timeMs: Int, width: Int, height: Int, out: ByteArray): Boolean = withContext(dispatcher) {
             app.absentmotion.platform.withAutoReleasePool { applyFonts(timeMs); syncVideo(document, timeMs, strict = true) }
             interpolation?.apply(document, timeMs, engine())
-            app.absentmotion.platform.withAutoReleasePool { engine().stillInto(timeMs.toDouble(), width, height, out) }
+            if (app.absentmotion.platform.withAutoReleasePool { engine().stillInto(timeMs.toDouble(), width, height, out) } && ExportDebug.lostStills.getAndUpdate { maxOf(it - 1, 0) } == 0) return@withContext true
+            val frame = Triple(timeMs, width, height)
+            renew()
+            redraw(frame, out) == 1 || renew(processor = true) && redraw(frame, out) == 1
         }
         private var drawn: Triple<Int, Int, Int>? = null
         private var renewed = false

@@ -30,7 +30,75 @@ struct Face {
     float depth;
     int index;
     bool back;
+    int clipped;
 };
+
+struct ClipVertex {
+    SkV4 clip;
+    SkV3 normal, world;
+    SkV2 uv;
+    uint32_t color;
+};
+
+struct ClipTri {
+    ClipVertex v[3];
+    int slot, part;
+};
+
+SkM44 Spin(const Layer& l, double timeMs) {
+    const float seconds = (float)((l.steppedMs(timeMs) - l.startTime) / 1000);
+    return SkM44::Rotate({0, 1, 0}, -l.value("spin", 0, l.localTime(timeMs), 0) * seconds * kRadians);
+}
+
+bool AnimMoves(const Anim& a) {
+    return a.keys.size() >= 2 || a.hasLead;
+}
+
+bool LayerMoves(const Layer& l) {
+    const Layer* cur = l.sight.layer ? l.sight.layer : &l;
+    for (int depth = 0; cur && depth < 16; depth++) {
+        if (AnimMoves(cur->location) || AnimMoves(cur->rotation) || AnimMoves(cur->tilt) || AnimMoves(cur->pivot)) return true;
+        for (const Property& p : cur->props) {
+            if (p.name == "spin" && (AnimMoves(p.anim) || p.anim.get(0, 0, 0) != 0)) return true;
+        }
+        if (cur->parent == 0 || !l.sight.layers) break;
+        const Layer* next = nullptr;
+        for (const Layer& other : *l.sight.layers) if (other.id == cur->parent) { next = &other; break; }
+        cur = next;
+    }
+    return false;
+}
+
+SkM44 LayerFrame(const Layer& l, double timeMs, float baseSize, const SkV3& origin, const SkM44& norm, const SkM44& invNorm) {
+    Placement p;
+    if (l.sight.layers && l.sight.layer) p = EffectivePlacement(*l.sight.layers, *l.sight.layer, timeMs);
+    const float inv = baseSize > 1e-4f ? 0.35f / baseSize : 0.35f;
+    const SkM44 pose = SkM44::Translate((p.location.fX - origin.x) * inv, (p.location.fY - origin.y) * inv, (p.z - origin.z) * inv) *
+                       SkM44::Rotate({0, 0, 1}, p.rotation * kRadians) * p.tilt * SkM44::Scale(p.scale.fX < 0 ? -1 : 1, p.scale.fY < 0 ? -1 : 1, 1) *
+                       Spin(l, timeMs);
+    return invNorm * pose * norm;
+}
+
+uint32_t LerpColor(uint32_t a, uint32_t b, float t) {
+    auto ch = [&](int shift) {
+        const float ca = (float)((a >> shift) & 0xff), cb = (float)((b >> shift) & 0xff);
+        return (uint32_t)std::clamp((int)std::lround(ca + (cb - ca) * t), 0, 255) << shift;
+    };
+    return ch(24) | ch(16) | ch(8) | ch(0);
+}
+
+ClipVertex LerpVertex(const ClipVertex& a, const ClipVertex& b, float t) {
+    ClipVertex out;
+    out.clip = {a.clip.x + (b.clip.x - a.clip.x) * t, a.clip.y + (b.clip.y - a.clip.y) * t,
+                a.clip.z + (b.clip.z - a.clip.z) * t, kNear};
+    out.normal = {a.normal.x + (b.normal.x - a.normal.x) * t, a.normal.y + (b.normal.y - a.normal.y) * t,
+                  a.normal.z + (b.normal.z - a.normal.z) * t};
+    out.world = {a.world.x + (b.world.x - a.world.x) * t, a.world.y + (b.world.y - a.world.y) * t,
+                 a.world.z + (b.world.z - a.world.z) * t};
+    out.uv = {a.uv.x + (b.uv.x - a.uv.x) * t, a.uv.y + (b.uv.y - a.uv.y) * t};
+    out.color = LerpColor(a.color, b.color, t);
+    return out;
+}
 
 }
 
@@ -164,6 +232,10 @@ struct SpringState {
     int step = -1;
     int historyWidth = 0, historyLength = 0;
     double delaySteps = 0;
+    bool layerMoves = false;
+    float baseSize = 200;
+    SkV3 origin{0, 0, 0};
+    SkM44 invNorm;
     std::vector<BoneTrack> tracks;
     std::vector<int> springIndex, historyIndex;
     std::vector<BoneSpring> springs;
@@ -180,14 +252,22 @@ struct SpringState {
             const size_t bone = BoneIndex(*s, p.name);
             if (bone == count) continue;
             tracks.push_back({i, bone, p.name.back()});
-            if (!p.anim.keys.empty()) keyed[bone] = true;
+            if (p.anim.keys.size() >= 2 || p.anim.hasLead) keyed[bone] = true;
+        }
+        layerMoves = LayerMoves(l) && s->normalise.invert(&invNorm);
+        if (layerMoves) {
+            baseSize = std::max(std::fabs(l.value("size", 0, 0, 200)), 1.0f);
+            if (l.sight.layers && l.sight.layer) {
+                const Placement p0 = EffectivePlacement(*l.sight.layers, *l.sight.layer, l.startTime);
+                origin = {p0.location.fX, p0.location.fY, p0.z};
+            }
         }
         delaySteps = l.liveBones->delayMs * kSpringStepsPerMs;
         springIndex.assign(count, -1);
         historyIndex.assign(count, -1);
         for (size_t b = 0; b < count; b++) {
             const int parent = s->parents[b];
-            const bool movingParent = parent >= 0 && animated[parent];
+            const bool movingParent = parent >= 0 && (animated[parent] || layerMoves);
             animated[b] = keyed[b] || movingParent;
             if (!movingParent || keyed[b]) continue;
             springIndex[b] = (int)springs.size();
@@ -225,9 +305,10 @@ struct SpringState {
         return SkM44::ColMajor(a.data());
     }
 
-    void advance(const ModelSkin& s, const Layer& l, int tick, float t) {
+    void advance(const ModelSkin& s, const Layer& l, int tick, float t, double stepMs) {
         step = tick;
         sampleTurns(l, t);
+        const SkM44 frame = layerMoves ? LayerFrame(l, stepMs, baseSize, origin, s.normalise, invNorm) : SkM44();
         for (size_t b = 0; b < worlds.size(); b++) {
             const int parent = s.parents[b];
             const int spring = springIndex[b];
@@ -235,7 +316,7 @@ struct SpringState {
             if (tick > 0 && spring >= 0) {
                 worlds[b] = springs[spring].advance(delayedParent(parent) * local, *l.liveBones);
             } else {
-                worlds[b] = parent >= 0 ? worlds[parent] * local : local;
+                worlds[b] = parent >= 0 ? worlds[parent] * local : (layerMoves ? frame * local : local);
                 if (spring >= 0) {
                     worlds[b].getColMajor(springs[spring].value.data());
                     springs[spring].velocity = {};
@@ -250,7 +331,8 @@ std::vector<SkM44> BoneWorlds(const std::shared_ptr<const ModelSkin>& skin, cons
     const ModelSkin& s = *skin;
     if (!l.liveBones) return ExactBoneWorlds(s, l, t, moved);
     const double length = (double)l.endTime - l.startTime;
-    const double elapsed = l.steppedMs(timeMs) - l.startTime;
+    const double stepped = l.steppedMs(timeMs);
+    const double elapsed = stepped - l.startTime;
     const double tick = elapsed * kSpringStepsPerMs;
     if (!(length > 0 && tick >= 0 && tick <= kMaxSpringSteps)) return ExactBoneWorlds(s, l, t, moved);
 
@@ -272,15 +354,42 @@ std::vector<SkM44> BoneWorlds(const std::shared_ptr<const ModelSkin>& skin, cons
     const int target = (int)tick;
     if (target < state.step) state.step = -1;
     for (int step = state.step + 1; step <= target; step++)
-        state.advance(s, l, step, (float)(step / (kSpringStepsPerMs * length)));
+        state.advance(s, l, step, (float)(step / (kSpringStepsPerMs * length)), l.startTime + step / kSpringStepsPerMs);
     if (moved) *moved = true;
     std::vector<SkM44> pose = state.worlds;
+    if (state.layerMoves) {
+        SkM44 invFrame;
+        if (LayerFrame(l, stepped, state.baseSize, state.origin, s.normalise, state.invNorm).invert(&invFrame)) {
+            for (SkM44& w : pose) w = invFrame * w;
+        }
+    }
     state.sampleTurns(l, t);
     for (size_t b = 0; b < pose.size(); b++) {
         if (state.springIndex[b] >= 0) continue;
         const SkM44 local = BoneLocal(s, b, state.turns[b]);
         const int parent = s.parents[b];
         pose[b] = parent >= 0 ? pose[parent] * local : local;
+    }
+    if (state.layerMoves) {
+        const float maxDrift = s.normalise.rc(0, 0) > 1e-6f ? 0.35f / s.normalise.rc(0, 0) : 0.35f;
+        for (size_t b = 0; b < pose.size(); b++) {
+            if (state.springIndex[b] < 0) continue;
+            const int parent = s.parents[b];
+            if (parent < 0) continue;
+            const SkM44 attached = pose[parent] * BoneLocal(s, b, state.turns[b]);
+            Matrix m, a;
+            pose[b].getColMajor(m.data());
+            attached.getColMajor(a.data());
+            const SkV3 delta{m[12] - a[12], m[13] - a[13], m[14] - a[14]};
+            const float dist = delta.length();
+            if (dist > maxDrift) {
+                const float k = maxDrift / dist;
+                m[12] = a[12] + delta.x * k;
+                m[13] = a[13] + delta.y * k;
+                m[14] = a[14] + delta.z * k;
+                pose[b] = SkM44::ColMajor(m.data());
+            }
+        }
     }
     return pose;
 }
@@ -331,11 +440,6 @@ uint32_t Tinted(uint32_t c, uint32_t tint) {
     return mix(24) | mix(16) | mix(8) | mix(0);
 }
 
-SkM44 Spin(const Layer& l, double timeMs) {
-    const float seconds = (float)((l.steppedMs(timeMs) - l.startTime) / 1000);
-    return SkM44::Rotate({0, 1, 0}, -l.value("spin", 0, l.localTime(timeMs), 0) * seconds * kRadians);
-}
-
 SkM44 Body(const Layer& l, const Placement& p, double timeMs) {
     const float size = l.value("size", 0, l.localTime(timeMs), 200);
     const float sx = p.scale.fX, sy = p.scale.fY;
@@ -358,16 +462,32 @@ SkRect ModelBounds(const Layer& l, double timeMs) {
     const SkM44 body = Body(l, p, timeMs);
     const Shape shape = Posed(m, l, l.localTime(timeMs), timeMs);
     const float* positions = shape.positions(m);
+    const size_t count = m.positions.size() / 3;
+    std::vector<SkV4> clip(count);
     float left = INFINITY, top = INFINITY, right = -INFINITY, bottom = -INFINITY;
-    for (size_t v = 0; v + 2 < m.positions.size(); v += 3) {
-        const SkV4 c = body.map(positions[v], positions[v + 1], positions[v + 2], 1);
-        if (!(c.w >= kNear)) continue;
+    auto include = [&](const SkV4& c) {
+        if (!(c.w >= kNear)) return;
         const SkPoint at{c.x / c.w, c.y / c.w};
-        if (!at.isFinite()) continue;
+        if (!at.isFinite()) return;
         left = std::min(left, at.fX);
         top = std::min(top, at.fY);
         right = std::max(right, at.fX);
         bottom = std::max(bottom, at.fY);
+    };
+    for (size_t v = 0; v < count; v++) {
+        clip[v] = body.map(positions[v * 3], positions[v * 3 + 1], positions[v * 3 + 2], 1);
+        include(clip[v]);
+    }
+    for (size_t k = 0; k + 2 < m.triangles.size(); k += 3) {
+        const int idx[3] = {m.triangles[k], m.triangles[k + 1], m.triangles[k + 2]};
+        for (int e = 0; e < 3; e++) {
+            const SkV4& u = clip[idx[e]];
+            const SkV4& w = clip[idx[(e + 1) % 3]];
+            const bool ui = u.w >= kNear, wi = w.w >= kNear;
+            if (ui == wi) continue;
+            const float f = (kNear - u.w) / (w.w - u.w);
+            include({u.x + (w.x - u.x) * f, u.y + (w.y - u.y) * f, u.z + (w.z - u.z) * f, kNear});
+        }
     }
     return left <= right && top <= bottom ? SkRect::MakeLTRB(left - 1, top - 1, right + 1, bottom + 1) : SkRect::MakeEmpty();
 }
@@ -409,7 +529,9 @@ void DrawModel(SkCanvas* canvas, const Layer& l, double timeMs, float alpha, con
     const SkM44 worldPlace = SkM44::Rotate({0, 0, 1}, p.rotation * kRadians) * p.tilt * SkM44::Scale(sx, sy, sz) *
                              SkM44::Translate(-p.pivot.fX, -p.pivot.fY) * spin * SkM44::Scale(size, size, size);
     const LightSet lights = l.sight.layers ? SceneLights(*l.sight.layers, timeMs) : LightSet{};
-    const float mirror = sx * sy < 0 ? -1.0f : 1.0f;
+    const SkM44 device = canvas->getLocalToDevice();
+    const float deviceFlip = device.rc(0, 0) * device.rc(1, 1) - device.rc(0, 1) * device.rc(1, 0) < 0 ? -1.0f : 1.0f;
+    const float mirror = (sx * sy * size < 0 ? -1.0f : 1.0f) * deviceFlip;
     const float angle = l.value("lightAngle", 0, t, 135) * kRadians;
     const SkV3 light = SkV3{std::cos(angle), -std::sin(angle), -1.2f}.normalize();
     const float ambient = l.value("ambient", 0, t, 0.35f), intensity = l.value("intensity", 0, t, 1);
@@ -429,27 +551,87 @@ void DrawModel(SkCanvas* canvas, const Layer& l, double timeMs, float alpha, con
     std::vector<SkV4> clip(count);
     for (int v = 0; v < count; v++) clip[v] = full.map(vertexAt[v * 3], vertexAt[v * 3 + 1], vertexAt[v * 3 + 2], 1);
     auto screen = [&](int v) { return SkPoint{clip[v].x / clip[v].w, clip[v].y / clip[v].w}; };
+    auto makeClipVertex = [&](int v) {
+        ClipVertex cv;
+        cv.clip = clip[v];
+        cv.normal = {normalAt[v * 3], normalAt[v * 3 + 1], normalAt[v * 3 + 2]};
+        cv.world = {vertexAt[v * 3], vertexAt[v * 3 + 1], vertexAt[v * 3 + 2]};
+        cv.uv = {m.uvs[v * 2], m.uvs[v * 2 + 1]};
+        cv.color = m.colors[v];
+        return cv;
+    };
 
     std::vector<Face> faces;
+    std::vector<ClipTri> clipped;
     faces.reserve(m.triangles.size() / 3);
     for (int k = 0; k + 2 < (int)m.triangles.size(); k += 3) {
         const int a = m.triangles[k], b = m.triangles[k + 1], c = m.triangles[k + 2];
-        if (!(clip[a].w >= kNear && clip[b].w >= kNear && clip[c].w >= kNear)) continue;
-        const SkPoint pa = screen(a), pb = screen(b), pc = screen(c);
-        if (!(pa.isFinite() && pb.isFinite() && pc.isFinite())) continue;
-        const bool back = ((pb - pa).cross(pc - pa)) * mirror >= 0;
-        if (back && !m.twoSided) continue;
-        const float depth = clip[a].z + clip[b].z + clip[c].z;
-        if (std::isfinite(depth)) faces.push_back({depth, k / 3, back});
+        const bool ia = clip[a].w >= kNear, ib = clip[b].w >= kNear, ic = clip[c].w >= kNear;
+        if (!ia && !ib && !ic) continue;
+        if (ia && ib && ic) {
+            const SkPoint pa = screen(a), pb = screen(b), pc = screen(c);
+            if (!(pa.isFinite() && pb.isFinite() && pc.isFinite())) continue;
+            const bool back = ((pb - pa).cross(pc - pa)) * mirror >= 0;
+            if (back && !m.twoSided) continue;
+            const float depth = clip[a].z + clip[b].z + clip[c].z;
+            if (std::isfinite(depth)) faces.push_back({depth, k / 3, back, -1});
+            continue;
+        }
+        const ClipVertex in[3] = {makeClipVertex(a), makeClipVertex(b), makeClipVertex(c)};
+        ClipVertex poly[4];
+        int pn = 0;
+        for (int e = 0; e < 3; e++) {
+            const ClipVertex& u = in[e];
+            const ClipVertex& w = in[(e + 1) % 3];
+            const bool ui = u.clip.w >= kNear, wi = w.clip.w >= kNear;
+            if (ui) poly[pn++] = u;
+            if (ui != wi) {
+                const float f = (kNear - u.clip.w) / (w.clip.w - u.clip.w);
+                poly[pn++] = LerpVertex(u, w, f);
+            }
+        }
+        const int triIndex = k / 3;
+        const int slot = m.slots[triIndex];
+        const int part = m.parts.empty() ? -1 : m.parts[(size_t)triIndex];
+        for (int t0 = 1; t0 + 1 < pn; t0++) {
+            const ClipVertex& v0 = poly[0], &v1 = poly[t0], &v2 = poly[t0 + 1];
+            const SkPoint p0{v0.clip.x / v0.clip.w, v0.clip.y / v0.clip.w};
+            const SkPoint p1{v1.clip.x / v1.clip.w, v1.clip.y / v1.clip.w};
+            const SkPoint p2{v2.clip.x / v2.clip.w, v2.clip.y / v2.clip.w};
+            if (!(p0.isFinite() && p1.isFinite() && p2.isFinite())) continue;
+            const bool back = ((p1 - p0).cross(p2 - p0)) * mirror >= 0;
+            if (back && !m.twoSided) continue;
+            const float depth = v0.clip.z + v1.clip.z + v2.clip.z;
+            if (!std::isfinite(depth)) continue;
+            const int cid = (int)clipped.size();
+            clipped.push_back({{v0, v1, v2}, slot, part});
+            faces.push_back({depth, triIndex, back, cid});
+        }
     }
     std::sort(faces.begin(), faces.end(), [](const Face& x, const Face& y) { return x.depth > y.depth; });
 
     std::map<int, sk_sp<SkImage>> images;
     auto imageOf = [&](const Face& f) {
-        const int slot = m.slots[f.index];
+        const int slot = f.clipped >= 0 ? clipped[(size_t)f.clipped].slot : m.slots[f.index];
         auto [at, fresh] = images.try_emplace(slot);
         if (fresh && slot >= 0) at->second = pictures(l.mediaUri + "#" + std::to_string(slot), 0);
         return at->second.get();
+    };
+    auto shade = [&](const SkV3& norm, const SkV3& pos, uint32_t baseColor, uint32_t tint, bool back) -> SkColor {
+        const SkV4 n = turn.map(norm.x, norm.y, norm.z, 0);
+        const float length = SkV3{n.x, n.y, n.z}.length();
+        const float facing = length > 0 ? SkV3{n.x, n.y, n.z}.dot(light) / length * (back ? -1.0f : 1.0f) : 0.0f;
+        const float k = std::clamp(ambient + intensity * std::max(facing, 0.0f), 0.0f, 4.0f);
+        const uint32_t c = tint == 0xffffffff ? baseColor : Tinted(baseColor, tint);
+        SkV3 illumination{k, k, k};
+        if (lights.count) {
+            const SkV4 wn = worldTurn.map(norm.x, norm.y, norm.z, 0);
+            const SkV4 wp = worldPlace.map(pos.x, pos.y, pos.z, 1);
+            const float side = back ? -1.0f : 1.0f;
+            illumination = Illuminate(lights, {wn.x * side, wn.y * side, wn.z * side}, {wp.x + p.location.x(), wp.y + p.location.y(), wp.z + p.z});
+        }
+        auto lit = [&](int shift, float value) { return (U8CPU)std::min(255.0f, ((c >> shift) & 0xff) * std::clamp(value, 0.0f, 4.0f) + 0.5f); };
+        return SkColorSetARGB(c >> 24, lit(16, illumination.x), lit(8, illumination.y), lit(0, illumination.z));
     };
 
     depth::Pass* const pass = depth::Active() && depth::Active()->target == &l ? depth::Active() : nullptr;
@@ -467,26 +649,24 @@ void DrawModel(SkCanvas* canvas, const Layer& l, double timeMs, float alpha, con
         SkColor* colors = builder.colors();
         int out = 0;
         for (auto f = faces.begin() + start; f != faces.begin() + end; ++f) {
-            const int part = tints.empty() ? -1 : m.parts[(size_t)f->index];
+            const int part = tints.empty() ? -1 : (f->clipped >= 0 ? clipped[(size_t)f->clipped].part : m.parts[(size_t)f->index]);
             const uint32_t tint = part >= 0 && (size_t)part < tints.size() ? tints[(size_t)part] : 0xffffffff;
-            for (int i = 0; i < 3; i++, out++) {
-                const int v = m.triangles[f->index * 3 + i];
-                positions[out] = screen(v);
-                if (uvs) uvs[out] = {m.uvs[v * 2] * image->width(), m.uvs[v * 2 + 1] * image->height()};
-                const SkV4 n = turn.map(normalAt[v * 3], normalAt[v * 3 + 1], normalAt[v * 3 + 2], 0);
-                const float length = SkV3{n.x, n.y, n.z}.length();
-                const float facing = length > 0 ? SkV3{n.x, n.y, n.z}.dot(light) / length * (f->back ? -1.0f : 1.0f) : 0.0f;
-                const float k = std::clamp(ambient + intensity * std::max(facing, 0.0f), 0.0f, 4.0f);
-                const uint32_t c = tint == 0xffffffff ? m.colors[v] : Tinted(m.colors[v], tint);
-                SkV3 illumination{k, k, k};
-                if (lights.count) {
-                    const SkV4 wn = worldTurn.map(normalAt[v * 3], normalAt[v * 3 + 1], normalAt[v * 3 + 2], 0);
-                    const SkV4 wp = worldPlace.map(vertexAt[v * 3], vertexAt[v * 3 + 1], vertexAt[v * 3 + 2], 1);
-                    const float side = f->back ? -1.0f : 1.0f;
-                    illumination = Illuminate(lights, {wn.x * side, wn.y * side, wn.z * side}, {wp.x + p.location.x(), wp.y + p.location.y(), wp.z + p.z});
+            if (f->clipped >= 0) {
+                const ClipTri& ct = clipped[(size_t)f->clipped];
+                for (int i = 0; i < 3; i++, out++) {
+                    const ClipVertex& cv = ct.v[i];
+                    positions[out] = {cv.clip.x / cv.clip.w, cv.clip.y / cv.clip.w};
+                    if (uvs) uvs[out] = {cv.uv.x * image->width(), cv.uv.y * image->height()};
+                    colors[out] = shade(cv.normal, cv.world, cv.color, tint, f->back);
                 }
-                auto lit = [&](int shift, float value) { return (U8CPU)std::min(255.0f, ((c >> shift) & 0xff) * std::clamp(value, 0.0f, 4.0f) + 0.5f); };
-                colors[out] = SkColorSetARGB(c >> 24, lit(16, illumination.x), lit(8, illumination.y), lit(0, illumination.z));
+            } else {
+                for (int i = 0; i < 3; i++, out++) {
+                    const int v = m.triangles[f->index * 3 + i];
+                    positions[out] = screen(v);
+                    if (uvs) uvs[out] = {m.uvs[v * 2] * image->width(), m.uvs[v * 2 + 1] * image->height()};
+                    colors[out] = shade({normalAt[v * 3], normalAt[v * 3 + 1], normalAt[v * 3 + 2]},
+                                        {vertexAt[v * 3], vertexAt[v * 3 + 1], vertexAt[v * 3 + 2]}, m.colors[v], tint, f->back);
+                }
             }
         }
         SkPaint paint;
@@ -497,8 +677,18 @@ void DrawModel(SkCanvas* canvas, const Layer& l, double timeMs, float alpha, con
             if (fresh) at->second = pass->add(SkMatrix::I(), pass->styled(paint));
             for (size_t k = 0; k < end - start; k++) {
                 const Face& f = faces[start + k];
-                const int* corner = &m.triangles[f.index * 3];
-                const float depths[3] = {clip[corner[0]].z, clip[corner[1]].z, clip[corner[2]].z};
+                float depths[3];
+                if (f.clipped >= 0) {
+                    const ClipTri& ct = clipped[(size_t)f.clipped];
+                    depths[0] = ct.v[0].clip.z;
+                    depths[1] = ct.v[1].clip.z;
+                    depths[2] = ct.v[2].clip.z;
+                } else {
+                    const int* corner = &m.triangles[f.index * 3];
+                    depths[0] = clip[corner[0]].z;
+                    depths[1] = clip[corner[1]].z;
+                    depths[2] = clip[corner[2]].z;
+                }
                 pass->triangle(at->second, positions + k * 3, uvs ? uvs + k * 3 : nullptr, colors + k * 3, f.depth / 3, depths);
             }
             continue;

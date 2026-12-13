@@ -1,0 +1,98 @@
+{
+ "id": "bitwisecorruption",
+ "name": "Bitwise Corruption",
+ "category": "distort",
+ "since": "5.6.3",
+ "description": "Applies databending artifacts using bitwise byte operations, coordinate XOR pixel swaps, wrapped block row shifts, macroblock quantization and YCbCr chroma corruption.",
+ "params": [
+  {
+   "id": "operation",
+   "label": "Operation",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "XOR",
+    "AND",
+    "OR",
+    "Shift"
+   ]
+  },
+  {
+   "id": "blockSize",
+   "label": "Block Size",
+   "type": "float",
+   "default": 16,
+   "min": 4,
+   "max": 64,
+   "step": 1,
+   "pixels": true
+  },
+  {
+   "id": "amount",
+   "label": "Amount",
+   "type": "float",
+   "default": 0.3,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "bits",
+   "label": "Bits",
+   "type": "float",
+   "default": 3,
+   "min": 0,
+   "max": 8,
+   "step": 1
+  },
+  {
+   "id": "coordXor",
+   "label": "Coordinate XOR",
+   "type": "float",
+   "default": 2,
+   "min": 0,
+   "max": 6,
+   "step": 1
+  },
+  {
+   "id": "quantize",
+   "label": "Quantize Levels",
+   "type": "float",
+   "default": 32,
+   "min": 2,
+   "max": 64,
+   "step": 1
+  },
+  {
+   "id": "chromaShift",
+   "label": "Chroma Shift",
+   "type": "float",
+   "default": 0.35,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "rate",
+   "label": "Rate",
+   "type": "float",
+   "default": 8,
+   "min": 0,
+   "max": 30,
+   "step": 1,
+   "unit": "Hz"
+  },
+  {
+   "id": "seed",
+   "label": "Seed",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 1000,
+   "step": 1
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float operation;\nuniform float blockSize;\nuniform float amount;\nuniform float bits;\nuniform float coordXor;\nuniform float quantize;\nuniform float chromaShift;\nuniform float rate;\nuniform float seed;\n\nfloat hash12(float2 p) {\n    float3 q = fract(float3(p.xyx) * 0.1031);\n    q += dot(q, q.yzx + 33.33);\n    return fract((q.x + q.y) * q.z);\n}\n\nfloat2 xorCoord6(float2 v, float2 m) {\n    float2 res = float2(0.0);\n    float p = 1.0;\n    for (int i = 0; i < 6; i++) {\n        float2 bv = floor(mod(floor(v / p + 0.0005), 2.0));\n        float2 bm = floor(mod(floor(m / p + 0.0005), 2.0));\n        res += abs(bv - bm) * p;\n        p *= 2.0;\n    }\n    return res;\n}\n\nfloat3 bitOp3(float3 a, float3 m, float op, float shiftAmt) {\n    if (op > 2.5) {\n        float sh = clamp(floor(shiftAmt + 0.5), 1.0, 7.0);\n        float p = exp2(sh);\n        float q = exp2(8.0 - sh);\n        return mod(floor(a * p + 0.001) + floor(a / q + 0.001), 256.0);\n    }\n    float3 res = float3(0.0);\n    float p = 1.0;\n    for (int i = 0; i < 8; i++) {\n        float3 ba = floor(mod(floor(a / p + 0.0005), 2.0));\n        float3 bm = floor(mod(floor(m / p + 0.0005), 2.0));\n        float3 br = op < 0.5 ? abs(ba - bm) : (op < 1.5 ? ba * bm : min(ba + bm, 1.0));\n        res += br * p;\n        p *= 2.0;\n    }\n    return res;\n}\n\nhalf4 main(float2 coord) {\n    if (amount <= 0.0005) return image.eval(coord);\n    float2 sz = max(size, float2(1.0));\n    float tStep = rate > 0.01 ? floor(time * rate) : 0.0;\n    float bSz = clamp(floor(blockSize + 0.5), 4.0, 64.0);\n    float2 blk = floor(coord / bSz);\n    float2 inBlk = coord - blk * bSz;\n    float hBlk = hash12(blk + float2(tStep * 13.7 + 1.0, seed * 3.17 + 5.0));\n    if (hBlk >= amount) return image.eval(coord);\n    float hMode = hash12(blk * 1.9 + float2(tStep * 7.3 + 11.0, seed + 17.0));\n    float2 q = coord;\n    if (hMode < 0.20) {\n        q = (blk + 0.5) * bSz;\n    } else if (hMode < 0.44) {\n        float nx = floor(hash12(blk + float2(tStep * 3.1 + 2.0, seed + 29.0)) * 5.0) - 2.0;\n        float ny = floor(hash12(blk + float2(tStep * 5.3 + 9.0, seed + 47.0)) * 3.0) - 1.0;\n        q = (blk + float2(nx, ny)) * bSz + inBlk;\n    } else {\n        float nXor = clamp(floor(coordXor + 0.5), 0.0, 6.0);\n        if (nXor >= 1.0) {\n            float tile = exp2(nXor);\n            float2 ip = floor(coord);\n            float2 base = floor(ip / tile) * tile;\n            float2 rem = ip - base;\n            float2 xm = floor(float2(hash12(blk + float2(tStep + 3.0, seed + 61.0)), hash12(blk + float2(tStep + 8.0, seed + 79.0))) * tile);\n            xm.x = max(xm.x, 1.0);\n            q = base + xorCoord6(rem, xm) + 0.5;\n        }\n        if (hMode > 0.65) {\n            float rowShift = floor(hash12(float2(blk.x * 7.1 + blk.y * 19.3, floor(inBlk.y * 0.5) + tStep * 5.3 + seed)) * bSz);\n            float2 qBlk = floor(q / bSz);\n            float2 qIn = q - qBlk * bSz;\n            q = qBlk * bSz + float2(mod(qIn.x + rowShift, bSz), qIn.y);\n        }\n    }\n    if (all(greaterThanEqual(coord, float2(0.0))) && all(lessThan(coord, sz))) {\n        q = clamp(q, float2(0.5), max(sz - 0.5, float2(0.5)));\n    }\n    half4 src = image.eval(q);\n    float alpha = float(src.a);\n    if (alpha < 0.002) return half4(0.0);\n    float3 rgb = clamp(float3(src.rgb) / alpha, 0.0, 1.0);\n    float nb = clamp(floor(bits + 0.5), 0.0, 8.0);\n    if (nb >= 1.0) {\n        float loBit = min(clamp(4.0 - floor(nb * 0.5), 0.0, 4.0), 8.0 - nb);\n        float span = exp2(nb) - 1.0;\n        float scaleBit = exp2(loBit);\n        float3 rHash = float3(\n            hash12(blk + float2(tStep * 4.1 + 1.0, seed + 13.0)),\n            hash12(blk + float2(tStep * 4.1 + 29.0, seed + 37.0)),\n            hash12(blk + float2(tStep * 4.1 + 53.0, seed + 71.0))\n        );\n        float3 rawMask = min(floor(rHash * span + 0.5) * scaleBit, float3(255.0));\n        float3 mask = (operation > 0.5 && operation < 1.5) ? (255.0 - rawMask) : rawMask;\n        float3 bytes = floor(rgb * 255.0 + 0.5);\n        float3 corBytes = bitOp3(bytes, mask, operation, max(floor(nb * 0.6 + 0.5), 1.0));\n        rgb = clamp(corBytes / 255.0, 0.0, 1.0);\n    }\n    float qLevels = clamp(floor(quantize + 0.5), 2.0, 64.0);\n    if (qLevels < 63.5) {\n        rgb = floor(rgb * (qLevels - 1.0) + 0.5) / (qLevels - 1.0);\n    }\n    if (chromaShift > 0.005) {\n        float chRand = hash12(blk + float2(tStep * 9.7 + 15.0, seed + 93.0));\n        float2 cCoord = q + float2((chRand - 0.5) * chromaShift * bSz * 4.0, 0.0);\n        if (all(greaterThanEqual(coord, float2(0.0))) && all(lessThan(coord, sz))) {\n            cCoord = clamp(cCoord, float2(0.5), max(sz - 0.5, float2(0.5)));\n        }\n        half4 cTap = image.eval(cCoord);\n        float3 cRgb = cTap.a > 0.001 ? clamp(float3(cTap.rgb / cTap.a), 0.0, 1.0) : rgb;\n        float y = dot(rgb, float3(0.299, 0.587, 0.114));\n        float cw = smoothstep(0.005, 0.35, chromaShift);\n        float3 cMix = mix(rgb, cRgb, cw);\n        float cb = -0.168736 * cMix.r - 0.331264 * cMix.g + 0.5 * cMix.b;\n        float cr = 0.5 * cMix.r - 0.418688 * cMix.g - 0.081312 * cMix.b;\n        if (chRand < chromaShift * 0.85) {\n            float swapTmp = cb;\n            cb = mix(cb, -cr, chromaShift);\n            cr = mix(cr, swapTmp, chromaShift);\n        }\n        rgb = clamp(float3(y + 1.402 * cr, y - 0.344136 * cb - 0.714136 * cr, y + 1.772 * cb), 0.0, 1.0);\n    }\n    return half4(half3(rgb * alpha), half(alpha));\n}\n"
+}

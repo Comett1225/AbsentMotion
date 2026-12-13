@@ -54,8 +54,10 @@ import app.absentmotion.editor.PointMode
 import app.absentmotion.editor.TrackMode
 import app.absentmotion.editor.FaceMode
 import app.absentmotion.editor.leaveDrawing
+import app.absentmotion.editor.openEasing
 import app.absentmotion.editor.shapeKeyFrames
 import app.absentmotion.editor.toggleShapeKey
+import app.absentmotion.model.PathRef
 import app.absentmotion.editor.screenMatrix
 import app.absentmotion.editor.SmartStroke
 import app.absentmotion.editor.edgePicture
@@ -205,6 +207,14 @@ internal fun PointTopBar(state: EditorState, mode: PointMode, modifier: Modifier
             Icon(if (on) PanelIcons.KeyframeRemove else PanelIcons.Keyframe, stringResource(if (on) R.string.draw_remove_shape_keyframe else R.string.draw_add_shape_keyframe),
                 Modifier.size(26.dp), tint = if (keys.isNotEmpty()) Am.Accent else Am.OnDark)
             HoldName(stringResource(if (on) R.string.draw_remove_shape_keyframe else R.string.draw_add_shape_keyframe))
+        }
+        val easingDesc = stringResource(R.string.a11y_easing)
+        Box(cell.clickable {
+            if (state.easingOpen) state.easingOpen = false
+            else state.selected?.let { state.openEasing(it, PathRef) }
+        }, Alignment.Center) {
+            Icon(PanelIcons.Easing, easingDesc, Modifier.size(22.dp), tint = if (state.easingOpen) Am.Accent else Am.OnDark)
+            HoldName(easingDesc)
         }
     }
 }

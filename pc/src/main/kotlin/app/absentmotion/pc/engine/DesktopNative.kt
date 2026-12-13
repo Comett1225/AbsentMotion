@@ -48,6 +48,7 @@ object DesktopNative {
     external fun useSoftware(on: Boolean)
     external fun gpuLost(handle: Long): Boolean
     external fun trim(handle: Long)
+    external fun release(handle: Long)
     external fun exportPriority(low: Boolean)
     external fun lowerThread()
     external fun gpuBytes(handle: Long): Long

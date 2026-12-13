@@ -136,7 +136,7 @@ internal val MatteFollowedEffects = setOf(
     "absent.ominoglass", "absent.oscillate", "absent.parenthelper", "absent.polar", "absent.polardisplacement",
     "absent.pulsesize", "absent.pyramid", "absent.radialrepeat",
     "absent.randomdisplace", "absent.randomjitter", "absent.rasterextrude", "absent.rastertransform", "absent.reorient360", "absent.ring",
-    "absent.repeat", "absent.repeatalongpath", "absent.ripple", "absent.scaleassist", "absent.scatter3d", "absent.stabilizer", "absent.scatterfield", "absent.fracture3d", "absent.videofeedback",
+    "absent.repeat", "absent.repeatalongpath", "absent.ripple", "absent.scaleassist", "absent.scatter3d", "absent.stabilizer", "absent.scatterfield", "absent.fracture3d", "absent.videofeedback", "absent.spritecorruption", "absent.codedisintegration", "absent.pixelsort", "absent.bitwisecorruption",
     "absent.shutterblur", "absent.spherize", "absent.spin", "absent.squeeze",
     "absent.starpolyhedron", "absent.starprism", "absent.stretch", "absent.stretchaxis",
     "absent.swing", "absent.tile", "absent.tilerotate", "absent.tiles",

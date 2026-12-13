@@ -471,7 +471,13 @@ bool SeeLayers(const std::vector<Layer>& layers, int width, int height, bool top
         if (l.kind != "camera") {
             const Seen s = Look(now, p);
             d = s.depth;
-            drop = !s.visible;
+            if (l.kind == "model") {
+                const float sx = std::fabs(p.scale.fX), sy = std::fabs(p.scale.fY), sz = std::sqrt(sx * sy);
+                const float reach = std::fabs(l.value("size", 0, l.localTime(timeMs), 200)) * std::max({sx, sy, sz}) + std::hypot(p.pivot.fX * sx, p.pivot.fY * sy);
+                drop = !(d + reach >= kNearest);
+            } else {
+                drop = !s.visible;
+            }
             copy.projected = Solid(l, p) || (camera && now.tilt != SkM44() && Spatial(l, p, timeMs));
             if (camera) {
                 SkPoint was = s.location;

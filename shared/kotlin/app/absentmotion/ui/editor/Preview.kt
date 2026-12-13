@@ -104,7 +104,10 @@ import app.absentmotion.platform.Matrix
 import app.absentmotion.engine.PreviewView
 import app.absentmotion.model.withGradient
 import app.absentmotion.model.gradient
+import app.absentmotion.model.Layer
 import app.absentmotion.model.PropRef
+import app.absentmotion.model.formatFloats
+import app.absentmotion.model.isKeyframed
 import app.absentmotion.model.textAlign
 import app.absentmotion.model.withResizedTextWrap
 import app.absentmotion.model.wrapWidth
@@ -159,15 +162,16 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
     LaunchedEffect(state.playing) {
         playDivisor = 1
         var slow = 0
-        var quick = 0
+        var seen = state.engine.renders
         while (state.playing) {
             kotlinx.coroutines.delay(250)
+            val now = state.engine.renders
+            if (now == seen) continue
+            seen = now
             val budget = 2000.0 / state.scene.fps.coerceAtLeast(1)
             val last = state.engine.lastRenderMs
             slow = if (last > budget) slow + 1 else 0
-            quick = if (last < budget / 3) quick + 1 else 0
-            if (slow >= 4 && playDivisor < PreviewQuality.Quarter.divisor) { playDivisor *= 2; slow = 0; quick = 0 }
-            else if (quick >= 8 && playDivisor > 1) { playDivisor /= 2; slow = 0; quick = 0 }
+            if (slow >= 4 && playDivisor < PreviewQuality.Quarter.divisor) { playDivisor *= 2; slow = 0 }
         }
     }
     val divisor = when {
@@ -202,7 +206,7 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
         0, scale * quality, dx * quality, dy * quality, shownId, handles,
         pixels = state.pixelMode, divisor = divisor, gridSpacing = if (state.gridMode) state.gridSpacing.toFloat() else 0f,
         solo = state.soloMode, soloIds = selection, camera = state.cameraMode, guides = state.snapGuides, refPx = refPx * quality,
-        accurateBlur = state.settings.fullMotionBlur || blurSettled,
+        accurateBlur = state.settings.fullMotionBlur || blurSettled, surfaceWidth = size.width,
     ) else null
     val cacheMatch by remember(state, mediaRevision) { derivedStateOf { cacheMatches(state, mediaRevision) } }
     val cacheUsable = cacheMatch && app.absentmotion.editor.cacheFrameSize(scene.width, scene.height, scale, divisor).first <= (PreviewCache.player?.width ?: 0) * 1.25f
@@ -484,6 +488,15 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
                                     continue
                                 }
                                 val scaled = handleScale(handle, startQuad, pivot, position + handleGrab, startLayer.scale, 8.dp.toPx()) ?: continue
+                                val resized = if (handle >= 4) roundRectResized(startLayer, scaled, startLayer.scale) else null
+                                if (resized != null) {
+                                    val shift = (-centreKept(startQuad, pivot, startLayer.scale, scaled) / currentScale).let { Pt(it.x, it.y) }.let { planeView?.unmapVector(it) ?: it }
+                                    state.editSelected(key = "preview-handle") {
+                                        val movedLayer = if (shift.x != 0f || shift.y != 0f) state.scene.withWorldLocation(startLayer, state.sampleMs) { x, y -> x + shift.x to y + shift.y } else startLayer
+                                        roundRectResized(movedLayer, scaled, startLayer.scale) ?: it.withTransform("scale", scaled[0], scaled[1])
+                                    }
+                                    continue
+                                }
                                 state.editSelected(key = "preview-handle") { it.withTransform("scale", scaled[0], scaled[1]) }
                             } else if (moved && adjusting != null) {
                                 hint = false
@@ -738,16 +751,30 @@ internal fun grownScale(scale: Float, zoom: Float) = if (scale == 0f && zoom > 1
 internal const val MULTI_KEY = "preview-multi"
 private val GestureEditKeys = listOf<Any>("preview-gesture", "preview-handle", "gradient-handle", "text-wrap", "crop-drag", "turn", MULTI_KEY)
 
+internal fun roundRectResized(layer: Layer, scaled: FloatArray, startScale: FloatArray): Layer? {
+    if (layer.kind != "shape" || layer.shape != ".roundrect") return null
+    if (layer.node.child("transform")?.child("scale")?.isKeyframed == true) return null
+    val sx0 = abs(startScale[0])
+    val sy0 = abs(startScale[1])
+    if (sx0 < 1e-4f || sy0 < 1e-4f) return null
+    val size = layer.prop("size")?.takeIf { it.size >= 2 } ?: floatArrayOf(100f, 100f)
+    val w = (abs(size[0]) * abs(scaled[0]) / sx0).coerceAtLeast(1f)
+    val h = (abs(size[1]) * abs(scaled[1]) / sy0).coerceAtLeast(1f)
+    return layer.withProp("size", "vec2", formatFloats(floatArrayOf(w, h)))
+}
+
 @Composable
 private fun MultiSelectionBox(box: FloatArray, scale: Float, offset: Offset, px: Float) {
     Canvas(Modifier.fillMaxSize().clipToBounds()) {
         val corners = listOf(Offset(box[0], box[1]), Offset(box[2], box[1]), Offset(box[2], box[3]), Offset(box[0], box[3])).map { it * scale + offset }
+        val shortSide = minOf((corners[1] - corners[0]).getDistance(), (corners[2] - corners[1]).getDistance())
+        val hScale = if (px > 0f) (shortSide / (120f * px)).coerceIn(0.45f, 1f) else 1f
         val outline = Path().apply { moveTo(corners[0].x, corners[0].y); corners.drop(1).forEach { lineTo(it.x, it.y) }; close() }
-        drawPath(outline, Color.Black, style = Stroke(7.3f * px))
-        drawPath(outline, Color.White, style = Stroke(5.3f * px))
+        drawPath(outline, Color.Black, style = Stroke(7.3f * px * hScale))
+        drawPath(outline, Color.White, style = Stroke(5.3f * px * hScale))
         for (corner in corners) {
-            drawCircle(Color.Black, 15.5f * px, corner)
-            drawCircle(Color.White, 12.5f * px, corner)
+            drawCircle(Color.Black, 15.5f * px * hScale, corner)
+            drawCircle(Color.White, 12.5f * px * hScale, corner)
         }
     }
 }

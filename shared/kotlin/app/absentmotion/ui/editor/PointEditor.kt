@@ -292,6 +292,7 @@ internal fun PointOverlay(state: EditorState, mode: PointMode, modifier: Modifie
 
 @Composable
 internal fun PointPanel(state: EditorState, mode: PointMode) {
+    SideEffect { state.keyTarget = app.absentmotion.editor.KeyTarget(app.absentmotion.model.PathRef, "", "path") }
     val contours = state.pointContours(mode)
     val contour = contours.getOrNull(mode.contour)
     val knot = contour?.knots?.getOrNull(mode.point)

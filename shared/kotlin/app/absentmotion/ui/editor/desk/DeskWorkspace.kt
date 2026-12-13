@@ -414,7 +414,7 @@ private fun DeskLayerArea(state: EditorState, modifier: Modifier) {
     Box(modifier.tutorialTarget(if (state.panel == EditorPanel.Tools) "tools" else "panel")) {
         Swap(
             when {
-                state.drawing is PointMode -> "points"
+                state.drawing is PointMode -> "points" to state.easingOpen
                 state.volumeOpen && state.panel == EditorPanel.Tools -> "volume" to state.easingOpen
                 state.panel == EditorPanel.Tools -> "tools"
                 else -> state.panel to state.easingOpen
@@ -425,7 +425,10 @@ private fun DeskLayerArea(state: EditorState, modifier: Modifier) {
                 state.drawing is PointMode -> (state.drawing as? PointMode)?.let { mode ->
                     Column(Modifier.fillMaxSize()) {
                         PointTopBar(state, mode, Modifier.fillMaxWidth().height(40.dp))
-                        Box(Modifier.fillMaxWidth().weight(1f)) { PointPanel(state, mode) }
+                        Box(Modifier.fillMaxWidth().weight(1f)) {
+                            if (state.easingOpen) app.absentmotion.ui.editor.panels.EasingPanel(state, Modifier.fillMaxSize())
+                            else PointPanel(state, mode)
+                        }
                     }
                 }
                 state.volumeOpen && state.panel == EditorPanel.Tools -> key(state.selectedId) { VolumePanel(state, Modifier.fillMaxSize()) }

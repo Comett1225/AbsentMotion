@@ -338,6 +338,7 @@ class DeskAppState {
             withTimeoutOrNull(5000) { saveThumbnail(scene, state.timeMs, state.projectId) }
         } finally {
             withContext(NonCancellable) { withTimeoutOrNull(5000) { runCatching { engine.forgetMedia() } } }
+            engine.trimMemory(all = true)
             MultiSelect.clear()
             DeskLibrary.close()
             editor = null

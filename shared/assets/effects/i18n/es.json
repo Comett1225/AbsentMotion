@@ -527,6 +527,45 @@
     }
    }
   },
+  "bitwisecorruption": {
+   "description": "Aplica artefactos de databending con operaciones bit a bit sobre bytes, intercambios de píxeles por XOR de coordenadas, desplazamientos cíclicos de filas de bloques, cuantización de macrobloques y corrupción de croma YCbCr.",
+   "name": "Corrupción bit a bit",
+   "params": {
+    "amount": {
+     "label": "Cantidad"
+    },
+    "bits": {
+     "label": "Bits"
+    },
+    "blockSize": {
+     "label": "Tamaño de bloque"
+    },
+    "chromaShift": {
+     "label": "Desplazamiento de croma"
+    },
+    "coordXor": {
+     "label": "XOR de coordenadas"
+    },
+    "operation": {
+     "label": "Operación",
+     "options": [
+      "XOR",
+      "AND",
+      "OR",
+      "Desplazar"
+     ]
+    },
+    "quantize": {
+     "label": "Niveles de cuantización"
+    },
+    "rate": {
+     "label": "Frecuencia"
+    },
+    "seed": {
+     "label": "Semilla"
+    }
+   }
+  },
   "blink": {
    "description": "Enciende y apaga la capa cierta cantidad de veces por segundo.",
    "name": "Intermitencia",
@@ -1347,6 +1386,59 @@
       "Clásico",
       "Nítido"
      ]
+    }
+   }
+  },
+  "codedisintegration": {
+   "description": "Barre la capa con un frente de desintegración y decodifica los píxeles en columnas de código digital que caen, con cabezas brillantes y estelas que se desvanecen.",
+   "name": "Desintegración de código",
+   "params": {
+    "background": {
+     "label": "Fondo",
+     "options": [
+      "Transparente",
+      "Oscuro"
+     ]
+    },
+    "bandWidth": {
+     "label": "Ancho de banda"
+    },
+    "cellSize": {
+     "label": "Tamaño de celda"
+    },
+    "changeRate": {
+     "label": "Frecuencia de glifos"
+    },
+    "codeColor": {
+     "label": "Color del código"
+    },
+    "direction": {
+     "label": "Dirección",
+     "options": [
+      "De arriba abajo",
+      "De abajo arriba",
+      "De izquierda a derecha",
+      "Disolver",
+      "Brillo"
+     ]
+    },
+    "fallSpeed": {
+     "label": "Velocidad de caída"
+    },
+    "headGlow": {
+     "label": "Brillo de cabeza"
+    },
+    "keepColor": {
+     "label": "Mantener color de la imagen"
+    },
+    "progress": {
+     "label": "Progreso"
+    },
+    "seed": {
+     "label": "Semilla"
+    },
+    "trailLength": {
+     "label": "Longitud de estela"
     }
    }
   },
@@ -6272,6 +6364,69 @@
     }
    }
   },
+  "pixelsort": {
+   "description": "Busca series de píxeles que cumplen una máscara de umbral a lo largo de filas, columnas o un ángulo y ordena cada tramo en el sitio por brillo, tono, saturación o canal RGB.",
+   "name": "Ordenar píxeles",
+   "params": {
+    "amount": {
+     "label": "Cantidad"
+    },
+    "angle": {
+     "label": "Ángulo"
+    },
+    "direction": {
+     "label": "Dirección",
+     "options": [
+      "Horizontal",
+      "Vertical",
+      "Ángulo"
+     ]
+    },
+    "jitter": {
+     "label": "Variación de filas"
+    },
+    "lower": {
+     "label": "Umbral inferior"
+    },
+    "maskMode": {
+     "label": "Modo de máscara",
+     "options": [
+      "Dentro",
+      "Fuera"
+     ]
+    },
+    "maxSpan": {
+     "label": "Tramo máx."
+    },
+    "order": {
+     "label": "Orden",
+     "options": [
+      "Ascendente",
+      "Descendente"
+     ]
+    },
+    "seed": {
+     "label": "Semilla"
+    },
+    "showMask": {
+     "label": "Mostrar máscara"
+    },
+    "sortBy": {
+     "label": "Ordenar por",
+     "options": [
+      "Brillo",
+      "Tono",
+      "Saturación",
+      "Rojo",
+      "Verde",
+      "Azul"
+     ]
+    },
+    "upper": {
+     "label": "Umbral superior"
+    }
+   }
+  },
   "pixeltiles": {
    "description": "Reconstruye la capa con una cuadrícula de pequeños mosaicos con patrones de píxeles. Cada mosaico decide cuánto de su patrón dibuja según el brillo que tiene debajo, como una mezcla de arte ASCII y mosaico. El caos rompe la cuadrícula con mosaicos aleatorios.",
    "name": "Mosaicos de píxeles",
@@ -8452,6 +8607,48 @@
     }
    }
   },
+  "spritecorruption": {
+   "description": "Rasga un personaje o una capa en franjas horizontales parpadeantes con separación de canales RGB, bloques intercambiados o invertidos, bandas reflejadas y ruido estático en ráfagas bruscas.",
+   "name": "Corrupción de sprite",
+   "params": {
+    "blockSize": {
+     "label": "Tamaño de bloque"
+    },
+    "blocks": {
+     "label": "Bloques"
+    },
+    "burst": {
+     "label": "Ráfaga"
+    },
+    "channelSplit": {
+     "label": "Separación de canales"
+    },
+    "density": {
+     "label": "Densidad"
+    },
+    "offsetMax": {
+     "label": "Desfase máx."
+    },
+    "offsetMin": {
+     "label": "Desfase mín."
+    },
+    "pixelSnap": {
+     "label": "Ajuste a píxel"
+    },
+    "rate": {
+     "label": "Frecuencia"
+    },
+    "seed": {
+     "label": "Semilla"
+    },
+    "slices": {
+     "label": "Franjas"
+    },
+    "staticAmount": {
+     "label": "Ruido"
+    }
+   }
+  },
   "squeeze": {
    "description": "Pellizca el centro de la capa hacia adentro con Intensidad positiva y lo abomba hacia afuera con Intensidad negativa. Heredado conserva la forma de los proyectos anteriores. Reloj de arena además empuja hacia afuera el centro de los bordes superior e inferior.",
    "name": "Compresión",
@@ -10047,6 +10244,59 @@
     }
    }
   },
+  "vaporize": {
+   "description": "Borra la capa de arriba abajo en filas discretas y convierte la silueta borrada en motas de píxeles a la deriva o en trazos horizontales dispersos que flotan más allá de los límites de la capa y se desvanecen.",
+   "name": "Vaporizar",
+   "params": {
+    "colorMode": {
+     "label": "Modo de color",
+     "options": [
+      "Color de polvo",
+      "Color del sprite"
+     ]
+    },
+    "density": {
+     "label": "Densidad"
+    },
+    "driftAngle": {
+     "label": "Dirección de deriva"
+    },
+    "driftDistance": {
+     "label": "Distancia de deriva"
+    },
+    "dustColor": {
+     "label": "Color de polvo"
+    },
+    "edgeSoftness": {
+     "label": "Suavidad de bordes"
+    },
+    "linesPerStep": {
+     "label": "Líneas por paso"
+    },
+    "pixelSize": {
+     "label": "Tamaño de píxel"
+    },
+    "progress": {
+     "label": "Progreso"
+    },
+    "seed": {
+     "label": "Semilla"
+    },
+    "speckLife": {
+     "label": "Vida de la mota"
+    },
+    "speckSize": {
+     "label": "Tamaño de mota"
+    },
+    "style": {
+     "label": "Estilo",
+     "options": [
+      "Polvo",
+      "Líneas"
+     ]
+    }
+   }
+  },
   "vhs": {
    "description": "Parece una videocinta antigua: sangrado de color, líneas emborronadas, líneas de barrido, ruido de cinta y bandas de seguimiento que se desplazan.",
    "name": "VHS",
@@ -10202,6 +10452,89 @@
     },
     "tint": {
      "label": "Tinte"
+    }
+   }
+  },
+  "volumetricclouds": {
+   "description": "Genera nubes volumétricas 3D por raymarching con luz solar direccional, dispersión del cielo, movimiento del viento y calidad y resolución ajustables para una reproducción fluida en tiempo real.",
+   "name": "Nubes volumétricas",
+   "params": {
+    "camera": {
+     "label": "Cámara XY"
+    },
+    "cameraTilt": {
+     "label": "Inclinación de cámara"
+    },
+    "cameraYaw": {
+     "label": "Giro de cámara"
+    },
+    "cameraZ": {
+     "label": "Profundidad de cámara"
+    },
+    "coverage": {
+     "label": "Cobertura"
+    },
+    "density": {
+     "label": "Densidad"
+    },
+    "evolution": {
+     "label": "Evolución"
+    },
+    "height": {
+     "label": "Altura de las nubes"
+    },
+    "lightColor": {
+     "label": "Color de luz"
+    },
+    "quality": {
+     "label": "Calidad",
+     "options": [
+      "Baja",
+      "Media",
+      "Alta",
+      "Ultra"
+     ]
+    },
+    "resolution": {
+     "label": "Resolución",
+     "options": [
+      "Completa",
+      "Mitad",
+      "Cuarto"
+     ]
+    },
+    "scale": {
+     "label": "Escala"
+    },
+    "seed": {
+     "label": "Semilla"
+    },
+    "shadowColor": {
+     "label": "Color de sombra"
+    },
+    "sky": {
+     "label": "Mostrar cielo"
+    },
+    "skyHorizon": {
+     "label": "Horizonte"
+    },
+    "skyTop": {
+     "label": "Cielo superior"
+    },
+    "sunAngle": {
+     "label": "Ángulo del sol"
+    },
+    "sunColor": {
+     "label": "Color del sol"
+    },
+    "sunElevation": {
+     "label": "Elevación del sol"
+    },
+    "thickness": {
+     "label": "Grosor"
+    },
+    "wind": {
+     "label": "Viento"
     }
    }
   },

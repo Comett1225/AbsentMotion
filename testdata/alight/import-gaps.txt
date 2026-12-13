@@ -249,9 +249,6 @@ dropped effects.triprism2 texTwirl
 dropped effects.triprism2 zdist
 dropped effects.tunnel crop
 dropped effects.tunnel mirror
-dropped effects.volumetricclouds camera
-dropped effects.volumetricclouds densityParam
-dropped effects.volumetricclouds fill
 dropped effects.vrcombined orient
 dropped effects.vrplayer orient
 ignored effects.flip2 solidColor

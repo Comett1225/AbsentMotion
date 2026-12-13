@@ -52,8 +52,8 @@ object DeskKeys {
             app.absentmotion.ui.home.EmbedRequest.templateId != null
 
     private val pointModeKeys = setOf(Shortcut.PlayPause, Shortcut.PreviousFrame, Shortcut.NextFrame, Shortcut.Back10, Shortcut.Forward10, Shortcut.GoStart, Shortcut.GoEnd,
-        Shortcut.PreviousBookmark, Shortcut.NextBookmark, Shortcut.PreviousKeyframe, Shortcut.NextKeyframe, Shortcut.TimelineFit, Shortcut.TimelineZoomIn,
-        Shortcut.TimelineZoomOut, Shortcut.Undo, Shortcut.Redo)
+        Shortcut.PreviousBookmark, Shortcut.NextBookmark, Shortcut.PreviousKeyframe, Shortcut.NextKeyframe, Shortcut.AddKeyframe, Shortcut.GraphEditor,
+        Shortcut.TimelineFit, Shortcut.TimelineZoomIn, Shortcut.TimelineZoomOut, Shortcut.Undo, Shortcut.Redo)
 
     var viewer: ((KeyEvent) -> Boolean)?
         get() = DeskShortcuts.viewer

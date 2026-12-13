@@ -22,6 +22,7 @@ import app.absentmotion.model.trimStartAt
 import app.absentmotion.model.SpeedRef
 import app.absentmotion.model.FrameRef
 import app.absentmotion.model.VideoTiming
+import app.absentmotion.model.atVideoTime
 import app.absentmotion.model.withSpeedKeyframeToggled
 import app.absentmotion.model.Easing
 import app.absentmotion.model.MediaDeclaration
@@ -72,10 +73,10 @@ fun EditorState.addShape(def: ShapeDef) {
 fun EditorState.stepBack(): Boolean {
     when {
         quickEffectsOpen -> quickEffectsOpen = false
+        easingOpen -> easingOpen = false
         drawing is PointMode -> leaveDrawing()
         MultiSelect.active -> MultiSelect.clear()
         selectedId == null -> if (inGroup) exitGroup() else return false
-        easingOpen -> easingOpen = false
         panel == EditorPanel.Effects && effectIndex >= 0 -> effectIndex = -1
         panel == EditorPanel.SpriteController -> panel = EditorPanel.Effects
         panel != EditorPanel.Tools -> {
@@ -279,10 +280,12 @@ fun EditorState.setEasing(easing: Easing, key: Any? = null) {
 }
 
 fun EditorState.openEasing(layer: Layer, ref: PropRef, elsewhere: Int? = null) {
-    if (layer.easing(ref) != null) { easingOpen = true; return }
-    val middle = layer.nearestStretchMiddle(ref)
-    if (middle == null || ref == SpeedRef) { hintEasing(layer.keyframes(ref).size, elsewhere); return }
-    frame = scene.frameAt(layer.timeOf(middle))
+    val current = keyLayer?.takeIf { it.id == layer.id && (keyTarget?.ref == SpeedRef) == (ref == SpeedRef) }
+        ?: if (ref == SpeedRef) layer.atVideoTime(sampleMs, scene.fps) else layer.at(sampleMs, scene.fps)
+    if (current.easing(ref) != null) { easingOpen = true; return }
+    val middle = current.nearestStretchMiddle(ref)
+    if (middle == null || ref == SpeedRef) { hintEasing(current.keyframes(ref).size, elsewhere); return }
+    frame = scene.frameAt(current.timeOf(middle))
     easingOpen = true
 }
 
@@ -296,10 +299,10 @@ fun EditorState.hasStretch(direction: Int): Boolean = stretchFrame(direction) !=
 private fun EditorState.stretchFrame(direction: Int): Int? {
     val ref = keyTarget?.ref ?: return null
     val layer = keyLayer ?: return null
-    val element = layer.element(ref) ?: return null
-    val keys = element.keyframes
-    val end = element.stretchAt(layer.snap) + direction
-    if (end < 1 || end > keys.lastIndex || element.stretchAt(layer.snap) < 0) return null
+    val keys = layer.keyframes(ref)
+    val here = keys.stretchAt(layer.snap)
+    val end = here + direction
+    if (here < 0 || end < 1 || end > keys.lastIndex) return null
     val middle = (keys[end - 1].t + keys[end].t) / 2
     val time = if (ref == SpeedRef) layer.startTime + VideoTiming(layer).localMs(middle.toDouble() / 1_000_000).roundToInt() else layer.timeOf(middle)
     return scene.frameAt(time)

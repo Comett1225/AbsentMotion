@@ -635,7 +635,7 @@ object GltfReader {
                 val skinned = pose != null && joints != null && weights != null && joints.all { it.toInt() in pose.indices }
                 if (skinned) { charge(attributes.optInt("JOINTS_0", -1)); charge(attributes.optInt("WEIGHTS_0", -1)) }
                 val base = if (skinned) skinBase[skinIndex] ?: -1 else -1
-                val flip = if (skinned) determinant(pose[0]) < 0 else mirrored
+                val vertexFlip = if (skinned) BooleanArray(count) else null
                 val blend = FloatArray(16)
                 builder.reserve(count, list.size)
                 val first = builder.count
@@ -658,6 +658,7 @@ object GltfReader {
                         }
                     }
                     val p = transform(matrix, positions[v * 3], positions[v * 3 + 1], positions[v * 3 + 2])
+                    vertexFlip?.set(v, determinant(matrix) < 0f)
                     val n = normals?.let { transformNormal(cofactors, it[v * 3], it[v * 3 + 1], it[v * 3 + 2]) }
                     val c = colours?.let { (values, comps) -> FloatArray(4) { i -> if (i < comps) values[v * comps + i] else 1f } } ?: floatArrayOf(1f, 1f, 1f, 1f)
                     val made = builder.vertex(p[0], p[1], p[2], n, uvs?.get(v * 2) ?: 0f, uvs?.get(v * 2 + 1) ?: 0f,
@@ -673,9 +674,12 @@ object GltfReader {
                 val back = if (!twoSided && doubleSided(primitive)) builder.reversed(first, count, normals == null) else -1
                 fun emit(a: Int, b: Int, c: Int) {
                     if (a !in 0 until count || b !in 0 until count || c !in 0 until count) return
-                    if (flip) builder.triangle(first + a, first + c, first + b, slot, part) else builder.triangle(first + a, first + b, first + c, slot, part)
+                    val flipTri = if (vertexFlip != null) {
+                        ((if (vertexFlip[a]) 1 else 0) + (if (vertexFlip[b]) 1 else 0) + (if (vertexFlip[c]) 1 else 0)) >= 2
+                    } else mirrored
+                    if (flipTri) builder.triangle(first + a, first + c, first + b, slot, part) else builder.triangle(first + a, first + b, first + c, slot, part)
                     if (back < 0) return
-                    if (flip) builder.triangle(back + a, back + b, back + c, slot, part) else builder.triangle(back + a, back + c, back + b, slot, part)
+                    if (flipTri) builder.triangle(back + a, back + b, back + c, slot, part) else builder.triangle(back + a, back + c, back + b, slot, part)
                 }
                 when (mode) {
                     4 -> for (k in 0 until list.size - 2 step 3) emit(list[k], list[k + 1], list[k + 2])

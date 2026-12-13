@@ -527,6 +527,45 @@
     }
    }
   },
+  "bitwisecorruption": {
+   "description": "透過位元組的位元運算、座標 XOR 像素交換、循環的區塊列位移、巨集區塊量化與 YCbCr 色度損壞來製造數據彎曲效果。",
+   "name": "位元損壞",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "bits": {
+     "label": "位元數"
+    },
+    "blockSize": {
+     "label": "區塊大小"
+    },
+    "chromaShift": {
+     "label": "色度偏移"
+    },
+    "coordXor": {
+     "label": "座標 XOR"
+    },
+    "operation": {
+     "label": "運算",
+     "options": [
+      "XOR",
+      "AND",
+      "OR",
+      "位移"
+     ]
+    },
+    "quantize": {
+     "label": "量化級別"
+    },
+    "rate": {
+     "label": "速率"
+    },
+    "seed": {
+     "label": "隨機種子"
+    }
+   }
+  },
   "blink": {
    "description": "每秒開關圖層數次。",
    "name": "閃爍",
@@ -1347,6 +1386,59 @@
       "經典",
       "硬邊"
      ]
+    }
+   }
+  },
+  "codedisintegration": {
+   "description": "讓解體前緣掃過圖層，將像素解碼為落下的數位程式碼欄，帶有發光的頭部與漸隱的拖尾。",
+   "name": "程式碼解體",
+   "params": {
+    "background": {
+     "label": "背景",
+     "options": [
+      "透明",
+      "深色"
+     ]
+    },
+    "bandWidth": {
+     "label": "條帶寬度"
+    },
+    "cellSize": {
+     "label": "單元大小"
+    },
+    "changeRate": {
+     "label": "字元速率"
+    },
+    "codeColor": {
+     "label": "程式碼顏色"
+    },
+    "direction": {
+     "label": "方向",
+     "options": [
+      "由上到下",
+      "由下到上",
+      "由左到右",
+      "溶解",
+      "亮度"
+     ]
+    },
+    "fallSpeed": {
+     "label": "下落速度"
+    },
+    "headGlow": {
+     "label": "頭部光暈"
+    },
+    "keepColor": {
+     "label": "保留影像顏色"
+    },
+    "progress": {
+     "label": "進度"
+    },
+    "seed": {
+     "label": "隨機種子"
+    },
+    "trailLength": {
+     "label": "拖尾長度"
     }
    }
   },
@@ -6272,6 +6364,69 @@
     }
    }
   },
+  "pixelsort": {
+   "description": "沿列、欄或某個角度尋找符合閾值遮罩的像素段，並依亮度、色相、飽和度或 RGB 色版就地排序每一段。",
+   "name": "像素排序",
+   "params": {
+    "amount": {
+     "label": "數量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "direction": {
+     "label": "方向",
+     "options": [
+      "水平",
+      "垂直",
+      "角度"
+     ]
+    },
+    "jitter": {
+     "label": "列抖動"
+    },
+    "lower": {
+     "label": "下限閾值"
+    },
+    "maskMode": {
+     "label": "遮罩模式",
+     "options": [
+      "內部",
+      "外部"
+     ]
+    },
+    "maxSpan": {
+     "label": "最大跨度"
+    },
+    "order": {
+     "label": "順序",
+     "options": [
+      "遞增",
+      "遞減"
+     ]
+    },
+    "seed": {
+     "label": "隨機種子"
+    },
+    "showMask": {
+     "label": "顯示遮罩"
+    },
+    "sortBy": {
+     "label": "排序依據",
+     "options": [
+      "亮度",
+      "色相",
+      "飽和度",
+      "紅",
+      "綠",
+      "藍"
+     ]
+    },
+    "upper": {
+     "label": "上限閾值"
+    }
+   }
+  },
   "pixeltiles": {
    "description": "以像素圖案小方塊組成的網格重建圖層。每個方塊依下方亮度決定圖案的顯示程度，效果如同文字藝術與馬賽克的結合。混亂可用隨機方塊打散網格。",
    "name": "像素拼貼",
@@ -8452,6 +8607,48 @@
     }
    }
   },
+  "spritecorruption": {
+   "description": "將角色或圖層撕裂成閃爍的水平切片，帶有 RGB 色版分離、交換或反相的區塊、鏡像條帶，以及突發的靜態雜訊。",
+   "name": "精靈損壞",
+   "params": {
+    "blockSize": {
+     "label": "區塊大小"
+    },
+    "blocks": {
+     "label": "區塊"
+    },
+    "burst": {
+     "label": "突發"
+    },
+    "channelSplit": {
+     "label": "色版分離"
+    },
+    "density": {
+     "label": "密度"
+    },
+    "offsetMax": {
+     "label": "最大偏移"
+    },
+    "offsetMin": {
+     "label": "最小偏移"
+    },
+    "pixelSnap": {
+     "label": "像素對齊"
+    },
+    "rate": {
+     "label": "速率"
+    },
+    "seed": {
+     "label": "隨機種子"
+    },
+    "slices": {
+     "label": "切片"
+    },
+    "staticAmount": {
+     "label": "靜態雜訊"
+    }
+   }
+  },
   "squeeze": {
    "description": "強度為正時向內擠壓圖層中央，為負時向外凸出。「舊版」可保留舊專案的形狀，「沙漏」還會把上下兩邊的中段往外推。",
    "name": "擠壓",
@@ -10047,6 +10244,59 @@
     }
    }
   },
+  "vaporize": {
+   "description": "由上而下以離散的列擦除圖層，並將被擦除的輪廓變成飄散的像素微粒或四散的水平線條，它們飄出圖層邊界並逐漸消失。",
+   "name": "汽化",
+   "params": {
+    "colorMode": {
+     "label": "顏色模式",
+     "options": [
+      "塵埃顏色",
+      "精靈顏色"
+     ]
+    },
+    "density": {
+     "label": "密度"
+    },
+    "driftAngle": {
+     "label": "漂移方向"
+    },
+    "driftDistance": {
+     "label": "漂移距離"
+    },
+    "dustColor": {
+     "label": "塵埃顏色"
+    },
+    "edgeSoftness": {
+     "label": "邊緣柔和度"
+    },
+    "linesPerStep": {
+     "label": "每步線條數"
+    },
+    "pixelSize": {
+     "label": "像素大小"
+    },
+    "progress": {
+     "label": "進度"
+    },
+    "seed": {
+     "label": "隨機種子"
+    },
+    "speckLife": {
+     "label": "微粒壽命"
+    },
+    "speckSize": {
+     "label": "微粒大小"
+    },
+    "style": {
+     "label": "樣式",
+     "options": [
+      "塵埃",
+      "線條"
+     ]
+    }
+   }
+  },
   "vhs": {
    "description": "呈現老舊錄影帶的樣子：色彩溢出、線條拖影、掃描線、磁帶雜訊與滾動的追蹤條紋。",
    "name": "VHS",
@@ -10202,6 +10452,89 @@
     },
     "tint": {
      "label": "染色"
+    }
+   }
+  },
+  "volumetricclouds": {
+   "description": "算繪 3D 光線步進體積雲，具備定向陽光、天空散射與風的運動，並可調整品質與解析度，以流暢即時播放。",
+   "name": "體積雲",
+   "params": {
+    "camera": {
+     "label": "攝影機 XY"
+    },
+    "cameraTilt": {
+     "label": "攝影機俯仰"
+    },
+    "cameraYaw": {
+     "label": "攝影機偏航"
+    },
+    "cameraZ": {
+     "label": "攝影機深度"
+    },
+    "coverage": {
+     "label": "覆蓋率"
+    },
+    "density": {
+     "label": "密度"
+    },
+    "evolution": {
+     "label": "演變"
+    },
+    "height": {
+     "label": "雲層高度"
+    },
+    "lightColor": {
+     "label": "光線顏色"
+    },
+    "quality": {
+     "label": "品質",
+     "options": [
+      "低",
+      "中",
+      "高",
+      "超高"
+     ]
+    },
+    "resolution": {
+     "label": "解析度",
+     "options": [
+      "完整",
+      "一半",
+      "四分之一"
+     ]
+    },
+    "scale": {
+     "label": "縮放"
+    },
+    "seed": {
+     "label": "隨機種子"
+    },
+    "shadowColor": {
+     "label": "陰影顏色"
+    },
+    "sky": {
+     "label": "顯示天空"
+    },
+    "skyHorizon": {
+     "label": "天空地平線"
+    },
+    "skyTop": {
+     "label": "天空頂部"
+    },
+    "sunAngle": {
+     "label": "太陽角度"
+    },
+    "sunColor": {
+     "label": "太陽顏色"
+    },
+    "sunElevation": {
+     "label": "太陽高度"
+    },
+    "thickness": {
+     "label": "厚度"
+    },
+    "wind": {
+     "label": "風"
     }
    }
   },

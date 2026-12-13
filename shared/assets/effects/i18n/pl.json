@@ -527,6 +527,45 @@
     }
    }
   },
+  "bitwisecorruption": {
+   "description": "Stosuje artefakty databendingu za pomocą bitowych operacji na bajtach, zamian pikseli XOR według współrzędnych, zawijanych przesunięć wierszy bloków, kwantyzacji makrobloków i uszkodzenia chrominancji YCbCr.",
+   "name": "Uszkodzenie bitowe",
+   "params": {
+    "amount": {
+     "label": "Ilość"
+    },
+    "bits": {
+     "label": "Bity"
+    },
+    "blockSize": {
+     "label": "Rozmiar bloku"
+    },
+    "chromaShift": {
+     "label": "Przesunięcie chrominancji"
+    },
+    "coordXor": {
+     "label": "XOR współrzędnych"
+    },
+    "operation": {
+     "label": "Operacja",
+     "options": [
+      "XOR",
+      "AND",
+      "OR",
+      "Przesunięcie"
+     ]
+    },
+    "quantize": {
+     "label": "Poziomy kwantyzacji"
+    },
+    "rate": {
+     "label": "Tempo"
+    },
+    "seed": {
+     "label": "Ziarno"
+    }
+   }
+  },
   "blink": {
    "description": "Włącza i wyłącza warstwę kilka razy na sekundę.",
    "name": "Miganie",
@@ -1347,6 +1386,59 @@
       "Klasyczny",
       "Ostry"
      ]
+    }
+   }
+  },
+  "codedisintegration": {
+   "description": "Przesuwa po warstwie front rozpadu, dekodując piksele w opadające kolumny cyfrowego kodu ze świecącymi czołami i zanikającymi śladami.",
+   "name": "Rozpad kodu",
+   "params": {
+    "background": {
+     "label": "Tło",
+     "options": [
+      "Przezroczyste",
+      "Ciemne"
+     ]
+    },
+    "bandWidth": {
+     "label": "Szerokość pasma"
+    },
+    "cellSize": {
+     "label": "Rozmiar komórki"
+    },
+    "changeRate": {
+     "label": "Tempo znaków"
+    },
+    "codeColor": {
+     "label": "Kolor kodu"
+    },
+    "direction": {
+     "label": "Kierunek",
+     "options": [
+      "Z góry na dół",
+      "Z dołu do góry",
+      "Od lewej do prawej",
+      "Rozpuszczanie",
+      "Jasność"
+     ]
+    },
+    "fallSpeed": {
+     "label": "Prędkość opadania"
+    },
+    "headGlow": {
+     "label": "Blask czoła"
+    },
+    "keepColor": {
+     "label": "Zachowaj kolor obrazu"
+    },
+    "progress": {
+     "label": "Postęp"
+    },
+    "seed": {
+     "label": "Ziarno"
+    },
+    "trailLength": {
+     "label": "Długość śladu"
     }
    }
   },
@@ -6272,6 +6364,69 @@
     }
    }
   },
+  "pixelsort": {
+   "description": "Znajduje ciągi pikseli pasujące do maski progowej wzdłuż wierszy, kolumn lub kąta i sortuje każdy odcinek w miejscu według jasności, barwy, nasycenia lub kanału RGB.",
+   "name": "Sortowanie pikseli",
+   "params": {
+    "amount": {
+     "label": "Ilość"
+    },
+    "angle": {
+     "label": "Kąt"
+    },
+    "direction": {
+     "label": "Kierunek",
+     "options": [
+      "Poziomo",
+      "Pionowo",
+      "Kąt"
+     ]
+    },
+    "jitter": {
+     "label": "Drżenie wierszy"
+    },
+    "lower": {
+     "label": "Próg dolny"
+    },
+    "maskMode": {
+     "label": "Tryb maski",
+     "options": [
+      "Wewnątrz",
+      "Na zewnątrz"
+     ]
+    },
+    "maxSpan": {
+     "label": "Maks. odcinek"
+    },
+    "order": {
+     "label": "Kolejność",
+     "options": [
+      "Rosnąco",
+      "Malejąco"
+     ]
+    },
+    "seed": {
+     "label": "Ziarno"
+    },
+    "showMask": {
+     "label": "Pokaż maskę"
+    },
+    "sortBy": {
+     "label": "Sortuj według",
+     "options": [
+      "Jasność",
+      "Barwa",
+      "Nasycenie",
+      "Czerwony",
+      "Zielony",
+      "Niebieski"
+     ]
+    },
+    "upper": {
+     "label": "Próg górny"
+    }
+   }
+  },
   "pixeltiles": {
    "description": "Odbudowuje warstwę z siatki małych kafelków ze wzorem pikseli. Każdy kafelek wybiera, ile swojego wzoru narysować, na podstawie jasności pod nim, jak połączenie sztuki ASCII z mozaiką. Chaos rozbija siatkę losowymi kafelkami.",
    "name": "Kafelki pikseli",
@@ -8452,6 +8607,48 @@
     }
    }
   },
+  "spritecorruption": {
+   "description": "Rozrywa postać lub warstwę na migoczące poziome pasy z rozdzieleniem kanałów RGB, zamienionymi lub odwróconymi blokami, odbitymi pasmami i szumem statycznym w nagłych seriach.",
+   "name": "Uszkodzenie sprite'a",
+   "params": {
+    "blockSize": {
+     "label": "Rozmiar bloku"
+    },
+    "blocks": {
+     "label": "Bloki"
+    },
+    "burst": {
+     "label": "Seria"
+    },
+    "channelSplit": {
+     "label": "Rozdzielenie kanałów"
+    },
+    "density": {
+     "label": "Gęstość"
+    },
+    "offsetMax": {
+     "label": "Przesunięcie maks."
+    },
+    "offsetMin": {
+     "label": "Przesunięcie min."
+    },
+    "pixelSnap": {
+     "label": "Przyciąganie do pikseli"
+    },
+    "rate": {
+     "label": "Tempo"
+    },
+    "seed": {
+     "label": "Ziarno"
+    },
+    "slices": {
+     "label": "Pasy"
+    },
+    "staticAmount": {
+     "label": "Szum"
+    }
+   }
+  },
   "squeeze": {
    "description": "Ściska środek warstwy do wewnątrz przy dodatniej Sile i wybrzusza go na zewnątrz przy ujemnej. Opcja Starszy zachowuje wygląd starszych projektów. Opcja Klepsydra dodatkowo wypycha na zewnątrz środek górnej i dolnej krawędzi.",
    "name": "Ściśnięcie",
@@ -10047,6 +10244,59 @@
     }
    }
   },
+  "vaporize": {
+   "description": "Wymazuje warstwę od góry do dołu w oddzielnych wierszach i zamienia wymazaną sylwetkę w dryfujące drobinki pikseli lub rozpraszające się poziome smugi, które wypływają poza granice warstwy i zanikają.",
+   "name": "Odparowanie",
+   "params": {
+    "colorMode": {
+     "label": "Tryb koloru",
+     "options": [
+      "Kolor pyłu",
+      "Kolor sprite'a"
+     ]
+    },
+    "density": {
+     "label": "Gęstość"
+    },
+    "driftAngle": {
+     "label": "Kierunek dryfu"
+    },
+    "driftDistance": {
+     "label": "Dystans dryfu"
+    },
+    "dustColor": {
+     "label": "Kolor pyłu"
+    },
+    "edgeSoftness": {
+     "label": "Miękkość krawędzi"
+    },
+    "linesPerStep": {
+     "label": "Linii na krok"
+    },
+    "pixelSize": {
+     "label": "Rozmiar piksela"
+    },
+    "progress": {
+     "label": "Postęp"
+    },
+    "seed": {
+     "label": "Ziarno"
+    },
+    "speckLife": {
+     "label": "Czas życia drobin"
+    },
+    "speckSize": {
+     "label": "Rozmiar drobin"
+    },
+    "style": {
+     "label": "Styl",
+     "options": [
+      "Pył",
+      "Linie"
+     ]
+    }
+   }
+  },
   "vhs": {
    "description": "Wygląda jak stara taśma wideo: rozlewanie kolorów, rozmazane linie, linie skanowania, szum taśmy i przewijające się pasy śledzenia.",
    "name": "VHS",
@@ -10202,6 +10452,89 @@
     },
     "tint": {
      "label": "Odcień"
+    }
+   }
+  },
+  "volumetricclouds": {
+   "description": "Renderuje trójwymiarowe chmury wolumetryczne metodą raymarchingu z kierunkowym światłem słonecznym, rozpraszaniem nieba, ruchem wiatru oraz regulowaną jakością i rozdzielczością dla płynnego odtwarzania w czasie rzeczywistym.",
+   "name": "Chmury wolumetryczne",
+   "params": {
+    "camera": {
+     "label": "Kamera XY"
+    },
+    "cameraTilt": {
+     "label": "Pochylenie kamery"
+    },
+    "cameraYaw": {
+     "label": "Odchylenie kamery"
+    },
+    "cameraZ": {
+     "label": "Głębia kamery"
+    },
+    "coverage": {
+     "label": "Pokrycie"
+    },
+    "density": {
+     "label": "Gęstość"
+    },
+    "evolution": {
+     "label": "Ewolucja"
+    },
+    "height": {
+     "label": "Wysokość chmur"
+    },
+    "lightColor": {
+     "label": "Kolor światła"
+    },
+    "quality": {
+     "label": "Jakość",
+     "options": [
+      "Niska",
+      "Średnia",
+      "Wysoka",
+      "Ultra"
+     ]
+    },
+    "resolution": {
+     "label": "Rozdzielczość",
+     "options": [
+      "Pełna",
+      "Połowa",
+      "Ćwiartka"
+     ]
+    },
+    "scale": {
+     "label": "Skala"
+    },
+    "seed": {
+     "label": "Ziarno"
+    },
+    "shadowColor": {
+     "label": "Kolor cienia"
+    },
+    "sky": {
+     "label": "Pokaż niebo"
+    },
+    "skyHorizon": {
+     "label": "Niebo przy horyzoncie"
+    },
+    "skyTop": {
+     "label": "Niebo u góry"
+    },
+    "sunAngle": {
+     "label": "Kąt słońca"
+    },
+    "sunColor": {
+     "label": "Kolor słońca"
+    },
+    "sunElevation": {
+     "label": "Wysokość słońca"
+    },
+    "thickness": {
+     "label": "Grubość"
+    },
+    "wind": {
+     "label": "Wiatr"
     }
    }
   },

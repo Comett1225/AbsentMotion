@@ -31,6 +31,8 @@ import androidx.compose.ui.window.Dialog
 import app.absentmotion.R
 import app.absentmotion.editor.BoneDynamicsSettings
 import app.absentmotion.editor.EditorState
+import app.absentmotion.editor.boneBakeRefs
+import app.absentmotion.editor.liveBoneDynamicsSettings
 import app.absentmotion.editor.withBoneDynamics
 import app.absentmotion.editor.withLiveBoneDynamics
 import app.absentmotion.editor.withoutLiveBoneDynamics
@@ -43,17 +45,20 @@ import app.absentmotion.ui.editor.Action
 import app.absentmotion.ui.editor.PhoneScreen
 import app.absentmotion.ui.editor.SheetShape
 import app.absentmotion.ui.theme.Am
+import kotlin.math.abs
 
 @Composable
-internal fun BoneDynamicsSheet(state: EditorState, layer: Layer, ref: PropRef, onClose: () -> Unit) {
-    val canBake = layer.keyframes(ref).size >= 2
-    var stiffness by remember(ref) { mutableIntStateOf(1) }
-    var damping by remember(ref) { mutableIntStateOf(1) }
-    var delay by remember(ref) { mutableIntStateOf(1) }
-    var live by remember(ref, canBake) { mutableStateOf(!canBake) }
+internal fun BoneDynamicsSheet(state: EditorState, layer: Layer, ref: PropRef, boneNode: Int, boneName: String, onClose: () -> Unit) {
     val stiffnessValues = listOf(40f, 80f, 120f, 160f)
     val dampingValues = listOf(4f, 8f, 12f, 20f)
     val delayValues = listOf(0, 50, 100, 200)
+    val saved = layer.liveBoneDynamicsSettings()
+    val bakeRefs = layer.boneBakeRefs(boneNode, ref)
+    val canBake = bakeRefs.isNotEmpty()
+    var stiffness by remember(layer.id, ref) { mutableIntStateOf(saved?.let { s -> stiffnessValues.indices.minBy { abs(stiffnessValues[it] - s.stiffness) } } ?: 1) }
+    var damping by remember(layer.id, ref) { mutableIntStateOf(saved?.let { s -> dampingValues.indices.minBy { abs(dampingValues[it] - s.damping) } } ?: 1) }
+    var delay by remember(layer.id, ref) { mutableIntStateOf(saved?.let { s -> delayValues.indices.minBy { abs(delayValues[it] - s.delayMs) } } ?: 1) }
+    var live by remember(layer.id, ref, canBake) { mutableStateOf(saved != null || !canBake) }
     val title = stringResource(R.string.bone_dynamics)
     val stiffnessLabel = stringResource(R.string.bone_stiffness)
     val dampingLabel = stringResource(R.string.bone_damping)
@@ -72,23 +77,23 @@ internal fun BoneDynamicsSheet(state: EditorState, layer: Layer, ref: PropRef, o
             ) {
                 Column(Modifier.fillMaxWidth().clip(SheetShape).background(Am.Panel).clickable(interactionSource = null, indication = null) {}.padding(16.dp)) {
                     Text(title, color = Am.OnDark, fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1)
-                    Text("${layer.shownName()} · ${ref.name}", Modifier.padding(top = 4.dp), color = Am.OnDarkDim, fontSize = 13.sp, maxLines = 1)
+                    Text("${layer.shownName()} · ${boneName.ifEmpty { ref.name }}", Modifier.padding(top = 4.dp), color = Am.OnDarkDim, fontSize = 13.sp, maxLines = 1)
                     Text(stiffnessLabel, Modifier.padding(top = 12.dp), color = Am.OnDarkDim, fontSize = 12.sp, maxLines = 1)
-                    Row(Modifier.fillMaxWidth().height(34.dp).padding(top = 4.dp), Arrangement.spacedBy(6.dp)) {
+                    Row(Modifier.fillMaxWidth().padding(top = 4.dp).height(34.dp), Arrangement.spacedBy(6.dp)) {
                         for (index in stiffnessValues.indices) RampChip("${stiffnessValues[index].toInt()}", true, index == stiffness) { stiffness = index }
                     }
                     Text(dampingLabel, Modifier.padding(top = 10.dp), color = Am.OnDarkDim, fontSize = 12.sp, maxLines = 1)
-                    Row(Modifier.fillMaxWidth().height(34.dp).padding(top = 4.dp), Arrangement.spacedBy(6.dp)) {
+                    Row(Modifier.fillMaxWidth().padding(top = 4.dp).height(34.dp), Arrangement.spacedBy(6.dp)) {
                         for (index in dampingValues.indices) RampChip("${dampingValues[index].toInt()}", true, index == damping) { damping = index }
                     }
                     Text(delayLabel, Modifier.padding(top = 10.dp), color = Am.OnDarkDim, fontSize = 12.sp, maxLines = 1)
-                    Row(Modifier.fillMaxWidth().height(34.dp).padding(top = 4.dp), Arrangement.spacedBy(6.dp)) {
+                    Row(Modifier.fillMaxWidth().padding(top = 4.dp).height(34.dp), Arrangement.spacedBy(6.dp)) {
                         for (index in delayValues.indices) RampChip(if (delayValues[index] == 0) "0" else "${delayValues[index]} ms", true, index == delay) { delay = index }
                     }
-                    Row(Modifier.fillMaxWidth().height(34.dp).padding(top = 10.dp), Arrangement.spacedBy(6.dp)) {
+                    Row(Modifier.fillMaxWidth().padding(top = 10.dp).height(34.dp), Arrangement.spacedBy(6.dp)) {
                         RampChip(bakeLabel, canBake, !live) { live = false }
                         RampChip(liveLabel, true, live) { live = true }
-                        RampChip(offLabel, true, false) {
+                        RampChip(offLabel, saved != null, false) {
                             state.edit { scene -> scene.update(layer.id) { current -> current.withoutLiveBoneDynamics() } }
                             onClose()
                         }
@@ -96,18 +101,15 @@ internal fun BoneDynamicsSheet(state: EditorState, layer: Layer, ref: PropRef, o
                     Row(Modifier.fillMaxWidth().padding(top = 16.dp), Arrangement.spacedBy(10.dp)) {
                         Action(cancelLabel, Modifier.weight(1f), onClick = onClose)
                         Action(applyLabel, Modifier.weight(1f), primary = true) {
+                            val chosen = BoneDynamicsSettings(stiffnessValues[stiffness], dampingValues[damping], delayValues[delay])
                             if (live) {
-                                state.edit { scene -> scene.update(layer.id) { current -> current.withLiveBoneDynamics(BoneDynamicsSettings(stiffnessValues[stiffness], dampingValues[damping], delayValues[delay])) } }
+                                state.edit { scene -> scene.update(layer.id) { current -> current.withLiveBoneDynamics(chosen) } }
                                 onClose()
                                 return@Action
                             }
                             state.edit {
                                 it.update(layer.id) { current ->
-                                    current.withBoneDynamics(ref, BoneDynamicsSettings(
-                                        stiffness = stiffnessValues[stiffness],
-                                        damping = dampingValues[damping],
-                                        delayMs = delayValues[delay],
-                                    )) ?: current
+                                    bakeRefs.fold(current) { acc, target -> acc.withBoneDynamics(target, chosen) ?: acc }
                                 }
                             }
                             onClose()

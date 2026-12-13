@@ -527,6 +527,45 @@
     }
    }
   },
+  "bitwisecorruption": {
+   "description": "Applique des artefacts de databending avec des opérations binaires sur les octets, des échanges de pixels par XOR de coordonnées, des décalages de lignes de blocs avec rebouclage, une quantification des macroblocs et une corruption de la chrominance YCbCr.",
+   "name": "Corruption binaire",
+   "params": {
+    "amount": {
+     "label": "Quantité"
+    },
+    "bits": {
+     "label": "Bits"
+    },
+    "blockSize": {
+     "label": "Taille des blocs"
+    },
+    "chromaShift": {
+     "label": "Décalage de chrominance"
+    },
+    "coordXor": {
+     "label": "XOR des coordonnées"
+    },
+    "operation": {
+     "label": "Opération",
+     "options": [
+      "XOR",
+      "AND",
+      "OR",
+      "Décalage"
+     ]
+    },
+    "quantize": {
+     "label": "Niveaux de quantification"
+    },
+    "rate": {
+     "label": "Cadence"
+    },
+    "seed": {
+     "label": "Graine"
+    }
+   }
+  },
   "blink": {
    "description": "Affiche et masque le calque plusieurs fois par seconde.",
    "name": "Clignotement",
@@ -1347,6 +1386,59 @@
       "Classique",
       "Net"
      ]
+    }
+   }
+  },
+  "codedisintegration": {
+   "description": "Fait avancer un front de désintégration sur le calque et décode les pixels en colonnes de code numérique qui tombent, avec des têtes lumineuses et des traînées qui s’estompent.",
+   "name": "Désintégration en code",
+   "params": {
+    "background": {
+     "label": "Arrière-plan",
+     "options": [
+      "Transparent",
+      "Sombre"
+     ]
+    },
+    "bandWidth": {
+     "label": "Largeur de bande"
+    },
+    "cellSize": {
+     "label": "Taille des cellules"
+    },
+    "changeRate": {
+     "label": "Cadence des glyphes"
+    },
+    "codeColor": {
+     "label": "Couleur du code"
+    },
+    "direction": {
+     "label": "Direction",
+     "options": [
+      "De haut en bas",
+      "De bas en haut",
+      "De gauche à droite",
+      "Dissolution",
+      "Luminosité"
+     ]
+    },
+    "fallSpeed": {
+     "label": "Vitesse de chute"
+    },
+    "headGlow": {
+     "label": "Lueur des têtes"
+    },
+    "keepColor": {
+     "label": "Conserver la couleur de l’image"
+    },
+    "progress": {
+     "label": "Progression"
+    },
+    "seed": {
+     "label": "Graine"
+    },
+    "trailLength": {
+     "label": "Longueur des traînées"
     }
    }
   },
@@ -6272,6 +6364,69 @@
     }
    }
   },
+  "pixelsort": {
+   "description": "Repère les séries de pixels qui correspondent à un masque de seuil le long des lignes, des colonnes ou d’un angle, puis trie chaque segment sur place par luminosité, teinte, saturation ou canal RVB.",
+   "name": "Tri de pixels",
+   "params": {
+    "amount": {
+     "label": "Quantité"
+    },
+    "angle": {
+     "label": "Angle"
+    },
+    "direction": {
+     "label": "Direction",
+     "options": [
+      "Horizontale",
+      "Verticale",
+      "Angle"
+     ]
+    },
+    "jitter": {
+     "label": "Gigue des lignes"
+    },
+    "lower": {
+     "label": "Seuil inférieur"
+    },
+    "maskMode": {
+     "label": "Mode du masque",
+     "options": [
+      "Intérieur",
+      "Extérieur"
+     ]
+    },
+    "maxSpan": {
+     "label": "Longueur max. des segments"
+    },
+    "order": {
+     "label": "Ordre",
+     "options": [
+      "Croissant",
+      "Décroissant"
+     ]
+    },
+    "seed": {
+     "label": "Graine"
+    },
+    "showMask": {
+     "label": "Afficher le masque"
+    },
+    "sortBy": {
+     "label": "Trier par",
+     "options": [
+      "Luminosité",
+      "Teinte",
+      "Saturation",
+      "Rouge",
+      "Vert",
+      "Bleu"
+     ]
+    },
+    "upper": {
+     "label": "Seuil supérieur"
+    }
+   }
+  },
   "pixeltiles": {
    "description": "Reconstitue le calque avec une grille de petites tuiles à motifs de pixels. Chaque tuile adapte son motif à la luminosité sous-jacente, entre art ASCII et mosaïque. Chaos perturbe la grille avec des tuiles aléatoires.",
    "name": "Tuiles de pixels",
@@ -8452,6 +8607,48 @@
     }
    }
   },
+  "spritecorruption": {
+   "description": "Déchire un personnage ou un calque en tranches horizontales scintillantes avec séparation des canaux RVB, blocs échangés ou inversés, bandes en miroir et bruit statique par rafales brusques.",
+   "name": "Corruption de sprite",
+   "params": {
+    "blockSize": {
+     "label": "Taille des blocs"
+    },
+    "blocks": {
+     "label": "Blocs"
+    },
+    "burst": {
+     "label": "Rafale"
+    },
+    "channelSplit": {
+     "label": "Séparation des canaux"
+    },
+    "density": {
+     "label": "Densité"
+    },
+    "offsetMax": {
+     "label": "Décalage max."
+    },
+    "offsetMin": {
+     "label": "Décalage min."
+    },
+    "pixelSnap": {
+     "label": "Alignement pixel"
+    },
+    "rate": {
+     "label": "Cadence"
+    },
+    "seed": {
+     "label": "Graine"
+    },
+    "slices": {
+     "label": "Tranches"
+    },
+    "staticAmount": {
+     "label": "Parasites"
+    }
+   }
+  },
   "squeeze": {
    "description": "Pince le milieu du calque vers l’intérieur quand l’Intensité est positive et le bombe vers l’extérieur quand elle est négative. Ancien conserve la forme des anciens projets. Sablier repousse aussi vers l’extérieur le milieu des bords haut et bas.",
    "name": "Pincement",
@@ -10047,6 +10244,59 @@
     }
    }
   },
+  "vaporize": {
+   "description": "Efface le calque de haut en bas par lignes distinctes et transforme la silhouette effacée en particules de pixels en dérive ou en traînées horizontales dispersées qui flottent au-delà des limites du calque et s’estompent.",
+   "name": "Vaporisation",
+   "params": {
+    "colorMode": {
+     "label": "Mode de couleur",
+     "options": [
+      "Couleur de poussière",
+      "Couleur du sprite"
+     ]
+    },
+    "density": {
+     "label": "Densité"
+    },
+    "driftAngle": {
+     "label": "Direction de la dérive"
+    },
+    "driftDistance": {
+     "label": "Distance de dérive"
+    },
+    "dustColor": {
+     "label": "Couleur de poussière"
+    },
+    "edgeSoftness": {
+     "label": "Douceur des bords"
+    },
+    "linesPerStep": {
+     "label": "Lignes par pas"
+    },
+    "pixelSize": {
+     "label": "Taille des pixels"
+    },
+    "progress": {
+     "label": "Progression"
+    },
+    "seed": {
+     "label": "Graine"
+    },
+    "speckLife": {
+     "label": "Durée de vie des particules"
+    },
+    "speckSize": {
+     "label": "Taille des particules"
+    },
+    "style": {
+     "label": "Style",
+     "options": [
+      "Poussière",
+      "Lignes"
+     ]
+    }
+   }
+  },
   "vhs": {
    "description": "Donne l'aspect d'une vieille cassette vidéo : bavure des couleurs, lignes étalées, lignes de balayage, bruit de bande et bandes de suivi défilantes.",
    "name": "VHS",
@@ -10202,6 +10452,89 @@
     },
     "tint": {
      "label": "Teinte"
+    }
+   }
+  },
+  "volumetricclouds": {
+   "description": "Génère des nuages volumétriques 3D par raymarching avec lumière directionnelle du soleil, diffusion du ciel, mouvement du vent, qualité et résolution réglables pour une lecture fluide en temps réel.",
+   "name": "Nuages volumétriques",
+   "params": {
+    "camera": {
+     "label": "Caméra XY"
+    },
+    "cameraTilt": {
+     "label": "Inclinaison de la caméra"
+    },
+    "cameraYaw": {
+     "label": "Lacet de la caméra"
+    },
+    "cameraZ": {
+     "label": "Profondeur de la caméra"
+    },
+    "coverage": {
+     "label": "Couverture"
+    },
+    "density": {
+     "label": "Densité"
+    },
+    "evolution": {
+     "label": "Évolution"
+    },
+    "height": {
+     "label": "Hauteur des nuages"
+    },
+    "lightColor": {
+     "label": "Couleur de la lumière"
+    },
+    "quality": {
+     "label": "Qualité",
+     "options": [
+      "Faible",
+      "Moyenne",
+      "Élevée",
+      "Ultra"
+     ]
+    },
+    "resolution": {
+     "label": "Résolution",
+     "options": [
+      "Pleine",
+      "Moitié",
+      "Quart"
+     ]
+    },
+    "scale": {
+     "label": "Échelle"
+    },
+    "seed": {
+     "label": "Graine"
+    },
+    "shadowColor": {
+     "label": "Couleur des ombres"
+    },
+    "sky": {
+     "label": "Afficher le ciel"
+    },
+    "skyHorizon": {
+     "label": "Horizon"
+    },
+    "skyTop": {
+     "label": "Haut du ciel"
+    },
+    "sunAngle": {
+     "label": "Angle du soleil"
+    },
+    "sunColor": {
+     "label": "Couleur du soleil"
+    },
+    "sunElevation": {
+     "label": "Hauteur du soleil"
+    },
+    "thickness": {
+     "label": "Épaisseur"
+    },
+    "wind": {
+     "label": "Vent"
     }
    }
   },

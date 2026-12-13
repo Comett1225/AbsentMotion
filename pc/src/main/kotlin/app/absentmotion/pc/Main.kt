@@ -45,6 +45,7 @@ import kotlin.math.roundToInt
 fun main(args: Array<String>) {
     System.getProperty("am.startMarker")?.let { runCatching { File(it).delete() } }
     if (args.firstOrNull() == app.absentmotion.engine.GpuGuard.PROBE) { app.absentmotion.engine.GpuGuard.probeChild(); return }
+    app.absentmotion.desk.DeskMemory.tune()
     System.setProperty("apple.awt.application.appearance", "system")
     app.absentmotion.ui.home.localFeed()?.let { app.absentmotion.ui.home.Updates.source = it }
     app.absentmotion.ui.home.localCommunity()?.let { app.absentmotion.library.CommunityFeed.source = it }

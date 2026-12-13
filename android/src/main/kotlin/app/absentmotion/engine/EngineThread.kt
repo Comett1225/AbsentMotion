@@ -383,7 +383,10 @@ class EngineThread(private val background: Int, context: Context? = null, privat
     private class Shown(val owner: Any) {
         var surface: Surface? = null
         var view: PreviewView? = null
+        var surfaceWidth: Int = 0
     }
+
+    private var targetWidth = 0
 
     private val shown = ArrayList<Shown>()
 
@@ -397,13 +400,14 @@ class EngineThread(private val background: Int, context: Context? = null, privat
 
     private fun topSurface(): Surface? = shown.lastOrNull { it.surface?.isValid == true }?.surface
 
-    fun attach(owner: Any, surface: Surface? = null) {
+    fun attach(owner: Any, surface: Surface? = null, width: Int = 0) {
         val top = synchronized(shown) {
             val entry = shown.firstOrNull { it.owner === owner } ?: Shown(owner).also { shown += it }
             if (surface != null) entry.surface = surface
+            if (width > 0) entry.surfaceWidth = width
             topSurface()
         }
-        if (surface != null && top === surface) attachSoon(surface)
+        if (surface != null && top === surface) attachSoon(surface, width = width)
     }
 
     fun forget(owner: Any) {
@@ -417,16 +421,17 @@ class EngineThread(private val background: Int, context: Context? = null, privat
 
     private val attachSerial = java.util.concurrent.atomic.AtomicInteger()
 
-    private fun attachSoon(surface: Surface, retry: Boolean = true): Boolean {
+    private fun attachSoon(surface: Surface, retry: Boolean = true, width: Int = 0): Boolean {
         val mine = attachSerial.incrementAndGet()
-        return handler.post { if (mine == attachSerial.get()) attachNow(surface, retry) }
+        return handler.post { if (mine == attachSerial.get()) attachNow(surface, retry, width) }
     }
 
-    private fun attachNow(surface: Surface, retry: Boolean) {
+    private fun attachNow(surface: Surface, retry: Boolean, width: Int = 0) {
         if (closed || synchronized(shown) { topSurface() } !== surface) return
         try {
             val previous = target
             target = 0L
+            targetWidth = 0
             this.surface = null
             if (previous != 0L) engine().detach(previous)
             if (!attachedOnce) {
@@ -436,6 +441,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
                 closeWatchLater()
             }
             target = engine().attach(surface, forEncoder = false)
+            targetWidth = if (width > 0) width else synchronized(shown) { shown.lastOrNull { it.surface === surface }?.surfaceWidth ?: 0 }
             this.surface = surface
             mediaScene?.let { videos?.update(it, requestedView?.timeMs ?: 0, playing) }
             val own = synchronized(shown) { shown.lastOrNull { it.surface === surface }?.view } ?: return
@@ -444,7 +450,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
         } catch (e: Exception) {
             Log.e("AMEngine", "preview attachment failed", e)
             if (target == 0L) this.surface = surface
-            if (retry) handler.postDelayed({ if (!closed && target == 0L && synchronized(shown) { topSurface() } === surface) attachSoon(surface, retry = false) }, 250)
+            if (retry) handler.postDelayed({ if (!closed && target == 0L && synchronized(shown) { topSurface() } === surface) attachSoon(surface, retry = false, width = width) }, 250)
         }
     }
 
@@ -712,9 +718,11 @@ class EngineThread(private val background: Int, context: Context? = null, privat
                     if (watchedFrames >= 0) { gpuCheck?.trying(native.openGl); closeWatchLater() }
                 }
                 val started = System.nanoTime()
+                val fix = previewScaleFix(v.surfaceWidth, v.divisor, targetWidth).let { if (it != 1f && native.openGl) 1f else it }
+                val renderView = if (fix == 1f) v else v.copy(scale = v.scale * fix, dx = v.dx * fix, dy = v.dy * fix, refPx = v.refPx * fix)
                 drawing = v.takeIf { it.accurateBlur }
                 val failed = try {
-                    target != 0L && native.renderScene(target, v.timeMs.toDouble(), v.scale, v.dx, v.dy, background, v.selectedId, v.handles, v) != 0
+                    target != 0L && native.renderScene(target, renderView.timeMs.toDouble(), renderView.scale, renderView.dx, renderView.dy, background, renderView.selectedId, renderView.handles, renderView) != 0
                 } finally {
                     drawing = null
                 }
@@ -914,7 +922,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
 
     suspend fun <T> exportSession(document: Scene, smoothing: Smoothing = Smoothing(), fps: Int = 0,
                                   block: suspend ExportSession.() -> T): T = captureLock.withLock {
-        app.absentmotion.editor.PreviewCache.trim(android.content.ComponentCallbacks2.TRIM_MEMORY_BACKGROUND)
+        if (app.absentmotion.editor.PreviewCache.phase != app.absentmotion.editor.PreviewCache.Phase.Rendering) app.absentmotion.editor.PreviewCache.trim(android.content.ComponentCallbacks2.TRIM_MEMORY_BACKGROUND)
         withContext(dispatcher) { if (!closed) runCatching { engine?.trim() } }
         awaitMedia()
         fontJob?.join()

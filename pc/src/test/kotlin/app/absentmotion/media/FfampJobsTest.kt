@@ -144,7 +144,7 @@ class FfampJobsTest {
     }
 
     @Test fun everyContainerAndCodecExportsWithoutFfmpeg() {
-        val names = mapOf(Codec.H264 to "h264", Codec.Hevc to "hevc", Codec.Av1 to "av1", Codec.Vp9 to "vp9", Codec.Apv to "apv")
+        val names = mapOf(Codec.H264 to "h264", Codec.Hevc to "hevc", Codec.Av1 to "av1", Codec.Vp9 to "vp9", Codec.Apv to "apv", Codec.ProRes to "prores")
         val expected = frames.toDouble() / fps
         var pairs = 0
         for (container in Container.entries) for (codec in videoCodecsFor(container)) for (sound in audioCodecsFor(container)) {

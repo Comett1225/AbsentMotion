@@ -527,6 +527,45 @@
     }
    }
   },
+  "bitwisecorruption": {
+   "description": "Bayt düzeyinde bitwise işlemleri, koordinat XOR piksel takasları, sarmalanan blok satır kaydırmaları, makro blok niceleme ve YCbCr renklilik bozulmasıyla databending kusurları uygular.",
+   "name": "Bitwise Bozulma",
+   "params": {
+    "amount": {
+     "label": "Miktar"
+    },
+    "bits": {
+     "label": "Bit"
+    },
+    "blockSize": {
+     "label": "Blok boyutu"
+    },
+    "chromaShift": {
+     "label": "Renklilik kayması"
+    },
+    "coordXor": {
+     "label": "Koordinat XOR"
+    },
+    "operation": {
+     "label": "İşlem",
+     "options": [
+      "XOR",
+      "AND",
+      "OR",
+      "Kaydırma"
+     ]
+    },
+    "quantize": {
+     "label": "Niceleme düzeyleri"
+    },
+    "rate": {
+     "label": "Hız"
+    },
+    "seed": {
+     "label": "Tohum"
+    }
+   }
+  },
   "blink": {
    "description": "Katmanı saniyede belirli sayıda açıp kapatır.",
    "name": "Yanıp Sönme",
@@ -1347,6 +1386,59 @@
       "Klasik",
       "Keskin"
      ]
+    }
+   }
+  },
+  "codedisintegration": {
+   "description": "Katman boyunca bir parçalanma cephesi süpürür ve pikselleri parlayan başları ve solan izleriyle düşen dijital kod sütunlarına dönüştürür.",
+   "name": "Kod Parçalanması",
+   "params": {
+    "background": {
+     "label": "Arka plan",
+     "options": [
+      "Saydam",
+      "Koyu"
+     ]
+    },
+    "bandWidth": {
+     "label": "Bant genişliği"
+    },
+    "cellSize": {
+     "label": "Hücre boyutu"
+    },
+    "changeRate": {
+     "label": "Karakter hızı"
+    },
+    "codeColor": {
+     "label": "Kod rengi"
+    },
+    "direction": {
+     "label": "Yön",
+     "options": [
+      "Yukarıdan aşağıya",
+      "Aşağıdan yukarıya",
+      "Soldan sağa",
+      "Çözülme",
+      "Parlaklık"
+     ]
+    },
+    "fallSpeed": {
+     "label": "Düşme hızı"
+    },
+    "headGlow": {
+     "label": "Baş parlaması"
+    },
+    "keepColor": {
+     "label": "Görüntü rengini koru"
+    },
+    "progress": {
+     "label": "İlerleme"
+    },
+    "seed": {
+     "label": "Tohum"
+    },
+    "trailLength": {
+     "label": "İz uzunluğu"
     }
    }
   },
@@ -6272,6 +6364,69 @@
     }
    }
   },
+  "pixelsort": {
+   "description": "Satırlar, sütunlar veya bir açı boyunca eşik maskesiyle eşleşen piksel dizilerini bulur ve her aralığı yerinde parlaklığa, tona, doygunluğa veya RGB kanalına göre sıralar.",
+   "name": "Piksel Sıralama",
+   "params": {
+    "amount": {
+     "label": "Miktar"
+    },
+    "angle": {
+     "label": "Açı"
+    },
+    "direction": {
+     "label": "Yön",
+     "options": [
+      "Yatay",
+      "Dikey",
+      "Açı"
+     ]
+    },
+    "jitter": {
+     "label": "Satır titremesi"
+    },
+    "lower": {
+     "label": "Alt eşik"
+    },
+    "maskMode": {
+     "label": "Maske modu",
+     "options": [
+      "İçeride",
+      "Dışarıda"
+     ]
+    },
+    "maxSpan": {
+     "label": "En uzun aralık"
+    },
+    "order": {
+     "label": "Sıra",
+     "options": [
+      "Artan",
+      "Azalan"
+     ]
+    },
+    "seed": {
+     "label": "Tohum"
+    },
+    "showMask": {
+     "label": "Maskeyi göster"
+    },
+    "sortBy": {
+     "label": "Sıralama ölçütü",
+     "options": [
+      "Parlaklık",
+      "Ton",
+      "Doygunluk",
+      "Kırmızı",
+      "Yeşil",
+      "Mavi"
+     ]
+    },
+    "upper": {
+     "label": "Üst eşik"
+    }
+   }
+  },
   "pixeltiles": {
    "description": "Katmanı küçük piksel desenli karolardan oluşan bir ızgarayla yeniden kurar. Her karo, deseninin ne kadarını çizeceğine altındaki parlaklığa bakarak karar verir; ASCII sanatı ile mozaiğin karışımı gibi. Kaos, ızgarayı rastgele karolarla bozar.",
    "name": "Piksel Karolar",
@@ -8452,6 +8607,48 @@
     }
    }
   },
+  "spritecorruption": {
+   "description": "Bir karakteri veya katmanı titreyen yatay dilimlere böler; RGB kanal ayrımı, yer değiştirmiş veya ters çevrilmiş bloklar, aynalanmış bantlar ve ani patlamalar halinde statik gürültü ekler.",
+   "name": "Sprite Bozulması",
+   "params": {
+    "blockSize": {
+     "label": "Blok boyutu"
+    },
+    "blocks": {
+     "label": "Bloklar"
+    },
+    "burst": {
+     "label": "Patlama"
+    },
+    "channelSplit": {
+     "label": "Kanal ayrımı"
+    },
+    "density": {
+     "label": "Yoğunluk"
+    },
+    "offsetMax": {
+     "label": "En çok ofset"
+    },
+    "offsetMin": {
+     "label": "En az ofset"
+    },
+    "pixelSnap": {
+     "label": "Piksele hizala"
+    },
+    "rate": {
+     "label": "Hız"
+    },
+    "seed": {
+     "label": "Tohum"
+    },
+    "slices": {
+     "label": "Dilimler"
+    },
+    "staticAmount": {
+     "label": "Statik"
+    }
+   }
+  },
   "squeeze": {
    "description": "Pozitif Güç katmanın ortasını içe sıkıştırır, negatif Güç dışa şişirir. Eski sürüm, önceki projelerin şeklini korur. Kum saati ayrıca üst ve alt kenarların ortasını dışarı iter.",
    "name": "Sıkıştır",
@@ -10047,6 +10244,59 @@
     }
    }
   },
+  "vaporize": {
+   "description": "Katmanı üstten alta doğru ayrık satırlar halinde siler ve silinen siluetin yerine katman sınırlarının ötesine süzülüp kaybolan sürüklenen piksel zerreleri veya dağılan yatay çizgiler koyar.",
+   "name": "Buharlaştırma",
+   "params": {
+    "colorMode": {
+     "label": "Renk modu",
+     "options": [
+      "Toz rengi",
+      "Sprite rengi"
+     ]
+    },
+    "density": {
+     "label": "Yoğunluk"
+    },
+    "driftAngle": {
+     "label": "Sürüklenme yönü"
+    },
+    "driftDistance": {
+     "label": "Sürüklenme mesafesi"
+    },
+    "dustColor": {
+     "label": "Toz rengi"
+    },
+    "edgeSoftness": {
+     "label": "Kenar yumuşaklığı"
+    },
+    "linesPerStep": {
+     "label": "Adım başına çizgi"
+    },
+    "pixelSize": {
+     "label": "Piksel boyutu"
+    },
+    "progress": {
+     "label": "İlerleme"
+    },
+    "seed": {
+     "label": "Tohum"
+    },
+    "speckLife": {
+     "label": "Zerre ömrü"
+    },
+    "speckSize": {
+     "label": "Zerre boyutu"
+    },
+    "style": {
+     "label": "Stil",
+     "options": [
+      "Toz",
+      "Çizgiler"
+     ]
+    }
+   }
+  },
   "vhs": {
    "description": "Eski bir video kaset gibi görünür: renk taşması, bulanık çizgiler, tarama çizgileri, kaset gürültüsü ve kayan izleme bantları.",
    "name": "VHS",
@@ -10202,6 +10452,89 @@
     },
     "tint": {
      "label": "Renk tonu"
+    }
+   }
+  },
+  "volumetricclouds": {
+   "description": "Yönlü güneş ışığı, gökyüzü saçılması, rüzgâr hareketi ve akıcı gerçek zamanlı oynatma için ayarlanabilir kalite ve çözünürlükle 3B ışın izlemeli hacimsel bulutlar oluşturur.",
+   "name": "Hacimsel Bulutlar",
+   "params": {
+    "camera": {
+     "label": "Kamera XY"
+    },
+    "cameraTilt": {
+     "label": "Kamera eğimi"
+    },
+    "cameraYaw": {
+     "label": "Kamera yönü"
+    },
+    "cameraZ": {
+     "label": "Kamera derinliği"
+    },
+    "coverage": {
+     "label": "Kaplama"
+    },
+    "density": {
+     "label": "Yoğunluk"
+    },
+    "evolution": {
+     "label": "Evrim"
+    },
+    "height": {
+     "label": "Bulut yüksekliği"
+    },
+    "lightColor": {
+     "label": "Işık rengi"
+    },
+    "quality": {
+     "label": "Kalite",
+     "options": [
+      "Düşük",
+      "Orta",
+      "Yüksek",
+      "Ultra"
+     ]
+    },
+    "resolution": {
+     "label": "Çözünürlük",
+     "options": [
+      "Tam",
+      "Yarım",
+      "Çeyrek"
+     ]
+    },
+    "scale": {
+     "label": "Ölçek"
+    },
+    "seed": {
+     "label": "Tohum"
+    },
+    "shadowColor": {
+     "label": "Gölge rengi"
+    },
+    "sky": {
+     "label": "Gökyüzünü göster"
+    },
+    "skyHorizon": {
+     "label": "Gökyüzü ufku"
+    },
+    "skyTop": {
+     "label": "Gökyüzü üstü"
+    },
+    "sunAngle": {
+     "label": "Güneş açısı"
+    },
+    "sunColor": {
+     "label": "Güneş rengi"
+    },
+    "sunElevation": {
+     "label": "Güneş yüksekliği"
+    },
+    "thickness": {
+     "label": "Kalınlık"
+    },
+    "wind": {
+     "label": "Rüzgâr"
     }
    }
   },

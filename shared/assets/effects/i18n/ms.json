@@ -527,6 +527,45 @@
     }
    }
   },
+  "bitwisecorruption": {
+   "description": "Menggunakan artifak databending melalui operasi bait bitwise, pertukaran piksel XOR koordinat, anjakan baris blok berbalut, pengkuantuman makroblok dan kerosakan kroma YCbCr.",
+   "name": "Kerosakan Bitwise",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "bits": {
+     "label": "Bit"
+    },
+    "blockSize": {
+     "label": "Saiz Blok"
+    },
+    "chromaShift": {
+     "label": "Anjakan Kroma"
+    },
+    "coordXor": {
+     "label": "XOR Koordinat"
+    },
+    "operation": {
+     "label": "Operasi",
+     "options": [
+      "XOR",
+      "AND",
+      "OR",
+      "Anjak"
+     ]
+    },
+    "quantize": {
+     "label": "Aras Pengkuantuman"
+    },
+    "rate": {
+     "label": "Kadar"
+    },
+    "seed": {
+     "label": "Benih"
+    }
+   }
+  },
   "blink": {
    "description": "Menghidup dan mematikan lapisan beberapa kali sesaat.",
    "name": "Kelip",
@@ -1347,6 +1386,59 @@
       "Klasik",
       "Keras"
      ]
+    }
+   }
+  },
+  "codedisintegration": {
+   "description": "Menyapu barisan hadapan penghuraian merentasi lapisan, menyahkod piksel menjadi lajur kod digital yang jatuh dengan kepala bercahaya dan jejak yang pudar.",
+   "name": "Penghuraian Kod",
+   "params": {
+    "background": {
+     "label": "Latar Belakang",
+     "options": [
+      "Lutsinar",
+      "Gelap"
+     ]
+    },
+    "bandWidth": {
+     "label": "Lebar Jalur"
+    },
+    "cellSize": {
+     "label": "Saiz Sel"
+    },
+    "changeRate": {
+     "label": "Kadar Glif"
+    },
+    "codeColor": {
+     "label": "Warna Kod"
+    },
+    "direction": {
+     "label": "Arah",
+     "options": [
+      "Atas ke Bawah",
+      "Bawah ke Atas",
+      "Kiri ke Kanan",
+      "Larut",
+      "Kecerahan"
+     ]
+    },
+    "fallSpeed": {
+     "label": "Kelajuan Jatuh"
+    },
+    "headGlow": {
+     "label": "Cahaya Kepala"
+    },
+    "keepColor": {
+     "label": "Kekalkan Warna Imej"
+    },
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "seed": {
+     "label": "Benih"
+    },
+    "trailLength": {
+     "label": "Panjang Jejak"
     }
    }
   },
@@ -6272,6 +6364,69 @@
     }
    }
   },
+  "pixelsort": {
+   "description": "Mencari larian piksel yang sepadan dengan topeng ambang sepanjang baris, lajur atau sudut, kemudian menyusun setiap rentang di tempat mengikut kecerahan, rona, ketepuan atau saluran RGB.",
+   "name": "Pixel Sort",
+   "params": {
+    "amount": {
+     "label": "Jumlah"
+    },
+    "angle": {
+     "label": "Sudut"
+    },
+    "direction": {
+     "label": "Arah",
+     "options": [
+      "Mendatar",
+      "Menegak",
+      "Sudut"
+     ]
+    },
+    "jitter": {
+     "label": "Jitter Baris"
+    },
+    "lower": {
+     "label": "Ambang Bawah"
+    },
+    "maskMode": {
+     "label": "Mod Topeng",
+     "options": [
+      "Dalam",
+      "Luar"
+     ]
+    },
+    "maxSpan": {
+     "label": "Rentang Maks"
+    },
+    "order": {
+     "label": "Susunan",
+     "options": [
+      "Menaik",
+      "Menurun"
+     ]
+    },
+    "seed": {
+     "label": "Benih"
+    },
+    "showMask": {
+     "label": "Tunjuk Topeng"
+    },
+    "sortBy": {
+     "label": "Susun Mengikut",
+     "options": [
+      "Kecerahan",
+      "Rona",
+      "Ketepuan",
+      "Merah",
+      "Hijau",
+      "Biru"
+     ]
+    },
+    "upper": {
+     "label": "Ambang Atas"
+    }
+   }
+  },
   "pixeltiles": {
    "description": "Membina semula lapisan daripada grid jubin kecil bercorak piksel. Setiap jubin menentukan berapa banyak coraknya dilukis berdasarkan kecerahan di bawahnya, seperti gabungan seni ASCII dan mozek. Huru-hara memecahkan grid dengan jubin rawak.",
    "name": "Jubin Piksel",
@@ -8452,6 +8607,48 @@
     }
    }
   },
+  "spritecorruption": {
+   "description": "Mengoyakkan watak atau lapisan kepada hirisan mendatar yang berkelip dengan pemisahan saluran RGB, blok yang ditukar atau disongsangkan, jalur cermin dan hingar statik dalam letusan mengejut.",
+   "name": "Kerosakan Sprite",
+   "params": {
+    "blockSize": {
+     "label": "Saiz Blok"
+    },
+    "blocks": {
+     "label": "Blok"
+    },
+    "burst": {
+     "label": "Letusan"
+    },
+    "channelSplit": {
+     "label": "Pemisahan Saluran"
+    },
+    "density": {
+     "label": "Ketumpatan"
+    },
+    "offsetMax": {
+     "label": "Ofset Maks"
+    },
+    "offsetMin": {
+     "label": "Ofset Min"
+    },
+    "pixelSnap": {
+     "label": "Pixel Snap"
+    },
+    "rate": {
+     "label": "Kadar"
+    },
+    "seed": {
+     "label": "Benih"
+    },
+    "slices": {
+     "label": "Hirisan"
+    },
+    "staticAmount": {
+     "label": "Statik"
+    }
+   }
+  },
   "squeeze": {
    "description": "Mencubit bahagian tengah lapisan ke dalam dengan Kekuatan positif dan menggelembungkannya ke luar dengan Kekuatan negatif. Legasi mengekalkan bentuk projek lama. Jam Pasir juga menolak bahagian tengah tepi atas dan bawah ke luar.",
    "name": "Himpit",
@@ -10047,6 +10244,59 @@
     }
    }
   },
+  "vaporize": {
+   "description": "Memadam lapisan dari atas ke bawah dalam baris diskret dan menukar bayang yang dipadam kepada bintik piksel yang hanyut atau palit mendatar bertaburan yang terapung melepasi sempadan lapisan dan pudar.",
+   "name": "Pemeluwapan",
+   "params": {
+    "colorMode": {
+     "label": "Mod Warna",
+     "options": [
+      "Warna Debu",
+      "Warna Sprite"
+     ]
+    },
+    "density": {
+     "label": "Ketumpatan"
+    },
+    "driftAngle": {
+     "label": "Arah Hanyutan"
+    },
+    "driftDistance": {
+     "label": "Jarak Hanyutan"
+    },
+    "dustColor": {
+     "label": "Warna Debu"
+    },
+    "edgeSoftness": {
+     "label": "Kelembutan Tepi"
+    },
+    "linesPerStep": {
+     "label": "Garisan setiap Langkah"
+    },
+    "pixelSize": {
+     "label": "Saiz Piksel"
+    },
+    "progress": {
+     "label": "Kemajuan"
+    },
+    "seed": {
+     "label": "Benih"
+    },
+    "speckLife": {
+     "label": "Hayat Bintik"
+    },
+    "speckSize": {
+     "label": "Saiz Bintik"
+    },
+    "style": {
+     "label": "Gaya",
+     "options": [
+      "Debu",
+      "Garisan"
+     ]
+    }
+   }
+  },
   "vhs": {
    "description": "Nampak seperti pita video lama: warna meleleh, garisan kabur, garis imbas, hingar pita dan jalur penjejakan bergulung.",
    "name": "VHS",
@@ -10202,6 +10452,89 @@
     },
     "tint": {
      "label": "Pewarnaan"
+    }
+   }
+  },
+  "volumetricclouds": {
+   "description": "Memaparkan awan volumetrik 3D raymarching dengan cahaya matahari berarah, serakan langit, pergerakan angin, serta kualiti dan resolusi boleh laras untuk main balik masa nyata yang lancar.",
+   "name": "Awan Volumetrik",
+   "params": {
+    "camera": {
+     "label": "Kamera XY"
+    },
+    "cameraTilt": {
+     "label": "Kecondongan Kamera"
+    },
+    "cameraYaw": {
+     "label": "Yaw Kamera"
+    },
+    "cameraZ": {
+     "label": "Kedalaman Kamera"
+    },
+    "coverage": {
+     "label": "Liputan"
+    },
+    "density": {
+     "label": "Ketumpatan"
+    },
+    "evolution": {
+     "label": "Evolusi"
+    },
+    "height": {
+     "label": "Ketinggian Awan"
+    },
+    "lightColor": {
+     "label": "Warna Cahaya"
+    },
+    "quality": {
+     "label": "Kualiti",
+     "options": [
+      "Rendah",
+      "Sederhana",
+      "Tinggi",
+      "Ultra"
+     ]
+    },
+    "resolution": {
+     "label": "Resolusi",
+     "options": [
+      "Penuh",
+      "Separuh",
+      "Suku"
+     ]
+    },
+    "scale": {
+     "label": "Skala"
+    },
+    "seed": {
+     "label": "Benih"
+    },
+    "shadowColor": {
+     "label": "Warna Bayang"
+    },
+    "sky": {
+     "label": "Tunjuk Langit"
+    },
+    "skyHorizon": {
+     "label": "Ufuk Langit"
+    },
+    "skyTop": {
+     "label": "Langit Atas"
+    },
+    "sunAngle": {
+     "label": "Sudut Matahari"
+    },
+    "sunColor": {
+     "label": "Warna Matahari"
+    },
+    "sunElevation": {
+     "label": "Ketinggian Matahari"
+    },
+    "thickness": {
+     "label": "Ketebalan"
+    },
+    "wind": {
+     "label": "Angin"
     }
    }
   },

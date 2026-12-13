@@ -527,6 +527,45 @@
     }
    }
   },
+  "bitwisecorruption": {
+   "description": "ビット演算によるバイト操作、座標XORによるピクセル入れ替え、折り返すブロック行シフト、マクロブロックの量子化、YCbCrのクロマ破損でデータベンディング風のアーティファクトを加えます。",
+   "name": "ビット演算破損",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "bits": {
+     "label": "ビット数"
+    },
+    "blockSize": {
+     "label": "ブロックサイズ"
+    },
+    "chromaShift": {
+     "label": "クロマシフト"
+    },
+    "coordXor": {
+     "label": "座標XOR"
+    },
+    "operation": {
+     "label": "演算",
+     "options": [
+      "XOR",
+      "AND",
+      "OR",
+      "シフト"
+     ]
+    },
+    "quantize": {
+     "label": "量子化レベル"
+    },
+    "rate": {
+     "label": "レート"
+    },
+    "seed": {
+     "label": "シード"
+    }
+   }
+  },
   "blink": {
    "description": "レイヤーを1秒間に指定した回数だけ表示・非表示に切り替えます。",
    "name": "点滅",
@@ -1347,6 +1386,59 @@
       "クラシック",
       "くっきり"
      ]
+    }
+   }
+  },
+  "codedisintegration": {
+   "description": "レイヤー上に崩壊の前線を走らせ、ピクセルを光る先頭と薄れる軌跡を持つ、落下するデジタルコードの列に変換します。",
+   "name": "コード崩壊",
+   "params": {
+    "background": {
+     "label": "背景",
+     "options": [
+      "透明",
+      "ダーク"
+     ]
+    },
+    "bandWidth": {
+     "label": "帯の幅"
+    },
+    "cellSize": {
+     "label": "セルサイズ"
+    },
+    "changeRate": {
+     "label": "文字の変化レート"
+    },
+    "codeColor": {
+     "label": "コードの色"
+    },
+    "direction": {
+     "label": "方向",
+     "options": [
+      "上から下",
+      "下から上",
+      "左から右",
+      "ディゾルブ",
+      "明るさ"
+     ]
+    },
+    "fallSpeed": {
+     "label": "落下速度"
+    },
+    "headGlow": {
+     "label": "先頭の発光"
+    },
+    "keepColor": {
+     "label": "画像の色を保持"
+    },
+    "progress": {
+     "label": "進行度"
+    },
+    "seed": {
+     "label": "シード"
+    },
+    "trailLength": {
+     "label": "軌跡の長さ"
     }
    }
   },
@@ -6272,6 +6364,69 @@
     }
    }
   },
+  "pixelsort": {
+   "description": "行、列、または角度に沿って、しきい値マスクに一致するピクセルの連なりを見つけ、各区間をその場で明るさ、色相、彩度、またはRGBチャンネル順に並べ替えます。",
+   "name": "ピクセルソート",
+   "params": {
+    "amount": {
+     "label": "量"
+    },
+    "angle": {
+     "label": "角度"
+    },
+    "direction": {
+     "label": "方向",
+     "options": [
+      "水平",
+      "垂直",
+      "角度"
+     ]
+    },
+    "jitter": {
+     "label": "行ジッター"
+    },
+    "lower": {
+     "label": "下限しきい値"
+    },
+    "maskMode": {
+     "label": "マスクモード",
+     "options": [
+      "内側",
+      "外側"
+     ]
+    },
+    "maxSpan": {
+     "label": "最大区間"
+    },
+    "order": {
+     "label": "順序",
+     "options": [
+      "昇順",
+      "降順"
+     ]
+    },
+    "seed": {
+     "label": "シード"
+    },
+    "showMask": {
+     "label": "マスクを表示"
+    },
+    "sortBy": {
+     "label": "並べ替え基準",
+     "options": [
+      "明るさ",
+      "色相",
+      "彩度",
+      "赤",
+      "緑",
+      "青"
+     ]
+    },
+    "upper": {
+     "label": "上限しきい値"
+    }
+   }
+  },
   "pixeltiles": {
    "description": "小さなピクセルパターンのタイルでレイヤーを再構築します。各タイルは下の明るさに応じてパターンの描画量が変わり、ASCIIアートとモザイクを合わせたような仕上がりになります。カオスを上げるとランダムなタイルでグリッドが崩れます。",
    "name": "ピクセルタイル",
@@ -8452,6 +8607,48 @@
     }
    }
   },
+  "spritecorruption": {
+   "description": "キャラクターやレイヤーを、ちらつく水平スライスに引き裂きます。RGBチャンネルの分離、入れ替えや反転したブロック、ミラーされた帯、突発的なスタティックノイズを加えます。",
+   "name": "スプライト破損",
+   "params": {
+    "blockSize": {
+     "label": "ブロックサイズ"
+    },
+    "blocks": {
+     "label": "ブロック"
+    },
+    "burst": {
+     "label": "バースト"
+    },
+    "channelSplit": {
+     "label": "チャンネル分離"
+    },
+    "density": {
+     "label": "密度"
+    },
+    "offsetMax": {
+     "label": "オフセット最大"
+    },
+    "offsetMin": {
+     "label": "オフセット最小"
+    },
+    "pixelSnap": {
+     "label": "ピクセルスナップ"
+    },
+    "rate": {
+     "label": "レート"
+    },
+    "seed": {
+     "label": "シード"
+    },
+    "slices": {
+     "label": "スライス数"
+    },
+    "staticAmount": {
+     "label": "スタティック"
+    }
+   }
+  },
   "squeeze": {
    "description": "強さが正のときはレイヤーの中央を内側につまみ、負のときは外側に膨らませます。「レガシー」は古いプロジェクトの形状を保ちます。「砂時計」は上下の辺の中央も外側に押し出します。",
    "name": "スクイーズ",
@@ -10047,6 +10244,59 @@
     }
    }
   },
+  "vaporize": {
+   "description": "レイヤーを上から下へ行単位で消し、消えたシルエットを漂うピクセルの粒、または散らばる水平の筋に変えます。それらはレイヤーの範囲外へ漂い、フェードアウトします。",
+   "name": "蒸発",
+   "params": {
+    "colorMode": {
+     "label": "カラーモード",
+     "options": [
+      "ダストの色",
+      "スプライトの色"
+     ]
+    },
+    "density": {
+     "label": "密度"
+    },
+    "driftAngle": {
+     "label": "漂う方向"
+    },
+    "driftDistance": {
+     "label": "漂う距離"
+    },
+    "dustColor": {
+     "label": "ダストの色"
+    },
+    "edgeSoftness": {
+     "label": "エッジのやわらかさ"
+    },
+    "linesPerStep": {
+     "label": "ステップごとの行数"
+    },
+    "pixelSize": {
+     "label": "ピクセルサイズ"
+    },
+    "progress": {
+     "label": "進行度"
+    },
+    "seed": {
+     "label": "シード"
+    },
+    "speckLife": {
+     "label": "粒の寿命"
+    },
+    "speckSize": {
+     "label": "粒のサイズ"
+    },
+    "style": {
+     "label": "スタイル",
+     "options": [
+      "ダスト",
+      "ライン"
+     ]
+    }
+   }
+  },
   "vhs": {
    "description": "古いビデオテープのような見た目：色のにじみ、横に伸びた線、走査線、テープノイズ、揺れるトラッキング帯。",
    "name": "VHS",
@@ -10202,6 +10452,89 @@
     },
     "tint": {
      "label": "色味"
+    }
+   }
+  },
+  "volumetricclouds": {
+   "description": "レイマーチングによる3Dボリュメトリッククラウドを描画します。指向性のある太陽光、空の散乱、風の動きに対応し、品質と解像度を調整してなめらかなリアルタイム再生ができます。",
+   "name": "ボリュメトリッククラウド",
+   "params": {
+    "camera": {
+     "label": "カメラXY"
+    },
+    "cameraTilt": {
+     "label": "カメラチルト"
+    },
+    "cameraYaw": {
+     "label": "カメラヨー"
+    },
+    "cameraZ": {
+     "label": "カメラ奥行き"
+    },
+    "coverage": {
+     "label": "カバレッジ"
+    },
+    "density": {
+     "label": "密度"
+    },
+    "evolution": {
+     "label": "変化"
+    },
+    "height": {
+     "label": "雲の高さ"
+    },
+    "lightColor": {
+     "label": "ライトの色"
+    },
+    "quality": {
+     "label": "品質",
+     "options": [
+      "低",
+      "中",
+      "高",
+      "ウルトラ"
+     ]
+    },
+    "resolution": {
+     "label": "解像度",
+     "options": [
+      "フル",
+      "1/2",
+      "1/4"
+     ]
+    },
+    "scale": {
+     "label": "スケール"
+    },
+    "seed": {
+     "label": "シード"
+    },
+    "shadowColor": {
+     "label": "影の色"
+    },
+    "sky": {
+     "label": "空を表示"
+    },
+    "skyHorizon": {
+     "label": "空(地平線)"
+    },
+    "skyTop": {
+     "label": "空(上部)"
+    },
+    "sunAngle": {
+     "label": "太陽の角度"
+    },
+    "sunColor": {
+     "label": "太陽の色"
+    },
+    "sunElevation": {
+     "label": "太陽の高度"
+    },
+    "thickness": {
+     "label": "厚み"
+    },
+    "wind": {
+     "label": "風"
     }
    }
   },

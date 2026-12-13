@@ -8,6 +8,35 @@ Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stan
 
 ## [Unreleased]
 
+## [5.6.3]
+
+### Added
+- Six effects: Volumetric Clouds (3D raymarch at reduced resolution with Quality and Resolution choices; Alight's Volumetric Clouds now imports to it with camera, density and fill), Sprite Corruption, Code Disintegration, Pixel Sort (conditional sorting of real pixels by brightness, hue or saturation, native), Bitwise Corruption and Vaporize (Dust and Lines).
+- Move pad: optional XYZ rotation mode (position X/Y/Z and rotation X/Y/Z on one pad, keypad entry, keyframe target per axis), switched on from the pad's menu. Contributed by [Hada45](https://github.com/Hada45) (#134).
+- Path points of pen-tool shapes take per-keyframe easing (the existing e= attribute) with the graph on phones, tablets and computers.
+
+### Changed
+- Desktop memory: closing a project frees the GPU cache, preview surface and the engine's frame, mask, trail and datamosh lists; the Java heap has a soft limit of one eighth of RAM; Macs with 8 GB or less keep a 256 MB GPU cache and 192 MB of motion-trail frames.
+- Selection outline and handles shrink on objects under 120 reference pixels (down to 45%; touch areas unchanged); graph control points are drawn smaller.
+- Side handles of rounded rectangles change the size property instead of scale, so corners stay round; corner handles still scale.
+- Playback lowers preview resolution only downwards while playing (fresh frames only, reset on stop); on Android with Vulkan, frames drawn before a surface resize finishes are placed at the right scale.
+
+### Fixed
+- Windows: FFamp retries the finished-file rename for up to 10 s when antivirus, OneDrive or Explorer holds the file, and the app's own final move does the same; output write errors name the failed step and the system error.
+- Desktop export: a failed direct read is redrawn (then drawn on the processor) instead of failing with "Frame 0 could not be drawn"; a result that does not look like the drawn frames is exported again with direct reads before other encoders are tried.
+- iOS export: the stall check sees native work, the screen stays awake during export, a late continued-processing task completes at once, and the task registers only when Info.plist permits the bundle's identifier (re-signed copies).
+- iOS: .absbackup is a declared type and */* pickers allow public.data, so Recover from backup can select the file.
+- Copy Background layers with Mask To Layer, Effects Reach Outside and a blend mode clear the whole blended layer before drawing, so Add or Screen no longer adds the whole picture again (stacked Alight CC presets went white).
+- Imported Alight effects (locallyApplied="true") are no longer dimmed in the effects list; Hexagon Array uses the effect scale for its cell size; Electric Edges and Hexagon Array imports get Alight's defaults for omitted properties.
+- Community XML presets and stored presets are migrated, so foreign text-transform effects apply; multi-layer presets pick the matching layer with effects; "Preset applied" is not shown when the edit was refused.
+- Background removal: far, faint haze goes to zero in the cut-out clean step, and the Absent BG matte gets the same cleanup and a low-alpha floor, on every platform.
+- 3D models: triangles crossing the near plane are clipped instead of dropped, bounds include the crossing points, layers are culled only when fully behind the camera, mirroring counts negative size and a flipped canvas, and skinned glTF winding is decided per vertex.
+- Bone Dynamics: single-key bones are no longer treated as driven, Live follows layer motion, Bake works a second time, the sheet uses saved Live settings and any keyed axis and shows the bone's name.
+- Wide layout: the rail's keyframe and graph buttons use the layer at the playhead, so the graph button no longer jumps back to the first segment.
+- Swap media: a video whose old trim starts after the new clip's end drops the trim, so the new video plays.
+- Android pre-render no longer frees and cancels itself through the export setup.
+- Android: AI frame interpolation rejects NaN or infinite model output and falls back to optical flow (black blocks in Smooth Slowmo).
+
 ## [5.6.2]
 
 ### Added

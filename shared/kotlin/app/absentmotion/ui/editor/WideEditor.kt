@@ -65,6 +65,7 @@ import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.EffectClipboard
 import app.absentmotion.editor.MultiSelect
 import app.absentmotion.editor.openEasing
+import app.absentmotion.editor.keyLayer
 import app.absentmotion.editor.toggleKeyframe
 import app.absentmotion.model.addEffect
 import app.absentmotion.model.effects
@@ -159,6 +160,38 @@ private object BesideLeftRail : PopupPositionProvider {
 }
 
 @Composable
+private fun RailKeyControls(state: EditorState) {
+    val layer = state.keyLayer
+    val target = state.keyTarget
+    val keyEnabled = layer != null && target != null
+    val onKeyframe = layer != null && target != null && layer.onKeyframe(target.ref)
+    RecordingKeyframeButton(
+        state,
+        Modifier.fillMaxWidth().height(40.dp).alpha(if (keyEnabled) 1f else 0.35f).tutorialTarget("keyframe"),
+        enabled = keyEnabled,
+        onClick = { state.toggleKeyframe() },
+    ) {
+        val description = stringResource(if (onKeyframe) R.string.a11y_remove_keyframe else R.string.a11y_add_keyframe)
+        Icon(if (onKeyframe) PanelIcons.KeyframeRemove else PanelIcons.Keyframe, description, Modifier.size(22.dp), tint = if (onKeyframe) Am.Accent else Am.OnDark)
+        HoldName(description)
+    }
+    val easingEnabled = keyEnabled || state.easingOpen
+    val easingDesc = stringResource(R.string.a11y_easing)
+    Box(
+        Modifier.fillMaxWidth().height(40.dp).alpha(if (easingEnabled) 1f else 0.35f).tutorialTarget("easing")
+            .clickable(enabled = easingEnabled) {
+                if (state.easingOpen) state.easingOpen = false
+                else if (layer != null && target != null) state.openEasing(layer, target.ref)
+                else state.hintEasing(0)
+            },
+        Alignment.Center,
+    ) {
+        Icon(PanelIcons.Easing, easingDesc, Modifier.size(22.dp), tint = if (state.easingOpen) Am.Accent else Am.OnDark)
+        HoldName(easingDesc)
+    }
+}
+
+@Composable
 private fun RailEditorBody(state: EditorState, onExit: () -> Unit, addLibrary: AddLibrary, timeline: Dp, dock: Dp?, availableHeight: Dp) {
     val textEdit = state.panel == EditorPanel.EditText && state.selectedId?.let { state.scene.layer(it) }?.kind == "text"
     val textUi = remember { TextEditUi() }
@@ -192,33 +225,7 @@ private fun RailEditorBody(state: EditorState, onExit: () -> Unit, addLibrary: A
                     BarButton(ChromeIcons.Undo, stringResource(R.string.play_undo), Modifier.fillMaxWidth().height(38.dp).tutorialTarget("undo"), enabled = state.canUndo) { state.undo() }
                     BarButton(ChromeIcons.Redo, stringResource(R.string.play_redo), Modifier.fillMaxWidth().height(38.dp).tutorialTarget("redo"), enabled = state.canRedo) { state.redo() }
                     Box(Modifier.fillMaxWidth().height(1.dp).background(Am.PanelInset))
-                    val target = state.keyTarget
-                    val keyEnabled = layer != null && target != null
-                    val onKeyframe = layer != null && target != null && layer.onKeyframe(target.ref)
-                    RecordingKeyframeButton(
-                        state,
-                        Modifier.fillMaxWidth().height(40.dp).alpha(if (keyEnabled) 1f else 0.35f).tutorialTarget("keyframe"),
-                        enabled = keyEnabled,
-                        onClick = { state.toggleKeyframe() },
-                    ) {
-                        val description = stringResource(if (onKeyframe) R.string.a11y_remove_keyframe else R.string.a11y_add_keyframe)
-                        Icon(if (onKeyframe) PanelIcons.KeyframeRemove else PanelIcons.Keyframe, description, Modifier.size(22.dp), tint = if (onKeyframe) Am.Accent else Am.OnDark)
-                        HoldName(description)
-                    }
-                    val easingEnabled = keyEnabled || state.easingOpen
-                    val easingDesc = stringResource(R.string.a11y_easing)
-                    Box(
-                        Modifier.fillMaxWidth().height(40.dp).alpha(if (easingEnabled) 1f else 0.35f).tutorialTarget("easing")
-                            .clickable(enabled = easingEnabled) {
-                                if (state.easingOpen) state.easingOpen = false
-                                else if (layer != null && target != null) state.openEasing(layer, target.ref)
-                                else state.hintEasing(0)
-                            },
-                        Alignment.Center,
-                    ) {
-                        Icon(PanelIcons.Easing, easingDesc, Modifier.size(22.dp), tint = if (state.easingOpen) Am.Accent else Am.OnDark)
-                        HoldName(easingDesc)
-                    }
+                    RailKeyControls(state)
                     val moreDesc = stringResource(R.string.effects_more)
                     Box(
                         Modifier.fillMaxWidth().height(40.dp).alpha(if (layer != null) 1f else 0.35f)

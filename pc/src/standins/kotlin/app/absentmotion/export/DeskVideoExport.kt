@@ -49,6 +49,7 @@ object ExportDebug {
     @Volatile var failPlayers = 0
     val lostReads = AtomicInteger()
     val lostDraws = AtomicInteger()
+    val lostStills = AtomicInteger()
 }
 
 object ExportAudio {
@@ -443,6 +444,14 @@ internal suspend fun exportVideo(
             Log.i("AMExport", "${written.get()} frames written by $encoder")
             running.close()
             val looked = drawnLooks?.also(looks)?.let { withContext(Dispatchers.IO) { decodedLooks(result, it) } }
+            if (looked != null && (looked.first == false || looked.second == false) && readBack) {
+                Log.w("AMExport", "$encoder wrote pictures that do not look like the drawn frames, exporting again with direct reads")
+                result.delete()
+                readBack = false
+                firstEncoder = encoder
+                note(txt(R.string.export_note_retry))
+                continue
+            }
             if (looked != null && (looked.first == false || looked.second == false) && names.isNotEmpty()) {
                 Log.w("AMExport", "$encoder wrote pictures that do not look like the drawn frames, trying the next encoder")
                 result.delete()

@@ -151,4 +151,21 @@ class BackdropEffectsTest {
             }
         }
     }
+
+    @Test fun anAddedCopyThatReachesOutsideOnlyBrightensInsideTheLayer() {
+        val copy = """<shape id="2" startTime="0" endTime="1000" fillType="color" s=".rect" blending="add"><transform><location value="50,50,0"/></transform>
+            <property name="size" type="vec2" value="20,20"/><fillColor value="#ffffffff"/>
+            <effect id="absent.backdrop"><property name="mask" type="bool" value="true"/><property name="spill" type="bool" value="true"/></effect></shape>"""
+        val scene = Scene.parse(
+            """<scene width="100" height="100" fps="30" totalTime="1000" bgcolor="#ff000000">
+            <shape id="1" startTime="0" endTime="1000" fillType="color" s=".rect"><transform><location value="50,50,0"/></transform>
+            <property name="size" type="vec2" value="100,100"/><fillColor value="#ff202020"/></shape>
+            $copy${copy.replace("id=\"2\"", "id=\"3\"")}</scene>"""
+        )
+        DesktopEngine(root.resolve("shared/assets"), root).use { engine ->
+            engine.setScene(scene, null)
+            val image = engine.render(0, 100, 100)
+            assertEquals(listOf(0xff202020, 0xff808080).map { it.toInt() }, listOf(5 to 5, 50 to 50).map { (x, y) -> image.getRGB(x, y) })
+        }
+    }
 }

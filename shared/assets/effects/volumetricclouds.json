@@ -1,0 +1,202 @@
+{
+ "id": "volumetricclouds",
+ "name": "Volumetric Clouds",
+ "category": "procedural",
+ "since": "5.6.3",
+ "native": true,
+ "description": "Renders 3D raymarched volumetric clouds with directional sunlight, sky scattering, wind motion and adjustable quality and resolution for smooth real-time playback.",
+ "params": [
+  {
+   "id": "coverage",
+   "label": "Coverage",
+   "type": "float",
+   "default": 0.55,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "density",
+   "label": "Density",
+   "type": "float",
+   "default": 1.2,
+   "min": 0,
+   "max": 4,
+   "step": 0.01
+  },
+  {
+   "id": "height",
+   "label": "Cloud Height",
+   "type": "float",
+   "default": 1.2,
+   "min": 0.3,
+   "max": 6,
+   "step": 0.05
+  },
+  {
+   "id": "thickness",
+   "label": "Thickness",
+   "type": "float",
+   "default": 1.6,
+   "min": 0.2,
+   "max": 5,
+   "step": 0.05
+  },
+  {
+   "id": "scale",
+   "label": "Scale",
+   "type": "float",
+   "default": 1,
+   "min": 0.1,
+   "max": 10,
+   "step": 0.01
+  },
+  {
+   "id": "wind",
+   "label": "Wind",
+   "type": "point",
+   "default": [
+    0.25,
+    0.08
+   ],
+   "min": -10,
+   "max": 10,
+   "step": 0.01
+  },
+  {
+   "id": "evolution",
+   "label": "Evolution",
+   "type": "float",
+   "default": 0,
+   "min": -1000,
+   "max": 1000,
+   "step": 0.01
+  },
+  {
+   "id": "camera",
+   "label": "Camera XY",
+   "type": "point",
+   "default": [
+    0,
+    0
+   ],
+   "min": -10000,
+   "max": 10000,
+   "step": 1
+  },
+  {
+   "id": "cameraZ",
+   "label": "Camera Depth",
+   "type": "float",
+   "default": 0,
+   "min": -10000,
+   "max": 10000,
+   "step": 1
+  },
+  {
+   "id": "cameraTilt",
+   "label": "Camera Tilt",
+   "type": "angle",
+   "default": 30,
+   "min": -80,
+   "max": 80,
+   "step": 0.5
+  },
+  {
+   "id": "cameraYaw",
+   "label": "Camera Yaw",
+   "type": "angle",
+   "default": 0,
+   "min": -180,
+   "max": 180,
+   "step": 0.5
+  },
+  {
+   "id": "sunAngle",
+   "label": "Sun Angle",
+   "type": "angle",
+   "default": 30,
+   "min": -180,
+   "max": 180,
+   "step": 1
+  },
+  {
+   "id": "sunElevation",
+   "label": "Sun Elevation",
+   "type": "angle",
+   "default": 28,
+   "min": 2,
+   "max": 85,
+   "step": 0.5
+  },
+  {
+   "id": "sunColor",
+   "label": "Sun Color",
+   "type": "color",
+   "default": "#fff3d6"
+  },
+  {
+   "id": "lightColor",
+   "label": "Light Color",
+   "type": "color",
+   "default": "#ffffff"
+  },
+  {
+   "id": "shadowColor",
+   "label": "Shadow Color",
+   "type": "color",
+   "default": "#556b8c"
+  },
+  {
+   "id": "skyTop",
+   "label": "Sky Top",
+   "type": "color",
+   "default": "#2457a6"
+  },
+  {
+   "id": "skyHorizon",
+   "label": "Sky Horizon",
+   "type": "color",
+   "default": "#a8cdf0"
+  },
+  {
+   "id": "sky",
+   "label": "Show Sky",
+   "type": "switch",
+   "default": true
+  },
+  {
+   "id": "seed",
+   "label": "Seed",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 1000,
+   "step": 0.01
+  },
+  {
+   "id": "quality",
+   "label": "Quality",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    "Low",
+    "Medium",
+    "High",
+    "Ultra"
+   ]
+  },
+  {
+   "id": "resolution",
+   "label": "Resolution",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    "Full",
+    "Half",
+    "Quarter"
+   ]
+  }
+ ]
+}

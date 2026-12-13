@@ -527,6 +527,45 @@
     }
    }
   },
+  "bitwisecorruption": {
+   "description": "Applica artefatti di databending con operazioni bitwise sui byte, scambi di pixel con XOR sulle coordinate, spostamenti circolari di righe di blocchi, quantizzazione dei macroblocchi e corruzione della crominanza YCbCr.",
+   "name": "Corruzione bitwise",
+   "params": {
+    "amount": {
+     "label": "Quantità"
+    },
+    "bits": {
+     "label": "Bit"
+    },
+    "blockSize": {
+     "label": "Dimensione blocco"
+    },
+    "chromaShift": {
+     "label": "Spostamento crominanza"
+    },
+    "coordXor": {
+     "label": "XOR coordinate"
+    },
+    "operation": {
+     "label": "Operazione",
+     "options": [
+      "XOR",
+      "AND",
+      "OR",
+      "Shift"
+     ]
+    },
+    "quantize": {
+     "label": "Livelli di quantizzazione"
+    },
+    "rate": {
+     "label": "Frequenza"
+    },
+    "seed": {
+     "label": "Seme"
+    }
+   }
+  },
   "blink": {
    "description": "Attiva e disattiva il livello più volte al secondo.",
    "name": "Lampeggio",
@@ -1347,6 +1386,59 @@
       "Classico",
       "Netto"
      ]
+    }
+   }
+  },
+  "codedisintegration": {
+   "description": "Fa avanzare un fronte di disintegrazione sul livello, decodificando i pixel in colonne di codice digitale che cadono, con teste luminose e scie che svaniscono.",
+   "name": "Disintegrazione del codice",
+   "params": {
+    "background": {
+     "label": "Sfondo",
+     "options": [
+      "Trasparente",
+      "Scuro"
+     ]
+    },
+    "bandWidth": {
+     "label": "Larghezza banda"
+    },
+    "cellSize": {
+     "label": "Dimensione cella"
+    },
+    "changeRate": {
+     "label": "Frequenza glifi"
+    },
+    "codeColor": {
+     "label": "Colore codice"
+    },
+    "direction": {
+     "label": "Direzione",
+     "options": [
+      "Dall'alto in basso",
+      "Dal basso in alto",
+      "Da sinistra a destra",
+      "Dissolvenza",
+      "Luminosità"
+     ]
+    },
+    "fallSpeed": {
+     "label": "Velocità di caduta"
+    },
+    "headGlow": {
+     "label": "Bagliore testa"
+    },
+    "keepColor": {
+     "label": "Mantieni colore immagine"
+    },
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "seed": {
+     "label": "Seme"
+    },
+    "trailLength": {
+     "label": "Lunghezza scia"
     }
    }
   },
@@ -6272,6 +6364,69 @@
     }
    }
   },
+  "pixelsort": {
+   "description": "Trova sequenze di pixel che corrispondono a una maschera di soglia lungo righe, colonne o un angolo e ordina ogni tratto sul posto per luminosità, tonalità, saturazione o canale RGB.",
+   "name": "Pixel Sort",
+   "params": {
+    "amount": {
+     "label": "Quantità"
+    },
+    "angle": {
+     "label": "Angolo"
+    },
+    "direction": {
+     "label": "Direzione",
+     "options": [
+      "Orizzontale",
+      "Verticale",
+      "Angolo"
+     ]
+    },
+    "jitter": {
+     "label": "Jitter righe"
+    },
+    "lower": {
+     "label": "Soglia inferiore"
+    },
+    "maskMode": {
+     "label": "Modalità maschera",
+     "options": [
+      "Interno",
+      "Esterno"
+     ]
+    },
+    "maxSpan": {
+     "label": "Tratto max"
+    },
+    "order": {
+     "label": "Ordine",
+     "options": [
+      "Crescente",
+      "Decrescente"
+     ]
+    },
+    "seed": {
+     "label": "Seme"
+    },
+    "showMask": {
+     "label": "Mostra maschera"
+    },
+    "sortBy": {
+     "label": "Ordina per",
+     "options": [
+      "Luminosità",
+      "Tonalità",
+      "Saturazione",
+      "Rosso",
+      "Verde",
+      "Blu"
+     ]
+    },
+    "upper": {
+     "label": "Soglia superiore"
+    }
+   }
+  },
   "pixeltiles": {
    "description": "Ricrea il livello con una griglia di piccole tessere a motivi pixel. Ogni tessera disegna il motivo in base alla luminosità sottostante, come un misto di arte ASCII e mosaico. Caos interrompe la griglia con tessere casuali.",
    "name": "Tessere pixel",
@@ -8452,6 +8607,48 @@
     }
    }
   },
+  "spritecorruption": {
+   "description": "Strappa un personaggio o un livello in fette orizzontali tremolanti con separazione dei canali RGB, blocchi scambiati o invertiti, bande speculari e rumore statico a raffiche improvvise.",
+   "name": "Corruzione sprite",
+   "params": {
+    "blockSize": {
+     "label": "Dimensione blocco"
+    },
+    "blocks": {
+     "label": "Blocchi"
+    },
+    "burst": {
+     "label": "Raffica"
+    },
+    "channelSplit": {
+     "label": "Separazione canali"
+    },
+    "density": {
+     "label": "Densità"
+    },
+    "offsetMax": {
+     "label": "Offset max"
+    },
+    "offsetMin": {
+     "label": "Offset min"
+    },
+    "pixelSnap": {
+     "label": "Aggancio pixel"
+    },
+    "rate": {
+     "label": "Frequenza"
+    },
+    "seed": {
+     "label": "Seme"
+    },
+    "slices": {
+     "label": "Fette"
+    },
+    "staticAmount": {
+     "label": "Statico"
+    }
+   }
+  },
   "squeeze": {
    "description": "Stringe il centro del livello verso l'interno con Intensità positiva e lo gonfia verso l'esterno con Intensità negativa. Legacy mantiene la forma dei progetti meno recenti. Clessidra spinge anche verso l'esterno il centro dei bordi superiore e inferiore.",
    "name": "Strizzatura",
@@ -10047,6 +10244,59 @@
     }
    }
   },
+  "vaporize": {
+   "description": "Cancella il livello dall'alto verso il basso per righe discrete e trasforma la sagoma cancellata in granelli di pixel alla deriva o strisce orizzontali sparse che fluttuano oltre i bordi del livello e svaniscono.",
+   "name": "Vaporizzazione",
+   "params": {
+    "colorMode": {
+     "label": "Modalità colore",
+     "options": [
+      "Colore polvere",
+      "Colore sprite"
+     ]
+    },
+    "density": {
+     "label": "Densità"
+    },
+    "driftAngle": {
+     "label": "Direzione deriva"
+    },
+    "driftDistance": {
+     "label": "Distanza deriva"
+    },
+    "dustColor": {
+     "label": "Colore polvere"
+    },
+    "edgeSoftness": {
+     "label": "Morbidezza bordi"
+    },
+    "linesPerStep": {
+     "label": "Linee per passo"
+    },
+    "pixelSize": {
+     "label": "Dimensione pixel"
+    },
+    "progress": {
+     "label": "Avanzamento"
+    },
+    "seed": {
+     "label": "Seme"
+    },
+    "speckLife": {
+     "label": "Durata granelli"
+    },
+    "speckSize": {
+     "label": "Dimensione granelli"
+    },
+    "style": {
+     "label": "Stile",
+     "options": [
+      "Polvere",
+      "Linee"
+     ]
+    }
+   }
+  },
   "vhs": {
    "description": "Ricorda una vecchia videocassetta: sbavatura dei colori, righe sbavate, linee di scansione, rumore del nastro e bande di tracking che scorrono.",
    "name": "VHS",
@@ -10202,6 +10452,89 @@
     },
     "tint": {
      "label": "Tinta"
+    }
+   }
+  },
+  "volumetricclouds": {
+   "description": "Genera nuvole volumetriche 3D con raymarching, luce solare direzionale, diffusione del cielo, movimento del vento e qualità e risoluzione regolabili per una riproduzione fluida in tempo reale.",
+   "name": "Nuvole volumetriche",
+   "params": {
+    "camera": {
+     "label": "Camera XY"
+    },
+    "cameraTilt": {
+     "label": "Inclinazione camera"
+    },
+    "cameraYaw": {
+     "label": "Imbardata camera"
+    },
+    "cameraZ": {
+     "label": "Profondità camera"
+    },
+    "coverage": {
+     "label": "Copertura"
+    },
+    "density": {
+     "label": "Densità"
+    },
+    "evolution": {
+     "label": "Evoluzione"
+    },
+    "height": {
+     "label": "Altezza nuvole"
+    },
+    "lightColor": {
+     "label": "Colore luce"
+    },
+    "quality": {
+     "label": "Qualità",
+     "options": [
+      "Bassa",
+      "Media",
+      "Alta",
+      "Ultra"
+     ]
+    },
+    "resolution": {
+     "label": "Risoluzione",
+     "options": [
+      "Piena",
+      "Metà",
+      "Un quarto"
+     ]
+    },
+    "scale": {
+     "label": "Scala"
+    },
+    "seed": {
+     "label": "Seme"
+    },
+    "shadowColor": {
+     "label": "Colore ombra"
+    },
+    "sky": {
+     "label": "Mostra cielo"
+    },
+    "skyHorizon": {
+     "label": "Cielo all'orizzonte"
+    },
+    "skyTop": {
+     "label": "Cielo in alto"
+    },
+    "sunAngle": {
+     "label": "Angolo del sole"
+    },
+    "sunColor": {
+     "label": "Colore del sole"
+    },
+    "sunElevation": {
+     "label": "Elevazione del sole"
+    },
+    "thickness": {
+     "label": "Spessore"
+    },
+    "wind": {
+     "label": "Vento"
     }
    }
   },

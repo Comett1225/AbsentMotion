@@ -104,6 +104,8 @@ private fun XmlNode.vec(name: String, t: Float, exact: Boolean): Pt? {
 
 private const val KEY_EPSILON = 1e-6f
 
+val PathRef = PropRef(PropRef.Kind.Child, "path")
+
 data class ShapeKey(val t: Float, val contours: List<Contour>, val e: String? = null)
 
 val Layer.isShapeAnimated: Boolean get() = node.child("path")?.isAnimatedPath == true

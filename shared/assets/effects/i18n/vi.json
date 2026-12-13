@@ -527,6 +527,45 @@
     }
    }
   },
+  "bitwisecorruption": {
+   "description": "Áp dụng lỗi databending bằng phép toán bitwise trên byte, hoán đổi điểm ảnh theo XOR tọa độ, dịch hàng khối có cuộn vòng, lượng tử hóa macroblock và làm hỏng sắc độ YCbCr.",
+   "name": "Hỏng bitwise",
+   "params": {
+    "amount": {
+     "label": "Số lượng"
+    },
+    "bits": {
+     "label": "Bit"
+    },
+    "blockSize": {
+     "label": "Kích thước khối"
+    },
+    "chromaShift": {
+     "label": "Dịch sắc độ"
+    },
+    "coordXor": {
+     "label": "XOR tọa độ"
+    },
+    "operation": {
+     "label": "Phép toán",
+     "options": [
+      "XOR",
+      "AND",
+      "OR",
+      "Dịch"
+     ]
+    },
+    "quantize": {
+     "label": "Mức lượng tử hóa"
+    },
+    "rate": {
+     "label": "Tốc độ"
+    },
+    "seed": {
+     "label": "Hạt giống"
+    }
+   }
+  },
   "blink": {
    "description": "Bật tắt lớp nhiều lần mỗi giây.",
    "name": "Nháy",
@@ -1347,6 +1386,59 @@
       "Cổ điển",
       "Sắc nét"
      ]
+    }
+   }
+  },
+  "codedisintegration": {
+   "description": "Quét một mặt trận phân rã qua lớp, giải mã điểm ảnh thành các cột mã số rơi xuống với đầu phát sáng và vệt mờ dần.",
+   "name": "Phân rã mã",
+   "params": {
+    "background": {
+     "label": "Nền",
+     "options": [
+      "Trong suốt",
+      "Tối"
+     ]
+    },
+    "bandWidth": {
+     "label": "Độ rộng dải"
+    },
+    "cellSize": {
+     "label": "Kích thước ô"
+    },
+    "changeRate": {
+     "label": "Tốc độ ký tự"
+    },
+    "codeColor": {
+     "label": "Màu mã"
+    },
+    "direction": {
+     "label": "Hướng",
+     "options": [
+      "Trên xuống dưới",
+      "Dưới lên trên",
+      "Trái sang phải",
+      "Hòa tan",
+      "Độ sáng"
+     ]
+    },
+    "fallSpeed": {
+     "label": "Tốc độ rơi"
+    },
+    "headGlow": {
+     "label": "Đầu phát sáng"
+    },
+    "keepColor": {
+     "label": "Giữ màu ảnh"
+    },
+    "progress": {
+     "label": "Tiến trình"
+    },
+    "seed": {
+     "label": "Hạt giống"
+    },
+    "trailLength": {
+     "label": "Độ dài vệt"
     }
    }
   },
@@ -6272,6 +6364,69 @@
     }
    }
   },
+  "pixelsort": {
+   "description": "Tìm các chuỗi điểm ảnh khớp với mặt nạ ngưỡng theo hàng, cột hoặc một góc và sắp xếp từng đoạn tại chỗ theo độ sáng, sắc độ, độ bão hòa hoặc kênh RGB.",
+   "name": "Sắp xếp điểm ảnh",
+   "params": {
+    "amount": {
+     "label": "Số lượng"
+    },
+    "angle": {
+     "label": "Góc"
+    },
+    "direction": {
+     "label": "Hướng",
+     "options": [
+      "Ngang",
+      "Dọc",
+      "Góc"
+     ]
+    },
+    "jitter": {
+     "label": "Rung hàng"
+    },
+    "lower": {
+     "label": "Ngưỡng dưới"
+    },
+    "maskMode": {
+     "label": "Chế độ mặt nạ",
+     "options": [
+      "Bên trong",
+      "Bên ngoài"
+     ]
+    },
+    "maxSpan": {
+     "label": "Đoạn tối đa"
+    },
+    "order": {
+     "label": "Thứ tự",
+     "options": [
+      "Tăng dần",
+      "Giảm dần"
+     ]
+    },
+    "seed": {
+     "label": "Hạt giống"
+    },
+    "showMask": {
+     "label": "Hiện mặt nạ"
+    },
+    "sortBy": {
+     "label": "Sắp xếp theo",
+     "options": [
+      "Độ sáng",
+      "Sắc độ",
+      "Độ bão hòa",
+      "Đỏ",
+      "Xanh lục",
+      "Xanh lam"
+     ]
+    },
+    "upper": {
+     "label": "Ngưỡng trên"
+    }
+   }
+  },
   "pixeltiles": {
    "description": "Dựng lại lớp từ một lưới ô nhỏ có hoa văn điểm ảnh. Mỗi ô quyết định vẽ bao nhiêu phần hoa văn dựa trên độ sáng bên dưới, giống sự pha trộn giữa nghệ thuật ASCII và tranh khảm. Hỗn loạn phá vỡ lưới bằng các ô ngẫu nhiên.",
    "name": "Ô điểm ảnh",
@@ -8452,6 +8607,48 @@
     }
    }
   },
+  "spritecorruption": {
+   "description": "Xé nhân vật hoặc lớp thành các lát ngang nhấp nháy với tách kênh RGB, khối bị hoán đổi hoặc đảo ngược, dải phản chiếu và nhiễu tĩnh theo từng đợt đột ngột.",
+   "name": "Hỏng sprite",
+   "params": {
+    "blockSize": {
+     "label": "Kích thước khối"
+    },
+    "blocks": {
+     "label": "Khối"
+    },
+    "burst": {
+     "label": "Đợt"
+    },
+    "channelSplit": {
+     "label": "Tách kênh"
+    },
+    "density": {
+     "label": "Mật độ"
+    },
+    "offsetMax": {
+     "label": "Độ lệch tối đa"
+    },
+    "offsetMin": {
+     "label": "Độ lệch tối thiểu"
+    },
+    "pixelSnap": {
+     "label": "Bám điểm ảnh"
+    },
+    "rate": {
+     "label": "Tốc độ"
+    },
+    "seed": {
+     "label": "Hạt giống"
+    },
+    "slices": {
+     "label": "Lát cắt"
+    },
+    "staticAmount": {
+     "label": "Nhiễu tĩnh"
+    }
+   }
+  },
   "squeeze": {
    "description": "Ép phần giữa của lớp vào trong với Cường độ dương và phồng ra ngoài với Cường độ âm. Kiểu cũ giữ nguyên hình dạng của các dự án cũ. Đồng hồ cát còn đẩy phần giữa của cạnh trên và cạnh dưới ra ngoài.",
    "name": "Ép",
@@ -10047,6 +10244,59 @@
     }
    }
   },
+  "vaporize": {
+   "description": "Xóa lớp từ trên xuống theo từng hàng rời rạc và biến hình bóng bị xóa thành các hạt điểm ảnh trôi hoặc các vệt ngang tản ra, bay ra ngoài ranh giới lớp rồi mờ dần.",
+   "name": "Bốc hơi",
+   "params": {
+    "colorMode": {
+     "label": "Chế độ màu",
+     "options": [
+      "Màu bụi",
+      "Màu sprite"
+     ]
+    },
+    "density": {
+     "label": "Mật độ"
+    },
+    "driftAngle": {
+     "label": "Hướng trôi"
+    },
+    "driftDistance": {
+     "label": "Khoảng cách trôi"
+    },
+    "dustColor": {
+     "label": "Màu bụi"
+    },
+    "edgeSoftness": {
+     "label": "Độ mềm cạnh"
+    },
+    "linesPerStep": {
+     "label": "Đường mỗi bước"
+    },
+    "pixelSize": {
+     "label": "Kích thước điểm ảnh"
+    },
+    "progress": {
+     "label": "Tiến trình"
+    },
+    "seed": {
+     "label": "Hạt giống"
+    },
+    "speckLife": {
+     "label": "Tuổi thọ hạt"
+    },
+    "speckSize": {
+     "label": "Kích thước hạt"
+    },
+    "style": {
+     "label": "Kiểu",
+     "options": [
+      "Bụi",
+      "Đường"
+     ]
+    }
+   }
+  },
   "vhs": {
    "description": "Giống băng video cũ: màu lem, dòng bị nhòe, dòng quét, nhiễu băng và dải tracking cuộn.",
    "name": "VHS",
@@ -10202,6 +10452,89 @@
     },
     "tint": {
      "label": "Phủ màu"
+    }
+   }
+  },
+  "volumetricclouds": {
+   "description": "Tạo mây thể tích 3D bằng raymarching với ánh nắng có hướng, tán xạ bầu trời, chuyển động của gió, cùng chất lượng và độ phân giải có thể điều chỉnh để phát lại mượt theo thời gian thực.",
+   "name": "Mây thể tích",
+   "params": {
+    "camera": {
+     "label": "Camera XY"
+    },
+    "cameraTilt": {
+     "label": "Độ nghiêng camera"
+    },
+    "cameraYaw": {
+     "label": "Hướng camera"
+    },
+    "cameraZ": {
+     "label": "Độ sâu camera"
+    },
+    "coverage": {
+     "label": "Độ phủ"
+    },
+    "density": {
+     "label": "Mật độ"
+    },
+    "evolution": {
+     "label": "Tiến hóa"
+    },
+    "height": {
+     "label": "Độ cao mây"
+    },
+    "lightColor": {
+     "label": "Màu ánh sáng"
+    },
+    "quality": {
+     "label": "Chất lượng",
+     "options": [
+      "Thấp",
+      "Trung bình",
+      "Cao",
+      "Siêu cao"
+     ]
+    },
+    "resolution": {
+     "label": "Độ phân giải",
+     "options": [
+      "Đầy đủ",
+      "Một nửa",
+      "Một phần tư"
+     ]
+    },
+    "scale": {
+     "label": "Tỷ lệ"
+    },
+    "seed": {
+     "label": "Hạt giống"
+    },
+    "shadowColor": {
+     "label": "Màu bóng"
+    },
+    "sky": {
+     "label": "Hiện bầu trời"
+    },
+    "skyHorizon": {
+     "label": "Chân trời"
+    },
+    "skyTop": {
+     "label": "Đỉnh bầu trời"
+    },
+    "sunAngle": {
+     "label": "Góc mặt trời"
+    },
+    "sunColor": {
+     "label": "Màu mặt trời"
+    },
+    "sunElevation": {
+     "label": "Độ cao mặt trời"
+    },
+    "thickness": {
+     "label": "Độ dày"
+    },
+    "wind": {
+     "label": "Gió"
     }
    }
   },

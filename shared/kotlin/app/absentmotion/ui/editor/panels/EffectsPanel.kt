@@ -420,7 +420,7 @@ private fun EffectListRow(state: EditorState, reorder: Reorder, index: Int, coun
         }
         Row(Modifier.fillMaxSize().graphicsLayer { translationX = offset * toStart }.reorderLift(reorder, index, 5.dp)
             .clip(RowShape).background(Am.Field), verticalAlignment = Alignment.CenterVertically) {
-            Row(Modifier.weight(1f).fillMaxHeight().alpha(if (definition?.available == true && effect["locallyApplied"] != "true") 1f else 0.35f)
+            Row(Modifier.weight(1f).fillMaxHeight().alpha(if (definition?.available == true) 1f else 0.35f)
                 .clickable { state.effectIndex = index }.padding(start = 11.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(EffectIcons.Expand, null, Modifier.size(18.dp).alpha(0.3f), tint = Am.OnDark)
                 if (effect["id"]?.startsWith(AddedEffectPrefix) == true) AddedEffectBadge(Modifier.padding(start = 6.dp))
@@ -490,7 +490,7 @@ private fun RailEffectRow(state: EditorState, reorder: Reorder, index: Int, coun
         }
         Row(Modifier.fillMaxSize().graphicsLayer { translationX = offset * toStart }.reorderLift(reorder, index, 5.dp)
             .clip(RoundedCornerShape(8.dp)).background(Am.Field), verticalAlignment = Alignment.CenterVertically) {
-            Row(Modifier.weight(1f).fillMaxHeight().alpha(if (definition?.available == true && effect["locallyApplied"] != "true") 1f else 0.35f)
+            Row(Modifier.weight(1f).fillMaxHeight().alpha(if (definition?.available == true) 1f else 0.35f)
                 .clickable { state.effectIndex = index }.padding(start = 14.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(EffectIcons.Expand, null, Modifier.size(20.dp).alpha(0.45f), tint = Am.OnDark)
                 if (effect["id"]?.startsWith(AddedEffectPrefix) == true) AddedEffectBadge(Modifier.padding(start = 6.dp))

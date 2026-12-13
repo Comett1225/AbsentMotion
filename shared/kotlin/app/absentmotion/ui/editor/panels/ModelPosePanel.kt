@@ -37,6 +37,7 @@ import app.absentmotion.R
 import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.KeyTarget
 import app.absentmotion.editor.LayerPoints
+import app.absentmotion.editor.liveBoneDynamicsSettings
 import app.absentmotion.effects.EffectParam
 import app.absentmotion.media.ModelBone
 import app.absentmotion.media.boneProperty
@@ -116,10 +117,13 @@ internal fun PosePanel(state: EditorState, layer: Layer, modifier: Modifier = Mo
             }
         }
         if (keyRef != null) AccentPill(stringResource(R.string.bone_dynamics), Modifier.fillMaxWidth().height(36.dp).padding(top = 4.dp),
-            primary = false) { dynamics = true }
+            primary = layer.liveBoneDynamicsSettings() != null) { dynamics = true }
         AccentPill(stringResource(R.string.model_reset_pose), Modifier.fillMaxWidth().height(40.dp).padding(top = 4.dp), enabled = layer.posed, primary = false) {
             state.editSelected { it.withoutPose() }
         }
     }
-    if (dynamics && keyRef != null) BoneDynamicsSheet(state, layer, keyRef) { dynamics = false }
+    if (dynamics && keyRef != null) {
+        val label = bone.name.ifEmpty { stringResource(R.string.model_bone_number, "${chosen + 1}") }
+        BoneDynamicsSheet(state, layer, keyRef, bone.node, label) { dynamics = false }
+    }
 }

@@ -1,8 +1,10 @@
 package app.absentmotion.editor
 
+import app.absentmotion.media.boneProperty
 import app.absentmotion.model.Keyframe
 import app.absentmotion.model.Layer
 import app.absentmotion.model.PropRef
+import app.absentmotion.model.finiteFloat
 import app.absentmotion.model.formatFloats
 import app.absentmotion.model.floats
 import app.absentmotion.model.keyframes
@@ -15,6 +17,19 @@ internal data class BoneDynamicsSettings(
     val damping: Float = 8f,
     val delayMs: Int = 80,
 )
+
+internal fun Layer.liveBoneDynamicsSettings(): BoneDynamicsSettings? {
+    if ((propText("model.dynamics")?.trim()?.finiteFloat() ?: 0f) <= 0.5f) return null
+    val stiffness = (propText("model.dynamics.stiffness")?.trim()?.finiteFloat() ?: 80f).coerceIn(5f, 300f)
+    val damping = (propText("model.dynamics.damping")?.trim()?.finiteFloat() ?: 8f).coerceIn(1f, 40f)
+    val delayMs = (propText("model.dynamics.delay")?.trim()?.finiteFloat() ?: 80f).roundToInt().coerceIn(0, 500)
+    return BoneDynamicsSettings(stiffness, damping, delayMs)
+}
+
+internal fun Layer.boneBakeRefs(node: Int, active: PropRef): List<PropRef> {
+    if (keyframes(active).size >= 2) return listOf(active)
+    return (0..2).map { PropRef.shape(boneProperty(node, it)) }.filter { keyframes(it).size >= 2 }
+}
 
 internal fun Layer.withLiveBoneDynamics(settings: BoneDynamicsSettings): Layer =
     withProp("model.dynamics", "float", "1")
@@ -64,6 +79,5 @@ internal fun Layer.withBoneDynamics(ref: PropRef, settings: BoneDynamicsSettings
         value = next
         output.add(Keyframe(t, formatFloats(floatArrayOf(next))))
     }
-    if (output.size <= keys.size) return null
     return withElement(ref, element.withKeyframes(output))
 }

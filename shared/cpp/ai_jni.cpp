@@ -466,6 +466,13 @@ Java_app_absentmotion_ai_AiNative_nativeInterpolate(JNIEnv *env, jobject, jlong 
         m->stagingVk->clear();
     }
     if (flow.w != pw || flow.h != ph || flow.c < 4 || mask.w != pw || mask.h != ph || mask.c < 1) return -3;
+    for (int c = 0; c < 5; c++) {
+        const ncnn::Mat plane = c < 4 ? flow.channel(c) : mask.channel(0);
+        for (int y = 0; y < nh; y++) {
+            const float *row = plane.row(y);
+            for (int x = 0; x < nw; x++) if (!std::isfinite(row[x])) return -3;
+        }
+    }
     if (m->cancel) return 1;
     Pixels a(env, first);
     Pixels b(env, second);

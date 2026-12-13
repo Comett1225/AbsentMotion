@@ -527,6 +527,45 @@
     }
    }
   },
+  "bitwisecorruption": {
+   "description": "Past databending-artefacten toe met bitwise byte-bewerkingen, XOR-pixelwissels op coördinaten, omlopende blokrijverschuivingen, macroblokquantisatie en YCbCr-chromacorruptie.",
+   "name": "Bitwise-corruptie",
+   "params": {
+    "amount": {
+     "label": "Hoeveelheid"
+    },
+    "bits": {
+     "label": "Bits"
+    },
+    "blockSize": {
+     "label": "Blokgrootte"
+    },
+    "chromaShift": {
+     "label": "Chromaverschuiving"
+    },
+    "coordXor": {
+     "label": "Coördinaten-XOR"
+    },
+    "operation": {
+     "label": "Bewerking",
+     "options": [
+      "XOR",
+      "AND",
+      "OR",
+      "Shift"
+     ]
+    },
+    "quantize": {
+     "label": "Quantisatieniveaus"
+    },
+    "rate": {
+     "label": "Tempo"
+    },
+    "seed": {
+     "label": "Seed"
+    }
+   }
+  },
   "blink": {
    "description": "Zet de laag een aantal keer per seconde aan en uit.",
    "name": "Knipperen",
@@ -1347,6 +1386,59 @@
       "Klassiek",
       "Hard"
      ]
+    }
+   }
+  },
+  "codedisintegration": {
+   "description": "Laat een desintegratiefront over de laag trekken en decodeert pixels tot vallende digitale codekolommen met gloeiende koppen en vervagende sporen.",
+   "name": "Code-desintegratie",
+   "params": {
+    "background": {
+     "label": "Achtergrond",
+     "options": [
+      "Transparant",
+      "Donker"
+     ]
+    },
+    "bandWidth": {
+     "label": "Bandbreedte"
+    },
+    "cellSize": {
+     "label": "Celgrootte"
+    },
+    "changeRate": {
+     "label": "Glyph-tempo"
+    },
+    "codeColor": {
+     "label": "Codekleur"
+    },
+    "direction": {
+     "label": "Richting",
+     "options": [
+      "Boven naar onder",
+      "Onder naar boven",
+      "Links naar rechts",
+      "Oplossen",
+      "Helderheid"
+     ]
+    },
+    "fallSpeed": {
+     "label": "Valsnelheid"
+    },
+    "headGlow": {
+     "label": "Kopgloed"
+    },
+    "keepColor": {
+     "label": "Beeldkleur behouden"
+    },
+    "progress": {
+     "label": "Voortgang"
+    },
+    "seed": {
+     "label": "Seed"
+    },
+    "trailLength": {
+     "label": "Spoorlengte"
     }
    }
   },
@@ -6272,6 +6364,69 @@
     }
    }
   },
+  "pixelsort": {
+   "description": "Vindt reeksen pixels die overeenkomen met een drempelmasker langs rijen, kolommen of een hoek en sorteert elk stuk ter plekke op helderheid, kleurtoon, verzadiging of RGB-kanaal.",
+   "name": "Pixel Sort",
+   "params": {
+    "amount": {
+     "label": "Hoeveelheid"
+    },
+    "angle": {
+     "label": "Hoek"
+    },
+    "direction": {
+     "label": "Richting",
+     "options": [
+      "Horizontaal",
+      "Verticaal",
+      "Hoek"
+     ]
+    },
+    "jitter": {
+     "label": "Rijjitter"
+    },
+    "lower": {
+     "label": "Ondergrens"
+    },
+    "maskMode": {
+     "label": "Maskermodus",
+     "options": [
+      "Binnen",
+      "Buiten"
+     ]
+    },
+    "maxSpan": {
+     "label": "Max. bereik"
+    },
+    "order": {
+     "label": "Volgorde",
+     "options": [
+      "Oplopend",
+      "Aflopend"
+     ]
+    },
+    "seed": {
+     "label": "Seed"
+    },
+    "showMask": {
+     "label": "Masker tonen"
+    },
+    "sortBy": {
+     "label": "Sorteren op",
+     "options": [
+      "Helderheid",
+      "Kleurtoon",
+      "Verzadiging",
+      "Rood",
+      "Groen",
+      "Blauw"
+     ]
+    },
+    "upper": {
+     "label": "Bovengrens"
+    }
+   }
+  },
   "pixeltiles": {
    "description": "Bouwt de laag opnieuw op uit een raster van kleine tegels met pixelpatronen. Elke tegel bepaalt aan de hand van de helderheid eronder hoeveel van zijn patroon hij tekent, als een mix van ASCII-art en mozaïek. Chaos breekt het raster op met willekeurige tegels.",
    "name": "Pixeltegels",
@@ -8452,6 +8607,48 @@
     }
    }
   },
+  "spritecorruption": {
+   "description": "Scheurt een personage of laag in flikkerende horizontale stroken met RGB-kanaalsplitsing, verwisselde of omgekeerde blokken, gespiegelde banden en statische ruis in plotselinge uitbarstingen.",
+   "name": "Sprite-corruptie",
+   "params": {
+    "blockSize": {
+     "label": "Blokgrootte"
+    },
+    "blocks": {
+     "label": "Blokken"
+    },
+    "burst": {
+     "label": "Uitbarsting"
+    },
+    "channelSplit": {
+     "label": "Kanaalsplitsing"
+    },
+    "density": {
+     "label": "Dichtheid"
+    },
+    "offsetMax": {
+     "label": "Offset max"
+    },
+    "offsetMin": {
+     "label": "Offset min"
+    },
+    "pixelSnap": {
+     "label": "Pixel snap"
+    },
+    "rate": {
+     "label": "Tempo"
+    },
+    "seed": {
+     "label": "Seed"
+    },
+    "slices": {
+     "label": "Stroken"
+    },
+    "staticAmount": {
+     "label": "Statisch"
+    }
+   }
+  },
   "squeeze": {
    "description": "Knijpt het midden van de laag naar binnen bij positieve Sterkte en laat het naar buiten bollen bij negatieve Sterkte. Oud behoudt de vorm van oudere projecten. Zandloper duwt ook de boven- en onderrand in het midden naar buiten.",
    "name": "Samendrukken",
@@ -10047,6 +10244,59 @@
     }
    }
   },
+  "vaporize": {
+   "description": "Wist de laag van boven naar beneden in afzonderlijke rijen en verandert het gewiste silhouet in wegdrijvende pixelvlekjes of uiteenspattende horizontale strepen die voorbij de laaggrenzen zweven en vervagen.",
+   "name": "Verdampen",
+   "params": {
+    "colorMode": {
+     "label": "Kleurmodus",
+     "options": [
+      "Stofkleur",
+      "Spritekleur"
+     ]
+    },
+    "density": {
+     "label": "Dichtheid"
+    },
+    "driftAngle": {
+     "label": "Driftrichting"
+    },
+    "driftDistance": {
+     "label": "Driftafstand"
+    },
+    "dustColor": {
+     "label": "Stofkleur"
+    },
+    "edgeSoftness": {
+     "label": "Randzachtheid"
+    },
+    "linesPerStep": {
+     "label": "Lijnen per stap"
+    },
+    "pixelSize": {
+     "label": "Pixelgrootte"
+    },
+    "progress": {
+     "label": "Voortgang"
+    },
+    "seed": {
+     "label": "Seed"
+    },
+    "speckLife": {
+     "label": "Vlekduur"
+    },
+    "speckSize": {
+     "label": "Vlekgrootte"
+    },
+    "style": {
+     "label": "Stijl",
+     "options": [
+      "Stof",
+      "Lijnen"
+     ]
+    }
+   }
+  },
   "vhs": {
    "description": "Ziet eruit als een oude videoband: kleuruitloop, uitgesmeerde lijnen, scanlijnen, bandruis en rollende trackingbanden.",
    "name": "VHS",
@@ -10202,6 +10452,89 @@
     },
     "tint": {
      "label": "Tint"
+    }
+   }
+  },
+  "volumetricclouds": {
+   "description": "Rendert 3D-volumetrische wolken met raymarching, met richtingsgebonden zonlicht, luchtverstrooiing, windbeweging en instelbare kwaliteit en resolutie voor soepele realtime weergave.",
+   "name": "Volumetrische wolken",
+   "params": {
+    "camera": {
+     "label": "Camera XY"
+    },
+    "cameraTilt": {
+     "label": "Camerakanteling"
+    },
+    "cameraYaw": {
+     "label": "Camerazwaai"
+    },
+    "cameraZ": {
+     "label": "Cameradiepte"
+    },
+    "coverage": {
+     "label": "Dekking"
+    },
+    "density": {
+     "label": "Dichtheid"
+    },
+    "evolution": {
+     "label": "Evolutie"
+    },
+    "height": {
+     "label": "Wolkenhoogte"
+    },
+    "lightColor": {
+     "label": "Lichtkleur"
+    },
+    "quality": {
+     "label": "Kwaliteit",
+     "options": [
+      "Laag",
+      "Gemiddeld",
+      "Hoog",
+      "Ultra"
+     ]
+    },
+    "resolution": {
+     "label": "Resolutie",
+     "options": [
+      "Volledig",
+      "Half",
+      "Kwart"
+     ]
+    },
+    "scale": {
+     "label": "Schaal"
+    },
+    "seed": {
+     "label": "Seed"
+    },
+    "shadowColor": {
+     "label": "Schaduwkleur"
+    },
+    "sky": {
+     "label": "Hemel tonen"
+    },
+    "skyHorizon": {
+     "label": "Hemel horizon"
+    },
+    "skyTop": {
+     "label": "Hemel boven"
+    },
+    "sunAngle": {
+     "label": "Zonnehoek"
+    },
+    "sunColor": {
+     "label": "Zonnekleur"
+    },
+    "sunElevation": {
+     "label": "Zonnehoogte"
+    },
+    "thickness": {
+     "label": "Dikte"
+    },
+    "wind": {
+     "label": "Wind"
     }
    }
   },

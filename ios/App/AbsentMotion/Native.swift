@@ -77,7 +77,7 @@ enum Files {
 
     static func utTypes(_ mime: String) -> [UTType] {
         switch mime {
-        case "*/*", "application/octet-stream": return [.item]
+        case "*/*", "application/octet-stream": return [.item, .data]
         case "image/*": return [.image]
         case "video/*": return [.movie, .video]
         case "audio/*", "application/ogg", "application/x-flac": return [.audio]
@@ -628,10 +628,12 @@ final class NativeHost: NSObject, IosNative, PHPhotoLibraryChangeObserver {
 
     @available(iOS 26.0, *)
     private func continueInBackground() {
-        guard continued == nil, BGTaskScheduler.supportedResources.contains(.gpu) else { return }
-        let identifier = (Bundle.main.bundleIdentifier ?? "app.absentmotion.ios") + ".export." + UUID().uuidString
+        guard continued == nil, BGTaskScheduler.supportedResources.contains(.gpu), let bundle = Bundle.main.bundleIdentifier,
+              (Bundle.main.object(forInfoDictionaryKey: "BGTaskSchedulerPermittedIdentifiers") as? [String])?.contains(bundle + ".export.*") == true else { return }
+        let identifier = bundle + ".export." + UUID().uuidString
         let registered = BGTaskScheduler.shared.register(forTaskWithIdentifier: identifier, using: .main) { task in
             guard let task = task as? BGContinuedProcessingTask else { return task.setTaskCompleted(success: false) }
+            guard ExportRun.shared.running else { return task.setTaskCompleted(success: IosHost.shared.exportSucceeded()) }
             task.progress.totalUnitCount = 1000
             task.expirationHandler = { [weak task] in
                 DispatchQueue.main.async { if let task, self.continued === task { self.finishContinued(success: false) } }

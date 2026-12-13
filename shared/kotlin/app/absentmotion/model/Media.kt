@@ -134,6 +134,7 @@ private fun XmlNode.withFillKind(uri: String, video: Boolean, endMs: Long?): Xml
     val self = when {
         video && this["fillImage"] == uri -> with("fillImage", null).with("fillVideo", uri).with("inTime", null).with("outTime", endMs?.let { "$it" })
         !video && this["fillVideo"] == uri -> with("fillVideo", null).with("fillImage", uri).with("inTime", null).with("outTime", null)
+        video && endMs != null && this["fillVideo"] == uri && (this["inTime"]?.toLongOrNull() ?: 0L) >= endMs -> with("inTime", null).with("loopIn", null).with("outTime", "$endMs")
         else -> this
     }
     return self.copy(children = self.children.map { it.withFillKind(uri, video, endMs) })

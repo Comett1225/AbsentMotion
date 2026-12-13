@@ -408,19 +408,22 @@ data class Layer(val node: XmlNode, val t: Float = 0f, val snap: ClosedFloatingP
     fun withValue(ref: PropRef, value: String): Layer =
         withElement(ref, (element(ref) ?: XmlNode(ref.name)).withValueAt(t, value, snap))
 
-    fun keyframes(ref: PropRef): List<Keyframe> = element(ref)?.keyframes ?: emptyList()
+    fun keyframes(ref: PropRef): List<Keyframe> =
+        if (ref == PathRef) shapeKeys.map { Keyframe(it.t, "", it.e) } else element(ref)?.keyframes ?: emptyList()
 
-    fun onKeyframe(ref: PropRef): Boolean = (element(ref)?.keyframeAt(snap) ?: -1) >= 0
+    fun onKeyframe(ref: PropRef): Boolean =
+        if (ref == PathRef) shapeKeyIndex() >= 0 else (element(ref)?.keyframeAt(snap) ?: -1) >= 0
 
     fun withKeyframeToggled(ref: PropRef, fallback: String): Layer {
+        if (ref == PathRef) return withShapeKeyToggled()
         val element = element(ref) ?: XmlNode(ref.name, mapOf("value" to fallback))
         return withElement(ref, element.withKeyframeToggled(t, snap))
     }
 
     fun easing(ref: PropRef): Easing? {
-        val element = element(ref) ?: return null
-        val index = element.stretchAt(snap)
-        return if (index < 0) null else Easing.parse(element.keyframes[index].e)
+        val keys = keyframes(ref)
+        val index = keys.stretchAt(snap)
+        return if (index < 0) null else Easing.parse(keys[index].e)
     }
 
     fun nearestStretchMiddle(ref: PropRef): Float? {
@@ -431,25 +434,35 @@ data class Layer(val node: XmlNode, val t: Float = 0f, val snap: ClosedFloatingP
     }
 
     fun stretchProgress(ref: PropRef): Float? {
-        val element = element(ref) ?: return null
-        val index = element.stretchAt(snap)
+        val keys = keyframes(ref)
+        val index = keys.stretchAt(snap)
         if (index < 0) return null
-        val keys = element.keyframes
         val span = keys[index].t - keys[index - 1].t
         return if (span > 0f) (t - keys[index - 1].t) / span else null
     }
 
     fun withEasing(ref: PropRef, easing: Easing): Layer {
+        val text = easing.takeUnless { it.isLinear }?.toString()
+        if (ref == PathRef) {
+            val keys = shapeKeys
+            val index = keys.map { Keyframe(it.t, "", it.e) }.stretchAt(snap)
+            if (index < 0) return this
+            return withShapeKeys(keys.toMutableList().also { it[index] = it[index].copy(e = text) })
+        }
         val element = element(ref) ?: return this
         val index = element.stretchAt(snap)
         if (index < 0) return this
-        val text = easing.takeUnless { it.isLinear }?.toString()
         return withElement(ref, element.withKeyframes(element.keyframes.toMutableList().also { it[index] = it[index].copy(e = text) }))
     }
 
     fun withEasingEverywhere(ref: PropRef, easing: Easing): Layer {
-        val element = element(ref) ?: return this
         val text = easing.takeUnless { it.isLinear }?.toString()
+        if (ref == PathRef) {
+            val keys = shapeKeys
+            if (keys.isEmpty()) return this
+            return withShapeKeys(keys.mapIndexed { i, k -> if (i == 0) k else k.copy(e = text) })
+        }
+        val element = element(ref) ?: return this
         return withElement(ref, element.withKeyframes(element.keyframes.mapIndexed { i, k -> if (i == 0) k else k.copy(e = text) }))
     }
 
