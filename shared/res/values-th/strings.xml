@@ -178,6 +178,7 @@
     <string name="settings_open_xml">แสดงการ์ดนำเข้าในรายการโปรเจกต์</string>
     <string name="settings_vibration">การสั่น</string>
     <string name="settings_timeline_snap">การดูดติดในไทม์ไลน์</string>
+    <string name="settings_legacy_rotation_dial">แป้นหมุนแบบเดิม</string>
     <string name="settings_scrub_snap">หัวอ่านจะติดกับบุ๊กมาร์ก</string>
     <string name="settings_discord_status">แสดงในสถานะ Discord</string>
     <string name="settings_drag_past_edge">ลากเลยขอบหน้าจอ</string>

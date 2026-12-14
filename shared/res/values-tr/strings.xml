@@ -178,6 +178,7 @@
     <string name="settings_open_xml">Proje listesinde içe aktarma kartını göster</string>
     <string name="settings_vibration">Titreşim</string>
     <string name="settings_timeline_snap">Zaman çizelgesinde yapışma</string>
+    <string name="settings_legacy_rotation_dial">Eski döndürme kadranı</string>
     <string name="settings_scrub_snap">Oynatma başlığı yer imlerine yapışır</string>
     <string name="settings_discord_status">Discord durumunda göster</string>
     <string name="settings_drag_past_edge">Ekran kenarının ötesine sürükle</string>

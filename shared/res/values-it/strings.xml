@@ -178,6 +178,7 @@
     <string name="settings_open_xml">Mostra la scheda di importazione nell\'elenco progetti</string>
     <string name="settings_vibration">Vibrazione</string>
     <string name="settings_timeline_snap">Aggancio nella timeline</string>
+    <string name="settings_legacy_rotation_dial">Selettore di rotazione classico</string>
     <string name="settings_scrub_snap">L\'indicatore si aggancia ai segnalibri</string>
     <string name="settings_discord_status">Mostra nello stato di Discord</string>
     <string name="settings_drag_past_edge">Trascina oltre il bordo dello schermo</string>

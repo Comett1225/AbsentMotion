@@ -178,6 +178,7 @@
     <string name="settings_open_xml">프로젝트 목록에 가져오기 카드 표시</string>
     <string name="settings_vibration">진동</string>
     <string name="settings_timeline_snap">타임라인에서 스냅</string>
+    <string name="settings_legacy_rotation_dial">기존 회전 다이얼</string>
     <string name="settings_scrub_snap">재생 헤드가 북마크에 스냅</string>
     <string name="settings_discord_status">Discord 상태에 표시</string>
     <string name="settings_drag_past_edge">화면 가장자리 너머로 드래그</string>

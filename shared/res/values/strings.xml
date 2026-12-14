@@ -178,6 +178,7 @@
     <string name="settings_open_xml">Show the import card in the project list</string>
     <string name="settings_vibration">Vibration</string>
     <string name="settings_timeline_snap">Snapping in the timeline</string>
+    <string name="settings_legacy_rotation_dial">Legacy rotation dial</string>
     <string name="settings_scrub_snap">Playhead sticks to bookmarks</string>
     <string name="settings_discord_status">Show in Discord status</string>
     <string name="settings_drag_past_edge">Drag past the screen edge</string>

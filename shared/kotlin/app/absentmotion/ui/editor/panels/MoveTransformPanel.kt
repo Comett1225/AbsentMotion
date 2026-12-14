@@ -77,6 +77,8 @@ import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.hypot
+import kotlin.math.roundToInt
+import kotlin.math.sign
 import kotlin.math.sin
 import androidx.compose.ui.res.stringResource
 import app.absentmotion.R
@@ -492,6 +494,104 @@ private fun DrawScope.corner(xPx: Float, yPx: Float, dx: Float, dy: Float) {
 
 @Composable
 private fun RotationTab(state: EditorState, layer: Layer) {
+    if (state.settings.legacyRotationDial) {
+        LegacyRotationTab(state, layer)
+        return
+    }
+    val angle = layer.rotation
+    val turns = (angle / 360f).toInt()
+    val rem = angle - turns * 360f
+    val wrapped = if (abs(rem) < 0.05f) 0f else rem
+    val timing = remember { LongArray(2) }
+    val nowLayer by rememberUpdatedState(layer)
+    val tick = rememberHaptic(state)
+    val context = androidx.compose.ui.platform.LocalContext.current
+    Box(
+        Modifier.fillMaxSize().holdAndDoubleTap(timing) { state.editSelected { it.withRotation(0f) } }.pointerInput(state) {
+            awaitEachGesture {
+                val down = awaitFirstDown()
+                val centre = Offset(size.width / 2f, size.height / 2f)
+                var last = dialAngle(down.position - centre)
+                var fine: Boolean? = null
+                var rawAngle = nowLayer.rotation
+                var appliedAngle = rawAngle
+                var lastStop = snapDialStop(rawAngle)
+                drag(down.id) { change ->
+                    if (fine == null && (change.position - down.position).getDistance() > viewConfiguration.touchSlop) {
+                        fine = timing.heldBeforeMoving(change.uptimeMillis, viewConfiguration.longPressTimeoutMillis)
+                    }
+                    val now = dialAngle(change.position - centre)
+                    var delta = now - last
+                    if (delta > 180f) delta -= 360f else if (delta < -180f) delta += 360f
+                    last = now
+                    change.consume()
+                    if (fine == true) delta *= FINE_FACTOR
+                    if (delta != 0f) {
+                        rawAngle += delta
+                        val targetAngle = if (fine == true) rawAngle else snapDialAngle(rawAngle)
+                        val stop = if (fine == true) null else snapDialStop(rawAngle)
+                        if (stop != null && stop != lastStop) tick(HapticFeedbackType.SegmentTick)
+                        lastStop = stop
+                        val step = targetAngle - appliedAngle
+                        if (step != 0f) {
+                            appliedAngle = targetAngle
+                            state.editSelected(key = "rotate") { l -> l.withRotation(l.rotation + step) }
+                        }
+                    }
+                }
+                state.endGesture()
+                if (fine != null) rulerTip(context)
+            }
+        },
+    ) {
+        Canvas(Modifier.fillMaxSize()) {
+            val centre = Offset(size.width / 2f, size.height / 2f)
+            val radius = 227.px.toPx()
+            val strokeWidth = 16.px.toPx()
+            drawCircle(Am.Well, radius, centre, style = Stroke(strokeWidth))
+            val sweep = if (abs(angle) >= 360f) 360f else -(angle % 360f)
+            if (sweep != 0f) {
+                drawArc(
+                    PanelGreen, startAngle = 0f, sweepAngle = sweep, useCenter = false,
+                    topLeft = centre - Offset(radius, radius), size = Size(radius * 2, radius * 2),
+                    style = Stroke(strokeWidth, cap = StrokeCap.Round),
+                )
+            }
+            val radians = Math.toRadians(angle.toDouble())
+            val knob = centre + Offset((radius * cos(radians)).toFloat(), (-radius * sin(radians)).toFloat())
+            drawCircle(Color.Black.copy(alpha = 0.25f), 49.px.toPx(), knob + Offset(0f, 2.px.toPx()))
+            drawCircle(Am.OnDark, 49.px.toPx(), knob)
+        }
+        Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
+            Box(Modifier.height(48.px), contentAlignment = Alignment.BottomCenter) {
+                if (turns != 0) {
+                    Text(
+                        "${turns}\u00D7",
+                        Modifier.padding(bottom = 10.px),
+                        color = Am.OnDarkDim,
+                        fontSize = 15.sp,
+                        maxLines = 1,
+                        softWrap = false,
+                    )
+                }
+            }
+            Box(
+                Modifier.height(140.px).widthIn(min = 267.px).clip(PanelShape).background(Am.Field).typeOnDoubleTap {
+                    state.keypad = KeypadRequest(listOf(KeypadField(ROTATION_LABEL, angle, "\u00B0")), 0) { v ->
+                        state.editSelected { it.withRotation(v[0]) }
+                    }
+                }.padding(horizontal = 24.px),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(formatFixed(wrapped, 1).removeSuffix(".0") + "\u00B0", color = Am.Accent, fontSize = 32.5.sp, maxLines = 1, softWrap = false)
+            }
+            Spacer(Modifier.height(48.px))
+        }
+    }
+}
+
+@Composable
+private fun LegacyRotationTab(state: EditorState, layer: Layer) {
     val angle = layer.rotation
     val timing = remember { LongArray(2) }
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -541,6 +641,29 @@ private fun RotationTab(state: EditorState, layer: Layer) {
             Text(formatFixed(angle, 1).removeSuffix(".0") + "º", color = Am.Accent, fontSize = 32.5.sp, maxLines = 1, softWrap = false)
         }
     }
+}
+
+private const val DIAL_SNAP_STEP = 45f
+private const val DIAL_SNAP_HOLD = 3.2f
+private const val DIAL_SNAP_BLEND = 7.2f
+
+private fun dialNearestMajor(angle: Float): Float = (angle / DIAL_SNAP_STEP).roundToInt() * DIAL_SNAP_STEP
+
+private fun snapDialStop(angle: Float): Float? {
+    val nearest = dialNearestMajor(angle)
+    return if (abs(angle - nearest) <= DIAL_SNAP_HOLD) nearest else null
+}
+
+private fun snapDialAngle(angle: Float): Float {
+    val nearest = dialNearestMajor(angle)
+    val diff = angle - nearest
+    val dist = abs(diff)
+    if (dist <= DIAL_SNAP_HOLD) return nearest
+    if (dist < DIAL_SNAP_BLEND) {
+        val t = (dist - DIAL_SNAP_HOLD) / (DIAL_SNAP_BLEND - DIAL_SNAP_HOLD)
+        return nearest + sign(diff) * (t * DIAL_SNAP_BLEND)
+    }
+    return angle
 }
 
 private const val ROTATION_LABEL = ""

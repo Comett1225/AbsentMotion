@@ -329,6 +329,8 @@ internal fun EditorBehaviorRows(settings: AppSettings) {
     DurationRow(settings)
     Divider(16.dp)
     SwitchRow(stringResource(R.string.settings_timeline_snap), settings.timelineSnap, enabled = true) { settings.timelineSnap = it }
+    Divider(16.dp)
+    SwitchRow(stringResource(R.string.settings_legacy_rotation_dial), settings.legacyRotationDial, enabled = true) { settings.legacyRotationDial = it }
     if (!DESK) {
         Divider(16.dp)
         SwitchRow(stringResource(R.string.settings_vibration), settings.vibration, enabled = true) { settings.vibration = it }
