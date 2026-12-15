@@ -178,6 +178,7 @@
     <string name="settings_open_xml">Mostrar la tarjeta de importación en la lista de proyectos</string>
     <string name="settings_vibration">Vibración</string>
     <string name="settings_timeline_snap">Ajuste magnético en la línea de tiempo</string>
+    <string name="settings_legacy_rotation_dial">Selector de rotación clásico</string>
     <string name="settings_scrub_snap">El cabezal se ajusta a los marcadores</string>
     <string name="settings_discord_status">Mostrar en el estado de Discord</string>
     <string name="settings_drag_past_edge">Arrastrar más allá del borde de la pantalla</string>

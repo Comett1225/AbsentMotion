@@ -178,6 +178,7 @@
     <string name="settings_open_xml">پروجیکٹ فہرست میں امپورٹ کارڈ دکھائیں</string>
     <string name="settings_vibration">وائبریشن</string>
     <string name="settings_timeline_snap">ٹائم لائن میں اسنیپنگ</string>
+    <string name="settings_legacy_rotation_dial">پرانا روٹیشن ڈائل</string>
     <string name="settings_scrub_snap">پلے ہیڈ بک مارکس سے چپک جائے</string>
     <string name="settings_discord_status">‏Discord اسٹیٹس میں دکھائیں</string>
     <string name="settings_drag_past_edge">اسکرین کے کنارے سے آگے گھسیٹنا</string>

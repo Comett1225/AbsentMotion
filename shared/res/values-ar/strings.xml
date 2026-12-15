@@ -178,6 +178,7 @@
     <string name="settings_open_xml">إظهار بطاقة الاستيراد في قائمة المشاريع</string>
     <string name="settings_vibration">الاهتزاز</string>
     <string name="settings_timeline_snap">المحاذاة في الخط الزمني</string>
+    <string name="settings_legacy_rotation_dial">قرص التدوير القديم</string>
     <string name="settings_scrub_snap">يلتصق رأس التشغيل بالإشارات المرجعية</string>
     <string name="settings_discord_status">إظهار في حالة Discord</string>
     <string name="settings_drag_past_edge">السحب إلى ما بعد حافة الشاشة</string>

@@ -178,6 +178,7 @@
     <string name="settings_open_xml">在项目列表中显示导入卡片</string>
     <string name="settings_vibration">振动</string>
     <string name="settings_timeline_snap">时间轴吸附</string>
+    <string name="settings_legacy_rotation_dial">旧版旋转拨盘</string>
     <string name="settings_scrub_snap">播放头吸附到书签</string>
     <string name="settings_discord_status">在 Discord 状态中显示</string>
     <string name="settings_drag_past_edge">拖动越过屏幕边缘</string>

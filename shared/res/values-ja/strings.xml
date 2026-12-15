@@ -178,6 +178,7 @@
     <string name="settings_open_xml">プロジェクト一覧に読み込みカードを表示</string>
     <string name="settings_vibration">振動</string>
     <string name="settings_timeline_snap">タイムラインでスナップ</string>
+    <string name="settings_legacy_rotation_dial">従来の回転ダイヤル</string>
     <string name="settings_scrub_snap">再生ヘッドがブックマークに吸着</string>
     <string name="settings_discord_status">Discordのステータスに表示</string>
     <string name="settings_drag_past_edge">画面の端を越えてドラッグ</string>

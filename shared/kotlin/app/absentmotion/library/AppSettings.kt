@@ -41,6 +41,7 @@ class AppSettings(private val context: Context) {
     private var rotate3dState by mutableStateOf(prefs.getBoolean("rotate3d", false))
     private var rotateFreeState by mutableStateOf(prefs.getBoolean("rotateFree", false))
     private var moveXyzRotationState by mutableStateOf(prefs.getBoolean("moveXyzRotation", false))
+    private var legacyRotationDialState by mutableStateOf(prefs.getBoolean("legacyRotationDial", false))
     private var openGlState by mutableStateOf(prefs.getBoolean("graphicsOpenGl", false))
     private var ffampState by mutableStateOf(app.absentmotion.media.ffampChosen(prefs))
 
@@ -177,6 +178,10 @@ class AppSettings(private val context: Context) {
     var moveXyzRotation: Boolean
         get() = moveXyzRotationState
         set(value) { moveXyzRotationState = value; prefs.edit().putBoolean("moveXyzRotation", value).apply() }
+
+    var legacyRotationDial: Boolean
+        get() = legacyRotationDialState
+        set(value) { legacyRotationDialState = value; prefs.edit().putBoolean("legacyRotationDial", value).apply() }
 
     var openGl: Boolean
         get() = openGlState
