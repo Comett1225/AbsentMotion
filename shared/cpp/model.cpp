@@ -100,11 +100,248 @@ ClipVertex LerpVertex(const ClipVertex& a, const ClipVertex& b, float t) {
     return out;
 }
 
+constexpr float kOnPlane = 1e-5f, kSmall = 0.05f;
+constexpr size_t kLeaf = 64, kCandidates = 8, kSample = 32, kPosedFaces = 16384;
+
+using Plane = std::array<float, 4>;
+
+struct Node {
+    Plane plane;
+    int first, count, front, back;
+};
+
+struct Tree {
+    Model mesh;
+    std::vector<Node> nodes;
+    std::vector<int> faces;
+};
+
+std::shared_ptr<const Tree> Build(const Model& source, const float* positions, const float* normals) {
+    auto tree = std::make_shared<Tree>();
+    Model& m = tree->mesh;
+    const size_t count = source.positions.size() / 3, faces = source.triangles.size() / 3;
+    m.positions.assign(positions, positions + count * 3);
+    m.normals.assign(normals, normals + count * 3);
+    m.uvs = source.uvs;
+    m.colors = source.colors;
+    m.twoSided = source.twoSided;
+    auto at = [&](int v) { return SkV3{m.positions[v * 3], m.positions[v * 3 + 1], m.positions[v * 3 + 2]}; };
+    std::vector<Plane> planes;
+    std::vector<int> all;
+    for (size_t t = 0; t < faces; t++) {
+        const int* c = &source.triangles[t * 3];
+        double corner[3][3], n[3];
+        for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) corner[i][j] = m.positions[c[i] * 3 + j];
+        const double u[3] = {corner[1][0] - corner[0][0], corner[1][1] - corner[0][1], corner[1][2] - corner[0][2]};
+        const double w[3] = {corner[2][0] - corner[0][0], corner[2][1] - corner[0][1], corner[2][2] - corner[0][2]};
+        n[0] = u[1] * w[2] - u[2] * w[1];
+        n[1] = u[2] * w[0] - u[0] * w[2];
+        n[2] = u[0] * w[1] - u[1] * w[0];
+        const double length = std::sqrt(n[0] * n[0] + n[1] * n[1] + n[2] * n[2]);
+        if (!(length > 1e-6 * std::sqrt((u[0] * u[0] + u[1] * u[1] + u[2] * u[2]) * (w[0] * w[0] + w[1] * w[1] + w[2] * w[2]))) || !std::isfinite(length)) continue;
+        all.push_back((int)planes.size());
+        planes.push_back({(float)(n[0] / length), (float)(n[1] / length), (float)(n[2] / length),
+                          (float)(-(n[0] * corner[0][0] + n[1] * corner[0][1] + n[2] * corner[0][2]) / length)});
+        m.triangles.insert(m.triangles.end(), c, c + 3);
+        m.slots.push_back(source.slots[t]);
+        if (!source.parts.empty()) m.parts.push_back(source.parts[t]);
+    }
+    const size_t limit = all.size() * 3 + 4096;
+    size_t budget = all.size() * 512 + 65536;
+    auto large = [&](int t) {
+        for (int e = 0; e < 3; e++) {
+            const SkV3 edge = at(m.triangles[t * 3 + e]) - at(m.triangles[t * 3 + (e + 1) % 3]);
+            if (edge.lengthSquared() > kSmall * kSmall) return true;
+        }
+        return false;
+    };
+    auto side = [&](int t, const Plane& p, float d[3]) {
+        budget -= budget > 0;
+        int front = 0, back = 0;
+        for (int i = 0; i < 3; i++) {
+            const int v = m.triangles[t * 3 + i];
+            d[i] = p[0] * m.positions[v * 3] + p[1] * m.positions[v * 3 + 1] + p[2] * m.positions[v * 3 + 2] + p[3];
+            if (d[i] > kOnPlane) front++;
+            else if (d[i] < -kOnPlane) back++;
+            else d[i] = 0;
+        }
+        return front && back ? 2 : front ? 1 : back ? -1 : 0;
+    };
+    auto cut = [&](int a, int b, float da, float db) {
+        if (a > b) {
+            std::swap(a, b);
+            std::swap(da, db);
+        }
+        const float f = da / (da - db);
+        for (int i = 0; i < 3; i++) m.positions.push_back(m.positions[a * 3 + i] + (m.positions[b * 3 + i] - m.positions[a * 3 + i]) * f);
+        for (int i = 0; i < 3; i++) m.normals.push_back(m.normals[a * 3 + i] + (m.normals[b * 3 + i] - m.normals[a * 3 + i]) * f);
+        for (int i = 0; i < 2; i++) m.uvs.push_back(m.uvs[a * 2 + i] + (m.uvs[b * 2 + i] - m.uvs[a * 2 + i]) * f);
+        m.colors.push_back(LerpColor(m.colors[a], m.colors[b], f));
+        return (int)m.colors.size() - 1;
+    };
+    auto split = [&](int t, const float d[3], std::vector<int>& front, std::vector<int>& back) {
+        const int c[3] = {m.triangles[t * 3], m.triangles[t * 3 + 1], m.triangles[t * 3 + 2]};
+        int sides[2][4], n[2] = {0, 0};
+        for (int e = 0; e < 3; e++) {
+            const int f = (e + 1) % 3;
+            if (d[e] >= 0) sides[0][n[0]++] = c[e];
+            if (d[e] <= 0) sides[1][n[1]++] = c[e];
+            if ((d[e] > 0 && d[f] < 0) || (d[e] < 0 && d[f] > 0)) {
+                const int v = cut(c[e], c[f], d[e], d[f]);
+                sides[0][n[0]++] = v;
+                sides[1][n[1]++] = v;
+            }
+        }
+        for (int s = 0; s < 2; s++) {
+            for (int j = 1; j + 1 < n[s]; j++) {
+                (s ? back : front).push_back((int)planes.size());
+                planes.push_back(planes[t]);
+                m.triangles.insert(m.triangles.end(), {sides[s][0], sides[s][j], sides[s][j + 1]});
+                m.slots.push_back(m.slots[t]);
+                if (!m.parts.empty()) m.parts.push_back(m.parts[t]);
+            }
+        }
+    };
+    std::vector<float> keys;
+    auto choose = [&](const std::vector<int>& tris, bool axes) {
+        const size_t k = tris.size();
+        if (axes && k > kLeaf) {
+            SkV3 lo{INFINITY, INFINITY, INFINITY}, hi{-INFINITY, -INFINITY, -INFINITY};
+            for (int t : tris) {
+                const SkV3 c = at(m.triangles[t * 3]) + at(m.triangles[t * 3 + 1]) + at(m.triangles[t * 3 + 2]);
+                lo = {std::min(lo.x, c.x), std::min(lo.y, c.y), std::min(lo.z, c.z)};
+                hi = {std::max(hi.x, c.x), std::max(hi.y, c.y), std::max(hi.z, c.z)};
+            }
+            const SkV3 extent = hi - lo;
+            const int axis = extent.x >= extent.y && extent.x >= extent.z ? 0 : extent.y >= extent.z ? 1 : 2;
+            keys.clear();
+            for (int t : tris) keys.push_back(at(m.triangles[t * 3]).ptr()[axis] + at(m.triangles[t * 3 + 1]).ptr()[axis] + at(m.triangles[t * 3 + 2]).ptr()[axis]);
+            std::nth_element(keys.begin(), keys.begin() + k / 2, keys.end());
+            Plane p{0, 0, 0, -keys[k / 2] / 3};
+            p[axis] = 1;
+            return std::pair{p, -1};
+        }
+        const size_t made = std::min(kCandidates, k);
+        size_t best = 0;
+        long bestScore = -1;
+        for (size_t c = 0; c < made && made > 1; c++) {
+            const Plane& p = planes[tris[k * c / made]];
+            long front = 0, back = 0, splits = 0;
+            float d[3];
+            for (size_t i = 0; i < k; i += std::max<size_t>(1, k / kSample)) {
+                const int s = side(tris[i], p, d);
+                front += s == 1;
+                back += s == -1;
+                splits += s == 2 && large(tris[i]);
+            }
+            const long score = splits * 8 + std::labs(front - back);
+            if (bestScore < 0 || score < bestScore) {
+                bestScore = score;
+                best = c;
+            }
+        }
+        return std::pair{planes[tris[k * best / made]], tris[k * best / made]};
+    };
+    struct Work {
+        int parent;
+        bool front, axes;
+        std::vector<int> tris;
+    };
+    std::vector<Work> work;
+    if (!all.empty()) work.push_back({-1, false, true, std::move(all)});
+    while (!work.empty()) {
+        Work w = std::move(work.back());
+        work.pop_back();
+        const int index = (int)tree->nodes.size();
+        if (w.parent >= 0) (w.front ? tree->nodes[w.parent].front : tree->nodes[w.parent].back) = index;
+        const auto [plane, splitter] = choose(w.tris, w.axes);
+        Node node{plane, (int)tree->faces.size(), 0, -1, -1};
+        std::vector<int> front, back;
+        float d[3];
+        for (int t : w.tris) {
+            const int s = t == splitter ? 0 : side(t, plane, d);
+            if (s == 0) tree->faces.push_back(t);
+            else if (s == 1) front.push_back(t);
+            else if (s == -1) back.push_back(t);
+            else if (m.triangles.size() / 3 < limit && large(t)) split(t, d, front, back);
+            else (d[0] + d[1] + d[2] > 0 ? front : back).push_back(t);
+        }
+        node.count = (int)tree->faces.size() - node.first;
+        tree->nodes.push_back(node);
+        const size_t k = w.tris.size();
+        if (!back.empty()) work.push_back({index, false, w.axes && back.size() < k, std::move(back)});
+        if (!front.empty()) work.push_back({index, true, w.axes && front.size() < k, std::move(front)});
+        if (!budget) return nullptr;
+    }
+    return tree;
+}
+
+struct Cached {
+    std::weak_ptr<const Model> model;
+    std::vector<float> posed, seen;
+    std::shared_ptr<const Tree> tree;
+};
+
+std::map<std::pair<const Model*, int64_t>, Cached>& Trees() {
+    thread_local std::map<std::pair<const Model*, int64_t>, Cached> trees;
+    return trees;
+}
+
+bool Eye(const SkM44& full, double eye[4]) {
+    double r[3][4];
+    for (int c = 0; c < 4; c++) {
+        r[0][c] = full.rc(0, c);
+        r[1][c] = full.rc(1, c);
+        r[2][c] = full.rc(3, c);
+    }
+    auto minor = [&](int a, int b, int c) {
+        return r[0][a] * (r[1][b] * r[2][c] - r[1][c] * r[2][b]) - r[0][b] * (r[1][a] * r[2][c] - r[1][c] * r[2][a]) +
+               r[0][c] * (r[1][a] * r[2][b] - r[1][b] * r[2][a]);
+    };
+    eye[0] = minor(1, 2, 3);
+    eye[1] = -minor(0, 2, 3);
+    eye[2] = minor(0, 1, 3);
+    eye[3] = -minor(0, 1, 2);
+    const double reach = std::fabs(eye[0]) + std::fabs(eye[1]) + std::fabs(eye[2]);
+    if (std::fabs(eye[3]) > reach * 1e-9) {
+        for (int i = 0; i < 3; i++) eye[i] /= eye[3];
+        eye[3] = 1;
+    } else {
+        const double toward = full.rc(2, 0) * eye[0] + full.rc(2, 1) * eye[1] + full.rc(2, 2) * eye[2];
+        if (!(toward != 0)) return false;
+        for (int i = 0; i < 3; i++) eye[i] *= toward > 0 ? -1 : 1;
+        eye[3] = 0;
+    }
+    return std::isfinite(eye[0]) && std::isfinite(eye[1]) && std::isfinite(eye[2]);
+}
+
+void Arrange(const Tree& tree, const double eye[4], std::vector<int>* order) {
+    order->reserve(tree.faces.size());
+    std::vector<int> stack;
+    if (!tree.nodes.empty()) stack.push_back(0);
+    while (!stack.empty()) {
+        const int at = stack.back();
+        stack.pop_back();
+        if (at < 0) {
+            const Node& n = tree.nodes[~at];
+            order->insert(order->end(), tree.faces.begin() + n.first, tree.faces.begin() + n.first + n.count);
+            continue;
+        }
+        const Node& n = tree.nodes[at];
+        const bool front = n.plane[0] * eye[0] + n.plane[1] * eye[1] + n.plane[2] * eye[2] + n.plane[3] * eye[3] > 0;
+        const int nearer = front ? n.front : n.back, farther = front ? n.back : n.front;
+        if (nearer >= 0) stack.push_back(nearer);
+        if (n.count) stack.push_back(~at);
+        if (farther >= 0) stack.push_back(farther);
+    }
+}
+
 }
 
 void SetModel(const std::string& uri, std::shared_ptr<const Model> model) {
     if (model) Models()[uri] = std::move(model);
     else Models().erase(uri);
+    std::erase_if(Trees(), [](const auto& entry) { return entry.second.model.expired(); });
 }
 
 bool SetModelParts(Model* model, std::vector<int> parts, std::vector<int> ints, std::vector<float> floats) {
@@ -435,6 +672,23 @@ Shape Posed(const Model& m, const Layer& l, float t, double timeMs) {
     return shape;
 }
 
+std::shared_ptr<const Tree> TreeOf(const std::shared_ptr<const Model>& model, const Layer& l, const Shape& shape) {
+    Cached& slot = Trees()[{model.get(), shape.posed.empty() ? -1 : l.id}];
+    if (slot.model.lock() != model) {
+        slot = Cached();
+        slot.model = model;
+        if (shape.posed.empty()) slot.tree = Build(*model, model->positions.data(), model->normals.data());
+    }
+    if (shape.posed.empty() || slot.posed == shape.posed) return slot.tree;
+    if (model->triangles.size() / 3 > kPosedFaces && slot.seen != shape.posed) {
+        slot.seen = shape.posed;
+        return nullptr;
+    }
+    slot.posed = shape.posed;
+    slot.tree = Build(*model, shape.positions(*model), shape.normals(*model));
+    return slot.tree;
+}
+
 uint32_t Tinted(uint32_t c, uint32_t tint) {
     auto mix = [&](int shift) { return ((((c >> shift) & 0xff) * ((tint >> shift) & 0xff) + 127) / 255) << shift; };
     return mix(24) | mix(16) | mix(8) | mix(0);
@@ -516,7 +770,7 @@ void DrawModel(SkCanvas* canvas, const Layer& l, double timeMs, float alpha, con
     auto found = Models().find(l.mediaUri);
     Placement p;
     if (found == Models().end() || !l.projected || !SeenPlacement(l, timeMs, &p)) return;
-    const Model& m = *found->second;
+    const Model& source = *found->second;
     const float t = l.localTime(timeMs);
     const float size = l.value("size", 0, t, 200);
     const SkM44 spin = Spin(l, timeMs);
@@ -536,9 +790,11 @@ void DrawModel(SkCanvas* canvas, const Layer& l, double timeMs, float alpha, con
     const SkV3 light = SkV3{std::cos(angle), -std::sin(angle), -1.2f}.normalize();
     const float ambient = l.value("ambient", 0, t, 0.35f), intensity = l.value("intensity", 0, t, 1);
 
-    const Shape shape = Posed(m, l, t, timeMs);
-    const float* vertexAt = shape.positions(m);
-    const float* normalAt = shape.normals(m);
+    const Shape shape = Posed(source, l, t, timeMs);
+    const std::shared_ptr<const Tree> tree = TreeOf(found->second, l, shape);
+    const Model& m = tree ? tree->mesh : source;
+    const float* vertexAt = tree ? m.positions.data() : shape.positions(source);
+    const float* normalAt = tree ? m.normals.data() : shape.normals(source);
     std::vector<uint32_t> tints;
     if (!l.tints.empty() && !m.parts.empty()) {
         int most = -1;
@@ -564,7 +820,14 @@ void DrawModel(SkCanvas* canvas, const Layer& l, double timeMs, float alpha, con
     std::vector<Face> faces;
     std::vector<ClipTri> clipped;
     faces.reserve(m.triangles.size() / 3);
-    for (int k = 0; k + 2 < (int)m.triangles.size(); k += 3) {
+    double eye[4];
+    std::vector<int> order;
+    const bool ordered = tree && Eye(full, eye);
+    if (ordered) Arrange(*tree, eye, &order);
+    else if (tree) order = tree->faces;
+    const int total = tree ? (int)order.size() : (int)m.triangles.size() / 3;
+    for (int i = 0; i < total; i++) {
+        const int k = (tree ? order[(size_t)i] : i) * 3;
         const int a = m.triangles[k], b = m.triangles[k + 1], c = m.triangles[k + 2];
         const bool ia = clip[a].w >= kNear, ib = clip[b].w >= kNear, ic = clip[c].w >= kNear;
         if (!ia && !ib && !ic) continue;
@@ -608,7 +871,7 @@ void DrawModel(SkCanvas* canvas, const Layer& l, double timeMs, float alpha, con
             faces.push_back({depth, triIndex, back, cid});
         }
     }
-    std::sort(faces.begin(), faces.end(), [](const Face& x, const Face& y) { return x.depth > y.depth; });
+    if (!ordered) std::sort(faces.begin(), faces.end(), [](const Face& x, const Face& y) { return x.depth > y.depth; });
 
     std::map<int, sk_sp<SkImage>> images;
     auto imageOf = [&](const Face& f) {

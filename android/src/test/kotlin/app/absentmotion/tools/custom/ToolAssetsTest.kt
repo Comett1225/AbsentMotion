@@ -55,14 +55,14 @@ class ToolAssetsTest {
         assertTrue(store.list().isEmpty())
     }
 
-    @Test fun signedToolsMayBeBigButUnsignedOnesStaySmall() {
+    @Test fun unsignedToolsAddedFromAFileMayBeAsBigAsSignedOnes() {
         val files = toolFiles() + ("big.wav" to wav(6 shl 20))
         val store = ToolStore(tmp.newFolder("tools"), 999, signer.keys)
         assertEquals(6L shl 20, store.review(packFile(signer.sign(files)), "file").assets.getValue("big.wav").size)
         refused(R.string.ctool_too_big) { readPackage(zipOf(signer.sign(files)), 999, emptyList(), keys = signer.keys) }
-        refused(R.string.ctool_too_big) { readPackage(packFile(files), tmp.newFolder(), 999, emptyList(), keys = signer.keys) }
+        refused(R.string.ctool_not_signed) { readPackage(packFile(files), tmp.newFolder(), 999, emptyList(), keys = signer.keys) }
         refused(R.string.ctool_not_signed) { readPackage(packFile(small()), tmp.newFolder(), 999, emptyList(), keys = signer.keys) }
-        refused(R.string.ctool_too_big) { readPackage(packFile(files), tmp.newFolder(), 999, emptyList(), keys = signer.keys, verify = false) }
+        assertEquals(6L shl 20, readPackage(packFile(files), tmp.newFolder(), 999, emptyList(), keys = signer.keys, verify = false).assets.getValue("big.wav").size)
         val small = small()
         assertEquals(setOf("small.wav"), readPackage(packFile(small), tmp.newFolder(), 999, emptyList(), keys = signer.keys, verify = false).assets.keys)
         assertEquals(setOf("small.wav"), readPackage(zipOf(small), 999, emptyList(), keys = signer.keys, verify = false).assets.keys)

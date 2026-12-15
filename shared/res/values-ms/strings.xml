@@ -179,6 +179,14 @@
     <string name="settings_vibration">Getaran</string>
     <string name="settings_timeline_snap">Lekapan pada garis masa</string>
     <string name="settings_legacy_rotation_dial">Dail putaran lama</string>
+    <string name="settings_unsigned_tools">Benarkan alat tanpa tandatangan</string>
+    <string name="settings_unsigned_tools_title">Benarkan alat tanpa tandatangan?</string>
+    <string name="settings_unsigned_tools_text">Selepas itu, anda boleh menambah alat daripada fail di Alat, contohnya untuk menguji alat yang anda buat. AbsentMotion belum menyemak alat ini, jadi tambah hanya yang anda percayai. Alat tetap hanya boleh melakukan apa yang dibenarkan oleh kebenarannya.</string>
+    <string name="settings_unsigned_tools_allow">Benarkan</string>
+    <string name="editor_missing_media_list">Fail ini telah dialihkan atau dipadam. Ganti satu fail untuk membetulkan setiap lapisan yang menggunakan fail dengan nama itu.</string>
+    <plurals name="editor_missing_layers">
+        <item quantity="other">Digunakan oleh %1$s lapisan</item>
+    </plurals>
     <string name="settings_scrub_snap">Kepala main melekat pada penanda buku</string>
     <string name="settings_discord_status">Tunjuk dalam status Discord</string>
     <string name="settings_drag_past_edge">Seret melepasi tepi skrin</string>
@@ -1025,7 +1033,7 @@
     <string name="unsupported_copy">Salin butiran</string>
     <string name="unsupported_copied">Butiran disalin</string>
     <string name="export_error_encoder_busy">Pengekod video telefon ini sibuk atau tidak dapat menghasilkan saiz ini. Cuba resolusi atau kadar bingkai yang lebih rendah.</string>
-    <string name="export_error_codec_busy">Penyahkod atau pengekod video telefon berhenti berfungsi. Tutup aplikasi lain yang memainkan atau merakam video, kemudian cuba lagi.</string>
+    <string name="export_error_codec_busy">Penyahkod atau pengekod video telefon berhenti semasa menyimpan. Cuba lagi, atau pilih resolusi atau kadar bingkai yang lebih rendah.</string>
     <string name="export_note_software">Pengekod video telefon sibuk, jadi eksport ini menggunakan pengekod perisian yang lebih perlahan.</string>
     <string name="export_note_checking">Menyemak fail…</string>
     <string name="export_note_retry">Pengekod video berhenti berfungsi. Mencuba semula dengan pengekod lain.</string>
@@ -1733,6 +1741,10 @@
     <string name="remap_clip_time">Masa klip</string>
     <string name="remap_reverse">Terbalikkan</string>
     <string name="remap_turn_off">Matikan</string>
+    <string name="remap_graph">Graf pemetaan semula masa</string>
+    <string name="remap_preset_normal">Biasa (0 → akhir)</string>
+    <string name="remap_preset_reverse">Terbalik (akhir → 0)</string>
+    <string name="remap_preset_scrub">Ulang-alik (depan, belakang, depan)</string>
     <string name="speed_curve_custom">Tersuai</string>
     <string name="speed_curve_edit_hint">Ketik lengkung yang dipilih sekali lagi untuk mengeditnya</string>
     <string name="speed_curve_graph">Lengkung kelajuan</string>
@@ -3012,7 +3024,14 @@
     <string name="record_overwrite">Tulis ganti semasa merakam</string>
     <string name="history_record_keyframes">Rakam bingkai kunci</string>
     <string name="dafont_find">Cari lagi fon di DaFont</string>
-    <string name="dafont_hint">Muat turun fon, kemudian import .zip di sini. Semak lesennya sebelum menggunakannya dalam video yang diterbitkan.</string>
+    <string name="dafont_hint">Setiap fon mempunyai lesennya sendiri. Semak lesen sebelum menggunakan fon dalam video yang diterbitkan.</string>
+    <string name="dafont_by">oleh %1$s</string>
+    <string name="dafont_add">Tambah</string>
+    <string name="dafont_added">Ditambah</string>
+    <string name="dafont_licence_unknown">Lesen tidak dinyatakan</string>
+    <string name="dafont_open_site">Buka di dafont.com</string>
+    <string name="dafont_no_results">Tiada fon ditemui</string>
+    <string name="dafont_failed">Tidak dapat memuatkan fon daripada DaFont. Semak sambungan internet anda atau buka laman web.</string>
     <string name="update_background_hint">Anda boleh keluar dari AbsentMotion. Muat turun akan diteruskan, dan pemberitahuan akan memaklumkan apabila ia sedia untuk dipasang.</string>
     <string name="update_foreground_hint">Biarkan AbsentMotion terbuka sehingga muat turun selesai.</string>
     <string name="update_hide">Sembunyi</string>

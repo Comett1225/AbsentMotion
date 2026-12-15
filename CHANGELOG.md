@@ -8,6 +8,33 @@ Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stan
 
 ## [Unreleased]
 
+## [5.6.4]
+
+### Added
+- DaFont search in the font browser: preview cards with author and licence, Add downloads and imports the zip, Added picks the font, a Top list when the search is empty, and Open on dafont.com as a fallback.
+- Speed > Remap: Time Remapping graph (source time over the clip; drag points in time and value; add or delete points; Normal, Reverse and Scrub presets).
+- Missing media dialog lists each missing file once by name with how many layers use it; Replace fixes every layer whose missing file has that name in one undo step, and Swap media file on a missing layer does the same.
+- Settings > Advanced (computers: Settings > Updates): Allow unsigned tools, which asks first; Tools then shows Add from file and unsigned tools run.
+- Rotation dial shows full turns, fills the ring past 360 degrees and snaps to 45 degrees with a haptic tick; Legacy rotation dial setting. Contributed by [Mandrusian](https://github.com/Mandrusian) (#139).
+
+### Changed
+- Effects render at the real zoom when the canvas is scaled up (preview past 100%, exports larger than the project): 172 of 251 effects, with pixel-size settings scaled so the look matches 100%; noise, grain, 1-pixel-step and history effects, layers in groups and layers on a 3D camera plane keep the stretched path.
+- Unsigned tools use the same package limits as signed ones (no 2 MB cap); unsigned tools with the switch off say they are not signed instead of changed.
+- Copy Background after Flip records the layer with tight bounds instead of a canvas-sized margin (heavy Alight arrow packs export about 1.4x faster on computers, same look).
+- Computers: the sound buffer grows when playback runs dry, from 39 ms up to 8192 samples, keeping the playback position.
+
+### Fixed
+- Computer exports with Flow smoothing no longer fail with "Required value was null" when a frame can't be read.
+- Computers: preview sound tries other sound devices when the default line won't open.
+- Fast volume keyframes (Bounce) inside one export block keep their shape.
+- Android export: after an encoder failure the retry also copies frames through buffers; the codec error no longer blames other apps (#142).
+- Text Spacing with keyframed letter spacing is no longer rounded to whole pixels in pixel layout.
+- Layers whose only effects are Crop without Feather are drawn directly, so they stay sharp when zoomed.
+- Shadow on masked Copy Background text follows the letters.
+- Tiles and Tile have no seam lines at Half and Quarter preview.
+- 3D models are depth-sorted so tilted models keep the right parts in front (#141).
+- iPad with a hardware keyboard: typing in search and text fields no longer triggers editor shortcuts.
+
 ## [5.6.3]
 
 ### Added

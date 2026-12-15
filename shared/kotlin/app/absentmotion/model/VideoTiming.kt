@@ -25,6 +25,24 @@ fun XmlNode.reversedInTime(): XmlNode {
     return copy(children = children.filter { it.name != "kf" } + flipped)
 }
 
+enum class RemapPreset(@StringRes val label: Int, val shape: List<Float>) {
+    Normal(R.string.remap_preset_normal, listOf(0f, 1f)),
+    Reverse(R.string.remap_preset_reverse, listOf(1f, 0f)),
+    Scrub(R.string.remap_preset_scrub, listOf(0f, 4 / 7f, 2 / 7f, 5 / 7f, 1f)),
+}
+
+fun RemapPreset.keys(end: Float): List<Keyframe> = shape.mapIndexed { i, v -> Keyframe(i / shape.lastIndex.toFloat(), formatNumber(v * end)) }
+
+fun List<Keyframe>.remapMoved(index: Int, t: Float, seconds: Float): List<Keyframe> {
+    if (index !in indices) return this
+    val x = if (index == 0 || index == lastIndex) this[index].t else {
+        val lo = this[index - 1].t + CURVE_GAP
+        val hi = this[index + 1].t - CURVE_GAP
+        if (lo <= hi) t.coerceIn(lo, hi) else this[index].t
+    }
+    return toMutableList().also { it[index] = it[index].copy(t = x, v = formatNumber(seconds)) }
+}
+
 private const val MIN_SPEED = 0.00001
 const val SLOWEST_SPEED = 0.05f
 const val FASTEST_SPEED = 100f

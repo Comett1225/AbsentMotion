@@ -179,6 +179,14 @@
     <string name="settings_vibration">진동</string>
     <string name="settings_timeline_snap">타임라인에서 스냅</string>
     <string name="settings_legacy_rotation_dial">기존 회전 다이얼</string>
+    <string name="settings_unsigned_tools">서명되지 않은 도구 허용</string>
+    <string name="settings_unsigned_tools_title">서명되지 않은 도구를 허용할까요?</string>
+    <string name="settings_unsigned_tools_text">허용하면 도구에서 파일로 도구를 추가할 수 있습니다. 예를 들어 직접 만든 도구를 테스트할 때 쓸 수 있습니다. AbsentMotion은 이 도구들을 확인하지 않았으므로 신뢰하는 도구만 추가하세요. 도구는 권한이 허용하는 일만 할 수 있습니다.</string>
+    <string name="settings_unsigned_tools_allow">허용</string>
+    <string name="editor_missing_media_list">이 파일들이 이동되었거나 삭제되었습니다. 파일 하나를 교체하면 같은 이름의 파일을 쓰는 모든 레이어가 고쳐집니다.</string>
+    <plurals name="editor_missing_layers">
+        <item quantity="other">레이어 %1$s개에서 사용 중</item>
+    </plurals>
     <string name="settings_scrub_snap">재생 헤드가 북마크에 스냅</string>
     <string name="settings_discord_status">Discord 상태에 표시</string>
     <string name="settings_drag_past_edge">화면 가장자리 너머로 드래그</string>
@@ -1025,7 +1033,7 @@
     <string name="unsupported_copy">세부정보 복사</string>
     <string name="unsupported_copied">세부정보를 복사했습니다</string>
     <string name="export_error_encoder_busy">휴대전화의 동영상 인코더가 사용 중이거나 이 크기를 지원하지 않습니다. 해상도나 프레임 레이트를 낮춰 보세요.</string>
-    <string name="export_error_codec_busy">휴대전화의 동영상 디코더 또는 인코더가 작동을 멈췄습니다. 동영상을 재생하거나 녹화하는 다른 앱을 닫고 다시 시도하세요.</string>
+    <string name="export_error_codec_busy">저장하는 동안 휴대전화의 동영상 디코더 또는 인코더가 멈췄습니다. 다시 시도하거나 더 낮은 해상도나 프레임 속도를 선택하세요.</string>
     <string name="export_note_software">휴대전화의 동영상 인코더가 사용 중이므로 이번 내보내기에는 더 느린 소프트웨어 인코더를 사용합니다.</string>
     <string name="export_note_checking">파일 확인 중…</string>
     <string name="export_note_retry">동영상 인코더가 작동을 멈췄습니다. 다른 인코더로 다시 시도합니다.</string>
@@ -1733,6 +1741,10 @@
     <string name="remap_clip_time">클립 시간</string>
     <string name="remap_reverse">역방향</string>
     <string name="remap_turn_off">끄기</string>
+    <string name="remap_graph">시간 재매핑 그래프</string>
+    <string name="remap_preset_normal">일반 (0 → 끝)</string>
+    <string name="remap_preset_reverse">역방향 (끝 → 0)</string>
+    <string name="remap_preset_scrub">스크럽 (앞, 뒤, 앞)</string>
     <string name="speed_curve_custom">사용자 설정</string>
     <string name="speed_curve_edit_hint">선택한 곡선을 다시 탭하여 편집하세요</string>
     <string name="speed_curve_graph">속도 곡선</string>
@@ -3012,7 +3024,14 @@
     <string name="record_overwrite">기록 중 덮어쓰기</string>
     <string name="history_record_keyframes">키프레임 기록</string>
     <string name="dafont_find">DaFont에서 글꼴 더 찾기</string>
-    <string name="dafont_hint">글꼴을 다운로드한 다음 여기서 .zip을 가져오세요. 공개하는 영상에 사용하기 전에 라이선스를 확인하세요.</string>
+    <string name="dafont_hint">글꼴마다 라이선스가 다릅니다. 공개하는 영상에 사용하기 전에 라이선스를 확인하세요.</string>
+    <string name="dafont_by">제작: %1$s</string>
+    <string name="dafont_add">추가</string>
+    <string name="dafont_added">추가됨</string>
+    <string name="dafont_licence_unknown">라이선스 정보 없음</string>
+    <string name="dafont_open_site">dafont.com에서 열기</string>
+    <string name="dafont_no_results">글꼴을 찾을 수 없습니다</string>
+    <string name="dafont_failed">DaFont에서 글꼴을 불러올 수 없습니다. 인터넷 연결을 확인하거나 사이트를 여세요.</string>
     <string name="update_background_hint">AbsentMotion을 나가도 됩니다. 다운로드는 계속되며, 설치할 준비가 되면 알림으로 알려 드립니다.</string>
     <string name="update_foreground_hint">다운로드가 끝날 때까지 AbsentMotion을 열어 두세요.</string>
     <string name="update_hide">숨기기</string>

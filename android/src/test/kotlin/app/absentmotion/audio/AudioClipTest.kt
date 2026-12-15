@@ -50,4 +50,22 @@ class AudioClipTest {
         )
         assertEquals(5f, capped.gainAt(500.0), 1e-4f)
     }
+
+    @Test fun volumeDipInsideOneExportBlockIsKept() {
+        val clip = AudioClip(
+            Layer(XmlNode("audio", linkedMapOf("id" to "4", "startTime" to "0", "endTime" to "1000", "src" to "a.m4a"), mutableListOf(
+                XmlNode("gain", children = mutableListOf(
+                    XmlNode("kf", linkedMapOf("t" to "0", "v" to "1")),
+                    XmlNode("kf", linkedMapOf("t" to "0.01", "v" to "0")),
+                    XmlNode("kf", linkedMapOf("t" to "0.02", "v" to "1")),
+                )),
+            ))),
+            "a.m4a",
+        )
+        val span = clip.span(0.0, 1024, 1000.0 / 48000)!!
+        val gains = span.gains!!
+        assertEquals(1f, gains.first(), 0.05f)
+        assertEquals(0f, gains.min(), 0.1f)
+        assertEquals(null, AudioClip(Layer(XmlNode("audio", linkedMapOf("id" to "5", "startTime" to "0", "endTime" to "1000", "src" to "a.m4a"))), "a.m4a").span(0.0, 1024, 1000.0 / 48000)!!.gains)
+    }
 }

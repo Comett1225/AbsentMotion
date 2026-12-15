@@ -179,6 +179,15 @@
     <string name="settings_vibration">ভাইব্রেশন</string>
     <string name="settings_timeline_snap">টাইমলাইনে স্ন্যাপিং</string>
     <string name="settings_legacy_rotation_dial">পুরোনো ঘূর্ণন ডায়াল</string>
+    <string name="settings_unsigned_tools">স্বাক্ষরহীন টুল অনুমতি দিন</string>
+    <string name="settings_unsigned_tools_title">স্বাক্ষরহীন টুলের অনুমতি দেবেন?</string>
+    <string name="settings_unsigned_tools_text">এরপর টুলস-এ ফাইল থেকে টুল যোগ করতে পারবেন, যেমন নিজের বানানো টুল পরীক্ষা করতে। AbsentMotion এই টুলগুলো যাচাই করেনি, তাই শুধু বিশ্বস্ত টুল যোগ করুন। তবুও একটি টুল শুধু তার অনুমতি অনুযায়ীই কাজ করতে পারে।</string>
+    <string name="settings_unsigned_tools_allow">অনুমতি দিন</string>
+    <string name="editor_missing_media_list">এই ফাইলগুলো সরানো হয়েছে বা মুছে ফেলা হয়েছে। একটি ফাইল বদলালে ওই নামের ফাইল ব্যবহার করা সব লেয়ার ঠিক হয়ে যাবে।</string>
+    <plurals name="editor_missing_layers">
+        <item quantity="one">%1$sটি লেয়ারে ব্যবহৃত</item>
+        <item quantity="other">%1$sটি লেয়ারে ব্যবহৃত</item>
+    </plurals>
     <string name="settings_scrub_snap">প্লেহেড বুকমার্কে আটকে যাবে</string>
     <string name="settings_discord_status">Discord স্ট্যাটাসে দেখান</string>
     <string name="settings_drag_past_edge">স্ক্রিনের কিনারা ছাড়িয়ে টানা</string>
@@ -1038,7 +1047,7 @@
     <string name="unsupported_copy">বিস্তারিত কপি করুন</string>
     <string name="unsupported_copied">বিস্তারিত কপি হয়েছে</string>
     <string name="export_error_encoder_busy">এই ফোনের ভিডিও এনকোডার ব্যস্ত বা এই সাইজ তৈরি করতে পারছে না। কম রেজোলিউশন বা ফ্রেম রেট চেষ্টা করুন।</string>
-    <string name="export_error_codec_busy">ফোনের ভিডিও ডিকোডার বা এনকোডার কাজ করা বন্ধ করেছে। ভিডিও চালায় বা রেকর্ড করে এমন অন্য অ্যাপ বন্ধ করে আবার চেষ্টা করুন।</string>
+    <string name="export_error_codec_busy">ফোনের ভিডিও ডিকোডার বা এনকোডার সেভ করার সময় বন্ধ হয়ে গেছে। আবার চেষ্টা করুন, অথবা কম রেজোলিউশন বা ফ্রেম রেট বেছে নিন।</string>
     <string name="export_note_software">ফোনের ভিডিও এনকোডার ব্যস্ত, তাই এই এক্সপোর্টে ধীর সফটওয়্যার এনকোডার ব্যবহার হচ্ছে।</string>
     <string name="export_note_checking">ফাইল যাচাই করা হচ্ছে…</string>
     <string name="export_note_retry">ভিডিও এনকোডার কাজ করা বন্ধ করেছে। অন্য এনকোডার দিয়ে আবার চেষ্টা করা হচ্ছে।</string>
@@ -1756,6 +1765,10 @@
     <string name="remap_clip_time">ক্লিপের সময়</string>
     <string name="remap_reverse">উল্টো করুন</string>
     <string name="remap_turn_off">বন্ধ করুন</string>
+    <string name="remap_graph">টাইম রিম্যাপ গ্রাফ</string>
+    <string name="remap_preset_normal">স্বাভাবিক (0 → শেষ)</string>
+    <string name="remap_preset_reverse">উল্টো (শেষ → 0)</string>
+    <string name="remap_preset_scrub">স্ক্রাব (সামনে, পিছনে, সামনে)</string>
     <string name="speed_curve_custom">কাস্টম</string>
     <string name="speed_curve_edit_hint">এডিট করতে বেছে নেওয়া কার্ভে আবার ট্যাপ করুন</string>
     <string name="speed_curve_graph">স্পিড কার্ভ</string>
@@ -3048,7 +3061,14 @@
     <string name="record_overwrite">রেকর্ডিংয়ের সময় ওভাররাইট</string>
     <string name="history_record_keyframes">কীফ্রেম রেকর্ড করুন</string>
     <string name="dafont_find">DaFont-এ আরও ফন্ট খুঁজুন</string>
-    <string name="dafont_hint">একটি ফন্ট ডাউনলোড করুন, তারপর .zip ফাইলটি এখানে ইমপোর্ট করুন। প্রকাশিত ভিডিওতে ব্যবহারের আগে এর লাইসেন্স দেখে নিন।</string>
+    <string name="dafont_hint">প্রতিটি ফন্টের নিজস্ব লাইসেন্স আছে। প্রকাশিত ভিডিওতে ফন্ট ব্যবহারের আগে তা দেখে নিন।</string>
+    <string name="dafont_by">নির্মাতা: %1$s</string>
+    <string name="dafont_add">যোগ করুন</string>
+    <string name="dafont_added">যোগ করা হয়েছে</string>
+    <string name="dafont_licence_unknown">লাইসেন্স উল্লেখ নেই</string>
+    <string name="dafont_open_site">dafont.com-এ খুলুন</string>
+    <string name="dafont_no_results">কোনো ফন্ট পাওয়া যায়নি</string>
+    <string name="dafont_failed">DaFont থেকে ফন্ট লোড করা যায়নি। ইন্টারনেট সংযোগ দেখুন বা সাইটটি খুলুন।</string>
     <string name="update_background_hint">আপনি AbsentMotion থেকে বেরিয়ে যেতে পারেন। ডাউনলোড চলতে থাকবে, আর ইনস্টলের জন্য তৈরি হলে একটি নোটিফিকেশন জানাবে।</string>
     <string name="update_foreground_hint">ডাউনলোড শেষ না হওয়া পর্যন্ত AbsentMotion খোলা রাখুন।</string>
     <string name="update_hide">লুকান</string>

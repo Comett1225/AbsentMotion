@@ -60,7 +60,7 @@ internal fun reviewOf(
     keys: List<TrustKey> = ToolKeys, verify: Boolean = !ToolVerification.off, assets: Map<String, ToolBlob> = emptyMap(), packed: Long = 0,
 ): Review {
     val trusted = signed(files, keys, assets)
-    checkFiles(files, assets, ToolLimits.of(trusted), packed)
+    checkFiles(files, assets, ToolLimits.Signed, packed)
     requireSigned(files, keys, verify, assets)
     val manifest = parseManifest(files.getValue("tool.json").decodeToString(), appVersion)
     runCatching { Charsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(files.getValue("main.js"))) }.getOrNull() ?: problem(R.string.ctool_unreadable)
@@ -103,7 +103,7 @@ internal fun readPackage(file: File, staging: File, appVersion: Int, installed: 
 internal val BuiltInToolKeys = setOf("frame-grab@" + sha256Hex("absentmotion".toByteArray()).take(8))
 
 class ToolStore internal constructor(private val root: File, private val appVersion: Int, private val keys: List<TrustKey> = ToolKeys) {
-    constructor(context: Context) : this(File(context.filesDir, "tools"), app.absentmotion.BuildConfig.VERSION_CODE)
+    constructor(context: Context) : this(File(context.filesDir, "tools"), app.absentmotion.BuildConfig.VERSION_CODE) { app.absentmotion.library.AppSettings(context) }
 
     private val seenFile = File(root, ".seen.json")
 
@@ -126,7 +126,7 @@ class ToolStore internal constructor(private val root: File, private val appVers
         val hash = packageHash(files, assets)
         if (SignedCache.size > 256) SignedCache.clear()
         val signed = SignedCache.getOrPut(hash + keys.joinToString { it.id }) { signed(files, keys, assets) }
-        checkFiles(files, assets, ToolLimits.of(signed))
+        checkFiles(files, assets, ToolLimits.Signed)
         val perms = record.getJSONArray("perms").let { a -> List(a.length()) { a.getString(it) } }.mapNotNull { id -> Perm.entries.firstOrNull { it.id == id } }.toSet()
         val hosts = record.getJSONArray("hosts").let { a -> List(a.length()) { a.getString(it) } }
         InstalledTool(folder.name, manifest, folder, hash, signed, record.getString("hash"), perms, hosts, record.optBoolean("enabled", true),

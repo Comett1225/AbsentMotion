@@ -110,6 +110,7 @@ bool PreservesAlphaId(const std::string& id) {
 }
 
 const float kWrapPixels = 4096;
+thread_local float tZoom = 1;
 
 float Limit(const SkMatrix& matrix, float pixels) {
     const float scale = matrix.hasPerspective() ? 1.0f : matrix.getMaxScale();
@@ -177,7 +178,7 @@ half4 main(float2 xy) {
 
 float Value(const LayerEffect& e, const std::map<std::string, Anim>* defaults, const std::string& name, int i, float t, float fallback);
 
-bool TightEffectReach(const LayerEffect& e, const std::map<std::string, Anim>* defaults, float t, const SkRect& area, const Scene& scene, float* reachOut, bool sampling = false) {
+bool TightEffectReachAt(const LayerEffect& e, const std::map<std::string, Anim>* defaults, float t, const SkRect& area, const Scene& scene, float* reachOut, bool sampling) {
     if (e.id == "absent.exposure" || e.id == "absent.colorize" || e.id == "absent.highlightshadow" || e.id == "absent.brightnesscontrast" ||
         e.id == "absent.huesaturation" || e.id == "absent.saturationvibrance" || e.id == "absent.temperature" || e.id == "absent.coloradjust" ||
         e.id == "absent.colorbalance" || e.id == "absent.colorwheels" || e.id == "absent.channelmixer" || e.id == "absent.splittone" ||
@@ -253,6 +254,83 @@ bool TightEffectReach(const LayerEffect& e, const std::map<std::string, Anim>* d
         return true;
     }
     return false;
+}
+
+bool TightEffectReach(const LayerEffect& e, const std::map<std::string, Anim>* defaults, float t, const SkRect& area, const Scene& scene, float* reachOut, bool sampling = false) {
+    const bool known = TightEffectReachAt(e, defaults, t, area, scene, reachOut, sampling);
+    if (known) *reachOut *= tZoom;
+    return known;
+}
+
+const float kZoomSide = 8192, kZoomPixels = 4096 * 4096;
+
+const std::unordered_map<std::string_view, std::vector<std::string_view>>& ZoomSafe() {
+    static const std::unordered_map<std::string_view, std::vector<std::string_view>> kSafe = {
+        {"absent.advancedchromakey", {}}, {"absent.autoshake", {}}, {"absent.backdrop", {}}, {"absent.beatblur", {}}, {"absent.beatflash", {}},
+        {"absent.beatpulse", {}}, {"absent.beatrgbsplit", {}}, {"absent.beatrotate", {}}, {"absent.beatshake", {}}, {"absent.beatzoom", {}},
+        {"absent.bend", {}}, {"absent.blink", {}}, {"absent.blur", {"strength"}}, {"absent.boxblur", {"scale"}}, {"absent.brightnesscontrast", {}},
+        {"absent.bulge", {}}, {"absent.bumpmap2", {}}, {"absent.channelmixer", {}}, {"absent.channelremap", {}}, {"absent.channelremaphsv", {}},
+        {"absent.chromakey", {}}, {"absent.chromaticzoomblur", {}}, {"absent.circularripple", {}}, {"absent.clouds", {}}, {"absent.collider2d", {}},
+        {"absent.coloradjust", {}}, {"absent.colorbalance", {}}, {"absent.colorize", {}}, {"absent.colorwheels", {}},
+        {"absent.contourgradient", {"blur", "offset"}}, {"absent.countupdown", {}}, {"absent.crop", {}}, {"absent.cube", {}}, {"absent.curl", {}},
+        {"absent.cylinder", {}}, {"absent.difference", {}}, {"absent.directionalblur", {"blurLength"}}, {"absent.displacementmap", {}},
+        {"absent.dots", {}}, {"absent.drawingprogress", {}}, {"absent.dropshadow", {"blur", "x", "y"}}, {"absent.duotone", {}},
+        {"absent.ellipsoid", {}}, {"absent.exposure", {}}, {"absent.facetrack", {}}, {"absent.fade", {}}, {"absent.feather", {"strength"}},
+        {"absent.flicker", {}}, {"absent.flip", {}}, {"absent.fontweight", {}}, {"absent.fourcolor", {"point1", "point2", "point3", "point4"}},
+        {"absent.fractalridges", {}}, {"absent.fractalwarp", {}}, {"absent.gaussianblur", {"scale"}}, {"absent.glow", {"radius"}},
+        {"absent.gradientmap", {}}, {"absent.gradientoverlay", {}}, {"absent.grid", {}}, {"absent.gridrepeat", {}}, {"absent.hexagontilerotate", {}},
+        {"absent.hexagontileshift", {}}, {"absent.hexagontiling", {}}, {"absent.highlightshadow", {}}, {"absent.hollowbox", {}}, {"absent.hsl", {}},
+        {"absent.huesaturation", {}}, {"absent.hueshift", {}}, {"absent.innerblur", {"blur"}}, {"absent.innerbulge", {}},
+        {"absent.innerglow", {"blur"}}, {"absent.invert", {}}, {"absent.iridescence", {}}, {"absent.kaleidoscope", {}}, {"absent.lensblur", {}},
+        {"absent.lensflare", {}}, {"absent.levels", {}}, {"absent.lightglow", {"blur"}}, {"absent.linearrepeat", {}},
+        {"absent.linearstreaks", {"reach"}}, {"absent.longshadow", {"reach"}}, {"absent.lumakey", {}}, {"absent.lumastamp", {}},
+        {"absent.magnifybackground", {}}, {"absent.maskblur", {"strength"}}, {"absent.mattechoker", {"blur"}}, {"absent.mirror", {}},
+        {"absent.mosaic", {}}, {"absent.movealongpath", {}}, {"absent.objecttrack", {}}, {"absent.offset", {}}, {"absent.oscillate", {}},
+        {"absent.outline", {"radius", "rawRadius"}}, {"absent.pagecurl", {}}, {"absent.parenthelper", {}}, {"absent.particles", {}},
+        {"absent.pixelate", {"blockSize", "offset"}}, {"absent.polar", {}}, {"absent.posterize", {}}, {"absent.pulseopacity", {}},
+        {"absent.pulsesize", {}}, {"absent.radialblur", {}}, {"absent.radialrays", {}}, {"absent.radialrepeat", {}}, {"absent.radialshadow", {}},
+        {"absent.radialwipe", {}}, {"absent.randomdisplace", {}}, {"absent.randomjitter", {}}, {"absent.rasterextrude", {}},
+        {"absent.rastertransform", {}}, {"absent.rays", {}}, {"absent.repeat", {}}, {"absent.repeatalongpath", {}}, {"absent.replacecolor", {}},
+        {"absent.rgbsplit", {}}, {"absent.ribbon", {}}, {"absent.ring", {}}, {"absent.ripple", {"amplitude", "wavelength"}},
+        {"absent.saturationvibrance", {}}, {"absent.scaleassist", {}}, {"absent.scatterfield", {}}, {"absent.scatterrepeat", {}},
+        {"absent.sepia", {}}, {"absent.sharpen", {"radius"}}, {"absent.smear", {"length"}}, {"absent.smoothbevel", {"blur"}},
+        {"absent.softglow", {"diffusion"}}, {"absent.solid", {}}, {"absent.solidmatte", {}}, {"absent.spectralmap", {}}, {"absent.spherize", {}},
+        {"absent.spillclean", {}}, {"absent.spin", {}}, {"absent.splittone", {}}, {"absent.spotcolor", {}}, {"absent.spritecontroller", {}},
+        {"absent.squeeze", {}}, {"absent.stabilizer", {}}, {"absent.star", {}}, {"absent.streakstrips", {}},
+        {"absent.stretch", {"span", "shift", "spread"}}, {"absent.stretchaxis", {}}, {"absent.stripes", {}}, {"absent.strokecolor", {}},
+        {"absent.stroketaper", {}}, {"absent.swing", {}}, {"absent.temperature", {}}, {"absent.textblips", {}}, {"absent.textpath", {}},
+        {"absent.textprogress", {}}, {"absent.textrandomizer", {}}, {"absent.textshake", {}}, {"absent.textspacing", {}},
+        {"absent.texttransform", {}}, {"absent.threshold", {}}, {"absent.tile", {}}, {"absent.tilerotate", {}}, {"absent.tiles", {}},
+        {"absent.timecode", {}}, {"absent.timequant", {}}, {"absent.tint", {}}, {"absent.tunnel", {}}, {"absent.turbulence", {}},
+        {"absent.turbulentdisplace", {}}, {"absent.twirl", {}}, {"absent.unsharpmask", {}}, {"absent.vignette", {}}, {"absent.voronoicells", {}},
+        {"absent.vortexblur", {}}, {"absent.warmglow", {"blur"}}, {"absent.warpblur", {}}, {"absent.wavewarp", {}}, {"absent.wipe", {}},
+    };
+    return kSafe;
+}
+
+float ZoomParam(const std::string& id, const std::string& name) {
+    if (tZoom == 1) return 1;
+    const auto& safe = ZoomSafe();
+    const auto it = safe.find(id);
+    return it != safe.end() && std::find(it->second.begin(), it->second.end(), name) != it->second.end() ? tZoom : 1;
+}
+
+bool ZoomsSharp(const Layer& layer, float t, const std::function<const std::map<std::string, Anim>*(const std::string&)>& defaults) {
+    static const std::array<std::pair<std::string_view, const char*>, 9> kBlocked = {{
+        {"absent.wavewarp", "style"}, {"absent.outline", "style"}, {"absent.boxblur", "style"}, {"absent.hexagontiling", "mirror"},
+        {"absent.softglow", "falloff"}, {"absent.contourgradient", "spread"}, {"absent.fourcolor", "style"},
+        {"absent.lightglow", "style"}, {"absent.stretch", "relative"},
+    }};
+    bool any = false;
+    for (const LayerEffect& e : layer.effects) {
+        if (e.hidden) continue;
+        if (!ZoomSafe().count(e.id)) return false;
+        for (const auto& [id, name] : kBlocked) {
+            if (e.id == id && Value(e, defaults(e.id), name, 0, t, 0) > 0.5f) return false;
+        }
+        any = true;
+    }
+    return any;
 }
 
 float PuppetNumber(const LayerEffect& e, const std::string& name, float t, float fallback, float low, float high) {
@@ -849,7 +927,7 @@ half4 main(float2 p) {
 
 sk_sp<SkImageFilter> OutlineFilter(const std::function<float(const char*, int, float)>& v, sk_sp<SkImageFilter> input, const SkRect& frame) {
     static const sk_sp<SkRuntimeEffect> mix = Compiled(kOutlineMix);
-    const float widthParam = std::clamp(v("radius", 0, 5), 0.0f, 400.0f);
+    const float widthParam = std::clamp(v("radius", 0, 5), 0.0f, 400.0f * tZoom);
     const int style = (int)std::lround(std::clamp(v("style", 0, 0), 0.0f, 2.0f));
     const float raw = v("rawRadius", 0, -1.0f);
     const SkColor4f tint = {std::clamp(v("color", 1, 0), 0.0f, 1.0f), std::clamp(v("color", 2, 0), 0.0f, 1.0f),
@@ -970,6 +1048,12 @@ half4 main(float2 p) {
 }
 )")).effect;
     if (!effect) return input;
+    if (reach > 128) {
+        const float m = std::ceil(reach / 128);
+        const SkSamplingOptions linear(SkFilterMode::kLinear);
+        return SkImageFilters::MatrixTransform(SkMatrix::Scale(m, m), linear,
+            BoxPass(SkImageFilters::MatrixTransform(SkMatrix::Scale(1 / m, 1 / m), linear, std::move(input)), reach / m, dir, {shift.x / m, shift.y / m}));
+    }
     SkRuntimeShaderBuilder b(effect);
     b.uniform("dir") = dir;
     b.uniform("shift") = shift;
@@ -1039,7 +1123,7 @@ sk_sp<SkImageFilter> FeatherAlpha(sk_sp<SkImageFilter> input, float radius, floa
     const int row = std::min(n, 5) - 1;
     const float r = std::max(radius, 0.0f) / steps;
     const auto box = [](sk_sp<SkImageFilter> in, float reach) {
-        reach = std::min(reach, 128.0f);
+        reach = std::min(reach, 128.0f * tZoom);
         return reach > 0 ? BoxPass(BoxPass(std::move(in), reach, {1, 0}, {0, 0}), reach, {0, 1}, {0, 0}) : in;
     };
     sk_sp<SkImageFilter> a = SkImageFilters::Crop(screen, SkTileMode::kClamp, SkImageFilters::ColorFilter(SkColorFilters::Matrix(lit), std::move(input)));
@@ -1319,14 +1403,14 @@ sk_sp<SkImageFilter> BuiltInFilter(const std::string& id, const std::function<fl
         }
         if (shape < 0.5f && v("style", 0, 0) > 0.5f) {
             const int passes = (int)std::lround(iterations);
-            const float reach = std::min(std::max(v("strength", 0, 10), 0.0f) / passes, 128.0f);
+            const float reach = std::min(std::max(v("strength", 0, 10), 0.0f) / passes, 128.0f * tZoom);
             if (!(reach > 0)) return input;
-            for (int i = 0; i < passes; i++) input = BoxPass(BoxPass(input, reach, {1, 0}, {-0.5f, 0}), reach, {0, 1}, {0, -0.5f});
+            for (int i = 0; i < passes; i++) input = BoxPass(BoxPass(input, reach, {1, 0}, {-0.5f * tZoom, 0}), reach, {0, 1}, {0, -0.5f * tZoom});
             return input;
         }
         if (shape > 0.5f && (shape < 1.5f || iterations <= 1.0f)) {
-            const float reach = std::min(shape > 1.5f ? sigma * std::sqrt(3.0f) : sigma, 128.0f);
-            return reach > 0 ? BoxPass(BoxPass(input, reach, {1, 0}, {-0.5f, 0}), reach, {0, 1}, {0, 0.5f}) : input;
+            const float reach = std::min(shape > 1.5f ? sigma * std::sqrt(3.0f) : sigma, 128.0f * tZoom);
+            return reach > 0 ? BoxPass(BoxPass(input, reach, {1, 0}, {-0.5f * tZoom, 0}), reach, {0, 1}, {0, 0.5f * tZoom}) : input;
         }
         return sigma > 0 ? SkImageFilters::Blur(sigma, sigma, SkTileMode::kDecal, input) : input;
     }
@@ -1341,7 +1425,7 @@ sk_sp<SkImageFilter> BuiltInFilter(const std::string& id, const std::function<fl
 const int kDiffuse = 12, kMethods = 23, kExact = 4, kMaxColors = 512;
 
 thread_local Upload tUpload;
-thread_local float tPixel = 1, tOuter = 0, tEffectScale = 1;
+thread_local float tPixel = 1, tOuter = 0, tEffectScale = 1, tZoomNext = 0;
 thread_local SkRect tVisible = SkRect::MakeEmpty();
 thread_local bool tNearFrame = false;
 
@@ -2188,8 +2272,12 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
                                           const SkRect& drawn, const SkMatrix& placed, sk_sp<SkImageFilter> content,
                                           sk_sp<SkImageFilter> below, int before, int from, const SkRect* window, float sourceInset,
                                           const std::vector<SkRect>* stepCrops, const std::vector<float>* stepRadii) const {
+    const float sceneW = scene.width * tZoom, sceneH = scene.height * tZoom;
+    const auto Value = [](const LayerEffect& e, const std::map<std::string, Anim>* defaults, const std::string& name, int i, float t, float fallback) {
+        return am::Value(e, defaults, name, i, t, fallback) * ZoomParam(e.id, name);
+    };
     const float t = layer.localTime(timeMs), seconds = (float)((layer.steppedMs(timeMs) - layer.startTime) / 1000.0);
-    const float reach = tNearFrame ? std::max(seen.width(), seen.height()) : std::max({(float)scene.width, (float)scene.height, seen.width(), seen.height()});
+    const float reach = tNearFrame ? std::max(seen.width(), seen.height()) : std::max({sceneW, sceneH, seen.width(), seen.height()});
     const SkRect copied = seen.makeOffset(-area.left(), -area.top());
     const SkRect bounds = before >= 0 && from <= 0 ? copied.makeOutset(reach, reach) : copied;
     const int lift = liftAt(layer);
@@ -2284,12 +2372,12 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
                 f = GlowFilter(value, f, withBackdrop);
                 if (first && !lit.contains(bounds) && pointwiseAfter(k + 1)) f = SkImageFilters::Crop(lit, f);
             } else if (e.id == "absent.outline") {
-                f = OutlineFilter(value, f, SkRect::MakeXYWH(-area.left(), -area.top(), scene.width, scene.height));
+                f = OutlineFilter(value, f, SkRect::MakeXYWH(-area.left(), -area.top(), sceneW, sceneH));
             } else if (e.id == "absent.volumetricclouds") {
                 f = VolumetricCloudsFilter(value, seconds, area, kept(k), f);
             } else if (e.id == "absent.pixelsort") {
             } else {
-                f = BuiltInFilter(e.id, value, f, SkRect::MakeXYWH(-area.left(), -area.top(), scene.width, scene.height));
+                f = BuiltInFilter(e.id, value, f, SkRect::MakeXYWH(-area.left(), -area.top(), sceneW, sceneH));
             }
         } else if (d && d->shader) {
             const bool backdropTiles = firstLift >= 0 && (int)k > firstLift && e.id == "absent.tiles";
@@ -2381,7 +2469,7 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
                     }
                     else if (automatic && sv == "pixel") put({e.id == "absent.hexgrid" ? tEffectScale : (tPixel > 0 ? tPixel : 1.0f)});
                     else if (automatic && sv == "sourceInset" && (e.id == "absent.box" || e.id == "absent.flip")) put({any ? 0.0f : sourceInset});
-                    else if (automatic && sv == "screen") put({-area.left() * s, -area.top() * s, scene.width * s, scene.height * s});
+                    else if (automatic && sv == "screen") put({-area.left() * s, -area.top() * s, sceneW * s, sceneH * s});
                     else if (automatic && sv == "beat") put({particles::Envelope(beatNow().since, Value(e, defaults, "decay", 0, t, 0.4f))});
                     else if (automatic && sv == "beatTime") put({(float)beatNow().since});
                     else if (automatic && sv == "beatIndex") put({(float)beatNow().index});
@@ -2477,7 +2565,7 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
                 const bool deepLook = e.id == "absent.deepglow" && Value(e, defaults, "style", 0, t, 0) > 0.5f;
                 const bool unsharp = e.id == "absent.unsharpmask" && (Value(e, defaults, "showMask", 0, t, 0) > 0.5f ||
                                      std::fabs(Value(e, defaults, "amount", 0, t, 0.5f)) > 0.0005f);
-                const float unsharpSigma = unsharp ? std::max(Value(e, defaults, "blurRadius", 0, t, 0), 0.0f) * 62.5f * std::min(scene.width, scene.height) / 1080.0f : 0;
+                const float unsharpSigma = unsharp ? std::max(Value(e, defaults, "blurRadius", 0, t, 0), 0.0f) * 62.5f * std::min(sceneW, sceneH) / 1080.0f : 0;
                 const float blur = e.id == "absent.softglow" ? Value(e, defaults, "diffusion", 0, t, 0.1f) * 180 + 3
                                    : e.id == "absent.feather" ? Value(e, defaults, "strength", 0, t, 0.15f) * 283.333f
                                    : e.id == "absent.ominoglass" ? Value(e, defaults, "bevel", 0, t, 0.1f) * 100
@@ -2485,17 +2573,17 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
                                                               : Value(e, defaults, "blur", 0, t, 0);
                 const float sigma = e.id == "absent.unsharpmask"
                                         ? unsharpSigma > 0.05f ? unsharpSigma : 0
-                                    : spread >= 0 ? std::max(spread, 0.02f) * kEdgeSpread * std::hypot((float)scene.width, (float)scene.height)
-                                    : edgeLook    ? 40 * std::pow(std::max(Value(e, defaults, "strength", 0, t, 0.1f), 0.0f), 0.8f) * std::max({(float)scene.width, (float)scene.height, 1.0f}) / 1080.0f
+                                    : spread >= 0 ? std::max(spread, 0.02f) * kEdgeSpread * std::hypot(sceneW, sceneH)
+                                    : edgeLook    ? 40 * std::pow(std::max(Value(e, defaults, "strength", 0, t, 0.1f), 0.0f), 0.8f) * std::max({sceneW, sceneH, 1.0f}) / 1080.0f
                                     : scanLook && blur < 3 * kGlowScanSharp ? 0
                                                   : std::max(blur, 0.0f) / 3;
                 const bool passLook = e.id == "absent.innerblur" && Value(e, defaults, "style", 0, t, 0) > 0.5f;
                 auto blurOf = [&](sk_sp<SkImageFilter> source) {
                     if (passLook) {
                         const int passes = (int)std::lround(std::clamp(Value(e, defaults, "iterations", 0, t, 2), 1.0f, 20.0f));
-                        const float reach = std::min(std::max(Value(e, defaults, "blur", 0, t, 0), 0.0f) / passes, 128.0f);
+                        const float reach = std::min(std::max(Value(e, defaults, "blur", 0, t, 0), 0.0f) / passes, 128.0f * tZoom);
                         if (!(reach > 0)) return source;
-                        for (int i = 0; i < passes; i++) source = BoxPass(BoxPass(source, reach, {1, 0}, {-0.5f, 0}), reach, {0, 1}, {0, -0.5f});
+                        for (int i = 0; i < passes; i++) source = BoxPass(BoxPass(source, reach, {1, 0}, {-0.5f * tZoom, 0}), reach, {0, 1}, {0, -0.5f * tZoom});
                         return source;
                     }
                     return sigma > 0 ? SkImageFilters::Blur(sigma, sigma, SkTileMode::kDecal, source) : source;
@@ -2519,7 +2607,7 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
                     } else if (edgeLook && Value(e, defaults, "hardEdges", 0, t, 0) >= 1) {
                         inputs.push_back(BlankFilter());
                     } else if (edgeLook) {
-                        SkRect frame = SkRect::MakeXYWH(-area.left(), -area.top(), (float)scene.width, (float)scene.height);
+                        SkRect frame = SkRect::MakeXYWH(-area.left(), -area.top(), sceneW, sceneH);
                         const float edgeReach = std::max(Value(e, defaults, "smoothing", 0, t, 5), 0.0f) * 1.5f + 3 * sigma + 8;
                         SkRect visible = tVisible.makeOffset(-area.left(), -area.top()).makeOutset(edgeReach, edgeReach);
                         if (stepCrops && k < stepCrops->size()) {
@@ -2542,10 +2630,10 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
                         const float half = std::max(Value(e, defaults, "blur", 0, t, 0), 0.0f) * kDarkGlowSpread;
                         inputs.push_back(half > 0 ? SkImageFilters::Blur(half, half, SkTileMode::kDecal, dark) : dark);
                     } else if (spread >= 0 || ((e.id == "absent.fringeclean" || e.id == "absent.glass") && Value(e, defaults, "style", 0, t, 0) > 0.5f)) {
-                        inputs.push_back(blurOf(SkImageFilters::Crop(SkRect::MakeXYWH(-area.left(), -area.top(), scene.width, scene.height), SkTileMode::kClamp, f)));
+                        inputs.push_back(blurOf(SkImageFilters::Crop(SkRect::MakeXYWH(-area.left(), -area.top(), sceneW, sceneH), SkTileMode::kClamp, f)));
                     } else if (e.id == "absent.feather" && Value(e, defaults, "style", 0, t, 0) > 0.5f) {
                         inputs.push_back(FeatherAlpha(f, blur, Value(e, defaults, "iter", 0, t, 3),
-                                                      SkRect::MakeXYWH(-area.left(), -area.top(), scene.width, scene.height)));
+                                                      SkRect::MakeXYWH(-area.left(), -area.top(), sceneW, sceneH)));
                     } else if (deepLook) {
                         deepLight = DeepGlowLight(f, Value(e, defaults, "threshold", 0, t, 0.5f), Value(e, defaults, "knee", 0, t, 0.3f));
                         const float core = std::max(Value(e, defaults, "blur", 0, t, 0), 0.0f) / 10;
@@ -2590,7 +2678,7 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
         any = true;
     }
     flushColor();
-    if (cropGroupTiles && any) f = SkImageFilters::Crop(SkRect::MakeXYWH(-area.left(), -area.top(), (float)scene.width, (float)scene.height), f);
+    if (cropGroupTiles && any) f = SkImageFilters::Crop(SkRect::MakeXYWH(-area.left(), -area.top(), sceneW, sceneH), f);
     if (!backdropWindow.isEmpty()) f = SkImageFilters::Crop(bounds, f);
     return any && f ? f->makeWithLocalMatrix(SkMatrix::Translate(area.left(), area.top())) : nullptr;
 }
@@ -2600,18 +2688,40 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
                          const Upload& upload, float sourceInset, const std::function<void(SkCanvas*)>& over) const {
     struct Keep {
         Upload upload = tUpload;
-        float pixel = tPixel, scale = tEffectScale;
+        float pixel = tPixel, scale = tEffectScale, zoom = tZoom;
         SkRect visible = tVisible;
         bool near = tNearFrame;
-        ~Keep() { tUpload = std::move(upload); tPixel = pixel; tEffectScale = scale; tVisible = visible; tNearFrame = near; }
+        ~Keep() { tUpload = std::move(upload); tPixel = pixel; tEffectScale = scale; tZoom = zoom; tVisible = visible; tNearFrame = near; }
     } keep;
     tUpload = upload;
-    tEffectScale = tOuter > 0 ? tOuter : 1;
+    tZoom = tZoomNext > 0 ? tZoomNext : 1;
+    tZoomNext = 0;
+    tEffectScale = tZoom > 1 ? tZoom : tOuter > 0 ? tOuter : 1;
     tPixel = tOuter > 0 ? tOuter : canvas->getTotalMatrix().getMinScale();
     tOuter = 0;
+    const float sceneW = scene.width * tZoom, sceneH = scene.height * tZoom;
+    const float when = layer.localTime(timeMs);
+    if (std::all_of(layer.effects.begin(), layer.effects.end(), [&](const LayerEffect& e) { return e.hidden || (e.id == "absent.crop" && !(e.value("feather", when, 0) > 0)); })) {
+        const SkMatrix outside = canvas->getTotalMatrix();
+        canvas->save();
+        canvas->concat(placed);
+        for (size_t k = 0; k < layer.effects.size(); k++) {
+            const LayerEffect& e = layer.effects[k];
+            const float radius = std::clamp(e.value("radius", when, 0), 0.0f, 1.0f);
+            if (e.hidden || std::max({e.value("left", when, 0), e.value("top", when, 0), e.value("right", when, 0), e.value("bottom", when, 0), radius}) <= 0) continue;
+            const SkRect box = CroppedBox(layer, when, k + 1);
+            const float r = radius * std::min(box.width(), box.height()) / 2;
+            canvas->clipPath(SkPath::RRect(box, r, r), true);
+        }
+        canvas->setMatrix(outside);
+        source(canvas);
+        canvas->restore();
+        return true;
+    }
     const SkMatrix device = canvas->getTotalMatrix();
     const float ds = device.getScaleX();
-    bool sharp = device.isScaleTranslate() && ds > 0 && ds < 0.999f && std::abs(device.getScaleY() - ds) < 1e-4f * ds;
+    const bool even = device.isScaleTranslate() && ds > 0 && std::abs(device.getScaleY() - ds) < 1e-4f * ds;
+    bool sharp = even && ds < 0.999f;
     bool first = true, insetSource = false;
     for (const LayerEffect& e : layer.effects) {
         if (!sharp || e.hidden) continue;
@@ -2626,8 +2736,27 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
                       (e.id == "absent.pagecurl" && Value(e, &d->defaults, "space", 0, lt, 0) > 0.5f) ||
                       (e.id == "absent.tunnel" && Value(e, &d->defaults, "style", 0, lt, 0) > 0.5f && Value(e, &d->defaults, "wrapStyle", 0, lt, 0) > 0.5f));
     }
+    float z = ds;
+    if (!sharp && even && ds > 1.001f && tZoom == 1 && !InsideGroup() && !layer.projected &&
+        ZoomsSharp(layer, when, [&](const std::string& id) { const Definition* d = find(id); return d ? &d->defaults : nullptr; })) {
+        SkRect need = area;
+        float reach = 0;
+        bool known = true;
+        for (const LayerEffect& e : layer.effects) {
+            if (e.hidden || e.id == kLift || e.id == "absent.motionblur" || e.id == "absent.shutterblur" || MotionEffect(e.id) || RepeatEffect(e.id)) continue;
+            const Definition* d = find(e.id);
+            float r = 0;
+            if (TightEffectReach(e, d ? &d->defaults : nullptr, when, area, scene, &r, true)) reach += r;
+            else if (!(d && d->shader && d->pointwise && !d->blurred && !d->wide && !d->backdrop && !d->below)) known = false;
+        }
+        if (!known || need.intersect(canvas->getLocalClipBounds().makeOutset(reach + 2, reach + 2))) {
+            const float budget = canvas->recordingContext() || canvas->recorder() ? kZoomPixels : kZoomPixels / 4;
+            z = std::min({ds, kZoomSide / std::max({need.width(), need.height(), 1.0f}), std::sqrt(budget / std::max(need.width() * need.height(), 1.0f))});
+            sharp = z > 1.001f;
+        }
+    }
     if (sharp) {
-        const SkMatrix resized = SkMatrix::Scale(ds, ds);
+        const SkMatrix resized = SkMatrix::Scale(z, z);
         SkMatrix texture = resized;
         const float span = std::max(area.width(), area.height());
         const float inset = insetSource && layer.fillType == "media" && layer.shape == ".rect" && span > 2 ? 1 / span : 0;
@@ -2636,17 +2765,25 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
             texture.preScale(scale, scale, area.centerX(), area.centerY());
         }
         const auto up = [](const std::function<void(SkCanvas*)>& f, const SkMatrix& matrix) {
-            return f ? std::function<void(SkCanvas*)>([matrix, &f](SkCanvas* c) { c->save(); c->concat(matrix); f(c); c->restore(); }) : f;
+            return f ? std::function<void(SkCanvas*)>([matrix, &f](SkCanvas* c) {
+                const float zoom = tZoom;
+                tZoom = 1;
+                c->save();
+                c->concat(matrix);
+                f(c);
+                c->restore();
+                tZoom = zoom;
+            }) : f;
         };
         canvas->save();
-        canvas->scale(1 / ds, 1 / ds);
-        tOuter = ds;
+        canvas->scale(1 / z, 1 / z);
+        (z > 1 ? tZoomNext : tOuter) = z;
         const bool done = draw(canvas, scene, layer, timeMs, resized.mapRect(area), resized * placed, up(source, texture), up(below, resized),
                                grab, upload, inset, up(over, resized));
         canvas->restore();
         return done;
     }
-    SkRect frame = SkRect::MakeIWH(scene.width, scene.height);
+    SkRect frame = SkRect::MakeWH(sceneW, sceneH);
     if (InsideGroup() && area.isFinite()) frame.join(area);
     const auto wrapAt = std::find_if(layer.effects.begin(), layer.effects.end(), [](const LayerEffect& e) { return !e.hidden && WrapsLayer(e.id); });
     if (layer.projected && wrapAt != layer.effects.end()) {
@@ -2655,7 +2792,8 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
     }
     tVisible = canvas->getLocalClipBounds();
     tNearFrame = false;
-    if (InsideGroup() && !WorldView() && !layer.projected && tVisible.isFinite() && !tVisible.isEmpty()) {
+    const bool zoomed = tZoom > 1;
+    if ((InsideGroup() || zoomed) && !WorldView() && !layer.projected && tVisible.isFinite() && !tVisible.isEmpty()) {
         const float lt = layer.localTime(timeMs);
         SkRect need = tVisible;
         bool known = true;
@@ -2685,12 +2823,12 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
             need.outset(r, r);
         }
         const float margin = std::max(tVisible.width(), tVisible.height());
-        SkRect near = tVisible.makeOutset(margin, margin);
-        if (known) {
+        SkRect near = zoomed ? need.makeOutset(2, 2) : tVisible.makeOutset(margin, margin);
+        if (known && !zoomed) {
             const SkRect tight = need.makeOutset(2, 2);
             if (tight.isFinite() && !near.intersect(tight)) near = SkRect::MakeXYWH(tVisible.centerX(), tVisible.centerY(), 1, 1);
         }
-        if (frame.width() * frame.height() > near.width() * near.height() && near.intersect(frame)) {
+        if ((known || !zoomed) && near.isFinite() && frame.width() * frame.height() > near.width() * near.height() && near.intersect(frame)) {
             frame = near;
             tNearFrame = true;
         }
@@ -2811,7 +2949,7 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
         return true;
     }
     const bool seesBehind = lift < 0 && behind(layer), bent = lift < 0 && Bent(layer, t, timeMs);
-    const float margin = bent ? std::max({(float)scene.width, (float)scene.height, bounds.width(), bounds.height()}) : 0;
+    const float margin = bent ? std::max({sceneW, sceneH, bounds.width(), bounds.height()}) : 0;
     const bool capture = !bent && lift < 0 && std::any_of(layer.effects.begin(), layer.effects.end(), [&](const LayerEffect& e) {
         const Definition* d = e.hidden ? nullptr : find(e.id);
         return !e.hidden && (WrapsLayer(e.id) || (d && d->shader && d->shader->findUniform("orient")));
@@ -2975,7 +3113,7 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
             bgC->drawImageRect(still, SkRect::Make(subset), SkRect::Make(taken), SkSamplingOptions(), nullptr, SkCanvas::kStrict_SrcRectConstraint);
             bgLocal = SkImageFilters::Picture(bgRec.finishRecordingAsPicture(), local);
         }
-        const float earlyMargin = std::max({(float)scene.width, (float)scene.height, bounds.width(), bounds.height()});
+        const float earlyMargin = std::max({sceneW, sceneH, bounds.width(), bounds.height()});
         sk_sp<SkImageFilter> cur = record(source, nullptr, earlyMargin);
         int segStart = 0;
         for (int idx : lifts) {
@@ -3014,15 +3152,17 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
         SkPaint outPaint;
         outPaint.setImageFilter(std::move(result));
         if (masked && spill) outPaint.setBlender(CopyBlender(punch));
-        else outPaint.setBlendMode(masked ? SkBlendMode::kSrcOver : SkBlendMode::kSrc);
+        else outPaint.setBlendMode(SkBlendMode::kSrc);
         canvas->saveLayer(&bounds, &outPaint);
         canvas->restore();
         return true;
     }
     sk_sp<SkImageFilter> early;
     if (lift > 0) {
-        const float margin = std::max({(float)scene.width, (float)scene.height, bounds.width(), bounds.height()});
-        early = chained(scene, layer, timeMs, at, bounds, local, placed, record(source, nullptr, margin), nullptr, lift);
+        const float margin = std::max({sceneW, sceneH, bounds.width(), bounds.height()});
+        const bool flipsOnly = std::all_of(layer.effects.begin(), layer.effects.begin() + lift, [](const LayerEffect& e) { return e.hidden || e.id == "absent.flip"; });
+        SkRect earlyDrawn;
+        early = chained(scene, layer, timeMs, at, bounds, local, placed, record(source, flipsOnly ? &earlyDrawn : nullptr, margin), nullptr, lift);
     }
     const auto shaped = [&](SkCanvas* c) {
         if (!early) return source(c);
@@ -3221,7 +3361,7 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
             SkPaint paint;
             paint.setImageFilter(chained(scene, layer, timeMs, at, bounds, local, placed, nullptr, under, -1, done + 1));
             if (lift >= 0 && punch) hole(canvas);
-            if (lift >= 0) paint.setBlendMode(masked ? SkBlendMode::kSrcOver : SkBlendMode::kSrc);
+            if (lift >= 0) paint.setBlendMode(SkBlendMode::kSrc);
             if (lift >= 0 && masked && spill) paint.setBlender(CopyBlender(punch));
             canvas->saveLayer(&bounds, &paint);
             drawPrior(canvas, std::fabs(imageAngle) > 0.01f ? SkFilterMode::kLinear : SkFilterMode::kNearest);
@@ -3360,7 +3500,7 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
         canvas->restore();
         return true;
     }
-    paint.setBlendMode(masked && !spill ? SkBlendMode::kSrcOver : SkBlendMode::kSrc);
+    paint.setBlendMode(SkBlendMode::kSrc);
     SkIRect taken, subset;
     SkMatrix fromDevice;
     sk_sp<SkImage> still = held(canvas, scene, layer, timeMs, bounds, &taken, &subset, &fromDevice);

@@ -179,6 +179,16 @@
     <string name="settings_vibration">Vibration</string>
     <string name="settings_timeline_snap">Magnétisme dans la timeline</string>
     <string name="settings_legacy_rotation_dial">Cadran de rotation classique</string>
+    <string name="settings_unsigned_tools">Autoriser les outils non signés</string>
+    <string name="settings_unsigned_tools_title">Autoriser les outils non signés ?</string>
+    <string name="settings_unsigned_tools_text">Vous pourrez alors ajouter des outils depuis un fichier dans Outils, par exemple pour tester un outil que vous avez créé. AbsentMotion n\'a pas vérifié ces outils : n\'ajoutez que ceux en lesquels vous avez confiance. Un outil ne peut toujours faire que ce que ses autorisations permettent.</string>
+    <string name="settings_unsigned_tools_allow">Autoriser</string>
+    <string name="editor_missing_media_list">Ces fichiers ont été déplacés ou supprimés. Remplacez-en un pour réparer tous les calques qui utilisent un fichier portant ce nom.</string>
+    <plurals name="editor_missing_layers">
+        <item quantity="one">Utilisé par %1$s calque</item>
+        <item quantity="many">Utilisé par %1$s calques</item>
+        <item quantity="other">Utilisé par %1$s calques</item>
+    </plurals>
     <string name="settings_scrub_snap">La tête de lecture s\'accroche aux repères</string>
     <string name="settings_discord_status">Afficher dans le statut Discord</string>
     <string name="settings_drag_past_edge">Faire glisser au-delà du bord de l’écran</string>
@@ -1051,7 +1061,7 @@
     <string name="unsupported_copy">Copier les détails</string>
     <string name="unsupported_copied">Détails copiés</string>
     <string name="export_error_encoder_busy">L’encodeur vidéo de cet appareil est occupé ou ne prend pas en charge cette taille. Essayez une résolution ou une fréquence d’images inférieure.</string>
-    <string name="export_error_codec_busy">Le décodeur ou l’encodeur vidéo de l’appareil a cessé de fonctionner. Fermez les autres applications qui lisent ou enregistrent des vidéos, puis réessayez.</string>
+    <string name="export_error_codec_busy">Le décodeur ou l’encodeur vidéo de l’appareil s’est arrêté pendant l’enregistrement. Réessayez ou choisissez une résolution ou une fréquence d’images plus basse.</string>
     <string name="export_note_software">L’encodeur vidéo de l’appareil est occupé. Cet export utilise donc l’encodeur logiciel, plus lent.</string>
     <string name="export_note_checking">Vérification du fichier…</string>
     <string name="export_note_retry">L’encodeur vidéo a cessé de fonctionner. Nouvelle tentative avec un autre encodeur.</string>
@@ -1779,6 +1789,10 @@
     <string name="remap_clip_time">Temps du clip</string>
     <string name="remap_reverse">Inverser</string>
     <string name="remap_turn_off">Désactiver</string>
+    <string name="remap_graph">Graphique du remappage temporel</string>
+    <string name="remap_preset_normal">Normal (0 → fin)</string>
+    <string name="remap_preset_reverse">Inversé (fin → 0)</string>
+    <string name="remap_preset_scrub">Va-et-vient (avant, arrière, avant)</string>
     <string name="speed_curve_custom">Personnalisé</string>
     <string name="speed_curve_edit_hint">Touchez à nouveau la courbe choisie pour la modifier</string>
     <string name="speed_curve_graph">Courbe de vitesse</string>
@@ -3084,7 +3098,14 @@
     <string name="record_overwrite">Écraser pendant l’enregistrement</string>
     <string name="history_record_keyframes">Enregistrer les images clés</string>
     <string name="dafont_find">Trouver d’autres polices sur DaFont</string>
-    <string name="dafont_hint">Téléchargez une police, puis importez le .zip ici. Vérifiez sa licence avant de l’utiliser dans une vidéo publiée.</string>
+    <string name="dafont_hint">Chaque police a sa propre licence. Vérifiez-la avant d’utiliser une police dans une vidéo publiée.</string>
+    <string name="dafont_by">par %1$s</string>
+    <string name="dafont_add">Ajouter</string>
+    <string name="dafont_added">Ajoutée</string>
+    <string name="dafont_licence_unknown">Licence non indiquée</string>
+    <string name="dafont_open_site">Ouvrir sur dafont.com</string>
+    <string name="dafont_no_results">Aucune police trouvée</string>
+    <string name="dafont_failed">Impossible de charger les polices de DaFont. Vérifiez votre connexion Internet ou ouvrez le site.</string>
     <string name="update_background_hint">Vous pouvez quitter AbsentMotion. Le téléchargement continue et une notification vous préviendra quand la mise à jour sera prête à installer.</string>
     <string name="update_foreground_hint">Gardez AbsentMotion ouvert jusqu’à la fin du téléchargement.</string>
     <string name="update_hide">Masquer</string>

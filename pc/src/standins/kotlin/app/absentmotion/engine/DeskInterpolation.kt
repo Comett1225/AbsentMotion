@@ -48,9 +48,9 @@ internal class DeskInterpolation(private val context: Context, private val smoot
             val variable = variableRates.getOrPut(fill.uri) { times.variableRate() }
             fun read(stamp: Long) = if (variable) reader.frameExact(stamp) else reader.frame((stamp + 999) / 1000)
             val cache = frameCache.getOrPut(fill.uri) { ArrayList(2) }
-            fun cached(stamp: Long): CachedFrame {
+            fun cached(stamp: Long): CachedFrame? {
                 cache.firstOrNull { it.pts == stamp }?.let { return it }
-                val decoded = checkNotNull(read(stamp))
+                val decoded = read(stamp) ?: (if (variable) reader.frame((stamp + 999) / 1000) else null) ?: return null
                 val entry = CachedFrame(stamp, decoded.width, decoded.height, decoded.rgba.copyOf())
                 if (cache.size >= 2) cache.removeAt(0)
                 cache.add(entry)
@@ -64,18 +64,18 @@ internal class DeskInterpolation(private val context: Context, private val smoot
             val a = frame.pair.a
             val b = frame.pair.b
             if (a == b) {
-                val one = cached(a)
+                val one = cached(a) ?: continue
                 check(engine.setLayerFrame(fill.uri, layer.id, one.width, one.height, one.rgba))
                 continue
             }
             if (b > fill.outTime.toLong() * 1000L - 500 || b < a) continue
             val interpolate = frame.interpolating
             val t = frame.pair.t
-            val first = cached(a)
+            val first = cached(a) ?: continue
             val width = first.width
             val height = first.height
             val before = first.rgba
-            val second = cached(b)
+            val second = cached(b) ?: continue
             if (second.width != width || second.height != height) continue
             val after = second.rgba
             val blur = frame.blur

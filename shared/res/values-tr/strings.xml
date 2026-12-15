@@ -179,6 +179,15 @@
     <string name="settings_vibration">Titreşim</string>
     <string name="settings_timeline_snap">Zaman çizelgesinde yapışma</string>
     <string name="settings_legacy_rotation_dial">Eski döndürme kadranı</string>
+    <string name="settings_unsigned_tools">İmzasız araçlara izin ver</string>
+    <string name="settings_unsigned_tools_title">İmzasız araçlara izin verilsin mi?</string>
+    <string name="settings_unsigned_tools_text">Ardından Araçlar bölümünde dosyadan araç ekleyebilirsin, örneğin yaptığın bir aracı denemek için. AbsentMotion bu araçları kontrol etmedi, bu yüzden yalnızca güvendiklerini ekle. Bir araç yine de yalnızca izinlerinin izin verdiği şeyi yapabilir.</string>
+    <string name="settings_unsigned_tools_allow">İzin ver</string>
+    <string name="editor_missing_media_list">Bu dosyalar taşındı veya silindi. Bu adı taşıyan dosyayı kullanan tüm katmanları düzeltmek için birini değiştir.</string>
+    <plurals name="editor_missing_layers">
+        <item quantity="one">%1$s katman kullanıyor</item>
+        <item quantity="other">%1$s katman kullanıyor</item>
+    </plurals>
     <string name="settings_scrub_snap">Oynatma başlığı yer imlerine yapışır</string>
     <string name="settings_discord_status">Discord durumunda göster</string>
     <string name="settings_drag_past_edge">Ekran kenarının ötesine sürükle</string>
@@ -1038,7 +1047,7 @@
     <string name="unsupported_copy">Ayrıntıları kopyala</string>
     <string name="unsupported_copied">Ayrıntılar kopyalandı</string>
     <string name="export_error_encoder_busy">Telefonun video kodlayıcısı meşgul veya bu boyutu oluşturamıyor. Daha düşük bir çözünürlük ya da kare hızı deneyin.</string>
-    <string name="export_error_codec_busy">Telefonun video kod çözücüsü veya kodlayıcısı çalışmayı durdurdu. Video oynatan ya da kaydeden diğer uygulamaları kapatıp tekrar deneyin.</string>
+    <string name="export_error_codec_busy">Telefonun video kod çözücüsü veya kodlayıcısı kaydetme sırasında durdu. Tekrar deneyin ya da daha düşük bir çözünürlük veya kare hızı seçin.</string>
     <string name="export_note_software">Telefonun video kodlayıcısı meşgul olduğu için bu dışa aktarma daha yavaş olan yazılım kodlayıcısını kullanıyor.</string>
     <string name="export_note_checking">Dosya kontrol ediliyor…</string>
     <string name="export_note_retry">Video kodlayıcı çalışmayı durdurdu. Başka bir kodlayıcıyla yeniden deneniyor.</string>
@@ -1756,6 +1765,10 @@
     <string name="remap_clip_time">Klip zamanı</string>
     <string name="remap_reverse">Ters çevir</string>
     <string name="remap_turn_off">Kapat</string>
+    <string name="remap_graph">Zaman yeniden eşleme grafiği</string>
+    <string name="remap_preset_normal">Normal (0 → son)</string>
+    <string name="remap_preset_reverse">Ters (son → 0)</string>
+    <string name="remap_preset_scrub">İleri geri (ileri, geri, ileri)</string>
     <string name="speed_curve_custom">Özel</string>
     <string name="speed_curve_edit_hint">Düzenlemek için seçilen eğriye tekrar dokunun</string>
     <string name="speed_curve_graph">Hız eğrisi</string>
@@ -3048,7 +3061,14 @@
     <string name="record_overwrite">Kayıt sırasında üzerine yaz</string>
     <string name="history_record_keyframes">Anahtar kare kaydı</string>
     <string name="dafont_find">DaFont\'ta daha fazla yazı tipi bul</string>
-    <string name="dafont_hint">Bir yazı tipi indirin, sonra .zip dosyasını burada içe aktarın. Yayımlanan bir videoda kullanmadan önce lisansını kontrol edin.</string>
+    <string name="dafont_hint">Her yazı tipinin kendi lisansı vardır. Yayımlanan bir videoda kullanmadan önce lisansını kontrol edin.</string>
+    <string name="dafont_by">%1$s tarafından</string>
+    <string name="dafont_add">Ekle</string>
+    <string name="dafont_added">Eklendi</string>
+    <string name="dafont_licence_unknown">Lisans belirtilmemiş</string>
+    <string name="dafont_open_site">dafont.com\'da aç</string>
+    <string name="dafont_no_results">Yazı tipi bulunamadı</string>
+    <string name="dafont_failed">DaFont\'tan yazı tipleri yüklenemedi. İnternet bağlantınızı kontrol edin veya siteyi açın.</string>
     <string name="update_background_hint">AbsentMotion\'dan çıkabilirsiniz. İndirme devam eder ve yüklemeye hazır olduğunda bir bildirim sizi haberdar eder.</string>
     <string name="update_foreground_hint">İndirme bitene kadar AbsentMotion\'ı açık tutun.</string>
     <string name="update_hide">Gizle</string>

@@ -179,6 +179,15 @@
     <string name="settings_vibration">Vibration</string>
     <string name="settings_timeline_snap">Snapping in the timeline</string>
     <string name="settings_legacy_rotation_dial">Legacy rotation dial</string>
+    <string name="settings_unsigned_tools">Allow unsigned tools</string>
+    <string name="settings_unsigned_tools_title">Allow unsigned tools?</string>
+    <string name="settings_unsigned_tools_text">You can then add tools from a file in Tools, for example to test one you made. AbsentMotion has not checked these tools, so only add ones you trust. A tool can still only do what its permissions allow.</string>
+    <string name="settings_unsigned_tools_allow">Allow</string>
+    <string name="editor_missing_media_list">These files were moved or deleted. Replace one to fix every layer that uses a file with that name.</string>
+    <plurals name="editor_missing_layers">
+        <item quantity="one">Used by %1$s layer</item>
+        <item quantity="other">Used by %1$s layers</item>
+    </plurals>
     <string name="settings_scrub_snap">Playhead sticks to bookmarks</string>
     <string name="settings_discord_status">Show in Discord status</string>
     <string name="settings_drag_past_edge">Drag past the screen edge</string>
@@ -1049,7 +1058,7 @@
     <string name="unsupported_copy">Copy details</string>
     <string name="unsupported_copied">Details copied</string>
     <string name="export_error_encoder_busy">This phone\'s video encoder is busy or cannot make this size. Try a lower resolution or frame rate.</string>
-    <string name="export_error_codec_busy">The phone\'s video decoder or encoder stopped working. Close other apps that play or record video, then try again.</string>
+    <string name="export_error_codec_busy">The phone\'s video decoder or encoder stopped while saving. Try again, or pick a lower resolution or frame rate.</string>
     <string name="export_note_software">The phone\'s video encoder is busy, so this export uses the slower software encoder.</string>
     <string name="export_note_checking">Checking the file…</string>
     <string name="export_note_retry">The video encoder stopped working. Trying again with another encoder.</string>
@@ -1780,6 +1789,10 @@
     <string name="remap_clip_time">Clip time</string>
     <string name="remap_reverse">Reverse</string>
     <string name="remap_turn_off">Turn off</string>
+    <string name="remap_graph">Time remap graph</string>
+    <string name="remap_preset_normal">Normal (0 → end)</string>
+    <string name="remap_preset_reverse">Reverse (end → 0)</string>
+    <string name="remap_preset_scrub">Scrub (forward, back, forward)</string>
     <string name="speed_curve_custom">Custom</string>
     <string name="speed_curve_edit_hint">Tap the chosen curve again to edit it</string>
     <string name="speed_curve_graph">Speed curve</string>
@@ -3086,7 +3099,14 @@
     <string name="record_overwrite">Overwrite while recording</string>
     <string name="history_record_keyframes">Record keyframes</string>
     <string name="dafont_find">Find more fonts on DaFont</string>
-    <string name="dafont_hint">Download a font, then import the .zip here. Check its licence before using it in a published video.</string>
+    <string name="dafont_hint">Every font has its own licence. Check it before using a font in a published video.</string>
+    <string name="dafont_by">by %1$s</string>
+    <string name="dafont_add">Add</string>
+    <string name="dafont_added">Added</string>
+    <string name="dafont_licence_unknown">Licence not listed</string>
+    <string name="dafont_open_site">Open on dafont.com</string>
+    <string name="dafont_no_results">No fonts found</string>
+    <string name="dafont_failed">Couldn\'t load fonts from DaFont. Check your internet connection or open the site.</string>
     <string name="update_background_hint">You can leave AbsentMotion. The download keeps going, and a notification tells you when it\'s ready to install.</string>
     <string name="update_foreground_hint">Keep AbsentMotion open until the download finishes.</string>
     <string name="update_hide">Hide</string>

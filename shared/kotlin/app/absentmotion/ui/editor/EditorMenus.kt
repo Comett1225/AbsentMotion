@@ -50,8 +50,6 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.rememberCoroutineScope
 import app.absentmotion.editor.MultiSelect
 import app.absentmotion.editor.openCrop
-import app.absentmotion.editor.keepCopy
-import app.absentmotion.model.replaceMedia
 import app.absentmotion.model.remapped
 import app.absentmotion.model.outlineShape
 import app.absentmotion.audio.soundUri
@@ -210,7 +208,7 @@ internal fun LayerMenu(state: EditorState, position: PopupPositionProvider = Rig
     val video = media?.takeIf { it.video }
     val mediaRecord = media?.let { state.scene.media(it.uri) }
     if (mediaInfo && mediaRecord != null) {
-        MediaInfoDialog(mediaRecord, video != null, onReplace = { picked -> val kept = state.keepCopy(context, picked); if (!app.absentmotion.editor.inCache(context, kept.uri)) state.edit { s -> s.replaceMedia(mediaRecord.uri, kept, dropMarks = true) } }) { mediaInfo = false; onDismiss() }
+        MediaInfoDialog(mediaRecord, video != null, onReplace = { picked -> state.replaceMissing(context, sameNameMissing(state.scene, state.missingMedia, mediaRecord.uri), picked) }) { mediaInfo = false; onDismiss() }
         return
     }
     val saveElement = rememberSaveToMyElements(state)

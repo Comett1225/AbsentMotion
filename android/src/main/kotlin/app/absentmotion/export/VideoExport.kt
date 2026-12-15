@@ -356,6 +356,7 @@ private val HighRefused: MutableSet<String> = java.util.concurrent.ConcurrentHas
 internal object EncoderTrouble {
     val bad: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     @Volatile var last: String? = null
+    @Volatile var copying = false
 
     fun blameLast() { last?.let { bad += it } }
 }
@@ -538,7 +539,7 @@ private suspend fun encode(
                 fun perFrame(ns: Long) = "%.1f".format(java.util.Locale.ROOT, ns / 1e6 / count.coerceAtLeast(1))
                 Log.i("AMExport", "$count frames in ${spent[2] / 1_000_000} ms; per frame: ${perFrame(spent[2])} ms, drawing ${perFrame(spent[0] - spent[1])} ms, waiting for copies ${perFrame(spent[1])} ms")
             }
-            val copies = turn || crop != null || ExportDebug.forceBuffers || (Build.VERSION.SDK_INT < 33 && !openGl()) || !stampsPresentTime() || SwapchainExports.crashed(engine.appContext)
+            val copies = turn || crop != null || ExportDebug.forceBuffers || EncoderTrouble.copying || (Build.VERSION.SDK_INT < 33 && !openGl()) || !stampsPresentTime() || SwapchainExports.crashed(engine.appContext)
             var fellBack = false
             val target = if (copies) 0L else try { attach(input) } catch (e: IllegalStateException) {
                 if (e is kotlinx.coroutines.CancellationException || e is ExportError) throw e

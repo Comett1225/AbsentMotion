@@ -179,6 +179,14 @@
     <string name="settings_vibration">Rung</string>
     <string name="settings_timeline_snap">Bắt dính trên dòng thời gian</string>
     <string name="settings_legacy_rotation_dial">Vòng xoay kiểu cũ</string>
+    <string name="settings_unsigned_tools">Cho phép công cụ chưa ký</string>
+    <string name="settings_unsigned_tools_title">Cho phép công cụ chưa ký?</string>
+    <string name="settings_unsigned_tools_text">Sau đó bạn có thể thêm công cụ từ tệp trong Công cụ, ví dụ để thử công cụ bạn tự làm. AbsentMotion chưa kiểm tra các công cụ này, nên chỉ thêm những công cụ bạn tin tưởng. Một công cụ vẫn chỉ làm được những gì quyền của nó cho phép.</string>
+    <string name="settings_unsigned_tools_allow">Cho phép</string>
+    <string name="editor_missing_media_list">Các tệp này đã bị di chuyển hoặc xóa. Thay một tệp để sửa mọi lớp dùng tệp có tên đó.</string>
+    <plurals name="editor_missing_layers">
+        <item quantity="other">Được %1$s lớp sử dụng</item>
+    </plurals>
     <string name="settings_scrub_snap">Đầu phát dính vào dấu trang</string>
     <string name="settings_discord_status">Hiển thị trong trạng thái Discord</string>
     <string name="settings_drag_past_edge">Kéo vượt qua mép màn hình</string>
@@ -1025,7 +1033,7 @@
     <string name="unsupported_copy">Sao chép chi tiết</string>
     <string name="unsupported_copied">Đã sao chép chi tiết</string>
     <string name="export_error_encoder_busy">Bộ mã hóa video của điện thoại đang bận hoặc không hỗ trợ kích thước này. Hãy thử độ phân giải hoặc tốc độ khung hình thấp hơn.</string>
-    <string name="export_error_codec_busy">Bộ giải mã hoặc mã hóa video của điện thoại đã ngừng hoạt động. Hãy đóng các ứng dụng khác đang phát hoặc ghi video rồi thử lại.</string>
+    <string name="export_error_codec_busy">Bộ giải mã hoặc mã hóa video của điện thoại đã dừng trong lúc lưu. Hãy thử lại, hoặc chọn độ phân giải hoặc tốc độ khung hình thấp hơn.</string>
     <string name="export_note_software">Bộ mã hóa video của điện thoại đang bận, nên lần xuất này dùng bộ mã hóa phần mềm chậm hơn.</string>
     <string name="export_note_checking">Đang kiểm tra tệp…</string>
     <string name="export_note_retry">Bộ mã hóa video đã ngừng hoạt động. Đang thử lại với bộ mã hóa khác.</string>
@@ -1733,6 +1741,10 @@
     <string name="remap_clip_time">Thời gian clip</string>
     <string name="remap_reverse">Đảo ngược</string>
     <string name="remap_turn_off">Tắt</string>
+    <string name="remap_graph">Biểu đồ ánh xạ lại thời gian</string>
+    <string name="remap_preset_normal">Thường (0 → cuối)</string>
+    <string name="remap_preset_reverse">Đảo ngược (cuối → 0)</string>
+    <string name="remap_preset_scrub">Tua qua lại (tới, lui, tới)</string>
     <string name="speed_curve_custom">Tùy chỉnh</string>
     <string name="speed_curve_edit_hint">Nhấn lại vào đường cong đã chọn để chỉnh sửa</string>
     <string name="speed_curve_graph">Đường cong tốc độ</string>
@@ -3012,7 +3024,14 @@
     <string name="record_overwrite">Ghi đè khi đang ghi</string>
     <string name="history_record_keyframes">Ghi keyframe</string>
     <string name="dafont_find">Tìm thêm phông chữ trên DaFont</string>
-    <string name="dafont_hint">Tải phông chữ về, rồi nhập tệp .zip tại đây. Hãy kiểm tra giấy phép trước khi dùng trong video được đăng.</string>
+    <string name="dafont_hint">Mỗi phông chữ có giấy phép riêng. Hãy kiểm tra trước khi dùng phông chữ trong video được đăng.</string>
+    <string name="dafont_by">Tác giả: %1$s</string>
+    <string name="dafont_add">Thêm</string>
+    <string name="dafont_added">Đã thêm</string>
+    <string name="dafont_licence_unknown">Không ghi giấy phép</string>
+    <string name="dafont_open_site">Mở trên dafont.com</string>
+    <string name="dafont_no_results">Không tìm thấy phông chữ</string>
+    <string name="dafont_failed">Không thể tải phông chữ từ DaFont. Hãy kiểm tra kết nối internet hoặc mở trang web.</string>
     <string name="update_background_hint">Bạn có thể rời AbsentMotion. Quá trình tải xuống vẫn tiếp tục và một thông báo sẽ cho bạn biết khi bản cập nhật sẵn sàng để cài đặt.</string>
     <string name="update_foreground_hint">Hãy giữ AbsentMotion mở cho đến khi tải xuống xong.</string>
     <string name="update_hide">Ẩn</string>

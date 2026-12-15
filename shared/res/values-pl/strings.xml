@@ -179,6 +179,17 @@
     <string name="settings_vibration">Wibracje</string>
     <string name="settings_timeline_snap">Przyciąganie na osi czasu</string>
     <string name="settings_legacy_rotation_dial">Klasyczne pokrętło obrotu</string>
+    <string name="settings_unsigned_tools">Zezwalaj na niepodpisane narzędzia</string>
+    <string name="settings_unsigned_tools_title">Zezwolić na niepodpisane narzędzia?</string>
+    <string name="settings_unsigned_tools_text">Potem w Narzędziach możesz dodawać narzędzia z pliku, na przykład żeby przetestować własne. AbsentMotion nie sprawdził tych narzędzi, więc dodawaj tylko takie, którym ufasz. Narzędzie nadal może robić tylko to, na co pozwalają jego uprawnienia.</string>
+    <string name="settings_unsigned_tools_allow">Zezwól</string>
+    <string name="editor_missing_media_list">Te pliki zostały przeniesione lub usunięte. Zamień jeden, aby naprawić każdą warstwę używającą pliku o tej nazwie.</string>
+    <plurals name="editor_missing_layers">
+        <item quantity="one">Używany w %1$s warstwie</item>
+        <item quantity="few">Używany w %1$s warstwach</item>
+        <item quantity="many">Używany w %1$s warstwach</item>
+        <item quantity="other">Używany w %1$s warstwy</item>
+    </plurals>
     <string name="settings_scrub_snap">Głowica odtwarzania przylega do zakładek</string>
     <string name="settings_discord_status">Pokaż w statusie Discord</string>
     <string name="settings_drag_past_edge">Przeciąganie poza krawędź ekranu</string>
@@ -1064,7 +1075,7 @@
     <string name="unsupported_copy">Kopiuj szczegóły</string>
     <string name="unsupported_copied">Skopiowano szczegóły</string>
     <string name="export_error_encoder_busy">Enkoder wideo telefonu jest zajęty lub nie obsługuje tego rozmiaru. Spróbuj zmniejszyć rozdzielczość lub liczbę klatek na sekundę.</string>
-    <string name="export_error_codec_busy">Dekoder lub enkoder wideo telefonu przestał działać. Zamknij inne aplikacje odtwarzające lub nagrywające wideo i spróbuj ponownie.</string>
+    <string name="export_error_codec_busy">Dekoder lub enkoder wideo telefonu przestał działać podczas zapisywania. Spróbuj ponownie lub wybierz niższą rozdzielczość albo liczbę klatek na sekundę.</string>
     <string name="export_note_software">Enkoder wideo telefonu jest zajęty, więc do eksportu używany jest wolniejszy enkoder programowy.</string>
     <string name="export_note_checking">Sprawdzanie pliku…</string>
     <string name="export_note_retry">Enkoder wideo przestał działać. Ponawianie próby z innym enkoderem.</string>
@@ -1802,6 +1813,10 @@
     <string name="remap_clip_time">Czas klipu</string>
     <string name="remap_reverse">Odwróć</string>
     <string name="remap_turn_off">Wyłącz</string>
+    <string name="remap_graph">Wykres mapowania czasu</string>
+    <string name="remap_preset_normal">Normalnie (0 → koniec)</string>
+    <string name="remap_preset_reverse">Wstecz (koniec → 0)</string>
+    <string name="remap_preset_scrub">Przewijanie (do przodu, do tyłu, do przodu)</string>
     <string name="speed_curve_custom">Własna</string>
     <string name="speed_curve_edit_hint">Dotknij ponownie wybranej krzywej, aby ją edytować</string>
     <string name="speed_curve_graph">Krzywa prędkości</string>
@@ -3120,7 +3135,14 @@
     <string name="record_overwrite">Nadpisywanie podczas nagrywania</string>
     <string name="history_record_keyframes">Nagrywanie klatek kluczowych</string>
     <string name="dafont_find">Znajdź więcej czcionek w DaFont</string>
-    <string name="dafont_hint">Pobierz czcionkę, a potem zaimportuj tutaj plik .zip. Sprawdź jej licencję, zanim użyjesz jej w opublikowanym filmie.</string>
+    <string name="dafont_hint">Każda czcionka ma własną licencję. Sprawdź ją, zanim użyjesz czcionki w opublikowanym filmie.</string>
+    <string name="dafont_by">autor: %1$s</string>
+    <string name="dafont_add">Dodaj</string>
+    <string name="dafont_added">Dodano</string>
+    <string name="dafont_licence_unknown">Licencja nie jest podana</string>
+    <string name="dafont_open_site">Otwórz na dafont.com</string>
+    <string name="dafont_no_results">Nie znaleziono czcionek</string>
+    <string name="dafont_failed">Nie udało się wczytać czcionek z DaFont. Sprawdź połączenie z internetem lub otwórz stronę.</string>
     <string name="update_background_hint">Możesz wyjść z AbsentMotion. Pobieranie będzie trwać dalej, a powiadomienie da znać, gdy aktualizacja będzie gotowa do instalacji.</string>
     <string name="update_foreground_hint">Nie zamykaj AbsentMotion, dopóki pobieranie się nie skończy.</string>
     <string name="update_hide">Ukryj</string>

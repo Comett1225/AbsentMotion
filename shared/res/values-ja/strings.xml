@@ -179,6 +179,14 @@
     <string name="settings_vibration">振動</string>
     <string name="settings_timeline_snap">タイムラインでスナップ</string>
     <string name="settings_legacy_rotation_dial">従来の回転ダイヤル</string>
+    <string name="settings_unsigned_tools">署名のないツールを許可</string>
+    <string name="settings_unsigned_tools_title">署名のないツールを許可しますか？</string>
+    <string name="settings_unsigned_tools_text">許可すると、ツールで、ファイルからツールを追加できます。たとえば自作のツールを試すときに使えます。AbsentMotion はこれらのツールを確認していないため、信頼できるものだけを追加してください。ツールは、権限で許可された範囲のことしかできません。</string>
+    <string name="settings_unsigned_tools_allow">許可</string>
+    <string name="editor_missing_media_list">これらのファイルは移動または削除されました。1つ差し替えると、同じ名前のファイルを使うすべてのレイヤーが直ります。</string>
+    <plurals name="editor_missing_layers">
+        <item quantity="other">%1$s個のレイヤーで使用</item>
+    </plurals>
     <string name="settings_scrub_snap">再生ヘッドがブックマークに吸着</string>
     <string name="settings_discord_status">Discordのステータスに表示</string>
     <string name="settings_drag_past_edge">画面の端を越えてドラッグ</string>
@@ -1025,7 +1033,7 @@
     <string name="unsupported_copy">詳細をコピー</string>
     <string name="unsupported_copied">詳細をコピーしました</string>
     <string name="export_error_encoder_busy">この端末の動画エンコーダーがビジーか、このサイズに対応できません。解像度かフレームレートを下げてください。</string>
-    <string name="export_error_codec_busy">端末の動画デコーダーまたはエンコーダーが停止しました。動画を再生・録画している他のアプリを閉じて、もう一度お試しください。</string>
+    <string name="export_error_codec_busy">保存中に端末の動画デコーダーまたはエンコーダーが停止しました。もう一度お試しいただくか、解像度またはフレームレートを下げてください。</string>
     <string name="export_note_software">端末の動画エンコーダーがビジーなため、この書き出しでは遅いソフトウェアエンコーダーを使用します。</string>
     <string name="export_note_checking">ファイルを確認しています…</string>
     <string name="export_note_retry">動画エンコーダーが停止しました。別のエンコーダーで再試行します。</string>
@@ -1733,6 +1741,10 @@
     <string name="remap_clip_time">クリップの時間</string>
     <string name="remap_reverse">逆再生</string>
     <string name="remap_turn_off">オフにする</string>
+    <string name="remap_graph">タイムリマップのグラフ</string>
+    <string name="remap_preset_normal">通常 (0 → 終わり)</string>
+    <string name="remap_preset_reverse">逆再生 (終わり → 0)</string>
+    <string name="remap_preset_scrub">スクラブ (前、後ろ、前)</string>
     <string name="speed_curve_custom">カスタム</string>
     <string name="speed_curve_edit_hint">選択中のカーブをもう一度タップすると編集できます</string>
     <string name="speed_curve_graph">速度カーブ</string>
@@ -3012,7 +3024,14 @@
     <string name="record_overwrite">記録中に上書き</string>
     <string name="history_record_keyframes">キーフレームを記録</string>
     <string name="dafont_find">DaFontでフォントをもっと探す</string>
-    <string name="dafont_hint">フォントをダウンロードしてから、.zipをここで読み込んでください。公開する動画に使う前に、ライセンスを確認してください。</string>
+    <string name="dafont_hint">フォントごとにライセンスが異なります。公開する動画に使う前に、ライセンスを確認してください。</string>
+    <string name="dafont_by">作者: %1$s</string>
+    <string name="dafont_add">追加</string>
+    <string name="dafont_added">追加済み</string>
+    <string name="dafont_licence_unknown">ライセンスの記載なし</string>
+    <string name="dafont_open_site">dafont.comで開く</string>
+    <string name="dafont_no_results">フォントが見つかりません</string>
+    <string name="dafont_failed">DaFontからフォントを読み込めませんでした。インターネット接続を確認するか、サイトを開いてください。</string>
     <string name="update_background_hint">AbsentMotion を閉じても大丈夫です。ダウンロードは続き、インストールの準備ができたら通知でお知らせします。</string>
     <string name="update_foreground_hint">ダウンロードが終わるまで AbsentMotion を開いたままにしてください。</string>
     <string name="update_hide">隠す</string>

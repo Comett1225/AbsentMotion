@@ -509,6 +509,20 @@ private fun ChoicesBlock(@StringRes label: Int, note: (@Composable () -> Unit)? 
 }
 
 @Composable
+internal fun UnsignedToolsRow(settings: AppSettings) {
+    var ask by remember { mutableStateOf(false) }
+    SwitchRow(stringResource(R.string.settings_unsigned_tools), settings.allowUnsignedTools, enabled = true) { if (it) ask = true else settings.allowUnsignedTools = false }
+    if (ask) AppDialog(
+        onDismissRequest = { ask = false },
+        title = { Text(stringResource(R.string.settings_unsigned_tools_title), color = Am.Navy) },
+        text = { Text(stringResource(R.string.settings_unsigned_tools_text), color = Am.Navy) },
+        confirmButton = { DialogPill(stringResource(R.string.settings_unsigned_tools_allow)) { ask = false; settings.allowUnsignedTools = true } },
+        dismissButton = { DialogPill(stringResource(R.string.cancel), primary = false) { ask = false } },
+        containerColor = Am.Card,
+    )
+}
+
+@Composable
 private fun PreviewCopiesRow() {
     val context = LocalContext.current
     val made by VideoProxies.revision.collectAsState()

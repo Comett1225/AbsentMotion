@@ -179,6 +179,16 @@
     <string name="settings_vibration">Vibración</string>
     <string name="settings_timeline_snap">Ajuste magnético en la línea de tiempo</string>
     <string name="settings_legacy_rotation_dial">Selector de rotación clásico</string>
+    <string name="settings_unsigned_tools">Permitir herramientas sin firmar</string>
+    <string name="settings_unsigned_tools_title">¿Permitir herramientas sin firmar?</string>
+    <string name="settings_unsigned_tools_text">Después podrás añadir herramientas desde un archivo en Herramientas, por ejemplo para probar una que hayas hecho. AbsentMotion no ha comprobado estas herramientas, así que añade solo las que sean de confianza. Una herramienta solo puede hacer lo que permiten sus permisos.</string>
+    <string name="settings_unsigned_tools_allow">Permitir</string>
+    <string name="editor_missing_media_list">Estos archivos se movieron o se eliminaron. Sustituye uno para arreglar todas las capas que usan un archivo con ese nombre.</string>
+    <plurals name="editor_missing_layers">
+        <item quantity="one">Usado por %1$s capa</item>
+        <item quantity="many">Usado por %1$s capas</item>
+        <item quantity="other">Usado por %1$s capas</item>
+    </plurals>
     <string name="settings_scrub_snap">El cabezal se ajusta a los marcadores</string>
     <string name="settings_discord_status">Mostrar en el estado de Discord</string>
     <string name="settings_drag_past_edge">Arrastrar más allá del borde de la pantalla</string>
@@ -1051,7 +1061,7 @@
     <string name="unsupported_copy">Copiar detalles</string>
     <string name="unsupported_copied">Detalles copiados</string>
     <string name="export_error_encoder_busy">El codificador de vídeo de este móvil está ocupado o no puede generar este tamaño. Prueba con una resolución o una velocidad de fotogramas más baja.</string>
-    <string name="export_error_codec_busy">El decodificador o codificador de vídeo del móvil ha dejado de funcionar. Cierra otras aplicaciones que reproduzcan o graben vídeo y vuelve a intentarlo.</string>
+    <string name="export_error_codec_busy">El decodificador o codificador de vídeo del móvil se detuvo al guardar. Inténtalo de nuevo o elige una resolución o velocidad de fotogramas más baja.</string>
     <string name="export_note_software">El codificador de vídeo del móvil está ocupado, así que esta exportación usa el codificador por software, más lento.</string>
     <string name="export_note_checking">Comprobando el archivo…</string>
     <string name="export_note_retry">El codificador de vídeo ha dejado de funcionar. Se reintenta con otro codificador.</string>
@@ -1779,6 +1789,10 @@
     <string name="remap_clip_time">Tiempo del clip</string>
     <string name="remap_reverse">Invertir</string>
     <string name="remap_turn_off">Desactivar</string>
+    <string name="remap_graph">Gráfico de remapeo de tiempo</string>
+    <string name="remap_preset_normal">Normal (0 → final)</string>
+    <string name="remap_preset_reverse">Invertido (final → 0)</string>
+    <string name="remap_preset_scrub">Vaivén (adelante, atrás, adelante)</string>
     <string name="speed_curve_custom">Personalizada</string>
     <string name="speed_curve_edit_hint">Toca otra vez la curva elegida para editarla</string>
     <string name="speed_curve_graph">Curva de velocidad</string>
@@ -3084,7 +3098,14 @@
     <string name="record_overwrite">Sobrescribir al grabar</string>
     <string name="history_record_keyframes">Grabar fotogramas clave</string>
     <string name="dafont_find">Buscar más fuentes en DaFont</string>
-    <string name="dafont_hint">Descarga una fuente y luego importa el .zip aquí. Revisa su licencia antes de usarla en un vídeo publicado.</string>
+    <string name="dafont_hint">Cada fuente tiene su propia licencia. Revísala antes de usar una fuente en un vídeo publicado.</string>
+    <string name="dafont_by">por %1$s</string>
+    <string name="dafont_add">Añadir</string>
+    <string name="dafont_added">Añadida</string>
+    <string name="dafont_licence_unknown">Licencia no indicada</string>
+    <string name="dafont_open_site">Abrir en dafont.com</string>
+    <string name="dafont_no_results">No se han encontrado fuentes</string>
+    <string name="dafont_failed">No se han podido cargar las fuentes de DaFont. Revisa tu conexión a internet o abre el sitio web.</string>
     <string name="update_background_hint">Puedes salir de AbsentMotion. La descarga continúa y una notificación te avisará cuando esté lista para instalar.</string>
     <string name="update_foreground_hint">Mantén AbsentMotion abierta hasta que termine la descarga.</string>
     <string name="update_hide">Ocultar</string>

@@ -380,6 +380,7 @@ internal suspend fun <T> retryingEncoder(note: (UiText) -> Unit, attempt: suspen
     EncoderTrouble.blameLast()
     runCatching { android.util.Log.w("AMExport", "the encoder failed, trying once more with another one", t) }
     note(txt(R.string.export_note_retry))
+    EncoderTrouble.copying = true
     try {
         attempt()
     } catch (again: Throwable) {
@@ -387,6 +388,8 @@ internal suspend fun <T> retryingEncoder(note: (UiText) -> Unit, attempt: suspen
         blamed?.let { EncoderTrouble.bad -= it }
         t.addSuppressed(again)
         throw t
+    } finally {
+        EncoderTrouble.copying = false
     }
 }
 

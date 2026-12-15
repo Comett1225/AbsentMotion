@@ -179,6 +179,14 @@
     <string name="settings_vibration">震動</string>
     <string name="settings_timeline_snap">時間軸吸附</string>
     <string name="settings_legacy_rotation_dial">舊版旋轉撥盤</string>
+    <string name="settings_unsigned_tools">允許未簽署的工具</string>
+    <string name="settings_unsigned_tools_title">允許未簽署的工具？</string>
+    <string name="settings_unsigned_tools_text">之後你可以在工具中從檔案新增工具，例如測試你自己做的工具。AbsentMotion 沒有檢查過這些工具，所以只新增你信任的。工具仍然只能做其權限允許的事。</string>
+    <string name="settings_unsigned_tools_allow">允許</string>
+    <string name="editor_missing_media_list">這些檔案已被移動或刪除。替換其中一個，即可修復所有使用該名稱檔案的圖層。</string>
+    <plurals name="editor_missing_layers">
+        <item quantity="other">被 %1$s 個圖層使用</item>
+    </plurals>
     <string name="settings_scrub_snap">播放頭吸附到書籤</string>
     <string name="settings_discord_status">在 Discord 狀態中顯示</string>
     <string name="settings_drag_past_edge">拖曳越過螢幕邊緣</string>
@@ -1025,7 +1033,7 @@
     <string name="unsupported_copy">複製詳細資料</string>
     <string name="unsupported_copied">已複製詳細資料</string>
     <string name="export_error_encoder_busy">手機的影片編碼器忙碌中，或無法處理此尺寸。請降低解析度或影格速率後再試。</string>
-    <string name="export_error_codec_busy">手機的影片解碼器或編碼器已停止運作。請關閉其他播放或錄製影片的應用程式後再試。</string>
+    <string name="export_error_codec_busy">手機的影片解碼器或編碼器在儲存時停止運作。請再試一次，或選擇較低的解析度或影格率。</string>
     <string name="export_note_software">手機的影片編碼器忙碌中，此次匯出將使用較慢的軟體編碼器。</string>
     <string name="export_note_checking">正在檢查檔案…</string>
     <string name="export_note_retry">影片編碼器已停止運作，正在使用其他編碼器重試。</string>
@@ -1733,6 +1741,10 @@
     <string name="remap_clip_time">片段時間</string>
     <string name="remap_reverse">反轉</string>
     <string name="remap_turn_off">關閉</string>
+    <string name="remap_graph">時間重新映射圖表</string>
+    <string name="remap_preset_normal">正常 (0 → 結尾)</string>
+    <string name="remap_preset_reverse">反轉 (結尾 → 0)</string>
+    <string name="remap_preset_scrub">來回拖動 (前進、後退、前進)</string>
     <string name="speed_curve_custom">自訂</string>
     <string name="speed_curve_edit_hint">再次點選所選曲線以進行編輯</string>
     <string name="speed_curve_graph">速度曲線</string>
@@ -3012,7 +3024,14 @@
     <string name="record_overwrite">錄製時覆寫</string>
     <string name="history_record_keyframes">錄製關鍵影格</string>
     <string name="dafont_find">在DaFont上尋找更多字型</string>
-    <string name="dafont_hint">下載字型後，在此匯入.zip檔案。在已發布的影片中使用前，請先查看其授權條款。</string>
+    <string name="dafont_hint">每款字型都有各自的授權條款。在已發布的影片中使用前，請先查看。</string>
+    <string name="dafont_by">作者：%1$s</string>
+    <string name="dafont_add">新增</string>
+    <string name="dafont_added">已新增</string>
+    <string name="dafont_licence_unknown">未註明授權條款</string>
+    <string name="dafont_open_site">在 dafont.com 開啟</string>
+    <string name="dafont_no_results">找不到字型</string>
+    <string name="dafont_failed">無法從 DaFont 載入字型。請檢查網路連線，或開啟網站。</string>
     <string name="update_background_hint">你可以離開 AbsentMotion。下載會繼續進行，準備好安裝時會有通知提醒你。</string>
     <string name="update_foreground_hint">下載完成前請讓 AbsentMotion 保持開啟。</string>
     <string name="update_hide">隱藏</string>

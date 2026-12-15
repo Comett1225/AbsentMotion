@@ -179,6 +179,15 @@
     <string name="settings_vibration">Trillen</string>
     <string name="settings_timeline_snap">Magnetisch uitlijnen op de tijdlijn</string>
     <string name="settings_legacy_rotation_dial">Klassieke draaischijf</string>
+    <string name="settings_unsigned_tools">Niet-ondertekende tools toestaan</string>
+    <string name="settings_unsigned_tools_title">Niet-ondertekende tools toestaan?</string>
+    <string name="settings_unsigned_tools_text">Daarna kun je in Tools tools uit een bestand toevoegen, bijvoorbeeld om er een te testen die je zelf hebt gemaakt. AbsentMotion heeft deze tools niet gecontroleerd, dus voeg alleen tools toe die je vertrouwt. Een tool kan nog steeds alleen doen wat zijn rechten toestaan.</string>
+    <string name="settings_unsigned_tools_allow">Toestaan</string>
+    <string name="editor_missing_media_list">Deze bestanden zijn verplaatst of verwijderd. Vervang een bestand om elke laag te herstellen die een bestand met die naam gebruikt.</string>
+    <plurals name="editor_missing_layers">
+        <item quantity="one">Gebruikt door %1$s laag</item>
+        <item quantity="other">Gebruikt door %1$s lagen</item>
+    </plurals>
     <string name="settings_scrub_snap">Afspeelkop springt naar bladwijzers</string>
     <string name="settings_discord_status">Tonen in Discord-status</string>
     <string name="settings_drag_past_edge">Voorbij de schermrand slepen</string>
@@ -1038,7 +1047,7 @@
     <string name="unsupported_copy">Details kopiëren</string>
     <string name="unsupported_copied">Details gekopieerd</string>
     <string name="export_error_encoder_busy">De video-encoder van deze telefoon is bezet of kan dit formaat niet maken. Probeer een lagere resolutie of framesnelheid.</string>
-    <string name="export_error_codec_busy">De videodecoder of -encoder van de telefoon werkt niet meer. Sluit andere apps die video afspelen of opnemen en probeer het opnieuw.</string>
+    <string name="export_error_codec_busy">De videodecoder of -encoder van de telefoon is gestopt tijdens het opslaan. Probeer het opnieuw of kies een lagere resolutie of framesnelheid.</string>
     <string name="export_note_software">De video-encoder van de telefoon is bezet, dus deze export gebruikt de langzamere software-encoder.</string>
     <string name="export_note_checking">Bestand controleren…</string>
     <string name="export_note_retry">De video-encoder werkt niet meer. Opnieuw proberen met een andere encoder.</string>
@@ -1756,6 +1765,10 @@
     <string name="remap_clip_time">Cliptijd</string>
     <string name="remap_reverse">Omkeren</string>
     <string name="remap_turn_off">Uitzetten</string>
+    <string name="remap_graph">Tijdremapgrafiek</string>
+    <string name="remap_preset_normal">Normaal (0 → einde)</string>
+    <string name="remap_preset_reverse">Omgekeerd (einde → 0)</string>
+    <string name="remap_preset_scrub">Heen en weer (vooruit, terug, vooruit)</string>
     <string name="speed_curve_custom">Aangepast</string>
     <string name="speed_curve_edit_hint">Tik nogmaals op de gekozen curve om hem te bewerken</string>
     <string name="speed_curve_graph">Snelheidscurve</string>
@@ -3048,7 +3061,14 @@
     <string name="record_overwrite">Overschrijven tijdens opnemen</string>
     <string name="history_record_keyframes">Keyframes opnemen</string>
     <string name="dafont_find">Meer lettertypen zoeken op DaFont</string>
-    <string name="dafont_hint">Download een lettertype en importeer de .zip hier. Controleer de licentie voordat je het in een gepubliceerde video gebruikt.</string>
+    <string name="dafont_hint">Elk lettertype heeft een eigen licentie. Controleer die voordat je een lettertype in een gepubliceerde video gebruikt.</string>
+    <string name="dafont_by">door %1$s</string>
+    <string name="dafont_add">Toevoegen</string>
+    <string name="dafont_added">Toegevoegd</string>
+    <string name="dafont_licence_unknown">Licentie niet vermeld</string>
+    <string name="dafont_open_site">Openen op dafont.com</string>
+    <string name="dafont_no_results">Geen lettertypen gevonden</string>
+    <string name="dafont_failed">Kan geen lettertypen van DaFont laden. Controleer je internetverbinding of open de website.</string>
     <string name="update_background_hint">Je kunt AbsentMotion verlaten. De download gaat door en je krijgt een melding zodra de update klaar is om te installeren.</string>
     <string name="update_foreground_hint">Houd AbsentMotion open tot de download klaar is.</string>
     <string name="update_hide">Verbergen</string>

@@ -179,6 +179,15 @@
     <string name="settings_vibration">वाइब्रेशन</string>
     <string name="settings_timeline_snap">टाइमलाइन में स्नैपिंग</string>
     <string name="settings_legacy_rotation_dial">पुराना रोटेशन डायल</string>
+    <string name="settings_unsigned_tools">बिना हस्ताक्षर वाले टूल की अनुमति दें</string>
+    <string name="settings_unsigned_tools_title">बिना हस्ताक्षर वाले टूल की अनुमति दें?</string>
+    <string name="settings_unsigned_tools_text">इसके बाद आप टूल्स में फ़ाइल से टूल जोड़ सकते हैं, जैसे अपना बनाया टूल टेस्ट करने के लिए। AbsentMotion ने इन टूल्स को जाँचा नहीं है, इसलिए सिर्फ़ भरोसेमंद टूल ही जोड़ें। फिर भी कोई टूल वही कर सकता है जिसकी उसकी अनुमतियाँ इजाज़त देती हैं।</string>
+    <string name="settings_unsigned_tools_allow">अनुमति दें</string>
+    <string name="editor_missing_media_list">ये फ़ाइलें हटा दी गई हैं या मिटा दी गई हैं। एक फ़ाइल बदलने से उस नाम की फ़ाइल इस्तेमाल करने वाली हर लेयर ठीक हो जाएगी।</string>
+    <plurals name="editor_missing_layers">
+        <item quantity="one">%1$s लेयर में इस्तेमाल हुआ</item>
+        <item quantity="other">%1$s लेयर में इस्तेमाल हुआ</item>
+    </plurals>
     <string name="settings_scrub_snap">प्लेहेड बुकमार्क पर रुकेगा</string>
     <string name="settings_discord_status">Discord स्टेटस में दिखाएं</string>
     <string name="settings_drag_past_edge">स्क्रीन के किनारे से आगे खींचना</string>
@@ -1038,7 +1047,7 @@
     <string name="unsupported_copy">विवरण कॉपी करें</string>
     <string name="unsupported_copied">विवरण कॉपी हो गए</string>
     <string name="export_error_encoder_busy">इस फ़ोन का वीडियो एनकोडर व्यस्त है या यह साइज़ नहीं बना सकता। कम रेज़ोल्यूशन या फ़्रेम रेट आज़माएँ।</string>
-    <string name="export_error_codec_busy">फ़ोन का वीडियो डिकोडर या एनकोडर काम करना बंद हो गया। वीडियो चलाने या रिकॉर्ड करने वाले दूसरे ऐप्स बंद करें, फिर दोबारा कोशिश करें।</string>
+    <string name="export_error_codec_busy">फ़ोन का वीडियो डिकोडर या एनकोडर सेव करते समय बंद हो गया। दोबारा कोशिश करें, या कम रिज़ोल्यूशन या फ़्रेम रेट चुनें।</string>
     <string name="export_note_software">फ़ोन का वीडियो एनकोडर व्यस्त है, इसलिए यह एक्सपोर्ट धीमे सॉफ़्टवेयर एनकोडर से हो रहा है।</string>
     <string name="export_note_checking">फ़ाइल जाँची जा रही है…</string>
     <string name="export_note_retry">वीडियो एनकोडर ने काम करना बंद कर दिया। किसी दूसरे एनकोडर के साथ फिर कोशिश की जा रही है।</string>
@@ -1756,6 +1765,10 @@
     <string name="remap_clip_time">क्लिप का समय</string>
     <string name="remap_reverse">उल्टा करें</string>
     <string name="remap_turn_off">बंद करें</string>
+    <string name="remap_graph">टाइम रीमैप ग्राफ़</string>
+    <string name="remap_preset_normal">सामान्य (0 → अंत)</string>
+    <string name="remap_preset_reverse">उल्टा (अंत → 0)</string>
+    <string name="remap_preset_scrub">स्क्रब (आगे, पीछे, आगे)</string>
     <string name="speed_curve_custom">कस्टम</string>
     <string name="speed_curve_edit_hint">चुने गए कर्व को एडिट करने के लिए उस पर दोबारा टैप करें</string>
     <string name="speed_curve_graph">स्पीड कर्व</string>
@@ -3048,7 +3061,14 @@
     <string name="record_overwrite">रिकॉर्डिंग के दौरान ओवरराइट</string>
     <string name="history_record_keyframes">कीफ़्रेम रिकॉर्ड करें</string>
     <string name="dafont_find">DaFont पर और फ़ॉन्ट खोजें</string>
-    <string name="dafont_hint">कोई फ़ॉन्ट डाउनलोड करें, फिर .zip यहाँ इम्पोर्ट करें। प्रकाशित वीडियो में इस्तेमाल करने से पहले इसका लाइसेंस जाँच लें।</string>
+    <string name="dafont_hint">हर फ़ॉन्ट का अपना लाइसेंस होता है। प्रकाशित वीडियो में फ़ॉन्ट इस्तेमाल करने से पहले उसे जाँच लें।</string>
+    <string name="dafont_by">%1$s द्वारा</string>
+    <string name="dafont_add">जोड़ें</string>
+    <string name="dafont_added">जोड़ा गया</string>
+    <string name="dafont_licence_unknown">लाइसेंस नहीं बताया गया</string>
+    <string name="dafont_open_site">dafont.com पर खोलें</string>
+    <string name="dafont_no_results">कोई फ़ॉन्ट नहीं मिला</string>
+    <string name="dafont_failed">DaFont से फ़ॉन्ट लोड नहीं हो सके। अपना इंटरनेट कनेक्शन जाँचें या साइट खोलें।</string>
     <string name="update_background_hint">आप AbsentMotion से बाहर जा सकते हैं। डाउनलोड चलता रहेगा, और इंस्टॉल के लिए तैयार होने पर एक सूचना आपको बताएगी।</string>
     <string name="update_foreground_hint">डाउनलोड पूरा होने तक AbsentMotion खुला रखें।</string>
     <string name="update_hide">छिपाएँ</string>

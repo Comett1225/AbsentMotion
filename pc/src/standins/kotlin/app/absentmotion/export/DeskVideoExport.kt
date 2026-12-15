@@ -100,6 +100,7 @@ internal object EncoderTrouble {
     private val badScoped = java.util.concurrent.ConcurrentHashMap<String, Long>()
     private const val EXPIRE_MS = 10L * 60_000L
     @Volatile var last: String? = null
+    @Volatile var copying = false
 
     private fun key(name: String, codec: Codec, width: Int, height: Int): String {
         val bucket = maxOf(width, height) / 720

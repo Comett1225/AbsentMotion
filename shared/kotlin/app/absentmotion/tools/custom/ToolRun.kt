@@ -735,7 +735,8 @@ sealed interface ToolEnd {
 internal fun usableTool(store: ToolStore, tool: InstalledTool): InstalledTool {
     val fresh = store.find(tool.key) ?: throw ToolProblem(txt(R.string.ctool_changed))
     if (fresh.revoked) throw ToolProblem(txt(R.string.ctool_revoked))
-    if (fresh.changed || !fresh.signed && !ToolVerification.off || !fresh.assetsIntact()) throw ToolProblem(txt(R.string.ctool_changed))
+    if (fresh.changed || !fresh.assetsIntact()) throw ToolProblem(txt(R.string.ctool_changed))
+    if (!fresh.signed && !ToolVerification.off) throw ToolProblem(txt(R.string.ctool_not_signed))
     if (!fresh.enabled) throw ToolProblem(txt(R.string.ctool_turned_off))
     return fresh
 }

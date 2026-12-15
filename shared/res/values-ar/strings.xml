@@ -179,6 +179,19 @@
     <string name="settings_vibration">الاهتزاز</string>
     <string name="settings_timeline_snap">المحاذاة في الخط الزمني</string>
     <string name="settings_legacy_rotation_dial">قرص التدوير القديم</string>
+    <string name="settings_unsigned_tools">السماح بالأدوات غير الموقّعة</string>
+    <string name="settings_unsigned_tools_title">السماح بالأدوات غير الموقّعة؟</string>
+    <string name="settings_unsigned_tools_text">يمكنك بعد ذلك إضافة أدوات من ملف في الأدوات، مثلًا لتجربة أداة صنعتها. لم يفحص AbsentMotion هذه الأدوات، لذا أضف فقط ما تثق به. ومع ذلك لا تستطيع الأداة فعل سوى ما تسمح به أذوناتها.</string>
+    <string name="settings_unsigned_tools_allow">السماح</string>
+    <string name="editor_missing_media_list">تم نقل هذه الملفات أو حذفها. استبدل ملفًا واحدًا لإصلاح كل طبقة تستخدم ملفًا بهذا الاسم.</string>
+    <plurals name="editor_missing_layers">
+        <item quantity="zero">مستخدم في %1$s طبقة</item>
+        <item quantity="one">مستخدم في طبقة واحدة (%1$s)</item>
+        <item quantity="two">مستخدم في طبقتين (%1$s)</item>
+        <item quantity="few">مستخدم في %1$s طبقات</item>
+        <item quantity="many">مستخدم في %1$s طبقة</item>
+        <item quantity="other">مستخدم في %1$s طبقة</item>
+    </plurals>
     <string name="settings_scrub_snap">يلتصق رأس التشغيل بالإشارات المرجعية</string>
     <string name="settings_discord_status">إظهار في حالة Discord</string>
     <string name="settings_drag_past_edge">السحب إلى ما بعد حافة الشاشة</string>
@@ -1090,7 +1103,7 @@
     <string name="unsupported_copy">نسخ التفاصيل</string>
     <string name="unsupported_copied">تم نسخ التفاصيل</string>
     <string name="export_error_encoder_busy">مُرمِّز الفيديو في هذا الهاتف مشغول أو لا يستطيع إنتاج هذا الحجم. جرّب دقة أو معدل إطارات أقل.</string>
-    <string name="export_error_codec_busy">توقف مُفكِّك ترميز الفيديو أو مُرمِّزه في الهاتف عن العمل. أغلق التطبيقات الأخرى التي تشغّل الفيديو أو تسجله، ثم حاول مرة أخرى.</string>
+    <string name="export_error_codec_busy">توقّف مُفكِّك ترميز الفيديو أو مُرمِّزه في الهاتف أثناء الحفظ. أعد المحاولة، أو اختر دقة أو معدل إطارات أقل.</string>
     <string name="export_note_software">مُرمِّز الفيديو في الهاتف مشغول، لذا يستخدم هذا التصدير مُرمِّز البرمجيات الأبطأ.</string>
     <string name="export_note_checking">جارٍ فحص الملف…</string>
     <string name="export_note_retry">توقف مُرمّز الفيديو عن العمل. تجري المحاولة مجددًا بمُرمّز آخر.</string>
@@ -1848,6 +1861,10 @@
     <string name="remap_clip_time">وقت المقطع</string>
     <string name="remap_reverse">عكس</string>
     <string name="remap_turn_off">إيقاف</string>
+    <string name="remap_graph">مخطط إعادة تعيين الوقت</string>
+    <string name="remap_preset_normal">عادي (0 ← النهاية)</string>
+    <string name="remap_preset_reverse">عكس (النهاية ← 0)</string>
+    <string name="remap_preset_scrub">تمرير (للأمام، للخلف، للأمام)</string>
     <string name="speed_curve_custom">مخصص</string>
     <string name="speed_curve_edit_hint">اضغط على المنحنى المختار مرة أخرى لتعديله</string>
     <string name="speed_curve_graph">منحنى السرعة</string>
@@ -3192,7 +3209,14 @@
     <string name="record_overwrite">استبدال أثناء التسجيل</string>
     <string name="history_record_keyframes">تسجيل إطارات مفتاحية</string>
     <string name="dafont_find">ابحث عن المزيد من الخطوط على DaFont</string>
-    <string name="dafont_hint">نزّل خطًا ثم استورد ملف .zip هنا. تحقّق من ترخيصه قبل استخدامه في فيديو منشور.</string>
+    <string name="dafont_hint">لكل خط ترخيصه الخاص. تحقّق منه قبل استخدام الخط في فيديو منشور.</string>
+    <string name="dafont_by">بواسطة %1$s</string>
+    <string name="dafont_add">إضافة</string>
+    <string name="dafont_added">تمت الإضافة</string>
+    <string name="dafont_licence_unknown">الترخيص غير مذكور</string>
+    <string name="dafont_open_site">فتح على dafont.com</string>
+    <string name="dafont_no_results">لم يتم العثور على خطوط</string>
+    <string name="dafont_failed">تعذر تحميل الخطوط من DaFont. تحقّق من اتصالك بالإنترنت أو افتح الموقع.</string>
     <string name="update_background_hint">يمكنك مغادرة AbsentMotion. سيستمر التنزيل، وسيُعلمك إشعار عندما يصبح جاهزًا للتثبيت.</string>
     <string name="update_foreground_hint">أبقِ AbsentMotion مفتوحًا حتى ينتهي التنزيل.</string>
     <string name="update_hide">إخفاء</string>

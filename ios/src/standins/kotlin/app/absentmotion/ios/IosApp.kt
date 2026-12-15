@@ -1,5 +1,6 @@
 package app.absentmotion.ios
 
+import app.absentmotion.desk.DeskTyping
 import app.absentmotion.ui.tutorial.TutorialHost
 import app.absentmotion.globalState
 import androidx.compose.foundation.LocalIndication
@@ -613,7 +614,7 @@ fun MainViewController(): UIViewController {
         app.editor?.let { it.playing = false; app.engine.audio?.stop() }
     }
     return ComposeUIViewController(configure = { onFocusBehavior = androidx.compose.ui.uikit.OnFocusBehavior.DoNothing }) {
-        IosApp(app)
+        DeskTyping.Track { IosApp(app) }
     }
 }
 

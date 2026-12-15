@@ -179,6 +179,15 @@
     <string name="settings_vibration">وائبریشن</string>
     <string name="settings_timeline_snap">ٹائم لائن میں اسنیپنگ</string>
     <string name="settings_legacy_rotation_dial">پرانا روٹیشن ڈائل</string>
+    <string name="settings_unsigned_tools">غیر دستخط شدہ ٹولز کی اجازت دیں</string>
+    <string name="settings_unsigned_tools_title">غیر دستخط شدہ ٹولز کی اجازت دیں؟</string>
+    <string name="settings_unsigned_tools_text">اس کے بعد آپ ٹولز میں فائل سے ٹولز شامل کر سکتے ہیں، مثلاً اپنا بنایا ہوا ٹول آزمانے کے لیے۔ ‏AbsentMotion نے ان ٹولز کی جانچ نہیں کی، اس لیے صرف قابلِ اعتماد ٹولز شامل کریں۔ ٹول پھر بھی صرف وہی کر سکتا ہے جس کی اس کی اجازتیں دیں۔</string>
+    <string name="settings_unsigned_tools_allow">اجازت دیں</string>
+    <string name="editor_missing_media_list">یہ فائلیں منتقل یا حذف کر دی گئی ہیں۔ ایک فائل بدلنے سے اس نام کی فائل استعمال کرنے والی ہر لیئر ٹھیک ہو جائے گی۔</string>
+    <plurals name="editor_missing_layers">
+        <item quantity="one">‏%1$s لیئر میں استعمال ہوا</item>
+        <item quantity="other">‏%1$s لیئرز میں استعمال ہوا</item>
+    </plurals>
     <string name="settings_scrub_snap">پلے ہیڈ بک مارکس سے چپک جائے</string>
     <string name="settings_discord_status">‏Discord اسٹیٹس میں دکھائیں</string>
     <string name="settings_drag_past_edge">اسکرین کے کنارے سے آگے گھسیٹنا</string>
@@ -1038,7 +1047,7 @@
     <string name="unsupported_copy">تفصیلات کاپی کریں</string>
     <string name="unsupported_copied">تفصیلات کاپی ہو گئیں</string>
     <string name="export_error_encoder_busy">اس فون کا ویڈیو انکوڈر مصروف ہے یا یہ سائز نہیں بنا سکتا۔ کم ریزولوشن یا فریم ریٹ آزمائیں۔</string>
-    <string name="export_error_codec_busy">فون کا ویڈیو ڈی کوڈر یا انکوڈر کام کرنا بند ہو گیا۔ ویڈیو چلانے یا ریکارڈ کرنے والی دیگر ایپس بند کریں، پھر دوبارہ کوشش کریں۔</string>
+    <string name="export_error_codec_busy">فون کا ویڈیو ڈی کوڈر یا انکوڈر محفوظ کرتے وقت رک گیا۔ دوبارہ کوشش کریں، یا کم ریزولوشن یا فریم ریٹ منتخب کریں۔</string>
     <string name="export_note_software">فون کا ویڈیو انکوڈر مصروف ہے، اس لیے یہ ایکسپورٹ سست سافٹ ویئر انکوڈر استعمال کرتا ہے۔</string>
     <string name="export_note_checking">فائل چیک کی جا رہی ہے…</string>
     <string name="export_note_retry">ویڈیو انکوڈر کام کرنا بند ہو گیا۔ دوسرے انکوڈر کے ساتھ دوبارہ کوشش کی جا رہی ہے۔</string>
@@ -1756,6 +1765,10 @@
     <string name="remap_clip_time">کلپ کا وقت</string>
     <string name="remap_reverse">الٹا کریں</string>
     <string name="remap_turn_off">بند کریں</string>
+    <string name="remap_graph">ٹائم ری میپ گراف</string>
+    <string name="remap_preset_normal">نارمل (0 ← آخر)</string>
+    <string name="remap_preset_reverse">الٹا (آخر ← 0)</string>
+    <string name="remap_preset_scrub">آگے پیچھے (آگے، پیچھے، آگے)</string>
     <string name="speed_curve_custom">کسٹم</string>
     <string name="speed_curve_edit_hint">ترمیم کے لیے منتخب کرو پر دوبارہ ٹیپ کریں</string>
     <string name="speed_curve_graph">اسپیڈ کرو</string>
@@ -3048,7 +3061,14 @@
     <string name="record_overwrite">ریکارڈنگ کے دوران اوور رائٹ</string>
     <string name="history_record_keyframes">کی فریمز ریکارڈ کریں</string>
     <string name="dafont_find">‏DaFont پر مزید فونٹس تلاش کریں</string>
-    <string name="dafont_hint">فونٹ ڈاؤن لوڈ کریں، پھر .zip یہاں امپورٹ کریں۔ شائع شدہ ویڈیو میں استعمال کرنے سے پہلے اس کا لائسنس چیک کریں۔</string>
+    <string name="dafont_hint">ہر فونٹ کا اپنا لائسنس ہوتا ہے۔ شائع شدہ ویڈیو میں فونٹ استعمال کرنے سے پہلے اسے چیک کریں۔</string>
+    <string name="dafont_by">تخلیق کار: %1$s</string>
+    <string name="dafont_add">شامل کریں</string>
+    <string name="dafont_added">شامل ہو گیا</string>
+    <string name="dafont_licence_unknown">لائسنس درج نہیں</string>
+    <string name="dafont_open_site">‏dafont.com پر کھولیں</string>
+    <string name="dafont_no_results">کوئی فونٹ نہیں ملا</string>
+    <string name="dafont_failed">‏DaFont سے فونٹس لوڈ نہیں ہو سکے۔ اپنا انٹرنیٹ کنکشن چیک کریں یا سائٹ کھولیں۔</string>
     <string name="update_background_hint">آپ AbsentMotion سے باہر جا سکتے ہیں۔ ڈاؤن لوڈ جاری رہے گا، اور انسٹال کے لیے تیار ہونے پر ایک اطلاع آپ کو بتائے گی۔</string>
     <string name="update_foreground_hint">ڈاؤن لوڈ مکمل ہونے تک AbsentMotion کھلا رکھیں۔</string>
     <string name="update_hide">چھپائیں</string>

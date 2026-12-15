@@ -179,6 +179,14 @@
     <string name="settings_vibration">Getaran</string>
     <string name="settings_timeline_snap">Magnet di timeline</string>
     <string name="settings_legacy_rotation_dial">Dial rotasi lama</string>
+    <string name="settings_unsigned_tools">Izinkan alat tanpa tanda tangan</string>
+    <string name="settings_unsigned_tools_title">Izinkan alat tanpa tanda tangan?</string>
+    <string name="settings_unsigned_tools_text">Setelah itu, Anda bisa menambahkan alat dari file di Alat, misalnya untuk menguji alat buatan Anda. AbsentMotion belum memeriksa alat ini, jadi tambahkan hanya yang Anda percaya. Alat tetap hanya bisa melakukan yang diizinkan oleh izinnya.</string>
+    <string name="settings_unsigned_tools_allow">Izinkan</string>
+    <string name="editor_missing_media_list">File ini dipindahkan atau dihapus. Ganti satu file untuk memperbaiki semua lapisan yang memakai file dengan nama itu.</string>
+    <plurals name="editor_missing_layers">
+        <item quantity="other">Dipakai oleh %1$s lapisan</item>
+    </plurals>
     <string name="settings_scrub_snap">Playhead menempel ke markah</string>
     <string name="settings_discord_status">Tampilkan di status Discord</string>
     <string name="settings_drag_past_edge">Seret melewati tepi layar</string>
@@ -1025,7 +1033,7 @@
     <string name="unsupported_copy">Salin detail</string>
     <string name="unsupported_copied">Detail disalin</string>
     <string name="export_error_encoder_busy">Encoder video ponsel ini sedang sibuk atau tidak dapat membuat ukuran ini. Coba resolusi atau frame rate yang lebih rendah.</string>
-    <string name="export_error_codec_busy">Decoder atau encoder video ponsel berhenti bekerja. Tutup aplikasi lain yang memutar atau merekam video, lalu coba lagi.</string>
+    <string name="export_error_codec_busy">Decoder atau encoder video ponsel berhenti saat menyimpan. Coba lagi, atau pilih resolusi atau frame rate yang lebih rendah.</string>
     <string name="export_note_software">Encoder video ponsel sedang sibuk, jadi ekspor ini memakai encoder perangkat lunak yang lebih lambat.</string>
     <string name="export_note_checking">Memeriksa file…</string>
     <string name="export_note_retry">Encoder video berhenti bekerja. Mencoba lagi dengan encoder lain.</string>
@@ -1733,6 +1741,10 @@
     <string name="remap_clip_time">Waktu klip</string>
     <string name="remap_reverse">Balik</string>
     <string name="remap_turn_off">Nonaktifkan</string>
+    <string name="remap_graph">Grafik remap waktu</string>
+    <string name="remap_preset_normal">Normal (0 → akhir)</string>
+    <string name="remap_preset_reverse">Terbalik (akhir → 0)</string>
+    <string name="remap_preset_scrub">Maju mundur (maju, mundur, maju)</string>
     <string name="speed_curve_custom">Kustom</string>
     <string name="speed_curve_edit_hint">Ketuk kurva yang dipilih lagi untuk mengeditnya</string>
     <string name="speed_curve_graph">Kurva kecepatan</string>
@@ -3012,7 +3024,14 @@
     <string name="record_overwrite">Timpa saat merekam</string>
     <string name="history_record_keyframes">Rekam keyframe</string>
     <string name="dafont_find">Cari font lain di DaFont</string>
-    <string name="dafont_hint">Unduh sebuah font, lalu impor .zip-nya di sini. Periksa lisensinya sebelum memakainya di video yang dipublikasikan.</string>
+    <string name="dafont_hint">Setiap font punya lisensinya sendiri. Periksa sebelum memakai font di video yang dipublikasikan.</string>
+    <string name="dafont_by">oleh %1$s</string>
+    <string name="dafont_add">Tambah</string>
+    <string name="dafont_added">Ditambahkan</string>
+    <string name="dafont_licence_unknown">Lisensi tidak dicantumkan</string>
+    <string name="dafont_open_site">Buka di dafont.com</string>
+    <string name="dafont_no_results">Tidak ada font yang ditemukan</string>
+    <string name="dafont_failed">Tidak dapat memuat font dari DaFont. Periksa koneksi internet Anda atau buka situsnya.</string>
     <string name="update_background_hint">Anda bisa keluar dari AbsentMotion. Unduhan tetap berjalan, dan notifikasi akan memberi tahu saat siap dipasang.</string>
     <string name="update_foreground_hint">Biarkan AbsentMotion tetap terbuka sampai unduhan selesai.</string>
     <string name="update_hide">Sembunyikan</string>

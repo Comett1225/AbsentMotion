@@ -374,6 +374,8 @@ class DeskAudioTest {
                 "flush", "close", "open" -> null
                 "isRunning" -> running
                 "getLongFramePosition" -> framesWritten
+                "getBufferSize" -> 7488
+                "available" -> 0
                 "write" -> {
                     val len = args[2] as Int
                     if (stopOnWrite) { stopOnWrite = false; output.stop(); 0 }
@@ -406,6 +408,51 @@ class DeskAudioTest {
         val failed = runCatching { output.write(block, 512) }
         assertTrue(failed.exceptionOrNull() is IllegalStateException)
         assertEquals(3, starts)
+        output.close()
+    }
+
+    @Test fun desktopOutputGrowsItsBufferWhenItRunsDry() {
+        val sizes = mutableListOf<Int>()
+        val played = mutableListOf<Long>()
+        var dry = false
+        fun line(size: Int): javax.sound.sampled.SourceDataLine {
+            var running = false
+            var frames = 0L
+            return java.lang.reflect.Proxy.newProxyInstance(
+                javax.sound.sampled.SourceDataLine::class.java.classLoader,
+                arrayOf(javax.sound.sampled.SourceDataLine::class.java),
+            ) { _, method, args ->
+                when (method.name) {
+                    "start" -> { running = true; null }
+                    "stop" -> { running = false; null }
+                    "flush", "close" -> null
+                    "isRunning" -> running
+                    "getLongFramePosition" -> frames
+                    "getBufferSize" -> size
+                    "getFormat" -> javax.sound.sampled.AudioFormat(48_000f, 16, 2, true, false)
+                    "available" -> if (dry) size else 0
+                    "write" -> { val len = args[2] as Int; frames += len / 4; len }
+                    else -> error("Unexpected call: ${method.name}")
+                }
+            } as javax.sound.sampled.SourceDataLine
+        }
+        DeskOutput.wanted = 0
+        val output = DeskOutput { _, size -> sizes += size; line(size) }
+        val block = FloatArray(512 * 2)
+        output.open()
+        repeat(8) { assertTrue(output.write(block, 512)) }
+        assertEquals(1, sizes.size)
+        dry = true
+        repeat(40) { assertTrue(output.write(block, 512)); played += output.position() }
+        dry = false
+        assertEquals(DeskOutput.MAX_FRAMES * 4, sizes.last())
+        assertTrue("buffer only grows", sizes.zipWithNext().all { (a, b) -> b > a })
+        assertTrue("position never goes back", played.zipWithNext().all { (a, b) -> b >= a })
+        assertEquals(48L * 512, output.written)
+        assertEquals(output.written, output.position())
+        val opens = sizes.size
+        repeat(8) { assertTrue(output.write(block, 512)) }
+        assertEquals(opens, sizes.size)
         output.close()
     }
 

@@ -8,9 +8,9 @@ Tools are written in **JavaScript**. Heavy maths can go in a **WebAssembly** mod
 JavaScript loads. Everything runs inside the app, in a sandbox, with limits on time and memory and only the permissions the
 tool asks for.
 
-People can only add tools from **Home › Community › Tools**. Every tool there is read, scanned and signed by the AbsentMotion
+Tools come from **Home › Community › Tools**. Every tool there is read, scanned and signed by the AbsentMotion
 maintainer. The app refuses a tool that is not signed, that was changed after signing, or that was signed with another key:
-"This tool is not signed by AbsentMotion." To try your own tool before you send it, build the app with verification off
+"This tool is not signed by AbsentMotion." To try your own tool, turn on **Allow unsigned tools**
 (see [Testing your tool](#testing-your-tool)).
 
 The four example tools are in the Community repository, `tools/`: **Text Physics**, **Background Gradient**, **Haptics Demo**
@@ -81,7 +81,7 @@ A tool is shared as a `.amtool` file: a zip with these files at the top level an
 | `tool.json` | yes | |
 | `main.js` | yes | 256 KB |
 | `logo.svg` | yes | 16 KB |
-| `*.wasm` (name of letters, digits, `.`, `_`, `-`) | no | 4 files, 1 MB each (16 MB each when signed) |
+| `*.wasm` (name of letters, digits, `.`, `_`, `-`) | no | 4 files, 16 MB each |
 | Sounds: `*.mp3`, `*.wav`, `*.ogg`, `*.m4a`, `*.flac`, `*.opus` (letters, digits, spaces, `.`, `_`, `-`) | no | see the size table |
 | `README.md`, `LICENSE`, `LICENSE.txt` | no | 256 KB each |
 | `signature.json` | added by the maintainer | |
@@ -89,15 +89,13 @@ A tool is shared as a `.amtool` file: a zip with these files at the top level an
 No folders, links, hidden files or other file types. Each sound must really be that kind of file (the app checks its first
 bytes), and a file may not unpack to more than 100 times its packed size.
 
-How big a package may be depends on whether it is signed:
-
-| | Not signed (your own tests) | Signed by AbsentMotion (Community) |
-|---|---|---|
-| Package | 2 MB | 100 MB |
-| Unpacked | 4 MB | 160 MB |
-| Files | 16 | 400 |
-| One `.wasm` | 1 MB | 16 MB |
-| WebAssembly memory per module | 64 MB (32 MB on 32-bit) | 128 MB, 256 MB on phones with 3 GB or more, 512 MB with 6 GB or more (32-bit phones stay at 32 MB) |
+| | Limit |
+|---|---|
+| Package | 100 MB |
+| Unpacked | 160 MB |
+| Files | 400 |
+| One `.wasm` | 16 MB |
+| WebAssembly memory per module | Signed: 128 MB, 256 MB on phones with 3 GB or more, 512 MB with 6 GB or more. Not signed: 64 MB. 32-bit phones: 32 MB |
 
 Big packages are unpacked straight to storage, so sounds never sit in memory all at once.
 
@@ -366,7 +364,7 @@ running programs, changing app settings, installing other tools, or doing anythi
 | | Limit |
 |---|---|
 | Memory | 64 MB of JavaScript memory (32 MB on 32-bit phones); 1 MB stack |
-| Package | 2 MB for your own tests, 100 MB once signed (see [The package](#the-package)) |
+| Package | 100 MB (see [The package](#the-package)) |
 | Work | A budget of JavaScript steps between app calls and in total; `onButton` and `onTick` get a quarter of what `run` gets |
 | Time | 20 seconds without an app call ends a run (5 seconds for events) |
 | WebAssembly | 2 billion instructions, 64 MB of memory (32 MB on 32-bit) per module, up to 512 MB for signed tools on big phones, 4 modules per call |
@@ -506,21 +504,22 @@ The app refuses a logo that breaks these rules ("The tool's logo.svg isn't a pla
 
 ## Testing your tool
 
-Normal builds only add tools from Community. A **developer build** has tool verification off so you can add your own package:
+Turn on **Settings › Advanced › Allow unsigned tools** (on computers: **Settings › Updates**) and confirm. Then:
+
+- Home › Tools › Added tools has **Add from file**. Pick your `.amtool`; the app shows its permissions as people will see them,
+  with "Not checked: tool verification is off" instead of "Signed by AbsentMotion".
+- Everything else works as for a signed tool: permissions, limits, one undo step.
+- Turn the switch off again and unsigned tools stop running ("This tool is not signed by AbsentMotion.") until you turn it back on.
+
+A **developer build** has verification off from the start, without the switch:
 
 ```sh
 ./gradlew :app:installFossDebug -PtoolVerificationOff=true
 cd pc && ./gradlew run -PtoolVerificationOff=true
 ```
 
-- It shows "Tool verification is off: tools are not checked and may be unsafe." when it starts.
-- Home › Tools › Added tools has **Add from file**. Pick your `.amtool`; the app shows its permissions as people will see them,
-  with "Not checked: tool verification is off" instead of "Signed by AbsentMotion".
-- Everything else works as in a normal build: permissions, limits, one undo step.
-- The switch only works on debug builds and `./gradlew run`. Release and packaged builds refuse it
-  ("toolVerificationOff is for debug builds only ..."), and their verification is always on. `tools/tool_verify_check.sh` checks
-  this.
-- Never send people a developer build.
+It shows "Tool verification is off: tools are not checked and may be unsafe." when it starts. Release and packaged builds refuse
+`-PtoolVerificationOff` ("toolVerificationOff is for debug builds only ..."); `tools/tool_verify_check.sh` checks this.
 
 To try the maths of a WebAssembly module quickly, keep a small `run` that calls it and returns the numbers as text.
 

@@ -179,6 +179,15 @@
     <string name="settings_vibration">Vibration</string>
     <string name="settings_timeline_snap">Pag-snap sa timeline</string>
     <string name="settings_legacy_rotation_dial">Lumang dial ng pag-ikot</string>
+    <string name="settings_unsigned_tools">Payagan ang mga unsigned na tool</string>
+    <string name="settings_unsigned_tools_title">Payagan ang mga unsigned na tool?</string>
+    <string name="settings_unsigned_tools_text">Pagkatapos, makakapagdagdag ka ng mga tool mula sa file sa Mga tool, halimbawa para subukan ang ginawa mo. Hindi sinuri ng AbsentMotion ang mga tool na ito, kaya magdagdag lang ng mga pinagkakatiwalaan mo. Ang isang tool ay magagawa pa rin ang pinapayagan lang ng mga permiso nito.</string>
+    <string name="settings_unsigned_tools_allow">Payagan</string>
+    <string name="editor_missing_media_list">Inilipat o binura ang mga file na ito. Palitan ang isa para maayos ang bawat layer na gumagamit ng file na may ganoong pangalan.</string>
+    <plurals name="editor_missing_layers">
+        <item quantity="one">Ginagamit ng %1$s layer</item>
+        <item quantity="other">Ginagamit ng %1$s layer</item>
+    </plurals>
     <string name="settings_scrub_snap">Dumidikit ang playhead sa mga bookmark</string>
     <string name="settings_discord_status">Ipakita sa Discord status</string>
     <string name="settings_drag_past_edge">I-drag lampas sa gilid ng screen</string>
@@ -1038,7 +1047,7 @@
     <string name="unsupported_copy">Kopyahin ang detalye</string>
     <string name="unsupported_copied">Nakopya ang detalye</string>
     <string name="export_error_encoder_busy">Abala ang video encoder ng teleponong ito o hindi nito kayang gawin ang ganitong laki. Subukan ang mas mababang resolusyon o frame rate.</string>
-    <string name="export_error_codec_busy">Huminto ang video decoder o encoder ng telepono. Isara ang iba pang app na nagpe-play o nagre-record ng bidyo, pagkatapos subukan muli.</string>
+    <string name="export_error_codec_busy">Huminto ang video decoder o encoder ng telepono habang nagse-save. Subukan muli, o pumili ng mas mababang resolution o frame rate.</string>
     <string name="export_note_software">Abala ang video encoder ng telepono, kaya gumagamit ang export na ito ng mas mabagal na software encoder.</string>
     <string name="export_note_checking">Sinusuri ang file…</string>
     <string name="export_note_retry">Huminto ang video encoder. Susubukan muli gamit ang ibang encoder.</string>
@@ -1756,6 +1765,10 @@
     <string name="remap_clip_time">Oras sa clip</string>
     <string name="remap_reverse">Baligtarin</string>
     <string name="remap_turn_off">I-off</string>
+    <string name="remap_graph">Graph ng Time Remap</string>
+    <string name="remap_preset_normal">Normal (0 → dulo)</string>
+    <string name="remap_preset_reverse">Baligtad (dulo → 0)</string>
+    <string name="remap_preset_scrub">Scrub (pasulong, paatras, pasulong)</string>
     <string name="speed_curve_custom">Custom</string>
     <string name="speed_curve_edit_hint">I-tap muli ang napiling curve para i-edit ito</string>
     <string name="speed_curve_graph">Curve ng bilis</string>
@@ -3048,7 +3061,14 @@
     <string name="record_overwrite">I-overwrite habang nagre-record</string>
     <string name="history_record_keyframes">Mag-record ng keyframe</string>
     <string name="dafont_find">Maghanap pa ng mga font sa DaFont</string>
-    <string name="dafont_hint">Mag-download ng font, tapos i-import ang .zip dito. Tingnan ang lisensya nito bago gamitin sa na-publish na video.</string>
+    <string name="dafont_hint">May sariling lisensya ang bawat font. Tingnan ito bago gamitin ang font sa na-publish na video.</string>
+    <string name="dafont_by">ni %1$s</string>
+    <string name="dafont_add">Idagdag</string>
+    <string name="dafont_added">Naidagdag na</string>
+    <string name="dafont_licence_unknown">Walang nakalistang lisensya</string>
+    <string name="dafont_open_site">Buksan sa dafont.com</string>
+    <string name="dafont_no_results">Walang nahanap na font</string>
+    <string name="dafont_failed">Hindi ma-load ang mga font mula sa DaFont. Tingnan ang iyong internet connection o buksan ang site.</string>
     <string name="update_background_hint">Puwede mong iwan ang AbsentMotion. Tuloy ang pag-download, at may notification na magsasabi kapag handa na itong i-install.</string>
     <string name="update_foreground_hint">Panatilihing bukas ang AbsentMotion hanggang matapos ang pag-download.</string>
     <string name="update_hide">Itago</string>

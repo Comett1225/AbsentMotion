@@ -128,6 +128,32 @@ class CroppedSelectionTest {
         }
     }
 
+    @Test fun aCroppedPictureDrawnNineTimesLargerIsAsSharpAsTheWholePicture() {
+        val w = 1800
+        val h = 1350
+        fun shot(effect: String) = engine(
+            """<scene width="200" height="150" totalTime="999" fps="30" bgcolor="#ff000000"><shape id="1" startTime="0" endTime="999" fillType="media" fillImage="pic" s=".rect"><transform><location value="100,75,0" /></transform><property name="size" type="vec2" value="100,75" />$effect</shape></scene>""",
+        ) { DesktopNative.still(it, 0.0, w, h, true)!! }
+        val whole = shot("")
+        val cut = shot(crop(0.35f, 0.3f, 0.35f, 0.3f))
+        val x0 = 648
+        val y0 = 423
+        val side = 504
+        val out = File("build/ui-shots/crop-sharpness").also { it.mkdirs() }
+        var diff = 0L
+        for ((name, rgba) in listOf("whole" to whole, "cropped" to cut)) {
+            val image = java.awt.image.BufferedImage(side, side, java.awt.image.BufferedImage.TYPE_INT_RGB)
+            for (y in 0 until side) for (x in 0 until side) {
+                val i = ((y0 + y) * w + x0 + x) * 4
+                image.setRGB(x, y, (rgba[i].toInt() and 255 shl 16) or (rgba[i + 1].toInt() and 255 shl 8) or (rgba[i + 2].toInt() and 255))
+                if (name == "cropped") diff += (0..2).sumOf { kotlin.math.abs((whole[i + it].toInt() and 255) - (rgba[i + it].toInt() and 255)) }
+            }
+            ImageIO.write(image, "png", out.resolve("$name.png"))
+        }
+        val mean = diff.toDouble() / (side * side * 3)
+        assertTrue("mean difference $mean", mean < 1.0)
+    }
+
     private fun picture(effect: String) =
         """<scene title="Crop" width="1080" height="1080" totalTime="2999" fps="30" bgcolor="#ff202020"><shape id="7" label="Picture" startTime="0" endTime="2999" fillType="media" fillImage="${File("../testdata/media/test-image.jpg").canonicalFile.toURI()}" mediaFillMode="fill" s=".rect"><transform><location value="540,540,0" /></transform><property name="size" type="vec2" value="400,300" />$effect</shape></scene>"""
 

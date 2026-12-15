@@ -59,7 +59,7 @@ struct TextLayout {
     std::string content, family, path, align, emoji, flags, locale, variation;
     float size = 54, width = 512, height = 0, letterSpacing = 0, lineSpacing = 1;
     int weight = 400, index = 0;
-    bool italic = false, imported = false, axes = false, wrap = true, pixel = false, androidLayout = false;
+    bool italic = false, imported = false, axes = false, wrap = true, pixel = false, androidLayout = false, keyedSpacing = false;
     sk_sp<FontCollection> fonts;
     std::vector<TextLine> lines;
     bool inked = false;
@@ -238,7 +238,7 @@ std::unique_ptr<Paragraph> paragraph(TextLayout& text, const std::string& conten
     style.setFontStyle(SkFontStyle(text.weight, SkFontStyle::kNormal_Width,
         text.italic ? SkFontStyle::kItalic_Slant : SkFontStyle::kUpright_Slant));
     style.setFontFamilies({SkString(text.family)});
-    style.setLetterSpacing(text.pixel ? std::round(text.letterSpacing * text.size) : text.letterSpacing * text.size);
+    style.setLetterSpacing(text.pixel && !text.keyedSpacing ? std::round(text.letterSpacing * text.size) : text.letterSpacing * text.size);
     style.setWordSpacing(wordSpacing);
     if (!text.locale.empty()) style.setLocale(SkString(text.locale));
     if (tabular) style.addFontFeature(SkString("tnum"), 1);
@@ -529,7 +529,10 @@ std::shared_ptr<TextLayout> ParseText(const XmlNode& n) {
         const std::string id = attr(*child, "id");
         if (child->name != "effect" || (id != "absent.textspacing" && id != "com.alightcreative.effects.textspacing") || attr(*child, "hidden") == "true") continue;
         for (const auto& p : child->children) {
-            if (attr(*p, "name") == "letterspacing") text->letterSpacing = number(*p, "value", 0);
+            if (attr(*p, "name") == "letterspacing") {
+                text->letterSpacing = number(*p, "value", 0);
+                text->keyedSpacing = p->child("kf") != nullptr;
+            }
             if (attr(*p, "name") == "linespacing") text->lineSpacing = number(*p, "value", 1);
         }
         break;

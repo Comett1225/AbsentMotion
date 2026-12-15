@@ -179,6 +179,17 @@
     <string name="settings_vibration">Вибрация</string>
     <string name="settings_timeline_snap">Привязка на таймлайне</string>
     <string name="settings_legacy_rotation_dial">Классический диск поворота</string>
+    <string name="settings_unsigned_tools">Разрешить неподписанные инструменты</string>
+    <string name="settings_unsigned_tools_title">Разрешить неподписанные инструменты?</string>
+    <string name="settings_unsigned_tools_text">Тогда в Инструментах можно будет добавлять инструменты из файла, например чтобы проверить свой. AbsentMotion не проверял эти инструменты, поэтому добавляйте только те, которым доверяете. Инструмент всё равно может делать только то, что разрешают его права.</string>
+    <string name="settings_unsigned_tools_allow">Разрешить</string>
+    <string name="editor_missing_media_list">Эти файлы были перемещены или удалены. Замените один, чтобы исправить все слои, использующие файл с этим именем.</string>
+    <plurals name="editor_missing_layers">
+        <item quantity="one">Используется в %1$s слое</item>
+        <item quantity="few">Используется в %1$s слоях</item>
+        <item quantity="many">Используется в %1$s слоях</item>
+        <item quantity="other">Используется в %1$s слоя</item>
+    </plurals>
     <string name="settings_scrub_snap">Курсор прилипает к закладкам</string>
     <string name="settings_discord_status">Показывать в статусе Discord</string>
     <string name="settings_drag_past_edge">Перетаскивание за край экрана</string>
@@ -1064,7 +1075,7 @@
     <string name="unsupported_copy">Копировать сведения</string>
     <string name="unsupported_copied">Сведения скопированы</string>
     <string name="export_error_encoder_busy">Видеокодер телефона занят или не поддерживает такой размер. Попробуйте снизить разрешение или частоту кадров.</string>
-    <string name="export_error_codec_busy">Видеодекодер или видеокодер телефона перестал работать. Закройте другие приложения, которые воспроизводят или записывают видео, и повторите попытку.</string>
+    <string name="export_error_codec_busy">Видеодекодер или видеокодер телефона остановился во время сохранения. Повторите попытку или выберите более низкое разрешение или частоту кадров.</string>
     <string name="export_note_software">Видеокодер телефона занят, поэтому для экспорта используется более медленный программный кодировщик.</string>
     <string name="export_note_checking">Проверка файла…</string>
     <string name="export_note_retry">Видеокодер перестал работать. Пробуем снова с другим кодером.</string>
@@ -1802,6 +1813,10 @@
     <string name="remap_clip_time">Время клипа</string>
     <string name="remap_reverse">В обратном направлении</string>
     <string name="remap_turn_off">Выключить</string>
+    <string name="remap_graph">График переназначения времени</string>
+    <string name="remap_preset_normal">Обычно (0 → конец)</string>
+    <string name="remap_preset_reverse">Обратно (конец → 0)</string>
+    <string name="remap_preset_scrub">Туда-обратно (вперёд, назад, вперёд)</string>
     <string name="speed_curve_custom">Своя</string>
     <string name="speed_curve_edit_hint">Нажмите выбранную кривую ещё раз, чтобы изменить её</string>
     <string name="speed_curve_graph">Кривая скорости</string>
@@ -3120,7 +3135,14 @@
     <string name="record_overwrite">Перезапись при записи</string>
     <string name="history_record_keyframes">Запись ключевых кадров</string>
     <string name="dafont_find">Найти больше шрифтов на DaFont</string>
-    <string name="dafont_hint">Скачайте шрифт, затем импортируйте .zip сюда. Проверьте лицензию, прежде чем использовать его в опубликованном видео.</string>
+    <string name="dafont_hint">У каждого шрифта своя лицензия. Проверьте её, прежде чем использовать шрифт в опубликованном видео.</string>
+    <string name="dafont_by">автор: %1$s</string>
+    <string name="dafont_add">Добавить</string>
+    <string name="dafont_added">Добавлено</string>
+    <string name="dafont_licence_unknown">Лицензия не указана</string>
+    <string name="dafont_open_site">Открыть на dafont.com</string>
+    <string name="dafont_no_results">Шрифты не найдены</string>
+    <string name="dafont_failed">Не удалось загрузить шрифты с DaFont. Проверьте подключение к интернету или откройте сайт.</string>
     <string name="update_background_hint">Можно выйти из AbsentMotion. Загрузка продолжится, а уведомление сообщит, когда обновление будет готово к установке.</string>
     <string name="update_foreground_hint">Не закрывайте AbsentMotion, пока загрузка не завершится.</string>
     <string name="update_hide">Скрыть</string>

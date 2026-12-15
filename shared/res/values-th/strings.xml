@@ -179,6 +179,14 @@
     <string name="settings_vibration">การสั่น</string>
     <string name="settings_timeline_snap">การดูดติดในไทม์ไลน์</string>
     <string name="settings_legacy_rotation_dial">แป้นหมุนแบบเดิม</string>
+    <string name="settings_unsigned_tools">อนุญาตเครื่องมือที่ไม่ได้ลงนาม</string>
+    <string name="settings_unsigned_tools_title">อนุญาตเครื่องมือที่ไม่ได้ลงนามไหม</string>
+    <string name="settings_unsigned_tools_text">จากนั้นคุณจะเพิ่มเครื่องมือจากไฟล์ในเครื่องมือได้ เช่น เพื่อทดสอบเครื่องมือที่คุณสร้างเอง AbsentMotion ยังไม่ได้ตรวจสอบเครื่องมือเหล่านี้ ดังนั้นควรเพิ่มเฉพาะที่คุณไว้ใจ เครื่องมือยังคงทำได้เฉพาะสิ่งที่สิทธิ์ของมันอนุญาตเท่านั้น</string>
+    <string name="settings_unsigned_tools_allow">อนุญาต</string>
+    <string name="editor_missing_media_list">ไฟล์เหล่านี้ถูกย้ายหรือถูกลบ แทนที่ไฟล์หนึ่งเพื่อแก้ไขทุกเลเยอร์ที่ใช้ไฟล์ชื่อนั้น</string>
+    <plurals name="editor_missing_layers">
+        <item quantity="other">ใช้โดย %1$s เลเยอร์</item>
+    </plurals>
     <string name="settings_scrub_snap">หัวอ่านจะติดกับบุ๊กมาร์ก</string>
     <string name="settings_discord_status">แสดงในสถานะ Discord</string>
     <string name="settings_drag_past_edge">ลากเลยขอบหน้าจอ</string>
@@ -1025,7 +1033,7 @@
     <string name="unsupported_copy">คัดลอกรายละเอียด</string>
     <string name="unsupported_copied">คัดลอกรายละเอียดแล้ว</string>
     <string name="export_error_encoder_busy">ตัวเข้ารหัสวิดีโอของโทรศัพท์ไม่ว่างหรือสร้างขนาดนี้ไม่ได้ ลองใช้ความละเอียดหรือเฟรมเรตที่ต่ำลง</string>
-    <string name="export_error_codec_busy">ตัวถอดรหัสหรือตัวเข้ารหัสวิดีโอของโทรศัพท์หยุดทำงาน ปิดแอปอื่นที่เล่นหรือบันทึกวิดีโอ แล้วลองอีกครั้ง</string>
+    <string name="export_error_codec_busy">ตัวถอดรหัสหรือตัวเข้ารหัสวิดีโอของโทรศัพท์หยุดทำงานขณะบันทึก ลองอีกครั้ง หรือเลือกความละเอียดหรือเฟรมเรตที่ต่ำลง</string>
     <string name="export_note_software">ตัวเข้ารหัสวิดีโอของโทรศัพท์ไม่ว่าง การส่งออกนี้จึงใช้ตัวเข้ารหัสซอฟต์แวร์ที่ช้ากว่า</string>
     <string name="export_note_checking">กำลังตรวจสอบไฟล์…</string>
     <string name="export_note_retry">ตัวเข้ารหัสวิดีโอหยุดทำงาน กำลังลองใหม่ด้วยตัวเข้ารหัสอื่น</string>
@@ -1733,6 +1741,10 @@
     <string name="remap_clip_time">เวลาของคลิป</string>
     <string name="remap_reverse">ย้อนกลับ</string>
     <string name="remap_turn_off">ปิด</string>
+    <string name="remap_graph">กราฟการปรับเวลา</string>
+    <string name="remap_preset_normal">ปกติ (0 → จบ)</string>
+    <string name="remap_preset_reverse">ย้อนกลับ (จบ → 0)</string>
+    <string name="remap_preset_scrub">เดินหน้าถอยหลัง (หน้า, หลัง, หน้า)</string>
     <string name="speed_curve_custom">กำหนดเอง</string>
     <string name="speed_curve_edit_hint">แตะเส้นโค้งที่เลือกอีกครั้งเพื่อแก้ไข</string>
     <string name="speed_curve_graph">เส้นโค้งความเร็ว</string>
@@ -3012,7 +3024,14 @@
     <string name="record_overwrite">เขียนทับขณะบันทึก</string>
     <string name="history_record_keyframes">บันทึกคีย์เฟรม</string>
     <string name="dafont_find">ค้นหาฟอนต์เพิ่มเติมบน DaFont</string>
-    <string name="dafont_hint">ดาวน์โหลดฟอนต์ แล้วนำเข้าไฟล์ .zip ที่นี่ ตรวจสอบสิทธิ์การใช้งานก่อนนำไปใช้ในวิดีโอที่เผยแพร่</string>
+    <string name="dafont_hint">ฟอนต์แต่ละตัวมีสิทธิ์การใช้งานของตัวเอง ตรวจสอบก่อนนำฟอนต์ไปใช้ในวิดีโอที่เผยแพร่</string>
+    <string name="dafont_by">โดย %1$s</string>
+    <string name="dafont_add">เพิ่ม</string>
+    <string name="dafont_added">เพิ่มแล้ว</string>
+    <string name="dafont_licence_unknown">ไม่ได้ระบุสิทธิ์การใช้งาน</string>
+    <string name="dafont_open_site">เปิดใน dafont.com</string>
+    <string name="dafont_no_results">ไม่พบฟอนต์</string>
+    <string name="dafont_failed">โหลดฟอนต์จาก DaFont ไม่ได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตหรือเปิดเว็บไซต์</string>
     <string name="update_background_hint">คุณออกจาก AbsentMotion ได้ การดาวน์โหลดจะดำเนินต่อไป และจะมีการแจ้งเตือนเมื่อพร้อมติดตั้ง</string>
     <string name="update_foreground_hint">เปิด AbsentMotion ไว้จนกว่าการดาวน์โหลดจะเสร็จ</string>
     <string name="update_hide">ซ่อน</string>

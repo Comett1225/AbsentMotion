@@ -486,25 +486,3 @@ private fun Playback(state: EditorState) {
 internal fun previewFrameOffset(elapsedNanos: Long, fps: Int, speed: Int): Int =
     ((elapsedNanos.toDouble() * fps * speed / 4.0 + 250_000_000.0) / 1_000_000_000.0).toInt()
 
-@Composable
-private fun MissingMediaCheck(state: EditorState) {
-    val context = LocalContext.current
-    var names by remember { mutableStateOf<List<String>>(emptyList()) }
-    LaunchedEffect(state) {
-        val scene = state.scene
-        val gone = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            scene.node.mediaUris().filterTo(HashSet()) { uri ->
-                runCatching { context.contentResolver.openAssetFileDescriptor(app.absentmotion.platform.Uri.parse(uri), "r")?.close() == null }.getOrDefault(true)
-            }
-        }
-        state.missingMedia = gone
-        names = gone.map { scene.media(it)?.filename?.ifEmpty { null } ?: it.substringAfterLast('/') }.sorted()
-    }
-    if (names.isNotEmpty()) AppDialog(
-        onDismissRequest = { names = emptyList() },
-        title = { Text(stringResource(R.string.export_missing_title), color = Am.OnDark) },
-        text = { Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState())) { Text(stringResource(R.string.editor_missing_media, names.joinToString("\n")), color = Am.OnDark) } },
-        confirmButton = { DialogPill(stringResource(R.string.ok)) { names = emptyList() } },
-        containerColor = Am.Field,
-    )
-}

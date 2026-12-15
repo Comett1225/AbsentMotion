@@ -179,6 +179,15 @@
     <string name="settings_vibration">Vibration</string>
     <string name="settings_timeline_snap">Einrasten in der Zeitleiste</string>
     <string name="settings_legacy_rotation_dial">Klassisches Drehregler-Rad</string>
+    <string name="settings_unsigned_tools">Nicht signierte Werkzeuge zulassen</string>
+    <string name="settings_unsigned_tools_title">Nicht signierte Werkzeuge zulassen?</string>
+    <string name="settings_unsigned_tools_text">Danach kannst du unter Werkzeuge Werkzeuge aus einer Datei hinzufügen, zum Beispiel um ein selbst gebautes zu testen. AbsentMotion hat diese Werkzeuge nicht geprüft, füge also nur welche hinzu, denen du vertraust. Ein Werkzeug kann trotzdem nur tun, was seine Berechtigungen erlauben.</string>
+    <string name="settings_unsigned_tools_allow">Zulassen</string>
+    <string name="editor_missing_media_list">Diese Dateien wurden verschoben oder gelöscht. Ersetze eine Datei, um jede Ebene zu reparieren, die eine Datei mit diesem Namen verwendet.</string>
+    <plurals name="editor_missing_layers">
+        <item quantity="one">Von %1$s Ebene verwendet</item>
+        <item quantity="other">Von %1$s Ebenen verwendet</item>
+    </plurals>
     <string name="settings_scrub_snap">Abspielkopf rastet an Lesezeichen ein</string>
     <string name="settings_discord_status">Im Discord-Status anzeigen</string>
     <string name="settings_drag_past_edge">Über den Bildschirmrand hinaus ziehen</string>
@@ -1038,7 +1047,7 @@
     <string name="unsupported_copy">Details kopieren</string>
     <string name="unsupported_copied">Details kopiert</string>
     <string name="export_error_encoder_busy">Der Video-Encoder dieses Handys ist beschäftigt oder unterstützt diese Größe nicht. Versuche eine niedrigere Auflösung oder Bildrate.</string>
-    <string name="export_error_codec_busy">Der Video-Decoder oder -Encoder des Handys funktioniert nicht mehr. Schließe andere Apps, die Videos abspielen oder aufnehmen, und versuche es erneut.</string>
+    <string name="export_error_codec_busy">Der Video-Decoder oder -Encoder des Handys wurde beim Speichern beendet. Versuche es erneut oder wähle eine niedrigere Auflösung oder Bildrate.</string>
     <string name="export_note_software">Der Video-Encoder des Handys ist beschäftigt. Deshalb wird für diesen Export der langsamere Software-Encoder verwendet.</string>
     <string name="export_note_checking">Datei wird geprüft…</string>
     <string name="export_note_retry">Der Video-Encoder funktioniert nicht mehr. Erneuter Versuch mit einem anderen Encoder.</string>
@@ -1756,6 +1765,10 @@
     <string name="remap_clip_time">Clipzeit</string>
     <string name="remap_reverse">Umkehren</string>
     <string name="remap_turn_off">Deaktivieren</string>
+    <string name="remap_graph">Diagramm der Zeitneuzuordnung</string>
+    <string name="remap_preset_normal">Normal (0 → Ende)</string>
+    <string name="remap_preset_reverse">Umgekehrt (Ende → 0)</string>
+    <string name="remap_preset_scrub">Scrubben (vor, zurück, vor)</string>
     <string name="speed_curve_custom">Benutzerdefiniert</string>
     <string name="speed_curve_edit_hint">Tippe erneut auf die gewählte Kurve, um sie zu bearbeiten</string>
     <string name="speed_curve_graph">Geschwindigkeitskurve</string>
@@ -3048,7 +3061,14 @@
     <string name="record_overwrite">Beim Aufnehmen überschreiben</string>
     <string name="history_record_keyframes">Keyframes aufnehmen</string>
     <string name="dafont_find">Weitere Schriftarten auf DaFont finden</string>
-    <string name="dafont_hint">Lade eine Schriftart herunter und importiere die .zip hier. Prüfe die Lizenz, bevor du sie in einem veröffentlichten Video verwendest.</string>
+    <string name="dafont_hint">Jede Schriftart hat ihre eigene Lizenz. Prüfe sie, bevor du eine Schriftart in einem veröffentlichten Video verwendest.</string>
+    <string name="dafont_by">von %1$s</string>
+    <string name="dafont_add">Hinzufügen</string>
+    <string name="dafont_added">Hinzugefügt</string>
+    <string name="dafont_licence_unknown">Lizenz nicht angegeben</string>
+    <string name="dafont_open_site">Auf dafont.com öffnen</string>
+    <string name="dafont_no_results">Keine Schriftarten gefunden</string>
+    <string name="dafont_failed">Schriftarten von DaFont konnten nicht geladen werden. Prüfe deine Internetverbindung oder öffne die Website.</string>
     <string name="update_background_hint">Du kannst AbsentMotion verlassen. Der Download läuft weiter, und eine Benachrichtigung sagt dir, wann das Update installiert werden kann.</string>
     <string name="update_foreground_hint">Lass AbsentMotion geöffnet, bis der Download fertig ist.</string>
     <string name="update_hide">Ausblenden</string>

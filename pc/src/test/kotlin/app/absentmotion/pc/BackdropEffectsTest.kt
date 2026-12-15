@@ -5,7 +5,9 @@ import app.absentmotion.pc.engine.DesktopEngine
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.awt.image.BufferedImage
 import java.io.File
+import javax.imageio.ImageIO
 
 class BackdropEffectsTest {
     private val root = File("..").canonicalFile
@@ -166,6 +168,27 @@ class BackdropEffectsTest {
             engine.setScene(scene, null)
             val image = engine.render(0, 100, 100)
             assertEquals(listOf(0xff202020, 0xff808080).map { it.toInt() }, listOf(5 to 5, 50 to 50).map { (x, y) -> image.getRGB(x, y) })
+        }
+    }
+
+    @Test fun aShadowOnAMaskedCopyFollowsTheOpaquePartOfTheLayer() {
+        val half = BufferedImage(100, 100, BufferedImage.TYPE_INT_ARGB)
+        for (y in 0 until 100) for (x in 0 until 50) half.setRGB(x, y, -1)
+        val file = File.createTempFile("half", ".png").also { ImageIO.write(half, "png", it); it.deleteOnExit() }
+        val scene = Scene.parse(
+            """<scene width="100" height="100" fps="30" totalTime="1000" bgcolor="#ff000000">
+            <shape id="1" startTime="0" endTime="1000" fillType="color" s=".rect"><transform><location value="50,50,0"/></transform>
+            <property name="size" type="vec2" value="50,50"/><fillColor value="#ffff0000"/></shape>
+            <shape id="2" startTime="0" endTime="1000" fillType="media" mediaFillMode="stretch" s=".rect" fillImage="${file.toURI().toString().replaceFirst("file:/", "file:///")}">
+            <transform><location value="50,50,0"/></transform><property name="size" type="vec2" value="30,30"/>
+            <effect id="absent.backdrop"><property name="mask" type="bool" value="true"/></effect>
+            <shadow direction="outside"><color value="#ff0000ff"/><opacity value="1"/><size value="0"/><hardness value="1"/><offset value="10,0"/></shadow>
+            </shape></scene>"""
+        )
+        DesktopEngine(root.resolve("shared/assets"), root).use { engine ->
+            engine.setScene(scene, null)
+            val image = engine.render(0, 100, 100)
+            assertEquals(listOf(0xffff0000, 0xff0000ff, 0xffff0000).map { it.toInt() }, listOf(40, 55, 85).map { image.getRGB(it, 50) })
         }
     }
 }

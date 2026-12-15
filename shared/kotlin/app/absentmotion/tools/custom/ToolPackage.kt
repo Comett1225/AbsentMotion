@@ -37,7 +37,6 @@ internal class ToolLimits(val packed: Long, val unpacked: Long, val files: Int, 
     companion object {
         val Unsigned = ToolLimits(MAX_PACKAGE_BYTES.toLong(), MAX_UNPACKED_BYTES.toLong(), MAX_FILES, MAX_WASM_BYTES)
         val Signed = ToolLimits(MAX_SIGNED_PACKAGE_BYTES, MAX_SIGNED_UNPACKED_BYTES, MAX_SIGNED_FILES, MAX_SIGNED_WASM_BYTES)
-        fun of(signed: Boolean) = if (signed) Signed else Unsigned
     }
 }
 

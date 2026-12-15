@@ -159,7 +159,11 @@ internal fun DeskSettings(settings: AppSettings, initial: SettingsPage, onClose:
                                     }
                                     SettingsPage.Projects -> ProjectsSettings(settings) {}
                                     SettingsPage.Backup -> BackupRows(settings, onRestored)
-                                    else -> UpdateSettings(settings)
+                                    else -> {
+                                        UpdateSettings(settings)
+                                        Divider(10.dp)
+                                        UnsignedToolsRow(settings)
+                                    }
                                 }
                             }
                         }

@@ -113,6 +113,10 @@ fun EditorState.turnOffRemap() = editSelected { layer ->
     layer.copy(node = layer.node.copy(children = layer.node.children.filterNot { it.name == "timeRemap" }))
 }
 
+fun EditorState.setRemapKeys(keys: List<Keyframe>, key: Any? = null) = editSelected(key) { layer ->
+    layer.withElement(RemapRef, (layer.node.child("timeRemap") ?: XmlNode("timeRemap")).withKeyframes(keys))
+}
+
 fun EditorState.reverseRemap() = editSelected { layer ->
     layer.node.child("timeRemap")?.let { layer.withElement(RemapRef, it.reversedInTime()) } ?: layer
 }

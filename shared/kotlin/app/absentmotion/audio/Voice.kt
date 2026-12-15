@@ -71,7 +71,7 @@ internal class Voice {
 
     fun render(
         dst: FloatArray, from: Int, count: Int, pos0: Double, step: Double, g0: Float, g1: Float, quality: Int,
-        clipMs0: Double, dtMs: Double, clipLenMs: Double,
+        clipMs0: Double, dtMs: Double, clipLenMs: Double, gains: FloatArray? = null,
     ) {
         val fade = if (!ready || jump) min(XFADE, count) else 0
         val inv = 1f / count
@@ -84,7 +84,12 @@ internal class Voice {
                 Resampler.sample(win, j, (p - j).toFloat(), quality, step, sample, sinc)
             }
             val t = clipMs0 + k * dtMs
-            var gain = (g0 + (g1 - g0) * k * inv) * (minOf(t, clipLenMs - t) / RAMP_MS).coerceIn(0.0, 1.0).toFloat()
+            val level = if (gains == null) g0 + (g1 - g0) * k * inv else {
+                val i = k / AudioClip.GAIN_STEP
+                val k0 = i * AudioClip.GAIN_STEP
+                gains[i] + (gains[i + 1] - gains[i]) * (k - k0) / (minOf(k0 + AudioClip.GAIN_STEP, count) - k0).toFloat()
+            }
+            var gain = level * (minOf(t, clipLenMs - t) / RAMP_MS).coerceIn(0.0, 1.0).toFloat()
             if (k < fade) gain *= k / fade.toFloat()
             val at = 2 * (from + k)
             dst[at] += sample[0] * gain
