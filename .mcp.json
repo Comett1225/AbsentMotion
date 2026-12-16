@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "absentmotion": {
+      "command": "python",
+      "args": [
+        "tools/mcp/server.py"
+      ]
+    }
+  }
+}

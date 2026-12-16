@@ -1,0 +1,12 @@
+{
+  "mcp": {
+    "absentmotion": {
+      "type": "local",
+      "command": [
+        "python",
+        "tools/mcp/server.py"
+      ],
+      "enabled": true
+    }
+  }
+}
