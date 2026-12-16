@@ -117,12 +117,18 @@ def imports_of(path, text):
     return found
 
 
+def index_fingerprint(root):
+    result = git(root, "rev-parse", "HEAD", timeout=20)
+    return result["stdout"].strip() if result["returncode"] == 0 else ""
+
+
 def build_index(root, force=False):
     root = Path(root).resolve()
     target = cache_dir(root) / "repo-index.json"
+    fingerprint = index_fingerprint(root)
     if target.exists() and not force:
         data = read_json(target)
-        if data.get("version") == 1:
+        if data.get("version") == 1 and data.get("fingerprint") == fingerprint:
             return data
     files = []
     symbols = []
@@ -142,7 +148,7 @@ def build_index(root, force=False):
         for symbol in file_symbols:
             symbols.append({"name": symbol["name"], "kind": symbol["kind"], "line": symbol["line"], "path": relative,
                             "language": row["language"]})
-    data = {"version": 1, "built": int(time.time()), "elapsed_s": round(time.time() - started, 2),
+    data = {"version": 1, "fingerprint": fingerprint, "built": int(time.time()), "elapsed_s": round(time.time() - started, 2),
             "files": files, "symbols": symbols}
     write_json(target, data)
     return data
@@ -155,7 +161,7 @@ def load_index(root, refresh=False):
     if not target.exists():
         return build_index(root, force=True)
     data = read_json(target)
-    if data.get("version") != 1:
+    if data.get("version") != 1 or data.get("fingerprint") != index_fingerprint(root):
         return build_index(root, force=True)
     return data
 

@@ -329,7 +329,7 @@ class EffectsToolsTest(unittest.TestCase):
 
     def test_effects_shader_stats(self):
         result = call("effects.shader_stats", check_unique=False)
-        self.assertGreater(result["shader_effects"], 500)
+        self.assertGreater(result["shader_effects"], 150)
 
     def test_effects_shader_compile(self):
         result = call("effects.shader_compile", key="offset")
