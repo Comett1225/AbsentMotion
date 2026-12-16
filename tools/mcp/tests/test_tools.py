@@ -251,7 +251,10 @@ class BuildToolsTest(unittest.TestCase):
         self.assertEqual(len(result["lines"]), 5)
 
     def test_build_error_summary(self):
-        result = call("build.error_summary", path="build/mcp/test/work/tail.log", limit=5)
+        path = "build/mcp/test/work/tail_summary.log"
+        (ROOT / path).parent.mkdir(parents=True, exist_ok=True)
+        (ROOT / path).write_text("line 1\nerror: boom\nwarning: hiss\nBUILD FAILED\n", encoding="utf-8")
+        result = call("build.error_summary", path=path, limit=5)
         self.assertIn("groups", result)
 
     def test_build_test_count(self):
