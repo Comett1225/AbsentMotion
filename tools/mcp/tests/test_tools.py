@@ -895,10 +895,11 @@ class DiscoveryToolsTest(unittest.TestCase):
 
     def test_recipe_run_recreate(self):
         source = make_image("build/mcp/test/work/rec_source.png", (180, 90, 60), (128, 128))
-        call("render.effect_frame", key="vignette", out="build/mcp/test/work/rec_ref.png", source=source, size=128, params={"strength": 0.25})
-        result = call("recipe.run", name="recreate_reference", args={"key": "vignette", "reference": "build/mcp/test/work/rec_ref.png", "source": source, "param": "strength", "threshold": 0.8, "budget": 6, "size": 64})
-        self.assertIn("passed", result)
-        self.assertGreater(result["final_ssim"], 0.0)
+        call("render.effect_frame", key="vignette", out="build/mcp/test/work/rec_ref.png", source=source, size=128, params={"strength": 0.35})
+        result = call("recipe.run", name="recreate_reference", args={"key": "vignette", "reference": "build/mcp/test/work/rec_ref.png", "source": source, "param": "strength", "threshold": 0.95, "budget": 8, "size": 64})
+        self.assertTrue(result["passed"], result)
+        self.assertGreaterEqual(result["final_ssim"], 0.95)
+        self.assertGreater(result["iterations"], 5)
 
     def test_recipe_run_video(self):
         result = call("recipe.run", name="video_storyboard", args={"path": "testdata/media/test-video.mp4", "out": "build/mcp/test/work/recipe_video", "count": 3})

@@ -90,7 +90,7 @@ List and inspect with `recipe.list`, `recipe.get`, `recipe.plan`; execute with `
 }
 ```
 
-The recipe renders the starting frame, searches the chosen parameter within its schema bounds, renders candidates, scores SSIM against the reference, and returns the best parameters with pass/fail against `threshold`.
+The recipe renders the starting frame, samples the chosen parameter within its schema bounds, refines the best bracket with a ternary search, renders candidates, scores SSIM against the reference, and returns the best parameters with pass/fail against `threshold`.
 
 ## Tests
 

@@ -260,24 +260,59 @@ def recreate_reference(root, params):
     best_image = initial_render
     history = [{"value": best_value, "ssim": round(initial_score, 6)}]
     iterations = 0
-    if initial_score < threshold:
-        for candidate in candidate_values(chosen, default_value):
-            if iterations >= budget:
+    low = float(chosen.get("min", float(default_value) - 1.0))
+    high = float(chosen.get("max", float(default_value) + 1.0))
+    if not low < high:
+        low, high = float(default_value) - 1.0, float(default_value) + 1.0
+    span = high - low
+    seen = {round(float(best_value), 6): initial_score}
+
+    def evaluate(value):
+        nonlocal iterations, best_score, best_value, best_image
+        rounded = round(float(value), 6)
+        if rounded in seen:
+            return seen[rounded]
+        trial_overrides = dict(base_overrides)
+        trial_overrides[param_id] = rounded
+        rendered = render_effect_image(root, effect["_key"], source.copy(), trial_overrides, size, time_value)
+        score = ssim(reference_cmp, rendered)
+        iterations += 1
+        seen[rounded] = score
+        history.append({"value": rounded, "ssim": round(score, 6)})
+        if score > best_score:
+            best_score = score
+            best_value = rounded
+            best_image = rendered
+        return score
+
+    if initial_score < threshold and budget > 0:
+        for fraction in (0.5, 0.25, 0.75, 0.0, 1.0):
+            if iterations >= budget or best_score >= threshold:
                 break
-            if abs(candidate - float(best_value)) < 1e-6:
-                continue
-            trial_overrides = dict(base_overrides)
-            trial_overrides[param_id] = candidate
-            rendered = render_effect_image(root, effect["_key"], source.copy(), trial_overrides, size, time_value)
-            score = ssim(reference_cmp, rendered)
-            iterations += 1
-            history.append({"value": candidate, "ssim": round(score, 6)})
-            if score > best_score:
-                best_score = score
-                best_value = candidate
-                best_image = rendered
-            if best_score >= threshold:
-                break
+            evaluate(low + span * fraction)
+        if iterations < budget and best_score < threshold:
+            points = sorted(set([round(low, 6), round(high, 6), round(float(best_value), 6)] +
+                                [value for value in seen if low <= value <= high]))
+            index = points.index(round(float(best_value), 6))
+            left = points[index - 1] if index > 0 else low
+            right = points[index + 1] if index + 1 < len(points) else high
+            for _ in range(6):
+                if iterations >= budget or best_score >= threshold or (right - left) <= max(span * 1e-4, 1e-5):
+                    break
+                m1 = left + (right - left) / 3.0
+                m2 = right - (right - left) / 3.0
+                s1 = evaluate(m1)
+                if iterations >= budget:
+                    break
+                s2 = evaluate(m2)
+                if s1 < s2:
+                    left = m1
+                else:
+                    right = m2
+            if iterations < budget and best_score < threshold:
+                probe = (left + right) / 2.0
+                if round(probe, 6) not in seen:
+                    evaluate(probe)
     best_params = dict(base_overrides)
     best_params[param_id] = best_value
     best_path = target_dir / "best.png"
