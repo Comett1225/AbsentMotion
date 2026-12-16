@@ -1,6 +1,6 @@
 # AbsentMotion MCP Server
 
-One agent-agnostic Model Context Protocol server for the AbsentMotion repository. It exposes 193 typed tools across 9 groups over stdio and Streamable HTTP so any coding agent can inspect, edit, build, render and release the project from a reference alone.
+One agent-agnostic Model Context Protocol server for the AbsentMotion repository. It exposes 195 typed tools across 9 groups over stdio and Streamable HTTP so any coding agent can inspect, edit, build, render and release the project from a reference alone.
 
 ## Install
 
@@ -46,7 +46,7 @@ Python 3.11+. Optional packages unlock extra tools: `Pillow`, `numpy`, `opencv-p
 | repo | 26 | file/symbol index, call graph, xrefs, module ownership, diffs |
 | build | 22 | gradle/CMake plans, log parsing, host checks, source inventory |
 | effects | 23 | 921-effect registry, params, validation, shader stats, lint |
-| scene | 43 | Alight scene XML parse/emit, layers, keyframes, easing, blend, effects |
+| scene | 45 | Alight scene XML parse/emit, layers, keyframes, easing, blend, effects |
 | reference | 18 | video info, stills, shot list, keyframes, SSIM/PSNR, diff heatmaps |
 | render | 14 | effect frames, scene frames, sheets, mp4/gif export, sweeps |
 | codegen | 15 | effect/amtool/Kotlin/C++/i18n scaffolds and generators |

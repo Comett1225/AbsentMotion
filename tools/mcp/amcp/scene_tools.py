@@ -289,6 +289,59 @@ def scene_duplicate_layer(root, args):
     return commit(root, scene, args, path, {"source": args["layer"], "layer_id": new_id})
 
 
+@REGISTRY.register("scene.trim_layer", "scene", "Trim a layer to a new start and end time on the timeline.",
+                   raw={"path": s_string("Scene XML file"), "layer": s_string("Layer id"),
+                        "start_ms": s_int("New start time in ms, -1 keeps the current start", default=-1),
+                        "end_ms": s_int("New end time in ms, -1 keeps the current end", default=-1),
+                        "out": SCENE_OUT},
+                   required=["path", "layer"], tags=["scene", "write"], idempotent=True)
+def scene_trim_layer(root, args):
+    scene, path = load(root, args)
+    layer = find_layer(scene, args["layer"])
+    total = int(float(scene.get("totalTime", "0") or 0))
+    start = int(args.get("start_ms", -1))
+    end = int(args.get("end_ms", -1))
+    if start < 0:
+        start = int(float(layer.get("startTime", "0") or 0))
+    if end < 0:
+        end = int(float(layer.get("endTime", "0") or 0))
+    if total > 0:
+        end = min(end, total)
+    start = max(0, start)
+    if end <= start:
+        raise ToolError(f"trim range {start}..{end} ms is empty")
+    layer.set("startTime", str(start))
+    layer.set("endTime", str(end))
+    return commit(root, scene, args, path,
+                  {"layer_id": args["layer"], "start_ms": start, "end_ms": end, "duration_ms": end - start})
+
+
+@REGISTRY.register("scene.split_layer", "scene", "Split a layer at a time into left and right halves.",
+                   raw={"path": s_string("Scene XML file"), "layer": s_string("Layer id"),
+                        "time_ms": s_int("Split time in ms strictly inside the layer range"),
+                        "label": s_string("Label for the right half", default=""),
+                        "out": SCENE_OUT},
+                   required=["path", "layer", "time_ms"], tags=["scene", "write"], idempotent=False)
+def scene_split_layer(root, args):
+    scene, path = load(root, args)
+    layer = find_layer(scene, args["layer"])
+    start = int(float(layer.get("startTime", "0") or 0))
+    end = int(float(layer.get("endTime", "0") or 0))
+    at = int(args["time_ms"])
+    if not start < at < end:
+        raise ToolError(f"split time {at} ms is outside layer range {start}..{end} ms")
+    right = copy.deepcopy(layer)
+    right.set("id", str(next_id(scene)))
+    right.set("label", args.get("label") or (layer.get("label") or layer.tag) + " cut")
+    layer.set("endTime", str(at))
+    right.set("startTime", str(at))
+    children = list(scene)
+    scene.insert(children.index(layer) + 1, right)
+    return commit(root, scene, args, path,
+                  {"left_id": layer.get("id"), "right_id": right.get("id"), "split_ms": at,
+                   "left_range": [start, at], "right_range": [at, end]})
+
+
 @REGISTRY.register("scene.reorder_layer", "scene", "Move a layer to another index in the layer stack.",
                    raw={"path": s_string("Scene XML file"), "layer": s_string("Layer id"), "index": s_int("Target index among layers", minimum=0),
                         "out": SCENE_OUT}, required=["path", "layer", "index"], tags=["scene", "write"], idempotent=False)

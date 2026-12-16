@@ -443,6 +443,39 @@ class SceneToolsTest(unittest.TestCase):
         result = call("scene.duplicate_layer", path=path, layer="4002")
         self.assertNotEqual(result["layer_id"], "4002")
 
+    def test_scene_trim_layer(self):
+        path = fresh_scene("audit")
+        result = call("scene.trim_layer", path=path, layer="4002", start_ms=500, end_ms=2500)
+        self.assertEqual(result["start_ms"], 500)
+        self.assertEqual(result["end_ms"], 2500)
+        self.assertEqual(result["duration_ms"], 2000)
+
+    def test_scene_trim_layer_clamps_end(self):
+        path = fresh_scene("audit")
+        result = call("scene.trim_layer", path=path, layer="4001", start_ms=-100, end_ms=999999)
+        self.assertGreaterEqual(result["start_ms"], 0)
+        self.assertEqual(result["end_ms"], 3015)
+
+    def test_scene_trim_layer_rejects_empty_range(self):
+        path = fresh_scene("audit")
+        with self.assertRaises(ToolError):
+            call("scene.trim_layer", path=path, layer="4002", start_ms=1000, end_ms=1000)
+
+    def test_scene_split_layer(self):
+        path = fresh_scene("audit")
+        result = call("scene.split_layer", path=path, layer="4002", time_ms=1500)
+        self.assertNotEqual(result["right_id"], "4002")
+        self.assertEqual(result["left_range"], [0, 1500])
+        self.assertEqual(result["right_range"], [1500, 3015])
+        left = call("scene.layer", path=result["path"], layer="4002")
+        self.assertEqual(int(left["start"]), 0)
+        self.assertEqual(int(left["end"]), 1500)
+
+    def test_scene_split_layer_rejects_outside_range(self):
+        path = fresh_scene("audit")
+        with self.assertRaises(ToolError):
+            call("scene.split_layer", path=path, layer="4002", time_ms=5000)
+
     def test_scene_reorder_layer(self):
         path = fresh_scene("audit")
         result = call("scene.reorder_layer", path=path, layer="4002", index=0)
