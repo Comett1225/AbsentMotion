@@ -88,7 +88,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val requests = Channel<Request>(Channel.CONFLATED)
     private val lock = Mutex()
-    private val sessions = mutableMapOf<Long, Session>()
+    private val sessions = java.util.concurrent.ConcurrentHashMap<Long, Session>()
     private val sharedSmooth = HashMap<SmoothLevel, Pair<AiSmooth, Int>>()
 
     private suspend fun takeSmooth(level: SmoothLevel): AiSmooth {
@@ -217,10 +217,18 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
     }
 
     fun previewReady(scene: Scene, timeMs: Int, playing: Boolean): Boolean =
-        scene.videoSamples(timeMs, playing, warm = false).all { installed[it.layer.id]?.matches(scene, timeMs, playing) == true }
+        scene.videoSamples(timeMs, playing, warm = false).all { sample ->
+            val uri = sample.layer.mediaFill?.uri
+            uri == null || scene.isMissing(uri) || sessions[sample.layer.id]?.failed == true ||
+                installed[sample.layer.id]?.matches(scene, timeMs, playing) == true
+        }
 
     fun previewShown(scene: Scene, timeMs: Int, playing: Boolean): Boolean =
-        scene.videoSamples(timeMs, playing, warm = false).all { installed[it.layer.id]?.uri == it.layer.mediaFill?.uri }
+        scene.videoSamples(timeMs, playing, warm = false).all { sample ->
+            val uri = sample.layer.mediaFill?.uri
+            uri == null || scene.isMissing(uri) || sessions[sample.layer.id]?.failed == true ||
+                installed[sample.layer.id]?.uri == uri
+        }
 
     fun refresh() { latest?.let { requests.trySend(it) } }
 
@@ -368,6 +376,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
                     catch (e: Exception) {
                         Log.w("AMVideo", "Cannot decode $uri layer $id", e)
                         decoderLock.withLock { decoder?.close(); decoder = null; sharp?.close(); sharp = null; retryAt = System.nanoTime() + RETRY_NS }
+                        engine.videoFrameReady()
                         if (++failures <= MAX_RETRIES) scope.launch {
                             delay(RETRY_NS / 1_000_000 + 10)
                             if (!stopped) latest?.let { requests.trySend(it) }
@@ -479,6 +488,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
                 if (full) return null
                 if (!exact && !obsolete()) {
                     retryAt = System.nanoTime() + RETRY_NS
+                    engine.videoFrameReady()
                     if (++failures <= MAX_RETRIES) scope.launch {
                         delay(RETRY_NS / 1_000_000 + 10)
                         if (!stopped) latest?.let { requests.trySend(it) }

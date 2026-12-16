@@ -114,6 +114,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
     private var engine: NativeEngine? = null
     private var pendingScene: Scene? = null
     private var shownScene: Scene? = null
+    private var renderedScene: app.absentmotion.model.XmlNode? = null
     private var fontsDirty = false
     @Volatile private var mediaScene: Scene? = null
     @Volatile private var mediaJob: Job? = null
@@ -280,7 +281,11 @@ class EngineThread(private val background: Int, private val context: Context? = 
 
     private var fontNames: List<String>? = null
 
-    fun setScene(next: Scene) {
+    fun setScene(next: Scene) = setSceneAt(next, null)
+
+    fun setScene(next: Scene, timeMs: Int) = setSceneAt(next, timeMs)
+
+    private fun setSceneAt(next: Scene, timeMs: Int?) {
         ensureEffects()
         if (drawing != null && next.node !== mediaScene?.node) app.absentmotion.pc.engine.DesktopNative.stopPreview()
         synchronized(this) { pendingScene = next }
@@ -603,8 +608,9 @@ class EngineThread(private val background: Int, private val context: Context? = 
                     mediaScope.launch { delay(SHARP_AFTER_MS + 5); requestRender() }
                 }
                 if (!syncVideo(mediaScene, v.timeMs, exact = false, preview = !sharp)) mediaScope.launch { delay(8); requestRender() }
+                val sceneChanged = shownScene?.node !== renderedScene
                 if (!unshown) unshownSince = 0L else if (unshownSince == 0L) unshownSince = System.nanoTime()
-                if (unshown && shownTarget != null && (playing && unseen || System.nanoTime() - unshownSince < UNSHOWN_HOLD_MS * 1_000_000L)) return@withAutoReleasePool
+                if (!sceneChanged && unshown && shownTarget != null && (playing && unseen || System.nanoTime() - unshownSince < UNSHOWN_HOLD_MS * 1_000_000L)) return@withAutoReleasePool
                 val native = engine()
                 native.setCameraView(v.camera)
                 native.setAccurateBlur(v.accurateBlur)
@@ -618,6 +624,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
                     drawing = null
                 }
                 if (drawn) {
+                    renderedScene = shownScene?.node
                     lastRenderMs = (System.nanoTime() - started) / 1e6
                     target.setImmutable()
                     shownTarget = target
@@ -691,8 +698,15 @@ class EngineThread(private val background: Int, private val context: Context? = 
             block()
         } finally {
             withContext(NonCancellable + dispatcher) {
-                try { shown?.let { val at = view?.timeMs ?: 0; installScene(it, at); preparedAt = at } }
-                finally {
+                try {
+                    (mediaScene ?: shown)?.let { back ->
+                        val at = view?.timeMs ?: 0
+                        installScene(back, at)
+                        shownScene = back
+                        timedText = animatesTextSpacing(back.node)
+                        preparedAt = at
+                    }
+                } finally {
                     capturing = false
                     app.absentmotion.pc.engine.DesktopNative.ffampFullFrames(false)
                 }

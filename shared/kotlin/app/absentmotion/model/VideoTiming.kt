@@ -235,7 +235,10 @@ private fun LongArray.atOrBefore(us: Double): Int {
     return if (found >= 0) found else (-found - 2).coerceAtLeast(0)
 }
 
-fun Layer.trimmedTo(start: Int, end: Int, mediaMs: Int = Int.MAX_VALUE): Layer {
+fun Layer.trimmedTo(start: Int, end: Int, mediaMs: Int = Int.MAX_VALUE, childMediaMs: ((Layer) -> Int)? = null): Layer {
+    val oldStart = startTime
+    val oldEnd = endTime
+    val oldCut = nestedCut
     val fill = mediaFill
     val timing = if ((fill?.video == true || kind == "audio") && !remapped) VideoTiming(this) else null
     var from = start
@@ -246,7 +249,7 @@ fun Layer.trimmedTo(start: Int, end: Int, mediaMs: Int = Int.MAX_VALUE): Layer {
     }
     var trimmed = withTimes(from, to)
     if (nested != null && from != startTime) {
-        val cut = (nestedCut + from - startTime).coerceAtLeast(0)
+        val cut = (oldCut + from - oldStart).coerceAtLeast(0)
         trimmed = trimmed.copy(node = trimmed.node.with("inTime", cut.takeIf { it > 0 }?.toString()))
     }
     if (timing != null) {
@@ -259,7 +262,59 @@ fun Layer.trimmedTo(start: Int, end: Int, mediaMs: Int = Int.MAX_VALUE): Layer {
         }
         if (to != endTime && node["loop"] != "true") trimmed = trimmed.copy(node = trimmed.node.with("outTime", "${timing.mediaMs((to - startTime).toDouble()).roundToInt().coerceAtMost(mediaMs)}"))
     }
-    return trimmed
+    return trimmed.extendedNested(oldStart, oldEnd, oldCut, childMediaMs)
+}
+
+private fun Layer.extendedNested(oldStart: Int, oldEnd: Int, oldCut: Int, childMediaMs: ((Layer) -> Int)?): Layer {
+    val inner = nested ?: return this
+    if (kind != "embedScene" || link != null || startTime >= oldStart && endTime <= oldEnd) return this
+    if (node.children.any { it.name == "ai" && it["type"] == "video" }) return this
+    if (node.child("frame") != null || remapped) return this
+    val method = inner.retime
+    if (method != "off" && !(method == "freeze" && inner.retimeIn == 0 && inner.retimeOut == 0)) return this
+    val speed = if (method == "off") (node.child("speedMap")?.valueAt(0f)?.toDoubleOrNull() ?: node["speed"]?.toDoubleOrNull())?.takeIf { it > 0 && it.isFinite() } ?: 1.0 else 1.0
+    val frameMs = (1000 / inner.fps.coerceAtLeast(1)).coerceAtLeast(1)
+    var children = inner.node.children
+    var total = inner.totalTime
+    val leftExtraHost = if (startTime < oldStart) (oldStart - startTime - oldCut).coerceAtLeast(0) else 0
+    if (leftExtraHost > 0) {
+        val shift = (leftExtraHost * speed).roundToInt()
+        if (shift > 0) {
+            total += shift
+            children = children.map { child ->
+                if (child.name !in Scene.LAYER_TAGS) child
+                else {
+                    val item = Layer(child)
+                    val shifted = item.movedTo(item.startTime + shift)
+                    if (item.startTime <= frameMs && !item.timingLocked) {
+                        shifted.trimmedTo(0, shifted.endTime, childMediaMs?.invoke(shifted) ?: Int.MAX_VALUE, childMediaMs).node
+                    } else shifted.node
+                }
+            }
+        }
+    }
+    val innerScene = Scene(inner.node.with("totalTime", "$total").copy(children = children))
+    val neededEnd = ((nestedCut + endTime - startTime) * speed).roundToInt()
+    val oldInnerEnd = maxOf(innerScene.totalTime, innerScene.layers.maxOfOrNull { it.endTime } ?: 0)
+    if (neededEnd > oldInnerEnd) {
+        children = children.map { child ->
+            if (child.name !in Scene.LAYER_TAGS) child
+            else {
+                val item = Layer(child)
+                if (item.endTime >= oldInnerEnd - frameMs && !item.timingLocked) {
+                    item.trimmedTo(item.startTime, neededEnd, childMediaMs?.invoke(item) ?: Int.MAX_VALUE, childMediaMs).node
+                } else child
+            }
+        }
+        val boundaryFreeze = method == "freeze" && neededEnd > 0 && innerScene.frameStart(innerScene.frameAt(neededEnd)) == neededEnd
+        total = maxOf(total, if (boundaryFreeze) neededEnd - 1 else neededEnd)
+    }
+    var nextNode = if (children !== inner.node.children || total != inner.totalTime) {
+        node.withChild("scene", inner.node.with("totalTime", "$total").copy(children = children))
+    } else node
+    val pinned = nextNode["retimeLength"]?.toIntOrNull()
+    if (pinned != null && pinned < nestedCut + endTime - startTime) nextNode = nextNode.with("retimeLength", null)
+    return if (nextNode === node) this else copy(node = nextNode)
 }
 
 fun Layer.trimHitsSourceLimit(start: Boolean, wanted: Int, mediaMs: Int = Int.MAX_VALUE): Boolean =
