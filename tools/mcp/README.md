@@ -1,6 +1,6 @@
 # AbsentMotion MCP Server
 
-One agent-agnostic Model Context Protocol server for the AbsentMotion repository. It exposes 195 typed tools across 9 groups over stdio and Streamable HTTP so any coding agent can inspect, edit, build, render and release the project from a reference alone.
+One agent-agnostic Model Context Protocol server for the AbsentMotion repository. It exposes 506 typed tools across 22 groups over stdio and Streamable HTTP so any coding agent can inspect, edit, build, render and release the project from a reference alone.
 
 ## Install
 
@@ -39,19 +39,35 @@ HTTP endpoints: `POST /mcp` for JSON-RPC (`Mcp-Session-Id` session header, proto
 
 Python 3.11+. Optional packages unlock extra tools: `Pillow`, `numpy`, `opencv-python`, `skia-python`, `PyYAML`. Write output, caches and audit logs only under the ignored `build/mcp/` directory.
 
+
+
 ## Tool Groups
 
 | Group | Tools | Scope |
 | --- | --- | --- |
-| repo | 26 | file/symbol index, call graph, xrefs, module ownership, diffs |
-| build | 22 | gradle/CMake plans, log parsing, host checks, source inventory |
-| effects | 23 | 921-effect registry, params, validation, shader stats, lint |
-| scene | 45 | Alight scene XML parse/emit, layers, keyframes, easing, blend, effects |
-| reference | 18 | video info, stills, shot list, keyframes, SSIM/PSNR, diff heatmaps |
-| render | 14 | effect frames, scene frames, sheets, mp4/gif export, sweeps |
-| codegen | 15 | effect/amtool/Kotlin/C++/i18n scaffolds and generators |
-| release | 17 | version bump, changelog, manifests, checksums, packaging |
+| build | 43 | gradle/CMake plans, log parsing, host checks, manifest and plist config, LOC stats |
+| capabilities | 3 |  |
+| codegen | 32 | effect/amtool/Kotlin/C++/i18n/vector scaffold and generators |
 | discovery | 15 | capabilities search, recipes, runtime info and audit |
+| docs | 19 | outline, toc, links, checklists, numbered counters, front matter, split/concat |
+| effects | 46 | registry, params, validation, shader stats and scans, CSV export/import, scene usage |
+| image | 17 | resize/crop/rotate, filters, composite, dominant colors, grid split, ssim |
+| json | 16 | dotted get/set, deep merge/diff, yaml/csv conversion, schema inference |
+| kotlin | 1 |  |
+| project | 21 | kotlin inventory, compose screens, packages, strings usage, cpp and assets |
+| recipe | 1 |  |
+| reference | 33 | video info, stills, palettes, offsets, shot boundaries, similarity scores |
+| release | 31 | version bump, changelog, manifests, checksums, packaging, rollout plans |
+| render | 34 | effect frames, scene frames, charts, GIF assembly, batch convert, vignette |
+| repo | 75 | file/symbol index, call graph, xrefs, git ops, JSONL notes, file ops |
+| runtime | 10 | tool help, schema dump, self test, markdown reports, cache cleanup |
+| scene | 81 | Alight scene XML parse/emit, layers, keyframes, easing, camera, audio, batching |
+| search | 3 | unified search across repo/docs/effects, xml/yaml/toml/json parse checks |
+| text | 22 | regex replace, diff, line edits, case, hash, base64, csv columns |
+| toml | 1 |  |
+| xml | 1 |  |
+| yaml | 1 |  |
+| **total** | **506** | 22 groups |
 
 ## Discovery
 

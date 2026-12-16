@@ -5,6 +5,9 @@ import sys
 import tempfile
 import threading
 import time
+import builtins
+import traceback
+import xml.etree.ElementTree as ET
 import unittest
 import urllib.request
 from pathlib import Path
@@ -1012,7 +1015,7 @@ class ServerContractTest(unittest.TestCase):
         self.assertEqual(missing, [])
 
     def test_schema_contract(self):
-        self.assertGreaterEqual(len(REGISTRY.tools), 150)
+        self.assertGreaterEqual(len(REGISTRY.tools), 500)
         for tool in REGISTRY.list():
             self.assertEqual(tool.schema.get("type"), "object")
             self.assertTrue(tool.summary)
@@ -1085,7 +1088,1031 @@ class InstallContractTest(unittest.TestCase):
         self.assertEqual(paths, {".mcp.json", ".cursor/mcp.json", "opencode.json", ".gemini/settings.json", ".codex/config.toml"})
         report = install.verify(ROOT)
         self.assertTrue(report["ok"], report["problems"])
-        self.assertGreaterEqual(report["tools"], 150)
+        self.assertGreaterEqual(report["tools"], 500)
+
+
+
+
+
+
+
+class NewToolsTest(unittest.TestCase):
+    maxDiff = None
+
+    def _probe(self, tool, args, expect):
+        if expect == "tolerant":
+            try:
+                raw_call(tool, args)
+            except ToolError:
+                pass
+        elif expect is False:
+            with self.assertRaises(ToolError):
+                raw_call(tool, args)
+        else:
+            raw_call(tool, args)
+
+
+
+    def setUp(self):
+        WORK.mkdir(parents=True, exist_ok=True)
+        make_image("build/mcp/test/work/img_probe.png")
+        doc = ROOT / "build/mcp/test/work/doc_probe.md"
+        doc.write_text("# Title\n\nbody line\n\nsecond line\n", encoding="utf-8")
+        cmake = ROOT / "build/mcp/test/work/CMakeLists.txt"
+        cmake.write_text("set(ENGINE_SOURCES a.cpp b.cpp)\n", encoding="utf-8")
+        for stale in ("ProbeScreen.kt", "Mode.kt", "Const.kt", "State.kt", "fixture.json",
+                      "test_install_probe.py", "licenses.md", "server_report.md", "schemas.json",
+                      "docs_probe.zip", "bars.png", "blank.png", "checker.png", "ramp.png",
+                      "grad.png", "lines.png", "noise.png", "hist.png", "bars.png"):
+            (ROOT / "build/mcp/test/work" / stale).unlink(missing_ok=True)
+        for stale in ("copy2.md", "copy3.md", "probe_tool.py", "test_install_probe.py"):
+            (ROOT / "build/mcp/test/work" / stale).unlink(missing_ok=True)
+        shutil.rmtree(ROOT / "shared/res/drawable", ignore_errors=True)
+        shutil.rmtree(ROOT / "build/mcp/test/work/sections", ignore_errors=True)
+        shutil.rmtree(ROOT / "build/mcp/test/work/cpp_probe", ignore_errors=True)
+        shutil.rmtree(ROOT / "build/mcp/test/work/shaders", ignore_errors=True)
+        if not (ROOT / "build/mcp/test/work/anim.gif").exists():
+            raw_call("render.frames_to_gif", {"paths": ["build/mcp/test/work/img_probe.png"], "out": "build/mcp/test/work/anim.gif"})
+        cmake = ROOT / "build/mcp/test/work/CMakeLists.txt"
+        if not cmake.exists():
+            cmake.write_text("set(ENGINE_SOURCES a.cpp b.cpp)\n", encoding="utf-8")
+        doc = ROOT / "build/mcp/test/work/doc_probe.md"
+        if not doc.exists():
+            doc.write_text("# Title\n\nbody line\n\nsecond line\n", encoding="utf-8")
+        if not (ROOT / "build/mcp/test/work/catalog.csv").exists():
+            raw_call("effects.catalog_csv", {"out": "build/mcp/test/work/catalog.csv"})
+        yml = ROOT / "build/mcp/test/work/probe.yml"
+        if not yml.exists():
+            yml.write_text("a:\n  b: 1\n", encoding="utf-8")
+        sksl = ROOT / "build/mcp/test/work/probe.sksl"
+        if not sksl.exists():
+            sksl.write_text("uniform float amount;\nhalf4 main(float2 pos) {\n    return half4(1);\n}\n", encoding="utf-8")
+        copy2 = ROOT / "build/mcp/test/work/copy2.md"
+        if not copy2.exists():
+            shutil.copyfile(ROOT / "docs/BUILD.md", copy2)
+        raw_call("json.write", {"path": "build/mcp/test/work/fmt.json", "data": {"k": 1}})
+        raw_call("json.write", {"path": "build/mcp/test/work/arr.json", "data": [3, 1, 2]})
+        raw_call("json.write", {"path": "build/mcp/test/work/rows.json", "data": [{"k": 1}, {"k": 2}]})
+        raw_call("json.write", {"path": "build/mcp/test/work/merge.json", "data": {"a": 1}})
+        raw_call("json.write", {"path": "build/mcp/test/work/merge2.json", "data": {"b": 2}})
+        raw_call("json.write", {"path": "build/mcp/test/work/del.json", "data": {"x": 1}})
+        if not (ROOT / "build/mcp/work/notes.jsonl").exists():
+            raw_call("repo.jsonl_append", {"record": {"seed": True}})
+
+        def guarded(path):
+            data = path.read_bytes()
+            self.addCleanup(lambda p=path, d=data: p.write_bytes(d))
+
+        guarded(ROOT / "android/src/main/AndroidManifest.xml")
+        guarded(ROOT / "version.properties")
+        guarded(ROOT / "CHANGELOG.md")
+        guarded(ROOT / "shared/assets/effects/beatflash.json")
+        guarded(ROOT / "shared/assets/effects/index.json")
+        guarded(ROOT / "shared/res/values/strings.xml")
+        self.addCleanup(lambda: (ROOT / "shared/assets/effects/mcp_probe_clone.json").unlink(missing_ok=True))
+
+    def test_build_abi_filters(self):
+        self._probe("build.abi_filters", {}, True)
+
+    def test_build_android_config(self):
+        self._probe("build.android_config", {}, True)
+
+    def test_build_apk_history(self):
+        self._probe("build.apk_history", {}, True)
+
+    def test_build_artifact_sizes(self):
+        self._probe("build.artifact_sizes", {}, True)
+
+    def test_build_clean_cache(self):
+        self._probe("build.clean_cache", {}, True)
+
+    def test_build_cmake_options(self):
+        self._probe("build.cmake_options", {}, True)
+
+    def test_build_flavors(self):
+        self._probe("build.flavors", {}, True)
+
+    def test_build_gradle_module_files(self):
+        self._probe("build.gradle_module_files", {}, True)
+
+    def test_build_gradle_root(self):
+        self._probe("build.gradle_root", {}, True)
+
+    def test_build_ios_plist(self):
+        self._probe("build.ios_plist", {"keys": ["CFBundleShortVersionString"]}, True)
+
+    def test_build_java_deps(self):
+        self._probe("build.java_deps", {}, True)
+
+    def test_build_loc_stats(self):
+        self._probe("build.loc_stats", {"path": "shared/kotlin/app/absentmotion/ui"}, True)
+
+    def test_build_manifest_read(self):
+        self._probe("build.manifest_read", {}, True)
+
+    def test_build_manifest_set_version(self):
+        self._probe("build.manifest_set_version", {"version_code": 999999}, True)
+
+    def test_build_modules_list(self):
+        self._probe("build.modules_list", {}, True)
+
+    def test_build_ndk_matrix(self):
+        self._probe("build.ndk_matrix", {}, True)
+
+    def test_build_proguard_read(self):
+        self._probe("build.proguard_read", {}, True)
+
+    def test_build_python_deps(self):
+        self._probe("build.python_deps", {}, True)
+
+    def test_build_todo_scan(self):
+        self._probe("build.todo_scan", {"path": "tools/mcp"}, True)
+
+    def test_build_version_catalog(self):
+        self._probe("build.version_catalog", {}, True)
+
+    def test_build_workflows_yaml(self):
+        self._probe("build.workflows_yaml", {}, True)
+
+    def test_capabilities_by_group(self):
+        self._probe("capabilities.by_group", {"group": "repo"}, True)
+
+    def test_capabilities_count(self):
+        self._probe("capabilities.count", {}, True)
+
+    def test_capabilities_examples(self):
+        self._probe("capabilities.examples", {}, True)
+
+    def test_codegen_cmake_add_source(self):
+        self._probe("codegen.cmake_add_source", {"cmake": "build/mcp/test/work/CMakeLists.txt", "target": "ENGINE_SOURCES", "source": "extra.cpp"}, True)
+
+    def test_codegen_compose_screen(self):
+        self._probe("codegen.compose_screen", {"package": "app.test", "name": "Probe", "out": "build/mcp/test/work/ProbeScreen.kt"}, True)
+
+    def test_codegen_cpp_class(self):
+        self._probe("codegen.cpp_class", {"name": "ProbeType", "out_dir": "build/mcp/test/work/cpp_probe"}, True)
+
+    def test_codegen_doc_from_code(self):
+        self._probe("codegen.doc_from_code", {"path": "tools/mcp/server.py"}, True)
+
+    def test_codegen_fixture_json(self):
+        self._probe("codegen.fixture_json", {"out": "build/mcp/test/work/fixture.json", "data": {"a": 1}}, True)
+
+    def test_codegen_gradle_module(self):
+        self._probe("codegen.gradle_module", {"dir": "android"}, True)
+
+    def test_codegen_kotlin_enum(self):
+        self._probe("codegen.kotlin_enum", {"package": "app.test", "name": "Mode", "out": "build/mcp/test/work/Mode.kt", "entries": ["On", "Off"]}, True)
+
+    def test_codegen_kotlin_object(self):
+        self._probe("codegen.kotlin_object", {"package": "app.test", "name": "Const", "out": "build/mcp/test/work/Const.kt", "constants": {"A": "x"}}, True)
+
+    def test_codegen_kotlin_sealed(self):
+        self._probe("codegen.kotlin_sealed", {"package": "app.test", "name": "State", "out": "build/mcp/test/work/State.kt", "children": ["Idle"]}, True)
+
+    def test_codegen_mcp_tool(self):
+        self._probe("codegen.mcp_tool", {"name": "repo.probe"}, True)
+
+    def test_codegen_py_test(self):
+        self._probe("codegen.py_test", {"module": "tools/mcp/install", "out": "build/mcp/test/work/test_install_probe.py"}, True)
+
+    def test_codegen_py_tool(self):
+        self._probe("codegen.py_tool", {"name": "probe_tool", "out_dir": "build/mcp/test/work"}, True)
+
+    def test_codegen_string_add(self):
+        self._probe("codegen.string_add", {"key": "mcp_probe_key", "value": "probe"}, True)
+
+    def test_codegen_string_remove(self):
+        self._probe("codegen.string_remove", {"key": "nonexistent_zz"}, False)
+
+    def test_codegen_strings_export_csv(self):
+        self._probe("codegen.strings_export_csv", {"out": "build/mcp/test/work/strings.csv"}, True)
+
+    def test_codegen_strings_report(self):
+        self._probe("codegen.strings_report", {}, True)
+
+    def test_codegen_vector_icon(self):
+        self._probe("codegen.vector_icon", {"name": "mcp_probe_icon"}, True)
+
+    def test_docs_checklist(self):
+        self._probe("docs.checklist", {"path": "docs"}, True)
+
+    def test_docs_code_blocks(self):
+        self._probe("docs.code_blocks", {"path": "tools/mcp/README.md"}, True)
+
+    def test_docs_concat(self):
+        self._probe("docs.concat", {"paths": ["docs/BUILD.md", "docs/TOOLS.md"], "out": "build/mcp/test/work/concat.md"}, True)
+
+    def test_docs_dead_files(self):
+        self._probe("docs.dead_files", {}, True)
+
+    def test_docs_frontmatter(self):
+        self._probe("docs.frontmatter", {"path": "docs/BUILD.md"}, True)
+
+    def test_docs_glossary(self):
+        self._probe("docs.glossary", {}, True)
+
+    def test_docs_index_build(self):
+        self._probe("docs.index_build", {"out": "build/mcp/test/work/docs_index.json"}, True)
+
+    def test_docs_links(self):
+        self._probe("docs.links", {"path": "docs/TOOLS.md"}, True)
+
+    def test_docs_list(self):
+        self._probe("docs.list", {}, True)
+
+    def test_docs_numbered(self):
+        self._probe("docs.numbered", {"path": "docs"}, True)
+
+    def test_docs_numbering_check(self):
+        self._probe("docs.numbering_check", {"path": "docs/RELEASE_PLAN.md"}, True)
+
+    def test_docs_outline(self):
+        self._probe("docs.outline", {"path": "docs/RELEASE_PLAN.md"}, True)
+
+    def test_docs_refs(self):
+        self._probe("docs.refs", {"path": "docs"}, True)
+
+    def test_docs_rename_heading(self):
+        self._probe("docs.rename_heading", {"path": "build/mcp/test/work/doc_probe.md", "old": "Title", "new": "Renamed"}, True)
+
+    def test_docs_search(self):
+        self._probe("docs.search", {"pattern": "gradle", "path": "docs"}, True)
+
+    def test_docs_split_sections(self):
+        self._probe("docs.split_sections", {"path": "build/mcp/test/work/doc_probe.md", "out_dir": "build/mcp/test/work/sections"}, True)
+
+    def test_docs_tables(self):
+        self._probe("docs.tables", {"path": "tools/mcp/README.md"}, True)
+
+    def test_docs_toc(self):
+        self._probe("docs.toc", {"path": "docs/RELEASE_PLAN.md"}, True)
+
+    def test_docs_word_freq(self):
+        self._probe("docs.word_freq", {"path": "docs/BUILD.md"}, True)
+
+    def test_effects_apply_csv(self):
+        self._probe("effects.apply_csv", {"path": "build/mcp/test/work/catalog.csv", "dry_run": True}, True)
+
+    def test_effects_catalog_csv(self):
+        self._probe("effects.catalog_csv", {"out": "build/mcp/test/work/catalog.csv"}, True)
+
+    def test_effects_copy_params_from(self):
+        self._probe("effects.copy_params_from", {"effect": "beatflash", "donor": "beatflash"}, True)
+
+    def test_effects_diff_params(self):
+        self._probe("effects.diff_params", {"a": "beatflash", "b": "beatflash"}, True)
+
+    def test_effects_duplicate(self):
+        self._probe("effects.duplicate", {"effect": "beatflash", "new_key": "mcp_probe_clone"}, True)
+
+    def test_effects_export_shaders(self):
+        self._probe("effects.export_shaders", {"out": "build/mcp/test/work/shaders", "filter": "zzz_none"}, True)
+
+    def test_effects_get_shader(self):
+        self._probe("effects.get_shader", {"effect": "beatflash"}, True)
+
+    def test_effects_import_shader(self):
+        self._probe("effects.import_shader", {"effect": "beatflash", "path": "build/mcp/test/work/probe.sksl"}, True)
+
+    def test_effects_pack_report(self):
+        self._probe("effects.pack_report", {}, True)
+
+    def test_effects_param_stats(self):
+        self._probe("effects.param_stats", {}, True)
+
+    def test_effects_params_uniform_check(self):
+        self._probe("effects.params_uniform_check", {"effect": "beatflash"}, True)
+
+    def test_effects_rename_uniform(self):
+        self._probe("effects.rename_uniform", {"effect": "beatflash", "old": "zzz_absent", "new": "yyy_absent"}, True)
+
+    def test_effects_set_default(self):
+        self._probe("effects.set_default", {"effect": "beatflash", "param": "zzz_absent", "value": "1"}, False)
+
+    def test_effects_set_meta(self):
+        self._probe("effects.set_meta", {"effect": "beatflash", "description": "probe"}, True)
+
+    def test_effects_set_range(self):
+        self._probe("effects.set_range", {"effect": "beatflash", "param": "zzz_absent"}, False)
+
+    def test_effects_set_shader(self):
+        self._probe("effects.set_shader", {"effect": "beatflash", "sksl": "bad"}, False)
+
+    def test_effects_shader_scan(self):
+        self._probe("effects.shader_scan", {}, True)
+
+    def test_effects_shader_stats_all(self):
+        self._probe("effects.shader_stats_all", {}, True)
+
+    def test_effects_since_report(self):
+        self._probe("effects.since_report", {}, True)
+
+    def test_effects_suggest(self):
+        self._probe("effects.suggest", {"intent": "glow blur"}, True)
+
+    def test_effects_uniform_list(self):
+        self._probe("effects.uniform_list", {"effect": "beatflash"}, True)
+
+    def test_effects_usage_in_scenes(self):
+        self._probe("effects.usage_in_scenes", {"effect": "beatflash"}, True)
+
+    def test_effects_validate_full(self):
+        self._probe("effects.validate_full", {}, True)
+
+    def test_image_adjust(self):
+        self._probe("image.adjust", {"path": "build/mcp/test/work/img_probe.png", "brightness": 1.2, "out": "build/mcp/test/work/adj.png"}, True)
+
+    def test_image_border(self):
+        self._probe("image.border", {"path": "build/mcp/test/work/img_probe.png", "out": "build/mcp/test/work/bordered.png"}, True)
+
+    def test_image_compare(self):
+        self._probe("image.compare", {"a": "build/mcp/test/work/img_probe.png", "b": "build/mcp/test/work/img_probe.png"}, True)
+
+    def test_image_composite(self):
+        self._probe("image.composite", {"base": "build/mcp/test/work/img_probe.png", "overlay": "build/mcp/test/work/img_probe.png", "out": "build/mcp/test/work/compos.png"}, True)
+
+    def test_image_convert(self):
+        self._probe("image.convert", {"path": "build/mcp/test/work/img_probe.png", "out": "build/mcp/test/work/conv.jpg"}, True)
+
+    def test_image_crop(self):
+        self._probe("image.crop", {"path": "build/mcp/test/work/img_probe.png", "left": 0, "top": 0, "width": 40, "height": 40, "out": "build/mcp/test/work/crop.png"}, True)
+
+    def test_image_dominant_colors(self):
+        self._probe("image.dominant_colors", {"path": "build/mcp/test/work/img_probe.png"}, True)
+
+    def test_image_filter(self):
+        self._probe("image.filter", {"path": "build/mcp/test/work/img_probe.png", "op": "grayscale", "out": "build/mcp/test/work/gray.png"}, True)
+
+    def test_image_gif_info(self):
+        self._probe("image.gif_info", {"path": "build/mcp/test/work/anim.gif"}, True)
+
+    def test_image_info(self):
+        self._probe("image.info", {"path": "build/mcp/test/work/img_probe.png"}, True)
+
+    def test_image_mirror_pack(self):
+        self._probe("image.mirror_pack", {"path": "build/mcp/test/work/img_probe.png", "name": "mirror.png"}, True)
+
+    def test_image_resize(self):
+        self._probe("image.resize", {"path": "build/mcp/test/work/img_probe.png", "scale": 0.5, "out": "build/mcp/test/work/small.png"}, True)
+
+    def test_image_rotate(self):
+        self._probe("image.rotate", {"path": "build/mcp/test/work/img_probe.png", "degrees": 10, "out": "build/mcp/test/work/rot.png"}, True)
+
+    def test_image_split_grid(self):
+        self._probe("image.split_grid", {"path": "build/mcp/test/work/img_probe.png", "cols": 2, "rows": 2, "out_dir": "build/mcp/test/work/grid"}, True)
+
+    def test_image_ssim(self):
+        self._probe("image.ssim", {"a": "build/mcp/test/work/img_probe.png", "b": "build/mcp/test/work/img_probe.png"}, True)
+
+    def test_image_stats(self):
+        self._probe("image.stats", {"path": "build/mcp/test/work/img_probe.png"}, True)
+
+    def test_image_thumbnail_grid(self):
+        self._probe("image.thumbnail_grid", {"paths": ["build/mcp/test/work/img_probe.png", "build/mcp/test/work/img_probe.png"], "out": "build/mcp/test/work/sheet.png"}, True)
+
+    def test_json_array_ops(self):
+        self._probe("json.array_ops", {"path": "build/mcp/test/work/arr.json", "op": "count"}, True)
+
+    def test_json_count_files(self):
+        self._probe("json.count_files", {"path": "tools/mcp"}, True)
+
+    def test_json_delete_key(self):
+        self._probe("json.delete_key", {"path": "build/mcp/test/work/del.json", "query": "gone"}, False)
+
+    def test_json_diff(self):
+        self._probe("json.diff", {"a": "shared/assets/effects/index.json", "b": "shared/assets/effects/index.json"}, True)
+
+    def test_json_find(self):
+        self._probe("json.find", {"path": "shared/assets/effects/index.json", "value": "blur"}, True)
+
+    def test_json_format(self):
+        self._probe("json.format", {"path": "build/mcp/test/work/fmt.json", "indent": 2}, True)
+
+    def test_json_from_csv(self):
+        self._probe("json.from_csv", {"path": "build/mcp/test/work/catalog.csv", "out": "build/mcp/test/work/fromcsv.json"}, True)
+
+    def test_json_from_yaml(self):
+        self._probe("json.from_yaml", {"path": "build/mcp/test/work/probe.yml", "out": "build/mcp/test/work/probe.json"}, True)
+
+    def test_json_merge(self):
+        self._probe("json.merge", {"target": "build/mcp/test/work/merge.json", "source": "build/mcp/test/work/merge2.json"}, True)
+
+    def test_json_paths(self):
+        self._probe("json.paths", {"path": "build/mcp/test/work/fmt.json"}, True)
+
+    def test_json_read(self):
+        self._probe("json.read", {"path": "shared/assets/effects/index.json"}, True)
+
+    def test_json_schema_infer(self):
+        self._probe("json.schema_infer", {"path": "build/mcp/test/work/rows.json"}, True)
+
+    def test_json_to_csv(self):
+        self._probe("json.to_csv", {"path": "build/mcp/test/work/rows.json", "out": "build/mcp/test/work/rows.csv"}, True)
+
+    def test_json_to_yaml(self):
+        self._probe("json.to_yaml", {"path": "build/mcp/test/work/fmt.json", "out": "build/mcp/test/work/fmt.yml"}, True)
+
+    def test_json_validate(self):
+        self._probe("json.validate", {"path": "shared/assets/effects/index.json"}, True)
+
+    def test_json_write(self):
+        self._probe("json.write", {"path": "build/mcp/test/work/wr.json", "data": {"k": [1, 2]}}, True)
+
+    def test_kotlin_fun_name_dupes(self):
+        self._probe("kotlin.fun_name_dupes", {}, True)
+
+    def test_project_api_usage_scan(self):
+        self._probe("project.api_usage_scan", {"symbol": "EditorState"}, True)
+
+    def test_project_colors(self):
+        self._probe("project.colors", {}, True)
+
+    def test_project_compose_screens(self):
+        self._probe("project.compose_screens", {"max": 20}, True)
+
+    def test_project_cpp_inventory(self):
+        self._probe("project.cpp_inventory", {}, True)
+
+    def test_project_desktop_entry(self):
+        self._probe("project.desktop_entry", {}, True)
+
+    def test_project_drawables(self):
+        self._probe("project.drawables", {}, True)
+
+    def test_project_enum_values(self):
+        self._probe("project.enum_values", {"name": "nonexistent_enum"}, False)
+
+    def test_project_function_signatures(self):
+        self._probe("project.function_signatures", {"path": "shared/kotlin/app/absentmotion/ui/editor/Preview.kt", "max": 20}, True)
+
+    def test_project_imports_map(self):
+        self._probe("project.imports_map", {"path": "shared/kotlin/app/absentmotion/ui/editor/Preview.kt"}, True)
+
+    def test_project_ios_targets(self):
+        self._probe("project.ios_targets", {}, True)
+
+    def test_project_kotlin_inventory(self):
+        self._probe("project.kotlin_inventory", {}, True)
+
+    def test_project_kotlin_packages(self):
+        self._probe("project.kotlin_packages", {}, True)
+
+    def test_project_kotlin_version_refs(self):
+        self._probe("project.kotlin_version_refs", {}, True)
+
+    def test_project_loc_by_package(self):
+        self._probe("project.loc_by_package", {}, True)
+
+    def test_project_manifest_tools_scan(self):
+        self._probe("project.manifest_tools_scan", {}, True)
+
+    def test_project_media_assets(self):
+        self._probe("project.media_assets", {}, True)
+
+    def test_project_sealed_children(self):
+        self._probe("project.sealed_children", {"name": "nonexistent_sealed"}, False)
+
+    def test_project_string_usages(self):
+        self._probe("project.string_usages", {"key": "app_name"}, True)
+
+    def test_project_tests_inventory(self):
+        self._probe("project.tests_inventory", {"base": "shared/kotlin"}, True)
+
+    def test_project_themes_scan(self):
+        self._probe("project.themes_scan", {}, True)
+
+    def test_project_unreferenced_funs(self):
+        self._probe("project.unreferenced_funs", {"max": 10}, True)
+
+    def test_recipe_run(self):
+        self._probe("recipe.run", {"name": "nonexistent_recipe"}, False)
+
+    def test_recipe_search(self):
+        self._probe("recipe.search", {"query": "reference"}, True)
+
+    def test_reference_brightness_transfer(self):
+        self._probe("reference.brightness_transfer", {"reference": "build/mcp/test/work/img_probe.png", "target": "build/mcp/test/work/img_probe.png", "out": "build/mcp/test/work/bright.png"}, True)
+
+    def test_reference_color_distance(self):
+        self._probe("reference.color_distance", {"a": "build/mcp/test/work/img_probe.png", "b": "build/mcp/test/work/img_probe.png"}, True)
+
+    def test_reference_crop_fraction(self):
+        self._probe("reference.crop_fraction", {"path": "build/mcp/test/work/img_probe.png", "right": 0.5, "bottom": 0.5, "out": "build/mcp/test/work/cropf.png"}, True)
+
+    def test_reference_edge_density(self):
+        self._probe("reference.edge_density", {"path": "build/mcp/test/work/img_probe.png"}, True)
+
+    def test_reference_frame_pair_score(self):
+        self._probe("reference.frame_pair_score", {"a": "build/mcp/test/work/img_probe.png", "b": "build/mcp/test/work/img_probe.png"}, True)
+
+    def test_reference_grid_stats(self):
+        self._probe("reference.grid_stats", {"path": "build/mcp/test/work/img_probe.png"}, True)
+
+    def test_reference_mean_color(self):
+        self._probe("reference.mean_color", {"path": "build/mcp/test/work/img_probe.png"}, True)
+
+    def test_reference_median_stack(self):
+        self._probe("reference.median_stack", {"paths": ["build/mcp/test/work/img_probe.png", "build/mcp/test/work/img_probe.png", "build/mcp/test/work/img_probe.png"], "out": "build/mcp/test/work/median.png"}, True)
+
+    def test_reference_mirror_pair(self):
+        self._probe("reference.mirror_pair", {"a": "build/mcp/test/work/img_probe.png", "b": "build/mcp/test/work/img_probe.png", "out_dir": "build/mcp/test/work/pair"}, True)
+
+    def test_reference_offset_find(self):
+        self._probe("reference.offset_find", {"a": "build/mcp/test/work/img_probe.png", "b": "build/mcp/test/work/img_probe.png"}, True)
+
+    def test_reference_palette_transfer(self):
+        self._probe("reference.palette_transfer", {"reference": "build/mcp/test/work/img_probe.png", "target": "build/mcp/test/work/img_probe.png", "out": "build/mcp/test/work/pal.png"}, True)
+
+    def test_reference_sequence_ssim(self):
+        self._probe("reference.sequence_ssim", {"paths": ["build/mcp/test/work/img_probe.png", "build/mcp/test/work/img_probe.png"], "max": 2}, True)
+
+    def test_reference_shot_boundaries(self):
+        self._probe("reference.shot_boundaries", {"paths": ["build/mcp/test/work/img_probe.png", "build/mcp/test/work/img_probe.png"], "threshold": 0.9}, True)
+
+    def test_reference_stills_report(self):
+        self._probe("reference.stills_report", {"dir": "build/mcp/test/work", "glob": "img_probe.png"}, True)
+
+    def test_reference_zoom_crop(self):
+        self._probe("reference.zoom_crop", {"path": "build/mcp/test/work/img_probe.png", "out": "build/mcp/test/work/zoom.png"}, True)
+
+    def test_release_branch_status(self):
+        self._probe("release.branch_status", {}, True)
+
+    def test_release_changelog_append(self):
+        self._probe("release.changelog_append", {"text": "probe bullet for tests", "version": "5.6.4"}, True)
+
+    def test_release_changelog_untagged(self):
+        self._probe("release.changelog_untagged", {}, True)
+
+    def test_release_changelog_versions(self):
+        self._probe("release.changelog_versions", {}, True)
+
+    def test_release_consistency_check(self):
+        self._probe("release.consistency_check", {}, True)
+
+    def test_release_hotfix_plan(self):
+        self._probe("release.hotfix_plan", {}, True)
+
+    def test_release_license_report_md(self):
+        self._probe("release.license_report_md", {"out": "build/mcp/test/work/licenses.md"}, True)
+
+    def test_release_notes_draft(self):
+        self._probe("release.notes_draft", {}, True)
+
+    def test_release_rollout_plan(self):
+        self._probe("release.rollout_plan", {}, True)
+
+    def test_release_store_assets_check(self):
+        self._probe("release.store_assets_check", {}, True)
+
+    def test_release_tag_preview(self):
+        self._probe("release.tag_preview", {}, True)
+
+    def test_release_version_set(self):
+        self._probe("release.version_set", {"version_name": "5.6.4", "version_code": 999998}, True)
+
+    def test_release_version_suggest(self):
+        self._probe("release.version_suggest", {}, True)
+
+    def test_release_whats_new_strings(self):
+        self._probe("release.whats_new_strings", {}, True)
+
+    def test_render_bar_chart(self):
+        self._probe("render.bar_chart", {"values": [1, 2, 3], "out": "build/mcp/test/work/bars.png"}, True)
+
+    def test_render_batch_convert(self):
+        self._probe("render.batch_convert", {"dir": "build/mcp/test/work", "glob": "img_probe.png", "out_dir": "build/mcp/test/work/conv", "format": "jpg"}, True)
+
+    def test_render_blank_frame(self):
+        self._probe("render.blank_frame", {"out": "build/mcp/test/work/blank.png"}, True)
+
+    def test_render_checker_frame(self):
+        self._probe("render.checker_frame", {"out": "build/mcp/test/work/checker.png"}, True)
+
+    def test_render_color_ramp(self):
+        self._probe("render.color_ramp", {"colors": ["#000000", "#ffffff"], "out": "build/mcp/test/work/ramp.png"}, True)
+
+    def test_render_filmstrip(self):
+        self._probe("render.filmstrip", {"paths": ["build/mcp/test/work/img_probe.png", "build/mcp/test/work/img_probe.png"], "out": "build/mcp/test/work/strip.png"}, True)
+
+    def test_render_frame_diff_series(self):
+        self._probe("render.frame_diff_series", {"dir": "build/mcp/test/work", "glob": "img_probe.png"}, True)
+
+    def test_render_frame_number_overlay(self):
+        self._probe("render.frame_number_overlay", {"dir": "build/mcp/test/work", "glob": "img_probe.png", "out_dir": "build/mcp/test/work/numbered"}, True)
+
+    def test_render_frame_stats_series(self):
+        self._probe("render.frame_stats_series", {"dir": "build/mcp/test/work", "glob": "img_probe.png"}, True)
+
+    def test_render_frames_to_gif(self):
+        self._probe("render.frames_to_gif", {"paths": ["build/mcp/test/work/img_probe.png", "build/mcp/test/work/img_probe.png"], "out": "build/mcp/test/work/anim.gif"}, True)
+
+    def test_render_gif_to_frames(self):
+        self._probe("render.gif_to_frames", {"path": "build/mcp/test/work/anim.gif", "out_dir": "build/mcp/test/work/gifframes"}, True)
+
+    def test_render_gradient_frame(self):
+        self._probe("render.gradient_frame", {"out": "build/mcp/test/work/grad.png"}, True)
+
+    def test_render_histogram_png(self):
+        self._probe("render.histogram_png", {"path": "build/mcp/test/work/img_probe.png", "out": "build/mcp/test/work/hist.png"}, True)
+
+    def test_render_letterbox(self):
+        self._probe("render.letterbox", {"path": "build/mcp/test/work/img_probe.png", "out": "build/mcp/test/work/lb.png"}, True)
+
+    def test_render_line_chart(self):
+        self._probe("render.line_chart", {"series": [[1, 2, 3], [3, 2, 1]], "out": "build/mcp/test/work/lines.png"}, True)
+
+    def test_render_noise_frame(self):
+        self._probe("render.noise_frame", {"out": "build/mcp/test/work/noise.png"}, True)
+
+    def test_render_safe_area(self):
+        self._probe("render.safe_area", {"path": "build/mcp/test/work/img_probe.png", "out": "build/mcp/test/work/safe.png"}, True)
+
+    def test_render_ssim_series(self):
+        self._probe("render.ssim_series", {"paths": ["build/mcp/test/work/img_probe.png"], "reference": "build/mcp/test/work/img_probe.png"}, True)
+
+    def test_render_text_watermark(self):
+        self._probe("render.text_watermark", {"path": "build/mcp/test/work/img_probe.png", "text": "probe", "out": "build/mcp/test/work/wm.png"}, True)
+
+    def test_render_vignette(self):
+        self._probe("render.vignette", {"path": "build/mcp/test/work/img_probe.png", "out": "build/mcp/test/work/vig.png"}, True)
+
+    def test_repo_authors_stats(self):
+        self._probe("repo.authors_stats", {}, True)
+
+    def test_repo_big_files(self):
+        self._probe("repo.big_files", {"min_kb": 1, "top": 5}, True)
+
+    def test_repo_blame(self):
+        self._probe("repo.blame", {"path": "docs/BUILD.md"}, True)
+
+    def test_repo_branch_create(self):
+        self._probe("repo.branch_create", {"name": "mcp-probe-branch"}, True)
+
+    def test_repo_branch_delete(self):
+        self._probe("repo.branch_delete", {"name": "mcp-probe-branch"}, True)
+
+    def test_repo_branch_list(self):
+        self._probe("repo.branch_list", {}, True)
+
+    def test_repo_cherry_pick(self):
+        self._probe("repo.cherry_pick", {"sha": "nonexistent0000"}, False)
+
+    def test_repo_commit(self):
+        tool = REGISTRY.get("repo.commit")
+        self.assertIn("message", tool.schema["required"])
+        self.assertIn("paths", tool.schema["properties"])
+
+    def test_repo_commit_frequency(self):
+        self._probe("repo.commit_frequency", {}, True)
+
+    def test_repo_commit_lint(self):
+        self._probe("repo.commit_lint", {"message": "MCP: probe message"}, True)
+
+    def test_repo_conflict_scan(self):
+        self._probe("repo.conflict_scan", {}, True)
+
+    def test_repo_copy_file(self):
+        self._probe("repo.copy_file", {"from": "docs/BUILD.md", "to": "build/mcp/test/work/copy.md"}, True)
+
+    def test_repo_count_pattern(self):
+        self._probe("repo.count_pattern", {"pattern": "gradle", "path": "docs", "glob": "*.md"}, True)
+
+    def test_repo_delete_file(self):
+        self._probe("repo.delete_file", {"path": "build/mcp/test/work/copy.md"}, True)
+
+    def test_repo_duplicate_files(self):
+        self._probe("repo.duplicate_files", {"path": "shared/assets", "min_kb": 1, "max": 5}, True)
+
+    def test_repo_empty_dirs(self):
+        self._probe("repo.empty_dirs", {}, True)
+
+    def test_repo_encoding_scan(self):
+        self._probe("repo.encoding_scan", {"path": "tools/mcp", "max": 5}, True)
+
+    def test_repo_ensure_dir(self):
+        self._probe("repo.ensure_dir", {"path": "build/mcp/test/work/ensure"}, True)
+
+    def test_repo_exists_at_ref(self):
+        self._probe("repo.exists_at_ref", {"path": "docs/BUILD.md"}, True)
+
+    def test_repo_file_history(self):
+        self._probe("repo.file_history", {"path": "docs/BUILD.md", "count": 3}, True)
+
+    def test_repo_git_checkout(self):
+        self._probe("repo.git_checkout", {"ref": "mcp-probe-missing"}, False)
+
+    def test_repo_git_clean_list(self):
+        self._probe("repo.git_clean_list", {}, True)
+
+    def test_repo_git_diff(self):
+        self._probe("repo.git_diff", {"base": "HEAD", "target": "HEAD"}, True)
+
+    def test_repo_git_fetch(self):
+        tool = REGISTRY.get("repo.git_fetch")
+        self.assertFalse(tool.read_only)
+        self.assertIn("remote", tool.schema["properties"])
+
+    def test_repo_git_grep(self):
+        self._probe("repo.git_grep", {"pattern": "gradle", "glob": "*.md", "max": 5}, True)
+
+    def test_repo_git_head(self):
+        self._probe("repo.git_head", {}, True)
+
+    def test_repo_git_log(self):
+        self._probe("repo.git_log", {"count": 2}, True)
+
+    def test_repo_git_pull(self):
+        tool = REGISTRY.get("repo.git_pull")
+        self.assertFalse(tool.read_only)
+
+    def test_repo_git_remote_list(self):
+        self._probe("repo.git_remote_list", {}, True)
+
+    def test_repo_git_restore(self):
+        tool = REGISTRY.get("repo.git_restore")
+        self.assertFalse(tool.read_only)
+
+    def test_repo_git_show(self):
+        self._probe("repo.git_show", {"sha": "HEAD"}, True)
+
+    def test_repo_git_stash(self):
+        self._probe("repo.git_stash", {"action": "list"}, True)
+
+    def test_repo_jsonl_append(self):
+        self._probe("repo.jsonl_append", {"record": {"probe": 1}}, True)
+
+    def test_repo_jsonl_tail(self):
+        self._probe("repo.jsonl_tail", {"path": "build/mcp/work/notes.jsonl", "count": 2}, True)
+
+    def test_repo_line_endings_scan(self):
+        self._probe("repo.line_endings_scan", {"path": "tools/mcp", "glob": "*.py"}, True)
+
+    def test_repo_long_files(self):
+        self._probe("repo.long_files", {"glob": "*.py", "path": "tools/mcp", "top": 5}, True)
+
+    def test_repo_merge_base(self):
+        self._probe("repo.merge_base", {"a": "HEAD", "b": "HEAD"}, True)
+
+    def test_repo_move_file(self):
+        self._probe("repo.move_file", {"from": "build/mcp/test/work/copy2.md", "to": "build/mcp/test/work/copy3.md"}, True)
+
+    def test_repo_path_exists(self):
+        self._probe("repo.path_exists", {"path": "docs"}, True)
+
+    def test_repo_pr_draft(self):
+        self._probe("repo.pr_draft", {}, True)
+
+    def test_repo_push(self):
+        tool = REGISTRY.get("repo.push")
+        self.assertFalse(tool.read_only)
+
+    def test_repo_read_at_ref(self):
+        self._probe("repo.read_at_ref", {"path": "docs/BUILD.md", "count": 2}, True)
+
+    def test_repo_ref_changed_files(self):
+        self._probe("repo.ref_changed_files", {}, True)
+
+    def test_repo_review_checklist(self):
+        self._probe("repo.review_checklist", {}, True)
+
+    def test_repo_snapshot_zip(self):
+        self._probe("repo.snapshot_zip", {"path": "docs", "name": "docs_probe.zip"}, True)
+
+    def test_repo_status_detail(self):
+        self._probe("repo.status_detail", {}, True)
+
+    def test_repo_tag_list(self):
+        self._probe("repo.tag_list", {}, True)
+
+    def test_repo_tree_ascii(self):
+        self._probe("repo.tree_ascii", {"depth": 2}, True)
+
+    def test_repo_worktrees(self):
+        self._probe("repo.worktrees", {}, True)
+
+    def test_runtime_audit_clear(self):
+        self._probe("runtime.audit_clear", {}, True)
+
+    def test_runtime_env_info(self):
+        self._probe("runtime.env_info", {}, True)
+
+    def test_runtime_gc_cache(self):
+        self._probe("runtime.gc_cache", {}, True)
+
+    def test_runtime_manifest_groups(self):
+        self._probe("runtime.manifest_groups", {}, True)
+
+    def test_runtime_report_md(self):
+        self._probe("runtime.report_md", {"out": "build/mcp/test/work/server_report.md"}, True)
+
+    def test_runtime_schema_dump(self):
+        self._probe("runtime.schema_dump", {"out": "build/mcp/test/work/schemas.json"}, True)
+
+    def test_runtime_self_test(self):
+        self._probe("runtime.self_test", {}, True)
+
+    def test_runtime_tool_floor(self):
+        self._probe("runtime.tool_floor", {}, True)
+
+    def test_runtime_tool_help(self):
+        self._probe("runtime.tool_help", {"name": "runtime.ping"}, True)
+
+    def test_runtime_uptime(self):
+        self._probe("runtime.uptime", {}, True)
+
+    def test_scene_add_audio(self):
+        self._probe("scene.add_audio", {"path": fresh_scene("audit"), "media": "media-1"}, True)
+
+    def test_scene_align_layers(self):
+        self._probe("scene.align_layers", {"path": fresh_scene("audit"), "layers": ["4001", "4002"], "axis": "x", "mode": "min"}, True)
+
+    def test_scene_audio_fade(self):
+        self._probe("scene.audio_fade", {"path": fresh_scene("audit"), "layer": "4001", "t1": 2}, True)
+
+    def test_scene_batch_effect_param(self):
+        self._probe("scene.batch_effect_param", {"path": fresh_scene("audit"), "effect": "zzz-none", "param": "p", "value": "1"}, False)
+
+    def test_scene_camera_set(self):
+        self._probe("scene.camera_set", {"path": fresh_scene("audit"), "layer": "4001"}, False)
+
+    def test_scene_camera_shake(self):
+        self._probe("scene.camera_shake", {"path": fresh_scene("audit"), "layer": "4001"}, False)
+
+    def test_scene_clear_parent(self):
+        self._probe("scene.clear_parent", {"path": fresh_scene("audit"), "layer": "4002"}, True)
+
+    def test_scene_clear_property(self):
+        self._probe("scene.clear_property", {"path": fresh_scene("audit"), "layer": "4001", "name": "opacity"}, False)
+
+    def test_scene_copy_layer_style(self):
+        self._probe("scene.copy_layer_style", {"path": fresh_scene("audit"), "from": "4001", "to": "4002"}, True)
+
+    def test_scene_distribute_layers(self):
+        self._probe("scene.distribute_layers", {"path": fresh_scene("audit"), "layers": ["4001", "4002"], "axis": "x", "end": 100}, True)
+
+    def test_scene_duration_from_layers(self):
+        self._probe("scene.duration_from_layers", {"path": fresh_scene("audit")}, True)
+
+    def test_scene_duration_info(self):
+        self._probe("scene.duration_info", {"path": "testdata/scenes/easing.xml"}, True)
+
+    def test_scene_effect_usage(self):
+        self._probe("scene.effect_usage", {"path": fresh_scene("audit")}, True)
+
+    def test_scene_export_keyframes_csv(self):
+        self._probe("scene.export_keyframes_csv", {"path": fresh_scene("audit"), "out": "build/mcp/test/work/kf.csv"}, True)
+
+    def test_scene_get_property(self):
+        self._probe("scene.get_property", {"path": fresh_scene("audit"), "layer": "4001", "name": "opacity"}, "tolerant")
+
+    def test_scene_hold_property(self):
+        self._probe("scene.hold_property", {"path": fresh_scene("audit"), "layer": "4001", "name": "opacity", "value": 0.5, "t1": 1}, True)
+
+    def test_scene_keyframe_times(self):
+        self._probe("scene.keyframe_times", {"path": "testdata/scenes/easing.xml", "layer": "1"}, "tolerant")
+
+    def test_scene_layer_tags_summary(self):
+        self._probe("scene.layer_tags_summary", {"path": fresh_scene("audit")}, True)
+
+    def test_scene_normalize_ids(self):
+        self._probe("scene.normalize_ids", {"path": fresh_scene("audit")}, True)
+
+    def test_scene_offset_layer(self):
+        self._probe("scene.offset_layer", {"path": fresh_scene("audit"), "layer": "4001", "dx": 5, "dy": 5}, True)
+
+    def test_scene_parent_chain(self):
+        self._probe("scene.parent_chain", {"path": fresh_scene("audit"), "layer": "4001"}, True)
+
+    def test_scene_ramp_property(self):
+        self._probe("scene.ramp_property", {"path": fresh_scene("audit"), "layer": "4001", "name": "opacity", "a": 0, "b": 1, "t1": 1}, True)
+
+    def test_scene_remove_effect_everywhere(self):
+        self._probe("scene.remove_effect_everywhere", {"path": fresh_scene("audit"), "effect": "zzz-none"}, True)
+
+    def test_scene_reverse_keyframes(self):
+        self._probe("scene.reverse_keyframes", {"path": "testdata/scenes/easing.xml", "layer": "1", "name": "opacity"}, "tolerant")
+
+    def test_scene_set_background(self):
+        self._probe("scene.set_background", {"path": fresh_scene("audit"), "color": "#101010"}, True)
+
+    def test_scene_set_font(self):
+        self._probe("scene.set_font", {"path": fresh_scene("audit"), "layer": "4001"}, False)
+
+    def test_scene_set_layer_range(self):
+        self._probe("scene.set_layer_range", {"path": fresh_scene("audit"), "layer": "4001", "start": 0, "end": 4000}, True)
+
+    def test_scene_set_parent(self):
+        self._probe("scene.set_parent", {"path": fresh_scene("audit"), "layer": "4002", "parent": "4001"}, True)
+
+    def test_scene_set_property(self):
+        self._probe("scene.set_property", {"path": fresh_scene("audit"), "layer": "4001", "name": "opacity", "value": "0.5"}, True)
+
+    def test_scene_set_text(self):
+        self._probe("scene.set_text", {"path": fresh_scene("audit"), "layer": "4001", "text": "x"}, False)
+
+    def test_scene_set_visibility(self):
+        self._probe("scene.set_visibility", {"path": fresh_scene("audit"), "layer": "4002", "hidden": True}, True)
+
+    def test_scene_snapshot(self):
+        self._probe("scene.snapshot", {"path": fresh_scene("audit")}, True)
+
+    def test_scene_sort_layers(self):
+        self._probe("scene.sort_layers", {"path": fresh_scene("audit"), "key": "id"}, True)
+
+    def test_scene_swap_layers(self):
+        self._probe("scene.swap_layers", {"path": fresh_scene("audit"), "a": "4001", "b": "4002"}, True)
+
+    def test_scene_time_shift_layer(self):
+        self._probe("scene.time_shift_layer", {"path": fresh_scene("audit"), "layer": "4001", "delta_ms": 100}, True)
+
+    def test_scene_wave_property(self):
+        self._probe("scene.wave_property", {"path": fresh_scene("audit"), "layer": "4001", "name": "opacity", "t1": 1}, True)
+
+    def test_search_everything(self):
+        self._probe("search.everything", {"query": "gradle"}, True)
+
+    def test_search_files_by_name(self):
+        self._probe("search.files_by_name", {"needle": "gradle"}, True)
+
+    def test_search_symbols(self):
+        self._probe("search.symbols", {"name": "EditorState"}, True)
+
+    def test_text_case(self):
+        self._probe("text.case", {"text": "HelloWorld", "style": "snake"}, True)
+
+    def test_text_columns(self):
+        self._probe("text.columns", {"path": "build/mcp/test/work/catalog.csv"}, True)
+
+    def test_text_count(self):
+        self._probe("text.count", {"path": "docs/BUILD.md", "needle": "gradle"}, True)
+
+    def test_text_decode(self):
+        self._probe("text.decode", {"encoded": "aGVsbG8="}, True)
+
+    def test_text_diff(self):
+        self._probe("text.diff", {"a": "docs/BUILD.md", "text": "x"}, True)
+
+    def test_text_edit_lines(self):
+        self._probe("text.edit_lines", {"path": "build/mcp/test/work/doc_probe.md", "start": 4, "text": "probe"}, True)
+
+    def test_text_encode(self):
+        self._probe("text.encode", {"text": "hello"}, True)
+
+    def test_text_escape(self):
+        self._probe("text.escape", {"text": "a<b>", "mode": "html"}, True)
+
+    def test_text_extract(self):
+        self._probe("text.extract", {"path": "docs/BUILD.md", "pattern": "gradle"}, True)
+
+    def test_text_hash(self):
+        self._probe("text.hash", {"text": "hello"}, True)
+
+    def test_text_long_lines(self):
+        self._probe("text.long_lines", {"path": "tools/mcp", "glob": "*.py", "max": 5}, True)
+
+    def test_text_prepend_append(self):
+        self._probe("text.prepend_append", {"path": "build/mcp/test/work/doc_probe.md", "text": "tail"}, True)
+
+    def test_text_replace(self):
+        self._probe("text.replace", {"path": "build/mcp/test/work/doc_probe.md", "pattern": "second line", "replacement": "renamed line"}, True)
+
+    def test_text_replace_many(self):
+        self._probe("text.replace_many", {"path": "build/mcp/test/work/doc_probe.md", "pairs": [{"old": "edited", "new": "final"}]}, True)
+
+    def test_text_search_files(self):
+        self._probe("text.search_files", {"pattern": "gradle", "path": "docs", "glob": "*.md", "max": 5}, True)
+
+    def test_text_slug(self):
+        self._probe("text.slug", {"text": "Hello World"}, True)
+
+    def test_text_stats(self):
+        self._probe("text.stats", {"text": "hello"}, True)
+
+    def test_text_template(self):
+        self._probe("text.template", {"template": "a {x}", "vars": {"x": 1}}, True)
+
+    def test_text_transform_lines(self):
+        self._probe("text.transform_lines", {"path": "build/mcp/test/work/doc_probe.md", "op": "trim"}, True)
+
+    def test_text_uuid(self):
+        self._probe("text.uuid", {}, True)
+
+    def test_text_whitespace_scan(self):
+        self._probe("text.whitespace_scan", {"path": "tools/mcp", "glob": "*.py", "max": 5}, True)
+
+    def test_text_wrap(self):
+        self._probe("text.wrap", {"text": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word "}, True)
+
+    def test_toml_parse_check(self):
+        self._probe("toml.parse_check", {"path": "tools"}, True)
+
+    def test_xml_parse_check(self):
+        self._probe("xml.parse_check", {"path": "shared/assets"}, True)
+
+    def test_yaml_parse_check(self):
+        self._probe("yaml.parse_check", {"path": ".github"}, True)
 
 
 if __name__ == "__main__":

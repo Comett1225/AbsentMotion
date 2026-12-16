@@ -25,6 +25,37 @@ def codex_toml():
     return '[mcp_servers.absentmotion]\ncommand = "python"\nargs = ["tools/mcp/server.py"]\n'
 
 
+def global_opencode_path():
+    home = Path.home()
+    for candidate in (home / ".config" / "opencode" / "opencode.json", home / "AppData" / "Roaming" / "opencode" / "opencode.json"):
+        if candidate.exists():
+            return candidate
+    return home / ".config" / "opencode" / "opencode.json"
+
+
+def write_global_opencode(root):
+    path = global_opencode_path()
+    data = {}
+    if path.exists():
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            raise SystemExit(f"cannot parse {path}")
+    servers = data.setdefault("mcp", {}).setdefault("servers", {})
+    entry = {"type": "local",
+             "command": ["python", str(HERE / "server.py")],
+             "args": ["--root", str(root)],
+             "enabled": True}
+    entry["command"] = entry["command"] + entry.pop("args")
+    existed = servers.get("absentmotion")
+    servers["absentmotion"] = entry
+    if existed == entry:
+        return {"path": str(path), "changed": False}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return {"path": str(path), "changed": True, "entry": entry}
+
+
 def write_configs(root):
     written = []
     for relative, payload in config_payloads().items():
@@ -52,7 +83,7 @@ def verify(root, deep=False):
     from amcp.server import Server
     tools = REGISTRY.list()
     problems = []
-    if len(tools) < 150:
+    if len(tools) < 500:
         problems.append(f"only {len(tools)} tools registered")
     names = [tool.name for tool in tools]
     if len(set(names)) != len(names):
@@ -97,11 +128,14 @@ def main(argv=None):
     parser.add_argument("--no-verify", action="store_true")
     parser.add_argument("--verify", action="store_true", help="also run the full tool test suite")
     parser.add_argument("--check", action="store_true", help="verify only, do not write configs")
+    parser.add_argument("--opencode-global", action="store_true", help="also register the server in the user-level OpenCode config")
     args = parser.parse_args(argv)
     root = Path(args.root).resolve()
     if str(HERE) not in sys.path:
         sys.path.insert(0, str(HERE))
     written = [] if args.check else write_configs(root)
+    if args.opencode_global and not args.check:
+        written.append(write_global_opencode(root))
     report = {"root": str(root), "configs": written}
     if not args.no_verify:
         report["verify"] = verify(root, deep=bool(args.verify))
