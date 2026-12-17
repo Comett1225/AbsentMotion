@@ -10,9 +10,9 @@ fun Layer.feedbackTrail(timeMs: Double, scene: Scene): List<Int>? {
     val t = ((steppedMs(timeMs) - startTime) / (endTime - startTime)).toFloat()
     fun value(name: String, fallback: Float) = effect.feedbackNumber(name, t, fallback)
     if (value("trails", 0f) < 0.5f) return null
-    val copies = value("copies", 24f).roundToInt()
+    val copies = value("copies", 24f).roundToInt().coerceIn(1, 64)
     val fade = value("fade", 0.9f).coerceIn(0f, 1f)
-    val delay = value("delay", 0f)
+    val delay = value("delay", 0f).coerceIn(0f, 1f)
     val frame = scene.frameAt(floor(timeMs).toInt())
     val times = ArrayList<Int>()
     var alpha = 1f
