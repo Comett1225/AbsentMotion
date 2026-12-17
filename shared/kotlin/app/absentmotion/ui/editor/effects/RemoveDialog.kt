@@ -153,6 +153,7 @@ internal fun AiRemoveDialog(tools: AiTools, scene: Scene) {
             cannot = it.verdict == AiVerdict.Cannot
         }
     }
+    val downloadFailedText = stringResource(R.string.ai_model_download_failed)
     fun startDownload() {
         if (downloadJob != null) return
         downloadError = null
@@ -166,7 +167,7 @@ internal fun AiRemoveDialog(tools: AiTools, scene: Scene) {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                downloadError = e.message ?: context.getString(R.string.ai_model_download_failed)
+                downloadError = e.message ?: downloadFailedText
             } finally {
                 downloadJob = null
             }
