@@ -55,13 +55,13 @@ object GpuGuard {
         }
     }
 
-    fun command(): List<String>? {
+    fun command(flag: String = PROBE): List<String>? {
         val command = ProcessHandle.current().info().command().orElse(null) ?: return null
         val name = File(command).name.lowercase().removeSuffix(".exe")
-        if (name != "java" && name != "javaw") return listOf(command, PROBE)
+        if (name != "java" && name != "javaw") return listOf(command, flag)
         val classes = System.getProperty("java.class.path")?.takeIf { it.isNotEmpty() } ?: return null
         val options = java.lang.management.ManagementFactory.getRuntimeMXBean().inputArguments.filter { it.startsWith("-D") }
-        return listOf(command) + options + listOf("-cp", classes, "app.absentmotion.pc.MainKt", PROBE)
+        return listOf(command) + options + listOf("-cp", classes, "app.absentmotion.pc.MainKt", flag)
     }
 
     internal fun probeEnvironment(env: MutableMap<String, String>, extra: Map<String, String> = emptyMap()) {

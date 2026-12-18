@@ -49,6 +49,7 @@ internal object FfampNative {
     external fun framesRead(handle: Long, index: Int, out: ByteArray): Boolean
     external fun framesClose(handle: Long)
     external fun framesSteady(handle: Long, start: Double, fps: Double, length: Double): IntArray
+    external fun disableSystemEncoder()
     external fun encoders(): String
     external fun divxDecoder(): Boolean
     external fun openProblem(path: String): String?
@@ -447,7 +448,11 @@ object FfampEngine : MediaEngine {
 
     override fun videoSource(file: File, maxSide: Int, maxPixels: Int): VideoSource = FfampVideoSource(file, maxSide, maxPixels)
 
-    private val listed: Set<String> by lazy { FfampNative.encoders().lines().filter { it.isNotBlank() }.toSet() }
+    private val listed: Set<String> by lazy {
+        if (app.absentmotion.export.EncoderGuard.prepare()) FfampNative.disableSystemEncoder()
+        try { FfampNative.encoders().lines().filter { it.isNotBlank() }.toSet() }
+        finally { app.absentmotion.export.EncoderGuard.finish() }
+    }
 
     private fun codec(s: ExportSettings) = when (s.codec) { Codec.H264 -> "h264"; Codec.Hevc -> "hevc"; Codec.Av1 -> "av1"; Codec.Vp9 -> if (s.clear) "vp9a" else "vp9"; Codec.Apv -> "apv"; Codec.ProRes -> "prores" }
 

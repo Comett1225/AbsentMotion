@@ -9,8 +9,9 @@
 #include <chrono>
 #include <cmath>
 #include <condition_variable>
-#include <cstring>
 #include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <memory>
 #include <mutex>
 #include <string>
@@ -400,6 +401,12 @@ JNIEXPORT jstring JNICALL JNI(openProblem)(JNIEnv* e, jobject, jstring path) {
 
 JNIEXPORT jboolean JNICALL JNI(divxDecoder)(JNIEnv*, jobject) {
     return JNI_TRUE;
+}
+
+JNIEXPORT void JNICALL JNI(disableSystemEncoder)(JNIEnv*, jobject) {
+#ifdef __linux__
+    setenv("FFAMP_NO_SYSTEM_ENCODER", "1", 1);
+#endif
 }
 
 JNIEXPORT jstring JNICALL JNI(encoders)(JNIEnv* e, jobject) {
