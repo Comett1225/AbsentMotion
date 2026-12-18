@@ -223,7 +223,7 @@ internal fun Scene.smoothChange(layer: Layer): SmoothChange? {
 
 internal fun Scene.trimmedClip(layer: Layer, start: Int, end: Int): Layer {
     if (start == layer.startTime && end == layer.endTime) return layer
-    val plain = layer.trimmedTo(start, end, mediaLengthMs(layer))
+    val plain = layer.trimmedTo(start, end, mediaLengthMs(layer), ::mediaLengthMs)
     if (plain.startTime == start && plain.endTime == end) return plain
     val mark = layer.aiMarks.firstOrNull { it.kind == AiKind.Smooth && it.result == layer.mediaFill?.uri && it.original != null } ?: return plain
     val sourceMs = mark.media?.duration?.takeIf { it > 0 }?.let { (it / 1000).toInt() } ?: Int.MAX_VALUE
