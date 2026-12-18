@@ -39,7 +39,7 @@ class MediaLibrary(context: Context, private val engine: EngineThread) {
     private val pictureBudget = runCatching { android.app.ActivityManager.MemoryInfo().also { appContext.getSystemService(android.app.ActivityManager::class.java).getMemoryInfo(it) }.totalMem / 8 }.getOrDefault(0L)
     @Volatile var pinned: Scene? = null
 
-    suspend fun update(scene: Scene) = lock.withLock {
+    suspend fun update(scene: Scene, priority: Set<String> = emptySet()) = lock.withLock {
         val kept = listOfNotNull(scene, pinned)
         val wanted = kept.flatMapTo(HashSet()) { it.node.imageUris() }
         for (uri in loaded.keys - wanted) {
@@ -56,7 +56,7 @@ class MediaLibrary(context: Context, private val engine: EngineThread) {
                 models.remove(uri)
             }
         }
-        prepareLocked(scene)
+        prepareLocked(scene, priority)
     }
 
     suspend fun prepare(scene: Scene) = lock.withLock { prepareLocked(scene) }
@@ -69,14 +69,14 @@ class MediaLibrary(context: Context, private val engine: EngineThread) {
         return fresh.ifEmpty { null }
     }
 
-    private suspend fun prepareLocked(scene: Scene) {
+    private suspend fun prepareLocked(scene: Scene, priority: Set<String> = emptySet()) {
         val scenes = listOfNotNull(scene, pinned)
         val canvas = scenes.maxOf { maxOf(it.width, it.height) }
         val limit = sharedPictureLimit(pictureLimit(engine.maxPictureSize(), canvas, pinned == null && app.absentmotion.library.AppSettings.lighterPreview(appContext)),
             canvas, scenes.flatMapTo(HashSet()) { it.node.imageUris() }.size, pictureBudget)
         val generation = engine.generation to limit
         val alight = scene.fromAlight
-        loadPictures(scene.node.imageUris(), loaded,
+        loadPictures(priority + scene.node.imageUris(), loaded,
             { uri -> Triple(scene.media(uri) ?: loaded[uri]?.first, versionOf(uri)?.let { if (alight) "$it#alight" else it }, generation) },
             { uri ->
                 withContext(Dispatchers.IO) { decodePicture(resolver, Uri.parse(uri), limit, alightColours = alight) }

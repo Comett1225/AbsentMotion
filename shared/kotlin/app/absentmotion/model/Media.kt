@@ -77,6 +77,12 @@ fun XmlNode.imageUris(): Set<String> = buildSet {
     walk(this@imageUris)
 }
 
+internal fun Scene.previewImages(timeMs: Int): Set<String> = buildSet {
+    for (track in layerTracks()) {
+        if (track.timeAt(timeMs.toDouble(), true) != null) addAll(track.layer.node.imageUris())
+    }
+}
+
 fun XmlNode.modelUris(): Set<String> = buildSet {
     fun walk(n: XmlNode) {
         if (n.name == "model") n.modelKey()?.let(::add)
