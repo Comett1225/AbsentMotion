@@ -284,7 +284,7 @@ fun shareExport(context: Context, result: app.absentmotion.export.ExportResult) 
     }
 }
 @androidx.compose.runtime.Composable
-fun ExportMediaPreview(kind: app.absentmotion.export.ExportKind, uris: List<Uri>, large: Boolean = false, onTap: (() -> Unit)? = null) = app.absentmotion.ui.export.ExportMediaPreview(kind, uris, large, onTap)
+fun ExportMediaPreview(kind: app.absentmotion.export.ExportKind, uris: List<Uri>, large: Boolean = false, onTap: (() -> Unit)? = null, window: IntRange? = null) = app.absentmotion.ui.export.ExportMediaPreview(kind, uris, large, onTap, window)
 
 fun effectsMessageOnHome() = false
 

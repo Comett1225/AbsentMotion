@@ -9872,6 +9872,29 @@
     }
    }
   },
+  "timeslice": {
+   "description": "Divide o quadro em faixas ou anéis e mostra a camada em um momento diferente em cada um, fazendo o movimento ficar defasado e borrado entre as fatias. Funciona com vídeos, imagens, texto e formas.",
+   "name": "Fatias de tempo",
+   "params": {
+    "direction": {
+     "label": "Direção",
+     "options": [
+      "Da esquerda para a direita",
+      "Da direita para a esquerda",
+      "De cima para baixo",
+      "De baixo para cima",
+      "Do centro para fora",
+      "Das bordas para dentro"
+     ]
+    },
+    "frames": {
+     "label": "Quadros por fatia"
+    },
+    "slices": {
+     "label": "Fatias"
+    }
+   }
+  },
   "tint": {
    "description": "Mapeia a luminância da imagem entre uma cor de sombra e uma cor de realce, com uma quantidade de mistura.",
    "name": "Tonalizar",

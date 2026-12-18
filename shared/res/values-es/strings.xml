@@ -179,10 +179,6 @@
     <string name="settings_vibration">Vibración</string>
     <string name="settings_timeline_snap">Ajuste magnético en la línea de tiempo</string>
     <string name="settings_legacy_rotation_dial">Selector de rotación clásico</string>
-    <string name="settings_unsigned_tools">Permitir herramientas sin firmar</string>
-    <string name="settings_unsigned_tools_title">¿Permitir herramientas sin firmar?</string>
-    <string name="settings_unsigned_tools_text">Después podrás añadir herramientas desde un archivo en Herramientas, por ejemplo para probar una que hiciste. AbsentMotion no ha comprobado estas herramientas, así que añade solo las que sean de confianza. Una herramienta solo puede hacer lo que permiten sus permisos.</string>
-    <string name="settings_unsigned_tools_allow">Permitir</string>
     <string name="editor_missing_media_list">Estos archivos se movieron o se eliminaron. Reemplaza uno para arreglar todas las capas que usan un archivo con ese nombre.</string>
     <plurals name="editor_missing_layers">
         <item quantity="one">Usado por %1$s capa</item>
@@ -315,6 +311,7 @@
     <string name="settings_level_low">Baja</string>
     <string name="settings_level_high">Alta</string>
     <string name="settings_level_ultra">Ultra</string>
+    <string name="settings_preview_auto">Auto</string>
     <string name="settings_preview_full">Completa</string>
     <string name="settings_preview_half">Mitad</string>
     <string name="settings_preview_quarter">Cuarta parte</string>
@@ -923,6 +920,15 @@
         <item quantity="other">%1$s (%2$s capas)</item>
     </plurals>
     <string name="export_title">Exportar proyecto</string>
+    <string name="export_group">Exportar grupo</string>
+    <string name="dont_show_again">No volver a mostrar</string>
+    <string name="presets_preview_on">Previsualizar todos los preajustes en una imagen o un video</string>
+    <string name="presets_preview_clear">Detener la previsualización</string>
+    <string name="presets_back_up">Copia de seguridad de preajustes</string>
+    <string name="presets_load">Cargar preajustes</string>
+    <string name="presets_backed_up">Preajustes copiados: %1$s</string>
+    <string name="presets_loaded">Preajustes cargados: %1$s</string>
+    <string name="presets_load_failed">No se pudieron cargar los preajustes de este archivo</string>
     <string name="export_back">Atrás</string>
     <string name="export_info">Información</string>
     <string name="export_anyway">Exportar de todos modos</string>

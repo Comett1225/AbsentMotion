@@ -386,7 +386,7 @@ class MainActivity : ComponentActivity() {
                                 key(open) { Ltr { app.absentmotion.desk.DeskTyping.Track { CompositionLocalProvider(app.absentmotion.ui.home.LocalImportLink provides { if (!opening && !openingProject) projectLinkInput = "" }, app.absentmotion.desk.LocalDeskMenu provides deskBurger) { EditorScreen(open, onExit = ::closeEditor) } } } }
                             }
                         }
-                        if (open.exportOpen) ExportScreen(open.project, open.exportFrame, engine, settings, fromProjectList = false, outdated) { open.exportOpen = false }
+                        if (open.exportOpen) ExportScreen(open.exportScene, open.exportFrame, engine, settings, fromProjectList = false, outdated, group = open.inGroup) { open.exportOpen = false }
                     }
                 }
                 if ((opening || openingProject) && !addedEffects.handlingProject) OpeningOverlay { openJob?.cancel() }

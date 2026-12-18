@@ -87,6 +87,8 @@ class DesktopEngine(val assets: File, private val repo: File?, private val bundl
             .with("_emoji", emojis.first).with("_emojiFlags", emojis.second)
     }
 
+    fun setAccurateBlur(on: Boolean) = DesktopNative.setAccurateBlur(handle, on)
+
     fun render(time: Int, width: Int, height: Int): BufferedImage {
         videos.forEach { (uri, source) ->
             val layer = scene.layers.firstOrNull { it.node["fillVideo"] == uri && time in it.startTime..it.endTime }

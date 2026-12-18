@@ -10,6 +10,7 @@ import app.absentmotion.desk.DeskBack
 import app.absentmotion.editor.groupLayers
 import app.absentmotion.editor.renameLayer
 import app.absentmotion.model.Scene
+import app.absentmotion.model.mediaUris
 import app.absentmotion.ui.editor.DeskPreviewBounds
 import java.awt.image.BufferedImage
 import java.io.File
@@ -54,6 +55,36 @@ class DeskGroupTest {
                     .map { maxOf(it shr 16 and 255, it shr 8 and 255, it and 255) }.filter { it > 40 }
                 assertTrue("light pixels at the canvas edge, window ${w}x$h, canvas $canvas, pixel preview $pixels: $light", light.isEmpty())
             }
+        }
+    }
+
+    @Test fun insideAGroupTheExportButtonSaysExportGroupAndExportsOnlyTheGroup() {
+        System.setProperty("am.data", File("build/group-test-export").also { it.deleteRecursively(); it.mkdirs() }.absolutePath)
+        val media = File("../testdata").canonicalFile.toURI().toString()
+        val xml = File("../testdata/scenes/media.xml").readText().replace("\"testdata/", "\"$media").replace("title=\"Media\"", "title=\"Trip\"")
+        runSkikoComposeUiTest(size = Size(1280f, 800f)) {
+            val app = DeskAppState()
+            open(app, xml)
+            val editor = app.editor!!
+            onAllNodesWithText("Export Group", substring = false).assertCountEquals(0)
+            val outside = runOnIdle { editor.scene.layers.size }
+            runOnIdle {
+                editor.groupLayers(editor.scene.layers.filter { it.kind != "audio" }.take(1).map { it.id }.toSet())
+                editor.renameLayer(editor.selectedId!!, "Clip")
+                editor.enterGroup(editor.selectedId!!)
+            }
+            mainClock.advanceTimeBy(400)
+            onAllNodesWithText("Export Group", substring = false).assertCountEquals(1)
+            runOnIdle {
+                val exported = editor.exportScene
+                assertEquals("Clip", exported.title)
+                assertEquals(1, exported.layers.size)
+                assertTrue(exported.layers.size < outside)
+                assertEquals(exported.node.mediaUris(), exported.media.map { it.uri }.toSet())
+            }
+            runOnIdle { DeskBack.back() }
+            mainClock.advanceTimeBy(400)
+            onAllNodesWithText("Export Group", substring = false).assertCountEquals(0)
         }
     }
 

@@ -48,6 +48,38 @@ object Backup {
     fun write(root: File, out: OutputStream, includeMedia: Boolean, ai: File? = null, progress: (done: Long, total: Long) -> Unit = { _, _ -> }) =
         writeFiles(root, files(root, includeMedia, ai), out, progress, ai.takeIf { includeMedia })
 
+    private fun isPresetEntry(name: String) = name.startsWith("presets/") || name.startsWith("media/preset-")
+
+    fun presetFiles(root: File): List<Pair<String, File>> =
+        (listOf(File(root, "presets")) + File(root, "media").listFiles { f -> f.isDirectory && f.name.startsWith("preset-") }.orEmpty())
+            .flatMap { base -> base.walkTopDown().filter { it.isFile && it.extension != "tmp" && it.extension != "part" }.toList() }
+            .map { it.relativeTo(root).invariantSeparatorsPath to it }
+
+    fun writePresets(root: File, out: OutputStream) = writeFiles(root, presetFiles(root), out)
+
+    fun isBackup(file: File): Boolean = runCatching { java.util.zip.ZipFile(file).use { it.getEntry(MARKER) != null } }.getOrDefault(false)
+
+    fun restorePresets(store: ProjectStore, root: File, backup: File, access: MediaAccess = MediaAccess.forPhone(root)): Int {
+        fun count() = File(root, "presets").listFiles { f -> f.extension == "xml" }.orEmpty().size
+        val before = count()
+        val kept = File.createTempFile("presets-", ".zip", root)
+        try {
+            java.util.zip.ZipInputStream(backup.inputStream().buffered()).use { input ->
+                ZipOutputStream(kept.outputStream().buffered()).use { out ->
+                    generateSequence { input.nextEntry }.filter { it.name == MARKER || isPresetEntry(it.name) }.forEach { entry ->
+                        out.putNextEntry(ZipEntry(entry.name))
+                        input.copyTo(out)
+                        out.closeEntry()
+                    }
+                }
+            }
+            kept.inputStream().use { restore(store, root, it, access) }
+        } finally {
+            kept.delete()
+        }
+        return count() - before
+    }
+
     internal fun writeFiles(root: File, files: List<Pair<String, File>>, out: OutputStream, progress: (done: Long, total: Long) -> Unit = { _, _ -> }, ai: File? = null) {
         val total = files.sumOf { it.second.length() }.coerceAtLeast(1)
         var done = 0L

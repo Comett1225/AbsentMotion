@@ -9872,6 +9872,29 @@
     }
    }
   },
+  "timeslice": {
+   "description": "Memotong bingkai kepada jalur atau cincin dan memaparkan lapisan pada detik berbeza dalam setiap satu, jadi gerakan terbeza dan meleret merentasi hirisan. Berfungsi pada video, gambar, teks dan bentuk.",
+   "name": "Hirisan Masa",
+   "params": {
+    "direction": {
+     "label": "Arah",
+     "options": [
+      "Kiri ke Kanan",
+      "Kanan ke Kiri",
+      "Atas ke Bawah",
+      "Bawah ke Atas",
+      "Tengah ke Luar",
+      "Tepi ke Dalam"
+     ]
+    },
+    "frames": {
+     "label": "Bingkai setiap Hirisan"
+    },
+    "slices": {
+     "label": "Hirisan"
+    }
+   }
+  },
   "tint": {
    "description": "Memetakan kecerahan gambar antara warna bayang dan warna sorotan dengan jumlah campuran.",
    "name": "Pewarnaan",

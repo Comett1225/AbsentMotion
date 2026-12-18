@@ -25,7 +25,7 @@ internal suspend fun desktopVideoMatte(context: Context, layer: Layer, media: Me
     val (width, height) = matteSize(stream.width, stream.height, side)
     check(width.toLong() * height <= 16_000_000L) { AppText.get(R.string.ai_unable_to_process) }
     val fps = (media.fps?.toDouble() ?: stream.fps).takeIf { it > 0 }?.coerceIn(1.0, 240.0) ?: 30.0
-    val endMs = minOf(if (fill.outTime == Int.MAX_VALUE) Long.MAX_VALUE else fill.outTime.toLong(), stream.durationUs / 1000)
+    val endMs = minOf(if (layer.processToMs == Int.MAX_VALUE) Long.MAX_VALUE else layer.processToMs.toLong(), stream.durationUs / 1000)
     val startMs = layer.processFromMs.toLong().coerceAtLeast(0)
     val spanMs = (endMs - startMs).let { if (it >= 0) maxOf(it, ceil(1000 / fps).toLong()) else it }
     check(spanMs > 0 && spanMs <= MAX_MATTE_SECONDS * 1000L) { AppText.get(R.string.ai_unable_to_process) }

@@ -9872,6 +9872,29 @@
     }
    }
   },
+  "timeslice": {
+   "description": "Kareyi şeritlere veya halkalara böler ve her birinde katmanı farklı bir anda gösterir; böylece hareket dilimler arasında kayar ve izli görünür. Videolarda, resimlerde, metinlerde ve şekillerde çalışır.",
+   "name": "Zaman Dilimleme",
+   "params": {
+    "direction": {
+     "label": "Yön",
+     "options": [
+      "Soldan sağa",
+      "Sağdan sola",
+      "Yukarıdan aşağı",
+      "Aşağıdan yukarı",
+      "Merkezden dışa",
+      "Kenarlardan içe"
+     ]
+    },
+    "frames": {
+     "label": "Dilim başına kare"
+    },
+    "slices": {
+     "label": "Dilimler"
+    }
+   }
+  },
   "tint": {
    "description": "Görüntünün parlaklığını bir gölge rengi ile bir vurgu rengi arasında, karışım miktarıyla eşler.",
    "name": "Renk Tonu",

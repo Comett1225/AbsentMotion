@@ -102,9 +102,9 @@ private val Track get() = Am.OnScrim.copy(alpha = 0.3f)
 private const val MaxSide = 2048
 
 @Composable
-internal fun ExportMediaPreview(kind: ExportKind, uris: List<Uri>, large: Boolean = false, onTap: (() -> Unit)? = null) {
+internal fun ExportMediaPreview(kind: ExportKind, uris: List<Uri>, large: Boolean = false, onTap: (() -> Unit)? = null, window: IntRange? = null) {
     when(kind) {
-        ExportKind.Video -> VideoPreview(uris.first(), large, onTap)
+        ExportKind.Video -> VideoPreview(uris.first(), large, onTap, window)
         ExportKind.Gif -> GifPreview(uris.first())
         ExportKind.Frame, ExportKind.FrameAs -> StillImage(uris.first())
         ExportKind.Sequence -> SequencePreview(uris)
@@ -203,7 +203,8 @@ private fun FilePreview(uri: Uri) {
 }
 
 @Composable
-private fun VideoPreview(uri: Uri, large: Boolean = false, onTap: (() -> Unit)? = null) {
+private fun VideoPreview(uri: Uri, large: Boolean = false, onTap: (() -> Unit)? = null, window: IntRange? = null) {
+    val from = window?.first ?: 0
     val context = LocalContext.current
     var facts by remember { mutableStateOf<VideoFacts?>(null) }
     var ready by remember { mutableStateOf(false) }
@@ -221,13 +222,13 @@ private fun VideoPreview(uri: Uri, large: Boolean = false, onTap: (() -> Unit)? 
     val player = remember(uri, attempt, stopped) {
         if (stopped) null else MediaPlayer().apply {
             setOnPreparedListener {
-                durationMs = it.duration
-                it.seekTo(positionMs.coerceAtLeast(1).toLong(), MediaPlayer.SEEK_CLOSEST)
+                durationMs = window?.let { w -> (minOf(w.last, it.duration) - w.first).coerceAtLeast(1) } ?: it.duration
+                it.seekTo((from + positionMs).coerceAtLeast(1).toLong(), MediaPlayer.SEEK_CLOSEST)
                 ready = true
                 failed = false
                 if (playWhenReady) { playWhenReady = false; it.start(); playing = true }
             }
-            setOnCompletionListener { playing = false; positionMs = 0; it.seekTo(1, MediaPlayer.SEEK_CLOSEST) }
+            setOnCompletionListener { playing = false; positionMs = 0; it.seekTo(from.coerceAtLeast(1).toLong(), MediaPlayer.SEEK_CLOSEST) }
             setOnErrorListener { _, what, extra ->
                 Log.w("AMExport", "the result player failed ($what, $extra)")
                 ready = false; playing = false; failed = true
@@ -261,10 +262,13 @@ private fun VideoPreview(uri: Uri, large: Boolean = false, onTap: (() -> Unit)? 
             attempt++
         }
     }
-    LaunchedEffect(uri) { facts = withContext(Dispatchers.IO) { videoFacts(context, uri) } }
+    LaunchedEffect(uri) { facts = withContext(Dispatchers.IO) { videoFacts(context, uri, from * 1000L) } }
     LaunchedEffect(playing) {
         while (playing) {
-            if (!scrubbing) current?.let { positionMs = it.currentPosition }
+            if (!scrubbing) current?.let {
+                positionMs = (it.currentPosition - from).coerceAtLeast(0)
+                if (window != null && positionMs >= durationMs) { it.pause(); playing = false; positionMs = 0; it.seekTo(from.coerceAtLeast(1).toLong(), MediaPlayer.SEEK_CLOSEST) }
+            }
             delay(50)
         }
     }
@@ -273,7 +277,7 @@ private fun VideoPreview(uri: Uri, large: Boolean = false, onTap: (() -> Unit)? 
         val observer = LifecycleEventObserver { _, e ->
             when (e) {
                 Lifecycle.Event.ON_PAUSE -> if (playing) { current?.pause(); playing = false }
-                Lifecycle.Event.ON_STOP -> { current?.takeIf { ready }?.let { positionMs = it.currentPosition }; stopped = true }
+                Lifecycle.Event.ON_STOP -> { current?.takeIf { ready }?.let { positionMs = (it.currentPosition - from).coerceAtLeast(0) }; stopped = true }
                 Lifecycle.Event.ON_START -> stopped = false
                 else -> {}
             }
@@ -341,7 +345,7 @@ private fun VideoPreview(uri: Uri, large: Boolean = false, onTap: (() -> Unit)? 
                     if (ready) {
                         scrubbing = true
                         positionMs = (f * durationMs).toInt()
-                        current?.seekTo(positionMs.toLong(), MediaPlayer.SEEK_CLOSEST)
+                        current?.seekTo((from + positionMs).toLong(), MediaPlayer.SEEK_CLOSEST)
                     }
                 },
                 onDone = { scrubbing = false },
@@ -357,7 +361,7 @@ private class VideoFacts(val aspect: Float, val still: ImageBitmap?)
 
 private fun time(ms: Int) = "%d:%02d".format(Locale.ROOT, ms / 60000, ms / 1000 % 60)
 
-private fun videoFacts(context: Context, uri: Uri): VideoFacts {
+private fun videoFacts(context: Context, uri: Uri, atUs: Long = 0): VideoFacts {
     val reader = MediaMetadataRetriever()
     try {
         reader.setDataSource(context, uri)
@@ -367,7 +371,7 @@ private fun videoFacts(context: Context, uri: Uri): VideoFacts {
         val w = if (sideways) codedHeight else coded
         val h = if (sideways) coded else codedHeight
         val scale = minOf(1f, StillSide.toFloat() / maxOf(w, h))
-        val still = runCatching { reader.scaledFrame(0, MediaMetadataRetriever.OPTION_CLOSEST_SYNC, (w * scale).toInt().coerceAtLeast(1), (h * scale).toInt().coerceAtLeast(1)) }
+        val still = runCatching { reader.scaledFrame(atUs, MediaMetadataRetriever.OPTION_CLOSEST_SYNC, (w * scale).toInt().coerceAtLeast(1), (h * scale).toInt().coerceAtLeast(1)) }
             .onFailure { Log.w("AMExport", "cannot read a still of the export", it) }.getOrNull()
         return VideoFacts(w.toFloat() / h, still?.asImageBitmap())
     } catch (e: RuntimeException) {

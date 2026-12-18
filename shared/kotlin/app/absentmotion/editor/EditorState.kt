@@ -22,6 +22,7 @@ import app.absentmotion.model.KeyScope
 import app.absentmotion.model.Layer
 import app.absentmotion.model.PropRef
 import app.absentmotion.model.Scene
+import app.absentmotion.model.mediaUris
 import app.absentmotion.model.nestedHostTime
 import app.absentmotion.model.nestedTime
 import app.absentmotion.model.EDIT_FLAG_FACE
@@ -188,15 +189,15 @@ class EditorState(
 
     var pointsAsk by mutableStateOf<(() -> Unit)?>(null)
 
-    val exportFrame: Int
+    val exportFrame: Int get() = frame
+
+    val exportScene: Scene
         get() {
-            if (groupPath.isEmpty()) return frame
-            val chain = ArrayList<Pair<Layer, Int>>()
-            var inner = root
-            for (id in groupPath) { val layer = inner.layer(id)!!; chain.add(layer to inner.fps); inner = layer.nested ?: inner }
-            var ms = timeMs.toDouble()
-            for (i in chain.indices.reversed()) ms = hostMsOf(chain[i].first, chain[i].second, ms, enteredMs.getOrNull(i))
-            return root.frameAt(ms.toInt()).coerceIn(0, maxOf(root.lastFrame, 0))
+            if (groupPath.isEmpty()) return root
+            val inner = scene
+            val used = inner.node.mediaUris()
+            val kept = Scene(inner.node.copy(children = inner.node.children.filterNot { it.name == "media" && it["uri"] !in used }))
+            return kept.withTitle(groupNames.lastOrNull()?.takeIf { it.isNotBlank() } ?: root.title)
         }
 
     private var selection by mutableStateOf<Long?>(null)

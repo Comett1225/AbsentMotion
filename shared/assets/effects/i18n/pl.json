@@ -9872,6 +9872,29 @@
     }
    }
   },
+  "timeslice": {
+   "description": "Dzieli kadr na pasy lub pierścienie i pokazuje warstwę w każdym z nich w innym momencie, przez co ruch jest przesunięty i rozmyty między plastrami. Działa z filmami, obrazami, tekstem i kształtami.",
+   "name": "Plastry czasu",
+   "params": {
+    "direction": {
+     "label": "Kierunek",
+     "options": [
+      "Od lewej do prawej",
+      "Od prawej do lewej",
+      "Z góry na dół",
+      "Z dołu do góry",
+      "Od środka na zewnątrz",
+      "Od krawędzi do środka"
+     ]
+    },
+    "frames": {
+     "label": "Klatki na plaster"
+    },
+    "slices": {
+     "label": "Plastry"
+    }
+   }
+  },
   "tint": {
    "description": "Odwzorowuje luminancję obrazu między kolorem cieni a kolorem świateł z podaną ilością mieszania.",
    "name": "Barwienie",

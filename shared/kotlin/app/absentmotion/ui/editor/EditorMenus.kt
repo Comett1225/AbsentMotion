@@ -44,6 +44,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import app.absentmotion.library.PreviewQuality
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.produceState
@@ -389,7 +392,7 @@ internal fun CopyPasteMenu(state: EditorState, below: Boolean = false, onDismiss
             state.pasteLayer()
             onDismiss()
         }
-        MenuRow(stringResource(R.string.menu_paste_style), enabled = layer != null && state.canPaste, icon = ChromeIcons.PasteStyle, trailing = ChromeIcons.ChevronRight) { styleOpen = true }
+        MenuRow(stringResource(R.string.menu_paste_style), enabled = (layer != null || state.chosenLayers.isNotEmpty()) && state.canPaste, icon = ChromeIcons.PasteStyle, trailing = ChromeIcons.ChevronRight) { styleOpen = true }
         if (state.scene.isElement || state.inGroup) {
             MenuRow(stringResource(R.string.menu_set_intro_end), divider = true) { state.markIntroEnd(); onDismiss() }
             MenuRow(stringResource(R.string.menu_set_outro_start)) { state.markOutroStart(); onDismiss() }
@@ -400,7 +403,7 @@ internal fun CopyPasteMenu(state: EditorState, below: Boolean = false, onDismiss
             onDismiss()
         }
     }
-    Presence(styleOpen) { PasteStyleMenu(state) { styleOpen = false; onDismiss() } }
+    Presence(styleOpen) { PasteStyleMenu(state, chosen = MultiSelect.active) { styleOpen = false; onDismiss() } }
 }
 
 @Composable
@@ -534,8 +537,10 @@ private fun SettingsPanel(state: EditorState, onDismiss: () -> Unit, modifier: M
         val (w, h) = sizeFor(ratio, short)
         change(width = w, height = h)
     }
+    var advanced by remember { mutableStateOf(false) }
+    val extra by androidx.compose.animation.core.animateDpAsState(if (advanced) 103.dp else 56.dp, app.absentmotion.ui.theme.Motion.fast(), label = "advanced")
     Column(
-        modifier.fillMaxWidth().height(if (scene.isElement) 447.dp else 377.dp).clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)).background(MenuBg)
+        modifier.fillMaxWidth().height((if (scene.isElement) 447.dp else 377.dp) + extra).clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)).background(MenuBg)
             .pointerInput(Unit) { detectTapGestures { } }
             .padding(horizontal = if (LocalWide.current) ((androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp.dp - 420.dp) / 2).coerceAtLeast(0.dp) else 0.dp),
     ) {
@@ -615,6 +620,17 @@ private fun SettingsPanel(state: EditorState, onDismiss: () -> Unit, modifier: M
                 }
             }
         }
+        AdvancedFold(advanced, { advanced = it }, stringResource(state.settings.previewQuality.label))
+        if (advanced) {
+            Spacer(Modifier.height(10.dp))
+            SettingRow(stringResource(R.string.preview_quality)) {
+                Dropdown(stringResource(state.settings.previewQuality.label)) { close ->
+                    PreviewQuality.entries.forEachIndexed { i, quality ->
+                        PickRow(stringResource(quality.label), divider = i < PreviewQuality.entries.lastIndex) { state.settings.previewQuality = quality; close() }
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -665,6 +681,20 @@ private fun AspectButton(w: Dp, h: Dp, selected: Boolean, name: String = "", onC
                 .then(if (selected) Modifier.border(1.dp, Am.Navy, shape) else Modifier),
             Alignment.Center, content = content,
         )
+    }
+}
+
+@Composable
+private fun AdvancedFold(open: Boolean, onOpen: (Boolean) -> Unit, chosen: String) {
+    val turn by androidx.compose.animation.core.animateFloatAsState(if (open) 180f else 0f, app.absentmotion.ui.theme.Motion.fast(), label = "fold")
+    Row(
+        Modifier.padding(start = 32.dp, end = 24.dp, top = 8.dp).fillMaxWidth().height(40.dp).clip(FieldShape).clickable { onOpen(!open) },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(stringResource(R.string.settings_section_advanced), color = Am.OnDark, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+        Box(Modifier.weight(1f).padding(horizontal = 12.dp).height(1.dp).background(MenuLine))
+        if (!open) Text(chosen, color = Am.OnDarkDim, fontSize = 14.sp, maxLines = 1)
+        Icon(ChromeIcons.ChevronDown, null, Modifier.padding(start = 6.dp).size(20.dp).graphicsLayer { rotationZ = turn }, tint = Am.OnDark)
     }
 }
 

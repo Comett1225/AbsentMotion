@@ -306,6 +306,11 @@ struct Echo {
     bool atop = false, standard = false;
 };
 
+struct TimeSlice {
+    int count = 0, direction = 0;
+    float frames = 0;
+};
+
 struct ShutterBlur {
     float angle = 0;
     int samples = 0;
@@ -331,6 +336,7 @@ void ParentTerms(const Layer& layer, double timeMs, const Placement& parent, SkP
 void ParentRoll(const Layer& layer, double timeMs, Placement* own);
 float MotionOpacity(const Layer& layer, double timeMs);
 bool EchoOf(const Layer& layer, double timeMs, Echo* echo);
+bool TimeSliceOf(const Layer& layer, double timeMs, TimeSlice* slice);
 bool FollowsPath(const Layer& layer);
 bool UsesLegacyPathCoordinates(const Layer& layer, double timeMs);
 SkPath PathFromTop(const Layer& layer, double timeMs, const SkPath& path);
@@ -451,6 +457,7 @@ struct LayerEffects {
     std::function<bool(const Layer&, float, float)> steady;
     std::function<sk_sp<SkImage>(const sk_sp<SkImage>&, bool)> upload;
     std::function<sk_sp<SkImage>(const std::string&, int64_t, int, float)> past;
+    std::function<sk_sp<SkImage>(const std::string&, int64_t, int, int)> slice;
     std::function<bool(const Layer&, double, SkPoint*)> turn;
 };
 void DrawScene(SkCanvas* canvas, const Scene& scene, double timeMs, const MediaPictures& pictures,

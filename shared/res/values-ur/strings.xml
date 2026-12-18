@@ -179,10 +179,6 @@
     <string name="settings_vibration">وائبریشن</string>
     <string name="settings_timeline_snap">ٹائم لائن میں اسنیپنگ</string>
     <string name="settings_legacy_rotation_dial">پرانا روٹیشن ڈائل</string>
-    <string name="settings_unsigned_tools">غیر دستخط شدہ ٹولز کی اجازت دیں</string>
-    <string name="settings_unsigned_tools_title">غیر دستخط شدہ ٹولز کی اجازت دیں؟</string>
-    <string name="settings_unsigned_tools_text">اس کے بعد آپ ٹولز میں فائل سے ٹولز شامل کر سکتے ہیں، مثلاً اپنا بنایا ہوا ٹول آزمانے کے لیے۔ ‏AbsentMotion نے ان ٹولز کی جانچ نہیں کی، اس لیے صرف قابلِ اعتماد ٹولز شامل کریں۔ ٹول پھر بھی صرف وہی کر سکتا ہے جس کی اس کی اجازتیں دیں۔</string>
-    <string name="settings_unsigned_tools_allow">اجازت دیں</string>
     <string name="editor_missing_media_list">یہ فائلیں منتقل یا حذف کر دی گئی ہیں۔ ایک فائل بدلنے سے اس نام کی فائل استعمال کرنے والی ہر لیئر ٹھیک ہو جائے گی۔</string>
     <plurals name="editor_missing_layers">
         <item quantity="one">‏%1$s لیئر میں استعمال ہوا</item>
@@ -314,6 +310,7 @@
     <string name="settings_level_low">کم</string>
     <string name="settings_level_high">ہائی</string>
     <string name="settings_level_ultra">الٹرا</string>
+    <string name="settings_preview_auto">خودکار</string>
     <string name="settings_preview_full">پورا</string>
     <string name="settings_preview_half">آدھا</string>
     <string name="settings_preview_quarter">چوتھائی</string>
@@ -912,6 +909,15 @@
         <item quantity="other">‏%1$s (%2$s لیئرز)</item>
     </plurals>
     <string name="export_title">پروجیکٹ ایکسپورٹ کریں</string>
+    <string name="export_group">گروپ ایکسپورٹ کریں</string>
+    <string name="dont_show_again">دوبارہ نہ دکھائیں</string>
+    <string name="presets_preview_on">اپنی تصویر یا ویڈیو پر تمام پریسیٹس کا پیش منظر دیکھیں</string>
+    <string name="presets_preview_clear">پیش منظر بند کریں</string>
+    <string name="presets_back_up">پریسیٹس کا بیک اپ لیں</string>
+    <string name="presets_load">پریسیٹس لوڈ کریں</string>
+    <string name="presets_backed_up">پریسیٹس کا بیک اپ لیا گیا: %1$s</string>
+    <string name="presets_loaded">پریسیٹس لوڈ ہو گئے: %1$s</string>
+    <string name="presets_load_failed">اس فائل سے پریسیٹس لوڈ نہیں ہو سکے</string>
     <string name="export_back">واپس</string>
     <string name="export_info">معلومات</string>
     <string name="export_anyway">پھر بھی ایکسپورٹ کریں</string>

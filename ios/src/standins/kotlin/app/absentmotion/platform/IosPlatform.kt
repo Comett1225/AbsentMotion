@@ -260,12 +260,12 @@ fun stagedExportUri(context: Context, file: java.io.File): Uri = Uri.fromFile(fi
 
 @Composable
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
-fun ExportMediaPreview(kind: app.absentmotion.export.ExportKind, uris: List<Uri>, large: Boolean = false, onTap: (() -> Unit)? = null) {
+fun ExportMediaPreview(kind: app.absentmotion.export.ExportKind, uris: List<Uri>, large: Boolean = false, onTap: (() -> Unit)? = null, window: IntRange? = null) {
     val native = app.absentmotion.ios.IosHost.native
     val path = uris.firstOrNull()?.path
     val fill = Modifier.fillMaxSize()
     when {
-        native == null || path == null -> app.absentmotion.ui.export.ExportMediaPreview(kind, uris, large, onTap)
+        native == null || path == null -> app.absentmotion.ui.export.ExportMediaPreview(kind, uris, large, onTap, window)
         kind == app.absentmotion.export.ExportKind.Video -> androidx.compose.ui.viewinterop.UIKitViewController(
             factory = { native.videoPlayer(path) }, modifier = fill, onRelease = { native.releasePlayer(it) },
         )

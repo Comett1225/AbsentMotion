@@ -188,6 +188,7 @@
  "stabilizer",
  "echo",
  "timequant",
+ "timeslice",
  "spritecontroller",
  "collider2d",
  "shutterblur",

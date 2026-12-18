@@ -10,7 +10,7 @@ tool asks for.
 
 Tools come from **Home › Community › Tools**. Every tool there is read, scanned and signed by the AbsentMotion
 maintainer. The app refuses a tool that is not signed, that was changed after signing, or that was signed with another key:
-"This tool is not signed by AbsentMotion." To try your own tool, turn on **Allow unsigned tools**
+"This tool is not signed by AbsentMotion." To try your own tool, use **AbsentMotion Tester**
 (see [Testing your tool](#testing-your-tool)).
 
 The four example tools are in the Community repository, `tools/`: **Text Physics**, **Background Gradient**, **Haptics Demo**
@@ -504,14 +504,18 @@ The app refuses a logo that breaks these rules ("The tool's logo.svg isn't a pla
 
 ## Testing your tool
 
-Turn on **Settings › Advanced › Allow unsigned tools** (on computers: **Settings › Updates**) and confirm. Then:
+**AbsentMotion Tester** is the latest AbsentMotion with tool verification off, for Android, Mac and Windows. Download it from
+[AbsentMotion-Testing](https://github.com/Comett1225/AbsentMotion-Testing/releases). It is a separate app next to
+AbsentMotion, with its own projects and settings. Then:
 
 - Home › Tools › Added tools has **Add from file**. Pick your `.amtool`; the app shows its permissions as people will see them,
   with "Not checked: tool verification is off" instead of "Signed by AbsentMotion".
 - Everything else works as for a signed tool: permissions, limits, one undo step.
-- Turn the switch off again and unsigned tools stop running ("This tool is not signed by AbsentMotion.") until you turn it back on.
+- AbsentMotion itself still refuses unsigned tools ("This tool is not signed by AbsentMotion.").
 
-A **developer build** has verification off from the start, without the switch:
+The tester apps are built from this repository with `-PtesterBuild=true` on release builds (Android `assembleFossRelease`, computers `packageDmg` or `createRelease`).
+
+A **developer build** of either app also has verification off:
 
 ```sh
 ./gradlew :app:installFossDebug -PtoolVerificationOff=true

@@ -20,7 +20,7 @@ constexpr double kTau = 6.283185307179586;
 
 const char* const kMotionIds[] = {"absent.autoshake", "absent.randomdisplace", "absent.randomjitter", "absent.oscillate",
                                   "absent.swing", "absent.spin", "absent.pulsesize", "absent.pulseopacity",
-                                  "absent.echo", "absent.videofeedback", "absent.timequant", "absent.shutterblur", "absent.motionblur", "absent.movealongpath",
+                                  "absent.echo", "absent.timeslice", "absent.videofeedback", "absent.timequant", "absent.shutterblur", "absent.motionblur", "absent.movealongpath",
                                   "absent.scaleassist", "absent.parenthelper", "absent.facetrack", "absent.objecttrack", "absent.stabilizer",
                                   "absent.spritecontroller", "absent.collider2d"};
 
@@ -760,6 +760,18 @@ bool EchoOf(const Layer& l, double timeMs, Echo* echo) {
         echo->alpha = std::clamp(Param(e, "alpha", t, 1), 0.0f, 1.0f);
         echo->atop = Param(e, "mode", t, 1) < 0.5f;
         return echo->count > 0 && echo->seconds != 0;
+    }
+    return false;
+}
+
+bool TimeSliceOf(const Layer& l, double timeMs, TimeSlice* slice) {
+    for (const LayerEffect& e : l.effects) {
+        if (e.hidden || e.id != "absent.timeslice") continue;
+        const float t = l.localTime(timeMs);
+        slice->count = std::clamp((int)std::lround(Param(e, "slices", t, 12)), 1, 64);
+        slice->direction = std::clamp((int)std::lround(Param(e, "direction", t, 0)), 0, 5);
+        slice->frames = std::clamp(Param(e, "frames", t, -2), -30.0f, 30.0f);
+        return slice->count > 1 && slice->frames != 0;
     }
     return false;
 }

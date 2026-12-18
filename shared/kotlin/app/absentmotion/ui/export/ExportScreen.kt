@@ -318,7 +318,7 @@ internal object SavedTemplates { var revision by androidx.compose.runtime.mutabl
 private class Failure(@StringRes val title: Int, val text: UiText, val action: UiText? = null, val proceed: (() -> Unit)? = null, val hint: Boolean = false)
 
 @Composable
-internal fun ExportScreen(scene: Scene, frame: Int, engine: EngineThread, appSettings: app.absentmotion.library.AppSettings, fromProjectList: Boolean, outdated: Outdated? = null, preset: PresetShare? = null, onClose: () -> Unit) {
+internal fun ExportScreen(scene: Scene, frame: Int, engine: EngineThread, appSettings: app.absentmotion.library.AppSettings, fromProjectList: Boolean, outdated: Outdated? = null, preset: PresetShare? = null, group: Boolean = false, onClose: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val bundles = remember(appSettings.bundlesFolder) { app.absentmotion.platform.bundleStore(context, appSettings.bundlesFolder) }
@@ -782,7 +782,7 @@ internal fun ExportScreen(scene: Scene, frame: Int, engine: EngineThread, appSet
     val card = !DESK && app.absentmotion.ui.editor.isTablet(androidx.compose.ui.platform.LocalConfiguration.current.smallestScreenWidthDp)
     val cfg = androidx.compose.ui.platform.LocalConfiguration.current
     val twoPane = card && cfg.screenWidthDp > cfg.screenHeightDp && cfg.screenWidthDp - 48 >= app.absentmotion.ui.adaptive.WideFrom.value
-    val bar: @Composable () -> Unit = { ExportBar(enabled = phase == Phase.Idle, blocked = blocked, pill = card, onClick = ::start) }
+    val bar: @Composable () -> Unit = { ExportBar(enabled = phase == Phase.Idle, blocked = blocked, pill = card, group = group, onClick = ::start) }
 
     val framing = page == ExportKind.FrameAs
     val closeFrame = { if (phase is Phase.Done) phase = Phase.Idle; closePage() }
@@ -829,8 +829,8 @@ internal fun ExportScreen(scene: Scene, frame: Int, engine: EngineThread, appSet
         warning, support is Support.SlowSoftwareOnly, better?.let { suggestionLabel(video, it) }, ::useBetter, { acknowledged = warning },
         free, estimate, timeMs, calculating, storage, blocked, asTemplate, { asTemplate = it }, { templateInfo = true }, { BundleFields(scene, engine, appSettings, community, preset, includeAddedEffects = includeAddedEffects, onIncludeAddedEffects = { includeAddedEffects = it }) { community = it } },
         phase, heat.level, note, { (phase as? Phase.Running)?.job?.cancel() }, { phase = Phase.Idle }, { (phase as? Phase.Done)?.let { share(context, it) } }, ::start,
-        if (framing) closeFrame else onClose, stringResource(if (preset != null) R.string.preset_share else if (framing) R.string.export_kind_frame_as else R.string.export_title),
-        preset?.let { { modifier -> PresetStill(scene, engine, modifier) } },
+        if (framing) closeFrame else onClose, stringResource(if (preset != null) R.string.preset_share else if (framing) R.string.export_kind_frame_as else if (group) R.string.export_group else R.string.export_title),
+        preset?.let { { modifier -> PresetStill(scene, engine, modifier) } }, group,
     ) else Box(
         if (card) Modifier.fillMaxSize().background(Scrim).scrimClose { if (phase !is Phase.Running && !saving) onClose() }.windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.ime)).padding(24.dp).wrapContentSize()
             .widthIn(max = if (twoPane) 980.dp else 520.dp).heightIn(max = 760.dp).pointerInput(Unit) { detectTapGestures { } }.enterFade(12.dp).clip(RoundedCornerShape(18.dp)).background(Am.SheetBg)
@@ -838,7 +838,7 @@ internal fun ExportScreen(scene: Scene, frame: Int, engine: EngineThread, appSet
     ) {
         if (preset != null) BundlePage(scene, engine, appSettings, community, { community = it }, info, bar, preset, onClose, includeAddedEffects) { includeAddedEffects = it }
         else Column(Modifier.align(Alignment.TopCenter).widthIn(max = if (twoPane) Dp.Infinity else SheetMaxWidth).fillMaxSize()) {
-            TitleBar(stringResource(R.string.export_title), ExportIcons.Close, stringResource(R.string.cancel)) { (phase as? Phase.Running)?.job?.cancel(); onClose() }
+            TitleBar(stringResource(if (group) R.string.export_group else R.string.export_title), ExportIcons.Close, stringResource(R.string.cancel)) { (phase as? Phase.Running)?.job?.cancel(); onClose() }
             if (!twoPane) info()
             val kindCards: @Composable ColumnScope.() -> Unit = {
                 kinds.forEachIndexed { i, k ->
@@ -1092,20 +1092,20 @@ private fun ExportSwitch(checked: Boolean, onChange: (Boolean) -> Unit, thumb: C
 }
 
 @Composable
-internal fun ExportBar(enabled: Boolean, blocked: UiText?, pill: Boolean, onClick: () -> Unit) {
+internal fun ExportBar(enabled: Boolean, blocked: UiText?, pill: Boolean, group: Boolean = false, onClick: () -> Unit) {
     Box(Modifier.fillMaxWidth().background(Am.Card).windowInsetsPadding(WindowInsets.navigationBars.exclude(WindowInsets.ime)).padding(start = 15.dp, end = 15.dp, top = 12.dp, bottom = 15.dp)) {
         if (pill) Box(
             Modifier.fillMaxWidth().height(48.dp).clip(androidx.compose.foundation.shape.CircleShape)
                 .background(animatedColor(if (blocked == null) Am.Accent else lerp(Navy, Am.Card, 0.8f)))
                 .clickable(enabled = enabled, onClick = onClick),
             contentAlignment = Alignment.Center,
-        ) { Text(blocked?.text() ?: stringResource(R.string.export), Modifier.padding(horizontal = 12.dp), color = if (blocked == null) Am.OnAccent else Navy, fontWeight = FontWeight.Medium, maxLines = 1, autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(10.sp, 16.sp, 0.5.sp)) }
+        ) { Text(blocked?.text() ?: stringResource(if (group) R.string.export_group else R.string.export), Modifier.padding(horizontal = 12.dp), color = if (blocked == null) Am.OnAccent else Navy, fontWeight = FontWeight.Medium, maxLines = 1, autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(10.sp, 16.sp, 0.5.sp)) }
         else Box(
             Modifier.fillMaxWidth().height(50.dp).shadow(4.dp, RoundedCornerShape(6.dp)).clip(RoundedCornerShape(6.dp))
                 .background(animatedColor(if (blocked == null) Navy else lerp(Navy, Am.Card, 0.8f)))
                 .clickable(enabled = enabled, onClick = onClick),
             contentAlignment = Alignment.Center,
-        ) { Text(blocked?.text() ?: stringResource(R.string.export), Modifier.padding(horizontal = 10.dp), color = if (blocked == null) Am.OnNavyAccent else Navy, maxLines = 1, autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(11.sp, if (blocked == null) 21.sp else 18.sp, 0.5.sp)) }
+        ) { Text(blocked?.text() ?: stringResource(if (group) R.string.export_group else R.string.export), Modifier.padding(horizontal = 10.dp), color = if (blocked == null) Am.OnNavyAccent else Navy, maxLines = 1, autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(11.sp, if (blocked == null) 21.sp else 18.sp, 0.5.sp)) }
     }
 }
 
@@ -1696,7 +1696,7 @@ private fun DeskExport(
     free: Long?, estimate: Long, timeMs: Long?, calculating: Boolean, storage: StorageStatus, blocked: UiText?,
     asTemplate: Boolean, onTemplate: (Boolean) -> Unit, onTemplateInfo: () -> Unit, bundleFields: @Composable () -> Unit,
     phase: Phase, heat: ThermalLevel, note: UiText?, onCancel: () -> Unit, onDone: () -> Unit, onShare: () -> Unit,
-    onStart: () -> Unit, onClose: () -> Unit, title: String, still: (@Composable (Modifier) -> Unit)? = null,
+    onStart: () -> Unit, onClose: () -> Unit, title: String, still: (@Composable (Modifier) -> Unit)? = null, group: Boolean = false,
 ) {
     val single = kinds.size == 1
     val focus = remember { FocusRequester() }
@@ -1866,7 +1866,7 @@ private fun DeskExport(
                 val exportAction: @Composable () -> Unit = {
                     Column(horizontalAlignment = Alignment.End) {
                         if (blocked != null) Text(blocked.text(), Modifier.widthIn(max = 220.dp), color = Alert, fontSize = 12.sp, lineHeight = 15.sp, maxLines = 2, textAlign = TextAlign.End)
-                        DeskButton(stringResource(R.string.export), true, onStart, enabled = idle && (blocked == null || storage is StorageStatus.NotEnough))
+                        DeskButton(stringResource(if (group) R.string.export_group else R.string.export), true, onStart, enabled = idle && (blocked == null || storage is StorageStatus.NotEnough))
                     }
                 }
                 if (width >= 960.dp) {

@@ -186,7 +186,12 @@ internal fun moveWaiting(from: File, to: File) {
             Files.move(from.toPath(), to.toPath())
             return
         } catch (e: FileSystemException) {
-            if (!DeskOs.windows || --left <= 0 || e is java.nio.file.NoSuchFileException || e is java.nio.file.FileAlreadyExistsException) throw e
+            if (!DeskOs.windows || e is java.nio.file.NoSuchFileException || e is java.nio.file.FileAlreadyExistsException) throw e
+            if (--left <= 0) {
+                try { Files.copy(from.toPath(), to.toPath()) } catch (copy: java.nio.file.FileAlreadyExistsException) { throw e } catch (copy: IOException) { to.delete(); throw e }
+                from.delete()
+                return
+            }
             Thread.sleep(250)
         }
     }

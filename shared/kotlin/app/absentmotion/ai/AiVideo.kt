@@ -233,7 +233,7 @@ internal suspend fun rewriteVideo(context: Context, job: VideoJob, progress: AiP
     val file = aiFile(context, "mp4")
     val needed = (videoBitrate(media.width * job.scale, media.height * job.scale, fps) / 8.0 * seconds).roundToLong() * 2 + 50_000_000L
     check(file.parentFile!!.usableSpace >= needed) { AppText.get(R.string.ai_not_enough_storage, (needed / 1_000_000).toString()) }
-    val soundLimitUs = if (fill.outTime == Int.MAX_VALUE) media.duration else fill.outTime * 1000L
+    val soundLimitUs = job.layer.processToMs.let { if (it == Int.MAX_VALUE) media.duration else it * 1000L }
     val sound = keepSound(context, fill.uri, soundLimitUs)
     val thermal = ThermalMonitor.of(context)
     thermal.start()
@@ -241,7 +241,7 @@ internal suspend fun rewriteVideo(context: Context, job: VideoJob, progress: AiP
     var encoder: FrameEncoder? = null
     try {
         FrameReader(context, fill.uri).use { reader ->
-            val stamps = matteStamps(reader.timestamps, job.layer.processFromMs, fill.outTime)
+            val stamps = matteStamps(reader.timestamps, job.layer.processFromMs, job.layer.processToMs)
             check(stamps.isNotEmpty()) { AppText.get(R.string.ai_no_video_frames) }
             var size = 0 to 0
             val emit: suspend (Long, IntArray) -> Unit = { pts, argb ->

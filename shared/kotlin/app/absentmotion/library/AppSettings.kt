@@ -42,7 +42,6 @@ class AppSettings(private val context: Context) {
     private var rotateFreeState by mutableStateOf(prefs.getBoolean("rotateFree", false))
     private var moveXyzRotationState by mutableStateOf(prefs.getBoolean("moveXyzRotation", false))
     private var legacyRotationDialState by mutableStateOf(prefs.getBoolean("legacyRotationDial", false))
-    init { app.absentmotion.tools.custom.ToolVerification.unsignedAllowed = prefs.getBoolean("allowUnsignedTools", false) }
     private var openGlState by mutableStateOf(prefs.getBoolean("graphicsOpenGl", false))
     private var ffampState by mutableStateOf(app.absentmotion.media.ffampChosen(prefs))
 
@@ -183,10 +182,6 @@ class AppSettings(private val context: Context) {
     var legacyRotationDial: Boolean
         get() = legacyRotationDialState
         set(value) { legacyRotationDialState = value; prefs.edit().putBoolean("legacyRotationDial", value).apply() }
-
-    var allowUnsignedTools: Boolean
-        get() = app.absentmotion.tools.custom.ToolVerification.unsignedAllowed
-        set(value) { app.absentmotion.tools.custom.ToolVerification.unsignedAllowed = value; prefs.edit().putBoolean("allowUnsignedTools", value).apply() }
 
     var openGl: Boolean
         get() = openGlState
@@ -534,7 +529,7 @@ class AppSettings(private val context: Context) {
 }
 
 enum class PreviewQuality(val divisor: Int, @StringRes val label: Int) {
-    Full(1, R.string.settings_preview_full), Half(2, R.string.settings_preview_half), Quarter(4, R.string.settings_preview_quarter);
+    Auto(1, R.string.settings_preview_auto), Full(1, R.string.settings_preview_full), Half(2, R.string.settings_preview_half), Quarter(4, R.string.settings_preview_quarter);
 
     companion object {
         fun of(stored: String?, draft: Boolean): PreviewQuality = chosen(stored, draft) ?: Full

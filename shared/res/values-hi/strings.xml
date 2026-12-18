@@ -179,10 +179,6 @@
     <string name="settings_vibration">वाइब्रेशन</string>
     <string name="settings_timeline_snap">टाइमलाइन में स्नैपिंग</string>
     <string name="settings_legacy_rotation_dial">पुराना रोटेशन डायल</string>
-    <string name="settings_unsigned_tools">बिना हस्ताक्षर वाले टूल की अनुमति दें</string>
-    <string name="settings_unsigned_tools_title">बिना हस्ताक्षर वाले टूल की अनुमति दें?</string>
-    <string name="settings_unsigned_tools_text">इसके बाद आप टूल्स में फ़ाइल से टूल जोड़ सकते हैं, जैसे अपना बनाया टूल टेस्ट करने के लिए। AbsentMotion ने इन टूल्स को जाँचा नहीं है, इसलिए सिर्फ़ भरोसेमंद टूल ही जोड़ें। फिर भी कोई टूल वही कर सकता है जिसकी उसकी अनुमतियाँ इजाज़त देती हैं।</string>
-    <string name="settings_unsigned_tools_allow">अनुमति दें</string>
     <string name="editor_missing_media_list">ये फ़ाइलें हटा दी गई हैं या मिटा दी गई हैं। एक फ़ाइल बदलने से उस नाम की फ़ाइल इस्तेमाल करने वाली हर लेयर ठीक हो जाएगी।</string>
     <plurals name="editor_missing_layers">
         <item quantity="one">%1$s लेयर में इस्तेमाल हुआ</item>
@@ -314,6 +310,7 @@
     <string name="settings_level_low">कम</string>
     <string name="settings_level_high">उच्च</string>
     <string name="settings_level_ultra">अल्ट्रा</string>
+    <string name="settings_preview_auto">ऑटो</string>
     <string name="settings_preview_full">पूरा</string>
     <string name="settings_preview_half">आधा</string>
     <string name="settings_preview_quarter">चौथाई</string>
@@ -912,6 +909,15 @@
         <item quantity="other">%1$s (%2$s लेयर्स)</item>
     </plurals>
     <string name="export_title">प्रोजेक्ट एक्सपोर्ट करें</string>
+    <string name="export_group">ग्रुप एक्सपोर्ट करें</string>
+    <string name="dont_show_again">फिर से न दिखाएं</string>
+    <string name="presets_preview_on">अपनी फ़ोटो या वीडियो पर सभी प्रीसेट का प्रीव्यू देखें</string>
+    <string name="presets_preview_clear">प्रीव्यू बंद करें</string>
+    <string name="presets_back_up">प्रीसेट का बैकअप लें</string>
+    <string name="presets_load">प्रीसेट लोड करें</string>
+    <string name="presets_backed_up">प्रीसेट का बैकअप लिया गया: %1$s</string>
+    <string name="presets_loaded">प्रीसेट लोड हुए: %1$s</string>
+    <string name="presets_load_failed">इस फ़ाइल से प्रीसेट लोड नहीं हो सके</string>
     <string name="export_back">वापस</string>
     <string name="export_info">जानकारी</string>
     <string name="export_anyway">फिर भी एक्सपोर्ट करें</string>

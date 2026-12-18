@@ -9872,6 +9872,29 @@
     }
    }
   },
+  "timeslice": {
+   "description": "Divide il fotogramma in strisce o anelli e mostra il livello in un momento diverso in ciascuno, così il movimento si sfasa e si sfuma tra le sezioni. Funziona con video, immagini, testo e forme.",
+   "name": "Time slice",
+   "params": {
+    "direction": {
+     "label": "Direzione",
+     "options": [
+      "Da sinistra a destra",
+      "Da destra a sinistra",
+      "Dall’alto in basso",
+      "Dal basso in alto",
+      "Dal centro verso l’esterno",
+      "Dai bordi verso il centro"
+     ]
+    },
+    "frames": {
+     "label": "Fotogrammi per sezione"
+    },
+    "slices": {
+     "label": "Sezioni"
+    }
+   }
+  },
   "tint": {
    "description": "Mappa la luminanza dell'immagine tra un colore per le ombre e un colore per le luci, con una quantità di fusione.",
    "name": "Tinta",

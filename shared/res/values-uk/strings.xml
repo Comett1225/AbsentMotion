@@ -179,10 +179,6 @@
     <string name="settings_vibration">Вібрація</string>
     <string name="settings_timeline_snap">Прилипання на таймлайні</string>
     <string name="settings_legacy_rotation_dial">Класичний диск обертання</string>
-    <string name="settings_unsigned_tools">Дозволити непідписані інструменти</string>
-    <string name="settings_unsigned_tools_title">Дозволити непідписані інструменти?</string>
-    <string name="settings_unsigned_tools_text">Тоді в Інструментах можна буде додавати інструменти з файлу, наприклад щоб перевірити власний. AbsentMotion не перевіряв ці інструменти, тож додавайте лише ті, яким довіряєте. Інструмент усе одно може робити лише те, що дозволяють його дозволи.</string>
-    <string name="settings_unsigned_tools_allow">Дозволити</string>
     <string name="editor_missing_media_list">Ці файли переміщено або видалено. Замініть один, щоб виправити всі шари, які використовують файл з цією назвою.</string>
     <plurals name="editor_missing_layers">
         <item quantity="one">Використовується в %1$s шарі</item>
@@ -316,6 +312,7 @@
     <string name="settings_level_low">Низька</string>
     <string name="settings_level_high">Висока</string>
     <string name="settings_level_ultra">Ультра</string>
+    <string name="settings_preview_auto">Авто</string>
     <string name="settings_preview_full">Повна</string>
     <string name="settings_preview_half">Половина</string>
     <string name="settings_preview_quarter">Чверть</string>
@@ -934,6 +931,15 @@
         <item quantity="other">%1$s (%2$s шару)</item>
     </plurals>
     <string name="export_title">Експорт проєкту</string>
+    <string name="export_group">Експорт групи</string>
+    <string name="dont_show_again">Більше не показувати</string>
+    <string name="presets_preview_on">Перегляд усіх пресетів на вашому фото чи відео</string>
+    <string name="presets_preview_clear">Зупинити перегляд</string>
+    <string name="presets_back_up">Створити резервну копію пресетів</string>
+    <string name="presets_load">Завантажити пресети</string>
+    <string name="presets_backed_up">Резервну копію пресетів створено: %1$s</string>
+    <string name="presets_loaded">Пресети завантажено: %1$s</string>
+    <string name="presets_load_failed">Не вдалося завантажити пресети з цього файлу</string>
     <string name="export_back">Назад</string>
     <string name="export_info">Інформація</string>
     <string name="export_anyway">Усе одно експортувати</string>

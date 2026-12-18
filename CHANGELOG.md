@@ -6,7 +6,33 @@ All notable changes to AbsentMotion are listed here, newest first. The format fo
 Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stands for the feature set as it stood on
 2026-10-12.
 
-## [Unreleased]
+## [5.6.5]
+
+### Added
+- Home: Presets tab next to Assets, listing every preset, with a picture or video picker at the top that previews all presets on it, Back up presets (one .absbackup file with only presets) and Load presets (a presets backup, a full backup or one preset file).
+- Try a Preset: theme-coloured Apply button and Load presets beside Save preset.
+- Editor settings: Advanced section with Preview Quality, including Auto, which lowers the preview while frames take too long and returns to full when it keeps up or the view is still.
+- Inside a group, Export becomes Export Group and exports only that group (group name as file name, unused media left out).
+- Time Slice effect (slit-scan) for video, pictures, text and shapes.
+- Timeline: previous/next keyframe buttons, keyframe position readout, filled active keyframe; phone clip end arrows and J/K on computers jump between keyframes.
+- Media Missing: Don't show again for each project.
+- Computers: drag effects into a new order with the mouse.
+
+### Changed
+- Searching Radial Blur finds Zoom Blur.
+- Paste Style works with several layers selected.
+
+### Fixed
+- Smooth Slowmo, Remove Background (video), Enhance and Remove Object process only the trimmed part of a cut clip; Smooth Slowmo's Before preview plays only that part.
+- Android playback holds a decoded video frame until the playhead reaches it, so the next shot of a cut clip no longer flashes at its end.
+- Motion blur shows during playback on rotating and scaling layers and on layers with Glow and other effects that read what is behind them.
+- Groups: inner layers extend when a group is trimmed longer, and the main project preview syncs when leaving a group. Contributed by [Mandrusian](https://github.com/Mandrusian) (#150).
+- Windows: exports no longer fail with error 5 when the finished file cannot be renamed; it is copied instead.
+- Custom effects using the old sample() call run again.
+- Linux: hardware video encoders are probed in a child process, so a crashing driver no longer freezes the app. Contributed by [sanzydev](https://github.com/sanzydev) (#146, #143).
+
+### Removed
+- Settings > Advanced (computers: Settings > Updates): the Allow unsigned tools switch. To try a tool you made, use AbsentMotion Tester, a separate app with unsigned tools allowed, from [AbsentMotion-Testing](https://github.com/Comett1225/AbsentMotion-Testing/releases).
 
 ## [5.6.4]
 

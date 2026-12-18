@@ -179,10 +179,6 @@
     <string name="settings_vibration">ভাইব্রেশন</string>
     <string name="settings_timeline_snap">টাইমলাইনে স্ন্যাপিং</string>
     <string name="settings_legacy_rotation_dial">পুরোনো ঘূর্ণন ডায়াল</string>
-    <string name="settings_unsigned_tools">স্বাক্ষরহীন টুল অনুমতি দিন</string>
-    <string name="settings_unsigned_tools_title">স্বাক্ষরহীন টুলের অনুমতি দেবেন?</string>
-    <string name="settings_unsigned_tools_text">এরপর টুলস-এ ফাইল থেকে টুল যোগ করতে পারবেন, যেমন নিজের বানানো টুল পরীক্ষা করতে। AbsentMotion এই টুলগুলো যাচাই করেনি, তাই শুধু বিশ্বস্ত টুল যোগ করুন। তবুও একটি টুল শুধু তার অনুমতি অনুযায়ীই কাজ করতে পারে।</string>
-    <string name="settings_unsigned_tools_allow">অনুমতি দিন</string>
     <string name="editor_missing_media_list">এই ফাইলগুলো সরানো হয়েছে বা মুছে ফেলা হয়েছে। একটি ফাইল বদলালে ওই নামের ফাইল ব্যবহার করা সব লেয়ার ঠিক হয়ে যাবে।</string>
     <plurals name="editor_missing_layers">
         <item quantity="one">%1$sটি লেয়ারে ব্যবহৃত</item>
@@ -314,6 +310,7 @@
     <string name="settings_level_low">কম</string>
     <string name="settings_level_high">বেশি</string>
     <string name="settings_level_ultra">আল্ট্রা</string>
+    <string name="settings_preview_auto">অটো</string>
     <string name="settings_preview_full">পূর্ণ</string>
     <string name="settings_preview_half">অর্ধেক</string>
     <string name="settings_preview_quarter">এক-চতুর্থাংশ</string>
@@ -912,6 +909,15 @@
         <item quantity="other">%1$s (%2$sটি লেয়ার)</item>
     </plurals>
     <string name="export_title">প্রজেক্ট এক্সপোর্ট</string>
+    <string name="export_group">গ্রুপ এক্সপোর্ট</string>
+    <string name="dont_show_again">আর দেখাবেন না</string>
+    <string name="presets_preview_on">আপনার ছবি বা ভিডিওতে সব প্রিসেটের প্রিভিউ দেখুন</string>
+    <string name="presets_preview_clear">প্রিভিউ বন্ধ করুন</string>
+    <string name="presets_back_up">প্রিসেট ব্যাকআপ করুন</string>
+    <string name="presets_load">প্রিসেট লোড করুন</string>
+    <string name="presets_backed_up">প্রিসেট ব্যাকআপ হয়েছে: %1$s</string>
+    <string name="presets_loaded">প্রিসেট লোড হয়েছে: %1$s</string>
+    <string name="presets_load_failed">এই ফাইল থেকে প্রিসেট লোড করা যায়নি</string>
     <string name="export_back">পিছনে</string>
     <string name="export_info">তথ্য</string>
     <string name="export_anyway">তবুও এক্সপোর্ট</string>

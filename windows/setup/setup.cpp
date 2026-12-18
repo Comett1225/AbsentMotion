@@ -1375,7 +1375,7 @@ int SystemLanguage() {
     return 0;
 }
 
-std::wstring LanguageFile() { return Join(Known(FOLDERID_RoamingAppData), L"AbsentMotion\\prefs\\language.properties"); }
+std::wstring LanguageFile() { return Join(Known(FOLDERID_RoamingAppData), std::wstring(AM_DEFAULT_NAME) + L"\\prefs\\language.properties"); }
 
 int AppLanguage() {
     Handle h(CreateFileW(Long(LanguageFile()).c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, OPEN_EXISTING, 0, nullptr));

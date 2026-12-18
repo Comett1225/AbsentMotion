@@ -9872,6 +9872,29 @@
     }
    }
   },
+  "timeslice": {
+   "description": "Découpe l’image en bandes ou en anneaux et affiche le calque à un moment différent dans chacun, de sorte que le mouvement se décale et se traîne d’une tranche à l’autre. Fonctionne avec les vidéos, les images, le texte et les formes.",
+   "name": "Tranches temporelles",
+   "params": {
+    "direction": {
+     "label": "Direction",
+     "options": [
+      "De gauche à droite",
+      "De droite à gauche",
+      "De haut en bas",
+      "De bas en haut",
+      "Du centre vers l’extérieur",
+      "Des bords vers le centre"
+     ]
+    },
+    "frames": {
+     "label": "Images par tranche"
+    },
+    "slices": {
+     "label": "Tranches"
+    }
+   }
+  },
   "tint": {
    "description": "Répartit la luminance de l'image entre une couleur d'ombre et une couleur de hautes lumières, avec un taux de fusion.",
    "name": "Teinte",

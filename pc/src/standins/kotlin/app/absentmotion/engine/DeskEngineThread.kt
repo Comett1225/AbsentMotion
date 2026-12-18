@@ -565,7 +565,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
     private fun syncTrail(track: app.absentmotion.model.LayerTrack, at: Long, localMs: Double, exact: Boolean, sources: (String) -> AutoCloseable?): Boolean {
         val layer = track.layer
         val uri = layer.node["fillVideo"] ?: return true
-        val times = layer.feedbackTrail(localMs, track.scene)
+        val times = layer.feedbackTrail(localMs, track.scene, exact || playing)
         if (times == null) {
             if (trailed.remove(uri to layer.id)) engine().videoTrail(uri, layer.id, 0, LongArray(0), 1f)
             return true

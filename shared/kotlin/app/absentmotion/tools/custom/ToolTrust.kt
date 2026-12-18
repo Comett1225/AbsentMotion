@@ -2,9 +2,6 @@ package app.absentmotion.tools.custom
 
 import app.absentmotion.BuildConfig
 import app.absentmotion.R
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import org.json.JSONObject
 import java.math.BigInteger
 import java.security.MessageDigest
@@ -15,8 +12,7 @@ internal class TrustKey(val id: String, val spki: String)
 internal val ToolKeys = listOf(TrustKey("tools-2026-12", "MCowBQYDK2VwAyEASw7UWbXUrSPk9uK6fL2A/O+ENZLjbQ+ZRlFf0jXPOz8="))
 
 object ToolVerification {
-    var unsignedAllowed by mutableStateOf(false)
-    val off: Boolean get() = BuildConfig.TOOL_VERIFY_OFF || unsignedAllowed
+    val off: Boolean get() = BuildConfig.TOOL_VERIFY_OFF
 }
 
 internal fun signedMessage(files: Map<String, ByteArray>, assets: Map<String, ToolBlob> = emptyMap()): ByteArray = canonicalListing(files, assets).toByteArray(Charsets.UTF_8)

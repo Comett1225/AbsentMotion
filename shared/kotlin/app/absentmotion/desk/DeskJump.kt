@@ -22,7 +22,7 @@ object DeskJump {
         if (target >= last) state.parkAtEnd() else state.frame = target.coerceAtLeast(0)
     }
 
-    private fun keyFrames(state: EditorState): List<Int> =
+    internal fun keyFrames(state: EditorState): List<Int> =
         (state.chosenLayers.ifEmpty { state.scene.layers }).flatMap { layer ->
             layer.keyframeTimes(if (layer.id == state.selectedId) state.keyScope else null).filter { it in layer.startTime..layer.endTime }
         }.map { state.scene.frameAt(it).coerceIn(0, maxOf(state.scene.lastFrame, 0)) }

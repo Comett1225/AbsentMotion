@@ -9872,6 +9872,29 @@
     }
    }
   },
+  "timeslice": {
+   "description": "Divide el fotograma en tiras o anillos y muestra la capa en un momento distinto en cada una, de modo que el movimiento se desfasa y se difumina entre los cortes. Funciona con vídeos, imágenes, texto y formas.",
+   "name": "Corte temporal",
+   "params": {
+    "direction": {
+     "label": "Dirección",
+     "options": [
+      "De izquierda a derecha",
+      "De derecha a izquierda",
+      "De arriba abajo",
+      "De abajo arriba",
+      "Del centro hacia fuera",
+      "De los bordes hacia dentro"
+     ]
+    },
+    "frames": {
+     "label": "Fotogramas por corte"
+    },
+    "slices": {
+     "label": "Cortes"
+    }
+   }
+  },
   "tint": {
    "description": "Asigna la luminancia de la imagen entre un color de sombra y un color de altas luces con una cantidad de mezcla.",
    "name": "Tinte",

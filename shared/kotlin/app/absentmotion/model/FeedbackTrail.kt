@@ -3,13 +3,14 @@ package app.absentmotion.model
 import kotlin.math.abs
 import kotlin.math.floor
 import kotlin.math.roundToInt
+import kotlin.math.sign
 
-fun Layer.feedbackTrail(timeMs: Double, scene: Scene): List<Int>? {
+fun Layer.feedbackTrail(timeMs: Double, scene: Scene, inOrder: Boolean = false): List<Int>? {
     if (mediaFill?.video != true || endTime <= startTime) return null
-    val effect = effects.firstOrNull { it["id"] == "absent.videofeedback" && it["hidden"] != "true" } ?: return null
     val t = ((steppedMs(timeMs) - startTime) / (endTime - startTime)).toFloat()
+    val effect = effects.firstOrNull { it["id"] == "absent.videofeedback" && it["hidden"] != "true" }?.takeIf { it.feedbackNumber("trails", t, 0f) >= 0.5f }
+        ?: return timeSliceTrail(timeMs, t, scene, inOrder)
     fun value(name: String, fallback: Float) = effect.feedbackNumber(name, t, fallback)
-    if (value("trails", 0f) < 0.5f) return null
     val copies = value("copies", 24f).roundToInt().coerceIn(1, 64)
     val fade = value("fade", 0.9f).coerceIn(0f, 1f)
     val delay = value("delay", 0f).coerceIn(0f, 1f)
@@ -25,9 +26,21 @@ fun Layer.feedbackTrail(timeMs: Double, scene: Scene): List<Int>? {
     return times.takeIf { it.isNotEmpty() }
 }
 
+private fun Layer.timeSliceTrail(timeMs: Double, t: Float, scene: Scene, inOrder: Boolean): List<Int>? {
+    val effect = effects.firstOrNull { it["id"] == "absent.timeslice" && it["hidden"] != "true" } ?: return null
+    val slices = effect.feedbackNumber("slices", t, 12f).roundToInt().coerceIn(1, 64)
+    val frames = effect.feedbackNumber("frames", t, -2f).coerceIn(-30f, 30f)
+    if (slices < 2 || frames == 0f) return null
+    fun at(away: Float) = (timeMs + 1000.0 * away / scene.fps).roundToInt().coerceIn(startTime, endTime)
+    val every = (abs(frames) * (slices - 1)).roundToInt()
+    if (inOrder && every in slices..64) return (1..every).map { at(it * sign(frames)) }
+    return (1 until slices).map { at(it * frames) }
+}
+
 fun Layer.feedbackStep(timeMs: Double, scene: Scene): Float {
-    val effect = effects.firstOrNull { it["id"] == "absent.videofeedback" && it["hidden"] != "true" } ?: return 1f
     val t = ((steppedMs(timeMs) - startTime) / (endTime - startTime).coerceAtLeast(1)).toFloat()
+    val sliced = effects.any { it["id"] == "absent.timeslice" && it["hidden"] != "true" }
+    val effect = effects.firstOrNull { it["id"] == "absent.videofeedback" && it["hidden"] != "true" }?.takeIf { !sliced || it.feedbackNumber("trails", t, 0f) >= 0.5f } ?: return 1f
     fun value(name: String, fallback: Float) = effect.feedbackNumber(name, t, fallback)
     val own = if (value("useLayerTransform", 1f) >= 0.5f) at(timeMs.toInt(), scene.fps).scale.maxOf { abs(it) } else 1f
     return value("zoom", 0.85f).coerceIn(0.1f, 1.5f) * own

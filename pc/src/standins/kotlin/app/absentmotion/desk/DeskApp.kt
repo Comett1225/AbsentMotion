@@ -699,7 +699,7 @@ private fun DeskContent(app: DeskAppState, scale: Float) {
                     CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale.coerceAtMost(1.3f))) {
                         key(open) { Ltr { CompositionLocalProvider(LocalImportLink provides { if (!app.opening) app.importLinkOpen = true }) { EditorScreen(open, onExit = { scope.launch { app.closeEditor() } }) } } }
                     }
-                    if (open.exportOpen) ExportScreen(open.project, open.exportFrame, app.engine, app.settings, fromProjectList = false, null) { open.exportOpen = false }
+                    if (open.exportOpen) ExportScreen(open.exportScene, open.exportFrame, app.engine, app.settings, fromProjectList = false, null, group = open.inGroup) { open.exportOpen = false }
                 }
             }
             if (app.opening && !app.addedEffects.handlingProject) OpeningOverlay { app.job?.cancel() }

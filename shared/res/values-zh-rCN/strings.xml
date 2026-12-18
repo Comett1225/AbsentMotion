@@ -179,10 +179,6 @@
     <string name="settings_vibration">振动</string>
     <string name="settings_timeline_snap">时间轴吸附</string>
     <string name="settings_legacy_rotation_dial">旧版旋转拨盘</string>
-    <string name="settings_unsigned_tools">允许未签名的工具</string>
-    <string name="settings_unsigned_tools_title">允许未签名的工具？</string>
-    <string name="settings_unsigned_tools_text">之后你可以在工具中从文件添加工具，例如测试你自己做的工具。AbsentMotion 没有检查过这些工具，所以只添加你信任的。工具仍然只能做其权限允许的事。</string>
-    <string name="settings_unsigned_tools_allow">允许</string>
     <string name="editor_missing_media_list">这些文件已被移动或删除。替换其中一个，即可修复所有使用该名称文件的图层。</string>
     <plurals name="editor_missing_layers">
         <item quantity="other">被 %1$s 个图层使用</item>
@@ -313,6 +309,7 @@
     <string name="settings_level_low">低</string>
     <string name="settings_level_high">高</string>
     <string name="settings_level_ultra">超高</string>
+    <string name="settings_preview_auto">自动</string>
     <string name="settings_preview_full">完整</string>
     <string name="settings_preview_half">二分之一</string>
     <string name="settings_preview_quarter">四分之一</string>
@@ -901,6 +898,15 @@
         <item quantity="other">%1$s（%2$s 个图层）</item>
     </plurals>
     <string name="export_title">导出项目</string>
+    <string name="export_group">导出组</string>
+    <string name="dont_show_again">不再显示</string>
+    <string name="presets_preview_on">在你的图片或视频上预览所有预设</string>
+    <string name="presets_preview_clear">停止预览</string>
+    <string name="presets_back_up">备份预设</string>
+    <string name="presets_load">加载预设</string>
+    <string name="presets_backed_up">预设已备份：%1$s</string>
+    <string name="presets_loaded">预设已加载：%1$s</string>
+    <string name="presets_load_failed">无法从此文件加载预设</string>
     <string name="export_back">返回</string>
     <string name="export_info">信息</string>
     <string name="export_anyway">仍然导出</string>

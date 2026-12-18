@@ -123,6 +123,7 @@
     "beatrotate": {"photo": "landscape", "params": {"strength": 10}, "animate": 16},
     "beatglitch": {"photo": "colour", "params": {"strength": 0.8}, "animate": 16},
     "timequant": {"photo": "colour", "layout": "move", "keys": [[-100, 0], [100, 0], [-100, 0]], "params": {"fps": 4}, "animate": 16},
+    "timeslice": {"photo": "colour", "layout": "move", "half": 140, "keys": [[-120, 0], [120, 0], [-120, 0]], "params": {"direction": 2, "slices": 8, "frames": -2}, "animate": 16},
     "vhs": {"photo": "portrait", "params": {"tracking": 1, "noise": 0.5}, "animate": 16},
     "cube": {"photo": "colour", "under": "grid", "params": {"rotY": [-35, 325], "scale": 0.75}, "animate": 16},
     "box": {"photo": "colour", "under": "grid", "params": {"rotY": [-35, 325], "scale": 0.75}, "animate": 16},

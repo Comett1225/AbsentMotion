@@ -149,7 +149,7 @@ internal fun parseReleases(json: String, flavour: String = app.absentmotion.Buil
 private fun releaseOf(release: JSONObject, flavour: String, source: UpdateSource, abi: String?): Release? {
     val tag = release.optString("tag_name").trim()
     if (Version.parse(tag) == null) return null
-    val page = release.optString("html_url").takeIf { it.startsWith("$HOME_PAGE/", ignoreCase = true) } ?: "$HOME_PAGE/releases/latest"
+    val page = release.optString("html_url").takeIf { it.startsWith("$UPDATE_HOME/", ignoreCase = true) } ?: "$UPDATE_HOME/releases/latest"
     val version = tag.removePrefix("v").removePrefix("V")
     return Release(version, page, apkOf(release, tag, version, flavour, source, abi))
 }
@@ -215,7 +215,7 @@ internal fun isNewer(latest: String, current: String): Boolean? {
 internal data class Outdated(val installed: String, val newest: String, val link: String)
 
 internal fun outdatedHint(allowed: Boolean, installed: String, newest: String?, link: String?): Outdated? {
-    if (!allowed || newest == null || link == null || !link.startsWith("$HOME_PAGE/", ignoreCase = true)) return null
+    if (!allowed || newest == null || link == null || !link.startsWith("$UPDATE_HOME/", ignoreCase = true)) return null
     return if (isNewer(newest, installed) == true) Outdated(installed, newest, link) else null
 }
 

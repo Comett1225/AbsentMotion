@@ -54,17 +54,17 @@ import java.io.File
 private const val PreviewSide = 720
 
 @Composable
-internal fun DeskExportPreview(kind: ExportKind, uris: List<Uri>, large: Boolean = false, onTap: (() -> Unit)? = null) {
+internal fun DeskExportPreview(kind: ExportKind, uris: List<Uri>, large: Boolean = false, onTap: (() -> Unit)? = null, window: IntRange? = null) {
     var full by remember { mutableStateOf(false) }
     val viewable = kind != ExportKind.Package && kind != ExportKind.Xml && kind != ExportKind.Audio
-    val open = if (!viewable || large) null else onTap ?: { full = true }
+    val open = if (!viewable || large || window != null) null else onTap ?: { full = true }
     var menuAt by remember { mutableStateOf<IntOffset?>(null) }
     Box(
         Modifier.fillMaxSize().then(if (open != null) Modifier.handCursor().clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = open) else Modifier)
             .onSecondaryPress { menuAt = IntOffset(it.x.toInt(), it.y.toInt()) },
     ) {
         when (kind) {
-            ExportKind.Video, ExportKind.Gif -> MoviePreview(uris.first(), !full)
+            ExportKind.Video, ExportKind.Gif -> MoviePreview(uris.first(), !full, window)
             ExportKind.Frame, ExportKind.FrameAs -> PicturePreview(uris.first())
             ExportKind.Sequence -> SequencePreview(uris)
             ExportKind.Package, ExportKind.Xml, ExportKind.Audio -> FilePreview(uris.first())
@@ -115,24 +115,34 @@ private fun SequencePreview(uris: List<Uri>) {
 }
 
 @Composable
-private fun MoviePreview(uri: Uri, active: Boolean) {
+private fun MoviePreview(uri: Uri, active: Boolean, window: IntRange? = null) {
     var frame by remember { mutableStateOf<ImageBitmap?>(null) }
     LaunchedEffect(uri, active) {
         val file = uri.toFile()?.takeIf { active } ?: return@LaunchedEffect
-        runInterruptible(Dispatchers.IO) { play(file) { frame = it; isActive } }
+        runInterruptible(Dispatchers.IO) { play(file, window) { frame = it; isActive } }
     }
     Box(Modifier.fillMaxSize()) {
         frame?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) }
     }
 }
 
-private fun play(file: File, show: (ImageBitmap) -> Boolean) {
+private fun play(file: File, window: IntRange?, show: (ImageBitmap) -> Boolean) {
     val (w, h) = playSize(DeskMedia.probe(file), PreviewSide) ?: return
-    val stream = app.absentmotion.media.MediaEngine.current.play(file, 0, w, h, true)
-    try {
-        app.absentmotion.platform.playFrames(stream.input, w, h, show)
-    } finally {
-        stream.close()
+    while (true) {
+        val stream = app.absentmotion.media.MediaEngine.current.play(file, window?.first?.toLong() ?: 0, w, h, window == null)
+        val started = System.nanoTime()
+        var shown = 0
+        var more = true
+        try {
+            app.absentmotion.platform.playFrames(stream.input, w, h) {
+                shown++
+                more = show(it)
+                more && (window == null || System.nanoTime() - started < (window.last - window.first) * 1_000_000L)
+            }
+        } finally {
+            stream.close()
+        }
+        if (!more || window == null || shown == 0) return
     }
 }
 

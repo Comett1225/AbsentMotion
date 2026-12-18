@@ -844,6 +844,17 @@ SuperFlux onset detection function and the librosa tempogram and dynamic-program
   WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
   THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+### Time Slice effect references (no code included)
+
+The Time Slice effect (`shared/cpp/styles.cpp`, `shared/kotlin/app/absentmotion/model/FeedbackTrail.kt`) was written for
+AbsentMotion. It redraws the layer at an earlier or later moment inside each strip or ring instead of reading pixels out of
+a frame buffer, so no code from these projects could be reused; they are named because their behaviour was studied:
+
+- ofxSlitScan, Copyright (c) 2010, 2011 James George, MIT licence, https://github.com/obviousjim/ofxSlitScan (a time
+  delay that grows across the frame, each part of the picture showing an older frame from the history).
+- openfx-misc SlitScan, Copyright (C) 2013-2018 INRIA, GNU GPL 2.0 or later, https://github.com/NatronGitHub/openfx-misc
+  (horizontal and vertical retime ramps with an offset per pixel row or column).
+
 ---
 
 ## 4. Fonts, icons and effect thumbnails

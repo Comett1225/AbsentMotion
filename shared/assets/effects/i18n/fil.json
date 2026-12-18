@@ -9872,6 +9872,29 @@
     }
    }
   },
+  "timeslice": {
+   "description": "Hinahati ang frame sa mga strip o ring at ipinapakita ang layer sa magkaibang sandali sa bawat isa, kaya nagkakaantala at kumakalat ang galaw sa mga slice. Gumagana sa video, larawan, text at hugis.",
+   "name": "Time Slice",
+   "params": {
+    "direction": {
+     "label": "Direksyon",
+     "options": [
+      "Kaliwa papuntang Kanan",
+      "Kanan papuntang Kaliwa",
+      "Itaas papuntang Ibaba",
+      "Ibaba papuntang Itaas",
+      "Gitna palabas",
+      "Gilid papasok"
+     ]
+    },
+    "frames": {
+     "label": "Frame bawat Slice"
+    },
+    "slices": {
+     "label": "Mga Slice"
+    }
+   }
+  },
   "tint": {
    "description": "Inimapa ang luminance ng larawan sa pagitan ng kulay ng anino at kulay ng highlight gamit ang isang halaga ng blend.",
    "name": "Tint",

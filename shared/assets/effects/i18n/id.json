@@ -9872,6 +9872,29 @@
     }
    }
   },
+  "timeslice": {
+   "description": "Memotong bingkai menjadi strip atau cincin dan menampilkan lapisan pada momen berbeda di tiap bagian, sehingga gerakan bergeser dan memanjang di antara irisan. Berfungsi pada video, gambar, teks, dan bentuk.",
+   "name": "Time Slice",
+   "params": {
+    "direction": {
+     "label": "Arah",
+     "options": [
+      "Kiri ke Kanan",
+      "Kanan ke Kiri",
+      "Atas ke Bawah",
+      "Bawah ke Atas",
+      "Dari Tengah ke Luar",
+      "Dari Tepi ke Dalam"
+     ]
+    },
+    "frames": {
+     "label": "Frame per Irisan"
+    },
+    "slices": {
+     "label": "Irisan"
+    }
+   }
+  },
   "tint": {
    "description": "Memetakan luminansi gambar di antara warna bayangan dan warna sorotan dengan besaran blending.",
    "name": "Pewarnaan",

@@ -427,7 +427,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
 
         private suspend fun trail(source: VideoDecoder, request: Request, sample: VideoSample, exact: Boolean) {
             val layer = sample.layer
-            val times = layer.feedbackTrail(sample.timeMs, sample.scene)
+            val times = layer.feedbackTrail(sample.timeMs, sample.scene, exact || request.playing)
             if (times == null) {
                 if (trailing) { trailing = false; engine.videoTrail(uri, id, 0, LongArray(0), 1f, exact) }
                 return
@@ -497,6 +497,12 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
                 exportCheck(!exact) { txt(R.string.media_error_decode_frame, source.timestamps.frameNumber(pts)) }
                 return null
             }
+            val decodedNs = System.nanoTime()
+            if (ahead > 0.0) {
+                val due = sample.scene.frameAt((sample.timeMs + ahead).toInt())
+                val until = decodedNs + (ahead * 1_000_000).toLong()
+                while (!obsolete() && System.nanoTime() < until && (latest?.let { sample.scene.frameAt(it.timeMs) } ?: due) < due) delay(2)
+            }
             if (obsolete()) return null
             return image.hardwareBuffer!!.use { buffer ->
                 val accepted = engine.setVideoPicture(uri, buffer, id, exact, source.colorStandard, source.colorRange, image.cropRect) { !obsolete() }
@@ -510,7 +516,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
                     retryAt = 0L
                     failures = 0
                     ready()
-                    if (!exact && request.playing && source.seeks == seeks) leadMs = (leadMs * 0.8 + (System.nanoTime() - request.born) / 1e6 * 0.2).coerceIn(0.0, MAX_LEAD_MS)
+                    if (!exact && request.playing && source.seeks == seeks) leadMs = (leadMs * 0.8 + (decodedNs - request.born) / 1e6 * 0.2).coerceIn(0.0, MAX_LEAD_MS)
                 }
                 source.takeIf { accepted }
             }

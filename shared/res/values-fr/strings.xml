@@ -179,10 +179,6 @@
     <string name="settings_vibration">Vibration</string>
     <string name="settings_timeline_snap">Magnétisme dans la timeline</string>
     <string name="settings_legacy_rotation_dial">Cadran de rotation classique</string>
-    <string name="settings_unsigned_tools">Autoriser les outils non signés</string>
-    <string name="settings_unsigned_tools_title">Autoriser les outils non signés ?</string>
-    <string name="settings_unsigned_tools_text">Vous pourrez alors ajouter des outils depuis un fichier dans Outils, par exemple pour tester un outil que vous avez créé. AbsentMotion n\'a pas vérifié ces outils : n\'ajoutez que ceux en lesquels vous avez confiance. Un outil ne peut toujours faire que ce que ses autorisations permettent.</string>
-    <string name="settings_unsigned_tools_allow">Autoriser</string>
     <string name="editor_missing_media_list">Ces fichiers ont été déplacés ou supprimés. Remplacez-en un pour réparer tous les calques qui utilisent un fichier portant ce nom.</string>
     <plurals name="editor_missing_layers">
         <item quantity="one">Utilisé par %1$s calque</item>
@@ -315,6 +311,7 @@
     <string name="settings_level_low">Faible</string>
     <string name="settings_level_high">Élevé</string>
     <string name="settings_level_ultra">Ultra</string>
+    <string name="settings_preview_auto">Auto</string>
     <string name="settings_preview_full">Complète</string>
     <string name="settings_preview_half">Moitié</string>
     <string name="settings_preview_quarter">Quart</string>
@@ -923,6 +920,15 @@
         <item quantity="other">%1$s (%2$s calques)</item>
     </plurals>
     <string name="export_title">Exporter le projet</string>
+    <string name="export_group">Exporter le groupe</string>
+    <string name="dont_show_again">Ne plus afficher</string>
+    <string name="presets_preview_on">Prévisualiser tous les préréglages sur une photo ou une vidéo</string>
+    <string name="presets_preview_clear">Arrêter l\'aperçu</string>
+    <string name="presets_back_up">Sauvegarder les préréglages</string>
+    <string name="presets_load">Charger les préréglages</string>
+    <string name="presets_backed_up">Préréglages sauvegardés : %1$s</string>
+    <string name="presets_loaded">Préréglages chargés : %1$s</string>
+    <string name="presets_load_failed">Impossible de charger les préréglages depuis ce fichier</string>
     <string name="export_back">Retour</string>
     <string name="export_info">Infos</string>
     <string name="export_anyway">Exporter quand même</string>

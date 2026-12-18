@@ -179,10 +179,6 @@
     <string name="settings_vibration">Getaran</string>
     <string name="settings_timeline_snap">Lekapan pada garis masa</string>
     <string name="settings_legacy_rotation_dial">Dail putaran lama</string>
-    <string name="settings_unsigned_tools">Benarkan alat tanpa tandatangan</string>
-    <string name="settings_unsigned_tools_title">Benarkan alat tanpa tandatangan?</string>
-    <string name="settings_unsigned_tools_text">Selepas itu, anda boleh menambah alat daripada fail di Alat, contohnya untuk menguji alat yang anda buat. AbsentMotion belum menyemak alat ini, jadi tambah hanya yang anda percayai. Alat tetap hanya boleh melakukan apa yang dibenarkan oleh kebenarannya.</string>
-    <string name="settings_unsigned_tools_allow">Benarkan</string>
     <string name="editor_missing_media_list">Fail ini telah dialihkan atau dipadam. Ganti satu fail untuk membetulkan setiap lapisan yang menggunakan fail dengan nama itu.</string>
     <plurals name="editor_missing_layers">
         <item quantity="other">Digunakan oleh %1$s lapisan</item>
@@ -313,6 +309,7 @@
     <string name="settings_level_low">Rendah</string>
     <string name="settings_level_high">Tinggi</string>
     <string name="settings_level_ultra">Ultra</string>
+    <string name="settings_preview_auto">Auto</string>
     <string name="settings_preview_full">Penuh</string>
     <string name="settings_preview_half">Separuh</string>
     <string name="settings_preview_quarter">Suku</string>
@@ -901,6 +898,15 @@
         <item quantity="other">%1$s (%2$s lapisan)</item>
     </plurals>
     <string name="export_title">Eksport projek</string>
+    <string name="export_group">Eksport kumpulan</string>
+    <string name="dont_show_again">Jangan tunjukkan lagi</string>
+    <string name="presets_preview_on">Pratonton semua pratetap pada gambar atau video anda</string>
+    <string name="presets_preview_clear">Henti pratonton</string>
+    <string name="presets_back_up">Sandar pratetap</string>
+    <string name="presets_load">Muatkan pratetap</string>
+    <string name="presets_backed_up">Pratetap disandarkan: %1$s</string>
+    <string name="presets_loaded">Pratetap dimuatkan: %1$s</string>
+    <string name="presets_load_failed">Pratetap tidak dapat dimuatkan daripada fail ini</string>
     <string name="export_back">Kembali</string>
     <string name="export_info">Info</string>
     <string name="export_anyway">Tetap eksport</string>

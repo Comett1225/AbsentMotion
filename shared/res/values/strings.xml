@@ -179,10 +179,6 @@
     <string name="settings_vibration">Vibration</string>
     <string name="settings_timeline_snap">Snapping in the timeline</string>
     <string name="settings_legacy_rotation_dial">Legacy rotation dial</string>
-    <string name="settings_unsigned_tools">Allow unsigned tools</string>
-    <string name="settings_unsigned_tools_title">Allow unsigned tools?</string>
-    <string name="settings_unsigned_tools_text">You can then add tools from a file in Tools, for example to test one you made. AbsentMotion has not checked these tools, so only add ones you trust. A tool can still only do what its permissions allow.</string>
-    <string name="settings_unsigned_tools_allow">Allow</string>
     <string name="editor_missing_media_list">These files were moved or deleted. Replace one to fix every layer that uses a file with that name.</string>
     <plurals name="editor_missing_layers">
         <item quantity="one">Used by %1$s layer</item>
@@ -314,6 +310,7 @@
     <string name="settings_level_low">Low</string>
     <string name="settings_level_high">High</string>
     <string name="settings_level_ultra">Ultra</string>
+    <string name="settings_preview_auto">Auto</string>
     <string name="settings_preview_full">Full</string>
     <string name="settings_preview_half">Half</string>
     <string name="settings_preview_quarter">Quarter</string>
@@ -913,6 +910,15 @@
         <item quantity="other">%1$s (%2$s layers)</item>
     </plurals>
     <string name="export_title">Export Project</string>
+    <string name="export_group">Export Group</string>
+    <string name="dont_show_again">Don\'t show again</string>
+    <string name="presets_preview_on">Preview all presets on your picture or video</string>
+    <string name="presets_preview_clear">Stop previewing</string>
+    <string name="presets_back_up">Back up presets</string>
+    <string name="presets_load">Load presets</string>
+    <string name="presets_backed_up">Presets backed up: %1$s</string>
+    <string name="presets_loaded">Presets loaded: %1$s</string>
+    <string name="presets_load_failed">Could not load presets from this file</string>
     <string name="export_back">Back</string>
     <string name="export_info">Info</string>
     <string name="export_anyway">Export Anyway</string>

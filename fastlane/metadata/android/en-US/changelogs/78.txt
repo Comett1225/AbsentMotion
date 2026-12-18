@@ -1,0 +1,8 @@
+New: Presets tab with preview on your own picture or video.
+New: Back up presets and Load presets.
+New: Auto preview quality in the editor settings.
+New: Export Group and the Time Slice effect.
+New: keyframe jump buttons on the timeline.
+Fix: Smooth Slowmo uses only the part of a cut clip you kept.
+Fix: next shot no longer flashes at the end of a cut clip.
+Fix: Windows export error 5.

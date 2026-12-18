@@ -84,7 +84,8 @@ internal fun MissingMediaCheck(state: EditorState) {
             }
         }
         state.missingMedia = gone
-        open = gone.isNotEmpty()
+        val hidden = context.getSharedPreferences("missing_media_hidden", Context.MODE_PRIVATE).getStringSet(state.projectId, null).orEmpty()
+        open = gone.isNotEmpty() && !hidden.containsAll(gone)
     }
     val chosen: (Uri?) -> Unit = { uri ->
         val group = picking
@@ -124,6 +125,12 @@ internal fun MissingMediaCheck(state: EditorState) {
             }
         },
         confirmButton = { DialogPill(stringResource(R.string.ok)) { open = false } },
+        dismissButton = {
+            DialogPill(stringResource(R.string.dont_show_again), primary = false, editor = true) {
+                context.getSharedPreferences("missing_media_hidden", Context.MODE_PRIVATE).edit().putStringSet(state.projectId, state.missingMedia).apply()
+                open = false
+            }
+        },
         containerColor = Am.Field,
     )
 }
