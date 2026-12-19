@@ -432,11 +432,11 @@ private fun Playback(state: EditorState) {
     LaunchedEffect(state.playing) {
         if (!state.playing) return@LaunchedEffect
         if (state.frame >= state.scene.lastFrame) state.frame = 0
+        val audio = state.engine.audio
         val rendered = state.engine.rendered
         if (rendered.value.timeMs < 0) {
             withTimeoutOrNull(2500L) { rendered.first { it.timeMs >= 0 } }
         }
-        val audio = state.engine.audio
         audio?.quality = state.settings.audioResampling
         try {
             var startFrame = state.frame
