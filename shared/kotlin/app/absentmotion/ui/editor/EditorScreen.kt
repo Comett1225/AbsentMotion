@@ -1,6 +1,8 @@
 package app.absentmotion.ui.editor
 
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
 import app.absentmotion.ui.AppDialog
 import kotlinx.coroutines.flow.collectLatest
 import app.absentmotion.media.videoUris
@@ -430,6 +432,10 @@ private fun Playback(state: EditorState) {
     LaunchedEffect(state.playing) {
         if (!state.playing) return@LaunchedEffect
         if (state.frame >= state.scene.lastFrame) state.frame = 0
+        val rendered = state.engine.rendered
+        if (rendered.value.timeMs < 0) {
+            withTimeoutOrNull(2500L) { rendered.first { it.timeMs >= 0 } }
+        }
         val audio = state.engine.audio
         audio?.quality = state.settings.audioResampling
         try {

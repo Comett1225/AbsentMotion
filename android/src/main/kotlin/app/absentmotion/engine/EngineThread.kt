@@ -45,7 +45,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import app.absentmotion.media.MediaLibrary
 import app.absentmotion.media.Mesh
-import app.absentmotion.model.modelUris
+import app.absentmotion.model.layerTracks
 import app.absentmotion.fonts.FontLibrary
 import app.absentmotion.fonts.prepareText
 import app.absentmotion.model.fontNames
@@ -53,6 +53,7 @@ import app.absentmotion.model.font
 import app.absentmotion.model.Scene
 import app.absentmotion.model.walkForEngine
 import app.absentmotion.model.imageUris
+import app.absentmotion.model.previewImages
 import java.io.File
 import java.nio.ByteBuffer
 import java.util.concurrent.CountDownLatch
@@ -466,6 +467,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
                     target = 0L
                     this.surface = null
                     renderedScene = null
+                    renderedView.value = RenderedView(shownSerial, -1)
                     if (previous != 0L) engine?.detach(previous)
                 }
             } finally { done.countDown() }
@@ -516,7 +518,12 @@ class EngineThread(private val background: Int, context: Context? = null, privat
                 val serial = refreshes.get()
                 mediaJob?.cancel()
                 val images = walkImages
-                mediaJob = mediaScope.launch { media.update(next); pictureLoads.settled(images); checked(serial) }.also { loading -> loading.invokeOnCompletion { requestRender() } }
+                val at = timeMs ?: requestedView?.timeMs ?: 0
+                mediaJob = mediaScope.launch {
+                    media.update(next, next.previewImages(at))
+                    pictureLoads.settled(images)
+                    checked(serial)
+                }.also { loading -> loading.invokeOnCompletion { requestRender() } }
             }
         }
         requestRender()
@@ -614,7 +621,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
         if (closed) return@withContext false
         engine().setPicture(uri, bitmap, layerId).also { set ->
             if (bitmap == null) pictureLoads.removed(uri) else if (set && pictureLoads.installed(uri)) pictureRevision.update { it + 1 }
-            renderNow()
+            renderNow(uri)
         }
     }
 
@@ -717,12 +724,18 @@ class EngineThread(private val background: Int, context: Context? = null, privat
         handler.postDelayed({ if (watchedFrames > 0 && !watchPaused && engine?.failed != true) { watchedFrames = -1; gpuCheck?.survived() } }, SURVIVE_MS)
     }
 
-    private fun renderNow() {
+    private fun renderNow(changedPicture: String? = null) {
         if (closed || capturing) return
-        if (mediaJob?.isActive == true) return pauseWatch()
         try {
             applyPending()
             val v = view ?: return
+            if (mediaJob?.isActive == true) {
+                val document = mediaScene ?: return pauseWatch()
+                val needed = document.previewImages(v.timeMs)
+                if (changedPicture != null && changedPicture !in needed) return
+                if (!pictureLoads.ready(needed)) return pauseWatch()
+                if (document.layerTracks().any { it.layer.kind == "model" && it.timeAt(v.timeMs.toDouble(), true) != null }) return pauseWatch()
+            }
             val sceneChanged = scene?.node !== renderedScene
             val exact = mediaScene?.let { videos?.previewReady(it, v.timeMs, playing) } != false
             if (!sceneChanged && !exact && mediaScene?.let { videos?.previewShown(it, v.timeMs, playing) } == false) return pauseWatch()
