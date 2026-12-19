@@ -1406,6 +1406,13 @@
     <string name="layer_tool_edit_group">編輯群組</string>
     <string name="layer_tool_frame">影格</string>
     <string name="layer_tool_ungroup">取消群組</string>
+    <string name="group_isolate">只顯示此群組</string>
+    <string name="group_show_project">顯示周圍圖層</string>
+    <string name="group_only_mix">只播放此群組的音訊</string>
+    <string name="group_project_mix">播放整個專案的音訊</string>
+    <string name="group_audio_solo">僅群組音訊</string>
+    <string name="group_audio_full">整個專案的音訊</string>
+    <string name="group_context_opacity">周圍圖層不透明度</string>
     <string name="group_leave">離開群組</string>
     <string name="ungroup_loses_style">取消群組會移除群組本身的特效、速度、不透明度和混合模式。群組內的圖層會保留原有位置與外觀。</string>
     <string name="ungroup_mask_above">取消群組後，群組上方的剪裁遮罩只會剪裁其最上層。</string>

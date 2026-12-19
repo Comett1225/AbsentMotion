@@ -285,7 +285,13 @@ class EngineThread(private val background: Int, private val context: Context? = 
 
     fun setScene(next: Scene, timeMs: Int) = setSceneAt(next, timeMs)
 
-    private fun setSceneAt(next: Scene, timeMs: Int?) {
+    @Volatile private var editScene: Scene? = null
+    private var audioScene: Scene? = null
+
+    fun setGroupScene(next: Scene, timeMs: Int, local: Scene?, mix: Scene) = setSceneAt(next, timeMs, local, mix)
+
+    private fun setSceneAt(next: Scene, timeMs: Int?, local: Scene? = null, mix: Scene = next) {
+        editScene = local
         ensureEffects()
         if (drawing != null && next.node !== mediaScene?.node) app.absentmotion.pc.engine.DesktopNative.stopPreview()
         synchronized(this) { pendingScene = next }
@@ -298,7 +304,8 @@ class EngineThread(private val background: Int, private val context: Context? = 
         }
         val previous = mediaScene
         mediaScene = next
-        audio?.setScene(next)
+        audioScene = mix
+        audio?.setScene(mix)
         val key = listOf(next.node.imageUris(), next.node.modelUris(), next.media, videoUris(next), app.absentmotion.media.ModelDetail.budget.value)
         if (previous == null || key != mediaKey) {
             mediaKey = key
@@ -402,9 +409,11 @@ class EngineThread(private val background: Int, private val context: Context? = 
 
     internal suspend fun restOriginals(): Int = withContext(dispatcher) { proxies.keys.sumOf { (videos[it] as? NativeVideoSource)?.rest() ?: 0 } }
 
-    fun refreshMedia() { mediaScene?.let { scene -> mediaKey = null; setScene(scene) } }
+    fun refreshMedia() { mediaScene?.let { scene -> mediaKey = null; setSceneAt(scene, null, editScene, audioScene ?: scene) } }
 
     suspend fun forgetMedia() {
+        editScene = null
+        audioScene = null
         mediaScene = null
         mediaKey = null
         mediaJob?.cancelAndJoin()
@@ -661,7 +670,19 @@ class EngineThread(private val background: Int, private val context: Context? = 
     }
 
     private suspend fun <T> query(timeMs: Int, block: (NativeEngine) -> T): T = captureLock.withLock {
-        withContext(dispatcher) { applyPending(timeMs); block(engine()) }
+        withContext(dispatcher) {
+            val local = editScene
+            val at = if (local == null) timeMs else view?.timeMs ?: timeMs
+            applyPending(at)
+            val previous = shownScene
+            if (local == null || previous == null) block(engine())
+            else try {
+                installScene(local, timeMs, keepHeld = true)
+                block(engine())
+            } finally {
+                installScene(previous, at, keepHeld = true)
+            }
+        }
     }
 
     suspend fun layerQuad(layerId: Long, timeMs: Int): FloatArray? = query(timeMs) { it.layerQuad(layerId, timeMs.toDouble()) }

@@ -1425,6 +1425,13 @@
     <string name="layer_tool_edit_group">ویرایش گروه</string>
     <string name="layer_tool_frame">فریم</string>
     <string name="layer_tool_ungroup">لغو گروه‌بندی</string>
+    <string name="group_isolate">فقط این گروه نمایش داده شود</string>
+    <string name="group_show_project">نمایش لایه‌های اطراف</string>
+    <string name="group_only_mix">فقط صدای این گروه پخش شود</string>
+    <string name="group_project_mix">پخش صدای کل پروژه</string>
+    <string name="group_audio_solo">فقط صدای گروه</string>
+    <string name="group_audio_full">صدای کل پروژه</string>
+    <string name="group_context_opacity">کدری لایه‌های اطراف</string>
     <string name="group_leave">خروج از گروه</string>
     <string name="ungroup_loses_style">با لغو گروه‌بندی، افکت‌ها، سرعت، شفافیت و ترکیب خود گروه حذف می‌شوند. لایه‌های آن جا و ظاهرشان را حفظ می‌کنند.</string>
     <string name="ungroup_mask_above">پس از لغو گروه‌بندی، ماسک برش بالای گروه فقط بالاترین لایهٔ آن را برش می‌دهد.</string>

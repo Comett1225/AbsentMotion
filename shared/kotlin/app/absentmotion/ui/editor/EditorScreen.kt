@@ -56,6 +56,7 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import app.absentmotion.editor.EditorPanel
 import app.absentmotion.editor.EditorState
+import app.absentmotion.editor.PlaybackSpan
 import app.absentmotion.editor.MultiSelect
 import app.absentmotion.editor.stepBack
 import app.absentmotion.editor.ungroupQuestion
@@ -427,54 +428,83 @@ private fun Playback(state: EditorState) {
     LaunchedEffect(state.countInRemaining) {
         if (state.countInRemaining > 0) { kotlinx.coroutines.delay(1000); state.countInStep() }
     }
-    LaunchedEffect(state.playing) {
+    LaunchedEffect(state.outsidePlacement) { state.syncPlacement() }
+    LaunchedEffect(state.playing, state.groupAudioOnly) {
         if (!state.playing) return@LaunchedEffect
-        if (state.frame >= state.scene.lastFrame) state.frame = 0
+        val group = state.groupPreview
+        val local = state.timelineScene
+        val spans = group?.playbackSpans(local.lastFrame) ?: listOf(PlaybackSpan(false, 0..local.lastFrame))
+        fun currentSpan() = if (group == null) 0 else spans.indexOfFirst { it.contains(state.timelineFrame, group.placementFrames) }.coerceAtLeast(0)
+        var index = currentSpan()
+        fun timeline() = if (spans[index].project) group!!.project else local
+        fun start(frame: Int) = timeline().frameStart(frame).coerceAtLeast(if (spans[index].project) group!!.window.first else 0)
+        fun seek(frame: Int) {
+            if (spans[index].project) state.setGroupTime(start(frame).coerceIn(group!!.window))
+            else if (group == null) state.frame = frame else state.stepTo(frame)
+            if (group != null) state.syncPlacement()
+        }
+        fun cursor(): Int {
+            val frame = if (spans[index].project) group!!.project.frameAt(state.projectTime) else state.timelineFrame
+            return frame.coerceIn(spans[index].frames)
+        }
+        if (state.atEnd || index == spans.lastIndex && cursor() >= spans[index].frames.last) {
+            index = 0
+            seek(spans.first().frames.first)
+        }
+        state.syncPlacement()
         val audio = state.engine.audio
         audio?.quality = state.settings.audioResampling
         try {
-            var startFrame = state.frame
-            var startMs = state.scene.frameStart(startFrame)
+            var startFrame = cursor()
+            var startMs = start(startFrame)
             var speed = state.settings.playbackSpeed
             var audible = audio?.play(startMs.toDouble(), speed / 4.0) == true
             var startNanos = withFrameNanos { it }
-            var shown = startFrame
+            var shown = state.playheadFrame
+            var position = startFrame
             while (state.playing) {
                 val now = withFrameNanos { it }
                 if (audible && audio?.interrupted == true) { state.playing = false; break }
                 if (state.settings.playbackSpeed != speed) {
                     speed = state.settings.playbackSpeed
-                    if (audible) audio?.changeSpeed(speed / 4.0) else { startFrame = state.frame; startNanos = now }
+                    if (audible) audio?.changeSpeed(speed / 4.0) else { startFrame = position; startNanos = now }
                 }
-                if (state.frame != shown) {
-                    startFrame = state.frame
-                    startMs = state.scene.frameStart(startFrame)
+                if (state.playheadFrame != shown) {
+                    index = currentSpan()
+                    state.syncPlacement()
+                    startFrame = cursor()
+                    startMs = start(startFrame)
                     startNanos = now
                     audible = audio?.play(startMs.toDouble(), speed / 4.0) == true
                 }
-                val fps = state.scene.fps
+                val fps = timeline().fps
                 val frame = if (audible) {
                     val ms = audio?.positionMs() ?: startMs.toDouble()
                     startFrame + ((ms - startMs).coerceAtLeast(0.0) * fps / 1000.0 + 0.25).toInt()
                 } else {
                     startFrame + previewFrameOffset(now - startNanos, fps, speed)
                 }
-                if (frame > state.scene.lastFrame) {
-                    if (state.settings.loopingPlay && state.scene.lastFrame > 0) {
-                        startFrame = 0
-                        startMs = state.scene.frameStart(0)
+                val last = spans[index].frames.last
+                if (frame > last) {
+                    if (index < spans.lastIndex || state.settings.loopingPlay && local.lastFrame > 0) {
+                        index = (index + 1) % spans.size
+                        startFrame = spans[index].frames.first
+                        position = startFrame
+                        seek(position)
+                        startMs = start(position)
                         startNanos = now
                         audible = audio?.play(startMs.toDouble(), speed / 4.0) == true
-                        state.frame = 0
                     } else {
-                        state.parkAtEnd()
+                        position = last
+                        if (group == null) state.parkAtEnd() else seek(last)
                         state.playing = false
                     }
                 } else {
-                    state.frame = maxOf(frame, startFrame)
+                    position = maxOf(frame, startFrame)
+                    seek(position)
                 }
-                shown = state.frame
-                audio?.frameShown(shown, state.scene.frameStart(shown))
+                shown = state.playheadFrame
+                audio?.frameShown(position, start(position))
             }
         } finally {
             audio?.stop()

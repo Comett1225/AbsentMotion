@@ -1406,6 +1406,13 @@
     <string name="layer_tool_edit_group">编辑组</string>
     <string name="layer_tool_frame">帧</string>
     <string name="layer_tool_ungroup">取消编组</string>
+    <string name="group_isolate">仅显示此组</string>
+    <string name="group_show_project">显示周围图层</string>
+    <string name="group_only_mix">仅播放此组音频</string>
+    <string name="group_project_mix">播放整个项目的音频</string>
+    <string name="group_audio_solo">仅组内音频</string>
+    <string name="group_audio_full">整个项目的音频</string>
+    <string name="group_context_opacity">周围图层不透明度</string>
     <string name="group_leave">退出组</string>
     <string name="ungroup_loses_style">取消编组会移除组自身的特效、速度、不透明度和混合模式。组内图层的位置和外观保持不变。</string>
     <string name="ungroup_mask_above">取消编组后，编组上方的剪切蒙版只会剪切其最上层。</string>

@@ -1463,6 +1463,13 @@
     <string name="layer_tool_edit_group">Edytuj grupę</string>
     <string name="layer_tool_frame">Klatka</string>
     <string name="layer_tool_ungroup">Rozgrupuj</string>
+    <string name="group_isolate">Pokaż tylko tę grupę</string>
+    <string name="group_show_project">Pokaż pozostałe warstwy</string>
+    <string name="group_only_mix">Odtwórz tylko dźwięk tej grupy</string>
+    <string name="group_project_mix">Odtwórz dźwięk całego projektu</string>
+    <string name="group_audio_solo">Tylko dźwięk grupy</string>
+    <string name="group_audio_full">Dźwięk całego projektu</string>
+    <string name="group_context_opacity">Krycie pozostałych warstw</string>
     <string name="group_leave">Opuść grupę</string>
     <string name="ungroup_loses_style">Rozgrupowanie usuwa efekty, prędkość, krycie i tryb mieszania grupy. Jej warstwy zachowują swoje położenie i wygląd.</string>
     <string name="ungroup_mask_above">Po rozgrupowaniu maska przycinająca nad grupą przycina tylko jej górną warstwę.</string>

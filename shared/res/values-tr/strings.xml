@@ -1425,6 +1425,13 @@
     <string name="layer_tool_edit_group">Grubu düzenle</string>
     <string name="layer_tool_frame">Kare</string>
     <string name="layer_tool_ungroup">Grubu çöz</string>
+    <string name="group_isolate">Yalnızca bu grubu göster</string>
+    <string name="group_show_project">Çevredeki katmanları göster</string>
+    <string name="group_only_mix">Yalnızca bu grubu dinle</string>
+    <string name="group_project_mix">Tüm proje sesini dinle</string>
+    <string name="group_audio_solo">Yalnızca grup sesi</string>
+    <string name="group_audio_full">Tüm projenin sesi</string>
+    <string name="group_context_opacity">Çevredeki katmanların opaklığı</string>
     <string name="group_leave">Gruptan çık</string>
     <string name="ungroup_loses_style">Grubu çözmek, grubun kendi efektlerini, hızını, opaklığını ve karışımını kaldırır. Katmanlar yerinde ve aynı görünümde kalır.</string>
     <string name="ungroup_mask_above">Grubu çözdükten sonra, grubun üstündeki kırpma maskesi yalnızca en üstteki katmanı kırpar.</string>

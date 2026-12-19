@@ -23,6 +23,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.Row
+import app.absentmotion.ui.editor.panels.ThinSlider
+import app.absentmotion.ui.theme.Presence
 import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
@@ -365,7 +368,7 @@ fun Timeline(state: EditorState, modifier: Modifier = Modifier) {
     LaunchedEffect(appear) { appear.animateTo(1f, Motion.enter()) }
     LaunchedEffect(view, state.playing) { if (state.playing) view.followPlayback() }
     if (deskLayout) LaunchedEffect(view) {
-        snapshotFlow { state.frame to state.playing }.collect { (_, playing) -> if (playing) view.pagePlayback() else view.revealPlayhead() }
+        snapshotFlow { state.playheadFrame to state.playing }.collect { (_, playing) -> if (playing) view.pagePlayback() else view.revealPlayhead() }
     }
     if (deskLayout) app.absentmotion.platform.BackHandler(view.desktopDragging || (state.drawing !is app.absentmotion.editor.PointMode && (state.selectedId != null || MultiSelect.active))) {
         if (!view.cancelDesktopDrag()) state.clearSelection()
@@ -420,6 +423,10 @@ fun Timeline(state: EditorState, modifier: Modifier = Modifier) {
         HeaderPictures(view) { drawLifted(view, measurer, styles, eye, eyeOff, locks, outline, mediaPictures, appear.value) }
         RowSemantics(view)
         KeyNav(view, locale)
+        if (state.inGroup && !state.lookOnly && !deskLayout) {
+            GroupControls(state, Modifier.align(androidx.compose.ui.AbsoluteAlignment.TopLeft).zIndex(2f)
+                .width(view.groupControlWidth).height(RulerHeight).background(Am.TimelineBg))
+        }
         TimingStrip(view)
         LockMenu(view)
         if (!state.lookOnly) LaunchedEffect(view) {
@@ -432,6 +439,40 @@ fun Timeline(state: EditorState, modifier: Modifier = Modifier) {
             DesktopTimelineMenu(view)
             DesktopTimelineRename(view)
         }
+    }
+}
+
+@Composable
+internal fun GroupControls(state: EditorState, modifier: Modifier) {
+    var slider by remember { mutableStateOf(false) }
+    val accent = Am.Accent.copy(alpha = 0.32f)
+    val icon = DpSize(20.dp, 20.dp)
+    Row(modifier) {
+        val cell = Modifier.weight(1f).fillMaxHeight()
+        BarButton(if (state.isolateGroup) TimelineIcons.EyeOff else TimelineIcons.Eye,
+            stringResource(if (state.isolateGroup) R.string.group_show_project else R.string.group_isolate),
+            cell, iconSize = icon, onClick = state::toggleGroupIsolation)
+        Box(cell) {
+            BarButton(PanelIcons.Opacity, stringResource(R.string.group_context_opacity),
+                Modifier.fillMaxSize().background(if (slider || !state.isolateGroup && state.surroundingsOpacity < 1f) accent else Color.Transparent),
+                iconSize = icon) {
+                if (state.isolateGroup) state.toggleGroupIsolation()
+                slider = true
+            }
+            Presence(slider) {
+                MenuPopup(RightEdge { it.bottom }, { slider = false }) {
+                    Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(stringResource(R.string.group_context_opacity), Modifier.weight(1f), color = Am.OnDark, fontSize = 13.sp)
+                        Text("${(state.surroundingsOpacity * 100).roundToInt()}%", color = Am.AccentLit, fontSize = 13.sp)
+                    }
+                    ThinSlider(state.surroundingsOpacity, state::changeSurroundingsOpacity,
+                        Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 6.dp), inactive = Am.FieldHi)
+                }
+            }
+        }
+        BarButton(if (state.groupAudioOnly) PanelIcons.AudioMuted else AudioIcons.Speaker,
+            stringResource(if (state.groupAudioOnly) R.string.group_project_mix else R.string.group_only_mix),
+            cell, iconSize = if (state.groupAudioOnly) DpSize(15.dp, 15.dp) else icon, onClick = state::toggleGroupAudio)
     }
 }
 
@@ -839,6 +880,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
     private val decay = splineBasedDecay<Float>(density)
 
     val rulerH = RulerHeight.px
+    val groupControlWidth get() = (size.width / (2f * scale) - ReadoutHalfWidth.value).coerceIn(0f, 120f).dp
     val rowH = RowHeight.px
     var coordinates: LayoutCoordinates? = null
     var headerDp by mutableFloatStateOf(DeskTimelineControls.headerDp)
@@ -992,12 +1034,12 @@ private class TimelineView(val state: EditorState, density: Density, private val
     private val maxZoom: Float get() = fps * 40f
 
     private val fitZoom: Float
-        get() = ((size.width - headerWidth).coerceAtLeast(1f) / scale * 1000f / TimelineMath.frameTimeMs(state.scene.lastFrame + 1, fps).coerceAtLeast(1f)).coerceAtMost(maxZoom)
+        get() = ((size.width - headerWidth).coerceAtLeast(1f) / scale * 1000f / TimelineMath.frameTimeMs(state.timelineScene.lastFrame + 1, fps).coerceAtLeast(1f)).coerceAtMost(maxZoom)
 
     private val minZoom: Float get() = min(fitZoom / 2f, (size.width - headerWidth).coerceAtLeast(1f) / scale * 1000f / FAR_OUT_MS)
 
     private val endState = derivedStateOf {
-        max(TimelineMath.frameTimeMs(state.scene.lastFrame + 1, fps), (layers.maxOfOrNull { it.endTime + 1 } ?: 0).toFloat())
+        max(TimelineMath.frameTimeMs(state.timelineScene.lastFrame + 1, fps), (layers.maxOfOrNull { it.endTime + 1 } ?: 0).toFloat())
     }
     private val endMs: Float get() = endState.value
 
@@ -1124,7 +1166,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
 
     fun seek(x: Float) {
         state.playing = false
-        state.stepTo(TimelineMath.nearestFrame(timeScale().time(x.coerceIn(headerWidth, size.width.toFloat().coerceAtLeast(headerWidth))), fps).coerceIn(0, state.scene.lastFrame + 1))
+        state.stepTo(TimelineMath.nearestFrame(timeScale().time(x.coerceIn(headerWidth, size.width.toFloat().coerceAtLeast(headerWidth))), fps).coerceIn(0, state.timelineScene.lastFrame + 1))
         scrubMs = null
         scrubRawMs = null
     }
@@ -1290,7 +1332,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
     val scroll: Float
         get() = scrollPx.coerceIn(0f, TimelineMath.maxScroll(layers.size, rowH, rulerH, rowsBottom))
 
-    fun layerAt(row: Int): Layer? = layers.getOrNull(layers.lastIndex - row)
+    fun layerAt(row: Int): Layer? = state.timelineScene.layers.getOrNull(layers.lastIndex - row)
 
     fun rowTop(row: Int): Float = rulerH + row * rowH - scroll
 
@@ -1402,6 +1444,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
     fun isCovered(at: Offset): Boolean = (covered && at.y >= panelTop) || (multiBar > 0f && at.y >= size.height - multiBar) || overKeyNav(at)
 
     private fun overKeyNav(at: Offset): Boolean {
+        if (!deskLayout && state.inGroup && !state.lookOnly && at.y < rulerH && at.x < groupControlWidth.px) return true
         if (layers.isEmpty() || state.lookOnly || at.y >= rulerH || timingId != null) return false
         val right = if (deskLayout) headerWidth - KeyNavGap.px else size.width.toFloat()
         return at.x in right - KeyNavWidth.px..right
@@ -1663,7 +1706,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
         motion = scope.launch {
             if (drag == Drag.Scroll) launch { fling(velocity.y, ::scrollBy) }
             if (drag == Drag.Scrub && !(snappedScrub && abs(velocity.x) < ScrubSnapEscape.px)) {
-                fling(velocity.x) { state.frame == scrubFrame && scrubBy(it, snap = false) }
+                fling(velocity.x) { state.playheadFrame == scrubFrame && scrubBy(it, snap = false) }
             }
             settle()
         }
@@ -1692,12 +1735,12 @@ private class TimelineView(val state: EditorState, density: Density, private val
 
     private fun scrubBy(dx: Float, snap: Boolean = !deskLayout): Boolean {
         val time = timeScale()
-        val maxMs = TimelineMath.frameTimeMs(state.scene.lastFrame + 1, fps)
+        val maxMs = TimelineMath.frameTimeMs(state.timelineScene.lastFrame + 1, fps)
         val wanted = (if (snap) scrubRawMs ?: time.nowMs else time.nowMs) - dx / time.pxPerMs
         val to = wanted.coerceIn(0f, maxMs)
         if (snap) {
             scrubRawMs = to
-            val target = TimelineMath.scrubTarget(to, snapTargets, fps, SnapZone.px / time.pxPerMs, state.scene.lastFrame)
+            val target = TimelineMath.scrubTarget(to, snapTargets, fps, SnapZone.px / time.pxPerMs, state.timelineScene.lastFrame)
             scrubFrame = target.frame
             scrubMs = target.snap?.let { TimelineMath.frameTimeMs(it, fps) } ?: to
             showSnap(target.snap, scrubFrame)
@@ -2341,8 +2384,8 @@ private fun DrawScope.drawTimeline(view: TimelineView, measurer: TextMeasurer, s
     val desktop = deskLayout
     if (desktop) drawDeskRuler(view, time, measurer, styles)
     else {
-        if (view.layers.isNotEmpty()) drawRuler(time, fps, state.scene.lastFrame, step)
-        if (view.layers.isNotEmpty() && (state.scene.isElement || state.inGroup)) drawRetimeMarks(state.scene, time)
+        if (view.layers.isNotEmpty()) drawRuler(time, fps, state.timelineScene.lastFrame, step)
+        if (view.layers.isNotEmpty() && (state.scene.isElement || state.inGroup)) drawRetimeMarks(state.timelineScene, time)
     }
     if (view.layers.isNotEmpty() && !state.inGroup) drawCacheBar(view, time, fps, if (desktop) view.headerWidth else 0f, view.rulerH)
     val stripe = TimelineMath.frameTimeMs(2 * step, fps) * time.pxPerMs
@@ -2367,6 +2410,16 @@ private fun DrawScope.drawTimeline(view: TimelineView, measurer: TextMeasurer, s
                 paint(row, layer)
             } } }
         }
+    }
+    state.groupPreview?.placementFrames?.let { span ->
+        fun boundary(frame: Int) {
+            val x = time.x(TimelineMath.frameTimeMs(frame, fps))
+            if (x < view.headerWidth || x > size.width) return
+            drawLine(Am.OnDark.copy(alpha = 0.24f), Offset(x, 0f), Offset(x, view.rowsEnd), 1.dp.toPx())
+            drawLine(Am.OnDark.copy(alpha = 0.55f), Offset(x, 0f), Offset(x, 7.dp.toPx()), 2.dp.toPx())
+        }
+        if (span.first > 0) boundary(span.first)
+        if (span.last < state.timelineScene.lastFrame) boundary(span.last + 1)
     }
     if (desktop) drawDeskFrame(view, time)
     view.snapAt?.let { frame ->
@@ -2406,7 +2459,7 @@ private fun DrawScope.drawLiftShadow(top: Float, rowH: Float) {
 
 private fun DrawScope.drawDeskFrame(view: TimelineView, time: TimeScale) {
     val headerWidth = view.headerWidth
-    val end = max(time.x(view.state.scene.totalTime.toFloat()), headerWidth)
+    val end = max(time.x(view.state.timelineScene.totalTime.toFloat()), headerWidth)
     if (end < size.width) drawRect(Am.PreviewBg.copy(alpha = 0.5f), Offset(end, view.rulerH), Size(size.width - end, size.height - view.rulerH))
     val line = 1.dp.toPx()
     drawRect(if (view.resizeHover || view.resizingHeader) Am.Accent else Am.Button, Offset(headerWidth - line, 0f), Size(line, size.height))

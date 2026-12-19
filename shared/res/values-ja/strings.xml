@@ -1406,6 +1406,13 @@
     <string name="layer_tool_edit_group">グループを編集</string>
     <string name="layer_tool_frame">フレーム</string>
     <string name="layer_tool_ungroup">グループ解除</string>
+    <string name="group_isolate">このグループのみ表示</string>
+    <string name="group_show_project">周囲のレイヤーを表示</string>
+    <string name="group_only_mix">このグループの音声のみ再生</string>
+    <string name="group_project_mix">プロジェクト全体の音声を再生</string>
+    <string name="group_audio_solo">グループの音声のみ</string>
+    <string name="group_audio_full">プロジェクト全体の音声</string>
+    <string name="group_context_opacity">周囲のレイヤーの不透明度</string>
     <string name="group_leave">グループから出る</string>
     <string name="ungroup_loses_style">グループを解除すると、グループ自体のエフェクト、速度、不透明度、ブレンドが削除されます。中のレイヤーの位置と見た目はそのままです。</string>
     <string name="ungroup_mask_above">グループ解除後、グループの上にあるクリッピングマスクは最上位のレイヤーだけをクリップします。</string>

@@ -1425,6 +1425,13 @@
     <string name="layer_tool_edit_group">গ্রুপ এডিট করুন</string>
     <string name="layer_tool_frame">ফ্রেম</string>
     <string name="layer_tool_ungroup">আনগ্রুপ করুন</string>
+    <string name="group_isolate">শুধু এই গ্রুপ দেখান</string>
+    <string name="group_show_project">আশেপাশের লেয়ার দেখান</string>
+    <string name="group_only_mix">শুধু এই গ্রুপের অডিও শুনুন</string>
+    <string name="group_project_mix">পুরো প্রজেক্টের অডিও শুনুন</string>
+    <string name="group_audio_solo">শুধু গ্রুপের অডিও</string>
+    <string name="group_audio_full">পুরো প্রজেক্টের অডিও</string>
+    <string name="group_context_opacity">আশেপাশের লেয়ারের অস্বচ্ছতা</string>
     <string name="group_leave">গ্রুপ থেকে বের হন</string>
     <string name="ungroup_loses_style">আনগ্রুপ করলে গ্রুপের নিজস্ব ইফেক্ট, স্পিড, অপাসিটি ও ব্লেন্ডিং মুছে যায়। এর লেয়ারগুলো নিজেদের জায়গা ও লুক ধরে রাখে।</string>
     <string name="ungroup_mask_above">আনগ্রুপ করার পর, গ্রুপের উপরের ক্লিপিং মাস্ক শুধু তার সবচেয়ে উপরের লেয়ারকে ক্লিপ করে।</string>

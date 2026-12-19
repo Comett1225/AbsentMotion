@@ -1463,6 +1463,13 @@
     <string name="layer_tool_edit_group">Редактировать группу</string>
     <string name="layer_tool_frame">Кадр</string>
     <string name="layer_tool_ungroup">Разгруппировать</string>
+    <string name="group_isolate">Показать только эту группу</string>
+    <string name="group_show_project">Показать окружающие слои</string>
+    <string name="group_only_mix">Слушать только эту группу</string>
+    <string name="group_project_mix">Слушать весь проект</string>
+    <string name="group_audio_solo">Только звук группы</string>
+    <string name="group_audio_full">Звук всего проекта</string>
+    <string name="group_context_opacity">Непрозрачность окружения</string>
     <string name="group_leave">Выйти из группы</string>
     <string name="ungroup_loses_style">Разгруппировка убирает собственные эффекты, скорость, непрозрачность и режим наложения группы. Слои остаются на своих местах и выглядят как прежде.</string>
     <string name="ungroup_mask_above">После разгруппировки обтравочная маска над группой обрезает только верхний слой.</string>

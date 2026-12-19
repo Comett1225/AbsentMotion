@@ -1425,6 +1425,13 @@
     <string name="layer_tool_edit_group">گروپ میں ترمیم</string>
     <string name="layer_tool_frame">فریم</string>
     <string name="layer_tool_ungroup">گروپ ختم کریں</string>
+    <string name="group_isolate">صرف یہ گروپ دکھائیں</string>
+    <string name="group_show_project">آس پاس کی پرتیں دکھائیں</string>
+    <string name="group_only_mix">صرف اس گروپ کی آواز سنیں</string>
+    <string name="group_project_mix">پورے پروجیکٹ کی آواز سنیں</string>
+    <string name="group_audio_solo">صرف گروپ کی آڈیو</string>
+    <string name="group_audio_full">پورے پروجیکٹ کی آڈیو</string>
+    <string name="group_context_opacity">آس پاس کی پرتوں کی غیر شفافیت</string>
     <string name="group_leave">گروپ سے باہر نکلیں</string>
     <string name="ungroup_loses_style">گروپ ختم کرنے سے گروپ کے اپنے ایفیکٹس، اسپیڈ، اوپیسٹی اور بلینڈنگ ہٹ جاتے ہیں۔ اس کی لیئرز اپنی جگہ اور شکل برقرار رکھتی ہیں۔</string>
     <string name="ungroup_mask_above">گروپ ختم کرنے کے بعد، گروپ کے اوپر والا کلپنگ ماسک صرف اس کی سب سے اوپری لیئر کو کلپ کرتا ہے۔</string>

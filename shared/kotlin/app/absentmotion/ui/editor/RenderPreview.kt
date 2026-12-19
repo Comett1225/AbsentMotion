@@ -116,7 +116,7 @@ internal class LiveHandoff {
 }
 
 internal fun cacheMatches(state: EditorState, resources: Long): Boolean =
-    PreviewCache.phase == PreviewCache.Phase.Ready && !PreviewCache.paused && PreviewCache.key == PreviewCache.keyOf(state, resources) && state.soloMode == 0 && !state.pixelMode &&
+    !state.inContext && PreviewCache.phase == PreviewCache.Phase.Ready && !PreviewCache.paused && PreviewCache.key == PreviewCache.keyOf(state, resources) && state.soloMode == 0 && !state.pixelMode &&
         !state.gridMode && state.canvasZoom == 1f && state.canvasPan == Offset.Zero && (state.selectedId == null || state.playing) && state.drawing == null && state.panel != EditorPanel.EditText &&
         (state.cameraMode || state.scene.layers.none { it.kind == "camera" })
 
@@ -276,7 +276,7 @@ private fun AutomaticPreview(state: EditorState) {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val resources by state.engine.mediaRevision.collectAsState()
     val thermal = remember(context) { app.absentmotion.export.ThermalMonitor.of(context) }
-    val enabled = state.settings.backgroundPreview
+    val enabled = state.settings.backgroundPreview && !state.inContext
     LaunchedEffect(enabled) { if (!enabled && PreviewCache.automatic) PreviewCache.clear() }
     LaunchedEffect(state, lifecycle, resources, enabled) {
         if (!enabled) return@LaunchedEffect

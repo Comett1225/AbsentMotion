@@ -1501,6 +1501,13 @@
     <string name="layer_tool_edit_group">تعديل المجموعة</string>
     <string name="layer_tool_frame">الإطار</string>
     <string name="layer_tool_ungroup">فك التجميع</string>
+    <string name="group_isolate">عرض هذه المجموعة فقط</string>
+    <string name="group_show_project">عرض الطبقات المحيطة</string>
+    <string name="group_only_mix">سماع هذه المجموعة فقط</string>
+    <string name="group_project_mix">سماع صوت المشروع بالكامل</string>
+    <string name="group_audio_solo">صوت المجموعة فقط</string>
+    <string name="group_audio_full">صوت المشروع بالكامل</string>
+    <string name="group_context_opacity">عتامة الطبقات المحيطة</string>
     <string name="group_leave">الخروج من المجموعة</string>
     <string name="ungroup_loses_style">يزيل فك التجميع تأثيرات المجموعة نفسها وسرعتها وعتامتها ودمجها. وتحتفظ طبقاتها بمكانها ومظهرها.</string>
     <string name="ungroup_mask_above">بعد فك التجميع، يقتصر القناع القاصّ الموجود فوق المجموعة على طبقتها العليا فقط.</string>
