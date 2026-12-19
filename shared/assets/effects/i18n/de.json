@@ -6834,6 +6834,9 @@
    }
   },
   "radialblur": {
+   "aliases": [
+    "Radialer Weichzeichner"
+   ],
    "description": "Erzeugt eine radiale Zoom-Unschärfe durch Mittelung von Abtastwerten entlang von Strahlen aus einem Mittelpunkt; die Stärke ist einstellbar. Mit „Adaptiv“ werden die Streifen mit dem Abstand zur Mitte länger; ausgeschaltet sind alle Streifen gleich lang.",
    "name": "Zoom-Unschärfe",
    "params": {
@@ -9873,6 +9876,10 @@
    }
   },
   "timeslice": {
+   "aliases": [
+    "Schlitzscan",
+    "Zeitverschiebung"
+   ],
    "description": "Teilt das Bild in Streifen oder Ringe und zeigt die Ebene in jedem zu einem anderen Zeitpunkt, sodass sich Bewegung versetzt und verschmiert über die Scheiben zieht. Funktioniert mit Videos, Bildern, Text und Formen.",
    "name": "Zeitscheiben",
    "params": {

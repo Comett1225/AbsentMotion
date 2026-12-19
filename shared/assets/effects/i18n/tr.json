@@ -6834,6 +6834,9 @@
    }
   },
   "radialblur": {
+   "aliases": [
+    "Radyal bulanıklaştırma"
+   ],
    "description": "Bir merkez noktadan çıkan ışınlar boyunca örnekleri ortalayarak, gücü ayarlanabilen radyal bir yakınlaştırma bulanıklığı uygular. Uyarlanabilir açıkken izler merkezden uzaklaştıkça uzar; kapalıyken her iz aynı uzunluktadır.",
    "name": "Yakınlaştırma Bulanıklığı",
    "params": {
@@ -9873,6 +9876,10 @@
    }
   },
   "timeslice": {
+   "aliases": [
+    "Yarık tarama",
+    "Zaman kaydırma"
+   ],
    "description": "Kareyi şeritlere veya halkalara böler ve her birinde katmanı farklı bir anda gösterir; böylece hareket dilimler arasında kayar ve izli görünür. Videolarda, resimlerde, metinlerde ve şekillerde çalışır.",
    "name": "Zaman Dilimleme",
    "params": {
