@@ -1005,13 +1005,18 @@ class EngineThread(private val background: Int, context: Context? = null, privat
     }
 
     suspend fun shapeIcon(xml: String, size: Int, color: Int): Bitmap? {
-        awaitMedia()
-        fontJob?.join()
-        val parsed = withContext(Dispatchers.Default) {
-            if (xml.contains("fillImage=") || xml.contains("src=")) Scene.parse(xml) else null
+        val scene = withContext(Dispatchers.Default) { Scene.parse(xml) }
+        val scan = scene.node.walkForEngine()
+        if (scan.fonts.isNotEmpty()) fontJob?.join()
+        if (scan.models.isNotEmpty() || !sourcesChecked && scan.images.isNotEmpty()) awaitMedia()
+        else if (scan.images.isNotEmpty()) {
+            do {
+                val loading = mediaJob ?: break
+                pictureLoads.awaitIcons(scan.images, loading)
+            } while (loading !== mediaJob)
         }
         return withContext(dispatcher) {
-            parsed?.let { media?.prepare(it) }
+            if (!pictureLoads.installedAll(scan.images) || scan.models.isNotEmpty()) media?.prepare(scene)
             applyPending()
             engine().shapeIcon(fonts?.prepareText(xml) ?: xml, size, color)?.let { pixels ->
                 Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888).apply { copyPixelsFromBuffer(ByteBuffer.wrap(pixels)) }

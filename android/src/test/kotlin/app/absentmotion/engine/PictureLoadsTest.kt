@@ -6,8 +6,32 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.yield
 
 class PictureLoadsTest {
+    @Test fun iconsWaitOnlyForTheirOwnPicturesAndReleaseMissingSources() = runBlocking {
+        val loads = PictureLoads()
+        val loading = Job()
+        withTimeout(3000) {
+            loads.awaitIcons(emptySet(), loading)
+            val icon = async { loads.awaitIcons(setOf("a", "b"), loading) }
+            yield()
+            loads.installed("a")
+            assertFalse(icon.isCompleted)
+            loads.installed("b")
+            icon.await()
+            assertTrue(loading.isActive)
+            val missing = async { loads.awaitIcons(setOf("missing"), loading) }
+            yield()
+            loading.complete()
+            missing.await()
+        }
+    }
+
     @Test fun previewOnlyWaitsForVisiblePicturesAtThePlayhead() {
         val scene = Scene.parse("""<scene width="100" height="100" fps="30" totalTime="1999">
             <shape id="1" startTime="1000" endTime="1999" fillImage="later"/>
