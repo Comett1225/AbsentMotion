@@ -120,7 +120,7 @@ class EditorState(
     }
 
 
-    var groupPath by mutableStateOf(owner?.let { it.groupPath + inlinePath } ?: emptyList<Long>())
+    var groupPath: List<Long> by mutableStateOf(owner?.let { it.groupPath + inlinePath } ?: emptyList<Long>())
         private set
 
     val project: Scene get() = root
