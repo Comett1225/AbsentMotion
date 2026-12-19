@@ -1444,6 +1444,13 @@
     <string name="layer_tool_edit_group">Editar grupo</string>
     <string name="layer_tool_frame">Fotograma</string>
     <string name="layer_tool_ungroup">Desagrupar</string>
+    <string name="group_isolate">Mostrar solo este grupo</string>
+    <string name="group_show_project">Mostrar capas circundantes</string>
+    <string name="group_only_mix">Escuchar solo este grupo</string>
+    <string name="group_project_mix">Escuchar todo el proyecto</string>
+    <string name="group_audio_solo">Solo el audio del grupo</string>
+    <string name="group_audio_full">Audio de todo el proyecto</string>
+    <string name="group_context_opacity">Opacidad del entorno</string>
     <string name="group_leave">Salir del grupo</string>
     <string name="ungroup_loses_style">Al desagrupar se pierden los efectos, la velocidad, la opacidad y la fusión del propio grupo. Sus capas conservan su posición y su aspecto.</string>
     <string name="ungroup_mask_above">Tras desagrupar, la máscara de recorte situada sobre el grupo solo recorta su capa superior.</string>

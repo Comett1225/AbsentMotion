@@ -218,26 +218,26 @@ internal fun Scene.navigationStops(layer: Layer?, scope: KeyScope? = null, marks
     return (times + if (marks) bookmarks else emptyList()).map { frameAt(it).coerceIn(0, maxOf(lastFrame, 0)) }.distinct().sorted()
 }
 
-private fun EditorState.stops(): List<Int> = scene.navigationStops(selected, keyScope)
+private fun EditorState.stops(): List<Int> = timelineScene.navigationStops(selected?.let { timelineScene.layer(it.id) }, keyScope)
 
 fun EditorState.skipBack() {
     val from = playheadFrame
-    frame = stops().lastOrNull { it < frame } ?: frame
+    stepTo(stops().lastOrNull { it < timelineFrame } ?: timelineFrame)
     jumpedFrom(from)
 }
 
 fun EditorState.skipForward() {
     val from = playheadFrame
-    val next = stops().firstOrNull { it > frame }
-    if (next == null || next >= scene.lastFrame) parkAtEnd() else frame = next
+    val next = stops().firstOrNull { it > timelineFrame }
+    if (next == null || next >= timelineScene.lastFrame) parkAtEnd() else stepTo(next)
     jumpedFrom(from)
 }
 
 fun EditorState.jumpAlong(layer: Layer, later: Boolean) {
     playing = false
     val from = playheadFrame
-    val stops = scene.navigationStops(layer, keyScope.takeIf { layer.id == selectedId }, marks = false)
-    frame = (if (later) stops.firstOrNull { it > frame } else stops.lastOrNull { it < frame }) ?: return
+    val stops = timelineScene.navigationStops(timelineScene.layer(layer.id) ?: layer, keyScope.takeIf { layer.id == selectedId }, marks = false)
+    stepTo((if (later) stops.firstOrNull { it > timelineFrame } else stops.lastOrNull { it < timelineFrame }) ?: return)
     jumpedFrom(from)
 }
 

@@ -1406,6 +1406,13 @@
     <string name="layer_tool_edit_group">Edit Kumpulan</string>
     <string name="layer_tool_frame">Bingkai</string>
     <string name="layer_tool_ungroup">Nyahkumpul</string>
+    <string name="group_isolate">Tunjukkan kumpulan ini sahaja</string>
+    <string name="group_show_project">Tunjukkan lapisan sekeliling</string>
+    <string name="group_only_mix">Dengar kumpulan ini sahaja</string>
+    <string name="group_project_mix">Dengar audio seluruh projek</string>
+    <string name="group_audio_solo">Audio kumpulan sahaja</string>
+    <string name="group_audio_full">Audio seluruh projek</string>
+    <string name="group_context_opacity">Kelegapan lapisan sekeliling</string>
     <string name="group_leave">Keluar daripada kumpulan</string>
     <string name="ungroup_loses_style">Menyahkumpul akan membuang kesan, kelajuan, kelegapan dan campuran kumpulan itu sendiri. Lapisan di dalamnya kekal pada tempatnya dan rupanya.</string>
     <string name="ungroup_mask_above">Selepas nyahkumpul, topeng keratan di atas kumpulan hanya memotong lapisan paling atasnya.</string>

@@ -1444,6 +1444,13 @@
     <string name="layer_tool_edit_group">Editar grupo</string>
     <string name="layer_tool_frame">Quadro</string>
     <string name="layer_tool_ungroup">Desagrupar</string>
+    <string name="group_isolate">Mostrar apenas este grupo</string>
+    <string name="group_show_project">Mostrar camadas ao redor</string>
+    <string name="group_only_mix">Ouvir apenas este grupo</string>
+    <string name="group_project_mix">Ouvir todo o áudio do projeto</string>
+    <string name="group_audio_solo">Somente áudio do grupo</string>
+    <string name="group_audio_full">Áudio do projeto inteiro</string>
+    <string name="group_context_opacity">Opacidade das outras camadas</string>
     <string name="group_leave">Sair do grupo</string>
     <string name="ungroup_loses_style">Desagrupar remove os efeitos, a velocidade, a opacidade e a mesclagem do próprio grupo. As camadas dele mantêm a posição e a aparência.</string>
     <string name="ungroup_mask_above">Depois de desagrupar, a máscara de recorte acima do grupo recorta apenas a camada superior.</string>

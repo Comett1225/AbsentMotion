@@ -1406,6 +1406,13 @@
     <string name="layer_tool_edit_group">그룹 편집</string>
     <string name="layer_tool_frame">프레임</string>
     <string name="layer_tool_ungroup">그룹 해제</string>
+    <string name="group_isolate">이 그룹만 표시</string>
+    <string name="group_show_project">주변 레이어 표시</string>
+    <string name="group_only_mix">이 그룹의 오디오만 듣기</string>
+    <string name="group_project_mix">프로젝트 전체 오디오 듣기</string>
+    <string name="group_audio_solo">그룹 오디오만</string>
+    <string name="group_audio_full">프로젝트 전체 오디오</string>
+    <string name="group_context_opacity">주변 레이어 불투명도</string>
     <string name="group_leave">그룹 나가기</string>
     <string name="ungroup_loses_style">그룹을 해제하면 그룹 자체의 이펙트, 속도, 불투명도, 블렌딩이 제거됩니다. 레이어의 위치와 모양은 유지됩니다.</string>
     <string name="ungroup_mask_above">그룹 해제 후에는 그룹 위의 클리핑 마스크가 맨 위 레이어에만 적용됩니다.</string>

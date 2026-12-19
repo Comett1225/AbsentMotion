@@ -1406,6 +1406,13 @@
     <string name="layer_tool_edit_group">Sửa nhóm</string>
     <string name="layer_tool_frame">Khung hình</string>
     <string name="layer_tool_ungroup">Bỏ nhóm</string>
+    <string name="group_isolate">Chỉ hiện nhóm này</string>
+    <string name="group_show_project">Hiện các lớp xung quanh</string>
+    <string name="group_only_mix">Chỉ nghe âm thanh nhóm này</string>
+    <string name="group_project_mix">Nghe toàn bộ âm thanh dự án</string>
+    <string name="group_audio_solo">Chỉ âm thanh của nhóm</string>
+    <string name="group_audio_full">Âm thanh toàn dự án</string>
+    <string name="group_context_opacity">Độ mờ đục của các lớp xung quanh</string>
     <string name="group_leave">Thoát nhóm</string>
     <string name="ungroup_loses_style">Bỏ nhóm sẽ xóa hiệu ứng, tốc độ, độ mờ và chế độ hòa trộn của chính nhóm. Các lớp bên trong vẫn giữ nguyên vị trí và diện mạo.</string>
     <string name="ungroup_mask_above">Sau khi bỏ nhóm, mặt nạ cắt phía trên nhóm chỉ cắt lớp trên cùng của nhóm.</string>

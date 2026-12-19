@@ -27,7 +27,7 @@ internal fun DeskTemplateEmbed(state: EditorState) {
     val id = EmbedRequest.templateId ?: return
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    fun end() { EmbedRequest.templateId = null; state.engine.setScene(state.scene) }
+    fun end() { EmbedRequest.templateId = null; state.refreshPreview() }
     DisposableEffect(Unit) { onDispose { EmbedRequest.templateId = null } }
     Box(Modifier.fillMaxSize()) {
         TemplateEditor(id, state.engine, state.settings, onClose = ::end) { template ->

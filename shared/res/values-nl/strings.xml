@@ -1425,6 +1425,13 @@
     <string name="layer_tool_edit_group">Groep bewerken</string>
     <string name="layer_tool_frame">Frame</string>
     <string name="layer_tool_ungroup">Groep opheffen</string>
+    <string name="group_isolate">Alleen deze groep tonen</string>
+    <string name="group_show_project">Omliggende lagen tonen</string>
+    <string name="group_only_mix">Alleen deze groep beluisteren</string>
+    <string name="group_project_mix">Het hele project beluisteren</string>
+    <string name="group_audio_solo">Alleen groepsaudio</string>
+    <string name="group_audio_full">Audio van het hele project</string>
+    <string name="group_context_opacity">Dekking van omliggende lagen</string>
     <string name="group_leave">Groep verlaten</string>
     <string name="ungroup_loses_style">Als je de groep opheft, verdwijnen de eigen effecten, snelheid, dekking en overvloeiing van de groep. De lagen behouden hun plek en uiterlijk.</string>
     <string name="ungroup_mask_above">Na het opheffen van de groep knipt het uitknipmasker boven de groep alleen de bovenste laag bij.</string>

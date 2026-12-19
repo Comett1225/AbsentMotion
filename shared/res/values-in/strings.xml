@@ -1406,6 +1406,13 @@
     <string name="layer_tool_edit_group">Edit Grup</string>
     <string name="layer_tool_frame">Frame</string>
     <string name="layer_tool_ungroup">Bubarkan grup</string>
+    <string name="group_isolate">Tampilkan grup ini saja</string>
+    <string name="group_show_project">Tampilkan lapisan sekitar</string>
+    <string name="group_only_mix">Dengarkan grup ini saja</string>
+    <string name="group_project_mix">Dengarkan seluruh audio proyek</string>
+    <string name="group_audio_solo">Hanya audio grup</string>
+    <string name="group_audio_full">Audio seluruh proyek</string>
+    <string name="group_context_opacity">Opasitas lapisan sekitar</string>
     <string name="group_leave">Keluar dari grup</string>
     <string name="ungroup_loses_style">Membubarkan grup akan menghapus efek, kecepatan, opasitas, dan blending milik grup itu. Lapisan di dalamnya tetap di tempatnya dan terlihat sama.</string>
     <string name="ungroup_mask_above">Setelah grup dipecah, masker kliping di atas grup hanya memotong lapisan teratasnya.</string>

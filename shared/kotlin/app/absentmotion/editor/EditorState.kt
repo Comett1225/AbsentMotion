@@ -118,6 +118,57 @@ class EditorState(
 
     val inGroup: Boolean get() = groupPath.isNotEmpty()
 
+    internal val groupPreview by androidx.compose.runtime.derivedStateOf {
+        if (inGroup) GroupPreview(root, groupPath) else null
+    }
+    internal val timelineScene by androidx.compose.runtime.derivedStateOf {
+        groupPreview?.timelineScene(scene) ?: scene
+    }
+    var isolateGroup by mutableStateOf(false)
+        private set
+    var surroundingsOpacity by mutableFloatStateOf(1f)
+        private set
+
+    fun changeSurroundingsOpacity(value: Float) {
+        surroundingsOpacity = value.coerceIn(0f, 1f)
+        refreshPreview()
+    }
+
+    var groupAudioOnly by mutableStateOf(false)
+        private set
+    internal val outsidePlacement by androidx.compose.runtime.derivedStateOf {
+        groupPreview?.let { timelineFrame !in it.placementFrames } ?: false
+    }
+    private var showingOutside = false
+    internal fun syncPlacement() {
+        if (inGroup && showingOutside != outsidePlacement) refreshPreview()
+    }
+    val inContext: Boolean get() = inGroup && !isolateGroup && !outsidePlacement
+    private var playbackTime by mutableStateOf<Int?>(null)
+    internal val projectTime: Int get() = playbackTime ?: groupPreview?.projectTime(timeMs, enteredMs) ?: timeMs
+    internal val previewTime: Int get() = if (inContext) projectTime else timeMs
+
+    internal fun setGroupTime(ms: Int) {
+        val group = groupPreview ?: return
+        frame = scene.frameAt(group.localTime(ms)).coerceIn(0, scene.lastFrame.coerceAtLeast(0))
+        playbackTime = ms
+    }
+
+    fun toggleGroupIsolation() {
+        isolateGroup = !isolateGroup
+        canvasZoom = 1f
+        canvasPan = Offset.Zero
+        refreshPreview()
+    }
+
+    fun toggleGroupAudio() {
+        groupAudioOnly = !groupAudioOnly
+        hint(if (groupAudioOnly) R.string.group_audio_solo else R.string.group_audio_full)
+        refreshPreview()
+    }
+
+    fun refreshPreview() = show(root)
+
     val groupNames: List<String>
         get() {
             var inner = root
@@ -134,6 +185,7 @@ class EditorState(
         panel = EditorPanel.Tools
         effectIndex = -1
         keyTarget = null
+        val cursor = playbackTime
         var ms = timeMs.toDouble()
         var exited: Long? = null
         for (i in groupPath.lastIndex downTo target) {
@@ -143,12 +195,13 @@ class EditorState(
             exited = group?.id
             if (group != null) ms = hostMsOf(group, outer.fps, ms, enteredMs.getOrNull(i))
         }
+        if (cursor != null) ms = groupPreview!!.localTime(cursor, target).toDouble()
         groupPath = groupPath.take(target)
         enteredMs = enteredMs.take(target)
         selectedId = exited
         frame = scene.frameAt(ms.toInt()).coerceIn(0, maxOf(scene.lastFrame, 0))
         PreviewCache.interaction()
-        if (!lookOnly) engine.setScene(scene, timeMs)
+        refreshPreview()
     }
 
     fun enterGroup(id: Long) {
@@ -168,7 +221,7 @@ class EditorState(
         groupPath = groupPath + id
         frame = inner.frameAt(group.nestedTime(hostMs.toDouble(), hostFps, quantize = false).ms.toInt().coerceIn(0, maxOf(inner.totalTime, 0))).coerceIn(0, maxOf(scene.lastFrame, 0))
         PreviewCache.interaction()
-        if (!lookOnly) engine.setScene(scene, timeMs)
+        refreshPreview()
     }
 
     fun exitGroup() { exitTo(groupPath.size - 1) }
@@ -224,6 +277,7 @@ class EditorState(
     var frame: Int
         get() = frameState
         set(value) {
+            playbackTime = null
             val old = frameState
             frameState = value
             atEnd = false
@@ -236,15 +290,22 @@ class EditorState(
             }
         }
 
-    val playheadFrame: Int get() = if (atEnd) frameState + 1 else frameState
+    internal val timelineFrame: Int
+        get() = if (timelineScene.node === scene.node || playbackTime == null && frameState < scene.lastFrame) frameState
+            else timelineScene.frameAt(groupPreview!!.placementTime(projectTime)).coerceIn(0, timelineScene.lastFrame)
+
+    val playheadFrame: Int get() = if (atEnd) timelineFrame + 1 else timelineFrame
 
     fun parkAtEnd() {
-        frame = scene.lastFrame.coerceAtLeast(0)
-        atEnd = true
+        stepTo(timelineScene.lastFrame.coerceAtLeast(0) + 1)
     }
 
     fun stepTo(target: Int) {
-        if (target > scene.lastFrame) parkAtEnd() else frame = target.coerceAtLeast(0)
+        val last = timelineScene.lastFrame.coerceAtLeast(0)
+        val next = target.coerceIn(0, last)
+        if (timelineScene.node === scene.node || next !in groupPreview!!.placementFrames) frame = next.coerceAtMost(scene.lastFrame.coerceAtLeast(0))
+        else setGroupTime(groupPreview!!.projectTime(timelineScene.frameStart(next), emptyList()))
+        atEnd = target > last
     }
 
     private var playingState by mutableStateOf(false)
@@ -442,7 +503,7 @@ class EditorState(
         set(value) {
             if (shownChange === value) return
             shownChange = value
-            if (!lookOnly) engine.setScene(value?.invoke(scene) ?: scene)
+            refreshPreview()
         }
 
     private fun show(next: Scene) {
@@ -450,7 +511,21 @@ class EditorState(
         val path = groupPath
         val shown = if (path.isEmpty()) next else next.focused(path) ?: next
         val change = previewChange
-        engine.setScene(change?.invoke(shown) ?: shown, timeMs)
+        val local = change?.invoke(shown) ?: shown
+        if (path.isEmpty()) {
+            engine.setScene(local, timeMs)
+            return
+        }
+        val whole = if (change == null) next else next.withFocused(path, local)
+        val group = if (whole.node === root.node) groupPreview!! else GroupPreview(whole, path)
+        showingOutside = outsidePlacement
+        val mix = when {
+            showingOutside -> local
+            groupAudioOnly -> group.groupMix()
+            else -> whole
+        }
+        val visible = if (inContext) group.surroundings(surroundingsOpacity) else local
+        engine.setGroupScene(visible, previewTime, local.takeIf { inContext }, mix)
     }
 
     var volumeOpen by mutableStateOf(false)
@@ -669,6 +744,7 @@ class EditorState(
         root = next
         groupPath = next.openablePath(groupPath)
         if (groupPath.size < oldPath.size) {
+            playbackTime = null
             enteredMs = enteredMs.take(groupPath.size)
             shownChange = null
         }
@@ -687,6 +763,7 @@ class EditorState(
         }
         val kept = if (groupPath.size < oldPath.size) frameAfterLeaving(oldRoot, oldPath, previous, now, frame) else keptFrame(previous, now, frame)
         if (kept != frame) {
+            playbackTime = null
             frameState = kept
             atEnd = false
         }
