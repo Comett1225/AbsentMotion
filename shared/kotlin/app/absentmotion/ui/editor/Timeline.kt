@@ -1332,7 +1332,11 @@ private class TimelineView(val state: EditorState, density: Density, private val
     val scroll: Float
         get() = scrollPx.coerceIn(0f, TimelineMath.maxScroll(layers.size, rowH, rulerH, rowsBottom))
 
-    fun layerAt(row: Int): Layer? = state.timelineScene.layers.getOrNull(layers.lastIndex - row)
+    fun layerAt(row: Int): Layer? {
+        val layer = layers.getOrNull(layers.lastIndex - row) ?: return null
+        val scene = state.timelineScene
+        return if (scene.node === state.scene.node) layer else scene.layer(layer.id) ?: layer
+    }
 
     fun rowTop(row: Int): Float = rulerH + row * rowH - scroll
 
