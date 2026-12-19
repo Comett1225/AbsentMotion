@@ -1,7 +1,11 @@
 package app.absentmotion.ui.editor
 
 import app.absentmotion.editor.EditHistory
+import app.absentmotion.editor.childFrame
+import app.absentmotion.editor.deleteAcrossGroups
 import app.absentmotion.editor.focused
+import app.absentmotion.editor.hostFrame
+import app.absentmotion.editor.selectionPaths
 import app.absentmotion.editor.place
 import app.absentmotion.model.Scene
 import org.junit.Assert.assertEquals
@@ -164,5 +168,28 @@ class TimelineTreeTest {
         assertEquals("keep", layer.node["custom"])
         assertEquals(scene.node.attrs.keys, reloaded.node.attrs.keys - "modifiedTime")
         assertEquals(row.source.node.attrs.keys, layer.node.attrs.keys)
+    }
+
+    @Test fun inlineSelectionMapsParentTimeWithoutNavigating() {
+        val paths = scene.selectionPaths(setOf(2L, 4L, 9L))
+        assertEquals(emptyList<Long>(), paths[9L])
+        assertEquals(listOf(1L, 3L), paths[4L])
+        val path = paths.getValue(2L)
+        assertEquals(15, scene.childFrame(path, 1500))
+        assertEquals(90, scene.hostFrame(path, 500))
+    }
+
+    @Test fun mixedRemovalEditsEachOwnerOnceAndKeepsOtherChildren() {
+        val paths = scene.selectionPaths(setOf(4L, 6L, 9L))
+        val changed = scene.deleteAcrossGroups(paths, 1800)
+        assertTrue(changed.selectionPaths(paths.keys).isEmpty())
+        assertEquals("keep", changed.focused(listOf(1L))!!.layer(2)!!.node["custom"])
+        assertEquals(3, scene.selectionPaths(paths.keys).size)
+    }
+
+    @Test fun deletingAParentAndItsChildDoesNotRecreateTheGroup() {
+        val changed = scene.deleteAcrossGroups(scene.selectionPaths(setOf(1L, 4L, 6L)), 1800)
+        assertNull(changed.layer(1))
+        assertTrue(changed.layer(5)!!.nested!!.layers.isEmpty())
     }
 }
