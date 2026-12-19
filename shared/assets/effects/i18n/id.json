@@ -6834,6 +6834,9 @@
    }
   },
   "radialblur": {
+   "aliases": [
+    "Buram radial"
+   ],
    "description": "Memberi blur zoom radial dengan merata-ratakan sampel di sepanjang sinar dari titik pusat, dengan kekuatan yang bisa diatur. Dengan Adaptif, guratan memanjang sesuai jarak dari pusat; jika dimatikan, semua guratan sama panjang.",
    "name": "Blur Zoom",
    "params": {
@@ -9873,6 +9876,10 @@
    }
   },
   "timeslice": {
+   "aliases": [
+    "Pemindaian celah",
+    "Pergeseran waktu"
+   ],
    "description": "Memotong bingkai menjadi strip atau cincin dan menampilkan lapisan pada momen berbeda di tiap bagian, sehingga gerakan bergeser dan memanjang di antara irisan. Berfungsi pada video, gambar, teks, dan bentuk.",
    "name": "Time Slice",
    "params": {

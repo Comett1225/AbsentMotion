@@ -6834,6 +6834,9 @@
    }
   },
   "radialblur": {
+   "aliases": [
+    "Rozmycie promieniste"
+   ],
    "description": "Stosuje promieniste rozmycie zoomem, uśredniając próbki wzdłuż promieni od punktu środkowego, z regulowaną siłą. Przy włączonej opcji Adaptacyjne smugi wydłużają się wraz z odległością od środka; po wyłączeniu wszystkie mają tę samą długość.",
    "name": "Rozmycie zoomem",
    "params": {
@@ -9873,6 +9876,10 @@
    }
   },
   "timeslice": {
+   "aliases": [
+    "Skanowanie szczelinowe",
+    "Przesunięcie w czasie"
+   ],
    "description": "Dzieli kadr na pasy lub pierścienie i pokazuje warstwę w każdym z nich w innym momencie, przez co ruch jest przesunięty i rozmyty między plastrami. Działa z filmami, obrazami, tekstem i kształtami.",
    "name": "Plastry czasu",
    "params": {
