@@ -6834,6 +6834,9 @@
    }
   },
   "radialblur": {
+   "aliases": [
+    "Kabur jejari"
+   ],
    "description": "Mengenakan kabur zum jejarian dengan mengambil purata sampel di sepanjang sinar dari titik pusat, dengan kekuatan yang boleh dilaraskan. Dengan Adaptif, jalur bertambah panjang mengikut jarak dari pusat; jika dimatikan, setiap jalur sama panjang.",
    "name": "Kabur zum",
    "params": {
@@ -9873,6 +9876,10 @@
    }
   },
   "timeslice": {
+   "aliases": [
+    "Imbasan celah",
+    "Anjakan masa"
+   ],
    "description": "Memotong bingkai kepada jalur atau cincin dan memaparkan lapisan pada detik berbeza dalam setiap satu, jadi gerakan terbeza dan meleret merentasi hirisan. Berfungsi pada video, gambar, teks dan bentuk.",
    "name": "Hirisan Masa",
    "params": {

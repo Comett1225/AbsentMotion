@@ -21,7 +21,10 @@ class PreviewQualityTest {
     }
 
     @Test fun eachChoiceDividesThePreviewResolution() {
-        assertEquals(listOf(1, 2, 4), PreviewQuality.entries.map { it.divisor })
+        assertEquals(1, PreviewQuality.Auto.divisor)
+        assertEquals(1, PreviewQuality.Full.divisor)
+        assertEquals(2, PreviewQuality.Half.divisor)
+        assertEquals(4, PreviewQuality.Quarter.divisor)
         for (q in PreviewQuality.entries) assertEquals(q, PreviewQuality.of(q.name, draft = false))
     }
 }

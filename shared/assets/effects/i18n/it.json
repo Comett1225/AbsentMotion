@@ -6834,6 +6834,9 @@
    }
   },
   "radialblur": {
+   "aliases": [
+    "Sfocatura radiale"
+   ],
    "description": "Applica una sfocatura zoom radiale con intensità regolabile, calcolando la media dei campioni lungo i raggi che partono da un punto centrale. Con Adattivo le scie crescono con la distanza dal centro; se disattivato, tutte le scie hanno la stessa lunghezza.",
    "name": "Sfocatura zoom",
    "params": {
@@ -9873,6 +9876,10 @@
    }
   },
   "timeslice": {
+   "aliases": [
+    "Scansione a fessura",
+    "Spostamento temporale"
+   ],
    "description": "Divide il fotogramma in strisce o anelli e mostra il livello in un momento diverso in ciascuno, così il movimento si sfasa e si sfuma tra le sezioni. Funziona con video, immagini, testo e forme.",
    "name": "Time slice",
    "params": {
