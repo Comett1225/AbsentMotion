@@ -6834,6 +6834,9 @@
    }
   },
   "radialblur": {
+   "aliases": [
+    "Desfoque radial"
+   ],
    "description": "Aplica um desfoque radial de zoom pela média de amostras ao longo de raios que partem de um ponto central, com intensidade ajustável. Com Adaptável, os rastros crescem com a distância do centro; desligado, todos os rastros têm o mesmo comprimento.",
    "name": "Desfoque de zoom",
    "params": {
@@ -9873,6 +9876,10 @@
    }
   },
   "timeslice": {
+   "aliases": [
+    "Varredura por fenda",
+    "Deslocamento temporal"
+   ],
    "description": "Divide o quadro em faixas ou anéis e mostra a camada em um momento diferente em cada um, fazendo o movimento ficar defasado e borrado entre as fatias. Funciona com vídeos, imagens, texto e formas.",
    "name": "Fatias de tempo",
    "params": {

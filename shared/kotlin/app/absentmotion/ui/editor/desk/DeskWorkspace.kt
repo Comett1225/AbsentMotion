@@ -195,7 +195,7 @@ private fun DeskWorkspaceBody(state: EditorState, onExit: () -> Unit, library: A
                 }
                 if (inspectorShown) {
                     DeskDivider(true, DividerDrag({ inspectorNow }, { InspectorMin }, { minOf(InspectorMax, room - libraryNow) }, -1, inspectorBounce) { inspectorWidth = it })
-                    DeskInspector(state, library, Modifier.width(inspectorNow.dp).fillMaxHeight().rubber(inspectorBounce, true, 1f), closeInspector)
+                    DeskInspector(state.tools, library, Modifier.width(inspectorNow.dp).fillMaxHeight().rubber(inspectorBounce, true, 1f), closeInspector)
                 } else {
                     DeskDivider(true, null)
                     DeskInspectorRail { if (both) inspectorOpen = true else { soloInspector = true; soloLibrary = false } }

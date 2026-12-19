@@ -6834,6 +6834,9 @@
    }
   },
   "radialblur": {
+   "aliases": [
+    "Radial na blur"
+   ],
    "description": "Naglalapat ng radial zoom blur sa pamamagitan ng pag-average ng mga sample sa mga sinag mula sa gitnang punto, na may naaayos na lakas. Kapag naka-on ang Adaptive, humahaba ang mga guhit ayon sa layo mula sa gitna; kapag naka-off, pare-pareho ang haba ng bawat guhit.",
    "name": "Zoom Blur",
    "params": {
@@ -9873,6 +9876,10 @@
    }
   },
   "timeslice": {
+   "aliases": [
+    "Slit scan",
+    "Paglipat ng oras"
+   ],
    "description": "Hinahati ang frame sa mga strip o ring at ipinapakita ang layer sa magkaibang sandali sa bawat isa, kaya nagkakaantala at kumakalat ang galaw sa mga slice. Gumagana sa video, larawan, text at hugis.",
    "name": "Time Slice",
    "params": {

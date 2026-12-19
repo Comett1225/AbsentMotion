@@ -104,32 +104,33 @@ fun EditorScreen(state: EditorState, onExit: () -> Unit) {
             }
         }) {
             EditorBody(state, onExit)
-            if (!state.lookOnly) ToolTicks(state)
-            state.enhanceCompare?.let { images ->
+            if (!state.tools.lookOnly) ToolTicks(state.tools)
+            state.tools.enhanceCompare?.let { images ->
                 app.absentmotion.ui.editor.panels.NativeOverlayLayer {
-                    app.absentmotion.ui.home.ToolSheet(stringResource(R.string.ai_compare), { state.enhanceCompare = null }, bottom = {
-                        app.absentmotion.ui.home.BigButton(stringResource(R.string.action_close), Modifier.fillMaxWidth().padding(16.dp)) { state.enhanceCompare = null }
+                    app.absentmotion.ui.home.ToolSheet(stringResource(R.string.ai_compare), { state.tools.enhanceCompare = null }, bottom = {
+                        app.absentmotion.ui.home.BigButton(stringResource(R.string.action_close), Modifier.fillMaxWidth().padding(16.dp)) { state.tools.enhanceCompare = null }
                     }) {
                         app.absentmotion.ui.editor.effects.EnhanceCompare(images, Modifier.padding(vertical = 16.dp))
                     }
                 }
             }
-            val color = remember { arrayOfNulls<FullColor>(1) }.also { if (state.fullColor != null) it[0] = state.fullColor }[0]
-            Presence(state.fullColor != null) { color?.let { app.absentmotion.ui.editor.panels.NativeOverlayLayer { PhoneScreen(onDismiss = { state.endGesture(); state.fullColor = null }, title = stringResource(R.string.color), onConfirm = { state.endGesture(); state.fullColor = null }) { Box(Modifier.fillMaxSize().presence(rise = 16.dp)) { FullColorPicker(state, it) } } } } }
-            if (state.cameraOpen) app.absentmotion.ui.editor.panels.NativeOverlayLayer { EditorCamera(state, scope) }
-            if (state.captionsOpen) app.absentmotion.ui.editor.panels.NativeOverlayLayer { CaptionsSheet(state) { state.captionsOpen = false } }
-            if (state.recordOpen) app.absentmotion.ui.editor.panels.NativeOverlayLayer { RecordSheet(state, { state.recordOpen = false }) }
+            val color = remember { arrayOfNulls<FullColor>(1) }.also { if (state.tools.fullColor != null) it[0] = state.tools.fullColor }[0]
+            Presence(state.tools.fullColor != null) { color?.let { app.absentmotion.ui.editor.panels.NativeOverlayLayer { PhoneScreen(onDismiss = { state.tools.endGesture(); state.tools.fullColor = null }, title = stringResource(R.string.color), onConfirm = { state.tools.endGesture(); state.tools.fullColor = null }) { Box(Modifier.fillMaxSize().presence(rise = 16.dp)) { FullColorPicker(state.tools, it) } } } } }
+            if (state.tools.cameraOpen) app.absentmotion.ui.editor.panels.NativeOverlayLayer { EditorCamera(state, scope) }
+            if (state.tools.captionsOpen) app.absentmotion.ui.editor.panels.NativeOverlayLayer { CaptionsSheet(state) { state.tools.captionsOpen = false } }
+            if (state.tools.recordOpen) app.absentmotion.ui.editor.panels.NativeOverlayLayer { RecordSheet(state, { state.tools.recordOpen = false }) }
             if (deskLayout) SourcePickBar(state, Modifier.align(Alignment.BottomCenter).padding(16.dp).widthIn(max = 560.dp).fillMaxWidth().clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp)))
         }
     }
 }
 
 @Composable
-private fun EditorBody(state: EditorState, onExit: () -> Unit) {
+private fun EditorBody(host: EditorState, onExit: () -> Unit) {
+    val state = host.tools
     val wide = LocalWide.current
     BackHandler { if (state.previewPanelOpen) state.previewPanelOpen = false else if (!state.stepBack() && !app.absentmotion.platform.PlatformFeatures.desktop) onExit() }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    DisposableEffect(lifecycle, state) {
+    DisposableEffect(lifecycle, host) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_STOP) {
                 state.playing = false
@@ -140,7 +141,7 @@ private fun EditorBody(state: EditorState, onExit: () -> Unit) {
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer) }
     }
-    LaunchedEffect(state.playing) { state.engine.setPlaying(state.playing) }
+    LaunchedEffect(host.playing) { host.engine.setPlaying(host.playing) }
     if (!deskLayout && !wide && state.panel == EditorPanel.EditText && state.selectedId?.let { state.scene.layer(it) }?.kind == "text") {
         PhoneScreen(plain = true) { TextEditor(state) }
         return
@@ -151,8 +152,8 @@ private fun EditorBody(state: EditorState, onExit: () -> Unit) {
     }
     PointSession(state)
     val addLibrary = rememberAddLibrary(state.settings.demoMode)
-    Playback(state)
-    LaunchedEffect(state) { app.absentmotion.media.ModelDetail.budget.drop(1).collect { state.engine.refreshMedia() } }
+    Playback(host)
+    LaunchedEffect(host) { app.absentmotion.media.ModelDetail.budget.drop(1).collect { state.engine.refreshMedia() } }
     LaunchedEffect(state.selectedId) {
         state.beatMarkersOpen = false
         state.beatLinkOpen = false
@@ -184,18 +185,18 @@ private fun EditorBody(state: EditorState, onExit: () -> Unit) {
             containerColor = Am.Field,
         )
     }
-    MissingMediaCheck(state)
+    MissingMediaCheck(host)
     Box(Modifier.fillMaxSize()) {
         if (deskLayout) {
-            if (app.absentmotion.platform.PlatformFeatures.desktop) DeskWorkspace(state, onExit, addLibrary)
+            if (app.absentmotion.platform.PlatformFeatures.desktop) DeskWorkspace(host, onExit, addLibrary)
             else Column(Modifier.fillMaxSize().background(Am.TopBar).windowInsetsPadding(androidx.compose.foundation.layout.WindowInsets.safeDrawing)) {
                 androidx.compose.foundation.layout.Row(Modifier.fillMaxWidth().height(44.dp).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                    DeskTopBar(state, onExit, app.absentmotion.desk.LocalDeskMenu.current)
+                    DeskTopBar(host, onExit, app.absentmotion.desk.LocalDeskMenu.current)
                 }
-                Box(Modifier.fillMaxWidth().weight(1f)) { DeskWorkspace(state, onExit, addLibrary) }
+                Box(Modifier.fillMaxWidth().weight(1f)) { DeskWorkspace(host, onExit, addLibrary) }
             }
         } else {
-            if (wide) WideEditorBody(state, onExit, addLibrary) else PhoneEditorBody(state, onExit, addLibrary)
+            if (wide) WideEditorBody(host, onExit, addLibrary) else PhoneEditorBody(host, onExit, addLibrary)
             SlideOver(state.effectBrowserOpen) { PhoneScreen(onDismiss = { state.effectBrowserOpen = false }, fillWidth = if (!deskLayout && app.absentmotion.ui.adaptive.adaptiveWindowIsWide()) 0.dp else if (wide && LocalConfiguration.current.screenWidthDp >= 900) Dp.Infinity else 720.dp) { app.absentmotion.ui.editor.effects.EffectBrowser(state) } }
             SlideOver(state.presetsOpen) { PhoneScreen { PresetScreen(state) } }
             SlideOver(state.toolOpen != 0 || state.userTool != null) { PhoneScreen(fillWidth = 720.dp) { EditorTools(state, LocalEditorScope.current) } }
@@ -374,6 +375,10 @@ private val MinLower = 140.dp
 
 @Composable
 internal fun LowerPanels(state: EditorState, addLibrary: AddLibrary, top: Boolean = false, transitionHere: Boolean = true) {
+    if (state.owner == null && state.tools !== state) {
+        LowerPanels(state.tools, addLibrary, top, transitionHere)
+        return
+    }
     Swap(
         when {
             state.sourcePick != null -> "pick"

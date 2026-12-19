@@ -6834,6 +6834,9 @@
    }
   },
   "radialblur": {
+   "aliases": [
+    "Làm mờ xuyên tâm"
+   ],
    "description": "Làm nhòe thu phóng tỏa tròn bằng cách lấy trung bình các mẫu dọc theo những tia từ một điểm tâm, với cường độ điều chỉnh được. Khi bật Thích ứng, các vệt dài ra theo khoảng cách tới tâm; khi tắt, mọi vệt dài bằng nhau.",
    "name": "Nhòe thu phóng",
    "params": {
@@ -9873,6 +9876,10 @@
    }
   },
   "timeslice": {
+   "aliases": [
+    "Quét khe",
+    "Dịch chuyển thời gian"
+   ],
    "description": "Cắt khung hình thành các dải hoặc vòng và hiển thị lớp ở một thời điểm khác nhau trong từng phần, nên chuyển động bị lệch và nhòe qua các lát. Dùng được cho video, ảnh, văn bản và hình khối.",
    "name": "Cắt lát thời gian",
    "params": {

@@ -6834,6 +6834,9 @@
    }
   },
   "radialblur": {
+   "aliases": [
+    "Desenfoque radial"
+   ],
    "description": "Aplica un desenfoque de zoom radial promediando muestras a lo largo de rayos desde un punto central, con intensidad ajustable. Con Adaptable, las estelas crecen con la distancia al centro; si se desactiva, todas miden lo mismo.",
    "name": "Desenfoque de zoom",
    "params": {
@@ -9873,6 +9876,10 @@
    }
   },
   "timeslice": {
+   "aliases": [
+    "Barrido de rendija",
+    "Desplazamiento temporal"
+   ],
    "description": "Divide el fotograma en tiras o anillos y muestra la capa en un momento distinto en cada una, de modo que el movimiento se desfasa y se difumina entre los cortes. Funciona con vídeos, imágenes, texto y formas.",
    "name": "Corte temporal",
    "params": {

@@ -422,6 +422,7 @@ internal val PasteLabels = mapOf(
 
 @Composable
 internal fun MultiTopBar(state: EditorState, modifier: Modifier) {
+    val compatible = !state.mixedSelection
     val ids = MultiSelect.ids
     val scope = rememberCoroutineScope()
     var alignment by remember { mutableStateOf(false) }
@@ -433,8 +434,8 @@ internal fun MultiTopBar(state: EditorState, modifier: Modifier) {
             Text(text, Modifier.weight(1f), color = tint, maxLines = 1, autoSize = TextAutoSize.StepBased(10.sp, 14.sp))
             val cell = Modifier.width(40.dp).fillMaxHeight()
             Box(
-                Modifier.width(80.dp).fillMaxHeight().alpha(if (ids.isNotEmpty()) 1f else DimAlpha)
-                    .clickable(enabled = ids.isNotEmpty(), role = Role.Button) { scope.launch { state.groupLayersCentred(ids) } }
+                Modifier.width(80.dp).fillMaxHeight().alpha(if (compatible && ids.isNotEmpty()) 1f else DimAlpha)
+                    .clickable(enabled = compatible && ids.isNotEmpty(), role = Role.Button) { scope.launch { state.groupLayersCentred(ids) } }
                     .padding(horizontal = 4.dp),
                 Alignment.Center,
             ) {
@@ -443,7 +444,7 @@ internal fun MultiTopBar(state: EditorState, modifier: Modifier) {
             }
             var groupMenu by remember(ids) { mutableStateOf(false) }
             Box(cell) {
-                SelectionButton(PanelIcons.More, stringResource(R.string.structure_group_options), Modifier.fillMaxSize(), tint, ids.size > 1) { groupMenu = true }
+                SelectionButton(PanelIcons.More, stringResource(R.string.structure_group_options), Modifier.fillMaxSize(), tint, compatible && ids.size > 1) { groupMenu = true }
                 Presence(groupMenu) {
                     MenuPopup(DropOrRise, { groupMenu = false }) {
                         MenuRow(stringResource(R.string.structure_group_mask), icon = SelectionIcons.Mask) {
@@ -460,8 +461,8 @@ internal fun MultiTopBar(state: EditorState, modifier: Modifier) {
             var parentMenu by remember { mutableStateOf(false) }
             val linkLabel = stringResource(R.string.structure_link_parent)
             Box(
-                cell.alpha(if (ids.isNotEmpty()) 1f else DimAlpha).semantics { contentDescription = linkLabel }
-                    .clickable(enabled = ids.isNotEmpty()) { parentMenu = true },
+                cell.alpha(if (compatible && ids.isNotEmpty()) 1f else DimAlpha).semantics { contentDescription = linkLabel }
+                    .clickable(enabled = compatible && ids.isNotEmpty()) { parentMenu = true },
                 Alignment.Center,
             ) {
                 LayerParentIcon(back = Am.Accent, ink = tint, dot = tint)
@@ -469,15 +470,15 @@ internal fun MultiTopBar(state: EditorState, modifier: Modifier) {
                 Presence(parentMenu) { MultiParentMenu(state) { parentMenu = false } }
             }
             SelectionButton(ChromeIcons.Trash, stringResource(R.string.structure_delete_selected), cell, tint, ids.isNotEmpty()) { state.deleteChosen() }
-            SelectionButton(SelectionIcons.Next, stringResource(R.string.structure_alignment_options), cell, tint) { alignment = true }
+            SelectionButton(SelectionIcons.Next, stringResource(R.string.structure_alignment_options), cell, tint, compatible) { alignment = true }
         } else {
             val cell = Modifier.weight(1f).fillMaxHeight()
             SelectionButton(SelectionIcons.Previous, stringResource(R.string.structure_group_options), cell, tint) { alignment = false }
             SelectionIcons.Align.forEachIndexed { edge, icon ->
-                SelectionButton(icon, stringResource(AlignNames[edge]), cell, tint, ids.isNotEmpty()) { scope.launch { state.alignSelection(edge) } }
+                SelectionButton(icon, stringResource(AlignNames[edge]), cell, tint, compatible && ids.isNotEmpty()) { scope.launch { state.alignSelection(edge) } }
             }
-            SelectionButton(SelectionIcons.DistributeVertical, stringResource(R.string.structure_distribute_vertical), cell, tint, ids.size > 2) { scope.launch { state.distributeSelection(false) } }
-            SelectionButton(SelectionIcons.DistributeHorizontal, stringResource(R.string.structure_distribute_horizontal), cell, tint, ids.size > 2) { scope.launch { state.distributeSelection(true) } }
+            SelectionButton(SelectionIcons.DistributeVertical, stringResource(R.string.structure_distribute_vertical), cell, tint, compatible && ids.size > 2) { scope.launch { state.distributeSelection(false) } }
+            SelectionButton(SelectionIcons.DistributeHorizontal, stringResource(R.string.structure_distribute_horizontal), cell, tint, compatible && ids.size > 2) { scope.launch { state.distributeSelection(true) } }
         }
     }
 }
