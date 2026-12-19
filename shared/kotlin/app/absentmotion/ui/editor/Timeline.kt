@@ -1432,7 +1432,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
     val scroll: Float
         get() = scrollPx.coerceIn(0f, maxScroll)
 
-    fun layerAt(row: Int): Layer? = tree.items.getOrNull(row)?.layer
+    fun layerAt(row: Int): Layer? = layers.getOrNull(layers.lastIndex - row)
 
     fun rowTop(row: Int): Float = rulerH + row * rowH - scroll - (foldRows?.offset(row, reveal) ?: 0f)
 
@@ -2559,6 +2559,7 @@ private fun DrawScope.drawTimeline(view: TimelineView, measurer: TextMeasurer, s
             } } }
         }
     }
+    if (desktop) drawDeskFrame(view, time)
     view.dropTarget?.let { id ->
         val row = view.rowOf(id) ?: return@let
         val y = view.rowTop(row)
@@ -2570,7 +2571,6 @@ private fun DrawScope.drawTimeline(view: TimelineView, measurer: TextMeasurer, s
             }
         }
     }
-    if (desktop) drawDeskFrame(view, time)
     view.snapAt?.let { frame ->
         val half = SnapLine.toPx() / 2
         drawRect(SnapColor, Offset(time.x(state.scene.frameStart(frame).toFloat()) - half, view.rulerH), Size(2 * half, size.height - view.rulerH))
