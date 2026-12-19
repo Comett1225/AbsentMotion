@@ -150,7 +150,8 @@ private val SameFloats = object : androidx.compose.runtime.SnapshotMutationPolic
 @Composable
 fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 0.dp) {
     var size by remember { mutableStateOf(IntSize.Zero) }
-    val scene = state.scene
+    val context = state.inContext
+    val scene = if (context) state.project else state.scene
     val editingText = state.livePanel == EditorPanel.EditText
     val mediaRevision by state.engine.mediaRevision.collectAsState()
     val fixedView = state.drawing is app.absentmotion.editor.TrackMode || state.drawing is app.absentmotion.editor.FaceMode
@@ -221,7 +222,7 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
         state.livePanel != EditorPanel.Tools -> -1
         else -> 8
     }
-    val shownId = state.selectedId?.takeIf { handles != HIDDEN && !editingText } ?: 0
+    val shownId = state.selectedId?.takeIf { !context && handles != HIDDEN && !editingText } ?: 0
     var blurSettled by remember { mutableStateOf(false) }
     val blurred = remember(state.scene) { state.scene.node.hasEffect(setOf("absent.motionblur", "absent.shutterblur")) }
     LaunchedEffect(state.scene, blurred) {
@@ -233,7 +234,7 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
     val baseView = if (size.width > 0) PreviewView(
         0, scale * quality, dx * quality, dy * quality, shownId, handles,
         pixels = state.pixelMode, divisor = divisor, gridSpacing = if (state.gridMode) state.gridSpacing.toFloat() else 0f,
-        solo = state.soloMode, soloIds = selection, camera = state.cameraMode, guides = state.snapGuides, refPx = refPx * quality,
+        solo = if (context) 0 else state.soloMode, soloIds = selection, camera = state.cameraMode, guides = state.snapGuides, refPx = refPx * quality,
         accurateBlur = state.settings.fullMotionBlur || blurSettled, surfaceWidth = size.width,
     ) else null
     val cacheMatch by remember(state, mediaRevision) { derivedStateOf { cacheMatches(state, mediaRevision) } }
@@ -245,9 +246,9 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
         PreviewCache.fit = scale / viewZoom
         PreviewCache.checkerCell = 25f * (if (refPx > 0f) refPx * quality else size.width * quality / 1080f)
     }
-    LaunchedEffect(baseView) {
+    LaunchedEffect(baseView, context, state.groupPath) {
         if (baseView != null) {
-            snapshotFlow { Triple(state.timeMs, state.frame, cachedPlaying.value) }.collect { (timeMs, frame, cached) ->
+            snapshotFlow { Triple(state.previewTime, state.frame, cachedPlaying.value) }.collect { (timeMs, frame, cached) ->
                 if (cached) live.onCached(frame) else live.onLive(state.engine.setView(baseView.copy(timeMs = timeMs).also { state.previewView = it }))
             }
         }
@@ -257,7 +258,7 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
     var plane by remember { mutableStateOf<FloatArray?>(null, SameFloats) }
     var world by remember { mutableStateOf<FloatArray?>(null, SameFloats) }
     var quadFor by remember { mutableStateOf<Any?>(null) }
-    val hasCamera = remember(state.scene) { state.scene.layers.any { it.kind == "camera" } }
+    val hasCamera = remember(scene) { scene.layers.any { it.kind == "camera" } }
     LaunchedEffect(hasCamera) { state.cameraMode = hasCamera }
     val cropping = state.livePanel == EditorPanel.Crop
     val shownChange = state.previewChange
@@ -272,10 +273,16 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
         if (cropping && shownChange == null && !realCropping) return@LaunchedEffect
         snapshotFlow { state.timeMs.takeUnless { state.playing } }.collectLatest { timeMs ->
             if (timeMs == null) return@collectLatest
-            quad = state.selectedId?.let { state.engine.layerQuad(it, timeMs) }
+            val placement = state.groupPlacement()
+            quad = state.selectedId?.let { state.engine.layerQuad(it, timeMs) }?.also { placement?.mapPoints(it) }
             val matrices = state.selectedId?.let { state.engine.layerMatrix(it, timeMs) }
-            plane = matrices?.copyOfRange(9, 18)
-            world = matrices?.copyOfRange(0, 9)
+            fun placed(offset: Int): FloatArray? {
+                val values = matrices?.copyOfRange(offset, offset + 9) ?: return null
+                if (placement != null) Matrix().apply { setValues(values); postConcat(placement); getValues(values) }
+                return values
+            }
+            plane = placed(9)
+            world = placed(0)
         }
     }
 
@@ -286,7 +293,15 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
         if (multiIds.isEmpty()) { multiBox = null; return@LaunchedEffect }
         snapshotFlow { state.timeMs.takeUnless { state.playing } }.collectLatest { timeMs ->
             if (timeMs == null) return@collectLatest
-            val boxes = multiIds.mapNotNull { state.engine.layerBounds(it, timeMs) }
+            val placement = state.groupPlacement()
+            val boxes = multiIds.mapNotNull { state.engine.layerBounds(it, timeMs) }.map { box ->
+                if (placement == null) box else {
+                    val q = floatArrayOf(box[0], box[1], box[2], box[1], box[2], box[3], box[0], box[3])
+                    placement.mapPoints(q)
+                    floatArrayOf(minOf(q[0], q[2], q[4], q[6]), minOf(q[1], q[3], q[5], q[7]),
+                        maxOf(q[0], q[2], q[4], q[6]), maxOf(q[1], q[3], q[5], q[7]))
+                }
+            }
             multiBox = if (boxes.isEmpty()) null else floatArrayOf(boxes.minOf { it[0] }, boxes.minOf { it[1] }, boxes.maxOf { it[2] }, boxes.maxOf { it[3] })
         }
     }
@@ -388,6 +403,11 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
                     val canvasGesture = (state.selectedId == null && MultiSelect.ids.isEmpty()) || state.panZoomMode || state.livePanel == EditorPanel.Crop
                     val multi = MultiSelect.ids.takeIf { it.isNotEmpty() && state.selectedId == null && !canvasGesture && !state.playing && state.drawing == null }
                     val multiFrom = multi?.let { state.scene }
+                    val groupMatrix = multi?.let { state.groupPlacement() }
+                    fun groupPoint(point: Offset): Offset {
+                        val p = groupMatrix?.inverseMap(Pt(point.x, point.y)) ?: return point
+                        return Offset(p.x, p.y)
+                    }
                     val multiQuad = multi?.let { multiBox }?.let { b -> listOf(Offset(b[0], b[1]), Offset(b[2], b[1]), Offset(b[2], b[3]), Offset(b[0], b[3])).map { it * currentScale + currentOffset } }
                     val multiCorner = multiQuad?.let { HandleHit.at(it, down.position, HandleHit.reach(it, density)) } ?: -1
                     val multiGrab = if (multiCorner >= 0 && multiQuad != null) multiQuad[multiCorner] - down.position else Offset.Zero
@@ -468,14 +488,16 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
                                     val centre = (multiQuad[0] + multiQuad[2]) / 2f
                                     val factor = if (fingers == 1) handleScale(multiCorner, multiQuad, centre, position + multiGrab, floatArrayOf(1f, 1f), 8.dp.toPx())?.get(0) else null
                                     if (factor != null) {
-                                        val about = (centre - currentOffset) / currentScale
+                                        val about = groupPoint((centre - currentOffset) / currentScale)
                                         state.edit(MULTI_KEY) { multiFrom.movedTogether(multi, ms, about.x, about.y, factor, 0f, 0f) }
                                     }
                                 } else {
                                     val centroid = event.calculateCentroid(useCurrent = false)
                                     if (centroid.isSpecified && (zoom != 1f || pan + held != Offset.Zero)) {
-                                        val about = (centroid - currentOffset) / currentScale
-                                        multiShift = about + (multiShift - about) * zoom + (pan + held) / currentScale
+                                        val about = groupPoint((centroid - currentOffset) / currentScale)
+                                        val shift = (pan + held) / currentScale
+                                        val step = groupMatrix?.unmapVector(Pt(shift.x, shift.y))?.let { Offset(it.x, it.y) } ?: shift
+                                        multiShift = about + (multiShift - about) * zoom + step
                                         held = Offset.Zero
                                         multiZoom *= zoom
                                         state.edit(MULTI_KEY) { multiFrom.movedTogether(multi, ms, 0f, 0f, multiZoom, multiShift.x, multiShift.y) }
@@ -651,6 +673,9 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
         if (multiIds.isNotEmpty() && state.selectedId == null && !multiMoving && !state.playing && state.drawing == null) multiBox?.let { b ->
             MultiSelectionBox(b, scale, Offset(dx, dy), if (refPx > 0f) refPx else size.width / 1080f)
         }
+        if (context && state.selectedId != null && !state.playing && !editingText && !cropping) quad?.let { q ->
+            SelectionBox(List(4) { Offset(q[2 * it] * scale + dx, q[2 * it + 1] * scale + dy) }, if (refPx > 0f) refPx else size.width / 1080f)
+        }
         Presence(hint) { SwipeHint(hintLabel, Modifier.align(Alignment.Center).presence()) }
         if (state.drawing == null) CanvasZoomHud(state, Modifier.align(Alignment.TopStart))
         if (state.drawing == null && !editingText) {
@@ -793,8 +818,13 @@ internal fun roundRectResized(layer: Layer, scaled: FloatArray, startScale: Floa
 
 @Composable
 private fun MultiSelectionBox(box: FloatArray, scale: Float, offset: Offset, px: Float) {
+    val corners = listOf(Offset(box[0], box[1]), Offset(box[2], box[1]), Offset(box[2], box[3]), Offset(box[0], box[3])).map { it * scale + offset }
+    SelectionBox(corners, px)
+}
+
+@Composable
+private fun SelectionBox(corners: List<Offset>, px: Float) {
     Canvas(Modifier.fillMaxSize().clipToBounds()) {
-        val corners = listOf(Offset(box[0], box[1]), Offset(box[2], box[1]), Offset(box[2], box[3]), Offset(box[0], box[3])).map { it * scale + offset }
         val shortSide = minOf((corners[1] - corners[0]).getDistance(), (corners[2] - corners[1]).getDistance())
         val hScale = if (px > 0f) (shortSide / (120f * px)).coerceIn(0.45f, 1f) else 1f
         val outline = Path().apply { moveTo(corners[0].x, corners[0].y); corners.drop(1).forEach { lineTo(it.x, it.y) }; close() }
@@ -886,7 +916,15 @@ internal fun Modifier.canvasNavigation(state: EditorState, frame: () -> Triple<F
     }
 }
 
+private fun EditorState.groupPlacement(): Matrix? =
+    if (inContext) groupPreview?.placement(projectTime) else null
+
 internal suspend fun EditorState.tapTarget(x: Float, y: Float): Long {
+    val local = groupPlacement()?.inverseMap(Pt(x, y)) ?: Pt(x, y)
+    return localTapTarget(local.x, local.y)
+}
+
+private suspend fun EditorState.localTapTarget(x: Float, y: Float): Long {
     val time = timeMs
     val hit = engine.hitTest(x, y, time)
     val list = scene.layers

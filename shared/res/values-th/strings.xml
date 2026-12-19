@@ -1406,6 +1406,13 @@
     <string name="layer_tool_edit_group">แก้ไขกลุ่ม</string>
     <string name="layer_tool_frame">เฟรม</string>
     <string name="layer_tool_ungroup">ยกเลิกการจัดกลุ่ม</string>
+    <string name="group_isolate">แสดงเฉพาะกลุ่มนี้</string>
+    <string name="group_show_project">แสดงเลเยอร์รอบข้าง</string>
+    <string name="group_only_mix">ฟังเฉพาะเสียงของกลุ่มนี้</string>
+    <string name="group_project_mix">ฟังเสียงทั้งโปรเจกต์</string>
+    <string name="group_audio_solo">เฉพาะเสียงของกลุ่ม</string>
+    <string name="group_audio_full">เสียงทั้งโปรเจกต์</string>
+    <string name="group_context_opacity">ความทึบของเลเยอร์รอบข้าง</string>
     <string name="group_leave">ออกจากกลุ่ม</string>
     <string name="ungroup_loses_style">การยกเลิกการจัดกลุ่มจะลบเอฟเฟกต์ ความเร็ว ความทึบ และการผสมของตัวกลุ่มเอง ส่วนเลเยอร์ข้างในยังอยู่ที่เดิมและหน้าตาเหมือนเดิม</string>
     <string name="ungroup_mask_above">หลังจากยกเลิกการจัดกลุ่ม มาสก์ตัดที่อยู่เหนือกลุ่มจะตัดเฉพาะเลเยอร์บนสุดของกลุ่มเท่านั้น</string>

@@ -136,8 +136,8 @@ fun PresetScreen(state: EditorState) {
     LaunchedEffect(scene) { state.engine.setScene(scene) }
     DisposableEffect(Unit) {
         onDispose {
-            state.engine.setScene(state.scene)
-            state.previewView?.let { state.engine.setView(it.copy(timeMs = state.timeMs)) }
+            state.refreshPreview()
+            state.previewView?.let { state.engine.setView(it.copy(timeMs = state.previewTime)) }
         }
     }
     val fit = if (box.width == 0) 1f else min(box.width.toFloat() / scene.width, box.height.toFloat() / scene.height)

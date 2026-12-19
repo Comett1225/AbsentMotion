@@ -1425,6 +1425,13 @@
     <string name="layer_tool_edit_group">I-edit ang grupo</string>
     <string name="layer_tool_frame">Frame</string>
     <string name="layer_tool_ungroup">I-ungroup</string>
+    <string name="group_isolate">Ipakita lang ang grupong ito</string>
+    <string name="group_show_project">Ipakita ang mga layer sa paligid</string>
+    <string name="group_only_mix">Pakinggan lang ang grupong ito</string>
+    <string name="group_project_mix">Pakinggan ang buong proyekto</string>
+    <string name="group_audio_solo">Audio ng grupo lang</string>
+    <string name="group_audio_full">Audio ng buong proyekto</string>
+    <string name="group_context_opacity">Opacity ng mga layer sa paligid</string>
     <string name="group_leave">Lumabas sa grupo</string>
     <string name="ungroup_loses_style">Tinatanggal ng pag-ungroup ang sariling mga epekto, bilis, opacity at blending ng grupo. Nananatili ang puwesto at hitsura ng mga layer nito.</string>
     <string name="ungroup_mask_above">Pagkatapos i-ungroup, ang clipping mask sa itaas ng group ay nagki-clip lang sa pinakataas nitong layer.</string>

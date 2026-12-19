@@ -1425,6 +1425,13 @@
     <string name="layer_tool_edit_group">ग्रुप एडिट करें</string>
     <string name="layer_tool_frame">फ़्रेम</string>
     <string name="layer_tool_ungroup">अनग्रुप करें</string>
+    <string name="group_isolate">सिर्फ़ यह ग्रुप दिखाएँ</string>
+    <string name="group_show_project">आसपास की लेयर दिखाएँ</string>
+    <string name="group_only_mix">सिर्फ़ इस ग्रुप का ऑडियो सुनें</string>
+    <string name="group_project_mix">पूरे प्रोजेक्ट का ऑडियो सुनें</string>
+    <string name="group_audio_solo">सिर्फ़ ग्रुप का ऑडियो</string>
+    <string name="group_audio_full">पूरे प्रोजेक्ट का ऑडियो</string>
+    <string name="group_context_opacity">आसपास की लेयर की अपारदर्शिता</string>
     <string name="group_leave">ग्रुप से बाहर निकलें</string>
     <string name="ungroup_loses_style">अनग्रुप करने पर ग्रुप के अपने इफ़ेक्ट, स्पीड, ओपेसिटी और ब्लेंडिंग हट जाते हैं। उसकी लेयर्स अपनी जगह और लुक बनाए रखती हैं।</string>
     <string name="ungroup_mask_above">अनग्रुप करने के बाद, ग्रुप के ऊपर की क्लिपिंग मास्क सिर्फ़ उसकी सबसे ऊपरी लेयर को क्लिप करती है।</string>

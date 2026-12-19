@@ -1444,6 +1444,13 @@
     <string name="layer_tool_edit_group">Modifica gruppo</string>
     <string name="layer_tool_frame">Fotogramma</string>
     <string name="layer_tool_ungroup">Separa gruppo</string>
+    <string name="group_isolate">Mostra solo questo gruppo</string>
+    <string name="group_show_project">Mostra i livelli circostanti</string>
+    <string name="group_only_mix">Ascolta solo questo gruppo</string>
+    <string name="group_project_mix">Ascolta tutto il progetto</string>
+    <string name="group_audio_solo">Solo audio del gruppo</string>
+    <string name="group_audio_full">Audio del progetto completo</string>
+    <string name="group_context_opacity">Opacità dei livelli circostanti</string>
     <string name="group_leave">Esci dal gruppo</string>
     <string name="ungroup_loses_style">Separando il gruppo si rimuovono i suoi effetti, velocità, opacità e metodo di fusione. I livelli mantengono posizione e aspetto.</string>
     <string name="ungroup_mask_above">Dopo aver separato il gruppo, la maschera di ritaglio sopra il gruppo ritaglia solo il suo livello superiore.</string>

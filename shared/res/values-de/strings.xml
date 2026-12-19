@@ -1425,6 +1425,13 @@
     <string name="layer_tool_edit_group">Gruppe bearbeiten</string>
     <string name="layer_tool_frame">Bild</string>
     <string name="layer_tool_ungroup">Gruppierung aufheben</string>
+    <string name="group_isolate">Nur diese Gruppe anzeigen</string>
+    <string name="group_show_project">Umliegende Ebenen anzeigen</string>
+    <string name="group_only_mix">Nur diese Gruppe hören</string>
+    <string name="group_project_mix">Gesamten Projektton hören</string>
+    <string name="group_audio_solo">Nur Gruppenton</string>
+    <string name="group_audio_full">Gesamter Projektton</string>
+    <string name="group_context_opacity">Deckkraft der Umgebung</string>
     <string name="group_leave">Gruppe verlassen</string>
     <string name="ungroup_loses_style">Beim Aufheben der Gruppierung werden die eigenen Effekte, Geschwindigkeit, Deckkraft und der Mischmodus der Gruppe entfernt. Ihre Ebenen behalten ihre Position und ihr Aussehen.</string>
     <string name="ungroup_mask_above">Nach dem Auflösen der Gruppe beschneidet die Schnittmaske über der Gruppe nur noch deren oberste Ebene.</string>

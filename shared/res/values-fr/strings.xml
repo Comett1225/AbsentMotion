@@ -1444,6 +1444,13 @@
     <string name="layer_tool_edit_group">Modifier le groupe</string>
     <string name="layer_tool_frame">Image</string>
     <string name="layer_tool_ungroup">Dissocier</string>
+    <string name="group_isolate">Afficher uniquement ce groupe</string>
+    <string name="group_show_project">Afficher les calques environnants</string>
+    <string name="group_only_mix">Écouter uniquement ce groupe</string>
+    <string name="group_project_mix">Écouter tout le projet</string>
+    <string name="group_audio_solo">Audio du groupe uniquement</string>
+    <string name="group_audio_full">Audio du projet entier</string>
+    <string name="group_context_opacity">Opacité des autres calques</string>
     <string name="group_leave">Quitter le groupe</string>
     <string name="ungroup_loses_style">La dissociation supprime les effets, la vitesse, l’opacité et le mode de fusion du groupe. Ses calques conservent leur position et leur apparence.</string>
     <string name="ungroup_mask_above">Après le dégroupage, le masque d’écrêtage au-dessus du groupe n’écrête que son calque du haut.</string>

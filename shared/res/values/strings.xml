@@ -1447,6 +1447,13 @@
     <string name="layer_tool_edit_group">Edit Group</string>
     <string name="layer_tool_frame">Frame</string>
     <string name="layer_tool_ungroup">Ungroup</string>
+    <string name="group_isolate">Show only this group</string>
+    <string name="group_show_project">Show surrounding layers</string>
+    <string name="group_only_mix">Hear only this group</string>
+    <string name="group_project_mix">Hear full project audio</string>
+    <string name="group_audio_solo">Group audio only</string>
+    <string name="group_audio_full">Full project audio</string>
+    <string name="group_context_opacity">Surrounding opacity</string>
     <string name="group_leave">Leave group</string>
     <string name="ungroup_loses_style">Ungrouping removes the group\'s own effects, speed, opacity and blending. Its layers keep their place and look.</string>
     <string name="ungroup_mask_above">After ungrouping, the clipping mask above the group clips only its top layer.</string>

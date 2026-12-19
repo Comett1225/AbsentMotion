@@ -484,7 +484,12 @@ class EngineThread(private val background: Int, context: Context? = null, privat
 
     fun setScene(next: Scene, timeMs: Int) = setSceneAt(next, timeMs)
 
-    private fun setSceneAt(next: Scene, timeMs: Int?) {
+    @Volatile private var editScene: Scene? = null
+
+    fun setGroupScene(next: Scene, timeMs: Int, local: Scene?, mix: Scene) = setSceneAt(next, timeMs, local, mix)
+
+    private fun setSceneAt(next: Scene, timeMs: Int?, local: Scene? = null, mix: Scene = next) {
+        editScene = local
         ensureEffects()
         if (drawing != null && next.node !== mediaScene?.node) NativeEngine.nativeStopPreview()
         if (next.node !== mediaScene?.node) still = null
@@ -508,7 +513,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
         if (media != null) {
             val previous = mediaScene
             mediaScene = next
-            audio?.setScene(next)
+            audio?.setScene(mix)
             videos?.update(next, timeMs ?: requestedView?.timeMs ?: 0, playing)
             val key = walkKey
             if (previous == null || key != mediaKey) {
@@ -793,68 +798,32 @@ class EngineThread(private val background: Int, context: Context? = null, privat
         }
     }
 
-    suspend fun layerQuad(layerId: Long, timeMs: Int): FloatArray? = captureLock.withLock {
+    private suspend fun <T> query(timeMs: Int, block: (NativeEngine) -> T): T = captureLock.withLock {
         withContext(dispatcher) {
             applyPending()
-            prepareTextTime(timeMs)
-            engine().layerQuad(layerId, timeMs.toDouble())
+            val local = editScene
+            val previous = scene
+            if (local == null || previous == null) {
+                prepareTextTime(timeMs)
+                block(engine())
+            } else try {
+                setEngineScene(local, timeMs, keepHeld = true)
+                block(engine())
+            } finally {
+                setEngineScene(previous, keepHeld = true)
+            }
         }
     }
 
-    suspend fun propertyNumbers(layerId: Long, effect: Int, name: String, timeMs: Int): FloatArray? = captureLock.withLock {
-        withContext(dispatcher) {
-            applyPending()
-            engine().propertyNumbers(layerId, effect, name, timeMs.toDouble())
-        }
-    }
+    suspend fun layerQuad(layerId: Long, timeMs: Int): FloatArray? = query(timeMs) { it.layerQuad(layerId, timeMs.toDouble()) }
+    suspend fun propertyNumbers(layerId: Long, effect: Int, name: String, timeMs: Int): FloatArray? = query(timeMs) { it.propertyNumbers(layerId, effect, name, timeMs.toDouble()) }
+    suspend fun layerMatrix(layerId: Long, timeMs: Int): FloatArray? = query(timeMs) { it.layerMatrix(layerId, timeMs.toDouble()) }
+    suspend fun layerBounds(layerId: Long, timeMs: Int): FloatArray? = query(timeMs) { it.layerBounds(layerId, timeMs.toDouble()) }
 
-    suspend fun layerMatrix(layerId: Long, timeMs: Int): FloatArray? = captureLock.withLock {
-        withContext(dispatcher) {
-            applyPending()
-            prepareTextTime(timeMs)
-            engine().layerMatrix(layerId, timeMs.toDouble())
-        }
-    }
-
-    suspend fun layerBounds(layerId: Long, timeMs: Int): FloatArray? = captureLock.withLock {
-        withContext(dispatcher) {
-            applyPending()
-            prepareTextTime(timeMs)
-            engine().layerBounds(layerId, timeMs.toDouble())
-        }
-    }
-
-    suspend fun layerBounds(ids: LongArray, timeMs: Int): List<FloatArray?> = captureLock.withLock {
-        withContext(dispatcher) {
-            applyPending()
-            prepareTextTime(timeMs)
-            ids.map { engine().layerBounds(it, timeMs.toDouble()) }
-        }
-    }
-
-    suspend fun modelJoints(layerId: Long, timeMs: Int): FloatArray? = captureLock.withLock {
-        withContext(dispatcher) {
-            applyPending()
-            prepareTextTime(timeMs)
-            engine().modelJoints(layerId, timeMs.toDouble())
-        }
-    }
-
-    suspend fun layerOutline(layerId: Long, timeMs: Int): String? = captureLock.withLock {
-        withContext(dispatcher) {
-            applyPending()
-            prepareTextTime(timeMs)
-            engine().layerOutline(layerId, timeMs.toDouble())
-        }
-    }
-
-    suspend fun hitTest(x: Float, y: Float, timeMs: Int): Long = captureLock.withLock {
-        withContext(dispatcher) {
-            applyPending()
-            prepareTextTime(timeMs)
-            engine().hitTest(x, y, timeMs.toDouble())
-        }
-    }
+    suspend fun layerBounds(ids: LongArray, timeMs: Int): List<FloatArray?> = query(timeMs) { engine -> ids.map { engine.layerBounds(it, timeMs.toDouble()) } }
+    suspend fun modelJoints(layerId: Long, timeMs: Int): FloatArray? = query(timeMs) { it.modelJoints(layerId, timeMs.toDouble()) }
+    suspend fun layerOutline(layerId: Long, timeMs: Int): String? = query(timeMs) { it.layerOutline(layerId, timeMs.toDouble()) }
+    suspend fun hitTest(x: Float, y: Float, timeMs: Int): Long = query(timeMs) { it.hitTest(x, y, timeMs.toDouble()) }
 
     internal suspend fun previewForTest(width: Int, height: Int): ByteArray? = withContext(dispatcher) {
         applyPending()
