@@ -390,7 +390,7 @@ internal val copiedLayerForStyle: Layer? get() = copiedLayers.lastOrNull()
 internal val copiedMediaForStyle: List<MediaDeclaration> get() = copiedMedia
 
 val EditorState.chosenLayers: List<Layer>
-    get() = if (MultiSelect.active) scene.layers.filter { it.id in MultiSelect.ids }
+    get() = if (mixedSelection) emptyList() else if (MultiSelect.active) scene.layers.filter { it.id in MultiSelect.ids }
     else listOfNotNull(selectedId?.let { scene.layer(it) })
 
 fun EditorState.copySelected() {
@@ -421,6 +421,13 @@ fun EditorState.duplicateChosen() {
 }
 
 fun EditorState.deleteChosen() {
+    if (mixedSelection) {
+        val paths = scene.selectionPaths(MultiSelect.ids)
+        edit { it.deleteAcrossGroups(paths, sampleMs) }
+        MultiSelect.clear()
+        deselectLayer()
+        return
+    }
     val ids = chosenLayers.map { it.id }.toSet()
     if (ids.isEmpty()) return
     edit { s -> ids.fold(s.unparentChildrenOf(ids, sampleMs)) { acc, id -> acc.remove(id) } }

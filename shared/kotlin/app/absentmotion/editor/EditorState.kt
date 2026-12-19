@@ -95,10 +95,30 @@ class EditorState(
     val settings: AppSettings,
     val saver: ProjectSaver,
     val lookOnly: Boolean = false,
+    internal val owner: EditorState? = null,
+    private val inlinePath: List<Long> = emptyList(),
 ) {
-    private var root by mutableStateOf(initial.withMattesFollowing())
+    private var localRoot by mutableStateOf(if (owner == null) initial.withMattesFollowing() else initial)
+    private var root: Scene
+        get() = owner?.root ?: localRoot
+        set(value) { localRoot = value }
 
-    var groupPath by mutableStateOf<List<Long>>(emptyList())
+    private val selectedPaths by androidx.compose.runtime.derivedStateOf {
+        scene.selectionPaths(if (MultiSelect.active) MultiSelect.ids else setOfNotNull(selectedId))
+    }
+    internal val mixedSelection: Boolean get() = MultiSelect.active && selectedPaths.values.distinct().size > 1
+    private val toolPath by androidx.compose.runtime.derivedStateOf { selectedPaths.values.distinct().singleOrNull().orEmpty() }
+    internal val tools: EditorState by androidx.compose.runtime.derivedStateOf {
+        val path = toolPath
+        if (owner != null || path.isEmpty()) this
+        else EditorState(projectId, initial, store, engine, settings, saver, lookOnly, this, path)
+    }
+    private val inlineFrame by androidx.compose.runtime.derivedStateOf {
+        owner?.let { it.scene.childFrame(inlinePath, it.timeMs) } ?: 0
+    }
+
+
+    var groupPath by mutableStateOf(owner?.let { it.groupPath + inlinePath } ?: emptyList<Long>())
         private set
 
     val project: Scene get() = root
@@ -152,6 +172,10 @@ class EditorState(
     }
 
     fun enterGroup(id: Long) {
+        if (owner != null) {
+            (inlinePath + id).forEach(owner::enterGroup)
+            return
+        }
         val group = scene.layer(id)?.takeIf { it.isEditableGroup && !it.locked } ?: return
         val inner = group.nested ?: return
         endGesture()
@@ -203,8 +227,12 @@ class EditorState(
     private var selection by mutableStateOf<Long?>(null)
 
     var selectedId: Long?
-        get() = selection
+        get() = if (owner == null) selection else owner.selectedId
         set(value) {
+            if (owner != null) {
+                owner.selectedId = value
+                return
+            }
             if (value != null && value != selection && scene.layer(value)?.locked == true) return hint(R.string.layer_locked_hint)
             if (value != selection) {
                 Glide.interrupt()
@@ -222,8 +250,13 @@ class EditorState(
         private set
 
     var frame: Int
-        get() = frameState
+        get() = if (owner == null) frameState else inlineFrame
         set(value) {
+            if (owner != null) {
+                val at = owner.scene.hostFrame(inlinePath, scene.frameStart(value))
+                owner.stepTo(at)
+                return
+            }
             val old = frameState
             frameState = value
             atEnd = false
@@ -252,8 +285,9 @@ class EditorState(
         private set
 
     var playing: Boolean
-        get() = playingState
+        get() = owner?.playing ?: playingState
         set(value) {
+            if (owner != null) { owner.playing = value; return }
             if (!value) { if (liveRecording != null) endGesture(); playingState = false; countInRemaining = 0 }
             else if (!playingState && countInRemaining == 0) {
                 snapGuides = emptyList()
@@ -407,7 +441,7 @@ class EditorState(
         return landed(fresh, land.slot)
     }
 
-    private val history = EditHistory({ root }, ::apply)
+    private val history: EditHistory = owner?.history ?: EditHistory({ root }, ::apply)
 
     val selected: Layer? get() = selectedId?.let { scene.layerAt(it, sampleMs) }
 
@@ -441,6 +475,13 @@ class EditorState(
         get() = shownChange
         set(value) {
             if (shownChange === value) return
+            if (owner != null) {
+                shownChange = value
+                owner.previewChange = value?.let { change ->
+                    { outer -> outer.focused(inlinePath)?.let { outer.withFocused(inlinePath, change(it)) } ?: outer }
+                }
+                return
+            }
             shownChange = value
             if (!lookOnly) engine.setScene(value?.invoke(scene) ?: scene)
         }
@@ -477,10 +518,11 @@ class EditorState(
     var overshoot by mutableStateOf(false)
 
     init {
-        if (!lookOnly) engine.setScene(scene)
+        if (!lookOnly && owner == null) engine.setScene(scene)
     }
 
     fun edit(key: Any? = null, pivot: Long? = null, change: (Scene) -> Scene) {
+        if (owner != null && (owner.groupPath + inlinePath != groupPath || root.focused(groupPath) == null)) return
         val step = key ?: batchKey
         Glide.interrupt()
         val previous = liveRecording
@@ -557,6 +599,7 @@ class EditorState(
     fun endGesture() {
         finishRecording()
         followStalePaths()
+        if (owner != null) return owner.endGesture()
         val pending = drafted != null
         val ended = history.endGesture()
         if (pending || ended) {
@@ -674,12 +717,12 @@ class EditorState(
         }
         val now = scene
         if (MultiSelect.active) {
-            val alive = now.layers.filterNot { it.locked }.mapTo(HashSet()) { it.id }
+            val alive = now.selectionPaths(MultiSelect.ids).keys
             MultiSelect.ids = MultiSelect.ids.filterTo(LinkedHashSet()) { it in alive }
         }
         canUndo = history.canUndo
         canRedo = history.canRedo
-        if (selectedId != null && now.layer(selectedId!!)?.locked != false) {
+        if (selectedId != null && selectedId !in now.selectionPaths(setOfNotNull(selectedId))) {
             selectedId = null
             panel = EditorPanel.Tools
             effectIndex = -1

@@ -78,6 +78,10 @@ enum class BarPlace { Whole, Project, Layer }
 
 @Composable
 fun EditorTopBar(state: EditorState, onExit: () -> Unit, modifier: Modifier = Modifier, place: BarPlace = BarPlace.Whole) {
+    if (place != BarPlace.Project && state.owner == null && state.tools !== state) {
+        EditorTopBar(state.tools, onExit, modifier, place)
+        return
+    }
     if (place != BarPlace.Project) {
         (state.drawing as? app.absentmotion.editor.PointMode)?.let {
             PointTopBar(state, it, modifier)
@@ -161,7 +165,7 @@ fun EditorTopBar(state: EditorState, onExit: () -> Unit, modifier: Modifier = Mo
                 GroupCrumbs(state, 15.sp) { act(it) }
             }
         } else {
-            if (layer != null && state.inGroup) {
+            if (layer != null && state.inGroup && state.owner == null) {
                 Row(
                     Modifier.padding(start = 2.dp).widthIn(max = 104.dp).clip(RoundedCornerShape(6.dp)).background(Am.Field)
                         .clickable { act { state.exitGroup() } }.padding(horizontal = 6.dp, vertical = 4.dp).enterFade(),
