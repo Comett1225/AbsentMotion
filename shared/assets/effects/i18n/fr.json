@@ -6834,6 +6834,9 @@
    }
   },
   "radialblur": {
+   "aliases": [
+    "Flou radial"
+   ],
    "description": "Applique un flou de zoom radial en faisant la moyenne d’échantillons le long de rayons partant d’un point central, avec une intensité réglable. Avec Adaptatif, les traînées s’allongent avec la distance au centre ; désactivé, toutes les traînées ont la même longueur.",
    "name": "Flou de zoom",
    "params": {
@@ -9873,6 +9876,10 @@
    }
   },
   "timeslice": {
+   "aliases": [
+    "Balayage par fente",
+    "Décalage temporel"
+   ],
    "description": "Découpe l’image en bandes ou en anneaux et affiche le calque à un moment différent dans chacun, de sorte que le mouvement se décale et se traîne d’une tranche à l’autre. Fonctionne avec les vidéos, les images, le texte et les formes.",
    "name": "Tranches temporelles",
    "params": {
