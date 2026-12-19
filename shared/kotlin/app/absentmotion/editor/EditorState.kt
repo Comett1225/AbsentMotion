@@ -107,10 +107,12 @@ class EditorState(
         scene.selectionPaths(if (MultiSelect.active) MultiSelect.ids else setOfNotNull(selectedId))
     }
     internal val mixedSelection: Boolean get() = MultiSelect.active && selectedPaths.values.distinct().size > 1
-    private val toolPath by androidx.compose.runtime.derivedStateOf { selectedPaths.values.distinct().singleOrNull().orEmpty() }
+    private val toolPath by androidx.compose.runtime.derivedStateOf(androidx.compose.runtime.structuralEqualityPolicy()) {
+        selectedPaths.values.distinct().singleOrNull().orEmpty()
+    }
     internal val tools: EditorState by androidx.compose.runtime.derivedStateOf {
-        val path = toolPath
-        if (owner != null || path.isEmpty()) this
+        val path = if (owner == null) toolPath else emptyList()
+        if (path.isEmpty()) this
         else EditorState(projectId, initial, store, engine, settings, saver, lookOnly, this, path)
     }
     private val inlineFrame by androidx.compose.runtime.derivedStateOf {
@@ -252,12 +254,12 @@ class EditorState(
     var frame: Int
         get() = if (owner == null) frameState else inlineFrame
         set(value) {
+            val old = frameState
             if (owner != null) {
                 val at = owner.scene.hostFrame(inlinePath, scene.frameStart(value))
                 owner.stepTo(at)
                 return
             }
-            val old = frameState
             frameState = value
             atEnd = false
             if (value > old) recordFrames(old + 1, value)
