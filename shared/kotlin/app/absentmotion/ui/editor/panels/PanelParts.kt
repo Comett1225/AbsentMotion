@@ -234,7 +234,8 @@ internal fun RulerSpinner(
                     return@awaitEachGesture
                 }
                 if (change == null) {
-                    lastTap[0] = currentEvent.changes.firstOrNull()?.uptimeMillis ?: down.uptimeMillis
+                    val lifted = currentEvent.changes.firstOrNull { it.id == down.id }
+                    if (lifted != null && !lifted.pressed && !lifted.isConsumed) lastTap[0] = lifted.uptimeMillis
                 } else {
                     if (!running[0]) { started(); running[0] = true }
                     horizontalDrag(change.id) { c ->
@@ -392,7 +393,7 @@ internal fun DoubleTapToType(
         typed = next
         if (next.text != last) { last = next.text; onValue(next.text) }
     }
-    val keys = if (!PlatformFeatures.desktop) Modifier else Modifier.onPreviewKeyEvent { event ->
+    val keys = if (!app.absentmotion.ui.adaptive.DeskLayout.keys) Modifier else Modifier.onPreviewKeyEvent { event ->
         if (event.type != KeyEventType.KeyDown || event.key != Key.Escape || !focused) return@onPreviewKeyEvent false
         send(TextFieldValue(before[0]))
         focusManager.clearFocus()
@@ -400,7 +401,7 @@ internal fun DoubleTapToType(
     }
     Box(modifier, propagateMinConstraints = true) {
         field(Modifier.focusRequester(requester).onFocusChanged {
-            if (PlatformFeatures.desktop && it.isFocused && !focused) { before[0] = value; typed = TextFieldValue(value, TextRange(0, value.length)) }
+            if (app.absentmotion.ui.adaptive.DeskLayout.keys && it.isFocused && !focused) { before[0] = value; typed = TextFieldValue(value, TextRange(0, value.length)) }
             focused = it.isFocused
         }.then(keys), shown) { next -> if (!settling || next.text != shown.text) send(next) }
         if (doubleTap && !focused) Box(Modifier.matchParentSize().clearAndSetSemantics {}.focusProperties { canFocus = false }.typeOnDoubleTap(enabled) {

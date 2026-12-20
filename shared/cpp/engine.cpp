@@ -248,6 +248,8 @@ public:
     bool previewStill(double timeMs, int width, int height, bool accurateBlur, std::vector<uint8_t>* rgba) override;
     bool shapeIcon(const std::string& xml, int size, uint32_t color, std::vector<uint8_t>* rgba) override;
     bool layerOutline(int64_t layerId, double timeMs, std::string* svg) override;
+    std::vector<float> textGlyphs(int64_t layerId, double timeMs) override;
+    bool setTextGlyphs(int64_t layerId, const std::vector<float>& values) override;
 
 private:
     bool initVulkan(std::string* error);
@@ -305,6 +307,7 @@ private:
         if (++fDraws % kUploadIdle == 0) std::erase_if(fUploads, [&](const auto& kept) { return kept.second.seen + kUploadIdle < fDraws; });
         fx.upload = [this](const sk_sp<SkImage>& image, bool mipmapped) { return this->upload(image, mipmapped); };
         fx.past = [this](const std::string& uri, int64_t id, int copy, float gain) { return fTrails.at(uri, id, copy, gain); };
+        fx.slice = [this](const std::string& uri, int64_t id, int slice, int slices) { return fTrails.slice(uri, id, slice, slices); };
         fx.draw = [this](SkCanvas* canvas, const Scene& scene, const Layer& layer, double time, const SkRect& area, const SkMatrix& placed,
                          const std::function<void(SkCanvas*)>& source, const std::function<void(SkCanvas*)>& below, const std::function<void(SkCanvas*)>& over) {
             return fEffects.draw(canvas, scene, layer, time, area, placed, source, below,
@@ -533,7 +536,7 @@ bool EngineImpl::initVulkan(std::string* error) {
 
 static size_t LowRamGpuBudget() {
     const long pages = sysconf(_SC_PHYS_PAGES), page = sysconf(_SC_PAGE_SIZE);
-    return pages > 0 && page > 0 && (uint64_t)pages * (uint64_t)page < (5ull << 30) ? (size_t(128) << 20) : 0;
+    return pages > 0 && page > 0 && (uint64_t)pages * (uint64_t)page < kSmallMemoryBytes ? (size_t(128) << 20) : 0;
 }
 
 static std::string Printable(const char* text) {
@@ -722,7 +725,8 @@ sk_sp<SkSurface> EngineImpl::wrapSwapchainImage(VkImage image, VkFormat format,
     info.fLevelCount = 1;
     info.fCurrentQueueFamily = fQueueFamily;
     return SkSurfaces::WrapBackendRenderTarget(fGanesh.get(), GrBackendRenderTargets::MakeVk(w, h, info),
-                                               kTopLeft_GrSurfaceOrigin, kRGBA_8888_SkColorType,
+                                               kTopLeft_GrSurfaceOrigin,
+                                               (format == VK_FORMAT_B8G8R8A8_UNORM || format == VK_FORMAT_B8G8R8A8_SRGB) ? kBGRA_8888_SkColorType : kRGBA_8888_SkColorType,
                                                SkColorSpace::MakeSRGB(), &props);
 }
 
@@ -771,24 +775,49 @@ Target* EngineImpl::attach(ANativeWindow* window, bool forEncoder) {
                               VK_IMAGE_USAGE_TRANSFER_DST_BIT;
     usage |= caps.supportedUsageFlags & (VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT | VK_IMAGE_USAGE_SAMPLED_BIT);
 
-    VkColorSpaceKHR colorSpace = VK_COLOR_SPACE_SRGB_NONLINEAR_KHR;
+    uint32_t formatCount = 0;
+    r = vkGetPhysicalDeviceSurfaceFormatsKHR(fPhysicalDevice, target->surface, &formatCount, nullptr);
+    if (r != VK_SUCCESS || formatCount == 0) return fail("surface formats", r);
+    std::vector<VkSurfaceFormatKHR> formats(formatCount);
+    r = vkGetPhysicalDeviceSurfaceFormatsKHR(fPhysicalDevice, target->surface, &formatCount, formats.data());
+    if (r != VK_SUCCESS || formats.empty()) return fail("surface formats", r);
+    VkSurfaceFormatKHR chosen = formats[0];
+    bool found = false;
     if (forEncoder && fPassThroughColorSpace) {
-        uint32_t formatCount = 0;
-        vkGetPhysicalDeviceSurfaceFormatsKHR(fPhysicalDevice, target->surface, &formatCount, nullptr);
-        std::vector<VkSurfaceFormatKHR> formats(formatCount);
-        vkGetPhysicalDeviceSurfaceFormatsKHR(fPhysicalDevice, target->surface, &formatCount, formats.data());
         for (const auto& f : formats) {
             if (f.format == VK_FORMAT_R8G8B8A8_UNORM && f.colorSpace == VK_COLOR_SPACE_PASS_THROUGH_EXT) {
-                colorSpace = VK_COLOR_SPACE_PASS_THROUGH_EXT;
+                chosen = f;
+                found = true;
+                break;
             }
         }
     }
+    if (!found) {
+        for (const auto& f : formats) {
+            if (f.format == VK_FORMAT_R8G8B8A8_UNORM && f.colorSpace == VK_COLOR_SPACE_SRGB_NONLINEAR_KHR) {
+                chosen = f;
+                found = true;
+                break;
+            }
+        }
+    }
+    if (!found) {
+        for (const auto& f : formats) {
+            if (f.format == VK_FORMAT_B8G8R8A8_UNORM && f.colorSpace == VK_COLOR_SPACE_SRGB_NONLINEAR_KHR) {
+                chosen = f;
+                found = true;
+                break;
+            }
+        }
+    }
+    VkFormat imageFormat = chosen.format;
+    VkColorSpaceKHR colorSpace = chosen.colorSpace;
 
     VkSwapchainCreateInfoKHR ci = {VK_STRUCTURE_TYPE_SWAPCHAIN_CREATE_INFO_KHR};
     ci.surface = target->surface;
     ci.minImageCount = std::max(caps.minImageCount + 1, 3u);
     if (caps.maxImageCount > 0) ci.minImageCount = std::min(ci.minImageCount, caps.maxImageCount);
-    ci.imageFormat = VK_FORMAT_R8G8B8A8_UNORM;
+    ci.imageFormat = imageFormat;
     ci.imageColorSpace = colorSpace;
     ci.imageExtent = extent;
     ci.imageArrayLayers = 1;
@@ -1203,7 +1232,7 @@ bool EngineImpl::interpolateVideo(const std::string& uri, int64_t layerId, const
     const sk_sp<SkImage> first = frame(r.a), second = frame(r.b);
     if (!first || !second) return false;
     sk_sp<SkImage> image = first;
-    const bool mix = r.a != r.b && (r.t > 0 || r.soft);
+    const bool mix = r.mode != SmoothMode::Off && r.a != r.b && (r.t > 0 || r.soft);
     const bool flowMode = r.mode == SmoothMode::Flow;
     const bool flow = r.a != r.b && ((flowMode && r.t > 0) || r.blur > 0);
     if (mix || flow) {
@@ -1301,6 +1330,8 @@ bool EngineImpl::moshFrame(const std::string& uri, int64_t layerId, int step, AH
         m.done = {m.pts[0]};
         m.marks.clear();
         m.marks[0] = {frame, nullptr};
+    } else if (step > 0 && (!m.state || frame->dimensions() != m.state->dimensions())) {
+        return false;
     } else if (step == m.step && !m.previous) {
         m.previous = frame;
     } else if (step == m.step + 1 && m.previous && m.state) {
@@ -1504,6 +1535,7 @@ void EngineImpl::syncPipelines() {
 void EngineImpl::trim() {
     fTrails.clear();
     fEffects.forgetHeld();
+    ClearBrushImages();
     fUploads.clear();
     for (auto& [key, video] : fVideoFrames) video.flows.clear();
     for (auto& [key, mosh] : fMosh) mosh.marks.clear();
@@ -1575,6 +1607,29 @@ int64_t EngineImpl::hitTest(float x, float y, double timeMs) {
     return TopLayerAt(fScene, timeMs, x, y, this->masks());
 }
 
+static Layer* FindMutableLayer(std::vector<Layer>& layers, int64_t id) {
+    for (Layer& l : layers) {
+        if (l.id == id) return &l;
+        if (l.children) {
+            if (Layer* found = FindMutableLayer(*l.children, id)) return found;
+        }
+    }
+    return nullptr;
+}
+
+std::vector<float> EngineImpl::textGlyphs(int64_t layerId, double timeMs) {
+    const SceneScope scope(fScene);
+    const Layer* layer = FindMutableLayer(fScene.layers, layerId);
+    return layer && layer->text ? TextGlyphBoxes(*layer, layer->localTime(timeMs), fScene.fps) : std::vector<float>{};
+}
+
+bool EngineImpl::setTextGlyphs(int64_t layerId, const std::vector<float>& values) {
+    Layer* layer = FindMutableLayer(fScene.layers, layerId);
+    if (!layer) return false;
+    layer->textGlyphs = values;
+    return true;
+}
+
 bool EngineImpl::layerOutline(int64_t layerId, double timeMs, std::string* svg) {
     const SceneScope scope(fScene);
     const Layer* layer = fScene.layer(layerId);
@@ -1630,8 +1685,8 @@ bool EngineImpl::shapeIcon(const std::string& xml, int size, uint32_t color, std
     const SkPath stroke = StrokePath(layer, path, 0);
     SkMatrix orientation = SkMatrix::I();
     if (layer.fillType == "media") {
-        auto info = fScene.mediaOrientation.find(layer.mediaUri);
-        if (info != fScene.mediaOrientation.end()) orientation.setRotate(info->second);
+        auto info = scene.mediaOrientation.find(layer.mediaUri);
+        if (info != scene.mediaOrientation.end()) orientation.setRotate(info->second);
     }
     SkRect bounds = layer.fillType == "none" ? stroke.getBounds() : path.getBounds();
     if (layer.fillType != "none" && !stroke.isEmpty()) bounds.join(stroke.getBounds());
@@ -1715,7 +1770,7 @@ bool EngineImpl::readSurface(SkSurface* surface, const SkImageInfo& out, bool ti
                 std::unique_ptr<std::shared_ptr<Read>> holder(static_cast<std::shared_ptr<Read>*>(context));
                 Read* r = holder->get();
                 r->done = true;
-                if (!result || !r->rgba) return;
+                if (!result || !r->rgba || result->count() < 1 || !result->data(0)) return;
                 const auto* src = static_cast<const uint8_t*>(result->data(0));
                 for (int y = 0; y < r->height; y++) {
                     memcpy(r->rgba->data() + (size_t)y * r->width * 4, src + y * result->rowBytes(0), (size_t)r->width * 4);
@@ -1839,6 +1894,7 @@ int EngineImpl::frame(Target* target, int64_t presentTimeNs, bool sync,
             recording.reset();
             return this->failGpu(target);
         }
+        fGraphite->checkAsyncWorkCompletion();
     } else {
         GrBackendSemaphore waitSem = GrBackendSemaphores::MakeVk(acquired);
         surface->wait(1, &waitSem);
@@ -1903,7 +1959,12 @@ int EngineImpl::glFrame(Target* target, int64_t presentTimeNs, bool sync, const 
     }
     fGanesh->flushAndSubmit(surface.get(), sync ? GrSyncCpu::kYes : GrSyncCpu::kNo);
     surface.reset();
-    if (presentTimeNs > 0) fPresentationTime(fDisplay, target->eglSurface, presentTimeNs);
+    if (presentTimeNs > 0 && !fPresentationTime(fDisplay, target->eglSurface, presentTimeNs)) {
+        const EGLint tsError = eglGetError();
+        eglMakeCurrent(fDisplay, fPbuffer, fPbuffer, fContext);
+        LOGE("eglPresentationTimeANDROID failed (0x%x)", tsError);
+        return -2;
+    }
     const bool swapped = eglSwapBuffers(fDisplay, target->eglSurface);
     const EGLint swapError = swapped ? EGL_SUCCESS : eglGetError();
     eglMakeCurrent(fDisplay, fPbuffer, fPbuffer, fContext);

@@ -511,7 +511,8 @@ open class HttpURLConnection(url: URL) : URLConnection(url) {
 
 object URLEncoder {
     fun encode(s: String, charset: String): String = buildString {
-        for (b in s.encodeToByteArray()) {
+        val cs = java.nio.charset.Charset.forName(charset)
+        for (b in cs.encode(s)) {
             val c = b.toInt() and 0xff
             val ch = c.toChar()
             when {
@@ -525,7 +526,30 @@ object URLEncoder {
 }
 
 object URLDecoder {
-    fun decode(s: String, charset: String): String = URI.decode(s.replace('+', ' '))
+    fun decode(s: String, charset: String): String {
+        val cs = java.nio.charset.Charset.forName(charset)
+        val out = java.io.ByteArrayOutputStream(s.length)
+        var i = 0
+        while (i < s.length) {
+            val c = s[i]
+            when {
+                c == '+' -> { out.write(' '.code); i++ }
+                c == '%' -> {
+                    val hi = if (i + 2 < s.length) s[i + 1].digitToIntOrNull(16) else null
+                    val lo = if (i + 2 < s.length) s[i + 2].digitToIntOrNull(16) else null
+                    if (hi != null && lo != null) { out.write((hi shl 4) or lo); i += 3 }
+                    else { out.write(cs.encode(c.toString())); i++ }
+                }
+                else -> {
+                    val start = i
+                    while (i < s.length && s[i] != '+' && s[i] != '%') i++
+                    out.write(cs.encode(s.substring(start, i)))
+                }
+            }
+        }
+        val bytes = out.toByteArray()
+        return cs.decode(bytes, 0, bytes.size)
+    }
     fun decode(s: String, charset: java.nio.charset.Charset): String = decode(s, charset.name())
 }
 

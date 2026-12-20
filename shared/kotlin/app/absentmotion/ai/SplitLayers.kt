@@ -679,8 +679,8 @@ internal object SplitLayers {
         val out = ByteArray(width * height)
         val sx = validW / SIDE * LOW / width
         val sy = validH / SIDE * LOW / height
-        val maxX = (validW / SIDE * LOW).toInt().coerceIn(1, LOW) - 1
-        val maxY = (validH / SIDE * LOW).toInt().coerceIn(1, LOW) - 1
+        val maxX = (validW / SIDE * LOW).roundToInt().coerceIn(1, LOW) - 1
+        val maxY = (validH / SIDE * LOW).roundToInt().coerceIn(1, LOW) - 1
         for (y in 0 until height) {
             val ly = ((y + 0.5f) * sy - 0.5f).coerceIn(0f, maxY.toFloat())
             val y0 = ly.toInt()

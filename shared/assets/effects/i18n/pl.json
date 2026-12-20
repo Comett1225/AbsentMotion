@@ -1448,7 +1448,7 @@
     "Ściana",
     "Hitbox"
    ],
-   "description": "Niewidzialna ściana dla postaci 2D Sprite Controller. Dodaj ją do dowolnej warstwy, dobrze sprawdza się warstwa zerowa, i wybierz kwadrat, trójkąt lub koło z własną szerokością i wysokością; porusza się, obraca i skaluje razem z warstwą. Gdy sterujesz postacią joystickiem, nie wejdzie ona w collider i ślizga się wzdłuż jego krawędzi. Kontur widać tylko przy zaznaczonej warstwie lub otwartym kontrolerze, a collider nigdy nie zmienia wyglądu warstwy ani eksportu.",
+   "description": "Niewidzialna ściana dla Sprite Controller i Fizyki tekstu. Dodaj ją do dowolnej warstwy, dobrze sprawdza się warstwa zerowa, i wybierz kwadrat, trójkąt lub koło z własną szerokością i wysokością; porusza się, obraca i skaluje razem z warstwą. Kontur widać tylko przy zaznaczonej warstwie lub otwartym kontrolerze, a collider nigdy nie zmienia wyglądu warstwy ani eksportu.",
    "name": "Collider 2D",
    "params": {
     "height": {
@@ -6834,6 +6834,9 @@
    }
   },
   "radialblur": {
+   "aliases": [
+    "Rozmycie promieniste"
+   ],
    "description": "Stosuje promieniste rozmycie zoomem, uśredniając próbki wzdłuż promieni od punktu środkowego, z regulowaną siłą. Przy włączonej opcji Adaptacyjne smugi wydłużają się wraz z odległością od środka; po wyłączeniu wszystkie mają tę samą długość.",
    "name": "Rozmycie zoomem",
    "params": {
@@ -9348,6 +9351,62 @@
     }
    }
   },
+  "textphysics": {
+   "description": "Zrzuca litery pod wpływem grawitacji i rozbija je, gdy uderzą w krawędzie ekranu, podłogę lub inną warstwę. Domyślnie używa krawędzi ekranu; wybierz Podłogę, aby ustawić jej wysokość, lub Warstwę, aby zderzać się z inną warstwą w projekcie.",
+   "name": "Fizyka tekstu",
+   "params": {
+    "bounce": {
+     "label": "Odbicie"
+    },
+    "colliderLayer": {
+     "label": "Warstwa"
+    },
+    "colliderMode": {
+     "label": "Kolizja",
+     "options": [
+      "Podłoga",
+      "Warstwa",
+      "Krawędzie ekranu"
+     ]
+    },
+    "fadeAfterImpact": {
+     "label": "Zanikanie"
+    },
+    "fadeDelay": {
+     "label": "Opóźnienie zanikania"
+    },
+    "fadeDuration": {
+     "label": "Czas zanikania"
+    },
+    "floorY": {
+     "label": "Wysokość podłogi"
+    },
+    "friction": {
+     "label": "Tarcie"
+    },
+    "gravity": {
+     "label": "Grawitacja"
+    },
+    "gravityAngle": {
+     "label": "Kierunek"
+    },
+    "seed": {
+     "label": "Ziarno"
+    },
+    "shatterForce": {
+     "label": "Siła rozrzutu"
+    },
+    "solidUntilImpact": {
+     "label": "Sztywne do uderzenia"
+    },
+    "spin": {
+     "label": "Obrót"
+    },
+    "startTime": {
+     "label": "Czas rozpoczęcia"
+    }
+   }
+  },
   "textprogress": {
    "description": "Pokazuje tekst między początkiem a końcem, po znakach, słowach lub wierszach, z opcjonalnym zanikaniem, przesuwaniem, skalowaniem lub rozmyciem.",
    "name": "Postęp tekstu",
@@ -9869,6 +9928,33 @@
       "Klasyczny",
       "Standardowy"
      ]
+    }
+   }
+  },
+  "timeslice": {
+   "aliases": [
+    "Slit scan",
+    "Przesunięcie czasowe"
+   ],
+   "description": "Dzieli kadr na pasy lub pierścienie i pokazuje warstwę w każdym z nich w innym momencie, przez co ruch jest przesunięty i rozmyty między plastrami. Działa z filmami, obrazami, tekstem i kształtami.",
+   "name": "Plastry czasu",
+   "params": {
+    "direction": {
+     "label": "Kierunek",
+     "options": [
+      "Od lewej do prawej",
+      "Od prawej do lewej",
+      "Z góry na dół",
+      "Z dołu do góry",
+      "Od środka na zewnątrz",
+      "Od krawędzi do środka"
+     ]
+    },
+    "frames": {
+     "label": "Klatki na plaster"
+    },
+    "slices": {
+     "label": "Plastry"
     }
    }
   },

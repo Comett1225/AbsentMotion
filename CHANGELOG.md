@@ -6,7 +6,107 @@ All notable changes to AbsentMotion are listed here, newest first. The format fo
 Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stands for the feature set as it stood on
 2026-10-12.
 
-## [Unreleased]
+## [5.7.0]
+
+I want to make 6.0 a big update. Because of this, there will be 1 single patch for 5.7, with there being a week delay before it reaches the 6.0 update. There will be no 5.8. I hope everyone enjoys this version and reports back any bugs in the <ins>[Discord](https://discord.gg/absentmotion)</ins>, or on the <ins>[Form](https://forms.gle/6bY8KBPMKc2iUypV6)</ins>.
+
+Join the Discord here if you have any recommendations for the 6.0 update or bugs you've found! [discord.gg/absentmotion](https://discord.gg/absentmotion)
+
+### Added
+- Text Physics effect: letters fall onto the screen edges (default), a floor or a chosen layer and break apart, with gravity, direction, bounce, rotation, scatter force, friction and fade out. Built on physics code by [skybord32222](https://github.com/skybord32222/AbsentMotion) (dyn4j 5.0.2).
+- 2D Collider now also works as a wall for Text Physics.
+- Recording: pause and resume, redo, and after finishing a Play button with a seek bar to hear the take.
+- Paste Style options like Alight: tap Paste Style to paste with the current choices, or open the seven toggles (Color & Fill, Border & Shadow, Blending & Opacity, Move & Transform, Edit Text, Effects, Speed); turned-off toggles stay off until a new copy. Based on the selective Paste Style work by [dexkaua](https://github.com/dexkaua).
+- Hot Color colour wheel like Alight's.
+- Emoji Style: Custom, using your own emoji font file.
+- Android: computer layout and shortcuts with a hardware keyboard or mouse.
+- Downloads and imports continue in the background with a progress notification.
+- Editor settings, Advanced: Timeline auto-scroll on or off.
+- Looping previews for the newest effects.
+
+### Changed
+- Colour wheels move relative to the drag, slower, instead of jumping to the finger.
+- Oscillate sliders drag like Alight's.
+- Effect packs (.abmfx) can hold up to 200 effects instead of 20.
+- Effect rows keep the effect name still while opening and closing.
+- The New effects category label is animated.
+- Shortcuts accept the mouse wheel with any modifier, and Ctrl on Mac.
+- Time Remap played backwards uses a preview copy so every frame shows.
+- Faster export with AI effects.
+- Signed tools can be added from a file again.
+- Timeline previous/next keyframe buttons removed.
+- iOS release builds no longer include sample projects.
+
+### Fixed
+- Keyframes on the first frame of a split or trimmed clip hold their value.
+- Trim start and Trim end icons point the right way.
+- Moving a keyframe no longer deletes neighbouring keyframes.
+- Pivot on a still layer no longer adds Position keyframes.
+- The Presets tab lines up with the Projects and Assets tabs.
+- Size values stay right when jumping between keyframes.
+- Optical flow exports keep their bitrate per frame.
+- Android export check catches black video.
+- Volume changes ramp instead of clicking; Underwater preset without the resonant peak.
+- Desktop video decoders retire off the render thread.
+- Preview quality drops sooner on 15-24 fps projects.
+- Less memory on big SVG/XML projects; Android frees caches on project close and low memory.
+- XML import relinks media by title and file type; Missing media Find on device; Collect media reports missing files.
+- Displacement Map (Layer Below) inside groups with other effects.
+- Bend no longer wraps at 180 degrees.
+- Tile scale up to 20.
+- 3D model depth sort no longer corrupts split planes.
+- Effects reorder by drag in the desktop side rail.
+- Keyframes dragged onto a frame land on its start, not half a frame late.
+- Windows: a lone Alt press no longer enters menu mode and blocks Ctrl/Shift wheel.
+- Speed curve Reset no longer erases a custom curve.
+- A failed export no longer deletes an existing file with the same name.
+- 6 GB phones use the low-memory export path.
+- Computers no longer keep a broken export as finished.
+- Compress no longer overwrites earlier results with the same name.
+- Volume dips between keyframes go silent.
+- No empty frame between Alight-imported clips.
+- Reversed clips no longer repeat an old frame where a frame is missing.
+- Clearer message for a video without a picture track.
+- Version restore stops if the project could not be saved first.
+- Opening a project link on a computer no longer skips unsaved changes.
+- Tiles edge lines on large layers.
+- Stabilize results no longer land on the wrong effect.
+- Cancelled freehand strokes are no longer drawn.
+- Flattening a group keeps its tilt.
+- Brush import skips a broken brush instead of failing.
+- Frame preview crash after the editor closes.
+- Smooth Slowmo: Back while applying no longer deletes the file in use.
+- Computer home keeps Settings visible in narrow windows.
+- Windows: uninstall no longer deletes user files when the install list cannot be read.
+- Many smaller fixes from a full code review.
+
+## [5.6.5]
+
+### Added
+- Home: Presets tab next to Assets, listing every preset, with a picture or video picker at the top that previews all presets on it, Back up presets (one .absbackup file with only presets) and Load presets (a presets backup, a full backup or one preset file).
+- Try a Preset: theme-coloured Apply button and Load presets beside Save preset.
+- Editor settings: Advanced section with Preview Quality, including Auto, which lowers the preview while frames take too long and returns to full when it keeps up or the view is still.
+- Inside a group, Export becomes Export Group and exports only that group (group name as file name, unused media left out).
+- Time Slice effect (slit-scan) for video, pictures, text and shapes.
+- Timeline: previous/next keyframe buttons, keyframe position readout, filled active keyframe; phone clip end arrows and J/K on computers jump between keyframes.
+- Media Missing: Don't show again for each project.
+- Computers: drag effects into a new order with the mouse.
+
+### Changed
+- Searching Radial Blur finds Zoom Blur.
+- Paste Style works with several layers selected.
+
+### Fixed
+- Smooth Slowmo, Remove Background (video), Enhance and Remove Object process only the trimmed part of a cut clip; Smooth Slowmo's Before preview plays only that part.
+- Android playback holds a decoded video frame until the playhead reaches it, so the next shot of a cut clip no longer flashes at its end.
+- Motion blur shows during playback on rotating and scaling layers and on layers with Glow and other effects that read what is behind them.
+- Groups: inner layers extend when a group is trimmed longer, and the main project preview syncs when leaving a group. Contributed by [Mandrusian](https://github.com/Mandrusian) (#150).
+- Windows: exports no longer fail with error 5 when the finished file cannot be renamed; it is copied instead.
+- Custom effects using the old sample() call run again.
+- Linux: hardware video encoders are probed in a child process, so a crashing driver no longer freezes the app. Contributed by [sanzydev](https://github.com/sanzydev) (#146, #143).
+
+### Removed
+- Settings > Advanced (computers: Settings > Updates): the Allow unsigned tools switch. To try a tool you made, use AbsentMotion Tester, a separate app with unsigned tools allowed, from [AbsentMotion-Testing](https://github.com/Comett1225/AbsentMotion-Testing/releases).
 
 ## [5.6.4]
 

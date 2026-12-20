@@ -2,6 +2,7 @@ package app.absentmotion.model
 
 import java.util.Locale
 import java.util.concurrent.atomic.AtomicLong
+import kotlin.math.floor
 import kotlin.math.roundToInt
 import kotlin.random.Random
 
@@ -68,15 +69,20 @@ value class Scene(val node: XmlNode) {
 
     fun layer(id: Long): Layer? = node.layerNode(id)?.let { Layer(it) }
 
-    fun layerAt(id: Long, timeMs: Int): Layer? = layer(id)?.at(timeMs, fps)
+    fun layerAt(id: Long, timeMs: Int, drawn: Boolean = false): Layer? = layer(id)?.at(timeMs, fps, drawn)
 
     fun frameStart(frame: Int): Int = (frame * 1000L / fps).toInt()
     fun frameAt(timeMs: Int): Int = frameOfMs(timeMs.toLong(), fps).toInt()
     fun frameTime(frame: Int): Int = ((2 * frame + 1) * 500L / fps).toInt()
     fun frameEnd(frame: Int): Int = frameStart(frame + 1) - 1
     fun endTimeFor(frame: Int, durationMs: Int): Int = frameEnd(frameAt(frameStart(frame) + durationMs.coerceAtLeast(1) - 1))
-    fun firstShownFrame(start: Int): Int = frameAt(start).let { if (frameTime(it) < start) it + 1 else it }
-    fun lastShownFrame(end: Int): Int = frameAt(end).let { if (frameTime(it) > end) it - 1 else it }
+    private val alightFrames: Boolean get() = node["alightImport"] == "true"
+    fun firstShownFrame(start: Int): Int =
+        if (alightFrames) (start * (fps / 1000.0)).let { at -> floor(at).toInt().let { if (at < it + 0.5) it else it + 1 } }
+        else frameAt(start).let { if (frameTime(it) < start) it + 1 else it }
+    fun lastShownFrame(end: Int): Int =
+        if (alightFrames) (end * (fps / 1000.0)).let { at -> floor(at).toInt().let { if (it + 0.5 <= at) it else it - 1 } }
+        else frameAt(end).let { if (frameTime(it) > end) it - 1 else it }
     fun showsAnyFrame(start: Int, end: Int): Boolean = firstShownFrame(start) <= lastShownFrame(end)
     val lastFrame: Int get() = frameAt(totalTime)
 
@@ -104,17 +110,17 @@ value class Scene(val node: XmlNode) {
             .with("fps", "$fps").with("bgcolor", formatColor(bgColor)),
     )
 
-    fun update(id: Long, timeMs: Int? = null, change: (Layer) -> Layer): Scene = withChildren(
+    fun update(id: Long, timeMs: Int? = null, drawn: Boolean = false, change: (Layer) -> Layer): Scene = withChildren(
         node.children.map {
             if (it.name !in LAYER_TAGS || Layer(it).id != id) it
-            else change(if (timeMs == null) Layer(it) else Layer(it).at(timeMs, fps)).node
+            else change(if (timeMs == null) Layer(it) else Layer(it).at(timeMs, fps, drawn)).node
         },
     )
 
-    fun updateAll(ids: Set<Long>, timeMs: Int? = null, change: (Layer) -> Layer): Scene = withChildren(
+    fun updateAll(ids: Set<Long>, timeMs: Int? = null, drawn: Boolean = false, change: (Layer) -> Layer): Scene = withChildren(
         node.children.map {
             if (it.name !in LAYER_TAGS || Layer(it).id !in ids) it
-            else change(if (timeMs == null) Layer(it) else Layer(it).at(timeMs, fps)).node
+            else change(if (timeMs == null) Layer(it) else Layer(it).at(timeMs, fps, drawn)).node
         },
     )
 
@@ -126,17 +132,24 @@ value class Scene(val node: XmlNode) {
         return next.withChildren(next.node.children + unique(layer).node)
     }
 
-    fun freeLayerId(): Long = node.layerIds().toHashSet().let { taken -> generateSequence { Layer.newId() }.first { it !in taken } }
+    fun freeLayerId(): Long = node.layerIdSet().let { taken -> generateSequence { Layer.newId() }.first { it !in taken } }
 
     fun freeLayerIds(): () -> Long {
-        val taken = node.layerIds().toHashSet()
+        val taken = HashSet(node.layerIdSet())
         return { generateSequence { Layer.newId() }.first { taken.add(it) } }
     }
 
     private fun unique(layer: Layer): Layer {
-        val taken = node.layerIds().toHashSet()
-        val incoming = layer.node.layerIds().filter { it != 0L }
-        if (incoming.none { it in taken } && incoming.size == incoming.toHashSet().size) return layer
+        val taken = node.layerIdSet()
+        val seenIncoming = HashSet<Long>()
+        var dup = false
+        val incoming = ArrayList<Long>()
+        layer.node.collectLayerIds(incoming)
+        for (id in incoming) {
+            if (id == 0L) continue
+            if (id in taken || !seenIncoming.add(id)) { dup = true; break }
+        }
+        if (!dup) return layer
         return layer.copy(node = XmlNode("scene", children = listOf(layer.node)).withUniqueLayerIds(taken).children.single())
     }
 
@@ -163,7 +176,8 @@ value class Scene(val node: XmlNode) {
         if (block.isEmpty()) return this
         val rest = list.filterNot { it.id in ids }
         val at = slot.coerceIn(0, rest.size)
-        return withLayers(rest.subList(0, at) + block + rest.subList(at, rest.size))
+        val unpinned = block.map { if (it.node["pathLayer"] == null) it else it.copy(node = it.node.with("pathLayer", null)) }
+        return withLayers(rest.subList(0, at) + unpinned + rest.subList(at, rest.size))
     }
 
     fun move(id: Long, index: Int): Scene {
@@ -234,8 +248,10 @@ value class Scene(val node: XmlNode) {
 
         fun parse(source: java.io.Reader) = Scene(XmlNode.parse(source).withoutAnyValueLinks().withoutStrayBlends().uniqueIds())
 
-        fun parseForEngine(xml: String): Pair<Scene, String> = XmlNode.parse(xml).withoutAnyValueLinks().withoutStrayBlends().let { raw ->
-            raw.uniqueIds().let { node -> Scene(node) to if (node === raw) xml else node.toXml() }
+        fun parseForEngine(xml: String): Pair<Scene, String> {
+            val parsed = XmlNode.parse(xml)
+            val node = parsed.withoutAnyValueLinks().withoutStrayBlends().uniqueIds()
+            return Scene(node) to if (node === parsed) xml else node.toXml()
         }
 
         private fun XmlNode.uniqueIds(): XmlNode = if (duplicateLayerIds()) withUniqueLayerIds() else this
@@ -334,11 +350,12 @@ data class Layer(val node: XmlNode, val t: Float = 0f, val snap: ClosedFloatingP
 
     fun activeAt(timeMs: Int): Boolean = !hidden && timeMs in startTime..endTime
 
-    fun at(timeMs: Int, fps: Int): Layer {
+    fun at(timeMs: Int, fps: Int, drawn: Boolean = false): Layer {
         val length = (endTime - startTime).coerceAtLeast(1).toFloat()
         val frame = frameOfMs(timeMs.toLong(), fps)
         fun edge(f: Long) = (f * 1000 / fps - startTime - 0.5f) / length
-        return copy(t = (timeMs - startTime) / length, snap = edge(frame)..edge(frame + 1))
+        val sample = if (drawn) maxOf((frame * 1000 / fps).toInt(), startTime) else timeMs
+        return copy(t = (sample - startTime) / length, snap = edge(frame)..edge(frame + 1))
     }
 
     fun timeOf(time: Float): Int = (startTime + time * (endTime - startTime)).roundToInt()

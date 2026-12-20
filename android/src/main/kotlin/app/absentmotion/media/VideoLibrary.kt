@@ -88,7 +88,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val requests = Channel<Request>(Channel.CONFLATED)
     private val lock = Mutex()
-    private val sessions = mutableMapOf<Long, Session>()
+    private val sessions = java.util.concurrent.ConcurrentHashMap<Long, Session>()
     private val sharedSmooth = HashMap<SmoothLevel, Pair<AiSmooth, Int>>()
 
     private suspend fun takeSmooth(level: SmoothLevel): AiSmooth {
@@ -135,6 +135,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
                 if (proxiesFor !== request.scene.node || proxySettings != VideoProxies.settings.value) {
                     proxiesFor = request.scene.node
                     proxySettings = VideoProxies.settings.value
+                    request.scene.backwardVideoUris().forEach { VideoProxies.requestBackward(context, it) }
                     request.scene.videoUris().forEach { VideoProxies.request(context, it) }
                 }
                 reconcile(request)
@@ -217,10 +218,18 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
     }
 
     fun previewReady(scene: Scene, timeMs: Int, playing: Boolean): Boolean =
-        scene.videoSamples(timeMs, playing, warm = false).all { installed[it.layer.id]?.matches(scene, timeMs, playing) == true }
+        scene.videoSamples(timeMs, playing, warm = false).all { sample ->
+            val uri = sample.layer.mediaFill?.uri
+            uri == null || scene.isMissing(uri) || sessions[sample.layer.id]?.failed == true ||
+                installed[sample.layer.id]?.matches(scene, timeMs, playing) == true
+        }
 
     fun previewShown(scene: Scene, timeMs: Int, playing: Boolean): Boolean =
-        scene.videoSamples(timeMs, playing, warm = false).all { installed[it.layer.id]?.uri == it.layer.mediaFill?.uri }
+        scene.videoSamples(timeMs, playing, warm = false).all { sample ->
+            val uri = sample.layer.mediaFill?.uri
+            uri == null || scene.isMissing(uri) || sessions[sample.layer.id]?.failed == true ||
+                installed[sample.layer.id]?.uri == uri
+        }
 
     fun refresh() { latest?.let { requests.trySend(it) } }
 
@@ -368,6 +377,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
                     catch (e: Exception) {
                         Log.w("AMVideo", "Cannot decode $uri layer $id", e)
                         decoderLock.withLock { decoder?.close(); decoder = null; sharp?.close(); sharp = null; retryAt = System.nanoTime() + RETRY_NS }
+                        engine.videoFrameReady()
                         if (++failures <= MAX_RETRIES) scope.launch {
                             delay(RETRY_NS / 1_000_000 + 10)
                             if (!stopped) latest?.let { requests.trySend(it) }
@@ -418,7 +428,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
 
         private suspend fun trail(source: VideoDecoder, request: Request, sample: VideoSample, exact: Boolean) {
             val layer = sample.layer
-            val times = layer.feedbackTrail(sample.timeMs, sample.scene)
+            val times = layer.feedbackTrail(sample.timeMs, sample.scene, exact || request.playing)
             if (times == null) {
                 if (trailing) { trailing = false; engine.videoTrail(uri, id, 0, LongArray(0), 1f, exact) }
                 return
@@ -432,8 +442,13 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
             var added = false
             for (pts in missing.sorted()) {
                 if (obsolete(request, exact)) return
-                val image = source.frame(pts, true) { obsolete(request, exact) } ?: continue
-                if (image.hardwareBuffer!!.use { engine.videoTrailFrame(uri, it, id, pts, exact, source.colorStandard, source.colorRange, image.cropRect) { !obsolete(request, exact) } }) added = true
+                val image = source.frame(pts, true) { obsolete(request, exact) } ?: run {
+                    exportCheck(!exact) { txt(R.string.media_error_decode_frame, source.timestamps.frameNumber(pts)) }
+                    continue
+                }
+                val kept = image.hardwareBuffer!!.use { engine.videoTrailFrame(uri, it, id, pts, exact, source.colorStandard, source.colorRange, image.cropRect) { !obsolete(request, exact) } }
+                if (exact) exportCheck(kept) { txt(R.string.media_error_import_frame, source.timestamps.frameNumber(pts), uri) }
+                if (kept) added = true
             }
             if (added && !exact && !obsolete(request, exact)) engine.videoFrameReady()
         }
@@ -479,6 +494,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
                 if (full) return null
                 if (!exact && !obsolete()) {
                     retryAt = System.nanoTime() + RETRY_NS
+                    engine.videoFrameReady()
                     if (++failures <= MAX_RETRIES) scope.launch {
                         delay(RETRY_NS / 1_000_000 + 10)
                         if (!stopped) latest?.let { requests.trySend(it) }
@@ -486,6 +502,12 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
                 }
                 exportCheck(!exact) { txt(R.string.media_error_decode_frame, source.timestamps.frameNumber(pts)) }
                 return null
+            }
+            val decodedNs = System.nanoTime()
+            if (ahead > 0.0) {
+                val due = sample.scene.frameAt((sample.timeMs + ahead).toInt())
+                val until = decodedNs + (ahead * 1_000_000).toLong()
+                while (!obsolete() && System.nanoTime() < until && (latest?.let { sample.scene.frameAt(it.timeMs) } ?: due) < due) delay(2)
             }
             if (obsolete()) return null
             return image.hardwareBuffer!!.use { buffer ->
@@ -500,7 +522,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
                     retryAt = 0L
                     failures = 0
                     ready()
-                    if (!exact && request.playing && source.seeks == seeks) leadMs = (leadMs * 0.8 + (System.nanoTime() - request.born) / 1e6 * 0.2).coerceIn(0.0, MAX_LEAD_MS)
+                    if (!exact && request.playing && source.seeks == seeks) leadMs = (leadMs * 0.8 + (decodedNs - request.born) / 1e6 * 0.2).coerceIn(0.0, MAX_LEAD_MS)
                 }
                 source.takeIf { accepted }
             }

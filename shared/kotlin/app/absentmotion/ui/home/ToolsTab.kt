@@ -157,7 +157,9 @@ private val downloader = videoDownloader()
 internal val DefaultToolOrder = listOfNotNull("compress", "trim", "extract", "gif", "merge", "downloader", "enhance", "split", "slowmo", "convert", "importer",
     "send".takeIf { app.absentmotion.platform.PlatformFeatures.deviceSend })
 
-internal val DefaultProjectToolOrder = DefaultToolOrder.toMutableList().apply { add(indexOf("slowmo") + 1, "framegrab") }.toList()
+internal val DefaultProjectToolOrder = DefaultToolOrder.toMutableList().apply {
+    add(indexOf("slowmo") + 1, "framegrab")
+}.toList()
 
 internal val DefaultHiddenTools = setOf("gif", "merge", "enhance", "convert", "importer")
 
@@ -694,19 +696,36 @@ internal fun DownloaderScreen(store: ProjectStore, settings: AppSettings, onOpen
         val target = checked ?: return
         if (!storage.ready { startDownload() }) return
         fetch = Fetch.Running(0)
-        work = scope.launch {
+        val job = scope.launch(start = kotlinx.coroutines.CoroutineStart.LAZY) {
+            var ok: Boolean? = null
             fetch = try {
                 Fetch.Done(downloader.download(context, target.url, target.info, mode, choice) { fraction ->
+                    app.absentmotion.export.DownloadRun.progress = fraction.coerceIn(0f, 1f)
                     val percent = (fraction * 100).toInt().coerceIn(0, 100)
                     if (fetch != Fetch.Running(percent)) fetch = Fetch.Running(percent)
-                })
+                }).also { ok = true }
             } catch (e: CancellationException) {
                 fetch = Fetch.Ready
                 throw e
             } catch (e: Exception) {
+                ok = false
                 Fetch.Failed(problem(e))
+            } finally {
+                app.absentmotion.export.DownloadRun.end(ok)
             }
         }
+        work = job
+        app.absentmotion.export.DownloadRun.begin(context, R.string.downloader_notify_title) { job.cancel() }
+        job.start()
+    }
+    val owner = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(owner) {
+        val watch = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_START) app.absentmotion.export.DownloadRun.visible = true
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_STOP) app.absentmotion.export.DownloadRun.visible = false
+        }
+        owner.addObserver(watch)
+        onDispose { owner.removeObserver(watch); app.absentmotion.export.DownloadRun.visible = true }
     }
 
     fun change(block: () -> Unit) {

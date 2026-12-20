@@ -1,0 +1,46 @@
+{
+ "id": "timeslice",
+ "name": "Time Slice",
+ "aliases": [
+  "Slit Scan",
+  "Time Displacement"
+ ],
+ "category": "other",
+ "since": "5.6.5",
+ "native": true,
+ "description": "Cuts the frame into strips or rings and shows the layer at a different moment in each one, so movement staggers and smears across the slices. Works on videos, pictures, text and shapes.",
+ "params": [
+  {
+   "id": "direction",
+   "label": "Direction",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Left to Right",
+    "Right to Left",
+    "Top to Bottom",
+    "Bottom to Top",
+    "Center Out",
+    "Edges In"
+   ]
+  },
+  {
+   "id": "slices",
+   "label": "Slices",
+   "type": "float",
+   "default": 12,
+   "min": 1,
+   "max": 64,
+   "step": 1
+  },
+  {
+   "id": "frames",
+   "label": "Frames per Slice",
+   "type": "float",
+   "default": -2,
+   "min": -30,
+   "max": 30,
+   "step": 0.1
+  }
+ ]
+}

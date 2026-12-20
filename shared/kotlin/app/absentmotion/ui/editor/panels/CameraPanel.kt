@@ -202,7 +202,7 @@ private fun ViewCone(angle: Float, perspective: Boolean, modifier: Modifier) {
         val room = size.width - tip
         val stroke = 1.4.dp.toPx()
         if (perspective) {
-            val slope = tan(Math.toRadians(min(angle, 179f) / 4.0)).toFloat()
+            val slope = tan(Math.toRadians(min(angle, 179f) / 2.0)).toFloat()
             val length = min(room, (mid - stroke) / slope)
             val spread = length * slope
             val end = tip + length

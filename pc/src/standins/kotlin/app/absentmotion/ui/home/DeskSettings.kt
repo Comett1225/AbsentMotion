@@ -1,5 +1,6 @@
 package app.absentmotion.ui.home
 
+import app.absentmotion.ui.editor.wheelCapture
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -159,11 +160,7 @@ internal fun DeskSettings(settings: AppSettings, initial: SettingsPage, onClose:
                                     }
                                     SettingsPage.Projects -> ProjectsSettings(settings) {}
                                     SettingsPage.Backup -> BackupRows(settings, onRestored)
-                                    else -> {
-                                        UpdateSettings(settings)
-                                        Divider(10.dp)
-                                        UnsignedToolsRow(settings)
-                                    }
+                                    else -> UpdateSettings(settings)
                                 }
                             }
                         }
@@ -260,17 +257,17 @@ internal fun DeskShortcutsPage() {
     var clash by remember { mutableStateOf<Pair<Shortcut, List<MenuKey>>?>(null) }
     val custom = DeskShortcuts.custom
     DeskBack.Handler(capture != null || clash != null) { capture = null; clash = null }
+    val pick = rememberUpdatedState<(MenuKey) -> Unit> { chord ->
+        capture?.let { target ->
+            capture = null
+            if (DeskShortcuts.conflict(target, chord) == null) DeskShortcuts.bind(target, chord) else clash = target to listOf(chord)
+        }
+    }
     val listen = rememberUpdatedState<(KeyEvent) -> Boolean> { event ->
-        val target = capture
         when {
-            target == null -> false
+            capture == null -> false
             event.key in ModifierKeys || !DeskKeys.bindable(event) -> true
-            else -> {
-                val chord = DeskShortcuts.chord(event)
-                capture = null
-                if (DeskShortcuts.conflict(target, chord) == null) DeskShortcuts.bind(target, chord) else clash = target to listOf(chord)
-                true
-            }
+            else -> { pick.value(DeskShortcuts.chord(event)); true }
         }
     }
     DisposableEffect(capture) {
@@ -294,6 +291,7 @@ internal fun DeskShortcutsPage() {
                     ShortcutRow(
                         action, capture == action, action in custom, pending,
                         onPick = { clash = null; capture = if (capture == action) null else action },
+                        onWheel = { pick.value(it) },
                         onReset = { capture = null; clash = null; if (DeskShortcuts.conflict(action, action.defaults) == null) DeskShortcuts.reset(action) else clash = action to action.defaults },
                         onRemove = { capture = null; clash = null; DeskShortcuts.clear(action) },
                         onReplace = { pending?.let { DeskShortcuts.assign(action, it) }; clash = null },
@@ -306,7 +304,7 @@ internal fun DeskShortcutsPage() {
 }
 
 @Composable
-private fun ShortcutRow(action: Shortcut, capturing: Boolean, changed: Boolean, pending: List<MenuKey>?, onPick: () -> Unit, onReset: () -> Unit, onRemove: () -> Unit, onReplace: () -> Unit, onCancel: () -> Unit) {
+private fun ShortcutRow(action: Shortcut, capturing: Boolean, changed: Boolean, pending: List<MenuKey>?, onPick: () -> Unit, onWheel: (MenuKey) -> Unit, onReset: () -> Unit, onRemove: () -> Unit, onReplace: () -> Unit, onCancel: () -> Unit) {
     val shape = RoundedCornerShape(8.dp)
     val lit = capturing || pending != null
     Column(Modifier.fillMaxWidth()) {
@@ -314,7 +312,7 @@ private fun ShortcutRow(action: Shortcut, capturing: Boolean, changed: Boolean, 
             Text(action.text, Modifier.weight(1f).padding(end = 8.dp), color = Am.HomeInk, fontSize = 14.sp)
             Box(
                 Modifier.widthIn(min = 132.dp).height(32.dp).clip(shape).background(if (lit) Am.Navy else Am.Card).border(1.dp, Am.HomeLine, shape)
-                    .deskPress(8.dp).clickable(role = Role.Button, onClick = onPick).padding(horizontal = 12.dp),
+                    .deskPress(8.dp).clickable(role = Role.Button, onClick = onPick).then(Modifier.wheelCapture(capturing, onWheel)).padding(horizontal = 12.dp),
                 Alignment.Center,
             ) {
                 val shown = when {

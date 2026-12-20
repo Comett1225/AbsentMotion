@@ -1448,7 +1448,7 @@
     "Pader",
     "Hitbox"
    ],
-   "description": "Isang di-nakikitang pader para sa character ng 2D Sprite Controller. Idagdag ito sa anumang layer, maganda ang null layer, at pumili ng parisukat, tatsulok o bilog na may sariling lapad at taas; gumagalaw, umiikot at nagsu-scale din ito kasama ng layer. Habang pinapatakbo mo ang character gamit ang joystick, hindi ito makakapasok sa collider at dumadausdos ito sa gilid nito. Lumalabas lang ang balangkas habang napili ang layer o bukas ang controller, at hindi kailanman binabago ng collider ang itsura o export ng layer.",
+   "description": "Isang di-nakikitang pader para sa Sprite Controller at Text Physics. Idagdag ito sa anumang layer, maganda ang null layer, at pumili ng parisukat, tatsulok o bilog na may sariling lapad at taas; gumagalaw, umiikot at nagsu-scale din ito kasama ng layer. Lumalabas lang ang balangkas habang napili ang layer o bukas ang controller, at hindi kailanman binabago ng collider ang itsura o export ng layer.",
    "name": "2D Collider",
    "params": {
     "height": {
@@ -6834,6 +6834,9 @@
    }
   },
   "radialblur": {
+   "aliases": [
+    "Radial Blur"
+   ],
    "description": "Naglalapat ng radial zoom blur sa pamamagitan ng pag-average ng mga sample sa mga sinag mula sa gitnang punto, na may naaayos na lakas. Kapag naka-on ang Adaptive, humahaba ang mga guhit ayon sa layo mula sa gitna; kapag naka-off, pare-pareho ang haba ng bawat guhit.",
    "name": "Zoom Blur",
    "params": {
@@ -9348,6 +9351,62 @@
     }
    }
   },
+  "textphysics": {
+   "description": "Pinabababa ang mga titik sa bisa ng gravity at binabasag ang mga ito kapag tumama sa mga gilid ng screen, sa sahig o sa ibang layer. Gilid ng Screen ang default; piliin ang Sahig para ayusin ang taas ng sahig, o Layer para bumangga sa ibang layer sa proyekto.",
+   "name": "Physics ng Text",
+   "params": {
+    "bounce": {
+     "label": "Bounce"
+    },
+    "colliderLayer": {
+     "label": "Layer"
+    },
+    "colliderMode": {
+     "label": "Banggaan",
+     "options": [
+      "Sahig",
+      "Layer",
+      "Gilid ng Screen"
+     ]
+    },
+    "fadeAfterImpact": {
+     "label": "Fade out"
+    },
+    "fadeDelay": {
+     "label": "Delay ng fade"
+    },
+    "fadeDuration": {
+     "label": "Tagal ng fade"
+    },
+    "floorY": {
+     "label": "Taas ng sahig"
+    },
+    "friction": {
+     "label": "Friction"
+    },
+    "gravity": {
+     "label": "Gravity"
+    },
+    "gravityAngle": {
+     "label": "Direksyon"
+    },
+    "seed": {
+     "label": "Seed"
+    },
+    "shatterForce": {
+     "label": "Lakas ng pagkalat"
+    },
+    "solidUntilImpact": {
+     "label": "Solid hanggang tumama"
+    },
+    "spin": {
+     "label": "Rotation"
+    },
+    "startTime": {
+     "label": "Oras ng simula"
+    }
+   }
+  },
   "textprogress": {
    "description": "Ipinapakita ang teksto sa pagitan ng Simula at Wakas, ayon sa character, salita o linya, na may opsyonal na fade, slide, scaling o blur.",
    "name": "Pag-usad ng Teksto",
@@ -9869,6 +9928,33 @@
       "Klasiko",
       "Karaniwan"
      ]
+    }
+   }
+  },
+  "timeslice": {
+   "aliases": [
+    "Slit Scan",
+    "Time Displacement"
+   ],
+   "description": "Hinahati ang frame sa mga strip o ring at ipinapakita ang layer sa magkaibang sandali sa bawat isa, kaya nagkakaantala at kumakalat ang galaw sa mga slice. Gumagana sa video, larawan, text at hugis.",
+   "name": "Time Slice",
+   "params": {
+    "direction": {
+     "label": "Direksyon",
+     "options": [
+      "Kaliwa papuntang Kanan",
+      "Kanan papuntang Kaliwa",
+      "Itaas papuntang Ibaba",
+      "Ibaba papuntang Itaas",
+      "Gitna palabas",
+      "Gilid papasok"
+     ]
+    },
+    "frames": {
+     "label": "Frame bawat Slice"
+    },
+    "slices": {
+     "label": "Mga Slice"
     }
    }
   },

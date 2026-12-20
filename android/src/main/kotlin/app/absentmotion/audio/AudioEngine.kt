@@ -79,12 +79,13 @@ class AudioEngine(context: Context) {
     private var builtScene: Scene? = null
     private var sceneGeneration = 0L
     private val blipsReady: () -> Unit = { main.post { lastScene?.let(::setScene) } }
+    private val mixFor: (Scene, Int) -> app.absentmotion.export.AudioMix? = { scene, rate -> OfflineMix.of(this.context, scene, Resampler.ULTRA, rate) }
 
     init {
         TextBlips.dir = java.io.File(this.context.cacheDir, "text-blips")
         TextBlips.context = this.context
         TextBlips.listeners += blipsReady
-        ExportAudio.mixFor = { scene, rate -> OfflineMix.of(this.context, scene, Resampler.ULTRA, rate) }
+        ExportAudio.mixFor = mixFor
     }
 
     fun setScene(scene: Scene) {
@@ -148,7 +149,7 @@ class AudioEngine(context: Context) {
         val previous = session
         previous?.halt()
         if (closed || !clips.audibleAfter(startMs, sounds::get)) { session = null; listen(false); return false }
-        if (manager?.requestAudioFocus(focus) == AudioManager.AUDIOFOCUS_REQUEST_FAILED) { session = null; return false }
+        if (manager?.requestAudioFocus(focus) == AudioManager.AUDIOFOCUS_REQUEST_FAILED) { session = null; listen(false); return false }
         interrupted = false
         listen(true)
         main.removeCallbacks(releaseIdle)
@@ -185,6 +186,7 @@ class AudioEngine(context: Context) {
 
     fun close() {
         closed = true
+        if (ExportAudio.mixFor === mixFor) ExportAudio.mixFor = null
         rebuild.shutdownNow()
         synchronized(rebuildLock) { pendingScene = null }
         TextBlips.listeners -= blipsReady

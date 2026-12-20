@@ -1448,7 +1448,7 @@
     "Tường",
     "Hitbox"
    ],
-   "description": "Một bức tường vô hình cho nhân vật 2D Sprite Controller. Thêm vào bất kỳ lớp nào, lớp null dùng rất tốt, rồi chọn hình vuông, tam giác hoặc hình tròn với chiều rộng và chiều cao riêng; nó cũng di chuyển, xoay và co giãn theo lớp. Khi bạn điều khiển nhân vật bằng joystick, nhân vật không thể đi xuyên collider và sẽ trượt dọc theo cạnh. Đường viền chỉ hiện khi lớp được chọn hoặc bộ điều khiển đang mở, và collider không bao giờ thay đổi giao diện hay kết quả xuất của lớp.",
+   "description": "Một bức tường vô hình cho Sprite Controller và Vật lý văn bản. Thêm vào bất kỳ lớp nào, lớp null dùng rất tốt, rồi chọn hình vuông, tam giác hoặc hình tròn với chiều rộng và chiều cao riêng; nó cũng di chuyển, xoay và co giãn theo lớp. Đường viền chỉ hiện khi lớp được chọn hoặc bộ điều khiển đang mở, và collider không bao giờ thay đổi giao diện hay kết quả xuất của lớp.",
    "name": "2D Collider",
    "params": {
     "height": {
@@ -6834,6 +6834,9 @@
    }
   },
   "radialblur": {
+   "aliases": [
+    "Nhòe xuyên tâm"
+   ],
    "description": "Làm nhòe thu phóng tỏa tròn bằng cách lấy trung bình các mẫu dọc theo những tia từ một điểm tâm, với cường độ điều chỉnh được. Khi bật Thích ứng, các vệt dài ra theo khoảng cách tới tâm; khi tắt, mọi vệt dài bằng nhau.",
    "name": "Nhòe thu phóng",
    "params": {
@@ -9348,6 +9351,62 @@
     }
    }
   },
+  "textphysics": {
+   "description": "Làm các chữ rơi theo trọng lực và vỡ tan khi chạm cạnh màn hình, sàn hoặc một lớp khác. Mặc định dùng Cạnh màn hình; chọn Sàn để chỉnh độ cao sàn, hoặc Lớp để va chạm với một lớp khác trong dự án.",
+   "name": "Vật lý văn bản",
+   "params": {
+    "bounce": {
+     "label": "Nảy"
+    },
+    "colliderLayer": {
+     "label": "Lớp"
+    },
+    "colliderMode": {
+     "label": "Va chạm",
+     "options": [
+      "Sàn",
+      "Lớp",
+      "Cạnh màn hình"
+     ]
+    },
+    "fadeAfterImpact": {
+     "label": "Mờ dần"
+    },
+    "fadeDelay": {
+     "label": "Độ trễ mờ dần"
+    },
+    "fadeDuration": {
+     "label": "Thời lượng mờ dần"
+    },
+    "floorY": {
+     "label": "Độ cao sàn"
+    },
+    "friction": {
+     "label": "Ma sát"
+    },
+    "gravity": {
+     "label": "Trọng lực"
+    },
+    "gravityAngle": {
+     "label": "Hướng"
+    },
+    "seed": {
+     "label": "Seed"
+    },
+    "shatterForce": {
+     "label": "Lực phân tán"
+    },
+    "solidUntilImpact": {
+     "label": "Cứng cho đến khi va chạm"
+    },
+    "spin": {
+     "label": "Xoay"
+    },
+    "startTime": {
+     "label": "Thời điểm bắt đầu"
+    }
+   }
+  },
   "textprogress": {
    "description": "Hiển thị văn bản giữa Bắt đầu và Kết thúc, theo ký tự, từ hoặc dòng, kèm tùy chọn mờ dần, trượt, thay đổi tỷ lệ hoặc làm mờ.",
    "name": "Tiến trình văn bản",
@@ -9869,6 +9928,33 @@
       "Cổ điển",
       "Tiêu chuẩn"
      ]
+    }
+   }
+  },
+  "timeslice": {
+   "aliases": [
+    "Quét khe",
+    "Dịch chuyển thời gian"
+   ],
+   "description": "Cắt khung hình thành các dải hoặc vòng và hiển thị lớp ở một thời điểm khác nhau trong từng phần, nên chuyển động bị lệch và nhòe qua các lát. Dùng được cho video, ảnh, văn bản và hình khối.",
+   "name": "Cắt lát thời gian",
+   "params": {
+    "direction": {
+     "label": "Hướng",
+     "options": [
+      "Trái sang phải",
+      "Phải sang trái",
+      "Trên xuống dưới",
+      "Dưới lên trên",
+      "Từ tâm ra ngoài",
+      "Từ mép vào trong"
+     ]
+    },
+    "frames": {
+     "label": "Khung hình mỗi lát"
+    },
+    "slices": {
+     "label": "Số lát"
     }
    }
   },

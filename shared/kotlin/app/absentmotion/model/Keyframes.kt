@@ -132,11 +132,19 @@ fun XmlNode.valueAt(time: Float): String? {
     val b = keys[next]
     val u = (t - a.t) / (b.t - a.t)
     val easing = b.e
+    if (easing == HoldEasing) return a.v
     val factor = if (easing.isNullOrEmpty()) u else {
         val parsed = Easing.parse(easing)
         if (parsed.type == "cubicBezier") parsed.at(u) else NativeEngine.ease(easing, u)
     }
     return blend(a.v, b.v, factor)
+}
+
+fun XmlNode.keySegment(time: Float): Int {
+    val keys = keyframes
+    if (keys.isEmpty() || !time.isFinite()) return 0
+    val t = loopTime(time, keys.first().t, keys.last().t)
+    return keys.count { it.t <= t }
 }
 
 private fun XmlNode.loopTime(t: Float, start: Float, end: Float): Float {
@@ -225,7 +233,7 @@ fun XmlNode.withValueAt(t: Float, value: String, snap: ClosedFloatingPointRange<
         }
     }
     val here = keys.indexOfFirst { it.t in snap }
-    return withKeyframes(if (here >= 0) keys.toMutableList().also { it[here] = it[here].copy(v = value) } else keys + Keyframe(t, value))
+    return withKeyframes(if (here >= 0) keys.toMutableList().also { it[here] = it[here].copy(t = minOf(it[here].t, t), v = value) } else keys + Keyframe(t, value))
 }
 
 fun XmlNode.keyframeAt(snap: ClosedFloatingPointRange<Float>): Int = keyframes.indexOfFirst { it.t in snap }

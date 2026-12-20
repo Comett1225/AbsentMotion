@@ -431,7 +431,7 @@ internal suspend fun <T> watched(stallMs: Long = StallMs, block: suspend (alive:
     }
 }
 
-internal fun Scene.communityBytes(access: MediaAccess): Long = packageBytes() + packedFonts(access).sumOf { it.length() } + toXml().length + (128L shl 10)
+internal fun Scene.communityBytes(access: MediaAccess): Long = packageBytes() + packedFonts(access).sumOf { it.length() } + savedNode().xmlBytes() + (128L shl 10)
 
 private fun Scene.packedFonts(access: MediaAccess): Set<File> = fontNames().mapNotNull { access.importedFont(it) }.toSet()
 
@@ -454,8 +454,17 @@ internal fun communityInfo(scene: Scene, details: CommunityDetails, madeWith: St
 
 internal const val CommunityThumbnail = "community/thumb.webp"
 
-private fun app.absentmotion.model.XmlNode.effectIds(): Set<String> =
-    (if (name == "effect") setOfNotNull(this["id"]) else emptySet()) + children.flatMap { it.effectIds() }
+private fun app.absentmotion.model.XmlNode.effectIds(): Set<String> {
+    val out = HashSet<String>()
+    val stack = ArrayDeque<app.absentmotion.model.XmlNode>()
+    stack.addLast(this)
+    while (stack.isNotEmpty()) {
+        val node = stack.removeLast()
+        if (node.name == "effect") node["id"]?.let(out::add)
+        for (child in node.children) stack.addLast(child)
+    }
+    return out
+}
 
 internal suspend fun writeProjectPackage(scene: Scene, xml: String, out: OutputStream, access: MediaAccess, open: (String) -> InputStream?, progress: (Float) -> Unit) =
     writeProjectPackage(scene, xml, out, access, open, null, effects = emptyMap(), progress = progress)
@@ -469,8 +478,9 @@ internal suspend fun writeProjectPackage(
 ) {
     val allowed = ImportLimits().unpacked - PACKAGE_MARGIN
     val effectBytes = effects.values.sumOf { it.size.toLong() }
+    val fontBytes = scene.packedFonts(access).sumOf { it.length() }
     checkAddedEffectBundleSize(effectBytes)
-    if (scene.packageBytes() + effectBytes > allowed) throw ExportError(txt(R.string.export_package_too_large, (allowed shr 20).toString()))
+    if (scene.packageBytes() + fontBytes + effectBytes > allowed) throw ExportError(txt(R.string.export_package_too_large, (allowed shr 20).toString()))
     val uris = scene.node.storedMediaUris().toList()
     val limit = ImportLimits().entries
     val entries = 2 + effects.size + scene.packedFonts(access).size +
@@ -499,6 +509,7 @@ internal suspend fun writeProjectPackage(
     }
     val byteCount = app.absentmotion.model.XmlByteCount().also { it.writeUtf8(writeXml) }.bytes
     if (byteCount > Importer.OwnXml || scene.node.nodeCount() > XmlNode.PROJECT_NODES) throw ExportError(txt(R.string.library_err_project_too_large, (Importer.OwnXml shr 20).toString()))
+    var remaining = allowed - byteCount - effectBytes - fontBytes
     ZipOutputStream(out.buffered()).use { zip ->
         zip.setLevel(0)
         zip.putNextEntry(ZipEntry("project.xml"))
@@ -517,7 +528,9 @@ internal suspend fun writeProjectPackage(
                 var copied = 0L
                 for (part in parts) {
                     zip.putNextEntry(ZipEntry("media/${i + 1}_model/${part.name}"))
-                    copied = part.inputStream().use { it.copyChunks(zip, copied) { done -> step(done.toFloat() / total) } }
+                    val next = part.inputStream().use { it.copyChunks(zip, copied, remaining, allowed) { done -> step(done.toFloat() / total) } }
+                    remaining -= next - copied
+                    copied = next
                     zip.closeEntry()
                 }
                 record.put("entry", "media/${i + 1}_model/${main.name}")
@@ -528,7 +541,8 @@ internal suspend fun writeProjectPackage(
                 if (input != null) {
                     zip.putNextEntry(ZipEntry(entry))
                     val total = scene.media(uri)?.size?.takeIf { it > 0 }
-                    input.use { it.copyChunks(zip, 0) { done -> step(if (total == null) 0f else done.toFloat() / total) } }
+                    val written = input.use { it.copyChunks(zip, 0, remaining, allowed) { done -> step(if (total == null) 0f else done.toFloat() / total) } }
+                    remaining -= written
                     zip.closeEntry()
                     record.put("entry", entry)
                 }
@@ -568,13 +582,14 @@ private fun checkAddedEffectBundleSize(bytes: Long) {
     }
 }
 
-private suspend fun InputStream.copyChunks(out: OutputStream, start: Long, copied: (Long) -> Unit): Long {
+private suspend fun InputStream.copyChunks(out: OutputStream, start: Long, limit: Long, allowed: Long, copied: (Long) -> Unit): Long {
     val buffer = ByteArray(1 shl 20)
     var done = start
     while (true) {
         currentCoroutineContext().ensureActive()
         val count = read(buffer)
         if (count < 0) return done
+        if (done - start + count > limit) throw ExportError(txt(R.string.export_package_too_large, (allowed shr 20).toString()))
         out.write(buffer, 0, count)
         done += count
         copied(done)

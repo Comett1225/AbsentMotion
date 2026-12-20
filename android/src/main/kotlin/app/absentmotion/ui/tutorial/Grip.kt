@@ -31,6 +31,8 @@ internal class GripWatch(private val publish: (Boolean) -> Unit) {
 internal class GripCallback(val base: Window.Callback, private val watch: GripWatch) : Window.Callback by base {
     var live = true
 
+    fun interrupt() = watch.interrupt()
+
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
         if (live) watch.touch(event.actionMasked)
         return base.dispatchTouchEvent(event)
@@ -55,13 +57,14 @@ internal class GripCallback(val base: Window.Callback, private val watch: GripWa
 internal class GripLink private constructor(private val window: Window, private val callback: GripCallback) {
     fun release() {
         callback.live = false
+        callback.interrupt()
         if (window.callback === callback) window.callback = callback.base
     }
 
     companion object {
         fun attach(window: Window, watch: GripWatch): GripLink? {
             val current = window.callback ?: return null
-            val base = if (current is GripCallback) current.also { it.live = false }.base else current
+            val base = if (current is GripCallback) current.also { it.live = false; it.interrupt() }.base else current
             val callback = GripCallback(base, watch)
             window.callback = callback
             return GripLink(window, callback)

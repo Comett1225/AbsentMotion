@@ -229,7 +229,7 @@ struct Lane {
                 frames.clear();
                 pictures.clear();
             }
-            const int64_t reach = want + ahead * std::max<int64_t>(1, stride);
+            const int64_t reach = want + ahead * std::clamp<int64_t>(stride, 1, 8);
             const auto below = frames.lower_bound(want);
             const int64_t kept = below == frames.begin() ? -1 : std::prev(below)->first;
             std::erase_if(frames, [&](const auto& e) { return (e.first < want && e.first != kept) || e.first > reach; });
@@ -299,6 +299,17 @@ struct Lane {
     }
 };
 
+void Retire(std::unique_ptr<Lane> lane) {
+    if (!lane) return;
+    lane->shown.reset();
+    {
+        std::lock_guard<std::mutex> hold(lane->lock);
+        lane->quit = true;
+    }
+    lane->wake.notify_all();
+    std::thread([dead = std::move(lane)]() mutable { dead.reset(); }).detach();
+}
+
 struct Video {
     std::string path;
     std::vector<std::unique_ptr<Lane>> lanes;
@@ -311,7 +322,10 @@ struct Video {
     Lane* route(int64_t index, int64_t layer, bool warm = false) {
         const auto now = std::chrono::steady_clock::now();
         const int side = WantedSide.load();
-        lanes.erase(std::remove_if(lanes.begin(), lanes.end(), [&](const auto& lane) { return lane->side != side; }), lanes.end());
+        for (auto it = lanes.begin(); it != lanes.end();) {
+            if ((*it)->side != side) { Retire(std::move(*it)); it = lanes.erase(it); }
+            else ++it;
+        }
         if (warm && shownSinceWarm) {
             lastBatch = batch;
             batch = now;
@@ -356,6 +370,7 @@ struct Video {
         while (lanes.size() > kKeptLanes) {
             auto stale = std::min_element(lanes.begin(), lanes.end(), [](const auto& a, const auto& b) { return a->usedAt < b->usedAt; });
             if (stale->get() == best || now - (*stale)->usedAt <= kForgotten) break;
+            Retire(std::move(*stale));
             lanes.erase(stale);
         }
         for (auto& lane : lanes) {

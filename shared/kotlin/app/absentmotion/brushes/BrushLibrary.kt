@@ -29,10 +29,10 @@ class BrushLibrary(context: Context) {
         for (brush in brushes) {
             val target = File(dir, "${brush.id}.ambrush")
             if (target.isFile) { failures += brush.name to BrushProblem.Duplicate; continue }
-            val bytes = brush.encode()
-            if (bytes.size > BrushFileMaxBytes) { failures += brush.name to BrushProblem.TooLarge; continue }
             val part = File(dir, "${brush.id}.part")
             try {
+                val bytes = brush.encode()
+                if (bytes.size > BrushFileMaxBytes) { failures += brush.name to BrushProblem.TooLarge; continue }
                 part.writeBytes(bytes)
                 if (!part.renameTo(target)) failures += brush.name to BrushProblem.Unreadable
             } catch (_: Exception) {

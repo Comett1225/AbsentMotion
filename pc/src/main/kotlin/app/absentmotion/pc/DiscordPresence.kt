@@ -28,6 +28,7 @@ class DiscordClient(
 ) {
     @Volatile private var running = false
     @Volatile private var link: DiscordLink? = null
+    private val runId = java.util.concurrent.atomic.AtomicLong()
     private var thread: Thread? = null
 
     val active get() = running
@@ -36,13 +37,15 @@ class DiscordClient(
     fun start() {
         if (running || !validId(appId)) return
         running = true
-        thread = Thread(::loop, "discord-presence").apply { isDaemon = true; start() }
+        val myRun = runId.incrementAndGet()
+        thread = Thread({ loop(myRun) }, "discord-presence").apply { isDaemon = true; start() }
     }
 
     @Synchronized
     fun stop() {
         if (!running) return
         running = false
+        runId.incrementAndGet()
         val current = link
         val worker = thread
         thread = null
@@ -53,26 +56,30 @@ class DiscordClient(
         }, "discord-presence-stop").apply { isDaemon = true; start() }
     }
 
-    private fun loop() {
-        while (running) {
+    private fun isCurrent(myRun: Long) = running && runId.get() == myRun
+
+    private fun loop(myRun: Long) {
+        while (isCurrent(myRun)) {
             val opened = runCatching { connect() }.getOrNull()
-            if (opened == null) { pause(); continue }
+            if (opened == null) { pause(myRun); continue }
+            if (!isCurrent(myRun)) { runCatching { opened.close() }; return }
             link = opened
-            runCatching { session(opened) }
+            runCatching { session(opened, myRun) }
             runCatching { opened.close() }
-            link = null
-            if (running) pause()
+            if (link === opened) link = null
+            if (isCurrent(myRun)) pause(myRun)
         }
     }
 
-    private fun pause() {
+    private fun pause(myRun: Long) {
+        if (!isCurrent(myRun)) return
         try { Thread.sleep(retryMillis) } catch (_: InterruptedException) {}
     }
 
-    private fun session(opened: DiscordLink) {
+    private fun session(opened: DiscordLink, myRun: Long) {
         frame(opened.output, 0, "{\"v\":1,\"client_id\":\"$appId\"}")
         var ready = false
-        while (running) {
+        while (isCurrent(myRun)) {
             val (op, _) = read(opened.input)
             when (op) {
                 2 -> return

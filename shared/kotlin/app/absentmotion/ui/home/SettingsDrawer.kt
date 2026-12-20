@@ -142,6 +142,7 @@ fun SettingsDrawer(settings: AppSettings, drawer: androidx.compose.material3.Dra
     when (open) {
         "language" -> LanguageDialog { open = null }
         "help" -> HelpScreen { open = null }
+        "shortcuts" -> HelpScreen("keyboard-shortcuts.html") { open = null }
         "about" -> AboutScreen(settings) { open = null }
         "crash" -> CrashLogsScreen { open = null }
         "whatsNew" -> CurrentWhatsNew(settings) { open = null }
@@ -175,7 +176,10 @@ internal fun QuickItem(id: String, settings: AppSettings, onAdvanced: () -> Unit
         "app" -> AppCard(settings) { onOpen("whatsNew") }
         "advanced" -> LinkRow(stringResource(R.string.settings_advanced_open), onClick = onAdvanced)
         "language" -> LinkRow(stringResource(R.string.settings_language), currentLanguage(LocalContext.current).nativeName) { onOpen(id) }
-        "help" -> LinkRow(stringResource(R.string.settings_help)) { onOpen(id) }
+        "help" -> Column(verticalArrangement = Arrangement.spacedBy(CardGap)) {
+            LinkRow(stringResource(R.string.settings_help)) { onOpen(id) }
+            if (app.absentmotion.ui.adaptive.DeskLayout.keyboard) LinkRow(stringResource(R.string.desk_shortcuts)) { onOpen("shortcuts") }
+        }
         "tutorial" -> app.absentmotion.ui.tutorial.TutorialRows(settings)
         "about" -> LinkRow(stringResource(R.string.settings_about)) { onOpen(id) }
         "report" -> {
@@ -355,8 +359,82 @@ internal fun EditorBehaviorRows(settings: AppSettings) {
 
 @Composable
 internal fun EditorEmojiRow(settings: AppSettings) {
-    ChoicesBlock(R.string.settings_emoji) {
-        Choices(listOf(R.string.settings_emoji_system, R.string.settings_emoji_android), if (settings.androidEmoji) 1 else 0) { settings.androidEmoji = it == 1 }
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var importing by remember { mutableStateOf(false) }
+    val picker = rememberDocumentPicker { uri ->
+        if (uri == null || importing) return@rememberDocumentPicker
+        importing = true
+        scope.launch {
+            try {
+                when (val result = withContext(Dispatchers.IO) { settings.importCustomEmoji(uri) }) {
+                    is AppSettings.CustomEmojiImport.Saved -> settings.setCustomEmoji(result.fileName, result.displayName)
+                    is AppSettings.CustomEmojiImport.Failed -> {
+                        if (settings.validCustomEmojiFile() == null) settings.fallbackCustomEmoji()
+                        val message = if (result.problem == app.absentmotion.fonts.FontProblem.TooLarge) {
+                            R.string.settings_emoji_too_large
+                        } else {
+                            R.string.settings_emoji_invalid
+                        }
+                        Toast.makeText(context, context.getString(message), Toast.LENGTH_LONG).show()
+                    }
+                }
+            } finally {
+                importing = false
+            }
+        }
+    }
+    LaunchedEffect(settings.emojiStyle, settings.customEmojiFileName) {
+        if (settings.emojiStyle == app.absentmotion.fonts.EmojiStyle.Custom && settings.validCustomEmojiFile() == null) {
+            val message = if (settings.customEmojiExists()) R.string.settings_emoji_invalid else R.string.settings_emoji_missing
+            settings.fallbackCustomEmoji()
+            Toast.makeText(context, context.getString(message), Toast.LENGTH_LONG).show()
+        }
+    }
+    val shownName = settings.customEmojiName?.takeIf { settings.effectiveEmojiStyle == app.absentmotion.fonts.EmojiStyle.Custom }
+    ChoicesBlock(
+        R.string.settings_emoji,
+        note = if (shownName != null) {
+            {
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(
+                        shownName,
+                        Modifier.weight(1f),
+                        color = Am.HomeMid,
+                        fontSize = if (DESK) 13.sp else 12.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        stringResource(R.string.settings_emoji_change),
+                        Modifier.clip(RoundedCornerShape(6.dp)).deskPress(6.dp).clickable(enabled = !importing) { picker.launch() }.padding(horizontal = 8.dp, vertical = 4.dp),
+                        color = Am.HomeAccent,
+                        fontSize = if (DESK) 13.sp else 12.sp,
+                        fontWeight = FontWeight.Medium,
+                        maxLines = 1,
+                    )
+                }
+            }
+        } else null,
+    ) {
+        Choices(
+            listOf(R.string.settings_emoji_system, R.string.settings_emoji_android, R.string.settings_emoji_custom),
+            settings.effectiveEmojiStyle.ordinal,
+        ) { index ->
+            if (importing) return@Choices
+            when (app.absentmotion.fonts.EmojiStyle.entries[index]) {
+                app.absentmotion.fonts.EmojiStyle.System -> settings.emojiStyle = app.absentmotion.fonts.EmojiStyle.System
+                app.absentmotion.fonts.EmojiStyle.Android -> settings.emojiStyle = app.absentmotion.fonts.EmojiStyle.Android
+                app.absentmotion.fonts.EmojiStyle.Custom -> {
+                    if (settings.validCustomEmojiFile() != null) settings.emojiStyle = app.absentmotion.fonts.EmojiStyle.Custom
+                    else picker.launch()
+                }
+            }
+        }
     }
 }
 
@@ -506,20 +584,6 @@ private fun ChoicesBlock(@StringRes label: Int, note: (@Composable () -> Unit)? 
         note()
     }
     Spacer(Modifier.height(10.dp))
-}
-
-@Composable
-internal fun UnsignedToolsRow(settings: AppSettings) {
-    var ask by remember { mutableStateOf(false) }
-    SwitchRow(stringResource(R.string.settings_unsigned_tools), settings.allowUnsignedTools, enabled = true) { if (it) ask = true else settings.allowUnsignedTools = false }
-    if (ask) AppDialog(
-        onDismissRequest = { ask = false },
-        title = { Text(stringResource(R.string.settings_unsigned_tools_title), color = Am.Navy) },
-        text = { Text(stringResource(R.string.settings_unsigned_tools_text), color = Am.Navy) },
-        confirmButton = { DialogPill(stringResource(R.string.settings_unsigned_tools_allow)) { ask = false; settings.allowUnsignedTools = true } },
-        dismissButton = { DialogPill(stringResource(R.string.cancel), primary = false) { ask = false } },
-        containerColor = Am.Card,
-    )
 }
 
 @Composable

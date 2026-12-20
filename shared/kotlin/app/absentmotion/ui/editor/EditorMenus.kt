@@ -3,6 +3,9 @@ package app.absentmotion.ui.editor
 import app.absentmotion.ui.editor.panels.buttonLabel
 import app.absentmotion.ui.adaptive.deskLayout
 import app.absentmotion.platform.Toast
+import app.absentmotion.editor.StyleClipboard
+import app.absentmotion.editor.canPasteStyle
+import app.absentmotion.editor.pasteStyleOnChosen
 import app.absentmotion.editor.selectAll
 import app.absentmotion.editor.removeAllBookmarks
 import androidx.compose.foundation.Canvas
@@ -44,6 +47,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import app.absentmotion.library.PreviewQuality
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.produceState
@@ -88,6 +94,8 @@ import app.absentmotion.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -180,6 +188,9 @@ internal fun MenuRow(
     trailing: ImageVector? = null,
     divider: Boolean = false,
     busy: Boolean = false,
+    trailingAction: (() -> Unit)? = null,
+    trailingDescription: String? = null,
+    trailingTag: String? = null,
     onClick: () -> Unit = {},
 ) {
     Box(
@@ -193,7 +204,15 @@ internal fun MenuRow(
                 Text(text, color = Am.OnDark, fontSize = if (deskLayout) 14.sp else 15.sp, lineHeight = if (subText == null) 20.sp else 19.5.sp, maxLines = 1)
                 if (subText != null) Text(subText, color = Am.OnDark, fontSize = deskSp(10f), lineHeight = 20.5.sp, maxLines = 1)
             }
-            if (trailing != null) Icon(trailing, null, Modifier.padding(end = 7.dp).size(24.dp), tint = Am.OnDark)
+            if (trailing != null) {
+                if (trailingAction == null) Icon(trailing, null, Modifier.padding(end = 7.dp).size(24.dp), tint = Am.OnDark)
+                else Box(
+                    Modifier.size(40.dp)
+                        .then(if (trailingTag != null) Modifier.testTag(trailingTag) else Modifier)
+                        .then(if (enabled) Modifier.clickable(role = Role.Button, onClick = trailingAction) else Modifier),
+                    Alignment.Center,
+                ) { Icon(trailing, trailingDescription, Modifier.size(24.dp), tint = Am.OnDark) }
+            }
             if (busy) CircularProgressIndicator(Modifier.padding(end = 14.dp).size(18.dp), color = Am.Accent, strokeWidth = 2.dp)
         }
     }
@@ -356,51 +375,77 @@ internal fun CopyPasteMenu(state: EditorState, below: Boolean = false, onDismiss
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     saved?.let { PresetSavedDialog(it, PresetStore(context), onDismiss); return }
+    val snapshot = StyleClipboard.snapshot
     MenuPopup(position, onDismiss) {
-        MenuRow(stringResource(R.string.menu_select_all_layers), enabled = state.scene.layers.isNotEmpty(), icon = ChromeIcons.SelectAll) {
-            state.selectAll()
-            onDismiss()
-        }
-        MenuRow(pluralStringResource(R.plurals.menu_duplicate_layers, count, count.toString()), enabled = count > 0, icon = ChromeIcons.Duplicate) {
-            state.duplicateChosen()
-            onDismiss()
-        }
-        MenuRow(stringResource(R.string.menu_save_preset), enabled = layer != null && canSavePreset(layer), icon = ChromeIcons.SavePreset) {
-            scope.launch {
-                saved = try {
-                    state.savePreset(PresetStore(context))
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    Toast.makeText(context, context.getString(R.string.preset_save_failed), Toast.LENGTH_LONG).show()
-                    null
+        if (styleOpen && snapshot != null) {
+            PasteStylePanel(
+                snapshot = snapshot,
+                selected = StyleClipboard.selection,
+                onToggle = StyleClipboard::toggle,
+                onBack = { styleOpen = false },
+                onCancel = onDismiss,
+                onPaste = {
+                    styleToast(context, state.pasteStyleOnChosen(StyleClipboard.activeSelection()))
+                    onDismiss()
+                },
+            )
+        } else {
+            MenuRow(stringResource(R.string.menu_select_all_layers), enabled = state.scene.layers.isNotEmpty(), icon = ChromeIcons.SelectAll) {
+                state.selectAll()
+                onDismiss()
+            }
+            MenuRow(pluralStringResource(R.plurals.menu_duplicate_layers, count, count.toString()), enabled = count > 0, icon = ChromeIcons.Duplicate) {
+                state.duplicateChosen()
+                onDismiss()
+            }
+            MenuRow(stringResource(R.string.menu_save_preset), enabled = layer != null && canSavePreset(layer), icon = ChromeIcons.SavePreset) {
+                scope.launch {
+                    saved = try {
+                        state.savePreset(PresetStore(context))
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        Toast.makeText(context, context.getString(R.string.preset_save_failed), Toast.LENGTH_LONG).show()
+                        null
+                    }
+                    if (saved == null) onDismiss()
                 }
-                if (saved == null) onDismiss()
+            }
+            MenuRow(
+                pluralStringResource(R.plurals.menu_copy_layers, count, count.toString()), enabled = count > 0, icon = ChromeIcons.Copy,
+                subText = stringResource(R.string.menu_with_its_style),
+            ) {
+                state.copySelected()
+                onDismiss()
+            }
+            MenuRow(pluralStringResource(R.plurals.menu_paste_layers, maxOf(1, state.pasteCount), maxOf(1, state.pasteCount).toString()), enabled = state.canPaste, icon = ChromeIcons.Paste) {
+                state.pasteLayer()
+                onDismiss()
+            }
+            val canPasteStyle = state.canPasteStyle
+            MenuRow(
+                stringResource(R.string.menu_paste_style),
+                enabled = canPasteStyle,
+                icon = ChromeIcons.PasteStyle,
+                trailing = ChromeIcons.ChevronRight,
+                trailingAction = if (canPasteStyle) ({ styleOpen = true }) else null,
+                trailingDescription = stringResource(R.string.style_options),
+                trailingTag = "paste-style-options",
+            ) {
+                styleToast(context, state.pasteStyleOnChosen())
+                onDismiss()
+            }
+            if (state.scene.isElement || state.inGroup) {
+                MenuRow(stringResource(R.string.menu_set_intro_end), divider = true) { state.markIntroEnd(); onDismiss() }
+                MenuRow(stringResource(R.string.menu_set_outro_start)) { state.markOutroStart(); onDismiss() }
+            }
+            val videos = remember(state.project.node) { state.project.videoUris() }
+            if (videos.isNotEmpty()) MenuRow(stringResource(R.string.menu_create_all_proxies), divider = true) {
+                videos.forEach { VideoProxies.create(context, it) }
+                onDismiss()
             }
         }
-        MenuRow(
-            pluralStringResource(R.plurals.menu_copy_layers, count, count.toString()), enabled = count > 0, icon = ChromeIcons.Copy,
-            subText = stringResource(R.string.menu_with_its_style),
-        ) {
-            state.copySelected()
-            onDismiss()
-        }
-        MenuRow(pluralStringResource(R.plurals.menu_paste_layers, maxOf(1, state.pasteCount), maxOf(1, state.pasteCount).toString()), enabled = state.canPaste, icon = ChromeIcons.Paste) {
-            state.pasteLayer()
-            onDismiss()
-        }
-        MenuRow(stringResource(R.string.menu_paste_style), enabled = layer != null && state.canPaste, icon = ChromeIcons.PasteStyle, trailing = ChromeIcons.ChevronRight) { styleOpen = true }
-        if (state.scene.isElement || state.inGroup) {
-            MenuRow(stringResource(R.string.menu_set_intro_end), divider = true) { state.markIntroEnd(); onDismiss() }
-            MenuRow(stringResource(R.string.menu_set_outro_start)) { state.markOutroStart(); onDismiss() }
-        }
-        val videos = remember(state.project.node) { state.project.videoUris() }
-        if (videos.isNotEmpty()) MenuRow(stringResource(R.string.menu_create_all_proxies), divider = true) {
-            videos.forEach { VideoProxies.create(context, it) }
-            onDismiss()
-        }
     }
-    Presence(styleOpen) { PasteStyleMenu(state) { styleOpen = false; onDismiss() } }
 }
 
 @Composable
@@ -511,7 +556,7 @@ internal fun ProjectSettingsPopup(state: EditorState, onDismiss: () -> Unit) {
     val position = remember(top) { FixedPosition(IntOffset(0, top)) }
     Popup(position, onDismiss, PopupProperties(focusable = true)) {
         Box(Modifier.size(area).presenceScrim(Color.Black.copy(alpha = 0.3f)).pointerInput(Unit) { detectTapGestures { onDismiss() } }) {
-            SettingsPanel(state, onDismiss, Modifier.align(Alignment.BottomCenter).presence(slide = 1f, fade = false))
+            SettingsPanel(state, onDismiss, Modifier.align(Alignment.BottomCenter).heightIn(max = area.height).presence(slide = 1f, fade = false))
         }
     }
 }
@@ -534,8 +579,10 @@ private fun SettingsPanel(state: EditorState, onDismiss: () -> Unit, modifier: M
         val (w, h) = sizeFor(ratio, short)
         change(width = w, height = h)
     }
+    var advanced by remember { mutableStateOf(false) }
+    val extra by androidx.compose.animation.core.animateDpAsState(if (advanced) 103.dp else 56.dp, app.absentmotion.ui.theme.Motion.fast(), label = "advanced")
     Column(
-        modifier.fillMaxWidth().height(if (scene.isElement) 447.dp else 377.dp).clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)).background(MenuBg)
+        modifier.fillMaxWidth().verticalScroll(rememberScrollState()).height((if (scene.isElement) 447.dp else 377.dp) + extra).clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)).background(MenuBg)
             .pointerInput(Unit) { detectTapGestures { } }
             .padding(horizontal = if (LocalWide.current) ((androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp.dp - 420.dp) / 2).coerceAtLeast(0.dp) else 0.dp),
     ) {
@@ -615,6 +662,27 @@ private fun SettingsPanel(state: EditorState, onDismiss: () -> Unit, modifier: M
                 }
             }
         }
+        AdvancedFold(advanced, { advanced = it }, stringResource(state.settings.previewQuality.label))
+        if (advanced) {
+            Spacer(Modifier.height(10.dp))
+            SettingRow(stringResource(R.string.preview_quality)) {
+                Dropdown(stringResource(state.settings.previewQuality.label)) { close ->
+                    PreviewQuality.entries.forEachIndexed { i, quality ->
+                        PickRow(stringResource(quality.label), divider = i < PreviewQuality.entries.lastIndex) { state.settings.previewQuality = quality; close() }
+                    }
+                }
+            }
+            if (deskLayout) {
+                Spacer(Modifier.height(10.dp))
+                SettingRow(stringResource(R.string.timeline_auto_scroll)) {
+                    val on = state.settings.timelineAutoScroll
+                    Dropdown(stringResource(if (on) R.string.audio_choice_on else R.string.audio_choice_off)) { close ->
+                        PickRow(stringResource(R.string.audio_choice_on), divider = true) { state.settings.timelineAutoScroll = true; close() }
+                        PickRow(stringResource(R.string.audio_choice_off), divider = false) { state.settings.timelineAutoScroll = false; close() }
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -665,6 +733,20 @@ private fun AspectButton(w: Dp, h: Dp, selected: Boolean, name: String = "", onC
                 .then(if (selected) Modifier.border(1.dp, Am.Navy, shape) else Modifier),
             Alignment.Center, content = content,
         )
+    }
+}
+
+@Composable
+private fun AdvancedFold(open: Boolean, onOpen: (Boolean) -> Unit, chosen: String) {
+    val turn by androidx.compose.animation.core.animateFloatAsState(if (open) 180f else 0f, app.absentmotion.ui.theme.Motion.fast(), label = "fold")
+    Row(
+        Modifier.padding(start = 32.dp, end = 24.dp, top = 8.dp).fillMaxWidth().height(40.dp).clip(FieldShape).clickable { onOpen(!open) },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(stringResource(R.string.settings_section_advanced), color = Am.OnDark, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+        Box(Modifier.weight(1f).padding(horizontal = 12.dp).height(1.dp).background(MenuLine))
+        if (!open) Text(chosen, color = Am.OnDarkDim, fontSize = 14.sp, maxLines = 1)
+        Icon(ChromeIcons.ChevronDown, null, Modifier.padding(start = 6.dp).size(20.dp).graphicsLayer { rotationZ = turn }, tint = Am.OnDark)
     }
 }
 

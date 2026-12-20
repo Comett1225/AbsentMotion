@@ -1448,7 +1448,7 @@
     "Duvar",
     "Hitbox"
    ],
-   "description": "2D Sprite Controller karakteri için görünmez bir duvar. Herhangi bir katmana ekleyin (boş katman iyi çalışır) ve her biri kendi genişliği ve yüksekliğiyle kare, üçgen veya daire seçin; katmanla birlikte hareket eder, döner ve ölçeklenir. Karakteri joystick ile yönlendirirken çarpıştırıcının içine giremez ve kenarı boyunca kayar. Dış çizgi yalnızca katman seçiliyken veya kontrolcü açıkken görünür; çarpıştırıcı katmanın görünümünü ve dışa aktarımını asla değiştirmez.",
+   "description": "Sprite Controller ve Metin Fiziği için görünmez bir duvar. Herhangi bir katmana ekleyin (boş katman iyi çalışır) ve her biri kendi genişliği ve yüksekliğiyle kare, üçgen veya daire seçin; katmanla birlikte hareket eder, döner ve ölçeklenir. Dış çizgi yalnızca katman seçiliyken veya kontrolcü açıkken görünür; çarpıştırıcı katmanın görünümünü ve dışa aktarımını asla değiştirmez.",
    "name": "2D Çarpıştırıcı",
    "params": {
     "height": {
@@ -6834,6 +6834,9 @@
    }
   },
   "radialblur": {
+   "aliases": [
+    "Radyal Bulanıklık"
+   ],
    "description": "Bir merkez noktadan çıkan ışınlar boyunca örnekleri ortalayarak, gücü ayarlanabilen radyal bir yakınlaştırma bulanıklığı uygular. Uyarlanabilir açıkken izler merkezden uzaklaştıkça uzar; kapalıyken her iz aynı uzunluktadır.",
    "name": "Yakınlaştırma Bulanıklığı",
    "params": {
@@ -9348,6 +9351,62 @@
     }
    }
   },
+  "textphysics": {
+   "description": "Harfleri yerçekimiyle düşürür ve ekran kenarlarına, bir zemine ya da başka bir katmana çarptıklarında parçalar. Varsayılan olarak Ekran kenarları kullanılır; zemin yüksekliğini ayarlamak için Zemin'i, projedeki başka bir katmanla çarpışmak için Katman'ı seçin.",
+   "name": "Metin Fiziği",
+   "params": {
+    "bounce": {
+     "label": "Zıplama"
+    },
+    "colliderLayer": {
+     "label": "Katman"
+    },
+    "colliderMode": {
+     "label": "Çarpışma",
+     "options": [
+      "Zemin",
+      "Katman",
+      "Ekran kenarları"
+     ]
+    },
+    "fadeAfterImpact": {
+     "label": "Solarak kaybol"
+    },
+    "fadeDelay": {
+     "label": "Solma gecikmesi"
+    },
+    "fadeDuration": {
+     "label": "Solma süresi"
+    },
+    "floorY": {
+     "label": "Zemin yüksekliği"
+    },
+    "friction": {
+     "label": "Sürtünme"
+    },
+    "gravity": {
+     "label": "Yerçekimi"
+    },
+    "gravityAngle": {
+     "label": "Yön"
+    },
+    "seed": {
+     "label": "Seed"
+    },
+    "shatterForce": {
+     "label": "Dağılma gücü"
+    },
+    "solidUntilImpact": {
+     "label": "Çarpana kadar katı"
+    },
+    "spin": {
+     "label": "Döndürme"
+    },
+    "startTime": {
+     "label": "Başlangıç zamanı"
+    }
+   }
+  },
   "textprogress": {
    "description": "Metni Başlangıç ile Bitiş arasında karakter, kelime veya satır bazında gösterir; isteğe bağlı solmalar, kaydırmalar, ölçekleme veya bulanıklık uygular.",
    "name": "Metin ilerlemesi",
@@ -9869,6 +9928,33 @@
       "Klasik",
       "Standart"
      ]
+    }
+   }
+  },
+  "timeslice": {
+   "aliases": [
+    "Yarık Tarama",
+    "Zaman Kaydırma"
+   ],
+   "description": "Kareyi şeritlere veya halkalara böler ve her birinde katmanı farklı bir anda gösterir; böylece hareket dilimler arasında kayar ve izli görünür. Videolarda, resimlerde, metinlerde ve şekillerde çalışır.",
+   "name": "Zaman Dilimleme",
+   "params": {
+    "direction": {
+     "label": "Yön",
+     "options": [
+      "Soldan sağa",
+      "Sağdan sola",
+      "Yukarıdan aşağı",
+      "Aşağıdan yukarı",
+      "Merkezden dışa",
+      "Kenarlardan içe"
+     ]
+    },
+    "frames": {
+     "label": "Dilim başına kare"
+    },
+    "slices": {
+     "label": "Dilimler"
     }
    }
   },

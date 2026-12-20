@@ -3,6 +3,7 @@ package app.absentmotion
 import app.absentmotion.model.Layer
 import app.absentmotion.model.VideoTiming
 import app.absentmotion.model.XmlNode
+import app.absentmotion.model.playsBackward
 import app.absentmotion.model.remapped
 import app.absentmotion.model.reversedInTime
 import app.absentmotion.model.trimmedTo
@@ -27,6 +28,13 @@ class TimeRemapTest {
         assertEquals(0f, timing.speed(1500.0), 0.01f)
         assertEquals(1.5f, timing.speed(3000.0), 0.05f)
         assertEquals(500.0, timing.localMs(2000.0), 20.0)
+    }
+
+    @Test fun layersThatGoBackwardsInTheClipAreFound() {
+        assertTrue(remapped("0" to "4", "1" to "0").playsBackward)
+        assertTrue(remapped("0" to "0", "0.5" to "3", "1" to "1").playsBackward)
+        assertFalse(remapped("0" to "0", "0.5" to "2", "0.6" to "2", "1" to "4").playsBackward)
+        assertFalse(videoLayer(0, 4000).playsBackward)
     }
 
     @Test fun onlyRemappedLayersAreMarked() {

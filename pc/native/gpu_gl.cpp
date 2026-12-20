@@ -3,6 +3,8 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <map>
+#include <mutex>
 #include <string>
 #include "include/gpu/ganesh/GrDirectContext.h"
 #include "include/gpu/ganesh/gl/GrGLDirectContext.h"
@@ -101,6 +103,7 @@ using EglMakeCurrent = EGLBoolean (*)(EGLDisplay, EGLSurface, EGLSurface, EGLCon
 using EglGetCurrentContext = EGLContext (*)();
 using EglDestroyContext = EGLBoolean (*)(EGLDisplay, EGLContext);
 using EglDestroySurface = EGLBoolean (*)(EGLDisplay, EGLSurface);
+using EglTerminate = EGLBoolean (*)(EGLDisplay);
 using GlGetString = const unsigned char* (*)(unsigned);
 constexpr EGLint EGL_NONE = 0x3038, EGL_SURFACE_TYPE = 0x3033, EGL_PBUFFER_BIT = 0x0001, EGL_RENDERABLE_TYPE = 0x3040, EGL_OPENGL_BIT = 0x0008,
                  EGL_RED_SIZE = 0x3024, EGL_GREEN_SIZE = 0x3023, EGL_BLUE_SIZE = 0x3022, EGL_ALPHA_SIZE = 0x3021, EGL_WIDTH = 0x3057, EGL_HEIGHT = 0x3056;
@@ -114,6 +117,7 @@ struct GlGpu : DesktopGpu {
     EglGetCurrentContext currentContext = nullptr;
     EglDestroyContext destroyContext = nullptr;
     EglDestroySurface destroySurface = nullptr;
+    EglTerminate terminate = nullptr;
     EGLDisplay display = nullptr;
     EGLSurface surface = nullptr;
     EGLContext rc = nullptr;
@@ -134,6 +138,21 @@ struct GlGpu : DesktopGpu {
             destroyContext(display, rc);
         }
         if (surface) destroySurface(display, surface);
+        if (display && terminate) {
+            static std::mutex lock;
+            static std::map<EGLDisplay, int> refs;
+            bool last = false;
+            {
+                std::lock_guard<std::mutex> hold(lock);
+                auto it = refs.find(display);
+                if (it != refs.end() && --it->second == 0) {
+                    refs.erase(it);
+                    last = true;
+                }
+            }
+            if (last) terminate(display);
+        }
+        if (library) dlclose(library);
     }
     template <typename T> T symbol(const char* name) { return (T)dlsym(library, name); }
     bool start(EGLDisplay candidate) {
@@ -141,6 +160,10 @@ struct GlGpu : DesktopGpu {
         EGLint major = 0, minor = 0;
         if (!candidate || !initialize(candidate, &major, &minor)) return false;
         display = candidate;
+        static std::mutex lock;
+        static std::map<EGLDisplay, int> refs;
+        std::lock_guard<std::mutex> hold(lock);
+        refs[display]++;
         return true;
     }
     bool init() {
@@ -151,6 +174,7 @@ struct GlGpu : DesktopGpu {
         currentContext = symbol<EglGetCurrentContext>("eglGetCurrentContext");
         destroyContext = symbol<EglDestroyContext>("eglDestroyContext");
         destroySurface = symbol<EglDestroySurface>("eglDestroySurface");
+        terminate = symbol<EglTerminate>("eglTerminate");
         auto getDisplay = symbol<EglGetDisplay>("eglGetDisplay");
         auto bindApi = symbol<EglBindApi>("eglBindAPI");
         auto chooseConfig = symbol<EglChooseConfig>("eglChooseConfig");

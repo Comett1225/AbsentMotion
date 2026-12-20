@@ -305,15 +305,21 @@ internal fun ProjectLinkDialog(
                         activePicture = if (batch) card?.second else picture
                         downloadDone = 0L
                         downloadTotal = -1L
-                        val http = httpFor(candidate)
-                        active = http
+                        var http: TrustedHttp? = null
+                        val itemOpen = java.util.concurrent.atomic.AtomicBoolean(true)
+                        val titleRef = java.util.concurrent.atomic.AtomicReference<String?>(null)
+                        val templateRef = java.util.concurrent.atomic.AtomicReference<Boolean?>(null)
                         try {
+                            val client = httpFor(candidate)
+                            http = client
+                            active = client
                             withProjectLinkFile(
                                 candidate,
                                 context.cacheDir,
                                 http,
                                 onProgress = { done, total ->
                                     scope.launch {
+                                        if (!itemOpen.get()) return@launch
                                         downloadDone = done
                                         downloadTotal = total
                                         if (total > 0L) {
@@ -330,23 +336,26 @@ internal fun ProjectLinkDialog(
                                 bump(0.65f)
                                 val resultId = withContext(
                                     LinkProgressReporter { update ->
-                                        update.title?.takeIf { it.isNotBlank() }?.let { latestTitle = it }
-                                        update.template?.let { latestTemplate = it }
+                                        if (!itemOpen.get()) return@LinkProgressReporter
+                                        update.title?.takeIf { it.isNotBlank() }?.let { titleRef.set(it) }
+                                        update.template?.let { templateRef.set(it) }
                                         scope.launch {
+                                            if (!itemOpen.get()) return@launch
                                             update.fraction?.let { bump(0.65f + 0.34f * it.coerceIn(0f, 1f)) }
                                             update.title?.takeIf { it.isNotBlank() }?.let { activeTitle = it }
                                             update.detail?.takeIf { it.isNotBlank() }?.let { activeDetail = it }
-                                            update.template?.let { importedIsTemplate = it }
                                             val thumbFile = update.thumbnail
                                             if (thumbFile != null && activePicture == null) {
                                                 val decoded = withContext(Dispatchers.IO) { decodeThumbnail(thumbFile) }
-                                                if (decoded != null) activePicture = decoded
+                                                if (itemOpen.get() && decoded != null) activePicture = decoded
                                             }
                                         }
                                     },
                                 ) {
                                     onImport(Uri.fromFile(file), isAlightShare(candidate))
                                 }
+                                titleRef.get()?.let { latestTitle = it }
+                                templateRef.get()?.let { latestTemplate = it }
                                 if (resultId != null) {
                                     importedId = resultId
                                     importedIsTemplate = latestTemplate
@@ -376,7 +385,8 @@ internal fun ProjectLinkDialog(
                             }
                             failed += candidate to reason
                         } finally {
-                            http.abort()
+                            itemOpen.set(false)
+                            http?.abort()
                             active = null
                         }
                     }

@@ -338,7 +338,13 @@ private suspend fun versionThumbnail(version: ProjectVersions.Version, engine: E
         val (xml, scene) = missing
         val long = maxOf(scene.width, scene.height, 1)
         val temp = File(png.parentFile, png.name + ".tmp")
-        if (engine.stillPng(xml, scene.totalTime / 2, (160 * scene.width / long).coerceAtLeast(1), (160 * scene.height / long).coerceAtLeast(1), temp)) withContext(Dispatchers.IO) { temp.renameTo(png) }
+        try {
+            if (engine.stillPng(xml, scene.totalTime / 2, (160 * scene.width / long).coerceAtLeast(1), (160 * scene.height / long).coerceAtLeast(1), temp)) {
+                withContext(Dispatchers.IO) { temp.renameTo(png) }
+            }
+        } finally {
+            withContext(kotlinx.coroutines.NonCancellable + Dispatchers.IO) { temp.delete() }
+        }
     }
     withContext(Dispatchers.IO) { decodeThumbnail(png) }
 } catch (e: CancellationException) {

@@ -844,6 +844,44 @@ SuperFlux onset detection function and the librosa tempogram and dynamic-program
   WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
   THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+### Time Slice effect references (no code included)
+
+The Time Slice effect (`shared/cpp/styles.cpp`, `shared/kotlin/app/absentmotion/model/FeedbackTrail.kt`) was written for
+AbsentMotion. It redraws the layer at an earlier or later moment inside each strip or ring instead of reading pixels out of
+a frame buffer, so no code from these projects could be reused; they are named because their behaviour was studied:
+
+- ofxSlitScan, Copyright (c) 2010, 2011 James George, MIT licence, https://github.com/obviousjim/ofxSlitScan (a time
+  delay that grows across the frame, each part of the picture showing an older frame from the history).
+- openfx-misc SlitScan, Copyright (C) 2013-2018 INRIA, GNU GPL 2.0 or later, https://github.com/NatronGitHub/openfx-misc
+  (horizontal and vertical retime ramps with an offset per pixel row or column).
+
+### dyn4j 5.0.2
+
+Shared Android and desktop rigid-body solver, distributed under the BSD 3-Clause licence.
+
+Copyright (c) 2010-2021 William Bittle  http://www.dyn4j.org/
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted
+provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice, this list of conditions
+and the following disclaimer.
+* Redistributions in binary form must reproduce the above copyright notice, this list of conditions
+and the following disclaimer in the documentation and/or other materials provided with the
+distribution.
+* Neither the name of the copyright holder nor the names of its contributors may be used to endorse or
+promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR
+IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR
+CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER
+IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
 ---
 
 ## 4. Fonts, icons and effect thumbnails

@@ -179,11 +179,8 @@
     <string name="settings_vibration">การสั่น</string>
     <string name="settings_timeline_snap">การดูดติดในไทม์ไลน์</string>
     <string name="settings_legacy_rotation_dial">แป้นหมุนแบบเดิม</string>
-    <string name="settings_unsigned_tools">อนุญาตเครื่องมือที่ไม่ได้ลงนาม</string>
-    <string name="settings_unsigned_tools_title">อนุญาตเครื่องมือที่ไม่ได้ลงนามไหม</string>
-    <string name="settings_unsigned_tools_text">จากนั้นคุณจะเพิ่มเครื่องมือจากไฟล์ในเครื่องมือได้ เช่น เพื่อทดสอบเครื่องมือที่คุณสร้างเอง AbsentMotion ยังไม่ได้ตรวจสอบเครื่องมือเหล่านี้ ดังนั้นควรเพิ่มเฉพาะที่คุณไว้ใจ เครื่องมือยังคงทำได้เฉพาะสิ่งที่สิทธิ์ของมันอนุญาตเท่านั้น</string>
-    <string name="settings_unsigned_tools_allow">อนุญาต</string>
     <string name="editor_missing_media_list">ไฟล์เหล่านี้ถูกย้ายหรือถูกลบ แทนที่ไฟล์หนึ่งเพื่อแก้ไขทุกเลเยอร์ที่ใช้ไฟล์ชื่อนั้น</string>
+    <string name="editor_find_missing_media">ค้นหาในอุปกรณ์</string>
     <plurals name="editor_missing_layers">
         <item quantity="other">ใช้โดย %1$s เลเยอร์</item>
     </plurals>
@@ -194,6 +191,11 @@
     <string name="settings_emoji">สไตล์อีโมจิ</string>
     <string name="settings_emoji_system">ระบบ</string>
     <string name="settings_emoji_android">Android</string>
+    <string name="settings_emoji_change">เปลี่ยน</string>
+    <string name="settings_emoji_custom">กำหนดเอง</string>
+    <string name="settings_emoji_invalid">ไฟล์ฟอนต์อีโมจิไม่ถูกต้อง</string>
+    <string name="settings_emoji_missing">ไม่พบไฟล์ฟอนต์อีโมจิ</string>
+    <string name="settings_emoji_too_large">ฟอนต์อีโมจิมีขนาดเกิน 32 MB</string>
     <string name="settings_keep_media_copies">เก็บสำเนาสื่อที่นำเข้าไว้ในโปรเจกต์</string>
     <string name="settings_bundles_folder">โฟลเดอร์ชุด</string>
     <string name="settings_bundles_default">ใช้โฟลเดอร์ชุดเริ่มต้น</string>
@@ -313,6 +315,7 @@
     <string name="settings_level_low">ต่ำ</string>
     <string name="settings_level_high">สูง</string>
     <string name="settings_level_ultra">สูงสุด</string>
+    <string name="settings_preview_auto">อัตโนมัติ</string>
     <string name="settings_preview_full">เต็ม</string>
     <string name="settings_preview_half">ครึ่ง</string>
     <string name="settings_preview_quarter">1/4</string>
@@ -567,6 +570,7 @@
     <string name="home_save_project_failed">บันทึกโปรเจกต์ไม่ได้ โปรดเพิ่มพื้นที่ว่าง</string>
     <string name="home_collect_unreadable_project">อ่านโปรเจกต์นี้ไม่ได้</string>
     <string name="home_collect_already_kept">สื่อทั้งหมดถูกเก็บไว้ในโปรเจกต์แล้ว</string>
+    <string name="home_collect_missing">ไฟล์บางไฟล์หายไปและไม่พบ</string>
     <plurals name="home_collect_could_not_read">
         <item quantity="other">ไฟล์ %1$s ไฟล์หายไปหรืออ่านไม่ได้</item>
     </plurals>
@@ -748,6 +752,12 @@
     <string name="downloader_kbps">%1$d kbps</string>
     <string name="downloader_about_size">ประมาณ %1$s</string>
     <string name="downloader_downloading">กำลังดาวน์โหลด… %1$d%%</string>
+    <string name="downloader_notify_title">กำลังดาวน์โหลดวิดีโอ</string>
+    <string name="downloader_notify_done">ดาวน์โหลดเสร็จแล้ว</string>
+    <string name="downloader_notify_failed">ดาวน์โหลดไม่สำเร็จ</string>
+    <string name="import_notify_title">กำลังนำเข้าโปรเจกต์</string>
+    <string name="import_notify_done">นำเข้าเสร็จแล้ว</string>
+    <string name="import_notify_failed">นำเข้าไม่สำเร็จ</string>
     <string name="downloader_saved_many">บันทึก %1$d ไฟล์ไปที่ %2$s</string>
     <string name="downloader_new_project">โปรเจกต์ใหม่</string>
     <string name="downloader_error_unsupported">ไม่สามารถดาวน์โหลดลิงก์นี้ได้</string>
@@ -901,6 +911,15 @@
         <item quantity="other">%1$s (%2$s เลเยอร์)</item>
     </plurals>
     <string name="export_title">ส่งออกโปรเจกต์</string>
+    <string name="export_group">ส่งออกกลุ่ม</string>
+    <string name="dont_show_again">ไม่ต้องแสดงอีก</string>
+    <string name="presets_preview_on">ดูตัวอย่างพรีเซ็ตทั้งหมดบนรูปภาพหรือวิดีโอของคุณ</string>
+    <string name="presets_preview_clear">หยุดดูตัวอย่าง</string>
+    <string name="presets_back_up">สำรองพรีเซ็ต</string>
+    <string name="presets_load">โหลดพรีเซ็ต</string>
+    <string name="presets_backed_up">สำรองพรีเซ็ตแล้ว: %1$s</string>
+    <string name="presets_loaded">โหลดพรีเซ็ตแล้ว: %1$s</string>
+    <string name="presets_load_failed">โหลดพรีเซ็ตจากไฟล์นี้ไม่ได้</string>
     <string name="export_back">กลับ</string>
     <string name="export_info">ข้อมูล</string>
     <string name="export_anyway">ส่งออกต่อไป</string>
@@ -2641,6 +2660,11 @@
     <string name="desk_previous_frame">เฟรมก่อนหน้า</string>
     <string name="desk_next_frame">เฟรมถัดไป</string>
     <string name="desk_loop">เล่นวนซ้ำ</string>
+    <string name="hot_color_shadows">เงา</string>
+    <string name="hot_color_highlights">ไฮไลต์</string>
+    <string name="timeline_auto_scroll">เลื่อนไทม์ไลน์อัตโนมัติ</string>
+    <string name="desk_key_wheel_up">เลื่อนขึ้น</string>
+    <string name="desk_key_wheel_down">เลื่อนลง</string>
     <string name="desk_mute">ปิดเสียง</string>
     <string name="desk_add">เพิ่ม</string>
     <string name="desk_reveal_file">แสดงในตัวจัดการไฟล์</string>
@@ -3221,7 +3245,6 @@
     <string name="ctool_by">โดย %1$s</string>
     <string name="ctool_can_do">สิ่งที่ทำได้</string>
     <string name="ctool_changed">ไฟล์ของเครื่องมือนี้เปลี่ยนไปหลังจากเพิ่มแล้ว เพิ่มอีกครั้งจากชุมชน</string>
-    <string name="ctool_community_only">เพิ่มเครื่องมือได้จากชุมชนเท่านั้น</string>
     <string name="ctool_connects_to">เชื่อมต่อกับ</string>
     <string name="ctool_duplicate">เครื่องมือมีไฟล์เดียวกันสองครั้ง: %1$s</string>
     <string name="ctool_extra_file">เครื่องมือมีได้เฉพาะ tool.json, main.js, logo.svg, ไฟล์ WebAssembly, readme และใบอนุญาต พบ: %1$s</string>
@@ -3376,6 +3399,14 @@
     <string name="desk_key_canvas_zoom_in">ซูมเข้าตัวอย่าง</string>
     <string name="desk_key_canvas_zoom_out">ซูมออกตัวอย่าง</string>
     <string name="desk_key_canvas_reset">รีเซ็ตการซูมตัวอย่าง</string>
+    <string name="desk_key_move_left">ย้ายเลเยอร์ไปทางซ้าย</string>
+    <string name="desk_key_move_right">ย้ายเลเยอร์ไปทางขวา</string>
+    <string name="desk_key_move_up">ย้ายเลเยอร์ขึ้น</string>
+    <string name="desk_key_move_down">ย้ายเลเยอร์ลง</string>
+    <string name="desk_key_move_left_10">ย้ายเลเยอร์ไปทางซ้าย 10 พิกเซล</string>
+    <string name="desk_key_move_right_10">ย้ายเลเยอร์ไปทางขวา 10 พิกเซล</string>
+    <string name="desk_key_move_up_10">ย้ายเลเยอร์ขึ้น 10 พิกเซล</string>
+    <string name="desk_key_move_down_10">ย้ายเลเยอร์ลง 10 พิกเซล</string>
     <string name="smooth_slowmo">สโลว์โมชันลื่นไหล</string>
     <string name="smooth_slowmo_about">สร้างสโลว์โมชันด้วย AI ที่ลื่นไหลเป็นพิเศษสำหรับคลิปวิดีโอ</string>
     <string name="smooth_slowmo_pick">เลือกวิดีโอที่จะทำให้ช้าลง</string>
@@ -3487,4 +3518,11 @@
     <string name="sprite_record">บันทึก</string>
     <string name="sprite_run">วิ่ง</string>
     <string name="sprite_sprint">สปรินต์</string>
+    <string name="text_physics_collider_none">ไม่มี</string>
+    <string name="style_color_fill">สีและการเติม</string>
+    <string name="style_border_shadow">กรอบและเงา</string>
+    <string name="style_blending_opacity">การผสมและความทึบ</string>
+    <string name="style_move_transform">ย้ายและแปลง</string>
+    <string name="style_options">ตัวเลือกการวางสไตล์</string>
+    <string name="style_locked">เลเยอร์เป้าหมายถูกล็อก</string>
 </resources>

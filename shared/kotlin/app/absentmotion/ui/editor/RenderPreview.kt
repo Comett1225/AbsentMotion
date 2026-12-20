@@ -296,7 +296,7 @@ private fun AutomaticPreview(state: EditorState) {
                     while (!PreviewCache.idle()) delay(80)
                     fun current() = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && PreviewCache.idle() && !thermal.hot &&
                         !state.playing && !state.exportOpen && state.scene == request.key.scene && state.frame == request.frame &&
-                        state.settings.fullMotionBlur == request.key.accurateBlur && state.settings.androidEmoji == request.key.androidEmoji &&
+                        state.settings.fullMotionBlur == request.key.accurateBlur && state.settings.emojiCacheKey == request.key.emoji &&
                         state.settings.previewQuality.divisor == request.key.divisor &&
                         state.soloMode == 0 && !state.pixelMode && !state.gridMode && state.canvasZoom == 1f && state.canvasPan == Offset.Zero && state.drawing == null && state.panel != EditorPanel.EditText
                     if (current()) PreviewCache.prepare(state, context, ::current)

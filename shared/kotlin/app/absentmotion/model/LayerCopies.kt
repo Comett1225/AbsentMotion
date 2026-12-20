@@ -51,14 +51,17 @@ internal fun XmlNode.layerIdSet(): Set<Long> = HashSet<Long>().also { collectLay
 
 internal fun XmlNode.duplicateLayerIds(): Boolean {
     val seen = HashSet<Long>()
-    fun collect(node: XmlNode): Boolean {
+    val stack = ArrayDeque<XmlNode>()
+    stack.addLast(this)
+    while (stack.isNotEmpty()) {
+        val node = stack.removeLast()
         if (node.name in Scene.LAYER_TAGS) {
             val id = node["id"]?.toLongOrNull()
             if (id != null && id != 0L && !seen.add(id)) return true
         }
-        return node.children.any(::collect)
+        for (child in node.children) stack.addLast(child)
     }
-    return collect(this)
+    return false
 }
 
 internal fun XmlNode.withUniqueLayerIds(taken: Set<Long> = emptySet()): XmlNode {

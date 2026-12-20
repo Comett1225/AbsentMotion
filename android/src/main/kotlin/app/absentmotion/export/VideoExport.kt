@@ -458,6 +458,8 @@ private suspend fun encode(
     engine: EngineThread, scene: Scene, s: ExportSettings, out: FileDescriptor, audio: AudioMix?, width: Int, height: Int, frames: Int,
     hotAtStart: Boolean, pauseMs: () -> Long, note: (UiText) -> Unit, looks: (FrameLooks) -> Unit, sample: IntArray?, checkStorage: () -> Unit, progress: (Float) -> Unit,
 ) {
+    val pcm = audio != null && s.audio.codec == AudioCodec.Pcm
+    if (pcm && !PlatformFeatures.ffamp) throw ExportError(txt(R.string.export_support_no_encoder, s.audio.codec.label))
     val turn = turnsForEncoder(s, width, height)
     val displayWidth = if (turn) height else width
     val displayHeight = if (turn) width else height
@@ -467,7 +469,6 @@ private suspend fun encode(
     val stop = AtomicBoolean()
     val failure = AtomicReference<Throwable>()
     fun fail(t: Throwable) { failure.compareAndSet(null, t); stop.set(true) }
-    val pcm = audio != null && s.audio.codec == AudioCodec.Pcm
     val picture = try {
         if (ffampWritesMov(s, audio != null, PlatformFeatures.ffamp)) File.createTempFile("export", ".mp4") else null
     } catch (t: Throwable) {
@@ -556,11 +557,22 @@ private suspend fun encode(
             if (buffers && !turn && crop == null && Build.VERSION.SDK_INT >= 33) {
                 val writer = settingUp { ImageWriter.Builder(input).setMaxImages(3).setHardwareBufferFormat(HardwareBuffer.RGBA_8888)
                     .setUsage(HardwareBuffer.USAGE_GPU_COLOR_OUTPUT or HardwareBuffer.USAGE_GPU_SAMPLED_IMAGE).build() }
+                val writerClosed = AtomicBoolean()
+                val abandoned = AtomicBoolean()
+                fun closeWriter() { if (writerClosed.compareAndSet(false, true)) runCatching { writer.close() } }
                 val dequeuer = java.util.concurrent.Executors.newSingleThreadExecutor { Thread(it, "am-export-dequeue").apply { isDaemon = true } }
                 var pending: java.util.concurrent.Future<android.media.Image>? = null
                 try {
                     eachFrame { k, presentNs ->
-                        val future = dequeuer.submit<android.media.Image> { writer.dequeueInputImage() }
+                        val future = dequeuer.submit<android.media.Image> {
+                            val image = writer.dequeueInputImage()
+                            if (abandoned.get()) {
+                                runCatching { image.close() }
+                                closeWriter()
+                                throw java.util.concurrent.CancellationException()
+                            }
+                            image
+                        }
                         pending = future
                         val image = try {
                             if (future.isDone) future.get()
@@ -595,10 +607,11 @@ private suspend fun encode(
                         runCatching { encoder.stop() }
                         surface?.let { surface = null; it.release() }
                     }
+                    abandoned.set(true)
                     pending?.let { runCatching { it.get(1_500L, java.util.concurrent.TimeUnit.MILLISECONDS).close() } }
                     dequeuer.shutdownNow()
                     if (runCatching { dequeuer.awaitTermination(500L, java.util.concurrent.TimeUnit.MILLISECONDS) }.getOrDefault(false)) {
-                        runCatching { writer.close() }
+                        closeWriter()
                     }
                 }
             } else if (buffers) {
@@ -648,17 +661,32 @@ private suspend fun encode(
         withContext(NonCancellable + Dispatchers.IO) {
             stop.set(true)
             videoDone.set(true)
-            if (!joinBounded(workers, 1_500L)) {
+            val joined = if (!joinBounded(workers, 1_500L)) {
                 runCatching { encoder.stop() }
                 audioEncoder?.let { runCatching { it.stop() } }
                 joinBounded(workers, 1_000L)
+            } else {
+                true
             }
-            runCatching { encoder.stop() }; encoder.release(); surface?.let { surface = null; it.release() }
-            audioEncoder?.let { runCatching { it.stop() }; it.release() }
-            mux.release()
-            pictureFile?.close()
-            picture?.delete()
-            (audio as? java.io.Closeable)?.close()
+            if (joined) {
+                runCatching { encoder.stop() }; encoder.release(); surface?.let { surface = null; it.release() }
+                audioEncoder?.let { runCatching { it.stop() }; it.release() }
+                mux.release()
+                pictureFile?.close()
+                picture?.delete()
+                (audio as? java.io.Closeable)?.close()
+            } else {
+                val leftSurface = surface.also { surface = null }
+                thread(isDaemon = true, name = "am-export-reap") {
+                    workers.forEach { runCatching { it.join() } }
+                    runCatching { encoder.stop() }; runCatching { encoder.release() }; runCatching { leftSurface?.release() }
+                    audioEncoder?.let { runCatching { it.stop() }; runCatching { it.release() } }
+                    mux.release()
+                    runCatching { pictureFile?.close() }
+                    runCatching { picture?.delete() }
+                    runCatching { (audio as? java.io.Closeable)?.close() }
+                }
+            }
         }
     }
     progress(1f)
@@ -667,7 +695,7 @@ private suspend fun encode(
 private const val FRAME_WAIT_MS = 15_000L
 
 internal fun ffampWritesMov(s: ExportSettings, hasAudio: Boolean, ffamp: Boolean): Boolean =
-    hasAudio && s.audio.codec == AudioCodec.Pcm || s.container == Container.Mov && ffamp
+    ffamp && (hasAudio && s.audio.codec == AudioCodec.Pcm || s.container == Container.Mov)
 
 internal const val MovDrawnShare = 0.9f
 private const val CopyChunkBytes = 8L shl 20

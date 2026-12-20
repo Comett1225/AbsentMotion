@@ -1448,7 +1448,7 @@
     "Wand",
     "Hitbox"
    ],
-   "description": "Eine unsichtbare Wand für eine Figur des 2D-Sprite-Controllers. Füge sie einer beliebigen Ebene hinzu, eine Nullebene eignet sich gut, und wähle Quadrat, Dreieck oder Kreis mit eigener Breite und Höhe. Sie bewegt, dreht und skaliert sich mit der Ebene. Wenn du eine Figur mit dem Joystick steuerst, kann sie nicht in den Kollider laufen und gleitet an seinem Rand entlang. Der Umriss erscheint nur, solange die Ebene ausgewählt oder der Controller geöffnet ist, und der Kollider ändert nie das Aussehen oder den Export der Ebene.",
+   "description": "Eine unsichtbare Wand für den Sprite-Controller und die Text-Physik. Füge sie einer beliebigen Ebene hinzu, eine Nullebene eignet sich gut, und wähle Quadrat, Dreieck oder Kreis mit eigener Breite und Höhe. Sie bewegt, dreht und skaliert sich mit der Ebene. Der Umriss erscheint nur, solange die Ebene ausgewählt oder der Controller geöffnet ist, und der Kollider ändert nie das Aussehen oder den Export der Ebene.",
    "name": "2D-Kollider",
    "params": {
     "height": {
@@ -6834,6 +6834,9 @@
    }
   },
   "radialblur": {
+   "aliases": [
+    "Radialer Weichzeichner"
+   ],
    "description": "Erzeugt eine radiale Zoom-Unschärfe durch Mittelung von Abtastwerten entlang von Strahlen aus einem Mittelpunkt; die Stärke ist einstellbar. Mit „Adaptiv“ werden die Streifen mit dem Abstand zur Mitte länger; ausgeschaltet sind alle Streifen gleich lang.",
    "name": "Zoom-Unschärfe",
    "params": {
@@ -9348,6 +9351,62 @@
     }
    }
   },
+  "textphysics": {
+   "description": "Lässt Buchstaben unter Schwerkraft fallen und zerspringen, sobald sie auf die Bildschirmränder, einen Boden oder eine andere Ebene treffen. Standardmäßig werden die Bildschirmränder verwendet; wähle „Boden“, um die Bodenhöhe einzustellen, oder „Ebene“, um mit einer anderen Ebene im Projekt zu kollidieren.",
+   "name": "Text-Physik",
+   "params": {
+    "bounce": {
+     "label": "Abprall"
+    },
+    "colliderLayer": {
+     "label": "Ebene"
+    },
+    "colliderMode": {
+     "label": "Kollision",
+     "options": [
+      "Boden",
+      "Ebene",
+      "Bildschirmränder"
+     ]
+    },
+    "fadeAfterImpact": {
+     "label": "Ausblenden"
+    },
+    "fadeDelay": {
+     "label": "Ausblendverzögerung"
+    },
+    "fadeDuration": {
+     "label": "Ausblenddauer"
+    },
+    "floorY": {
+     "label": "Bodenhöhe"
+    },
+    "friction": {
+     "label": "Reibung"
+    },
+    "gravity": {
+     "label": "Schwerkraft"
+    },
+    "gravityAngle": {
+     "label": "Richtung"
+    },
+    "seed": {
+     "label": "Zufallswert"
+    },
+    "shatterForce": {
+     "label": "Streukraft"
+    },
+    "solidUntilImpact": {
+     "label": "Fest bis zum Aufprall"
+    },
+    "spin": {
+     "label": "Drehung"
+    },
+    "startTime": {
+     "label": "Startzeit"
+    }
+   }
+  },
   "textprogress": {
    "description": "Zeigt den Text zwischen Start und Ende, nach Zeichen, Wort oder Zeile, optional mit Ein-/Ausblenden, Gleiten, Skalieren oder Unschärfe.",
    "name": "Textfortschritt",
@@ -9869,6 +9928,33 @@
       "Klassisch",
       "Standard"
      ]
+    }
+   }
+  },
+  "timeslice": {
+   "aliases": [
+    "Slit-Scan",
+    "Zeitverschiebung"
+   ],
+   "description": "Teilt das Bild in Streifen oder Ringe und zeigt die Ebene in jedem zu einem anderen Zeitpunkt, sodass sich Bewegung versetzt und verschmiert über die Scheiben zieht. Funktioniert mit Videos, Bildern, Text und Formen.",
+   "name": "Zeitscheiben",
+   "params": {
+    "direction": {
+     "label": "Richtung",
+     "options": [
+      "Links nach rechts",
+      "Rechts nach links",
+      "Oben nach unten",
+      "Unten nach oben",
+      "Von der Mitte nach außen",
+      "Von außen nach innen"
+     ]
+    },
+    "frames": {
+     "label": "Frames pro Scheibe"
+    },
+    "slices": {
+     "label": "Scheiben"
     }
    }
   },

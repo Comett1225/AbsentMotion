@@ -108,4 +108,7 @@ internal fun mediaStripPicture(layer: Layer, scene: Scene, engine: EngineThread,
 
 private val icons = BoundedCache<IconKey, ImageBitmap>(256)
 
-internal fun dropShapeIcons() = icons.clear()
+internal fun dropShapeIcons() {
+    icons.clear()
+    synchronized(iconShapes) { iconShapes.clear() }
+}

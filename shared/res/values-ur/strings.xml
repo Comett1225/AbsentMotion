@@ -179,11 +179,8 @@
     <string name="settings_vibration">وائبریشن</string>
     <string name="settings_timeline_snap">ٹائم لائن میں اسنیپنگ</string>
     <string name="settings_legacy_rotation_dial">پرانا روٹیشن ڈائل</string>
-    <string name="settings_unsigned_tools">غیر دستخط شدہ ٹولز کی اجازت دیں</string>
-    <string name="settings_unsigned_tools_title">غیر دستخط شدہ ٹولز کی اجازت دیں؟</string>
-    <string name="settings_unsigned_tools_text">اس کے بعد آپ ٹولز میں فائل سے ٹولز شامل کر سکتے ہیں، مثلاً اپنا بنایا ہوا ٹول آزمانے کے لیے۔ ‏AbsentMotion نے ان ٹولز کی جانچ نہیں کی، اس لیے صرف قابلِ اعتماد ٹولز شامل کریں۔ ٹول پھر بھی صرف وہی کر سکتا ہے جس کی اس کی اجازتیں دیں۔</string>
-    <string name="settings_unsigned_tools_allow">اجازت دیں</string>
     <string name="editor_missing_media_list">یہ فائلیں منتقل یا حذف کر دی گئی ہیں۔ ایک فائل بدلنے سے اس نام کی فائل استعمال کرنے والی ہر لیئر ٹھیک ہو جائے گی۔</string>
+    <string name="editor_find_missing_media">ڈیوائس پر تلاش کریں</string>
     <plurals name="editor_missing_layers">
         <item quantity="one">‏%1$s لیئر میں استعمال ہوا</item>
         <item quantity="other">‏%1$s لیئرز میں استعمال ہوا</item>
@@ -195,6 +192,11 @@
     <string name="settings_emoji">ایموجی اسٹائل</string>
     <string name="settings_emoji_system">سسٹم</string>
     <string name="settings_emoji_android">Android</string>
+    <string name="settings_emoji_change">تبدیل کریں</string>
+    <string name="settings_emoji_custom">حسبِ ضرورت</string>
+    <string name="settings_emoji_invalid">ایموجی فونٹ فائل غلط ہے</string>
+    <string name="settings_emoji_missing">ایموجی فونٹ فائل موجود نہیں</string>
+    <string name="settings_emoji_too_large">ایموجی فونٹ 32 MB سے بڑا ہے</string>
     <string name="settings_keep_media_copies">پروجیکٹ میں امپورٹ شدہ میڈیا کی کاپی رکھیں</string>
     <string name="settings_bundles_folder">بنڈلز فولڈر</string>
     <string name="settings_bundles_default">ڈیفالٹ بنڈلز فولڈر استعمال کریں</string>
@@ -314,6 +316,7 @@
     <string name="settings_level_low">کم</string>
     <string name="settings_level_high">ہائی</string>
     <string name="settings_level_ultra">الٹرا</string>
+    <string name="settings_preview_auto">خودکار</string>
     <string name="settings_preview_full">پورا</string>
     <string name="settings_preview_half">آدھا</string>
     <string name="settings_preview_quarter">چوتھائی</string>
@@ -568,6 +571,7 @@
     <string name="home_save_project_failed">پروجیکٹ محفوظ نہیں ہو سکا۔ کچھ اسٹوریج خالی کریں۔</string>
     <string name="home_collect_unreadable_project">یہ پروجیکٹ پڑھا نہیں جا سکا۔</string>
     <string name="home_collect_already_kept">تمام میڈیا پہلے ہی پروجیکٹ میں محفوظ ہے۔</string>
+    <string name="home_collect_missing">کچھ فائلیں غائب ہیں اور نہیں ملیں۔</string>
     <plurals name="home_collect_could_not_read">
         <item quantity="one">‏%1$s فائل غائب ہے یا پڑھی نہیں جا سکی۔</item>
         <item quantity="other">‏%1$s فائلیں غائب ہیں یا پڑھی نہیں جا سکیں۔</item>
@@ -753,6 +757,12 @@
     <string name="downloader_kbps">%1$d kbps</string>
     <string name="downloader_about_size">تقریباً %1$s</string>
     <string name="downloader_downloading">ڈاؤن لوڈ ہو رہا ہے… %1$d%%</string>
+    <string name="downloader_notify_title">ویڈیو ڈاؤن لوڈ ہو رہی ہے</string>
+    <string name="downloader_notify_done">ڈاؤن لوڈ مکمل ہو گیا</string>
+    <string name="downloader_notify_failed">ڈاؤن لوڈ مکمل نہیں ہوا</string>
+    <string name="import_notify_title">پروجیکٹ امپورٹ ہو رہا ہے</string>
+    <string name="import_notify_done">امپورٹ مکمل ہو گیا</string>
+    <string name="import_notify_failed">امپورٹ مکمل نہیں ہوا</string>
     <string name="downloader_saved_many">‏%1$d فائلیں %2$s میں محفوظ ہو گئیں</string>
     <string name="downloader_new_project">نیا پروجیکٹ</string>
     <string name="downloader_error_unsupported">یہ لنک ڈاؤن لوڈ نہیں ہو سکتا۔</string>
@@ -912,6 +922,15 @@
         <item quantity="other">‏%1$s (%2$s لیئرز)</item>
     </plurals>
     <string name="export_title">پروجیکٹ ایکسپورٹ کریں</string>
+    <string name="export_group">گروپ ایکسپورٹ کریں</string>
+    <string name="dont_show_again">دوبارہ نہ دکھائیں</string>
+    <string name="presets_preview_on">اپنی تصویر یا ویڈیو پر تمام پریسیٹس کا پیش منظر دیکھیں</string>
+    <string name="presets_preview_clear">پیش منظر بند کریں</string>
+    <string name="presets_back_up">پریسیٹس کا بیک اپ لیں</string>
+    <string name="presets_load">پریسیٹس لوڈ کریں</string>
+    <string name="presets_backed_up">پریسیٹس کا بیک اپ لیا گیا: %1$s</string>
+    <string name="presets_loaded">پریسیٹس لوڈ ہو گئے: %1$s</string>
+    <string name="presets_load_failed">اس فائل سے پریسیٹس لوڈ نہیں ہو سکے</string>
     <string name="export_back">واپس</string>
     <string name="export_info">معلومات</string>
     <string name="export_anyway">پھر بھی ایکسپورٹ کریں</string>
@@ -2678,6 +2697,11 @@
     <string name="desk_previous_frame">پچھلا فریم</string>
     <string name="desk_next_frame">اگلا فریم</string>
     <string name="desk_loop">لوپ پلے بیک</string>
+    <string name="hot_color_shadows">شیڈوز</string>
+    <string name="hot_color_highlights">ہائی لائٹس</string>
+    <string name="timeline_auto_scroll">ٹائم لائن آٹو اسکرول</string>
+    <string name="desk_key_wheel_up">اوپر اسکرول</string>
+    <string name="desk_key_wheel_down">نیچے اسکرول</string>
     <string name="desk_mute">آواز بند کریں</string>
     <string name="desk_add">شامل کریں</string>
     <string name="desk_reveal_file">فائل مینیجر میں دکھائیں</string>
@@ -3265,7 +3289,6 @@
     <string name="ctool_by">از %1$s</string>
     <string name="ctool_can_do">یہ کیا کر سکتا ہے</string>
     <string name="ctool_changed">شامل کرنے کے بعد اس ٹول کی فائلیں بدل گئی ہیں۔ اسے کمیونٹی سے دوبارہ شامل کریں۔</string>
-    <string name="ctool_community_only">ٹولز صرف کمیونٹی سے شامل کیے جا سکتے ہیں۔</string>
     <string name="ctool_connects_to">یہاں سے جڑتا ہے</string>
     <string name="ctool_duplicate">ٹول میں ایک ہی فائل دو بار ہے: %1$s</string>
     <string name="ctool_extra_file">ٹولز میں صرف tool.json، main.js، logo.svg، WebAssembly فائلیں، ایک ریڈ می اور ایک لائسنس ہو سکتا ہے۔ ملا: %1$s</string>
@@ -3421,6 +3444,14 @@
     <string name="desk_key_canvas_zoom_in">پری ویو زوم ان کریں</string>
     <string name="desk_key_canvas_zoom_out">پری ویو زوم آؤٹ کریں</string>
     <string name="desk_key_canvas_reset">پری ویو زوم ری سیٹ کریں</string>
+    <string name="desk_key_move_left">لیئر کو بائیں کھسکائیں</string>
+    <string name="desk_key_move_right">لیئر کو دائیں کھسکائیں</string>
+    <string name="desk_key_move_up">لیئر کو اوپر کھسکائیں</string>
+    <string name="desk_key_move_down">لیئر کو نیچے کھسکائیں</string>
+    <string name="desk_key_move_left_10">لیئر کو 10 پکسل بائیں کھسکائیں</string>
+    <string name="desk_key_move_right_10">لیئر کو 10 پکسل دائیں کھسکائیں</string>
+    <string name="desk_key_move_up_10">لیئر کو 10 پکسل اوپر کھسکائیں</string>
+    <string name="desk_key_move_down_10">لیئر کو 10 پکسل نیچے کھسکائیں</string>
     <string name="smooth_slowmo">اسموتھ سلو موشن</string>
     <string name="smooth_slowmo_about">ویڈیو کلپس کے لیے AI سے انتہائی ہموار سلو موشن بنائیں۔</string>
     <string name="smooth_slowmo_pick">سست کرنے کے لیے ویڈیو چنیں</string>
@@ -3532,4 +3563,11 @@
     <string name="sprite_record">ریکارڈ</string>
     <string name="sprite_run">دوڑ</string>
     <string name="sprite_sprint">تیز دوڑ</string>
+    <string name="text_physics_collider_none">کوئی نہیں</string>
+    <string name="style_color_fill">رنگ اور فل</string>
+    <string name="style_border_shadow">فریم اور شیڈو</string>
+    <string name="style_blending_opacity">بلینڈنگ اور اوپیسٹی</string>
+    <string name="style_move_transform">موو اور ٹرانسفارم</string>
+    <string name="style_options">اسٹائل پیسٹ کرنے کے اختیارات</string>
+    <string name="style_locked">ہدف لیئرز لاک ہیں</string>
 </resources>

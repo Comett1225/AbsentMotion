@@ -20,28 +20,64 @@ import java.nio.file.LinkOption
 import java.util.concurrent.ConcurrentHashMap
 
 class MediaStoreExport(context: Context) : ExportStore {
-    fun discardAbandoned() {
-        synchronized(Lock) {
-            val listed = if (pending.exists()) pending.readLines().filter { it.isNotBlank() } else emptyList()
-            val left = listed.filter { it in mine || File(it).let { f -> f.exists() && !(f.name.endsWith(".part") && f.delete()) } }
-            if (left.isEmpty()) pending.delete() else pending.writeText(left.joinToString("\n", postfix = "\n"))
-            val busy = mine.mapNotNull { File(it).absoluteFile.parentFile }.toSet()
-            listed.filter { it !in mine }.mapNotNull { File(it).absoluteFile.parentFile }.distinct().filter { it !in busy }.forEach { dir ->
-                dir.listFiles()?.filter { it.isFile && it.name.startsWith(".part-") }?.forEach { it.delete() }
+    private fun <T> withPendingLock(block: () -> T): T = synchronized(Lock) {
+        val lockFile = File(pending.parentFile ?: android.content.Desk.context.filesDir, "export-pending.lock")
+        lockFile.parentFile?.mkdirs()
+        RandomAccessFile(lockFile, "rw").use { raf ->
+            val lock = raf.channel.lock()
+            try {
+                block()
+            } finally {
+                runCatching { lock.release() }
             }
         }
+    }
+
+    private fun parsePending(line: String): Pair<Long?, String> {
+        val tab = line.indexOf('\t')
+        if (tab <= 0) return null to line
+        val pid = line.substring(0, tab).toLongOrNull() ?: return null to line
+        return pid to line.substring(tab + 1)
+    }
+
+    private fun pidAlive(pid: Long): Boolean = ProcessHandle.of(pid).map { it.isAlive }.orElse(false)
+
+    fun discardAbandoned() {
         val stale = System.currentTimeMillis() - 3_600_000L
+        withPendingLock {
+            val listed = if (pending.exists()) pending.readLines().filter { it.isNotBlank() }.map(::parsePending) else emptyList()
+            val alive = listed.filter { (pid, path) -> path in mine || (pid != null && pidAlive(pid)) }.map { it.second }.toSet()
+            val left = listed.filter { (pid, path) ->
+                if (path in alive) true
+                else {
+                    val f = File(path)
+                    if (!f.exists()) false
+                    else if (pid == null && f.lastModified() >= stale) true
+                    else !(f.name.endsWith(".part") && f.delete())
+                }
+            }
+            if (left.isEmpty()) pending.delete()
+            else pending.writeText(left.joinToString("\n", postfix = "\n") { (pid, path) -> if (pid != null) "$pid\t$path" else path })
+            val busy = (mine + alive).mapNotNull { File(it).absoluteFile.parentFile }.toSet()
+            listed.filter { (pid, path) -> path !in alive && (pid != null || File(path).let { !it.exists() || it.lastModified() < stale }) }
+                .mapNotNull { File(it.second).absoluteFile.parentFile }.distinct().filter { it !in busy }.forEach { dir ->
+                    dir.listFiles()?.filter { it.isFile && it.name.startsWith(".part-") && (it.lastModified() < stale || alive.isEmpty()) }?.forEach { it.delete() }
+                }
+        }
         File(android.content.Desk.context.cacheDir, "export").listFiles()?.filter { it.isFile && it.lastModified() < stale }?.forEach { it.delete() }
     }
 
     private val pending get() = File(android.content.Desk.context.filesDir, "export-pending.txt")
 
-    private fun note(path: String, open: Boolean) = synchronized(Lock) {
-        runCatching {
-            if (open) { mine += path; pending.parentFile?.mkdirs(); pending.appendText(path + "\n") }
-            else {
+    private fun note(path: String, open: Boolean) = runCatching {
+        withPendingLock {
+            if (open) {
+                mine += path
+                pending.parentFile?.mkdirs()
+                pending.appendText("${ProcessHandle.current().pid()}\t$path\n")
+            } else {
                 mine -= path
-                val left = if (pending.exists()) pending.readLines().filter { it.isNotBlank() && it != path } else emptyList()
+                val left = if (pending.exists()) pending.readLines().filter { it.isNotBlank() && parsePending(it).second != path } else emptyList()
                 if (left.isEmpty()) pending.delete() else pending.writeText(left.joinToString("\n", postfix = "\n"))
             }
         }
@@ -114,9 +150,18 @@ class MediaStoreExport(context: Context) : ExportStore {
         note(part.path, true)
         tracked(access, part)
         return OpenExport(access.fd, { untrack(access) }, {
-            val target = freeFile(dir, name)
+            var target = freeFile(dir, name)
             try {
-                moveWaiting(part, target)
+                var attempts = 0
+                while (true) {
+                    try {
+                        moveWaiting(part, target)
+                        break
+                    } catch (e: java.nio.file.FileAlreadyExistsException) {
+                        if (++attempts >= 100) throw e
+                        target = freeFile(dir, name)
+                    }
+                }
             } catch (e: IOException) {
                 if (DeskOs.windows && e is AccessDeniedException) throw folderError(dir, e)
                 throw ExportError(txt(R.string.export_error_write, name), e)
@@ -186,7 +231,12 @@ internal fun moveWaiting(from: File, to: File) {
             Files.move(from.toPath(), to.toPath())
             return
         } catch (e: FileSystemException) {
-            if (!DeskOs.windows || --left <= 0 || e is java.nio.file.NoSuchFileException || e is java.nio.file.FileAlreadyExistsException) throw e
+            if (!DeskOs.windows || e is java.nio.file.NoSuchFileException || e is java.nio.file.FileAlreadyExistsException) throw e
+            if (--left <= 0) {
+                try { Files.copy(from.toPath(), to.toPath()) } catch (copy: java.nio.file.FileAlreadyExistsException) { throw e } catch (copy: IOException) { to.delete(); throw e }
+                from.delete()
+                return
+            }
             Thread.sleep(250)
         }
     }
@@ -205,17 +255,36 @@ class FolderExport(private val dir: File) : ExportStore {
     override fun open(folder: String?, name: String, mime: String): OpenExport {
         val file = File(if (folder == null) dir else File(dir, folder), name)
         file.parentFile!!.mkdirs()
-        val access = java.io.RandomAccessFile(file, "rw")
-        access.setLength(0)
-        tracked(access, file)
-        return OpenExport(access.fd, { untrack(access) }, { Uri.fromFile(file) }, { file.delete() })
+        val part = File.createTempFile(".export-", ".part", file.parentFile)
+        val access = try {
+            java.io.RandomAccessFile(part, "rw")
+        } catch (t: Throwable) {
+            part.delete()
+            throw t
+        }
+        tracked(access, part)
+        return OpenExport(access.fd, { untrack(access) }, {
+            try {
+                Files.move(part.toPath(), file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE)
+            } catch (_: java.nio.file.AtomicMoveNotSupportedException) {
+                Files.move(part.toPath(), file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+            } catch (e: IOException) {
+                part.delete()
+                throw ExportError(txt(R.string.export_error_write, name), e)
+            }
+            Uri.fromFile(file)
+        }, { part.delete() })
     }
 
     override fun save(folder: String?, name: String, mime: String, write: (OutputStream) -> Unit): Uri {
-        val file = File(if (folder == null) dir else File(dir, folder), name)
-        file.parentFile!!.mkdirs()
-        try { file.outputStream().use(write) } catch (t: Throwable) { file.delete(); throw t }
-        return Uri.fromFile(file)
+        val file = open(folder, name, mime)
+        return try {
+            fdStream(file.fd).use(write)
+            file.publish()
+        } catch (t: Throwable) {
+            file.discard()
+            throw t
+        }
     }
 
     override fun delete(uri: Uri) { uri.toFile()?.delete() }

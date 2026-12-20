@@ -1448,7 +1448,7 @@
     "Parede",
     "Hitbox"
    ],
-   "description": "Uma parede invisível para um personagem do 2D Sprite Controller. Adicione a qualquer camada (uma camada nula funciona bem) e escolha quadrado, triângulo ou círculo, cada um com largura e altura próprias; ela também se move, gira e escala com a camada. Enquanto você conduz um personagem com o joystick, ele não consegue atravessar o colisor e desliza pela borda. O contorno só aparece enquanto a camada está selecionada ou o controlador está aberto, e o colisor nunca muda a aparência nem a exportação da camada.",
+   "description": "Uma parede invisível para o Sprite Controller e a Física do texto. Adicione a qualquer camada (uma camada nula funciona bem) e escolha quadrado, triângulo ou círculo, cada um com largura e altura próprias; ela também se move, gira e escala com a camada. O contorno só aparece enquanto a camada está selecionada ou o controlador está aberto, e o colisor nunca muda a aparência nem a exportação da camada.",
    "name": "Colisor 2D",
    "params": {
     "height": {
@@ -6834,6 +6834,9 @@
    }
   },
   "radialblur": {
+   "aliases": [
+    "Desfoque radial"
+   ],
    "description": "Aplica um desfoque radial de zoom pela média de amostras ao longo de raios que partem de um ponto central, com intensidade ajustável. Com Adaptável, os rastros crescem com a distância do centro; desligado, todos os rastros têm o mesmo comprimento.",
    "name": "Desfoque de zoom",
    "params": {
@@ -9348,6 +9351,62 @@
     }
    }
   },
+  "textphysics": {
+   "description": "Faz as letras caírem pela gravidade e as estilhaça quando atingem as bordas da tela, um chão ou outra camada. Usa Bordas da tela por padrão; escolha Chão para ajustar a altura do chão, ou Camada para colidir com outra camada do projeto.",
+   "name": "Física do texto",
+   "params": {
+    "bounce": {
+     "label": "Quicar"
+    },
+    "colliderLayer": {
+     "label": "Camada"
+    },
+    "colliderMode": {
+     "label": "Colisor",
+     "options": [
+      "Chão",
+      "Camada",
+      "Bordas da tela"
+     ]
+    },
+    "fadeAfterImpact": {
+     "label": "Esmaecer"
+    },
+    "fadeDelay": {
+     "label": "Atraso do esmaecimento"
+    },
+    "fadeDuration": {
+     "label": "Duração do esmaecimento"
+    },
+    "floorY": {
+     "label": "Altura do chão"
+    },
+    "friction": {
+     "label": "Atrito"
+    },
+    "gravity": {
+     "label": "Gravidade"
+    },
+    "gravityAngle": {
+     "label": "Direção"
+    },
+    "seed": {
+     "label": "Seed"
+    },
+    "shatterForce": {
+     "label": "Força de dispersão"
+    },
+    "solidUntilImpact": {
+     "label": "Sólido até o impacto"
+    },
+    "spin": {
+     "label": "Rotação"
+    },
+    "startTime": {
+     "label": "Hora de início"
+    }
+   }
+  },
   "textprogress": {
    "description": "Mostra o texto entre Início e Fim, por caractere, palavra ou linha, com esmaecimentos, deslizamentos, escala ou desfoque opcionais.",
    "name": "Progresso do texto",
@@ -9869,6 +9928,33 @@
       "Clássico",
       "Padrão"
      ]
+    }
+   }
+  },
+  "timeslice": {
+   "aliases": [
+    "Varredura de fenda",
+    "Deslocamento de tempo"
+   ],
+   "description": "Divide o quadro em faixas ou anéis e mostra a camada em um momento diferente em cada um, fazendo o movimento ficar defasado e borrado entre as fatias. Funciona com vídeos, imagens, texto e formas.",
+   "name": "Fatias de tempo",
+   "params": {
+    "direction": {
+     "label": "Direção",
+     "options": [
+      "Da esquerda para a direita",
+      "Da direita para a esquerda",
+      "De cima para baixo",
+      "De baixo para cima",
+      "Do centro para fora",
+      "Das bordas para dentro"
+     ]
+    },
+    "frames": {
+     "label": "Quadros por fatia"
+    },
+    "slices": {
+     "label": "Fatias"
     }
    }
   },

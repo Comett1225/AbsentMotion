@@ -118,11 +118,17 @@ object DeskWindow {
     fun secondary(window: androidx.compose.ui.awt.ComposeWindow) {
         decorate(window)
         followTheme(window)
+        suppressKeyMenu(window)
+    }
+
+    private fun suppressKeyMenu(window: androidx.compose.ui.awt.ComposeWindow) {
+        if (DeskOs.windows) opened(window) { runCatching { app.absentmotion.pc.engine.DesktopNative.suppressKeyMenu(window.windowHandle) } }
     }
 
     fun attach(window: androidx.compose.ui.awt.ComposeWindow) {
         this.window = window
         decorate(window)
+        suppressKeyMenu(window)
         window.addWindowStateListener { maximized = it.newState and Frame.MAXIMIZED_BOTH == Frame.MAXIMIZED_BOTH }
         val decorations = runCatching { JBR.isWindowDecorationsSupported() }.getOrDefault(false)
         when (mode(DeskOs.mac, systemBarChosen, decorations)) {

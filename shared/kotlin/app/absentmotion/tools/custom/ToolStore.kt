@@ -103,7 +103,7 @@ internal fun readPackage(file: File, staging: File, appVersion: Int, installed: 
 internal val BuiltInToolKeys = setOf("frame-grab@" + sha256Hex("absentmotion".toByteArray()).take(8))
 
 class ToolStore internal constructor(private val root: File, private val appVersion: Int, private val keys: List<TrustKey> = ToolKeys) {
-    constructor(context: Context) : this(File(context.filesDir, "tools"), app.absentmotion.BuildConfig.VERSION_CODE) { app.absentmotion.library.AppSettings(context) }
+    constructor(context: Context) : this(File(context.filesDir, "tools"), app.absentmotion.BuildConfig.VERSION_CODE)
 
     private val seenFile = File(root, ".seen.json")
 
@@ -159,7 +159,6 @@ class ToolStore internal constructor(private val root: File, private val appVers
     }
 
     suspend fun review(context: Context, uri: Uri): Review = withContext(Dispatchers.IO) {
-        if (!ToolVerification.off) problem(R.string.ctool_community_only)
         val copy = File(context.cacheDir, "tool-${System.nanoTime()}.zip")
         try {
             context.contentResolver.openInputStream(uri)?.use { input ->

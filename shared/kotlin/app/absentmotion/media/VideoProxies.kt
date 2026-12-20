@@ -52,6 +52,7 @@ import app.absentmotion.platform.PlatformFeatures
 import app.absentmotion.platform.makeProxyOnDesktop
 import app.absentmotion.model.Scene
 import app.absentmotion.model.layerTracks
+import app.absentmotion.model.playsBackward
 
 internal object ProxyRules {
     const val MAX_LONG_SIDE = 1920
@@ -114,6 +115,7 @@ object VideoProxies {
     private val stateLock = Any()
     private val queued = HashMap<String, Job>()
     private val forced = HashSet<String>()
+    private val backward = HashSet<String>()
     private val interrupted = HashSet<String>()
     private val removing = HashSet<String>()
     private val settled = HashSet<String>()
@@ -191,6 +193,11 @@ object VideoProxies {
             if (uri in settled || uri in removing || paused || !enabled(context) || (retryAt[uri] ?: 0L) - System.nanoTime() > 0) return
             enqueueLocked(context, uri)
         }
+    }
+
+    internal fun requestBackward(context: Context, uri: String) {
+        synchronized(stateLock) { if (backward.add(uri)) settled -= uri }
+        request(context, uri)
     }
 
     fun create(context: Context, uri: String) {
@@ -368,7 +375,7 @@ object VideoProxies {
         val info = sourceInfo(context, uri)
         val sdr by lazy { info.hdr && !PlatformFeatures.desktop && sdrFromHdr(context, uri) }
         val lighter = !force && (!info.hdr || sdr) && min(info.width, info.height) >= ProxyRules.MAX_SHORT_SIDE && AppSettings.lighterPreview(context)
-        val always = force || lighter || resized.isNotEmpty()
+        val always = force || lighter || resized.isNotEmpty() || synchronized(stateLock) { uri in backward }
         if (!PlatformFeatures.proxies || PlatformFeatures.desktop && info.hdr || !always && !ProxyRules.needed(info.width, info.height, VideoSources.syncGapUs(context, uri), info.hdr, sdr)) { synchronized(stateLock) { settled += uri }; return }
         if (reuseEarlier(context, File(folder, "${ProxyRules.earlierKey(uri, version)}.mp4"), done, info, short, always)) {
             kept(key, uri)
@@ -458,6 +465,9 @@ internal fun mediaVersion(context: Context, uri: String): String? = if (Platform
         if (file.isFile) "${file.length()}:${file.lastModified()}" else null
     }.getOrNull()
 } else fileVersion(context.contentResolver, Uri.parse(uri))
+
+internal fun Scene.backwardVideoUris(): Set<String> =
+    layerTracks().mapNotNullTo(LinkedHashSet()) { track -> track.layer.takeIf { it.playsBackward }?.mediaFill?.takeIf { it.video && !isMissing(it.uri) }?.uri }
 
 internal fun Scene.videoUris(): Set<String> =
     layerTracks().mapNotNullTo(LinkedHashSet()) { track -> track.layer.mediaFill?.takeIf { it.video && !isMissing(it.uri) }?.uri }

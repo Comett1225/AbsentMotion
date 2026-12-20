@@ -11,4 +11,4 @@ target_link_libraries(amdesktop PRIVATE ${SKIA_WIN_LIBS} dwrite d2d1 dxgi d3d11 
 include("${AM_ROOT}/pc/native/ffamp.cmake")
 set_source_files_properties("${AM_ROOT}/pc/native/video_ffamp.cpp" "${AM_ROOT}/pc/native/media_ffamp.cpp" PROPERTIES COMPILE_OPTIONS /EHsc)
 target_sources(amdesktop PRIVATE "${WIN}/window_theme_win.cpp")
-target_link_libraries(amdesktop PRIVATE dwmapi)
+target_link_libraries(amdesktop PRIVATE dwmapi comctl32)

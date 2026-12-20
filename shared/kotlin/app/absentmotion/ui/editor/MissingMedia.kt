@@ -1,5 +1,8 @@
 package app.absentmotion.ui.editor
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -30,12 +33,14 @@ import app.absentmotion.R
 import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.inCache
 import app.absentmotion.editor.keepCopy
+import app.absentmotion.library.MediaRelink
 import app.absentmotion.media.mediaDeclaration
 import app.absentmotion.model.MediaDeclaration
 import app.absentmotion.model.Scene
 import app.absentmotion.model.mediaUris
 import app.absentmotion.model.replaceMedia
 import app.absentmotion.platform.Context
+import app.absentmotion.platform.PlatformFeatures
 import app.absentmotion.platform.Uri
 import app.absentmotion.platform.rememberDocumentPicker
 import app.absentmotion.ui.AppDialog
@@ -70,21 +75,40 @@ internal suspend fun EditorState.replaceMissing(context: Context, olds: Set<Stri
     edit { it.replaceAllMedia(olds, kept) }
 }
 
+private fun relinkPermissions(scene: Scene, missing: Set<String>): Array<String> {
+    val kinds = missing.mapNotNull { uri -> scene.media(uri)?.takeIf(MediaRelink::canAutoFind)?.let(MediaRelink::lookupKind) }.toSet()
+    if (kinds.isEmpty()) return emptyArray()
+    if (Build.VERSION.SDK_INT < 33) return arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
+    return buildList {
+        if ("image" in kinds) add(Manifest.permission.READ_MEDIA_IMAGES)
+        if ("video" in kinds) add(Manifest.permission.READ_MEDIA_VIDEO)
+        if ("audio" in kinds) add(Manifest.permission.READ_MEDIA_AUDIO)
+    }.toTypedArray()
+}
+
 @Composable
 internal fun MissingMediaCheck(state: EditorState) {
     val context = LocalContext.current
     val scope = LocalEditorScope.current
     var open by remember { mutableStateOf(false) }
     var picking by remember { mutableStateOf<MissingGroup?>(null) }
-    LaunchedEffect(state) {
-        val scene = state.scene
+    var prompted by remember(state) { mutableStateOf(emptySet<String>()) }
+    val uris = remember(state.scene) { state.scene.node.mediaUris() }
+    LaunchedEffect(state, uris) {
         val gone = withContext(Dispatchers.IO) {
-            scene.node.mediaUris().filterTo(HashSet()) { uri ->
+            uris.filterTo(HashSet()) { uri ->
                 runCatching { context.contentResolver.openAssetFileDescriptor(Uri.parse(uri), "r")?.close() == null }.getOrDefault(true)
             }
         }
         state.missingMedia = gone
-        open = gone.isNotEmpty()
+        val hidden = context.getSharedPreferences("missing_media_hidden", Context.MODE_PRIVATE).getStringSet(state.projectId, null).orEmpty()
+        val fresh = gone - hidden - prompted
+        if (fresh.isNotEmpty()) {
+            prompted = prompted + fresh
+            open = true
+        } else if (gone.isEmpty()) {
+            open = false
+        }
     }
     val chosen: (Uri?) -> Unit = { uri ->
         val group = picking
@@ -96,6 +120,26 @@ internal fun MissingMediaCheck(state: EditorState) {
     }
     val visual = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia(), chosen)
     val file = rememberDocumentPicker(chosen)
+    val needed = remember(state.scene, state.missingMedia) {
+        if (PlatformFeatures.desktop) emptyArray()
+        else relinkPermissions(state.scene, state.missingMedia).filter { context.checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }.toTypedArray()
+    }
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { result ->
+        if (result.values.any { it }) scope.launch {
+            val base = state.scene
+            val updates = withContext(Dispatchers.IO) {
+                val found = MediaRelink.relink(context, base)
+                base.media.mapNotNull { old ->
+                    if (found.media(old.uri) != null && !found.isMissing(old.uri)) null
+                    else found.media.firstOrNull { MediaRelink.lookupName(it) == MediaRelink.lookupName(old) && it.size == old.size && !found.isMissing(it.uri) && it.uri != old.uri }
+                        ?.let { old.uri to it }
+                }
+            }
+            if (updates.isNotEmpty()) state.edit { scene ->
+                updates.fold(scene) { acc, (old, fresh) -> if (acc.media(old) != null) acc.replaceMedia(old, fresh) else acc }
+            }
+        }
+    }
     val groups = remember(state.scene, state.missingMedia) { missingGroups(state.scene, state.missingMedia) }
     LaunchedEffect(groups.isEmpty()) { if (groups.isEmpty()) open = false }
     if (!open || groups.isEmpty()) return
@@ -105,6 +149,7 @@ internal fun MissingMediaCheck(state: EditorState) {
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(stringResource(R.string.editor_missing_media_list), color = Am.OnDark)
+                if (needed.isNotEmpty()) DialogPill(stringResource(R.string.editor_find_missing_media), primary = false, editor = true) { permission.launch(needed) }
                 for (group in groups) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(group.name, color = Am.OnDark, fontSize = 15.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -124,6 +169,12 @@ internal fun MissingMediaCheck(state: EditorState) {
             }
         },
         confirmButton = { DialogPill(stringResource(R.string.ok)) { open = false } },
+        dismissButton = {
+            DialogPill(stringResource(R.string.dont_show_again), primary = false, editor = true) {
+                context.getSharedPreferences("missing_media_hidden", Context.MODE_PRIVATE).edit().putStringSet(state.projectId, state.missingMedia).apply()
+                open = false
+            }
+        },
         containerColor = Am.Field,
     )
 }

@@ -138,7 +138,7 @@ internal class ToolWork(private val scope: CoroutineScope, private val context: 
         scope.launch {
             try {
                 withContext(Dispatchers.IO) {
-                    val output = checkNotNull(context.contentResolver.openOutputStream(uri))
+                    val output = checkNotNull(context.contentResolver.openOutputStream(uri, "wt"))
                     output.use { out -> done.result.file.inputStream().use { it.copyTo(out) } }
                 }
                 if (step == done) step = done.copy(saved = true)

@@ -179,11 +179,8 @@
     <string name="settings_vibration">振動</string>
     <string name="settings_timeline_snap">タイムラインでスナップ</string>
     <string name="settings_legacy_rotation_dial">従来の回転ダイヤル</string>
-    <string name="settings_unsigned_tools">署名のないツールを許可</string>
-    <string name="settings_unsigned_tools_title">署名のないツールを許可しますか？</string>
-    <string name="settings_unsigned_tools_text">許可すると、ツールで、ファイルからツールを追加できます。たとえば自作のツールを試すときに使えます。AbsentMotion はこれらのツールを確認していないため、信頼できるものだけを追加してください。ツールは、権限で許可された範囲のことしかできません。</string>
-    <string name="settings_unsigned_tools_allow">許可</string>
     <string name="editor_missing_media_list">これらのファイルは移動または削除されました。1つ差し替えると、同じ名前のファイルを使うすべてのレイヤーが直ります。</string>
+    <string name="editor_find_missing_media">デバイス内を検索</string>
     <plurals name="editor_missing_layers">
         <item quantity="other">%1$s個のレイヤーで使用</item>
     </plurals>
@@ -194,6 +191,11 @@
     <string name="settings_emoji">絵文字スタイル</string>
     <string name="settings_emoji_system">システム</string>
     <string name="settings_emoji_android">Android</string>
+    <string name="settings_emoji_change">変更</string>
+    <string name="settings_emoji_custom">カスタム</string>
+    <string name="settings_emoji_invalid">絵文字フォントファイルが無効です</string>
+    <string name="settings_emoji_missing">絵文字フォントファイルが見つかりません</string>
+    <string name="settings_emoji_too_large">絵文字フォントが32 MBを超えています</string>
     <string name="settings_keep_media_copies">読み込んだメディアのコピーをプロジェクトに保持</string>
     <string name="settings_bundles_folder">バンドルフォルダ</string>
     <string name="settings_bundles_default">デフォルトのバンドルフォルダを使用</string>
@@ -313,6 +315,7 @@
     <string name="settings_level_low">低</string>
     <string name="settings_level_high">高</string>
     <string name="settings_level_ultra">最高</string>
+    <string name="settings_preview_auto">自動</string>
     <string name="settings_preview_full">フル</string>
     <string name="settings_preview_half">ハーフ</string>
     <string name="settings_preview_quarter">クォーター</string>
@@ -567,6 +570,7 @@
     <string name="home_save_project_failed">プロジェクトを保存できませんでした。ストレージの空き容量を確保してください。</string>
     <string name="home_collect_unreadable_project">このプロジェクトを読み取れませんでした。</string>
     <string name="home_collect_already_kept">すべてのメディアはすでにプロジェクトに保持されています。</string>
+    <string name="home_collect_missing">一部のファイルが見つからず、取得できませんでした。</string>
     <plurals name="home_collect_could_not_read">
         <item quantity="other">%1$s件のファイルが見つからないか、読み取れませんでした。</item>
     </plurals>
@@ -748,6 +752,12 @@
     <string name="downloader_kbps">%1$d kbps</string>
     <string name="downloader_about_size">約%1$s</string>
     <string name="downloader_downloading">ダウンロード中… %1$d%%</string>
+    <string name="downloader_notify_title">動画をダウンロード中</string>
+    <string name="downloader_notify_done">ダウンロードが完了しました</string>
+    <string name="downloader_notify_failed">ダウンロードを完了できませんでした</string>
+    <string name="import_notify_title">プロジェクトを読み込み中</string>
+    <string name="import_notify_done">読み込みが完了しました</string>
+    <string name="import_notify_failed">読み込みを完了できませんでした</string>
     <string name="downloader_saved_many">%1$d個のファイルを%2$sに保存しました</string>
     <string name="downloader_new_project">新規プロジェクト</string>
     <string name="downloader_error_unsupported">このリンクはダウンロードできません。</string>
@@ -901,6 +911,15 @@
         <item quantity="other">%1$s（%2$sレイヤー）</item>
     </plurals>
     <string name="export_title">プロジェクトを書き出し</string>
+    <string name="export_group">グループを書き出し</string>
+    <string name="dont_show_again">今後表示しない</string>
+    <string name="presets_preview_on">すべてのプリセットを写真や動画でプレビュー</string>
+    <string name="presets_preview_clear">プレビューを停止</string>
+    <string name="presets_back_up">プリセットをバックアップ</string>
+    <string name="presets_load">プリセットを読み込む</string>
+    <string name="presets_backed_up">プリセットをバックアップしました: %1$s</string>
+    <string name="presets_loaded">プリセットを読み込みました: %1$s</string>
+    <string name="presets_load_failed">このファイルからプリセットを読み込めませんでした</string>
     <string name="export_back">戻る</string>
     <string name="export_info">情報</string>
     <string name="export_anyway">このまま書き出す</string>
@@ -2641,6 +2660,11 @@
     <string name="desk_previous_frame">前のフレーム</string>
     <string name="desk_next_frame">次のフレーム</string>
     <string name="desk_loop">ループ再生</string>
+    <string name="hot_color_shadows">影</string>
+    <string name="hot_color_highlights">ハイライト</string>
+    <string name="timeline_auto_scroll">タイムライン自動スクロール</string>
+    <string name="desk_key_wheel_up">上にスクロール</string>
+    <string name="desk_key_wheel_down">下にスクロール</string>
     <string name="desk_mute">音声をミュート</string>
     <string name="desk_add">追加</string>
     <string name="desk_reveal_file">ファイルマネージャーで表示</string>
@@ -3221,7 +3245,6 @@
     <string name="ctool_by">作成者：%1$s</string>
     <string name="ctool_can_do">できること</string>
     <string name="ctool_changed">このツールのファイルは、追加後に変更されました。コミュニティからもう一度追加してください。</string>
-    <string name="ctool_community_only">ツールはコミュニティからのみ追加できます。</string>
     <string name="ctool_connects_to">接続先</string>
     <string name="ctool_duplicate">このツールには同じファイルが 2 つあります：%1$s</string>
     <string name="ctool_extra_file">ツールに含められるのは、tool.json、main.js、logo.svg、WebAssembly ファイル、readme、ライセンスだけです。見つかったファイル：%1$s</string>
@@ -3376,6 +3399,14 @@
     <string name="desk_key_canvas_zoom_in">プレビューを拡大</string>
     <string name="desk_key_canvas_zoom_out">プレビューを縮小</string>
     <string name="desk_key_canvas_reset">プレビューのズームをリセット</string>
+    <string name="desk_key_move_left">レイヤーを左へ移動</string>
+    <string name="desk_key_move_right">レイヤーを右へ移動</string>
+    <string name="desk_key_move_up">レイヤーを上へ移動</string>
+    <string name="desk_key_move_down">レイヤーを下へ移動</string>
+    <string name="desk_key_move_left_10">レイヤーを左へ10ピクセル移動</string>
+    <string name="desk_key_move_right_10">レイヤーを右へ10ピクセル移動</string>
+    <string name="desk_key_move_up_10">レイヤーを上へ10ピクセル移動</string>
+    <string name="desk_key_move_down_10">レイヤーを下へ10ピクセル移動</string>
     <string name="smooth_slowmo">スムーズスローモーション</string>
     <string name="smooth_slowmo_about">動画クリップを超なめらかなAIスローモーションにします。</string>
     <string name="smooth_slowmo_pick">スローにする動画を選択</string>
@@ -3487,4 +3518,11 @@
     <string name="sprite_record">記録</string>
     <string name="sprite_run">走る</string>
     <string name="sprite_sprint">ダッシュ</string>
+    <string name="text_physics_collider_none">なし</string>
+    <string name="style_color_fill">色と塗り</string>
+    <string name="style_border_shadow">枠線と影</string>
+    <string name="style_blending_opacity">ブレンドと不透明度</string>
+    <string name="style_move_transform">移動とトランスフォーム</string>
+    <string name="style_options">スタイル貼り付けのオプション</string>
+    <string name="style_locked">対象のレイヤーはロックされています</string>
 </resources>

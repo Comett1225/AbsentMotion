@@ -513,7 +513,7 @@ fun IosApp(app: IosAppState) {
                         } else {
                             Box(Modifier.fillMaxSize()) {
                                 key(open) { Ltr { EditorScreen(open, onExit = { scope.launch { app.close() } }) } }
-                                if (open.exportOpen) ExportScreen(open.project, open.exportFrame, app.engine, app.settings, fromProjectList = false) { open.exportOpen = false }
+                                if (open.exportOpen) ExportScreen(open.exportScene, open.exportFrame, app.engine, app.settings, fromProjectList = false, group = open.inGroup) { open.exportOpen = false }
                             }
                         }
                         if (app.opening && !app.addedEffects.handlingProject) NativeOverlayLayer { OpeningOverlay { } }

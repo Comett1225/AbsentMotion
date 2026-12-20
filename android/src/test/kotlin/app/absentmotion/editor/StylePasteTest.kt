@@ -11,12 +11,12 @@ class StylePasteTest {
         val source = shapeLayer(attrs = mapOf("fillType" to "media", "fillVideo" to "content://clip", "inTime" to "100", "outTime" to "900", "speed" to "0.5", "loop" to "true"),
             children = listOf(XmlNode("gain", mapOf("value" to "0.4")), XmlNode("speedMap", mapOf("value" to "0.5"))))
         val target = Scene.create("p", 100, 100, 30, 0).add(shapeLayer())
-        val pasted = target.withPastedStyle(listOf(1L), 0, source, emptyList(), setOf(StylePart.ColorFill)).scene.layer(1)!!
+        val pasted = target.withPastedStyle(listOf(1L), 0, source, emptyList(), setOf(StylePart.ColorFill, StylePart.Speed)).scene.layer(1)!!
         for (attr in listOf("inTime", "outTime", "speed", "loop")) assertEquals(attr, source.node[attr], pasted.node[attr])
         assertEquals(source.node.child("speedMap"), pasted.node.child("speedMap"))
-        assertEquals(source.node.child("gain"), pasted.node.child("gain"))
+        assertNull(pasted.node.child("gain"))
         val cleared = Scene(target.node.copy(children = target.node.children.filterNot { it.name in Scene.LAYER_TAGS } + pasted.node))
-            .withPastedStyle(listOf(1L), 0, shapeLayer(), emptyList(), setOf(StylePart.ColorFill)).scene.layer(1)!!
+            .withPastedStyle(listOf(1L), 0, shapeLayer(), emptyList(), setOf(StylePart.ColorFill, StylePart.Speed)).scene.layer(1)!!
         assertNull(cleared.node["fillVideo"])
         assertNull(cleared.node["inTime"])
         assertNull(cleared.node.child("speedMap"))
@@ -124,10 +124,10 @@ class StylePasteTest {
         assertEquals("voice.wav", out.media("u9")?.filename)
     }
 
-    @Test fun pastingEffectsFromACopiedClipWithNoneKeepsTheTargetsOwn() {
-        val target = Scene.create("p", 100, 100, 30, 0).add(box(1, 0, 2000, children = listOf(effect("absent.glow"))))
+    @Test fun pastingEffectsFromACopiedClipWithNoneClearsTargetsNonGeneratedEffects() {
+        val target = Scene.create("p", 100, 100, 30, 0).add(box(1, 0, 2000, children = listOf(effect("absent.glow"), effect("absent.blur", gen = "in"))))
         val out = target.paste(box(9, 0, 2000), setOf(StylePart.Effects), 1).scene
-        assertEquals(listOf("absent.glow"), out.layer(1)!!.effects.map { it["id"] })
+        assertEquals(listOf("absent.blur:in"), out.layer(1)!!.effects.map { "${it["id"]}:${it["gen"]}" })
     }
 
     @Test fun animationsAndTransitionsPasteOntoTheNextClipAndUndoInOneStep() {

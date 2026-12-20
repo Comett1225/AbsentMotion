@@ -11,7 +11,8 @@ internal fun FontLibrary.prepareText(scene: Scene, timeMs: Int): XmlNode =
 private fun hasText(scene: XmlNode): Boolean = scene.children.any { it.name == "text" || it.child("scene")?.let(::hasText) == true }
 
 private fun FontLibrary.prepareText(scene: XmlNode, fps: Int, timeMs: Int): XmlNode {
-    val (emoji, flags) = emojiPaths(androidEmoji())
+    val (style, custom) = emojiSelection()
+    val (emoji, flags) = emojiPaths(style, custom)
     val locale = java.util.Locale.getDefault().toLanguageTag()
     val files = HashMap<String, Pair<String, Int>>()
     return scene.mapTimedLayers(fps, timeMs.toDouble()) { raw, localFps, localTime ->
@@ -27,10 +28,18 @@ private fun FontLibrary.prepareText(scene: XmlNode, fps: Int, timeMs: Int): XmlN
     }
 }
 
-fun emojiPaths(bundled: Boolean, system: java.io.File? = app.absentmotion.desk.DeskOs.systemEmoji): Pair<String?, String?> {
+fun emojiPaths(bundled: Boolean, system: java.io.File? = app.absentmotion.desk.DeskOs.systemEmoji): Pair<String?, String?> =
+    emojiPaths(if (bundled) EmojiStyle.Android else EmojiStyle.System, null, system)
+
+fun emojiPaths(style: EmojiStyle, custom: java.io.File?, system: java.io.File? = app.absentmotion.desk.DeskOs.systemEmoji): Pair<String?, String?> {
     val root = android.content.AssetManager.root()
     val noto = root.resolve("emoji/NotoColorEmoji.ttf").takeIf { it.isFile }
     val flags = root.resolve("emoji/NotoColorEmojiFlags.ttf").takeIf { it.isFile }
-    return if (!bundled && system != null) system.absolutePath to flags?.absolutePath.takeUnless { app.absentmotion.desk.DeskOs.mac }
-    else noto?.absolutePath to flags?.absolutePath
+    return when (style) {
+        EmojiStyle.Android -> noto?.absolutePath to flags?.absolutePath
+        EmojiStyle.Custom -> if (custom != null && custom.isFile && isValidEmojiHeader(custom)) custom.absolutePath to null
+            else emojiPaths(EmojiStyle.System, null, system)
+        EmojiStyle.System -> if (system != null) system.absolutePath to flags?.absolutePath.takeUnless { app.absentmotion.desk.DeskOs.mac }
+            else noto?.absolutePath to flags?.absolutePath
+    }
 }

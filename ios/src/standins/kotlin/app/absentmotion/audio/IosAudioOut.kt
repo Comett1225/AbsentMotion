@@ -51,7 +51,13 @@ internal class IosAudioOut(private val rate: Int) {
                 } else if (ended && shouldResume) {
                     queueLock.lock()
                     try {
-                        if (running && !closed) queue?.let { AudioQueueStart(it, null) }
+                        if (running && !closed) {
+                            interrupted = false
+                            queue?.let { AudioQueueStart(it, null) }
+                            state.lock()
+                            state.broadcast()
+                            state.unlock()
+                        }
                     } finally {
                         queueLock.unlock()
                     }

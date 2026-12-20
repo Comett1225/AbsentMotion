@@ -230,6 +230,7 @@ class ContainerTest {
         assertTrue(ffampWritesMov(mov, hasAudio = false, ffamp = true))
         assertTrue(ffampWritesMov(mov.copy(audio = AudioSettings(AudioCodec.Pcm)), hasAudio = true, ffamp = true))
         assertFalse(ffampWritesMov(mov, hasAudio = true, ffamp = false))
+        assertFalse(ffampWritesMov(mov.copy(audio = AudioSettings(AudioCodec.Pcm)), hasAudio = true, ffamp = false))
         assertFalse(ffampWritesMov(ExportSettings(1080, 30), hasAudio = true, ffamp = true))
     }
 

@@ -8,6 +8,8 @@ import android.os.Build
 import android.os.Bundle
 
 object ImportHandOff {
+    const val EXTRA_URIS = "app.absentmotion.import.URIS"
+    const val EXTRA_CONSUMED = "app.absentmotion.import.CONSUMED"
     private val waiting = ArrayList<String>()
 
     @Synchronized fun give(uris: List<String>) { waiting += uris }
@@ -45,6 +47,7 @@ class ImportActivity : Activity() {
                 startActivity(
                     Intent(this, MainActivity::class.java)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                        .putStringArrayListExtra(ImportHandOff.EXTRA_URIS, ArrayList(uris.map { it.toString() }))
                         .apply { if (grant) { addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION); clipData = clip } },
                 )
             }

@@ -104,6 +104,9 @@ class VerifyTest {
         val drawn = FrameLooks(1_000_000, flat(0.6f), flat(0.4f))
         assertTrue(firstLooksRight(drawn, flat(0.62f)))
         assertFalse(firstLooksRight(drawn, flat(0f)))
+        val logo = FloatArray(LookCells * LookCells) { if (it == 0) 0.8f else 0f }
+        assertTrue(lostPicture(logo, flat(0f)))
+        assertFalse(firstLooksRight(FrameLooks(1_000_000, logo, logo), flat(0f)))
         assertEquals(listOf(txt(R.string.export_verify_first_look)), judge(good, video, true, true, null, false))
         assertEquals(listOf(txt(R.string.export_verify_first_frame)), judge(good, video, false, true, null, false))
         assertEquals(emptyList<UiText>(), judge(good, video, true, true, null, true))

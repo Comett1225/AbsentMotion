@@ -54,14 +54,19 @@ internal fun lookSize(width: Int, height: Int): Pair<Int, Int> {
 
 internal fun lookDistance(a: FloatArray, b: FloatArray): Float = a.indices.sumOf { kotlin.math.abs(a[it] - b[it]).toDouble() }.toFloat() / a.size.coerceAtLeast(1)
 
+internal fun flatLook(look: FloatArray): Boolean = (look.maxOrNull() ?: 0f) - (look.minOrNull() ?: 0f) <= 0.02f
+
+internal fun lostPicture(drawn: FloatArray, seen: FloatArray): Boolean = flatLook(seen) && (drawn.maxOrNull() ?: 0f) - (drawn.minOrNull() ?: 0f) >= 0.06f
+
 internal fun middleLooksRight(drawn: FrameLooks, decodedFirst: FloatArray, decodedMiddle: FloatArray): Boolean {
     if (lookDistance(drawn.middle, decodedMiddle) > 0.2f) return false
+    if (flatLook(decodedFirst) && lostPicture(drawn.middle, decodedMiddle)) return false
     return !(lookDistance(decodedFirst, decodedMiddle) < 0.01f && lookDistance(drawn.first, drawn.middle) > 0.06f)
 }
 
 internal fun isUnchecked(expect: Expectation, videoIndex: Int, first: Boolean?): Boolean = expect.video && videoIndex >= 0 && first == null
 
-internal fun firstLooksRight(drawn: FrameLooks, decodedFirst: FloatArray): Boolean = lookDistance(drawn.first, decodedFirst) <= 0.2f
+internal fun firstLooksRight(drawn: FrameLooks, decodedFirst: FloatArray): Boolean = lookDistance(drawn.first, decodedFirst) <= 0.2f && !lostPicture(drawn.first, decodedFirst)
 
 internal fun uprightLook(look: FloatArray, degrees: Int): FloatArray {
     val n = LookCells - 1

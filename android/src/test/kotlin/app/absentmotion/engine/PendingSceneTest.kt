@@ -1,6 +1,7 @@
 package app.absentmotion.engine
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -36,5 +37,18 @@ class PendingSceneTest {
         editor.join(); fonts.join()
         pending.take(shown)?.let { shown = it }
         assertEquals("$last", shown)
+    }
+
+    @Test fun hasPendingReflectsWaitingScenesAndFontRefreshes() {
+        val pending = PendingScene<String>()
+        assertFalse(pending.hasPending())
+        pending.set("SceneA")
+        assertTrue(pending.hasPending())
+        assertEquals("SceneA", pending.take(null))
+        assertFalse(pending.hasPending())
+        pending.fontsChanged()
+        assertTrue(pending.hasPending())
+        assertEquals("SceneA", pending.take("SceneA"))
+        assertFalse(pending.hasPending())
     }
 }

@@ -148,15 +148,22 @@ internal fun slotsOf(scene: Scene): List<Slot> =
         }
 
 internal fun applied(template: Scene, slots: List<Slot>, choices: Map<String, Choice>): Scene {
-    var node = template.node
-    for (slot in slots) {
-        val choice = choices[slot.uri] ?: continue
-        val old = template.media(slot.uri)
-        val minIn = layersOf(template.node).map { it.first }.filter { (it["fillImage"] ?: it["fillVideo"]) == slot.uri }.minOf { it.sourceStart() }
-        node = node.mapLayers { l -> if ((l["fillImage"] ?: l["fillVideo"]) == slot.uri) swap(l, slot, choice, old, minIn) else l }
-        choice.media?.let { new ->
-            node = Scene(node.copy(children = node.children.filterNot { it.name == "media" && it["uri"] == slot.uri })).withMedia(new).node
-        }
+    val byUri = slots.associateBy { it.uri }
+    val minIns = slots.filter { it.uri in choices }.associate { slot ->
+        slot.uri to layersOf(template.node).map { it.first }.filter { (it["fillImage"] ?: it["fillVideo"]) == slot.uri }.minOf { it.sourceStart() }
+    }
+    var node = template.node.mapLayers { l ->
+        val uri = l["fillImage"] ?: l["fillVideo"]
+        val slot = uri?.let(byUri::get)
+        val choice = uri?.let(choices::get)
+        if (slot != null && choice != null) swap(l, slot, choice, template.media(uri), minIns.getValue(uri)) else l
+    }
+    val replaced = choices.filterValues { it.media != null }.keys
+    if (replaced.isNotEmpty()) {
+        node = node.copy(children = node.children.filterNot { it.name == "media" && it["uri"] in replaced })
+        var scene = Scene(node)
+        for (slot in slots) choices[slot.uri]?.media?.let { scene = scene.withMedia(it) }
+        return scene
     }
     return Scene(node)
 }
@@ -239,7 +246,7 @@ fun TemplateEditor(templateId: String, engine: EngineThread, settings: AppSettin
     val time = if (trimming != null) trimStart else pos
     val current by rememberUpdatedState(selected)
 
-    fun choose(slot: Slot, media: MediaDeclaration, trim: Int) { choices = choices + (slot.uri to Choice(media, trim, MediaFillMode.Fill)) }
+    fun choose(slot: Slot, media: MediaDeclaration, trim: Int) { choices = choices + (slot.uri to Choice(media, trim, choices[slot.uri]?.mode ?: slot.mode)) }
     val picker = app.absentmotion.platform.rememberMediaPicker { uri ->
         val slot = current
         if (uri == null || slot == null) return@rememberMediaPicker

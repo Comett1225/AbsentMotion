@@ -123,6 +123,21 @@
     "beatrotate": {"photo": "landscape", "params": {"strength": 10}, "animate": 16},
     "beatglitch": {"photo": "colour", "params": {"strength": 0.8}, "animate": 16},
     "timequant": {"photo": "colour", "layout": "move", "keys": [[-100, 0], [100, 0], [-100, 0]], "params": {"fps": 4}, "animate": 16},
+    "timeslice": {
+      "photo": "colour",
+      "layout": "move",
+      "half": 108,
+      "keys": [
+        {"t": 0.0, "v": [-70, 0]},
+        {"t": 0.06, "v": [-70, 0]},
+        {"t": 0.32, "v": [70, 0], "e": "cubicBezier 0.42 0 0.58 1"},
+        {"t": 0.62, "v": [70, 0]},
+        {"t": 0.88, "v": [-70, 0], "e": "cubicBezier 0.42 0 0.58 1"},
+        {"t": 1.0, "v": [-70, 0]}
+      ],
+      "params": {"direction": 2, "slices": 8, "frames": -2},
+      "animate": 54
+    },
     "vhs": {"photo": "portrait", "params": {"tracking": 1, "noise": 0.5}, "animate": 16},
     "cube": {"photo": "colour", "under": "grid", "params": {"rotY": [-35, 325], "scale": 0.75}, "animate": 16},
     "box": {"photo": "colour", "under": "grid", "params": {"rotY": [-35, 325], "scale": 0.75}, "animate": 16},
@@ -140,7 +155,22 @@
     "cross": {"photo": "colour", "under": "grid", "params": {"rotY": [-35, 325], "scale": 0.75}, "animate": 16},
     "rasterextrude": {"photo": "colour", "under": "grid", "params": {"rotY": [-35, 325], "scale": 0.7}, "animate": 16},
     "text3d": {"layout": "text", "text": "3D", "size": 60, "font": "googlefonts?name=Montserrat&amp;weight=900", "effect": "rasterextrude", "under": "grid", "params": {"rotY": [-5, 8.4, 19.7, 27.3, 30, 27.3, 19.7, 8.4, -5, -18.4, -29.7, -37.3, -40, -37.3, -29.7, -18.4, -5], "rotX": [-2, -2.8, -4.9, -8.2, -12, -15.8, -19.1, -21.2, -22, -21.2, -19.1, -15.8, -12, -8.2, -4.9, -2.8, -2], "depth": 0.3}, "animate": 16},
-    "flip": {"photo": "colour", "under": "grid", "params": {"rotY": [0, 360], "scale": 0.75}, "animate": 16},
+    "flip": {
+      "photo": "colour",
+      "under": "grid",
+      "params": {
+        "rotY": [
+          {"t": 0.0, "v": 0},
+          {"t": 0.1, "v": 0},
+          {"t": 0.36, "v": 180, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 0.65, "v": 180},
+          {"t": 0.91, "v": 0, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 1.0, "v": 0}
+        ],
+        "scale": 0.75
+      },
+      "animate": 42
+    },
     "spherize": {"photo": "colour", "under": "grid", "params": {"rotY": [0, 360], "scale": 0.75}, "animate": 16},
     "tunnel": {"photo": "colour", "params": {"speed": 1.5}, "animate": 16},
     "repeat": {"photo": "colour", "layout": "repeat", "params": {"count": 12, "offset": [52, 0], "angle": [25, 45], "scale": 0.9, "alpha": 0.15}, "animate": 16},
@@ -265,6 +295,275 @@
     "ribbon": {"photo": "colour", "params": {"phase": [0, 3], "magnitude": 0.5, "width": 0.8, "tintAmount": 0.6}, "animate": 16},
     "brokenglass": {"photo": "pepper"},
     "stabilizer": {"photo": "meadow", "half": 240, "keys": [[-26, 0], [-28, -6], [-23, 10], [-22, 8], [-6, 7], [8, -1], [6, 3], [16, -1], [20, 9], [19, -2], [25, -7], [28, 2], [14, -5], [7, -10], [4, -11], [-2, -4], [-3, -12], [-21, -8], [-20, -8], [-28, -2], [-26, 0]], "params": {"stabilization": 3}, "animate": 16, "xml": "<stabpath path=\"0.00,0.00000,0.00000,0 0.05,0.00625,0.01667,0 0.10,0.00417,-0.01250,0 0.15,0.01458,-0.00625,0 0.20,-0.00417,-0.00208,0 0.25,-0.01667,0.01458,0 0.30,0.00417,0.00625,0 0.35,-0.00208,0.01250,0 0.40,0.00208,-0.01042,0 0.45,0.01250,0.00833,0 0.50,0.00208,0.01458,0 0.55,-0.00625,-0.00833,0 0.60,0.01458,0.00208,0 0.65,0.01667,0.01042,0 0.70,0.00833,0.01042,0 0.75,0.00417,-0.00417,0 0.80,-0.01042,0.01250,0 0.85,0.01250,0.00625,0 0.90,-0.00208,0.00833,0 0.95,0.00625,0.00000,0 1.00,0.00000,0.00000,0\" zoom=\"1\"/>"},
-    "warmglow": {"photo": "cozy"}
+    "warmglow": {"photo": "cozy"},
+    "bumpmap2": {
+      "photo": "colour",
+      "params": {
+        "texture": 1,
+        "textureScale": 0.8,
+        "lightIntensity": 1.8,
+        "shine": 0.95,
+        "spec": 18,
+        "ambient": 0.45,
+        "lightDepth": 320,
+        "height": 0.22,
+        "lightDirection": [
+          {"t": 0.0, "v": [-380, -260]},
+          {"t": 0.08, "v": [-380, -260]},
+          {"t": 0.35, "v": [380, 260], "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 0.64, "v": [380, 260]},
+          {"t": 0.91, "v": [-380, -260], "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 1.0, "v": [-380, -260]}
+        ]
+      },
+      "animate": 42
+    },
+    "crop": {
+      "photo": "landscape",
+      "under": "grid",
+      "params": {
+        "left": [
+          {"t": 0.0, "v": 0},
+          {"t": 0.08, "v": 0},
+          {"t": 0.35, "v": 0.18, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 0.64, "v": 0.18},
+          {"t": 0.91, "v": 0, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 1.0, "v": 0}
+        ],
+        "right": [
+          {"t": 0.0, "v": 0},
+          {"t": 0.08, "v": 0},
+          {"t": 0.35, "v": 0.18, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 0.64, "v": 0.18},
+          {"t": 0.91, "v": 0, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 1.0, "v": 0}
+        ],
+        "top": [
+          {"t": 0.0, "v": 0},
+          {"t": 0.08, "v": 0},
+          {"t": 0.35, "v": 0.22, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 0.64, "v": 0.22},
+          {"t": 0.91, "v": 0, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 1.0, "v": 0}
+        ],
+        "bottom": [
+          {"t": 0.0, "v": 0},
+          {"t": 0.08, "v": 0},
+          {"t": 0.35, "v": 0.22, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 0.64, "v": 0.22},
+          {"t": 0.91, "v": 0, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 1.0, "v": 0}
+        ],
+        "radius": [
+          {"t": 0.0, "v": 0},
+          {"t": 0.08, "v": 0},
+          {"t": 0.35, "v": 0.35, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 0.64, "v": 0.35},
+          {"t": 0.91, "v": 0, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 1.0, "v": 0}
+        ],
+        "feather": 4
+      },
+      "animate": 42
+    },
+    "lightsweep": {
+      "photo": "landscape",
+      "params": {
+        "angle": 25,
+        "width": 24,
+        "softness": 50,
+        "speed": 0,
+        "intensity": [
+          {"t": 0.0, "v": 0},
+          {"t": 0.08, "v": 0},
+          {"t": 0.16, "v": 0.65, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 0.83, "v": 0.65},
+          {"t": 0.91, "v": 0, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 1.0, "v": 0}
+        ],
+        "position": [
+          {"t": 0.0, "v": 0.02},
+          {"t": 0.08, "v": 0.02},
+          {"t": 0.35, "v": 0.34, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 0.64, "v": 0.34},
+          {"t": 0.91, "v": 0.02, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 1.0, "v": 0.02}
+        ]
+      },
+      "animate": 42
+    },
+    "volumetricclouds": {
+      "photo": "landscape",
+      "params": {
+        "wind": [0, 0],
+        "evolution": [
+          {"t": 0.0, "v": 0},
+          {"t": 0.08, "v": 0},
+          {"t": 0.35, "v": 1.2, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 0.64, "v": 1.2},
+          {"t": 0.91, "v": 0, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 1.0, "v": 0}
+        ],
+        "sunAngle": [
+          {"t": 0.0, "v": 15},
+          {"t": 0.08, "v": 15},
+          {"t": 0.35, "v": 55, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 0.64, "v": 55},
+          {"t": 0.91, "v": 15, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 1.0, "v": 15}
+        ]
+      },
+      "animate": 42
+    },
+    "spritecorruption": {
+      "photo": "colour",
+      "params": {
+        "slices": 10,
+        "offsetMin": -18,
+        "offsetMax": 28,
+        "blockSize": 18,
+        "rate": 2,
+        "burst": 0,
+        "density": [
+          {"t": 0.0, "v": 0},
+          {"t": 0.08, "v": 0},
+          {"t": 0.35, "v": 0.7, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 0.64, "v": 0.7},
+          {"t": 0.91, "v": 0, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 1.0, "v": 0}
+        ],
+        "blocks": [
+          {"t": 0.0, "v": 0},
+          {"t": 0.08, "v": 0},
+          {"t": 0.35, "v": 0.45, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 0.64, "v": 0.45},
+          {"t": 0.91, "v": 0, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 1.0, "v": 0}
+        ],
+        "staticAmount": [
+          {"t": 0.0, "v": 0},
+          {"t": 0.08, "v": 0},
+          {"t": 0.35, "v": 0.2, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 0.64, "v": 0.2},
+          {"t": 0.91, "v": 0, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 1.0, "v": 0}
+        ],
+        "channelSplit": [
+          {"t": 0.0, "v": 0},
+          {"t": 0.08, "v": 0},
+          {"t": 0.35, "v": 8, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 0.64, "v": 8},
+          {"t": 0.91, "v": 0, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 1.0, "v": 0}
+        ]
+      },
+      "animate": 42
+    },
+    "codedisintegration": {
+      "photo": "colour",
+      "params": {
+        "direction": 0,
+        "cellSize": 14,
+        "fallSpeed": 0.5,
+        "changeRate": 3,
+        "background": 1,
+        "progress": [
+          {"t": 0.0, "v": 0},
+          {"t": 0.08, "v": 0},
+          {"t": 0.35, "v": 0.45, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 0.64, "v": 0.45},
+          {"t": 0.91, "v": 0, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 1.0, "v": 0}
+        ]
+      },
+      "animate": 42
+    },
+    "pixelsort": {
+      "photo": "colour",
+      "params": {
+        "direction": 1,
+        "sortBy": 0,
+        "lower": 0.2,
+        "maxSpan": 220,
+        "amount": 1,
+        "upper": [
+          {"t": 0.0, "v": 0.2},
+          {"t": 0.08, "v": 0.2},
+          {"t": 0.35, "v": 0.85, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 0.64, "v": 0.85},
+          {"t": 0.91, "v": 0.2, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 1.0, "v": 0.2}
+        ]
+      },
+      "animate": 42
+    },
+    "bitwisecorruption": {
+      "photo": "colour",
+      "params": {
+        "operation": 0,
+        "blockSize": 20,
+        "bits": 3,
+        "coordXor": 2,
+        "chromaShift": 0.4,
+        "rate": 2,
+        "amount": [
+          {"t": 0.0, "v": 0},
+          {"t": 0.08, "v": 0},
+          {"t": 0.35, "v": 0.55, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 0.64, "v": 0.55},
+          {"t": 0.91, "v": 0, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 1.0, "v": 0}
+        ]
+      },
+      "animate": 42
+    },
+    "vaporize": {
+      "photo": "colour",
+      "under": "grid",
+      "half": 120,
+      "params": {
+        "style": 0,
+        "driftDistance": 44,
+        "density": 0.7,
+        "colorMode": 1,
+        "pixelSize": 2,
+        "speckSize": 2,
+        "progress": [
+          {"t": 0.0, "v": 0},
+          {"t": 0.08, "v": 0},
+          {"t": 0.35, "v": 0.55, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 0.64, "v": 0.55},
+          {"t": 0.91, "v": 0, "e": "cubicBezier 0.42 0 0.58 1"},
+          {"t": 1.0, "v": 0}
+        ]
+      },
+      "animate": 42
+    },
+    "textphysics": {
+      "layout": "text",
+      "text": "DROP",
+      "size": 24,
+      "y": -55,
+      "floor": 0.8,
+      "opacity": [
+        {"t": 0.0, "v": 0},
+        {"t": 0.08, "v": 1, "e": "cubicBezier 0.42 0 0.58 1"},
+        {"t": 0.72, "v": 1},
+        {"t": 0.92, "v": 0, "e": "cubicBezier 0.42 0 0.58 1"},
+        {"t": 1.0, "v": 0}
+      ],
+      "params": {
+        "startTime": 0.45,
+        "gravity": 20,
+        "floorY": 0.8,
+        "shatterForce": 0.9,
+        "bounce": 0.42,
+        "spin": 1.0,
+        "friction": 0.9,
+        "fadeAfterImpact": false,
+        "seed": 7
+      },
+      "animate": 48
+    }
   }
 }

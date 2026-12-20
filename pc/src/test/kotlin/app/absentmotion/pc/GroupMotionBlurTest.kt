@@ -3,6 +3,7 @@ package app.absentmotion.pc
 import app.absentmotion.model.Scene
 import app.absentmotion.pc.engine.DesktopEngine
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
@@ -66,6 +67,24 @@ class GroupMotionBlurTest {
         }
     }
 
+    @Test fun aGlowingLayerIsMotionBlurredDuringPlaybackToo() {
+        val glow = """<effect id="absent.glow" hidden="false"><property name="alpha" type="float" value="0"/></effect>"""
+        val scene = Scene.parse(
+            """<scene width="720" height="720" fps="30" totalTime="1000" bgcolor="#ff000000"><shape id="1" startTime="0" endTime="1000" fillType="color" s=".rect">
+            <transform><location><kf t="0" v="120,360,0"/><kf t="1" v="600,360,0"/></location></transform>
+            <property name="size" type="vec2" value="30,30"/><fillColor value="#ffffffff"/>$glow$blur</shape></scene>"""
+        )
+        DesktopEngine(root.resolve("shared/assets"), root).use { engine ->
+            val (paused, playing) = listOf(true, false).map { accurate ->
+                engine.setScene(scene, null)
+                engine.setAccurateBlur(accurate)
+                val image = engine.render(500, 720, 720)
+                (0 until 720).count { (image.getRGB(it, 360) shr 8 and 255) > 6 }
+            }
+            assertEquals(paused.toDouble(), playing.toDouble(), 6.0)
+        }
+    }
+
     @Test fun aGlowingLayerIsStillMotionBlurredAndTheBackgroundStaysAsItWas() {
         val glow = """<effect id="absent.glow" hidden="false"><property name="alpha" type="float" value="0"/></effect>"""
         val scene = Scene.parse(
@@ -98,5 +117,22 @@ class GroupMotionBlurTest {
             }
         }
         assertEquals("trail pieces without and with Glow", listOf(1, 1), marks)
+    }
+
+    @Test fun fastPlaybackBlurSmearsARotationThatLeavesTheCentreStill() {
+        fun scene(fx: String) = Scene.parse(
+            """<scene width="400" height="400" fps="30" totalTime="1000" bgcolor="#ff000000"><shape id="1" startTime="0" endTime="1000" fillType="color" s=".rect">
+            <transform><location value="200,200,0"/><rotation><kf t="0" v="0"/><kf t="1" v="180"/></rotation></transform>
+            <property name="size" type="vec2" value="300,30"/><fillColor value="#ffffffff"/>$fx</shape></scene>"""
+        )
+        DesktopEngine(root.resolve("shared/assets"), root).use { engine ->
+            engine.setAccurateBlur(false)
+            fun soft(fx: String): Int {
+                engine.setScene(scene(fx), null)
+                val image = engine.render(500, 400, 400)
+                return (0 until 720).count { a -> val r = Math.toRadians(a / 2.0); (image.getRGB((200 + 120 * Math.cos(r)).toInt(), (200 + 120 * Math.sin(r)).toInt()) shr 8 and 255) in 20..235 }
+            }
+            assertTrue(soft(blur) > soft("") + 8)
+        }
     }
 }

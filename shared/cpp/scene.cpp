@@ -870,7 +870,10 @@ bool ParseScene(const std::string& xml, Scene* scene, std::string* error, SceneK
             continue;
         }
         const auto node = ParseXml(std::string(span), error);
-        if (!node) return false;
+        if (!node) {
+            if (error) error->clear();
+            return whole();
+        }
         ReadSceneChild(*node, next);
         if (next.layers.empty()) continue;
         order.emplace_back(false, fresh.size());

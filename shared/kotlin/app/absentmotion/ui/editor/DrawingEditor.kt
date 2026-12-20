@@ -557,6 +557,9 @@ private fun FreehandOverlay(state: EditorState, mode: FreehandMode, modifier: Mo
                             if ((change.position - stillAt).getDistance() > still) { stillAt = change.position; stillSince = now }
                             change.consume()
                         }
+                    } catch (e: kotlinx.coroutines.CancellationException) {
+                        dropped = true
+                        throw e
                     } finally {
                         finish(live, live.raw.isNotEmpty() && !dropped)
                     }

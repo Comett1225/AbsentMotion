@@ -93,6 +93,8 @@ object DesktopNative {
     external fun layerBounds(handle: Long, id: Long, timeMs: Double): FloatArray?
     external fun modelJoints(handle: Long, id: Long, timeMs: Double): FloatArray?
     external fun layerOutline(handle: Long, id: Long, timeMs: Double): String?
+    external fun textGlyphs(handle: Long, id: Long, timeMs: Double): FloatArray?
+    external fun setTextGlyphs(handle: Long, id: Long, values: FloatArray?): Boolean
     external fun shapeIcon(handle: Long, xml: String, size: Int, color: Int): ByteArray?
     external fun ease(easing: String, u: Float): Float
     external fun fontOpens(data: ByteArray, faces: Int): Boolean
@@ -110,4 +112,5 @@ object DesktopNative {
     external fun pickFiles(owner: Long, mode: Int, multiple: Boolean, title: String, name: String, filters: Array<String>): Array<String>?
     external fun exportFolder(root: String): String?
     external fun systemMenu(window: Long): Boolean
+    external fun suppressKeyMenu(window: Long): Boolean
 }

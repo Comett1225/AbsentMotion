@@ -39,7 +39,8 @@ class Charset internal constructor(private val canonical: String) {
 
     fun decode(bytes: ByteArray, offset: Int, length: Int): String = when (canonical) {
         "UTF-8" -> bytes.decodeToString(offset, offset + length)
-        "US-ASCII", "ISO-8859-1" -> CharArray(length) { i -> (bytes[offset + i].toInt() and 0xff).toChar() }.concatToString()
+        "US-ASCII" -> CharArray(length) { i -> (bytes[offset + i].toInt() and 0xff).let { if (it < 0x80) it.toChar() else '\uFFFD' } }.concatToString()
+        "ISO-8859-1" -> CharArray(length) { i -> (bytes[offset + i].toInt() and 0xff).toChar() }.concatToString()
         "UTF-16", "UTF-16BE", "UTF-16LE" -> {
             var start = offset
             var little = canonical == "UTF-16LE"
@@ -104,6 +105,13 @@ class CharsetDecoder internal constructor(private val charset: Charset) {
     fun decode(input: java.nio.ByteBuffer): CharSequence {
         val bytes = ByteArray(input.remaining())
         input.get(bytes)
-        return if (charset.name() == "UTF-8") bytes.decodeToString(throwOnInvalidSequence = true) else String(bytes, charset)
+        return when (charset.name()) {
+            "UTF-8" -> bytes.decodeToString(throwOnInvalidSequence = true)
+            "US-ASCII" -> {
+                if (bytes.any { (it.toInt() and 0x80) != 0 }) throw CharacterCodingException()
+                String(bytes, charset)
+            }
+            else -> String(bytes, charset)
+        }
     }
 }

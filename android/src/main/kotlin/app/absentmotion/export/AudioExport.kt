@@ -256,14 +256,23 @@ private suspend fun encodeAudio(
     } finally {
         withContext(NonCancellable) {
             stop.set(true)
-            if (!joinBounded(workers, 1_500L)) {
+            val joined = if (!joinBounded(workers, 1_500L)) {
                 runCatching { codec.stop() }
                 joinBounded(workers, 1_000L)
             } else {
                 runCatching { codec.stop() }
+                true
             }
-            codec.release()
-            mux.release()
+            if (joined) {
+                codec.release()
+                mux.release()
+            } else {
+                thread(isDaemon = true, name = "am-audio-reap") {
+                    workers.forEach { runCatching { it.join() } }
+                    runCatching { codec.release() }
+                    mux.release()
+                }
+            }
         }
     }
 }

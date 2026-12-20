@@ -42,6 +42,11 @@ class AddedEffectStagesTest {
 
     private fun near(expected: Int, actual: Int) = assertTrue("expected about $expected, got $actual", kotlin.math.abs(expected - actual) <= 6)
 
+    @Test fun anEffectWrittenWithTheOldSampleCallStillRuns() {
+        val sksl = "uniform shader image;\nhalf4 main(float2 p) { half4 c = sample(image, p); return half4(c.a - c.rgb, c.a); }"
+        assertEquals(listOf(255, 255, 255), centre(json(sksl)).take(3))
+    }
+
     @Test fun aPassRendersIntoAHalfSizeBufferThatTheOutputReads() {
         val pass = "uniform shader image; uniform float4 screen; half4 main(float2 p) { return half4(half(screen.z / 1000.0), 0.0, 0.0, 1.0); }"
         val out = "uniform shader image; uniform shader small; half4 main(float2 p) { return small.eval(p); }"

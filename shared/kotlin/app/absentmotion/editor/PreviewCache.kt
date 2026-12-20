@@ -203,7 +203,7 @@ class FrameStore(val first: Int, val budget: Long, private val file: java.io.Fil
 
 fun diskBudget(free: Long): Long = minOf(MAX_DISK_BUDGET, (free - DISK_RESERVE) / 4).coerceAtLeast(0L)
 
-data class CacheKey(val projectId: String, val scene: Scene, val divisor: Int, val androidEmoji: Boolean, val resources: Long = 0, val accurateBlur: Boolean = true, val group: List<Long> = emptyList(), val proxies: Boolean = true)
+data class CacheKey(val projectId: String, val scene: Scene, val divisor: Int, val emoji: String, val resources: Long = 0, val accurateBlur: Boolean = true, val group: List<Long> = emptyList(), val proxies: Boolean = true)
 
 internal fun cacheBarShows(cached: CacheKey, now: CacheKey, catchingUp: Boolean): Boolean =
     cached.projectId == now.projectId && (cached.scene.node === now.scene.node || catchingUp && cached.copy(scene = now.scene) == now)
@@ -468,7 +468,7 @@ object PreviewCache {
     }
 
     fun keyOf(state: EditorState, resources: Long = state.engine.mediaRevision.value) =
-        CacheKey(state.projectId, state.scene, state.settings.previewQuality.divisor, state.settings.androidEmoji, resources, state.settings.fullMotionBlur, state.groupPath, state.settings.useProxies)
+        CacheKey(state.projectId, state.scene, state.settings.previewQuality.divisor, state.settings.emojiCacheKey, resources, state.settings.fullMotionBlur, state.groupPath, state.settings.useProxies)
 
     fun render(state: EditorState, context: Context, scope: CoroutineScope) {
         if (phase == Phase.Rendering) return
@@ -674,6 +674,7 @@ object PreviewCache {
 
     fun trim(level: Int) {
         if (level == RUNNING_LOW || level == RUNNING_CRITICAL) {
+            player?.drop()
             if (phase == Phase.Rendering && building?.onDisk != true) {
                 memoryStopped = true
                 cancel()
@@ -682,7 +683,6 @@ object PreviewCache {
             if (level == RUNNING_CRITICAL && automatic) {
                 generation++
                 store?.removeWhere { true }
-                player?.drop()
                 slowUntilNs = System.nanoTime() + 30_000_000_000L
                 revise(force = true)
             }

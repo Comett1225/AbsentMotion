@@ -43,10 +43,11 @@ object DeskOs {
         gnome = process.inputStream.bufferedReader().use { it.readText() }.contains("dark")
         return gnome
     }
+    private val appFolder = if (app.absentmotion.BuildConfig.TESTER) "AbsentMotion Tester" else "AbsentMotion"
     val dataDir: File get() = when {
-        mac -> home.resolve("Library/Application Support/AbsentMotion")
-        windows -> File(System.getenv("APPDATA") ?: home.path).resolve("AbsentMotion")
-        else -> File(System.getenv("XDG_DATA_HOME")?.takeIf { it.isNotBlank() } ?: home.resolve(".local/share").path).resolve("absentmotion")
+        mac -> home.resolve("Library/Application Support/" + appFolder)
+        windows -> File(System.getenv("APPDATA") ?: home.path).resolve(appFolder)
+        else -> File(System.getenv("XDG_DATA_HOME")?.takeIf { it.isNotBlank() } ?: home.resolve(".local/share").path).resolve(appFolder.lowercase().replace(" ", "-"))
     }
     val nativeName = when { mac -> "libamdesktop.dylib"; windows -> "amdesktop.dll"; else -> "libamdesktop.so" }
     val revealLabel: String get() = Strings.byName(when { mac -> "desk_reveal_finder"; windows -> "desk_reveal_explorer"; else -> "desk_reveal_folder" }) ?: when { mac -> "Show in Finder"; windows -> "Show in Explorer"; else -> "Show in Folder" }

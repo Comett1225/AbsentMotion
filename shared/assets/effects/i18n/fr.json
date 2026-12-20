@@ -1448,7 +1448,7 @@
     "Mur",
     "Zone de contact"
    ],
-   "description": "Un mur invisible pour un personnage du contrôleur de sprite 2D. Ajoutez-le à n'importe quel calque, un calque nul convient bien, et choisissez un carré, un triangle ou un cercle avec sa propre largeur et hauteur ; il se déplace, pivote et change d'échelle avec le calque. Quand vous dirigez un personnage avec le joystick, il ne peut pas entrer dans la collision et glisse le long de son bord. Le contour n'apparaît que lorsque le calque est sélectionné ou que le contrôleur est ouvert, et la collision ne change jamais l'aspect ni l'export du calque.",
+   "description": "Un mur invisible pour le contrôleur de sprite et la physique du texte. Ajoutez-le à n'importe quel calque, un calque nul convient bien, et choisissez un carré, un triangle ou un cercle avec sa propre largeur et hauteur ; il se déplace, pivote et change d'échelle avec le calque. Le contour n'apparaît que lorsque le calque est sélectionné ou que le contrôleur est ouvert, et la collision ne change jamais l'aspect ni l'export du calque.",
    "name": "Collision 2D",
    "params": {
     "height": {
@@ -6834,6 +6834,9 @@
    }
   },
   "radialblur": {
+   "aliases": [
+    "Flou radial"
+   ],
    "description": "Applique un flou de zoom radial en faisant la moyenne d’échantillons le long de rayons partant d’un point central, avec une intensité réglable. Avec Adaptatif, les traînées s’allongent avec la distance au centre ; désactivé, toutes les traînées ont la même longueur.",
    "name": "Flou de zoom",
    "params": {
@@ -9348,6 +9351,62 @@
     }
    }
   },
+  "textphysics": {
+   "description": "Fait tomber les lettres sous l’effet de la gravité et les brise lorsqu’elles touchent les bords de l’écran, un sol ou un autre calque. Utilise les bords de l’écran par défaut ; choisissez Sol pour régler la hauteur du sol, ou Calque pour entrer en collision avec un autre calque du projet.",
+   "name": "Physique du texte",
+   "params": {
+    "bounce": {
+     "label": "Rebond"
+    },
+    "colliderLayer": {
+     "label": "Calque"
+    },
+    "colliderMode": {
+     "label": "Collision",
+     "options": [
+      "Sol",
+      "Calque",
+      "Bords de l’écran"
+     ]
+    },
+    "fadeAfterImpact": {
+     "label": "Fondu sortant"
+    },
+    "fadeDelay": {
+     "label": "Délai du fondu"
+    },
+    "fadeDuration": {
+     "label": "Durée du fondu"
+    },
+    "floorY": {
+     "label": "Hauteur du sol"
+    },
+    "friction": {
+     "label": "Frottement"
+    },
+    "gravity": {
+     "label": "Gravité"
+    },
+    "gravityAngle": {
+     "label": "Direction"
+    },
+    "seed": {
+     "label": "Graine"
+    },
+    "shatterForce": {
+     "label": "Force de dispersion"
+    },
+    "solidUntilImpact": {
+     "label": "Solide jusqu’à l’impact"
+    },
+    "spin": {
+     "label": "Rotation"
+    },
+    "startTime": {
+     "label": "Heure de début"
+    }
+   }
+  },
   "textprogress": {
    "description": "Affiche le texte entre Début et Fin, par caractère, mot ou ligne, avec des fondus, glissements, changements d’échelle ou flous facultatifs.",
    "name": "Progression du texte",
@@ -9869,6 +9928,33 @@
       "Classique",
       "Standard"
      ]
+    }
+   }
+  },
+  "timeslice": {
+   "aliases": [
+    "Slit-scan",
+    "Décalage temporel"
+   ],
+   "description": "Découpe l’image en bandes ou en anneaux et affiche le calque à un moment différent dans chacun, de sorte que le mouvement se décale et se traîne d’une tranche à l’autre. Fonctionne avec les vidéos, les images, le texte et les formes.",
+   "name": "Tranches temporelles",
+   "params": {
+    "direction": {
+     "label": "Direction",
+     "options": [
+      "De gauche à droite",
+      "De droite à gauche",
+      "De haut en bas",
+      "De bas en haut",
+      "Du centre vers l’extérieur",
+      "Des bords vers le centre"
+     ]
+    },
+    "frames": {
+     "label": "Images par tranche"
+    },
+    "slices": {
+     "label": "Tranches"
     }
    }
   },

@@ -19,10 +19,10 @@ import java.io.OutputStream
 
 internal class PendingExports(private val file: File, private val mine: MutableSet<String> = ThisProcess) {
     fun add(entry: String): Boolean = synchronized(Lock) {
-        mine += entry
         try {
             file.parentFile?.mkdirs()
             file.appendText(entry + "\n")
+            mine += entry
             true
         } catch (e: IOException) {
             false
@@ -132,7 +132,10 @@ class MediaStoreExport(context: Context) : ExportStore {
         })
         val uri = try { insert(name) } catch (_: IllegalStateException) { insert(stampedName(name, System.currentTimeMillis())) }
             ?: throw ExportError(txt(R.string.export_error_create, name, root))
-        pending.add(uri.toString())
+        if (!pending.add(uri.toString())) {
+            runCatching { resolver.delete(uri, null, null) }
+            throw ExportError(txt(R.string.export_error_create, name, root))
+        }
         val file = try { resolver.openFileDescriptor(uri, "rw") ?: throw ExportError(txt(R.string.export_error_write, name)) }
             catch (t: Throwable) { runCatching { discard(uri) }; throw t }
         return OpenExport(file.fileDescriptor, file::close, { done(uri, name); uri }, { discard(uri) })
@@ -144,7 +147,7 @@ class MediaStoreExport(context: Context) : ExportStore {
         val dir = File(Environment.getExternalStorageDirectory(), folderPath(root, folder))
         dir.mkdirs()
         val part = File(dir, ".${System.nanoTime()}.part")
-        pending.add(part.path)
+        if (!pending.add(part.path)) throw ExportError(txt(R.string.export_error_create, name, root))
         val access = try { java.io.RandomAccessFile(part, "rw") } catch (t: Throwable) {
             pending.remove(part.path)
             throw ExportError(txt(R.string.export_error_create, name, root), t)
@@ -214,16 +217,31 @@ class FolderExport(private val dir: File) : ExportStore {
     override fun open(folder: String?, name: String, mime: String): OpenExport {
         val file = File(if (folder == null) dir else File(dir, folder), name)
         file.parentFile!!.mkdirs()
-        val access = java.io.RandomAccessFile(file, "rw")
-        access.setLength(0)
-        return OpenExport(access.fd, access::close, { Uri.fromFile(file) }, { file.delete() })
+        val part = File.createTempFile(".export-", PartName, file.parentFile)
+        val access = try {
+            java.io.RandomAccessFile(part, "rw")
+        } catch (t: Throwable) {
+            part.delete()
+            throw t
+        }
+        return OpenExport(access.fd, access::close, {
+            if (!part.renameTo(file)) {
+                part.delete()
+                throw ExportError(txt(R.string.export_error_write, name))
+            }
+            Uri.fromFile(file)
+        }, { part.delete() })
     }
 
     override fun save(folder: String?, name: String, mime: String, write: (OutputStream) -> Unit): Uri {
-        val file = File(if (folder == null) dir else File(dir, folder), name)
-        file.parentFile!!.mkdirs()
-        try { file.outputStream().use(write) } catch (t: Throwable) { file.delete(); throw t }
-        return Uri.fromFile(file)
+        val file = open(folder, name, mime)
+        return try {
+            fdStream(file.fd).use(write)
+            file.publish()
+        } catch (t: Throwable) {
+            file.discard()
+            throw t
+        }
     }
 
     override fun delete(uri: Uri) { uri.path?.let { File(it).delete() } }
@@ -280,7 +298,8 @@ class TreeExport(context: Context, private val tree: Uri) : ExportStore {
     override fun open(folder: String?, name: String, mime: String): OpenExport = open(folder(folder), name, mime, seeks = needsSeek(mime))
 
     private fun open(dir: Uri, name: String, mime: String, seeks: Boolean): OpenExport {
-        val part = create(name + PartName, "application/octet-stream", dir)?.let { made ->
+        val stagePart = mime == "application/octet-stream" || tree.authority == "com.android.externalstorage.documents"
+        val part = if (!stagePart) null else create(name + PartName, "application/octet-stream", dir)?.let { made ->
             if (renames(made) && pending.add(made.toString())) made else { runCatching { DocumentsContract.deleteDocument(resolver, made) }; null }
         }
         val document = part ?: create(name, mime, dir) ?: throw ExportError(txt(R.string.export_error_create, name, location("")))

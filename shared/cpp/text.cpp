@@ -658,7 +658,7 @@ const SkRect& InkBounds(TextLayout& text) {
 }
 namespace {
 const char* const kTextIds[] = {"absent.textprogress", "absent.texttransform", "absent.textrandomizer", "absent.countupdown",
-                                "absent.timecode", "absent.textpath", "absent.textshake", "absent.textblips", "absent.fontweight", "absent.textspacing"};
+                                "absent.timecode", "absent.textpath", "absent.textshake", "absent.textblips", "absent.fontweight", "absent.textspacing", "absent.textphysics"};
 
 struct Piece {
     Paragraph* paragraph;
@@ -1162,12 +1162,47 @@ void Cut(const Layer& l, float t, std::vector<Glyph>* glyphs) {
     *glyphs = std::move(cut);
 }
 
-std::vector<Glyph> Animate(const Layer& l, float t, int fps) {
+void ApplyPhysics(const Layer& l, const textanim::Segments& seg, std::vector<Glyph>* glyphs) {
+    if (l.textGlyphs.size() < 4) return;
+    if (std::none_of(l.effects.begin(), l.effects.end(), [](const LayerEffect& e) { return !e.hidden && e.id == "absent.textphysics"; })) return;
+    const int count = (int)std::min<size_t>((size_t)std::max(0, seg.characters), l.textGlyphs.size() / 4);
+    if (count <= 0) return;
+    std::vector<SkRect> box(count, SkRect::MakeEmpty());
+    std::vector<SkPoint> fallback(count);
+    for (const Glyph& g : *glyphs) {
+        if (g.offset < 0 || g.offset >= (int)seg.character.size()) continue;
+        const int c = seg.character[g.offset];
+        if (c < 0 || c >= count) continue;
+        box[c].join(g.matrix.mapRect(g.bounds));
+        fallback[c] = g.matrix.mapPoint(g.at);
+    }
+    for (Glyph& g : *glyphs) {
+        if (g.offset < 0 || g.offset >= (int)seg.character.size()) continue;
+        const int c = seg.character[g.offset];
+        if (c < 0 || c >= count) continue;
+        const float dx = l.textGlyphs[(size_t)c * 4 + 0];
+        const float dy = l.textGlyphs[(size_t)c * 4 + 1];
+        const float rot = l.textGlyphs[(size_t)c * 4 + 2];
+        const float alpha = l.textGlyphs[(size_t)c * 4 + 3];
+        if (!std::isfinite(dx) || !std::isfinite(dy) || !std::isfinite(rot) || !std::isfinite(alpha)) continue;
+        const SkPoint center = box[c].isEmpty() ? fallback[c] : box[c].center();
+        SkMatrix m = SkMatrix::Translate(-center.fX, -center.fY);
+        m.postRotate(rot);
+        m.postTranslate(center.fX + dx, center.fY + dy);
+        g.matrix.postConcat(m);
+        g.alpha *= std::clamp(alpha, 0.0f, 1.0f);
+    }
+}
+
+std::vector<Glyph> Animate(const Layer& l, float t, int fps, bool skipPhysics = false, textanim::Segments* outSeg = nullptr) {
     std::string shown;
     std::vector<Glyph> glyphs = Collect(Pieces(*l.text, l, t, fps, &shown));
     Cut(l, t, &glyphs);
-    Apply(l, t, (float)(t * std::max(0, l.endTime - l.startTime) / 1000.0), shown, textanim::Split(shown, WordBreaks(shown)), &glyphs);
+    textanim::Segments seg = textanim::Split(shown, WordBreaks(shown));
+    Apply(l, t, (float)(t * std::max(0, l.endTime - l.startTime) / 1000.0), shown, seg, &glyphs);
     OnPath(l, t, &glyphs);
+    if (!skipPhysics) ApplyPhysics(l, seg, &glyphs);
+    if (outSeg) *outSeg = std::move(seg);
     return glyphs;
 }
 
@@ -1225,7 +1260,37 @@ bool TextEffect(const std::string& id) {
     return std::any_of(std::begin(kTextIds), std::end(kTextIds), [&](const char* k) { return id == k; });
 }
 bool TextAnimated(const Layer& layer) {
-    return layer.text && std::any_of(layer.effects.begin(), layer.effects.end(), [](const LayerEffect& e) { return !e.hidden && TextEffect(e.id) && e.id != "absent.fontweight" && e.id != "absent.textspacing"; });
+    return layer.text && std::any_of(layer.effects.begin(), layer.effects.end(), [&](const LayerEffect& e) {
+        if (e.hidden || !TextEffect(e.id) || e.id == "absent.fontweight" || e.id == "absent.textspacing") return false;
+        return e.id != "absent.textphysics" || !layer.textGlyphs.empty();
+    });
+}
+std::vector<float> TextGlyphBoxes(const Layer& layer, float t, int fps) {
+    if (!layer.text) return {};
+    layout(*layer.text);
+    textanim::Segments seg;
+    const std::vector<Glyph> glyphs = Animate(layer, t, fps, true, &seg);
+    const int count = std::max(0, seg.characters);
+    if (count <= 0) return {};
+    std::vector<SkRect> box(count, SkRect::MakeEmpty());
+    for (const Glyph& g : glyphs) {
+        if (!(g.alpha > 0.002f) || g.offset < 0 || g.offset >= (int)seg.character.size()) continue;
+        const int c = seg.character[g.offset];
+        if (c < 0 || c >= count) continue;
+        const SkRect mapped = g.matrix.mapRect(g.bounds);
+        if (!mapped.isEmpty() && mapped.isFinite()) box[c].join(mapped);
+    }
+    std::vector<float> out;
+    out.reserve((size_t)count * 5);
+    for (int c = 0; c < count; c++) {
+        if (box[c].isEmpty() || !box[c].isFinite()) continue;
+        out.push_back((float)c);
+        out.push_back(box[c].fLeft);
+        out.push_back(box[c].fTop);
+        out.push_back(box[c].fRight);
+        out.push_back(box[c].fBottom);
+    }
+    return out;
 }
 SkPath TextGlyphPath(const Layer& layer, float t, int fps) {
     auto& text = *layer.text;

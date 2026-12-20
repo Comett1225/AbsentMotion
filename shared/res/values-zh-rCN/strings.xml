@@ -179,11 +179,8 @@
     <string name="settings_vibration">振动</string>
     <string name="settings_timeline_snap">时间轴吸附</string>
     <string name="settings_legacy_rotation_dial">旧版旋转拨盘</string>
-    <string name="settings_unsigned_tools">允许未签名的工具</string>
-    <string name="settings_unsigned_tools_title">允许未签名的工具？</string>
-    <string name="settings_unsigned_tools_text">之后你可以在工具中从文件添加工具，例如测试你自己做的工具。AbsentMotion 没有检查过这些工具，所以只添加你信任的。工具仍然只能做其权限允许的事。</string>
-    <string name="settings_unsigned_tools_allow">允许</string>
     <string name="editor_missing_media_list">这些文件已被移动或删除。替换其中一个，即可修复所有使用该名称文件的图层。</string>
+    <string name="editor_find_missing_media">在设备上查找</string>
     <plurals name="editor_missing_layers">
         <item quantity="other">被 %1$s 个图层使用</item>
     </plurals>
@@ -194,6 +191,11 @@
     <string name="settings_emoji">表情符号样式</string>
     <string name="settings_emoji_system">系统</string>
     <string name="settings_emoji_android">Android</string>
+    <string name="settings_emoji_change">更改</string>
+    <string name="settings_emoji_custom">自定义</string>
+    <string name="settings_emoji_invalid">表情符号字体文件无效</string>
+    <string name="settings_emoji_missing">缺少表情符号字体文件</string>
+    <string name="settings_emoji_too_large">表情符号字体超过 32 MB</string>
     <string name="settings_keep_media_copies">在项目中保留导入媒体的副本</string>
     <string name="settings_bundles_folder">包文件夹</string>
     <string name="settings_bundles_default">使用默认包文件夹</string>
@@ -313,6 +315,7 @@
     <string name="settings_level_low">低</string>
     <string name="settings_level_high">高</string>
     <string name="settings_level_ultra">超高</string>
+    <string name="settings_preview_auto">自动</string>
     <string name="settings_preview_full">完整</string>
     <string name="settings_preview_half">二分之一</string>
     <string name="settings_preview_quarter">四分之一</string>
@@ -567,6 +570,7 @@
     <string name="home_save_project_failed">无法保存项目，请释放一些存储空间。</string>
     <string name="home_collect_unreadable_project">无法读取此项目。</string>
     <string name="home_collect_already_kept">所有媒体都已保存在项目中。</string>
+    <string name="home_collect_missing">部分文件缺失，未能找到。</string>
     <plurals name="home_collect_could_not_read">
         <item quantity="other">%1$s 个文件缺失或无法读取。</item>
     </plurals>
@@ -748,6 +752,12 @@
     <string name="downloader_kbps">%1$d kbps</string>
     <string name="downloader_about_size">约 %1$s</string>
     <string name="downloader_downloading">正在下载… %1$d%%</string>
+    <string name="downloader_notify_title">正在下载视频</string>
+    <string name="downloader_notify_done">下载完成</string>
+    <string name="downloader_notify_failed">下载未完成</string>
+    <string name="import_notify_title">正在导入项目</string>
+    <string name="import_notify_done">导入完成</string>
+    <string name="import_notify_failed">导入未完成</string>
     <string name="downloader_saved_many">已将 %1$d 个文件保存到 %2$s</string>
     <string name="downloader_new_project">新建项目</string>
     <string name="downloader_error_unsupported">无法下载此链接的内容。</string>
@@ -901,6 +911,15 @@
         <item quantity="other">%1$s（%2$s 个图层）</item>
     </plurals>
     <string name="export_title">导出项目</string>
+    <string name="export_group">导出组</string>
+    <string name="dont_show_again">不再显示</string>
+    <string name="presets_preview_on">在你的图片或视频上预览所有预设</string>
+    <string name="presets_preview_clear">停止预览</string>
+    <string name="presets_back_up">备份预设</string>
+    <string name="presets_load">加载预设</string>
+    <string name="presets_backed_up">预设已备份：%1$s</string>
+    <string name="presets_loaded">预设已加载：%1$s</string>
+    <string name="presets_load_failed">无法从此文件加载预设</string>
     <string name="export_back">返回</string>
     <string name="export_info">信息</string>
     <string name="export_anyway">仍然导出</string>
@@ -2641,6 +2660,11 @@
     <string name="desk_previous_frame">上一帧</string>
     <string name="desk_next_frame">下一帧</string>
     <string name="desk_loop">循环播放</string>
+    <string name="hot_color_shadows">阴影</string>
+    <string name="hot_color_highlights">高光</string>
+    <string name="timeline_auto_scroll">时间轴自动滚动</string>
+    <string name="desk_key_wheel_up">向上滚动</string>
+    <string name="desk_key_wheel_down">向下滚动</string>
     <string name="desk_mute">静音</string>
     <string name="desk_add">添加</string>
     <string name="desk_reveal_file">在文件管理器中显示</string>
@@ -3221,7 +3245,6 @@
     <string name="ctool_by">作者：%1$s</string>
     <string name="ctool_can_do">可执行的操作</string>
     <string name="ctool_changed">此工具的文件在添加后已更改。请从社区重新添加。</string>
-    <string name="ctool_community_only">只能从社区添加工具。</string>
     <string name="ctool_connects_to">连接到</string>
     <string name="ctool_duplicate">此工具包含两个相同的文件：%1$s</string>
     <string name="ctool_extra_file">工具只能包含 tool.json、main.js、logo.svg、WebAssembly 文件、自述文件和许可证。发现：%1$s</string>
@@ -3376,6 +3399,14 @@
     <string name="desk_key_canvas_zoom_in">放大预览</string>
     <string name="desk_key_canvas_zoom_out">缩小预览</string>
     <string name="desk_key_canvas_reset">重置预览缩放</string>
+    <string name="desk_key_move_left">图层左移</string>
+    <string name="desk_key_move_right">图层右移</string>
+    <string name="desk_key_move_up">图层上移</string>
+    <string name="desk_key_move_down">图层下移</string>
+    <string name="desk_key_move_left_10">图层左移10像素</string>
+    <string name="desk_key_move_right_10">图层右移10像素</string>
+    <string name="desk_key_move_up_10">图层上移10像素</string>
+    <string name="desk_key_move_down_10">图层下移10像素</string>
     <string name="smooth_slowmo">丝滑慢动作</string>
     <string name="smooth_slowmo_about">为视频片段生成超丝滑的 AI 慢动作。</string>
     <string name="smooth_slowmo_pick">选择要放慢的视频</string>
@@ -3487,4 +3518,11 @@
     <string name="sprite_record">录制</string>
     <string name="sprite_run">跑步</string>
     <string name="sprite_sprint">冲刺</string>
+    <string name="text_physics_collider_none">无</string>
+    <string name="style_color_fill">颜色与填充</string>
+    <string name="style_border_shadow">边框与阴影</string>
+    <string name="style_blending_opacity">混合与不透明度</string>
+    <string name="style_move_transform">移动与变换</string>
+    <string name="style_options">粘贴样式选项</string>
+    <string name="style_locked">目标图层已锁定</string>
 </resources>

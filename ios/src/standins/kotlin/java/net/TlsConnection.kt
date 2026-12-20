@@ -125,6 +125,7 @@ internal class TlsConnection(address: InetAddress, port: Int, val serverName: St
     }
 
     fun write(bytes: ByteArray, offset: Int, length: Int) {
+        if (offset < 0 || length < 0 || length > bytes.size - offset) throw IndexOutOfBoundsException()
         if (length == 0) return
         if (cancelled) throw SocketException("Socket closed")
         val data = bytes.usePinned { dispatch_data_create(it.addressOf(offset), length.toULong(), queue, null) }

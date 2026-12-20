@@ -1448,7 +1448,7 @@
     "Dinding",
     "Hitbox"
    ],
-   "description": "Dinding tidak kelihatan untuk watak 2D Sprite Controller. Tambahkan pada mana-mana lapisan, lapisan nol sesuai digunakan, dan pilih segi empat sama, segi tiga atau bulatan dengan lebar dan tinggi tersendiri; ia juga bergerak, berputar dan berskala bersama lapisan. Semasa anda mengawal watak dengan joystick, ia tidak boleh masuk ke dalam collider dan meluncur di sepanjang tepinya. Garis besar hanya kelihatan semasa lapisan dipilih atau controller dibuka, dan collider tidak pernah mengubah rupa atau eksport lapisan.",
+   "description": "Dinding tidak kelihatan untuk Sprite Controller dan Fizik Teks. Tambahkan pada mana-mana lapisan, lapisan nol sesuai digunakan, dan pilih segi empat sama, segi tiga atau bulatan dengan lebar dan tinggi tersendiri; ia juga bergerak, berputar dan berskala bersama lapisan. Garis besar hanya kelihatan semasa lapisan dipilih atau controller dibuka, dan collider tidak pernah mengubah rupa atau eksport lapisan.",
    "name": "Collider 2D",
    "params": {
     "height": {
@@ -6834,6 +6834,9 @@
    }
   },
   "radialblur": {
+   "aliases": [
+    "Kabur Jejarian"
+   ],
    "description": "Mengenakan kabur zum jejarian dengan mengambil purata sampel di sepanjang sinar dari titik pusat, dengan kekuatan yang boleh dilaraskan. Dengan Adaptif, jalur bertambah panjang mengikut jarak dari pusat; jika dimatikan, setiap jalur sama panjang.",
    "name": "Kabur zum",
    "params": {
@@ -9348,6 +9351,62 @@
     }
    }
   },
+  "textphysics": {
+   "description": "Menjatuhkan huruf dengan graviti dan memecahkannya apabila terkena tepi skrin, lantai atau lapisan lain. Menggunakan Tepi skrin secara lalai; pilih Lantai untuk melaraskan ketinggian lantai, atau Lapisan untuk berlanggar dengan lapisan lain dalam projek.",
+   "name": "Fizik Teks",
+   "params": {
+    "bounce": {
+     "label": "Lantunan"
+    },
+    "colliderLayer": {
+     "label": "Lapisan"
+    },
+    "colliderMode": {
+     "label": "Perlanggaran",
+     "options": [
+      "Lantai",
+      "Lapisan",
+      "Tepi skrin"
+     ]
+    },
+    "fadeAfterImpact": {
+     "label": "Pudar keluar"
+    },
+    "fadeDelay": {
+     "label": "Kelewatan pudar"
+    },
+    "fadeDuration": {
+     "label": "Tempoh pudar"
+    },
+    "floorY": {
+     "label": "Ketinggian lantai"
+    },
+    "friction": {
+     "label": "Geseran"
+    },
+    "gravity": {
+     "label": "Graviti"
+    },
+    "gravityAngle": {
+     "label": "Arah"
+    },
+    "seed": {
+     "label": "Seed"
+    },
+    "shatterForce": {
+     "label": "Daya serakan"
+    },
+    "solidUntilImpact": {
+     "label": "Pepejal sehingga hentaman"
+    },
+    "spin": {
+     "label": "Putaran"
+    },
+    "startTime": {
+     "label": "Masa mula"
+    }
+   }
+  },
   "textprogress": {
    "description": "Menunjukkan teks antara Mula dan Tamat, mengikut aksara, perkataan atau baris, dengan pudar, slaid, penskalaan atau kabur pilihan.",
    "name": "Kemajuan Teks",
@@ -9869,6 +9928,33 @@
       "Klasik",
       "Standard"
      ]
+    }
+   }
+  },
+  "timeslice": {
+   "aliases": [
+    "Imbasan Celah",
+    "Anjakan Masa"
+   ],
+   "description": "Memotong bingkai kepada jalur atau cincin dan memaparkan lapisan pada detik berbeza dalam setiap satu, jadi gerakan terbeza dan meleret merentasi hirisan. Berfungsi pada video, gambar, teks dan bentuk.",
+   "name": "Hirisan Masa",
+   "params": {
+    "direction": {
+     "label": "Arah",
+     "options": [
+      "Kiri ke Kanan",
+      "Kanan ke Kiri",
+      "Atas ke Bawah",
+      "Bawah ke Atas",
+      "Tengah ke Luar",
+      "Tepi ke Dalam"
+     ]
+    },
+    "frames": {
+     "label": "Bingkai setiap Hirisan"
+    },
+    "slices": {
+     "label": "Hirisan"
     }
    }
   },

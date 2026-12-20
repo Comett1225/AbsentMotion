@@ -231,8 +231,11 @@ class DeskAppState {
 
     suspend fun maintain() {
         delay(15_000)
-        while (editor != null || opening || editingTemplate != null || exportingFromList != null) delay(30_000)
-        maintainNow()
+        while (true) {
+            while (editor != null || opening || editingTemplate != null || exportingFromList != null) delay(30_000)
+            maintainNow()
+            delay(60 * 60 * 1000L)
+        }
     }
 
     suspend fun collectMedia(id: String) {
@@ -255,6 +258,7 @@ class DeskAppState {
         projectsChanged++
         val message = when {
             result == null -> context.getString(R.string.home_collect_unreadable_project)
+            result.copied == 0 && result.unreadable == 0 && !result.noSpace && result.scene.media.any { result.scene.isMissing(it.uri) } -> context.getString(R.string.home_collect_missing)
             result.copied == 0 && result.unreadable == 0 && !result.noSpace -> context.getString(R.string.home_collect_already_kept)
             else -> listOfNotNull(
                 result.copied.takeIf { it > 0 }?.let { context.resources.getQuantityString(R.plurals.home_collect_copied, it, it.toString()) },
@@ -298,8 +302,12 @@ class DeskAppState {
     suspend fun openNow(id: String): EditorState? {
         val scene = load(id) ?: return null
         addedEffects.confirmMissing(scene, id)
+        return prepareOpenedProject(id, scene, emptyList()).also { editor = it }
+    }
+
+    private fun prepareOpenedProject(id: String, scene: app.absentmotion.model.Scene, path: List<Long>): EditorState {
         val saver = ProjectSaver(id, store, recovery, failed = { javax.swing.SwingUtilities.invokeLater { toast(R.string.home_save_project_failed) } })
-        return EditorState(id, scene, store, engine, settings, saver).also { DeskLibrary.open(id, it.scene.media.map { m -> m.uri }); editor = it; installFonts(it); CrashLogs.opened(scene); CrashLogs.onScreen("editing a project") }
+        return EditorState(id, scene, store, engine, settings, saver).also { next -> path.forEach(next::enterGroup); DeskLibrary.open(id, next.scene.media.map { m -> m.uri }); installFonts(next); CrashLogs.opened(scene); CrashLogs.onScreen("editing a project") }
     }
 
     private fun installFonts(state: EditorState) {
@@ -312,30 +320,45 @@ class DeskAppState {
 
     fun retryClose() { saveFailed = false; closeSoon() }
 
-    suspend fun closeEditor() {
+    suspend fun closeEditor(): Boolean {
         val closed = closeLock.withLock { closeNow() }
         if (closed) afterClose?.let { afterClose = null; it() }
+        return closed
     }
 
-    private suspend fun closeNow(): Boolean {
+    private suspend fun closeNow(save: Boolean = true): Boolean {
         val state = editor ?: return true
         state.playing = false
         PreviewCache.remove()
-        state.commitTyping()
-        state.endGesture()
-        state.leaveGroups()
-        val scene = state.scene
-        val saved = withContext(Dispatchers.IO) { runCatching { state.saver.flush().get(30, java.util.concurrent.TimeUnit.SECONDS) }.exceptionOrNull() !is java.util.concurrent.TimeoutException }
-        if ((!saved || state.saver.failing) && !closeAnyway) {
-            saveFailed = true
-            return false
+        if (save) {
+            state.commitTyping()
+            state.endGesture()
+            state.leaveGroups()
+            val scene = state.scene
+            val saved = withContext(Dispatchers.IO) {
+                try {
+                    state.saver.flush().get(30, java.util.concurrent.TimeUnit.SECONDS)
+                    true
+                } catch (e: kotlinx.coroutines.CancellationException) {
+                    throw e
+                } catch (_: Exception) {
+                    false
+                }
+            }
+            if ((!saved || state.saver.failing) && !closeAnyway) {
+                saveFailed = true
+                return false
+            }
+            closeAnyway = false
+            CrashLogs.closed(scene)
+        } else {
+            closeAnyway = false
+            CrashLogs.closed(state.scene)
         }
-        closeAnyway = false
-        CrashLogs.closed(scene)
         try {
-            state.saver.snapshot(scene)
+            if (save) state.saver.snapshot(state.scene)
             engine.audio?.release()
-            withTimeoutOrNull(5000) { saveThumbnail(scene, state.timeMs, state.projectId) }
+            if (save) withTimeoutOrNull(5000) { saveThumbnail(state.scene, state.timeMs, state.projectId) }
         } finally {
             withContext(NonCancellable) { withTimeoutOrNull(5000) { runCatching { engine.forgetMedia() } } }
             engine.trimMemory(all = true)
@@ -549,14 +572,32 @@ class DeskAppState {
 
     suspend fun restoreVersion(id: String, version: ProjectVersions.Version) {
         val state = editor?.takeIf { it.projectId == id }
-        state?.let { it.playing = false; it.commitTyping(); it.endGesture(); it.historyOpen = false }
-        historyFor = null
-        val failure = withContext(DiskThread.dispatcher) { runCatching { store.restore(id, version) }.exceptionOrNull() }
-        projectsChanged++
-        when {
-            failure != null -> toast(if (failure is ProjectStore.DamagedVersion) R.string.home_restore_version_damaged else R.string.home_restore_version_failed)
-            state != null && editor === state -> openNow(id)
-            else -> toast(R.string.home_version_restored)
+        val wasOpening = opening
+        var reopened = false
+        if (state != null) opening = true
+        try {
+            state?.let {
+                it.playing = false
+                it.commitTyping()
+                it.endGesture()
+                it.historyOpen = false
+                withContext(Dispatchers.IO) { runCatching { it.saver.flush().get(30, java.util.concurrent.TimeUnit.SECONDS) } }
+            }
+            historyFor = null
+            val failure = withContext(DiskThread.dispatcher) { runCatching { store.restore(id, version) }.exceptionOrNull() }
+            projectsChanged++
+            when {
+                failure != null -> toast(if (failure is ProjectStore.DamagedVersion) R.string.home_restore_version_damaged else R.string.home_restore_version_failed)
+                state != null && editor === state -> {
+                    state.saver.cancel()
+                    closeLock.withLock { closeNow(save = false) }
+                    reopened = true
+                    openNow(id)
+                }
+                else -> toast(R.string.home_version_restored)
+            }
+        } finally {
+            if (state != null && !reopened) opening = wasOpening
         }
     }
 }
@@ -615,7 +656,7 @@ private fun DeskContent(app: DeskAppState, scale: Float) {
     LaunchedEffect(Unit) { app.startup() }
     LaunchedEffect(Unit) {
         DeviceSend.importer = { file -> app.importFiles(listOf(Uri.fromFile(file)), quiet = true) }
-        DeviceSend.opener = { id -> scope.launch { app.openNow(id) } }
+        DeviceSend.opener = { id -> scope.launch { if (app.closeEditor()) app.openNow(id) } }
         DeviceSend.changed = { app.projectsChanged++ }
     }
     LaunchedEffect(Unit) { DeskPreload.run(app) }
@@ -626,7 +667,7 @@ private fun DeskContent(app: DeskAppState, scale: Float) {
     }
     LaunchedEffect(app.editor) {
         val state = app.editor ?: return@LaunchedEffect
-        androidx.compose.runtime.snapshotFlow { MediaPicks.waiting }.collect { while (MediaPicks.waiting > 0) MediaPicks.deliver(state, app.context) }
+        androidx.compose.runtime.snapshotFlow { MediaPicks.waitingFor(state.projectId) }.collect { while (MediaPicks.waitingFor(state.projectId) > 0) MediaPicks.deliver(state, app.context) }
     }
     val open = app.editor
     var firstRun by remember { mutableStateOf(FirstRun.of(app.settings, System.getProperty("am.onboarding"))) }
@@ -699,7 +740,7 @@ private fun DeskContent(app: DeskAppState, scale: Float) {
                     CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale.coerceAtMost(1.3f))) {
                         key(open) { Ltr { CompositionLocalProvider(LocalImportLink provides { if (!app.opening) app.importLinkOpen = true }) { EditorScreen(open, onExit = { scope.launch { app.closeEditor() } }) } } }
                     }
-                    if (open.exportOpen) ExportScreen(open.project, open.exportFrame, app.engine, app.settings, fromProjectList = false, null) { open.exportOpen = false }
+                    if (open.exportOpen) ExportScreen(open.exportScene, open.exportFrame, app.engine, app.settings, fromProjectList = false, null, group = open.inGroup) { open.exportOpen = false }
                 }
             }
             if (app.opening && !app.addedEffects.handlingProject) OpeningOverlay { app.job?.cancel() }
@@ -709,8 +750,9 @@ private fun DeskContent(app: DeskAppState, scale: Float) {
                     onDismiss = { app.importLinkOpen = false },
                     onOpen = { id, template ->
                         scope.launch {
-                            app.closeEditor()
-                            if (template) app.editingTemplate = id else app.openNow(id)
+                            if (app.closeEditor()) {
+                                if (template) app.editingTemplate = id else app.openNow(id)
+                            }
                         }
                     },
                 ) { uri, alightShare ->

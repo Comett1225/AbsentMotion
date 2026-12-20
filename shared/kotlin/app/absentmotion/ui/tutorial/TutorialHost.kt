@@ -295,6 +295,7 @@ private class TourDriver(
     }
 
     fun next() {
+        if (busy) return
         if (app.absentmotion.ui.adaptive.deskLayout) when (tour.step.id) {
             "easing" -> editor.easingOpen = false
             "effect" -> editor.effectBrowserOpen = false

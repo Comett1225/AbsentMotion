@@ -100,6 +100,8 @@ open class Thread(private val target: Runnable? = null, var name: String = "Thre
     var priority: Int = NORM_PRIORITY
     var uncaughtExceptionHandler: UncaughtExceptionHandler? = null
     private val state = NSCondition()
+    private val sleepCond = NSCondition()
+    private var waitingOn: NSCondition? = null
     private var started = false
     private var finished = false
     @Volatile private var interruptedFlag = false
@@ -110,6 +112,17 @@ open class Thread(private val target: Runnable? = null, var name: String = "Thre
 
     fun interrupt() {
         interruptedFlag = true
+        sleepCond.lock()
+        sleepCond.broadcast()
+        sleepCond.unlock()
+        WaitLock.lock()
+        val cond = waitingOn
+        WaitLock.unlock()
+        if (cond != null) {
+            cond.lock()
+            cond.broadcast()
+            cond.unlock()
+        }
     }
 
     override fun run() {
@@ -156,17 +169,51 @@ open class Thread(private val target: Runnable? = null, var name: String = "Thre
     }
 
     fun join() {
-        state.lock()
-        while (started && !finished) state.wait()
-        state.unlock()
+        val me = currentThread()
+        WaitLock.lock()
+        me.waitingOn = state
+        WaitLock.unlock()
+        try {
+            state.lock()
+            try {
+                while (started && !finished) {
+                    if (me.interruptedFlag) { me.interruptedFlag = false; throw InterruptedException() }
+                    state.wait()
+                }
+                if (me.interruptedFlag) { me.interruptedFlag = false; throw InterruptedException() }
+            } finally {
+                state.unlock()
+            }
+        } finally {
+            WaitLock.lock()
+            me.waitingOn = null
+            WaitLock.unlock()
+        }
     }
 
     fun join(millis: Long) {
         if (millis <= 0) return join()
+        val me = currentThread()
         val until = NSDate(timeIntervalSinceReferenceDate = NSDate().timeIntervalSinceReferenceDate + millis / 1000.0)
-        state.lock()
-        while (started && !finished && state.waitUntilDate(until)) Unit
-        state.unlock()
+        WaitLock.lock()
+        me.waitingOn = state
+        WaitLock.unlock()
+        try {
+            state.lock()
+            try {
+                while (started && !finished) {
+                    if (me.interruptedFlag) { me.interruptedFlag = false; throw InterruptedException() }
+                    if (!state.waitUntilDate(until)) break
+                }
+                if (me.interruptedFlag) { me.interruptedFlag = false; throw InterruptedException() }
+            } finally {
+                state.unlock()
+            }
+        } finally {
+            WaitLock.lock()
+            me.waitingOn = null
+            WaitLock.unlock()
+        }
     }
 
     fun interface UncaughtExceptionHandler {
@@ -177,6 +224,7 @@ open class Thread(private val target: Runnable? = null, var name: String = "Thre
         const val MIN_PRIORITY = 1
         const val NORM_PRIORITY = 5
         const val MAX_PRIORITY = 10
+        private val WaitLock = NSCondition()
         private var counter = 0
         private var defaultHandler: UncaughtExceptionHandler? = null
         private fun nextThreadId(): Int = synchronized(this) { counter++ }
@@ -187,7 +235,17 @@ open class Thread(private val target: Runnable? = null, var name: String = "Thre
         }
 
         fun sleep(millis: Long) {
-            if (millis > 0) NSThread.sleepForTimeInterval(millis / 1000.0)
+            val me = currentThread()
+            if (me.interruptedFlag) { me.interruptedFlag = false; throw InterruptedException() }
+            if (millis <= 0) return
+            val until = NSDate(timeIntervalSinceReferenceDate = NSDate().timeIntervalSinceReferenceDate + millis / 1000.0)
+            me.sleepCond.lock()
+            try {
+                while (!me.interruptedFlag && me.sleepCond.waitUntilDate(until)) Unit
+                if (me.interruptedFlag) { me.interruptedFlag = false; throw InterruptedException() }
+            } finally {
+                me.sleepCond.unlock()
+            }
         }
 
         fun sleep(millis: Long, nanos: Int) = sleep(millis + if (nanos > 0) 1 else 0)

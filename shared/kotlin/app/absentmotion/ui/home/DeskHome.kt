@@ -124,7 +124,7 @@ private val GridPad = 24.dp
 
 internal fun deskKey(letter: String): String = app.absentmotion.desk.ShortcutPlatform.commandKey + letter
 
-internal enum class DeskSection { Projects, Assets, Community, Templates, Tools }
+internal enum class DeskSection { Projects, Assets, Presets, Community, Templates, Tools }
 
 @Composable
 internal fun DeskHome(
@@ -213,6 +213,7 @@ internal fun DeskHome(
                 Box(Modifier.widthIn(max = ContentMax).fillMaxSize()) {
                     when (section) {
                         DeskSection.Templates -> DeskTemplates(version + changes, query, onTemplate, onTemplateProject, engine)
+                        DeskSection.Presets -> TemplatesTab(version + changes, onTemplate, onTemplateProject, Modifier.fillMaxSize(), query, engine, presetsOnly = true)
                         DeskSection.Tools -> ToolsTab(Modifier, store, settings, customizingTools, { customizingTools = it }, onImportLink = onImportLink) { id -> version++; onOpen(id) }
                         DeskSection.Community -> CommunityTab(Modifier.fillMaxSize(), engine, settings::importTheme) { onImportFiles(listOf(Uri.fromFile(it))) }
                         else -> Column(Modifier.fillMaxSize()) {
@@ -256,15 +257,16 @@ private fun DeskHeader(
     val context = LocalContext.current
     val notes = remember { WhatsNewNotes.currentName(context) != null }
     var changelog by remember { mutableStateOf(false) }
-    val compact = maxWidth < 1180.dp
-    val iconNew = maxWidth < 900.dp
-    val tight = maxWidth < 780.dp
-    val fixed = (if (tight) 600.dp else 566.dp + (if (compact) 72.dp else 216.dp) + (if (iconNew) 36.dp else 150.dp) + 32.dp) + (if (notes) 44.dp else 0.dp) + 30.dp
+    val compact = maxWidth < 1240.dp
+    val iconNew = maxWidth < 1100.dp
+    val tight = maxWidth < 1000.dp
+    val fixed = (if (tight) 680.dp else 662.dp + (if (compact) 72.dp else 216.dp) + (if (iconNew) 36.dp else 150.dp) + 32.dp) + (if (notes) 44.dp else 0.dp) + 30.dp
     val searchWidth = (maxWidth - fixed).coerceIn(if (tight) 110.dp else 140.dp, 300.dp)
     Box(Modifier.fillMaxWidth(), Alignment.TopCenter) {
         Row(Modifier.widthIn(max = ContentMax).fillMaxWidth().height(68.dp).padding(horizontal = if (tight) 16.dp else GridPad), Arrangement.spacedBy(if (tight) 6.dp else 8.dp), Alignment.CenterVertically) {
             DeskTab(stringResource(R.string.home_tab_projects), section == DeskSection.Projects, tight) { onSection(DeskSection.Projects) }
             DeskTab(stringResource(R.string.home_tab_assets), section == DeskSection.Assets, tight) { onSection(DeskSection.Assets) }
+            DeskTab(stringResource(R.string.presets), section == DeskSection.Presets, tight) { onSection(DeskSection.Presets) }
             DeskTab(stringResource(R.string.home_tab_community), section == DeskSection.Community, tight) { onSection(DeskSection.Community) }
             DeskTab(stringResource(R.string.home_tab_templates), section == DeskSection.Templates, tight) { onSection(DeskSection.Templates) }
             DeskTab(stringResource(R.string.home_tab_tools), section == DeskSection.Tools, tight) { onSection(DeskSection.Tools) }
@@ -460,6 +462,7 @@ private fun rememberProjectThumb(info: ProjectInfo, version: Int, cache: Mutable
         cache[info.id]?.takeIf { it.stamp == stamp }?.let { value = it.image; return@produceState }
         val decoded = withContext(Dispatchers.IO) { BitmapFactory.decodeFile(file.path)?.asImageBitmap() }
         if (decoded != null) { cache[info.id] = Thumb(stamp, decoded); value = decoded }
+        else { cache.remove(info.id); value = null }
     }
     return bitmap
 }

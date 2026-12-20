@@ -1448,7 +1448,7 @@
     "Pared",
     "Hitbox"
    ],
-   "description": "Una pared invisible para un personaje del Controlador de sprite 2D. Añádelo a cualquier capa, una capa nula funciona bien, y elige un cuadrado, triángulo o círculo con su propio ancho y alto; también se mueve, gira y escala con la capa. Mientras controlas un personaje con el joystick, no puede entrar en el colisionador y se desliza por su borde. El contorno solo se muestra mientras la capa está seleccionada o el controlador está abierto, y el colisionador nunca cambia el aspecto ni la exportación de la capa.",
+   "description": "Una pared invisible para el Controlador de sprite y la Física de texto. Añádelo a cualquier capa, una capa nula funciona bien, y elige un cuadrado, triángulo o círculo con su propio ancho y alto; también se mueve, gira y escala con la capa. El contorno solo se muestra mientras la capa está seleccionada o el controlador está abierto, y el colisionador nunca cambia el aspecto ni la exportación de la capa.",
    "name": "Colisionador 2D",
    "params": {
     "height": {
@@ -6834,6 +6834,9 @@
    }
   },
   "radialblur": {
+   "aliases": [
+    "Desenfoque radial"
+   ],
    "description": "Aplica un desenfoque de zoom radial promediando muestras a lo largo de rayos desde un punto central, con intensidad ajustable. Con Adaptable, las estelas crecen con la distancia al centro; si se desactiva, todas miden lo mismo.",
    "name": "Desenfoque de zoom",
    "params": {
@@ -9348,6 +9351,62 @@
     }
    }
   },
+  "textphysics": {
+   "description": "Hace caer las letras por la gravedad y las rompe al chocar con los bordes de la pantalla, un suelo u otra capa. Usa Bordes de pantalla por defecto; elige Suelo para ajustar la altura del suelo, o Capa para chocar con otra capa del proyecto.",
+   "name": "Física de texto",
+   "params": {
+    "bounce": {
+     "label": "Rebote"
+    },
+    "colliderLayer": {
+     "label": "Capa"
+    },
+    "colliderMode": {
+     "label": "Colisionador",
+     "options": [
+      "Suelo",
+      "Capa",
+      "Bordes de pantalla"
+     ]
+    },
+    "fadeAfterImpact": {
+     "label": "Desvanecer"
+    },
+    "fadeDelay": {
+     "label": "Retraso del desvanecimiento"
+    },
+    "fadeDuration": {
+     "label": "Duración del desvanecimiento"
+    },
+    "floorY": {
+     "label": "Altura del suelo"
+    },
+    "friction": {
+     "label": "Fricción"
+    },
+    "gravity": {
+     "label": "Gravedad"
+    },
+    "gravityAngle": {
+     "label": "Dirección"
+    },
+    "seed": {
+     "label": "Semilla"
+    },
+    "shatterForce": {
+     "label": "Fuerza de dispersión"
+    },
+    "solidUntilImpact": {
+     "label": "Sólido hasta el impacto"
+    },
+    "spin": {
+     "label": "Rotación"
+    },
+    "startTime": {
+     "label": "Tiempo de inicio"
+    }
+   }
+  },
   "textprogress": {
    "description": "Muestra el texto entre Inicio y Fin, por carácter, palabra o línea, con fundidos, deslizamientos, escalado o desenfoque opcionales.",
    "name": "Progreso de texto",
@@ -9869,6 +9928,33 @@
       "Clásico",
       "Estándar"
      ]
+    }
+   }
+  },
+  "timeslice": {
+   "aliases": [
+    "Escaneo de rendija",
+    "Desplazamiento temporal"
+   ],
+   "description": "Divide el fotograma en tiras o anillos y muestra la capa en un momento distinto en cada una, de modo que el movimiento se desfasa y se difumina entre los cortes. Funciona con vídeos, imágenes, texto y formas.",
+   "name": "Corte temporal",
+   "params": {
+    "direction": {
+     "label": "Dirección",
+     "options": [
+      "De izquierda a derecha",
+      "De derecha a izquierda",
+      "De arriba abajo",
+      "De abajo arriba",
+      "Del centro hacia fuera",
+      "De los bordes hacia dentro"
+     ]
+    },
+    "frames": {
+     "label": "Fotogramas por corte"
+    },
+    "slices": {
+     "label": "Cortes"
     }
    }
   },

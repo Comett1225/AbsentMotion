@@ -1,6 +1,9 @@
 {
  "id": "radialblur",
  "name": "Zoom Blur",
+ "aliases": [
+  "Radial Blur"
+ ],
  "category": "blur",
  "description": "Applies a radial zoom blur by averaging samples along rays from a center point with adjustable strength. Adaptive makes the streaks grow with the distance from the center; turned off, every streak has the same length.",
  "params": [

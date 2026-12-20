@@ -31,6 +31,7 @@ import platform.zlib.Z_BUF_ERROR
 import platform.zlib.Z_DEFAULT_STRATEGY
 import platform.zlib.Z_DEFLATED
 import platform.zlib.Z_FINISH
+import platform.zlib.Z_FULL_FLUSH
 import platform.zlib.Z_NEED_DICT
 import platform.zlib.Z_NO_FLUSH
 import platform.zlib.Z_OK
@@ -57,6 +58,7 @@ class CRC32 {
     fun update(b: Int) = update(byteArrayOf(b.toByte()), 0, 1)
     fun update(b: ByteArray) = update(b, 0, b.size)
     fun update(b: ByteArray, off: Int, len: Int) {
+        checkRange(b.size, off, len)
         if (len > 0) b.usePinned { crc = crc32(crc, it.addressOf(off).reinterpretU(), len.convert()) }
     }
     fun reset() {
@@ -67,10 +69,15 @@ class CRC32 {
 @Suppress("NOTHING_TO_INLINE")
 private inline fun CPointer<kotlinx.cinterop.ByteVar>.reinterpretU(): CPointer<UByteVar> = kotlinx.cinterop.interpretCPointer(this.rawValue)!!
 
+private fun checkRange(size: Int, off: Int, len: Int) {
+    if (off < 0 || len < 0 || len > size - off) throw IndexOutOfBoundsException()
+}
+
 private class NativeInput {
     var data: CPointer<UByteVar>? = null
     var capacity = 0
     fun load(stream: z_stream, b: ByteArray, off: Int, len: Int) {
+        checkRange(b.size, off, len)
         if (len > capacity) {
             data?.let { nativeHeap.free(it) }
             capacity = maxOf(len, 8192)
@@ -127,6 +134,7 @@ open class Inflater(nowrap: Boolean = false) {
 
     fun inflate(b: ByteArray): Int = inflate(b, 0, b.size)
     fun inflate(b: ByteArray, off: Int, len: Int): Int {
+        checkRange(b.size, off, len)
         if (len == 0 || done) return 0
         val before = stream.total_out
         val code = b.usePinned {
@@ -190,12 +198,19 @@ open class Deflater(level: Int = DEFAULT_COMPRESSION, nowrap: Boolean = false) {
     fun deflate(b: ByteArray): Int = deflate(b, 0, b.size, NO_FLUSH)
     fun deflate(b: ByteArray, off: Int, len: Int): Int = deflate(b, off, len, NO_FLUSH)
     fun deflate(b: ByteArray, off: Int, len: Int, flush: Int): Int {
+        checkRange(b.size, off, len)
         if (len == 0 || done) return 0
         val before = stream.total_out
         val code = b.usePinned {
             stream.next_out = it.addressOf(off).reinterpretU()
             stream.avail_out = len.convert()
-            deflate(stream.ptr, if (finishing) Z_FINISH else if (flush == SYNC_FLUSH) Z_SYNC_FLUSH else Z_NO_FLUSH)
+            val mode = when {
+                finishing -> Z_FINISH
+                flush == SYNC_FLUSH -> Z_SYNC_FLUSH
+                flush == FULL_FLUSH -> Z_FULL_FLUSH
+                else -> Z_NO_FLUSH
+            }
+            deflate(stream.ptr, mode)
         }
         stream.next_out = null
         if (code == Z_STREAM_END) done = true
@@ -279,6 +294,8 @@ open class DeflaterOutputStream(out: OutputStream, given: Deflater? = null, size
 
     override fun write(b: Int) = write(byteArrayOf(b.toByte()), 0, 1)
     override fun write(b: ByteArray, off: Int, len: Int) {
+        if (closed || def.finished()) throw IOException("write beyond end of stream")
+        checkRange(b.size, off, len)
         if (len == 0) return
         def.setInput(b, off, len)
         while (!def.needsInput()) drain()
@@ -362,7 +379,7 @@ private fun javaTime(dos: Long): Long {
     val month = (d ushr 21) and 0xf
     val day = (d ushr 16) and 0x1f
     if (month !in 1..12 || day == 0) return -1
-    val date = java.time.LocalDate.of((d ushr 25) + 1980, month, day)
+    val date = runCatching { java.time.LocalDate.of((d ushr 25) + 1980, month, day) }.getOrNull() ?: return -1
     return java.time.LocalDateTime(date, (d ushr 11) and 0x1f, (d ushr 5) and 0x3f, (d and 0x1f) * 2, 0).epochMillis(java.time.ZoneId.systemDefault())
 }
 
@@ -382,6 +399,7 @@ private fun readZip64(extra: ByteArray, e: ZipEntry) {
             var q = p + 4
             if (e.size == ZIP64_MAGIC && q + 8 <= end) e.size = le64(extra, q).also { q += 8 }
             if (e.compressedSize == ZIP64_MAGIC && q + 8 <= end) e.compressedSize = le64(extra, q).also { q += 8 }
+            if (e.offset == ZIP64_MAGIC && q + 8 <= end) e.offset = le64(extra, q).also { q += 8 }
             return
         }
         p = end
@@ -548,11 +566,12 @@ open class ZipOutputStream(private val target: OutputStream, private val charset
     private fun le(v: Long, n: Int) = ByteArray(n) { (v shr (8 * it)).toByte() }
 
     fun putNextEntry(e: ZipEntry) {
+        if (finished) throw ZipException("stream finished")
         if (current != null) closeEntry()
         if (e.method == -1) e.method = defaultMethod
         if (e.time == -1L) e.time = System.currentTimeMillis()
         val name = if (charset == Charsets.UTF_8) e.name.encodeToByteArray() else e.name.toByteArray(charset)
-        e.flags = 0x800 or if (e.method == ZipEntry.DEFLATED) 8 else 0
+        e.flags = (if (charset == Charsets.UTF_8) 0x800 else 0) or if (e.method == ZipEntry.DEFLATED) 8 else 0
         if (e.method == ZipEntry.STORED && (e.size < 0 || e.crc < 0)) throw ZipException("STORED entry missing size or crc: ${e.name}")
         val big = e.method == ZipEntry.STORED && e.size >= ZIP64_MAGIC
         e.offset = out.count
@@ -571,6 +590,7 @@ open class ZipOutputStream(private val target: OutputStream, private val charset
 
     override fun write(b: Int) = write(byteArrayOf(b.toByte()), 0, 1)
     override fun write(b: ByteArray, off: Int, len: Int) {
+        if (finished) throw ZipException("stream finished")
         val e = current ?: throw ZipException("no current ZIP entry")
         if (len == 0) return
         crc.update(b, off, len)
@@ -686,22 +706,34 @@ class ZipFile(file: File, private val charset: Charset = Charsets.UTF_8) : Close
         var at = tail - 22
         while (at >= 0 && le32(end, at) != 0x06054b50L) at--
         if (at < 0) throw ZipException("zip END header not found")
-        val count = le16(end, at + 10)
-        val size = le32(end, at + 12)
-        val start = le32(end, at + 16)
-        if (start + size > length) throw ZipException("bad central directory")
+        var count = le16(end, at + 10).toLong()
+        var size = le32(end, at + 12)
+        var start = le32(end, at + 16)
+        if (count == 0xFFFFL || size == ZIP64_MAGIC || start == ZIP64_MAGIC) {
+            if (at < 20 || le32(end, at - 20) != 0x07064b50L) throw ZipException("bad zip64 locator")
+            val eocd64At = le64(end, at - 12)
+            if (eocd64At < 0 || eocd64At > length - 56) throw ZipException("bad zip64 END header")
+            val eocd64 = ByteArray(56)
+            raf.seek(eocd64At)
+            raf.readFully(eocd64)
+            if (le32(eocd64, 0) != 0x06064b50L) throw ZipException("bad zip64 END header")
+            count = le64(eocd64, 32)
+            size = le64(eocd64, 40)
+            start = le64(eocd64, 48)
+        }
+        if (count < 0 || count > Int.MAX_VALUE || size < 0 || size > Int.MAX_VALUE || start < 0 || start > length - size) throw ZipException("bad central directory")
         val dir = ByteArray(size.toInt())
         raf.seek(start)
         raf.readFully(dir)
-        val list = ArrayList<ZipEntry>(count)
+        val list = ArrayList<ZipEntry>(minOf(count.toInt(), dir.size / 46))
         var p = 0
-        repeat(count) {
+        repeat(count.toInt()) {
             if (p + 46 > dir.size || le32(dir, p) != 0x02014b50L) throw ZipException("bad central directory")
             val flags = le16(dir, p + 8)
             val nameLen = le16(dir, p + 28)
             val extraLen = le16(dir, p + 30)
             val commentLen = le16(dir, p + 32)
-            if (p + 46 + nameLen > dir.size) throw ZipException("bad central directory")
+            if (p + 46 + nameLen + extraLen + commentLen > dir.size) throw ZipException("bad central directory")
             val nameBytes = dir.copyOfRange(p + 46, p + 46 + nameLen)
             val e = ZipEntry(if (flags and 0x800 != 0) nameBytes.decodeToString() else String(nameBytes, charset))
             e.flags = flags
@@ -710,6 +742,7 @@ class ZipFile(file: File, private val charset: Charset = Charsets.UTF_8) : Close
             e.compressedSize = le32(dir, p + 20)
             e.size = le32(dir, p + 24)
             e.offset = le32(dir, p + 42)
+            if (extraLen > 0) readZip64(dir.copyOfRange(p + 46 + nameLen, p + 46 + nameLen + extraLen), e)
             list += e
             p += 46 + nameLen + extraLen + commentLen
         }
@@ -721,14 +754,18 @@ class ZipFile(file: File, private val charset: Charset = Charsets.UTF_8) : Close
     fun getEntry(name: String): ZipEntry? = all.firstOrNull { it.name == name }
 
     fun getInputStream(entry: ZipEntry): InputStream {
-        val head = ByteArray(30)
-        raf.seek(entry.offset)
-        raf.readFully(head)
-        val dataAt = entry.offset + 30 + le16(head, 26) + le16(head, 28)
-        if (dataAt + entry.compressedSize > raf.length()) throw ZipException("bad entry size: ${entry.name}")
-        val data = ByteArray(entry.compressedSize.toInt())
-        raf.seek(dataAt)
-        raf.readFully(data)
+        val data = synchronized(raf) {
+            val head = ByteArray(30)
+            raf.seek(entry.offset)
+            raf.readFully(head)
+            val dataAt = entry.offset + 30 + le16(head, 26) + le16(head, 28)
+            val fileLength = raf.length()
+            if (entry.compressedSize < 0 || entry.compressedSize > Int.MAX_VALUE || dataAt < 0 || dataAt > fileLength - entry.compressedSize) throw ZipException("bad entry size: ${entry.name}")
+            val bytes = ByteArray(entry.compressedSize.toInt())
+            raf.seek(dataAt)
+            raf.readFully(bytes)
+            bytes
+        }
         val raw = java.io.ByteArrayInputStream(data)
         return when (entry.method) {
             ZipEntry.STORED -> raw
@@ -737,5 +774,5 @@ class ZipFile(file: File, private val charset: Charset = Charsets.UTF_8) : Close
         }
     }
 
-    override fun close() = raf.close()
+    override fun close() = synchronized(raf) { raf.close() }
 }

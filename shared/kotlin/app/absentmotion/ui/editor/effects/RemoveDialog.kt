@@ -141,7 +141,6 @@ internal fun AiRemoveDialog(tools: AiTools, scene: Scene) {
         (if (selection.taps.isEmpty()) 0L else BackgroundRemoval.missingBytes(context))
     var estimate by remember { mutableStateOf<String?>(null) }
     var cannot by remember { mutableStateOf(false) }
-    val downloadFailed = stringResource(R.string.ai_model_download_failed)
     LaunchedEffect(quality, layer, media, installed) {
         estimate = null
         cannot = false
@@ -154,6 +153,7 @@ internal fun AiRemoveDialog(tools: AiTools, scene: Scene) {
             cannot = it.verdict == AiVerdict.Cannot
         }
     }
+    val downloadFailedText = stringResource(R.string.ai_model_download_failed)
     fun startDownload() {
         if (downloadJob != null) return
         downloadError = null
@@ -167,7 +167,7 @@ internal fun AiRemoveDialog(tools: AiTools, scene: Scene) {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                downloadError = e.message ?: downloadFailed
+                downloadError = e.message ?: downloadFailedText
             } finally {
                 downloadJob = null
             }

@@ -175,6 +175,10 @@ internal fun SplitLayersScreen(start: SplitSource?, onAdd: (suspend (SplitSource
                 val opened = withContext(Dispatchers.Default) { SplitEditSession.open(current.result, from.rotation, part) }
                 editAddMode = true
                 editSession = opened
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Toast.makeText(context, e.message ?: e.javaClass.simpleName, Toast.LENGTH_LONG).show()
             } finally {
                 openingEdit = false
             }

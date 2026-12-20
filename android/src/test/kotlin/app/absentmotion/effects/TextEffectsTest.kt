@@ -2,6 +2,7 @@ package app.absentmotion.effects
 
 import app.absentmotion.model.keyframes
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -16,9 +17,9 @@ class TextEffectsTest {
     @Test fun theTextCategoryHoldsTheTextAnimators() {
         assertEquals("Text", EffectCatalog.Categories["text"])
         val animators = catalog.listed("text").filter { it.shortcut == null }
-        assertEquals(setOf("textprogress", "texttransform", "textrandomizer", "textshake", "fontweight", "textspacing", "textblips", "countupdown", "timecode", "textpath"), animators.map { it.key }.toSet())
+        assertEquals(setOf("textprogress", "texttransform", "textrandomizer", "textshake", "fontweight", "textspacing", "textblips", "textphysics", "countupdown", "timecode", "textpath"), animators.map { it.key }.toSet())
         assertEquals(listOf("text3d"), catalog.listed("text").mapNotNull { it.shortcut })
-        assertTrue(animators.all { it.native && it.sksl == null && it.since == when (it.key) { "textpath" -> "4.2.0"; "textshake", "textblips", "fontweight" -> "5.0.0"; "textspacing" -> "5.3.2"; else -> "3.0.0" } })
+        assertTrue(animators.all { it.native && it.sksl == null && it.since == when (it.key) { "textpath" -> "4.2.0"; "textshake", "textblips", "fontweight" -> "5.0.0"; "textspacing" -> "5.3.2"; "textphysics" -> "5.7.0"; else -> "3.0.0" } })
         assertTrue(listOf("absent.drawingprogress", "absent.stroketaper").all { catalog.find(it)?.native == true })
     }
 
@@ -60,5 +61,20 @@ class TextEffectsTest {
         val anchor = catalog.find("absent.texttransform")!!.params.first { it.id == "anchorTo" }
         assertEquals(listOf("Layer", "Component"), anchor.options)
         assertEquals("1.000000", anchor.default)
+    }
+
+    @Test fun textPhysicsDefaultsToScreenEdgesAndColliderExcludesRemovedTool() {
+        val physics = catalog.find("absent.textphysics")!!
+        val colliderMode = physics.params.first { it.id == "colliderMode" }
+        assertEquals(listOf("Floor", "Layer", "Screen Edges"), colliderMode.options)
+        assertEquals("2.000000", colliderMode.default)
+        assertEquals(setOf(0), physics.params.first { it.id == "floorY" }.showWhen?.get("colliderMode"))
+        assertEquals(setOf(1), physics.params.first { it.id == "colliderLayer" }.showWhen?.get("colliderMode"))
+        assertTrue(physics.description.contains("Screen Edges"))
+
+        val collider2d = catalog.find("absent.collider2d")!!
+        assertFalse("Physics" in collider2d.aliases)
+        assertFalse(collider2d.description.contains("Physics and"))
+        assertTrue(collider2d.description.contains("Sprite Controller and Text Physics"))
     }
 }

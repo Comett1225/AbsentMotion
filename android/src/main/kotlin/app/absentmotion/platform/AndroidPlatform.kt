@@ -7,6 +7,9 @@ import android.provider.MediaStore
 import android.util.Size
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 import app.absentmotion.R
 import app.absentmotion.audio.SoundCoverSource
 import app.absentmotion.export.exportCheck
@@ -206,7 +209,7 @@ fun wheel(onScroll: (delta: androidx.compose.ui.geometry.Offset, at: androidx.co
                 while (true) {
                     val event = awaitPointerEvent()
                     if (event.type != androidx.compose.ui.input.pointer.PointerEventType.Scroll) continue
-                    val change = event.changes.firstOrNull() ?: continue
+                    val change = event.changes.firstOrNull()?.takeUnless { it.isConsumed } ?: continue
                     latest(change.scrollDelta, change.position, event.keyboardModifiers.isCtrlPressed)
                     change.consume()
                 }
@@ -222,7 +225,7 @@ fun previewWheel(onScroll: (delta: androidx.compose.ui.geometry.Offset, at: andr
                 while (true) {
                     val event = awaitPointerEvent()
                     if (event.type != androidx.compose.ui.input.pointer.PointerEventType.Scroll) continue
-                    val change = event.changes.firstOrNull() ?: continue
+                    val change = event.changes.firstOrNull()?.takeUnless { it.isConsumed } ?: continue
                     val keys = event.keyboardModifiers
                     latest(change.scrollDelta, change.position, keys.isCtrlPressed || keys.isMetaPressed, keys.isAltPressed, keys.isShiftPressed)
                     change.consume()
@@ -284,7 +287,7 @@ fun shareExport(context: Context, result: app.absentmotion.export.ExportResult) 
     }
 }
 @androidx.compose.runtime.Composable
-fun ExportMediaPreview(kind: app.absentmotion.export.ExportKind, uris: List<Uri>, large: Boolean = false, onTap: (() -> Unit)? = null) = app.absentmotion.ui.export.ExportMediaPreview(kind, uris, large, onTap)
+fun ExportMediaPreview(kind: app.absentmotion.export.ExportKind, uris: List<Uri>, large: Boolean = false, onTap: (() -> Unit)? = null, window: IntRange? = null) = app.absentmotion.ui.export.ExportMediaPreview(kind, uris, large, onTap, window)
 
 fun effectsMessageOnHome() = false
 
@@ -324,6 +327,7 @@ object PlatformFeatures {
     const val timelineSideButtons = false
     const val camera = true
     const val tools = true
+    const val physics = true
     const val userFiles = false
     const val linkFolders = true
     const val deviceSend = true
@@ -360,10 +364,42 @@ fun dragPastEdgeNow(horizontal: Boolean = true, vertical: Boolean = true) {}
 fun dragPastEdge(horizontal: Boolean = true, vertical: Boolean = true): androidx.compose.ui.Modifier = androidx.compose.ui.Modifier
 
 @androidx.compose.runtime.Composable
-fun Hint(text: String, content: @androidx.compose.runtime.Composable () -> Unit) = content()
+fun Hint(text: String, content: @androidx.compose.runtime.Composable () -> Unit) = Hint(text, androidx.compose.ui.Modifier, content)
 
 @androidx.compose.runtime.Composable
-fun Hint(text: String, modifier: androidx.compose.ui.Modifier, content: @androidx.compose.runtime.Composable () -> Unit) = content()
+fun Hint(text: String, modifier: androidx.compose.ui.Modifier, content: @androidx.compose.runtime.Composable () -> Unit) {
+    if (!app.absentmotion.ui.adaptive.deskLayout) return content()
+    var at by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<androidx.compose.ui.geometry.Offset?>(null) }
+    var shown by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    val hovering = at != null
+    androidx.compose.runtime.LaunchedEffect(hovering) {
+        shown = false
+        if (hovering) { kotlinx.coroutines.delay(450); shown = true }
+    }
+    androidx.compose.foundation.layout.Box(modifier.pointerInput(Unit) {
+        awaitPointerEventScope {
+            while (true) {
+                val event = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial)
+                val change = event.changes.firstOrNull() ?: continue
+                when (event.type) {
+                    androidx.compose.ui.input.pointer.PointerEventType.Enter, androidx.compose.ui.input.pointer.PointerEventType.Move ->
+                        if (change.type == androidx.compose.ui.input.pointer.PointerType.Mouse && !change.pressed) { if (!shown) at = change.position } else at = null
+                    androidx.compose.ui.input.pointer.PointerEventType.Exit, androidx.compose.ui.input.pointer.PointerEventType.Press -> at = null
+                }
+            }
+        }
+    }) {
+        content()
+        val spot = at
+        if (shown && spot != null) {
+            val below = with(androidx.compose.ui.platform.LocalDensity.current) { 16.dp.roundToPx() }
+            androidx.compose.ui.window.Popup(offset = androidx.compose.ui.unit.IntOffset(spot.x.roundToInt(), spot.y.roundToInt() + below), properties = NameLabelWindow) {
+                androidx.compose.material3.Text(text, color = app.absentmotion.ui.theme.Am.OnDark, fontSize = androidx.compose.ui.unit.TextUnit(12f, androidx.compose.ui.unit.TextUnitType.Sp),
+                    modifier = androidx.compose.ui.Modifier.background(app.absentmotion.ui.theme.Am.Field, androidx.compose.foundation.shape.RoundedCornerShape(6.dp)).padding(horizontal = 8.dp, vertical = 4.dp))
+            }
+        }
+    }
+}
 
 fun linkFolderLabel(): String = app.absentmotion.i18n.AppText.get(R.string.media_drive_add_folder)
 

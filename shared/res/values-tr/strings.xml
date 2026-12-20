@@ -179,11 +179,8 @@
     <string name="settings_vibration">Titreşim</string>
     <string name="settings_timeline_snap">Zaman çizelgesinde yapışma</string>
     <string name="settings_legacy_rotation_dial">Eski döndürme kadranı</string>
-    <string name="settings_unsigned_tools">İmzasız araçlara izin ver</string>
-    <string name="settings_unsigned_tools_title">İmzasız araçlara izin verilsin mi?</string>
-    <string name="settings_unsigned_tools_text">Ardından Araçlar bölümünde dosyadan araç ekleyebilirsin, örneğin yaptığın bir aracı denemek için. AbsentMotion bu araçları kontrol etmedi, bu yüzden yalnızca güvendiklerini ekle. Bir araç yine de yalnızca izinlerinin izin verdiği şeyi yapabilir.</string>
-    <string name="settings_unsigned_tools_allow">İzin ver</string>
     <string name="editor_missing_media_list">Bu dosyalar taşındı veya silindi. Bu adı taşıyan dosyayı kullanan tüm katmanları düzeltmek için birini değiştir.</string>
+    <string name="editor_find_missing_media">Cihazda bul</string>
     <plurals name="editor_missing_layers">
         <item quantity="one">%1$s katman kullanıyor</item>
         <item quantity="other">%1$s katman kullanıyor</item>
@@ -195,6 +192,11 @@
     <string name="settings_emoji">Emoji stili</string>
     <string name="settings_emoji_system">Sistem</string>
     <string name="settings_emoji_android">Android</string>
+    <string name="settings_emoji_change">Değiştir</string>
+    <string name="settings_emoji_custom">Özel</string>
+    <string name="settings_emoji_invalid">Geçersiz emoji yazı tipi dosyası</string>
+    <string name="settings_emoji_missing">Emoji yazı tipi dosyası eksik</string>
+    <string name="settings_emoji_too_large">Emoji yazı tipi 32 MB sınırını aşıyor</string>
     <string name="settings_keep_media_copies">İçe aktarılan medyanın bir kopyasını projede tut</string>
     <string name="settings_bundles_folder">Paketler klasörü</string>
     <string name="settings_bundles_default">Varsayılan paketler klasörünü kullan</string>
@@ -314,6 +316,7 @@
     <string name="settings_level_low">Düşük</string>
     <string name="settings_level_high">Yüksek</string>
     <string name="settings_level_ultra">Ultra</string>
+    <string name="settings_preview_auto">Otomatik</string>
     <string name="settings_preview_full">Tam</string>
     <string name="settings_preview_half">Yarım</string>
     <string name="settings_preview_quarter">Çeyrek</string>
@@ -568,6 +571,7 @@
     <string name="home_save_project_failed">Proje kaydedilemedi. Biraz depolama alanı boşaltın.</string>
     <string name="home_collect_unreadable_project">Bu proje okunamadı.</string>
     <string name="home_collect_already_kept">Tüm medya zaten projede tutuluyor.</string>
+    <string name="home_collect_missing">Bazı dosyalar eksik ve bulunamadı.</string>
     <plurals name="home_collect_could_not_read">
         <item quantity="one">%1$s dosya eksik veya okunamadı.</item>
         <item quantity="other">%1$s dosya eksik veya okunamadı.</item>
@@ -753,6 +757,12 @@
     <string name="downloader_kbps">%1$d kbps</string>
     <string name="downloader_about_size">yaklaşık %1$s</string>
     <string name="downloader_downloading">İndiriliyor… %%%1$d</string>
+    <string name="downloader_notify_title">Video indiriliyor</string>
+    <string name="downloader_notify_done">İndirme tamamlandı</string>
+    <string name="downloader_notify_failed">İndirme tamamlanamadı</string>
+    <string name="import_notify_title">Proje içe aktarılıyor</string>
+    <string name="import_notify_done">İçe aktarma tamamlandı</string>
+    <string name="import_notify_failed">İçe aktarma tamamlanamadı</string>
     <string name="downloader_saved_many">%1$d dosya %2$s konumuna kaydedildi</string>
     <string name="downloader_new_project">Yeni proje</string>
     <string name="downloader_error_unsupported">Bu bağlantı indirilemez.</string>
@@ -912,6 +922,15 @@
         <item quantity="other">%1$s (%2$s katman)</item>
     </plurals>
     <string name="export_title">Projeyi dışa aktar</string>
+    <string name="export_group">Grubu dışa aktar</string>
+    <string name="dont_show_again">Bir daha gösterme</string>
+    <string name="presets_preview_on">Tüm ön ayarları bir fotoğraf veya videoda önizle</string>
+    <string name="presets_preview_clear">Önizlemeyi durdur</string>
+    <string name="presets_back_up">Ön ayarları yedekle</string>
+    <string name="presets_load">Ön ayarları yükle</string>
+    <string name="presets_backed_up">Ön ayarlar yedeklendi: %1$s</string>
+    <string name="presets_loaded">Ön ayarlar yüklendi: %1$s</string>
+    <string name="presets_load_failed">Ön ayarlar bu dosyadan yüklenemedi</string>
     <string name="export_back">Geri</string>
     <string name="export_info">Bilgi</string>
     <string name="export_anyway">Yine de dışa aktar</string>
@@ -2678,6 +2697,11 @@
     <string name="desk_previous_frame">Önceki kare</string>
     <string name="desk_next_frame">Sonraki kare</string>
     <string name="desk_loop">Döngülü oynat</string>
+    <string name="hot_color_shadows">Gölgeler</string>
+    <string name="hot_color_highlights">Vurgular</string>
+    <string name="timeline_auto_scroll">Zaman çizelgesi otomatik kaydırma</string>
+    <string name="desk_key_wheel_up">Yukarı kaydır</string>
+    <string name="desk_key_wheel_down">Aşağı kaydır</string>
     <string name="desk_mute">Sesi kapat</string>
     <string name="desk_add">Ekle</string>
     <string name="desk_reveal_file">Dosya yöneticisinde göster</string>
@@ -3265,7 +3289,6 @@
     <string name="ctool_by">%1$s tarafından</string>
     <string name="ctool_can_do">Neler yapabilir</string>
     <string name="ctool_changed">Bu aracın dosyaları eklendikten sonra değişti. Topluluk\'tan yeniden ekleyin.</string>
-    <string name="ctool_community_only">Araçlar yalnızca Topluluk\'tan eklenebilir.</string>
     <string name="ctool_connects_to">Bağlandığı yerler</string>
     <string name="ctool_duplicate">Araçta aynı dosyadan iki tane var: %1$s</string>
     <string name="ctool_extra_file">Araçlar yalnızca tool.json, main.js, logo.svg, WebAssembly dosyaları, bir benioku ve bir lisans içerebilir. Bulunan: %1$s</string>
@@ -3421,6 +3444,14 @@
     <string name="desk_key_canvas_zoom_in">Önizlemeyi yakınlaştır</string>
     <string name="desk_key_canvas_zoom_out">Önizlemeyi uzaklaştır</string>
     <string name="desk_key_canvas_reset">Önizleme yakınlaştırmasını sıfırla</string>
+    <string name="desk_key_move_left">Katmanı sola taşı</string>
+    <string name="desk_key_move_right">Katmanı sağa taşı</string>
+    <string name="desk_key_move_up">Katmanı yukarı taşı</string>
+    <string name="desk_key_move_down">Katmanı aşağı taşı</string>
+    <string name="desk_key_move_left_10">Katmanı 10 piksel sola taşı</string>
+    <string name="desk_key_move_right_10">Katmanı 10 piksel sağa taşı</string>
+    <string name="desk_key_move_up_10">Katmanı 10 piksel yukarı taşı</string>
+    <string name="desk_key_move_down_10">Katmanı 10 piksel aşağı taşı</string>
     <string name="smooth_slowmo">Pürüzsüz Ağır Çekim</string>
     <string name="smooth_slowmo_about">Video klipleri için ultra pürüzsüz yapay zekâ ağır çekimi oluşturun.</string>
     <string name="smooth_slowmo_pick">Yavaşlatılacak bir video seçin</string>
@@ -3532,4 +3563,11 @@
     <string name="sprite_record">Kayıt</string>
     <string name="sprite_run">Koş</string>
     <string name="sprite_sprint">Sprint</string>
+    <string name="text_physics_collider_none">Yok</string>
+    <string name="style_color_fill">Renk ve Dolgu</string>
+    <string name="style_border_shadow">Kenarlık ve Gölge</string>
+    <string name="style_blending_opacity">Karışım ve Opaklık</string>
+    <string name="style_move_transform">Taşı ve Dönüştür</string>
+    <string name="style_options">Stili Yapıştırma Seçenekleri</string>
+    <string name="style_locked">Hedef katmanlar kilitli</string>
 </resources>

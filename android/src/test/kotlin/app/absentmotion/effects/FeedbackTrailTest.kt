@@ -17,9 +17,21 @@ class FeedbackTrailTest {
     private fun property(name: String, value: String) =
         XmlNode("property", mapOf("name" to name, "type" to if (value == "true" || value == "false") "bool" else "float", "value" to value))
 
-    private fun layer(vararg params: Pair<String, String>, hidden: Boolean = false, fill: String = "fillVideo", attrs: Map<String, String> = emptyMap()) =
+    private fun layer(vararg params: Pair<String, String>, hidden: Boolean = false, fill: String = "fillVideo", attrs: Map<String, String> = emptyMap(), effect: String = "absent.videofeedback") =
         shapeLayer(id = 3, start = 1000, end = 12000, attrs = mapOf("fillType" to "media", fill to "file:///v.mp4", "inTime" to "0", "outTime" to "20000") + attrs,
-            children = listOf(XmlNode("effect", mapOf("id" to "absent.videofeedback", "hidden" to "$hidden"), params.map { (name, value) -> property(name, value) })))
+            children = listOf(XmlNode("effect", mapOf("id" to effect, "hidden" to "$hidden"), params.map { (name, value) -> property(name, value) })))
+
+    @Test fun timeSliceKeepsOneFrameForEverySliceAfterTheFirst() {
+        assertEquals(listOf(2900, 2800, 2700), layer("slices" to "4", "frames" to "-3", effect = "absent.timeslice").feedbackTrail(3000.0, scene))
+        assertEquals(listOf(3100, 3200), layer("slices" to "3", "frames" to "3", effect = "absent.timeslice").feedbackTrail(3000.0, scene))
+        assertEquals(listOf(1000, 1000), layer("slices" to "3", "frames" to "-6", effect = "absent.timeslice").feedbackTrail(1050.0, scene))
+        assertEquals(listOf(2967, 2933, 2900, 2867, 2833, 2800), layer("slices" to "4", "frames" to "-2", effect = "absent.timeslice").feedbackTrail(3000.0, scene, inOrder = true))
+        assertEquals(listOf(2933, 2867, 2800), layer("slices" to "4", "frames" to "-2", effect = "absent.timeslice").feedbackTrail(3000.0, scene))
+        assertNull(layer("slices" to "4", "frames" to "0", effect = "absent.timeslice").feedbackTrail(3000.0, scene))
+        assertNull(layer("slices" to "1", "frames" to "-2", effect = "absent.timeslice").feedbackTrail(3000.0, scene))
+        assertNull(layer("slices" to "4", "frames" to "-2", hidden = true, effect = "absent.timeslice").feedbackTrail(3000.0, scene))
+        assertEquals(1f, layer("slices" to "4", "frames" to "-2", effect = "absent.timeslice").feedbackStep(3000.0, scene), 0f)
+    }
 
     @Test fun onlyAVideoLayerWithFrameByFrameOnKeepsATrail() {
         assertNull(layer("trails" to "false").feedbackTrail(3000.0, scene))

@@ -316,7 +316,7 @@ internal suspend fun exportVideo(
                 while (failure.get() == null && !stuck()) step()?.let { return it }
                 return null
             }
-            val writer = thread(name = "am-export-write") {
+            val writer = thread(isDaemon = true, name = "am-export-write") {
                 try {
                     DesktopNative.lowerThread()
                     val stdin = running.output
@@ -459,6 +459,10 @@ internal suspend fun exportVideo(
                 EncoderTrouble.blame(encoder, s.codec, width, height)
                 note(txt(R.string.export_note_retry))
                 continue
+            }
+            if (looked != null && (looked.first == false || looked.second == false)) {
+                result.delete()
+                throw trouble ?: ExportError(txt(if (looked.first == false) R.string.export_verify_first_look else R.string.export_verify_middle_frame))
             }
             break
         }

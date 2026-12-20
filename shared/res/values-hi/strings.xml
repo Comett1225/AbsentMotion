@@ -179,11 +179,8 @@
     <string name="settings_vibration">वाइब्रेशन</string>
     <string name="settings_timeline_snap">टाइमलाइन में स्नैपिंग</string>
     <string name="settings_legacy_rotation_dial">पुराना रोटेशन डायल</string>
-    <string name="settings_unsigned_tools">बिना हस्ताक्षर वाले टूल की अनुमति दें</string>
-    <string name="settings_unsigned_tools_title">बिना हस्ताक्षर वाले टूल की अनुमति दें?</string>
-    <string name="settings_unsigned_tools_text">इसके बाद आप टूल्स में फ़ाइल से टूल जोड़ सकते हैं, जैसे अपना बनाया टूल टेस्ट करने के लिए। AbsentMotion ने इन टूल्स को जाँचा नहीं है, इसलिए सिर्फ़ भरोसेमंद टूल ही जोड़ें। फिर भी कोई टूल वही कर सकता है जिसकी उसकी अनुमतियाँ इजाज़त देती हैं।</string>
-    <string name="settings_unsigned_tools_allow">अनुमति दें</string>
     <string name="editor_missing_media_list">ये फ़ाइलें हटा दी गई हैं या मिटा दी गई हैं। एक फ़ाइल बदलने से उस नाम की फ़ाइल इस्तेमाल करने वाली हर लेयर ठीक हो जाएगी।</string>
+    <string name="editor_find_missing_media">डिवाइस पर खोजें</string>
     <plurals name="editor_missing_layers">
         <item quantity="one">%1$s लेयर में इस्तेमाल हुआ</item>
         <item quantity="other">%1$s लेयर में इस्तेमाल हुआ</item>
@@ -195,6 +192,11 @@
     <string name="settings_emoji">इमोजी स्टाइल</string>
     <string name="settings_emoji_system">सिस्टम</string>
     <string name="settings_emoji_android">Android</string>
+    <string name="settings_emoji_change">बदलें</string>
+    <string name="settings_emoji_custom">कस्टम</string>
+    <string name="settings_emoji_invalid">इमोजी फ़ॉन्ट फ़ाइल अमान्य है</string>
+    <string name="settings_emoji_missing">इमोजी फ़ॉन्ट फ़ाइल नहीं मिली</string>
+    <string name="settings_emoji_too_large">इमोजी फ़ॉन्ट 32 MB से बड़ा है</string>
     <string name="settings_keep_media_copies">इम्पोर्ट किए गए मीडिया की कॉपी प्रोजेक्ट में रखें</string>
     <string name="settings_bundles_folder">बंडल फ़ोल्डर</string>
     <string name="settings_bundles_default">डिफ़ॉल्ट बंडल फ़ोल्डर इस्तेमाल करें</string>
@@ -314,6 +316,7 @@
     <string name="settings_level_low">कम</string>
     <string name="settings_level_high">उच्च</string>
     <string name="settings_level_ultra">अल्ट्रा</string>
+    <string name="settings_preview_auto">ऑटो</string>
     <string name="settings_preview_full">पूरा</string>
     <string name="settings_preview_half">आधा</string>
     <string name="settings_preview_quarter">चौथाई</string>
@@ -568,6 +571,7 @@
     <string name="home_save_project_failed">प्रोजेक्ट सेव नहीं हो सका। कुछ स्टोरेज खाली करें।</string>
     <string name="home_collect_unreadable_project">यह प्रोजेक्ट पढ़ा नहीं जा सका।</string>
     <string name="home_collect_already_kept">सारा मीडिया पहले से प्रोजेक्ट में सुरक्षित है।</string>
+    <string name="home_collect_missing">कुछ फ़ाइलें गायब हैं और नहीं मिलीं।</string>
     <plurals name="home_collect_could_not_read">
         <item quantity="one">%1$s फ़ाइल मौजूद नहीं है या पढ़ी नहीं जा सकी।</item>
         <item quantity="other">%1$s फ़ाइलें मौजूद नहीं हैं या पढ़ी नहीं जा सकीं।</item>
@@ -753,6 +757,12 @@
     <string name="downloader_kbps">%1$d kbps</string>
     <string name="downloader_about_size">लगभग %1$s</string>
     <string name="downloader_downloading">डाउनलोड हो रहा है… %1$d%%</string>
+    <string name="downloader_notify_title">वीडियो डाउनलोड हो रहा है</string>
+    <string name="downloader_notify_done">डाउनलोड पूरा हुआ</string>
+    <string name="downloader_notify_failed">डाउनलोड पूरा नहीं हुआ</string>
+    <string name="import_notify_title">प्रोजेक्ट इम्पोर्ट हो रहा है</string>
+    <string name="import_notify_done">इम्पोर्ट पूरा हुआ</string>
+    <string name="import_notify_failed">इम्पोर्ट पूरा नहीं हुआ</string>
     <string name="downloader_saved_many">%1$d फ़ाइलें %2$s में सहेजी गईं</string>
     <string name="downloader_new_project">नया प्रोजेक्ट</string>
     <string name="downloader_error_unsupported">यह लिंक डाउनलोड नहीं किया जा सकता।</string>
@@ -912,6 +922,15 @@
         <item quantity="other">%1$s (%2$s लेयर्स)</item>
     </plurals>
     <string name="export_title">प्रोजेक्ट एक्सपोर्ट करें</string>
+    <string name="export_group">ग्रुप एक्सपोर्ट करें</string>
+    <string name="dont_show_again">फिर से न दिखाएं</string>
+    <string name="presets_preview_on">अपनी फ़ोटो या वीडियो पर सभी प्रीसेट का प्रीव्यू देखें</string>
+    <string name="presets_preview_clear">प्रीव्यू बंद करें</string>
+    <string name="presets_back_up">प्रीसेट का बैकअप लें</string>
+    <string name="presets_load">प्रीसेट लोड करें</string>
+    <string name="presets_backed_up">प्रीसेट का बैकअप लिया गया: %1$s</string>
+    <string name="presets_loaded">प्रीसेट लोड हुए: %1$s</string>
+    <string name="presets_load_failed">इस फ़ाइल से प्रीसेट लोड नहीं हो सके</string>
     <string name="export_back">वापस</string>
     <string name="export_info">जानकारी</string>
     <string name="export_anyway">फिर भी एक्सपोर्ट करें</string>
@@ -2678,6 +2697,11 @@
     <string name="desk_previous_frame">पिछला फ़्रेम</string>
     <string name="desk_next_frame">अगला फ़्रेम</string>
     <string name="desk_loop">लूप प्लेबैक</string>
+    <string name="hot_color_shadows">शैडो</string>
+    <string name="hot_color_highlights">हाइलाइट</string>
+    <string name="timeline_auto_scroll">टाइमलाइन ऑटो-स्क्रॉल</string>
+    <string name="desk_key_wheel_up">ऊपर स्क्रॉल</string>
+    <string name="desk_key_wheel_down">नीचे स्क्रॉल</string>
     <string name="desk_mute">आवाज़ म्यूट करें</string>
     <string name="desk_add">जोड़ें</string>
     <string name="desk_reveal_file">फ़ाइल मैनेजर में दिखाएँ</string>
@@ -3265,7 +3289,6 @@
     <string name="ctool_by">%1$s द्वारा</string>
     <string name="ctool_can_do">यह क्या कर सकता है</string>
     <string name="ctool_changed">जोड़ने के बाद इस टूल की फ़ाइलें बदल गई हैं। इसे कम्युनिटी से फिर से जोड़ें।</string>
-    <string name="ctool_community_only">टूल केवल कम्युनिटी से जोड़े जा सकते हैं।</string>
     <string name="ctool_connects_to">इनसे जुड़ता है</string>
     <string name="ctool_duplicate">टूल में एक ही फ़ाइल दो बार है: %1$s</string>
     <string name="ctool_extra_file">टूल में केवल tool.json, main.js, logo.svg, WebAssembly फ़ाइलें, एक readme और एक लाइसेंस हो सकता है। मिला: %1$s</string>
@@ -3421,6 +3444,14 @@
     <string name="desk_key_canvas_zoom_in">प्रीव्यू ज़ूम इन करें</string>
     <string name="desk_key_canvas_zoom_out">प्रीव्यू ज़ूम आउट करें</string>
     <string name="desk_key_canvas_reset">प्रीव्यू ज़ूम रीसेट करें</string>
+    <string name="desk_key_move_left">लेयर को बाएँ खिसकाएँ</string>
+    <string name="desk_key_move_right">लेयर को दाएँ खिसकाएँ</string>
+    <string name="desk_key_move_up">लेयर को ऊपर खिसकाएँ</string>
+    <string name="desk_key_move_down">लेयर को नीचे खिसकाएँ</string>
+    <string name="desk_key_move_left_10">लेयर को 10 पिक्सेल बाएँ खिसकाएँ</string>
+    <string name="desk_key_move_right_10">लेयर को 10 पिक्सेल दाएँ खिसकाएँ</string>
+    <string name="desk_key_move_up_10">लेयर को 10 पिक्सेल ऊपर खिसकाएँ</string>
+    <string name="desk_key_move_down_10">लेयर को 10 पिक्सेल नीचे खिसकाएँ</string>
     <string name="smooth_slowmo">स्मूद स्लोमो</string>
     <string name="smooth_slowmo_about">वीडियो क्लिप के लिए AI से बेहद स्मूद स्लो मोशन बनाएँ।</string>
     <string name="smooth_slowmo_pick">धीमा करने के लिए वीडियो चुनें</string>
@@ -3532,4 +3563,11 @@
     <string name="sprite_record">रिकॉर्ड</string>
     <string name="sprite_run">दौड़ें</string>
     <string name="sprite_sprint">स्प्रिंट</string>
+    <string name="text_physics_collider_none">कोई नहीं</string>
+    <string name="style_color_fill">कलर और फ़िल</string>
+    <string name="style_border_shadow">बॉर्डर और शैडो</string>
+    <string name="style_blending_opacity">ब्लेंडिंग और ओपेसिटी</string>
+    <string name="style_move_transform">खिसकाएँ और ट्रांसफ़ॉर्म</string>
+    <string name="style_options">स्टाइल पेस्ट करने के विकल्प</string>
+    <string name="style_locked">लक्ष्य लेयर लॉक हैं</string>
 </resources>

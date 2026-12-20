@@ -13,6 +13,8 @@ internal fun startAudioTake(context: Context): AudioTake {
         override val file = file
         override val mime = "audio/mp4"
         override val peak: Float get() = native.recordPeak()
+        override fun pause() {}
+        override fun resume() {}
         override fun stop() = native.recordStop()
         override fun close() { try { stop() } finally { file.delete() } }
     }

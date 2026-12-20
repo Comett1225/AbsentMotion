@@ -223,6 +223,24 @@ class CommunityTest {
         assertTrue(index.effectPacks(listOf(colour.copy(version = 3))).isEmpty())
     }
 
+    @Test fun overlappingEffectPacksAssignEachUseOnce() {
+        fun entry(id: String) = """{"id":"$id","name":"$id","version":1}"""
+        fun pack(name: String, vararg entries: String) =
+            """{"kind":"effect","name":"$name","file":"effects/$name/pack.abmfx","bytes":20,"sha256":"$shaA","contents":[${entries.joinToString()}]}"""
+        val packs = listOf(
+            pack("a", entry("p.u1"), entry("p.u2")),
+            pack("b", entry("p.u2"), entry("p.u3")),
+        )
+        val index = parseCommunityIndex("""{"format":"absentmotion-community","version":2,"items":[${packs.joinToString()}]}""", 52)
+        val u1 = AddedEffectUse("user.p.u1", "U1", 1, null)
+        val u2 = AddedEffectUse("user.p.u2", "U2", 1, null)
+        val u3 = AddedEffectUse("user.p.u3", "U3", 1, null)
+        val picked = index.effectPacks(listOf(u1, u2, u3))
+        val assigned = picked.values.flatten()
+        assertEquals(3, assigned.size)
+        assertEquals(setOf(u1, u2, u3), assigned.toSet())
+    }
+
     @Test fun packEffectsThatNeedANewerAppAreLeftOutOfTheListAndTheInstall() {
         val index = parseCommunityIndex("""{"format":"absentmotion-community","version":2,"items":[{"kind":"effect","name":"toji-motion","official":true,""" +
             """"file":"effects/toji-motion/toji-motion.abmfx","bytes":20,"sha256":"$shaA","minVersion":61,"contents":[""" +

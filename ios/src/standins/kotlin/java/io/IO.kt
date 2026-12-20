@@ -29,6 +29,12 @@ import platform.posix.SEEK_SET
 import platform.posix.S_IFDIR
 import platform.posix.S_IFMT
 import platform.posix.S_IFREG
+import platform.posix.S_IRUSR
+import platform.posix.S_IWGRP
+import platform.posix.S_IWOTH
+import platform.posix.S_IWUSR
+import platform.posix.S_IXUSR
+import platform.posix.chmod
 import platform.posix.closedir
 import platform.posix.errno
 import platform.posix.fsync
@@ -144,10 +150,16 @@ class File(path: String) : Comparable<File> {
         utimensat(AT_FDCWD, path, times, 0) == 0
     }
 
-    fun setReadable(readable: Boolean): Boolean = true
-    fun setWritable(writable: Boolean): Boolean = true
-    fun setExecutable(executable: Boolean): Boolean = true
-    fun setReadOnly(): Boolean = true
+    private fun updateMode(transform: (Int) -> Int): Boolean = memScoped {
+        val st = alloc<stat>()
+        if (stat(path, st.ptr) != 0) return false
+        chmod(path, transform(st.st_mode.toInt() and 0x1FF).convert()) == 0
+    }
+
+    fun setReadable(readable: Boolean): Boolean = updateMode { if (readable) it or S_IRUSR.toInt() else it and S_IRUSR.toInt().inv() }
+    fun setWritable(writable: Boolean): Boolean = updateMode { if (writable) it or S_IWUSR.toInt() else it and S_IWUSR.toInt().inv() }
+    fun setExecutable(executable: Boolean): Boolean = updateMode { if (executable) it or S_IXUSR.toInt() else it and S_IXUSR.toInt().inv() }
+    fun setReadOnly(): Boolean = updateMode { it and (S_IWUSR or S_IWGRP or S_IWOTH).toInt().inv() }
 
     fun list(): Array<String>? {
         val dir = opendir(path) ?: return null
@@ -233,6 +245,7 @@ class File(path: String) : Comparable<File> {
         if (!exists()) throw NoSuchFileException(this, reason = "The source file doesn't exist.")
         if (target.exists()) {
             if (!overwrite) throw FileAlreadyExistsException(target, reason = "The destination file already exists.")
+            if (canonicalPath == target.canonicalPath) return target
             if (!target.delete()) throw FileAlreadyExistsException(target, reason = "Tried to overwrite the destination, but failed to delete it.")
         }
         if (isDirectory) {
@@ -769,6 +782,7 @@ open class DataOutputStream(out: OutputStream) : FilterOutputStream(out), DataOu
     override fun writeDouble(v: Double) = writeLong(v.toRawBits())
     override fun writeUTF(s: String) {
         val b = s.encodeToByteArray()
+        if (b.size > 65535) throw IOException("encoded string too long: ${b.size} bytes")
         writeShort(b.size)
         write(b)
     }
@@ -812,6 +826,7 @@ class RandomAccessFile(file: File, mode: String) : Closeable, DataInput, DataOut
 
     fun read(b: ByteArray): Int = read(b, 0, b.size)
     fun read(b: ByteArray, off: Int, len: Int): Int {
+        if (off < 0 || len < 0 || len > b.size - off) throw IndexOutOfBoundsException()
         if (len == 0) return 0
         val n = b.usePinned { platform.posix.read(descriptor, it.addressOf(off), len.convert()) }
         if (n < 0) throw IOException(posixError("read"))
@@ -820,6 +835,7 @@ class RandomAccessFile(file: File, mode: String) : Closeable, DataInput, DataOut
 
     override fun readFully(b: ByteArray) = readFully(b, 0, b.size)
     override fun readFully(b: ByteArray, off: Int, len: Int) {
+        if (off < 0 || len < 0 || len > b.size - off) throw IndexOutOfBoundsException()
         var done = 0
         while (done < len) {
             val r = read(b, off + done, len - done)
@@ -847,6 +863,7 @@ class RandomAccessFile(file: File, mode: String) : Closeable, DataInput, DataOut
     override fun write(b: Int) = write(byteArrayOf(b.toByte()), 0, 1)
     override fun write(b: ByteArray) = write(b, 0, b.size)
     override fun write(b: ByteArray, off: Int, len: Int) {
+        if (off < 0 || len < 0 || len > b.size - off) throw IndexOutOfBoundsException()
         var done = 0
         while (done < len) {
             val n = b.usePinned { platform.posix.write(descriptor, it.addressOf(off + done), (len - done).convert()) }
@@ -868,6 +885,7 @@ class RandomAccessFile(file: File, mode: String) : Closeable, DataInput, DataOut
     override fun writeDouble(v: Double) = writeLong(v.toRawBits())
     override fun writeUTF(s: String) {
         val b = s.encodeToByteArray()
+        if (b.size > 65535) throw IOException("encoded string too long: ${b.size} bytes")
         writeShort(b.size)
         write(b)
     }
@@ -910,6 +928,28 @@ open class InputStreamReader(private val input: InputStream, private val charset
     private var pending: CharArray = CharArray(0)
     private var pendingPos = 0
     private var carry = ByteArray(0)
+    private var activeCharset: Charset? = if (charset == Charsets.UTF_16) null else charset
+
+    private fun decodeChunk(bytes: ByteArray, end: Boolean): CharArray {
+        val resolved = activeCharset ?: run {
+            if (bytes.size < 2 && !end) return CharArray(0)
+            if (bytes.size >= 2) {
+                val b0 = bytes[0].toInt() and 0xff
+                val b1 = bytes[1].toInt() and 0xff
+                if (b0 == 0xFF && b1 == 0xFE) {
+                    activeCharset = Charsets.UTF_16LE
+                    return Charsets.UTF_16LE.decode(bytes, 2, bytes.size - 2).toCharArray()
+                }
+                if (b0 == 0xFE && b1 == 0xFF) {
+                    activeCharset = Charsets.UTF_16BE
+                    return Charsets.UTF_16BE.decode(bytes, 2, bytes.size - 2).toCharArray()
+                }
+            }
+            activeCharset = Charsets.UTF_16BE
+            Charsets.UTF_16BE
+        }
+        return resolved.decode(bytes, 0, bytes.size).toCharArray()
+    }
 
     override fun read(cbuf: CharArray, off: Int, len: Int): Int {
         if (len == 0) return 0
@@ -918,14 +958,19 @@ open class InputStreamReader(private val input: InputStream, private val charset
             val n = input.read(chunk)
             if (n < 0) {
                 if (carry.isEmpty()) return -1
-                pending = charset.decode(carry, 0, carry.size).toCharArray()
+                pending = decodeChunk(carry, true)
                 carry = ByteArray(0)
                 pendingPos = 0
                 break
             }
             val bytes = carry + chunk.copyOf(n)
-            val cut = charset.safeCut(bytes)
-            pending = charset.decode(bytes, 0, cut).toCharArray()
+            val cs = activeCharset ?: charset
+            val cut = cs.safeCut(bytes)
+            if (activeCharset == null && cut < 2) {
+                carry = bytes
+                continue
+            }
+            pending = decodeChunk(bytes.copyOfRange(0, cut), false)
             pendingPos = 0
             carry = bytes.copyOfRange(cut, bytes.size)
         }
@@ -1011,6 +1056,17 @@ abstract class Writer : Appendable, Closeable, Flushable {
 
 open class OutputStreamWriter(private val out: OutputStream, private val charset: Charset = Charsets.UTF_8) : Writer() {
     private var high: Char? = null
+    private var bomWritten = false
+
+    private fun writeText(text: String) {
+        if (charset == Charsets.UTF_16) {
+            if (!bomWritten) {
+                out.write(byteArrayOf(0xFE.toByte(), 0xFF.toByte()))
+                bomWritten = true
+            }
+            out.write(Charsets.UTF_16BE.encode(text))
+        } else out.write(charset.encode(text))
+    }
 
     override fun write(cbuf: CharArray, off: Int, len: Int) {
         if (len <= 0) return
@@ -1018,12 +1074,12 @@ open class OutputStreamWriter(private val out: OutputStream, private val charset
         high?.let { text = it + text }
         high = text.last().takeIf { it.isHighSurrogate() }
         if (high != null) text = text.dropLast(1)
-        if (text.isNotEmpty()) out.write(charset.encode(text))
+        if (text.isNotEmpty()) writeText(text)
     }
 
     override fun flush() = out.flush()
     override fun close() {
-        high?.let { out.write(charset.encode(it.toString())) }
+        high?.let { writeText(it.toString()) }
         high = null
         flush()
         out.close()

@@ -626,9 +626,9 @@ internal fun BeatMarkerSheet(state: EditorState, layer: Layer, onClose: () -> Un
     fun toggleBeatAtPlayhead() {
         val hit = focusedBeat
         if (hit != null) {
-            val hadManual = manualBeats.any { abs(it - hit) <= BeatHitMatchMs }
-            if (hadManual) manualBeats = manualBeats.filterNot { abs(it - hit) <= BeatHitMatchMs }
-            if (autoBeats.any { abs(it - hit) <= BeatHitMatchMs }) deletedAuto = deletedAuto + hit
+            val hadManual = manualBeats.any { abs(it - hit) <= BeatMergeGapMs }
+            if (hadManual) manualBeats = manualBeats.filterNot { abs(it - hit) <= BeatMergeGapMs }
+            if (autoBeats.any { abs(it - hit) <= BeatMergeGapMs }) deletedAuto = deletedAuto + hit
         } else {
             val at = cursorMs.coerceIn(0.0, clipLengthMs)
             deletedAuto = deletedAuto.filterNot { abs(it - at) <= BeatHitMatchMs }

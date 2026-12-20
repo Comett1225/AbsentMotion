@@ -195,7 +195,8 @@ std::shared_ptr<const Tree> Build(const Model& source, const float* positions, c
         for (int s = 0; s < 2; s++) {
             for (int j = 1; j + 1 < n[s]; j++) {
                 (s ? back : front).push_back((int)planes.size());
-                planes.push_back(planes[t]);
+                const Plane copy = planes[t];
+                planes.push_back(copy);
                 m.triangles.insert(m.triangles.end(), {sides[s][0], sides[s][j], sides[s][j + 1]});
                 m.slots.push_back(m.slots[t]);
                 if (!m.parts.empty()) m.parts.push_back(m.parts[t]);
@@ -278,13 +279,19 @@ std::shared_ptr<const Tree> Build(const Model& source, const float* positions, c
 
 struct Cached {
     std::weak_ptr<const Model> model;
-    std::vector<float> posed, seen;
+    std::vector<float> posed, turned, seen, seenTurned;
     std::shared_ptr<const Tree> tree;
+    uint64_t used = 0;
 };
 
 std::map<std::pair<const Model*, int64_t>, Cached>& Trees() {
     thread_local std::map<std::pair<const Model*, int64_t>, Cached> trees;
     return trees;
+}
+
+uint64_t& TreeClock() {
+    thread_local uint64_t clock = 0;
+    return clock;
 }
 
 bool Eye(const SkM44& full, double eye[4]) {
@@ -348,8 +355,10 @@ bool SetModelParts(Model* model, std::vector<int> parts, std::vector<int> ints, 
     const size_t faces = model->triangles.size() / 3, count = model->positions.size() / 3;
     if (parts.empty()) parts.assign(faces, -1);
     if (parts.size() != faces) return false;
-    model->parts = std::move(parts);
-    if (ints.empty() && floats.empty()) return true;
+    if (ints.empty() && floats.empty()) {
+        model->parts = std::move(parts);
+        return true;
+    }
     if (ints.size() < 3) return false;
     const int bones = ints[0], joints = ints[1];
     if (bones <= 0 || joints <= 0 || bones > 65536 || joints > 65536 || (size_t)ints[2] != count) return false;
@@ -370,6 +379,7 @@ bool SetModelParts(Model* model, std::vector<int> parts, std::vector<int> ints, 
     skin->bind = take(floats, 16 + 16 * b + 16 * j, 3 * count);
     skin->bindNormals = take(floats, 16 + 16 * b + 16 * j + 3 * count, 3 * count);
     skin->weights = take(floats, 16 + 16 * b + 16 * j + 6 * count, 4 * count);
+    model->parts = std::move(parts);
     model->skin = std::move(skin);
     return true;
 }
@@ -673,18 +683,34 @@ Shape Posed(const Model& m, const Layer& l, float t, double timeMs) {
 }
 
 std::shared_ptr<const Tree> TreeOf(const std::shared_ptr<const Model>& model, const Layer& l, const Shape& shape) {
-    Cached& slot = Trees()[{model.get(), shape.posed.empty() ? -1 : l.id}];
+    auto& trees = Trees();
+    const std::pair<const Model*, int64_t> key{model.get(), shape.posed.empty() ? -1 : l.id};
+    if (trees.find(key) == trees.end() && trees.size() >= 32) {
+        std::erase_if(trees, [](const auto& entry) { return entry.second.model.expired(); });
+        if (trees.size() >= 32) {
+            auto victim = trees.end();
+            for (auto it = trees.begin(); it != trees.end(); ++it) {
+                if (it->first.second != -1 && (victim == trees.end() || it->second.used < victim->second.used)) victim = it;
+            }
+            if (victim != trees.end()) trees.erase(victim);
+        }
+    }
+    Cached& slot = trees[key];
+    slot.used = ++TreeClock();
     if (slot.model.lock() != model) {
         slot = Cached();
         slot.model = model;
+        slot.used = TreeClock();
         if (shape.posed.empty()) slot.tree = Build(*model, model->positions.data(), model->normals.data());
     }
-    if (shape.posed.empty() || slot.posed == shape.posed) return slot.tree;
-    if (model->triangles.size() / 3 > kPosedFaces && slot.seen != shape.posed) {
+    if (shape.posed.empty() || (slot.posed == shape.posed && slot.turned == shape.turned)) return slot.tree;
+    if (model->triangles.size() / 3 > kPosedFaces && (slot.seen != shape.posed || slot.seenTurned != shape.turned)) {
         slot.seen = shape.posed;
+        slot.seenTurned = shape.turned;
         return nullptr;
     }
     slot.posed = shape.posed;
+    slot.turned = shape.turned;
     slot.tree = Build(*model, shape.positions(*model), shape.normals(*model));
     return slot.tree;
 }
@@ -795,13 +821,9 @@ void DrawModel(SkCanvas* canvas, const Layer& l, double timeMs, float alpha, con
     const Model& m = tree ? tree->mesh : source;
     const float* vertexAt = tree ? m.positions.data() : shape.positions(source);
     const float* normalAt = tree ? m.normals.data() : shape.normals(source);
-    std::vector<uint32_t> tints;
+    std::map<int, uint32_t> tints;
     if (!l.tints.empty() && !m.parts.empty()) {
-        int most = -1;
-        for (const auto& [index, tint] : l.tints) most = std::max(most, index);
-        most = std::min(most, *std::max_element(m.parts.begin(), m.parts.end()));
-        if (most >= 0) tints.assign((size_t)most + 1, 0xffffffff);
-        for (const auto& [index, tint] : l.tints) if (index >= 0 && (size_t)index < tints.size()) tints[(size_t)index] = tint;
+        for (const auto& [index, tint] : l.tints) if (index >= 0) tints[index] = tint;
     }
     const int count = (int)(m.positions.size() / 3);
     std::vector<SkV4> clip(count);
@@ -913,7 +935,8 @@ void DrawModel(SkCanvas* canvas, const Layer& l, double timeMs, float alpha, con
         int out = 0;
         for (auto f = faces.begin() + start; f != faces.begin() + end; ++f) {
             const int part = tints.empty() ? -1 : (f->clipped >= 0 ? clipped[(size_t)f->clipped].part : m.parts[(size_t)f->index]);
-            const uint32_t tint = part >= 0 && (size_t)part < tints.size() ? tints[(size_t)part] : 0xffffffff;
+            const auto tintAt = part >= 0 ? tints.find(part) : tints.end();
+            const uint32_t tint = tintAt != tints.end() ? tintAt->second : 0xffffffff;
             if (f->clipped >= 0) {
                 const ClipTri& ct = clipped[(size_t)f->clipped];
                 for (int i = 0; i < 3; i++, out++) {

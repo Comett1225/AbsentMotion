@@ -145,10 +145,9 @@ internal fun DeskSettings(state: EditorState, modifier: Modifier = Modifier, hea
         DeskSetting(stringResource(R.string.menu_frame_rate)) { DeskSelect("${scene.fps} fps", FrameRates.map { "$it fps" }) { change(fps = FrameRates[it]) } }
         DeskSetting(stringResource(R.string.menu_background)) {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                val presets = Backgrounds.map { it.argb }
                 val matched = Backgrounds.firstOrNull { it.argb == scene.bgColor || (it.argb ushr 24 == 0 && scene.bgColor ushr 24 == 0) }
                 Backgrounds.forEach { choice -> DeskSwatch(Color(choice.argb), choice.argb ushr 24 == 0, matched === choice, stringResource(choice.name)) { change(bgColor = choice.argb) } }
-                DeskSwatch(Color(scene.bgColor), false, matched == null || scene.bgColor !in presets, stringResource(R.string.menu_custom), picker = true) {
+                DeskSwatch(Color(scene.bgColor), false, matched == null, stringResource(R.string.menu_custom), picker = true) {
                     focus.clearFocus()
                     state.fullColor = FullColor(scene.bgColor) { color, drag -> state.edit(if (drag) "desk-background" else null) { it.withSettings(it.width, it.height, it.fps, color) } }
                 }

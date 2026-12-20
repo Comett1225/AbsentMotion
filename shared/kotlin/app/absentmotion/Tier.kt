@@ -38,9 +38,25 @@ object Tier {
 
     fun risk(feature: Feature): Risk? = reason(feature)?.let { Risk(feature, it) }
 
+    private val unlockCounts = mutableMapOf<Feature, Int>()
+
     suspend fun <T> unlocking(features: Collection<Feature>, block: suspend () -> T): T {
-        unlocked = unlocked + features
-        try { return block() } finally { unlocked = unlocked - features.toSet() }
+        val unique = features.toSet()
+        synchronized(this) {
+            for (f in unique) unlockCounts[f] = (unlockCounts[f] ?: 0) + 1
+            unlocked = unlockCounts.keys.toSet()
+        }
+        try {
+            return block()
+        } finally {
+            synchronized(this) {
+                for (f in unique) {
+                    val left = (unlockCounts[f] ?: 1) - 1
+                    if (left <= 0) unlockCounts.remove(f) else unlockCounts[f] = left
+                }
+                unlocked = unlockCounts.keys.toSet()
+            }
+        }
     }
 }
 

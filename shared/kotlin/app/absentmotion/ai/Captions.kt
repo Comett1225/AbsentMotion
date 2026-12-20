@@ -127,15 +127,28 @@ fun chunkWords(words: List<Word>, maxWords: Int): List<Chunk> {
             pieces += run
             return
         }
-        val parts = maxOf(2, (run.size + most - 1) / most)
-        val even = run.size.toFloat() / parts
-        val cut = (1 until run.size).minBy { at ->
-            val crowded = at > most || run.size - at > most * (parts - 1)
-            kotlin.math.abs(at - even) - (run[at].startMs - run[at - 1].endMs) / 250f +
-                (if (wordKey(run[at - 1].text) in weakEnds) 1.5f else 0f) + (if (crowded) 100f else 0f)
+        val stack = ArrayDeque<List<Word>>()
+        stack.addLast(run)
+        while (stack.isNotEmpty()) {
+            val cur = stack.removeLast()
+            if (cur.size == 1 || cur.size <= most && cur.last().endMs - cur.first().startMs <= MAX_CAPTION_MS) {
+                pieces += cur
+                continue
+            }
+            if (most == 1) {
+                for (w in cur) pieces += listOf(w)
+                continue
+            }
+            val parts = maxOf(2, (cur.size + most - 1) / most)
+            val even = cur.size.toFloat() / parts
+            val cut = (1 until cur.size).minBy { at ->
+                val crowded = at > most || cur.size - at > most * (parts - 1)
+                kotlin.math.abs(at - even) - (cur[at].startMs - cur[at - 1].endMs) / 250f +
+                    (if (wordKey(cur[at - 1].text) in weakEnds) 1.5f else 0f) + (if (crowded) 100f else 0f)
+            }
+            stack.addLast(cur.subList(cut, cur.size))
+            stack.addLast(cur.subList(0, cut))
         }
-        split(run.subList(0, cut))
-        split(run.subList(cut, run.size))
     }
     phrases.forEach(::split)
     return pieces.mapIndexed { i, piece ->

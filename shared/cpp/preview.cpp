@@ -54,7 +54,10 @@ static void DrawSelection(SkCanvas* canvas, const SkPoint q[4], int handles, flo
     }
 }
 
-static long FrameOf(double ms, int fps) { return ((std::lround(ms) + 1) * fps + 999) / 1000 - 1; }
+static long FrameOf(double ms, int fps) {
+    const long num = (std::lround(ms) + 1) * fps + 999;
+    return (num >= 0 ? num / 1000 : (num - 999) / 1000) - 1;
+}
 
 static void DrawMotionPath(SkCanvas* canvas, const Scene& scene, const Layer& layer, double timeMs, int fps,
                            const SkMatrix& toTarget, float px) {

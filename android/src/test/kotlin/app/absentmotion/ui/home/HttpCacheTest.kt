@@ -78,4 +78,27 @@ class HttpCacheTest {
         assertArrayEquals("v2-payload".toByteArray(), File(dir, "$key.body").readBytes())
         assertEquals("\"v2\"", File(dir, "$key.etag").readText().trim())
     }
+
+    @Test fun headersSeparateCacheKeysAnd304RespectsMaxBytes() {
+        val dir = tmp.newFolder()
+        val cache = HttpCache(dir)
+        val http = TrustedHttp(Local())
+        val url = "http://127.0.0.1:${server.address.port}/feed"
+
+        nextStatus = 200
+        nextEtag = "\"j1\""
+        nextBody = "json-body".toByteArray()
+        assertArrayEquals("json-body".toByteArray(), cache.get(http, url, 1024, mapOf("Accept" to "application/json")))
+        assertNull(seenIfNoneMatch.last())
+
+        nextEtag = "\"t1\""
+        nextBody = "text-body".toByteArray()
+        assertArrayEquals("text-body".toByteArray(), cache.get(http, url, 1024, mapOf("Accept" to "text/plain")))
+        assertNull(seenIfNoneMatch.last())
+
+        nextStatus = 304
+        assertArrayEquals("json-body".toByteArray(), cache.get(http, url, 1024, mapOf("Accept" to "application/json")))
+        assertEquals("\"j1\"", seenIfNoneMatch.last())
+        assertNull(cache.get(http, url, 4, mapOf("Accept" to "application/json")))
+    }
 }

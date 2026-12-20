@@ -2,9 +2,18 @@ package android.os
 
 class ParcelFileDescriptor private constructor(val fileDescriptor: java.io.FileDescriptor, val statSize: Long) : java.io.Closeable {
     val fd: Int get() = fileDescriptor.rawFd
-    fun detachFd(): Int = fd
+    fun detachFd(): Int {
+        val out = fileDescriptor.fd
+        if (out < 0) throw IllegalStateException("Descriptor already closed or detached")
+        fileDescriptor.fd = -1
+        return out
+    }
     override fun close() {
-        platform.posix.close(fd)
+        val raw = fileDescriptor.fd
+        if (raw >= 0) {
+            fileDescriptor.fd = -1
+            platform.posix.close(raw)
+        }
     }
 
     companion object {

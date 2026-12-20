@@ -138,6 +138,7 @@ internal object LinkedMediaTrees {
     @Volatile private var appContext: Context? = null
     @Volatile private var launchPicker: () -> Unit = {}
 
+    private val grantLock = Any()
     private val treeNames = ConcurrentHashMap<String, String>()
     private val metaCache = ConcurrentHashMap<String, LinkedTreeStore.Meta>()
     @Volatile private var metaLoaded = false
@@ -164,9 +165,11 @@ internal object LinkedMediaTrees {
     fun picked(context: Context, uri: Uri) {
         val app = context.applicationContext
         appContext = app
-        if (runCatching { app.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }.isFailure) return
         val key = uri.toString()
-        save(app, LinkedTreeStore.withTree(saved(app), key))
+        synchronized(grantLock) {
+            if (runCatching { app.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }.isFailure) return
+            save(app, LinkedTreeStore.withTree(saved(app), key))
+        }
         treeNames.remove(key)
         MediaLibrarySource.revision.value++
     }
@@ -191,15 +194,22 @@ internal object LinkedMediaTrees {
         val tree = matchingTree(context, uri) ?: return
         val auth = tree.authority
         val treeId = runCatching { DocumentsContract.getTreeDocumentId(tree) }.getOrNull()
-        val (gone, remaining) = saved(context).partition { raw ->
-            val candidate = raw.toUri()
-            raw == tree.toString() || (candidate.authority == auth && runCatching { DocumentsContract.getTreeDocumentId(candidate) }.getOrNull() == treeId)
+        val gone = synchronized(grantLock) {
+            val (removed, remaining) = saved(context).partition { raw ->
+                val candidate = raw.toUri()
+                raw == tree.toString() || (candidate.authority == auth && runCatching { DocumentsContract.getTreeDocumentId(candidate) }.getOrNull() == treeId)
+            }
+            save(context, remaining)
+            removed
         }
-        save(context, remaining)
         val folders = context.getSharedPreferences("settings", Context.MODE_PRIVATE).run { listOf("bundlesFolder", "videoFolder", "soundFolder").map { getString(it, null) } }
         kotlin.concurrent.thread {
             val projects = app.absentmotion.library.ProjectStore(context)
-            gone.filter { it !in folders && !projects.mentions("$it/document/") }.forEach { runCatching { context.contentResolver.releasePersistableUriPermission(it.toUri(), Intent.FLAG_GRANT_READ_URI_PERMISSION) } }
+            val unused = gone.filter { it !in folders && !projects.mentions("$it/document/") }
+            synchronized(grantLock) {
+                val active = saved(context).toSet()
+                unused.filter { it !in active }.forEach { runCatching { context.contentResolver.releasePersistableUriPermission(it.toUri(), Intent.FLAG_GRANT_READ_URI_PERMISSION) } }
+            }
         }
         treeNames.remove(tree.toString())
         MediaLibrarySource.revision.value++

@@ -278,7 +278,7 @@ internal fun CommunityIndex.effectPacks(missing: List<AddedEffectUse>): Map<Comm
             { it.value.size }, { (item, uses) -> uses.count { it.pack == item.name } },
         )) ?: break
         if (best.value.isEmpty()) break
-        chosen[best.key] = candidates.getValue(best.key)
+        chosen[best.key] = best.value
         remaining.removeAll(best.value.toSet())
         candidates.remove(best.key)
     }
@@ -515,7 +515,8 @@ internal class CommunityClient(
         if (item.kind != CommunityKind.Effect || !isSha256(item.sha256)) return emptyMap()
         val thumbsDir = File(cacheDir, "community/thumbs")
         val dir = File(thumbsDir, item.sha256)
-        if (dir.isDirectory) {
+        val complete = File(dir, ".complete")
+        if (dir.isDirectory && complete.isFile) {
             val valid = dir.listFiles().orEmpty().filter { it.extension == "webp" && it.length() in 1L..THUMB_MAX_BYTES }
                 .mapNotNull { file ->
                     val bytes = runCatching { file.readBytes() }.getOrNull()
@@ -526,15 +527,19 @@ internal class CommunityClient(
                 if (now - dir.lastModified() > 60_000L) dir.setLastModified(now)
                 return valid
             }
+            complete.delete()
         }
         val file = download(item, preview = true)
         val effects = file.inputStream().use { readAddedEffectEntries(file.name, it, cacheDir, item.official) }.mapNotNull { it.second.getOrNull() }
-        return engine.previewAddedEffects(context, effects).mapNotNull { preview -> preview.picture?.let { preview.effect.definition.key to it } }.toMap()
-            .onEach { (key, bytes) -> keepCached(File(dir, "$key.webp"), bytes) }
-            .also {
-                dir.setLastModified(System.currentTimeMillis())
-                trimCommunityCache(thumbsDir, COMMUNITY_THUMBS_CACHE_BYTES, protect = dir)
-            }
+        val rendered = engine.previewAddedEffects(context, effects).mapNotNull { preview -> preview.picture?.let { preview.effect.definition.key to it } }.toMap()
+        var keptAll = rendered.isNotEmpty()
+        for ((key, bytes) in rendered) if (!keepCached(File(dir, "$key.webp"), bytes)) keptAll = false
+        if (keptAll) keepCached(complete, byteArrayOf(1))
+        if (dir.isDirectory) {
+            dir.setLastModified(System.currentTimeMillis())
+            trimCommunityCache(thumbsDir, COMMUNITY_THUMBS_CACHE_BYTES, protect = dir)
+        }
+        return rendered
     }
 
     fun download(item: CommunityItem): File = download(item, preview = false)
@@ -698,19 +703,21 @@ internal fun trimCommunityCache(dir: File, budget: Long, protect: File? = null, 
     }
 }
 
-internal fun keepCached(cached: File, bytes: ByteArray) {
-    val dir = cached.parentFile ?: return
+internal fun keepCached(cached: File, bytes: ByteArray): Boolean {
+    val dir = cached.parentFile ?: return false
     dir.mkdirs()
     val prefix = "part-${cached.name}.".take(24)
     val part = try {
         File.createTempFile(prefix, ".part", dir)
     } catch (_: IOException) {
-        return
+        return false
     }
-    try {
+    return try {
         part.writeBytes(bytes)
         replaceAtomically(part, cached)
+        true
     } catch (_: IOException) {
+        false
     } finally {
         part.delete()
     }

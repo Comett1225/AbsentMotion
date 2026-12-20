@@ -67,6 +67,11 @@ internal object MediaPicks {
 
     val waiting: Int get() = pictures.size + sounds.size + shared.size + pastes.size + drops.size
 
+    fun waitingFor(projectId: String): Int {
+        val own = if (target == null || target == projectId) pictures.size + sounds.size else 0
+        return own + shared.count { it.project == projectId } + pastes.count { it.first == projectId } + drops.count { it.project == projectId }
+    }
+
     fun paste(project: String) { pastes += project to System.currentTimeMillis() }
 
     fun drop(project: String, incoming: Incoming, frame: Int?, layer: Boolean, slot: Int? = null) { drops += Drop(project, incoming, frame, layer, slot) }
@@ -83,30 +88,30 @@ internal object MediaPicks {
 
     suspend fun deliver(state: EditorState, context: Context) {
         val now = System.currentTimeMillis()
-        val pictures = take(pictures, now)
-        val sounds = take(sounds, now)
-        val slot = slot.also { slot = null }
-        if (target == null || target == state.projectId) {
-            if (pictures.size + sounds.size > 0) state.landNext(slot, pictures.size + sounds.size)
-            if (pictures.isNotEmpty()) state.addPictures(context, pictures)
-            if (sounds.isNotEmpty()) state.addSounds(context, sounds)
+        val match = target == null || target == state.projectId
+        val pickedPictures = if (match) take(pictures, now) else emptyList()
+        val pickedSounds = if (match) take(sounds, now) else emptyList()
+        val pickedSlot = if (match) slot.also { slot = null } else null
+        if (match) {
+            if (pickedPictures.size + pickedSounds.size > 0) state.landNext(pickedSlot, pickedPictures.size + pickedSounds.size)
+            if (pickedPictures.isNotEmpty()) state.addPictures(context, pickedPictures)
+            if (pickedSounds.isNotEmpty()) state.addSounds(context, pickedSounds)
         }
-        while (shared.isNotEmpty()) {
-            val pick = shared.removeAt(0)
-            if (pick.project != state.projectId) continue
+        val ownShared = shared.filter { it.project == state.projectId }.also { shared.removeAll(it) }
+        for (pick in ownShared) {
             state.addingMedia = true
             try {
                 for ((uri, mime) in pick.media) state.addPicked(context, uri, alwaysCopy = true, mime = mime)
             } finally { state.addingMedia = false }
         }
-        val pasted = pastes.toList().also { pastes.clear() }.count { it.first == state.projectId && now - it.second <= FRESH_MS }
+        pastes.removeAll { now - it.second > FRESH_MS }
+        val pasted = pastes.filter { it.first == state.projectId }.also { pastes.removeAll(it) }.size
         repeat(pasted) { state.pasteClipboard(context) }
-        while (drops.isNotEmpty()) {
-            val drop = drops.removeAt(0)
-            if (drop.project == state.projectId && now - drop.at <= FRESH_MS) {
-                if (drop.layer) state.landNext(drop.slot, drop.incoming.files.size + drop.incoming.links.size + (if (drop.incoming.picture != null) 1 else 0))
-                state.receive(context, drop.incoming, drop.frame, drop.layer)
-            }
+        drops.removeAll { now - it.at > FRESH_MS }
+        val ownDrops = drops.filter { it.project == state.projectId }.also { drops.removeAll(it) }
+        for (drop in ownDrops) {
+            if (drop.layer) state.landNext(drop.slot, drop.incoming.files.size + drop.incoming.links.size + (if (drop.incoming.picture != null) 1 else 0))
+            state.receive(context, drop.incoming, drop.frame, drop.layer)
         }
     }
 

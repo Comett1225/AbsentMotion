@@ -1,0 +1,8 @@
+New: Text Physics effect, letters fall and shatter.
+New: pause, redo and play back recordings.
+New: Paste Style choices like Alight.
+New: keyboard and mouse layout on Android.
+New: colour wheels like Alight, Custom emoji font.
+Downloads and imports keep going in the background.
+Fix: failed exports no longer delete existing files.
+Fix: keyframes on the first frame of split clips.

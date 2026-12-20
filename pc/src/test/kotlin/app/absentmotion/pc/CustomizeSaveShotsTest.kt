@@ -120,7 +120,7 @@ class CustomizeSaveShotsTest {
                 onNodeWithText(Strings.get(R.string.tools_save)).performClick()
                 waitForIdle()
                 assertEquals(setOf("merge"), settings.projectToolsHidden)
-                assertEquals("gif", app.absentmotion.ui.home.projectTools(settings, importer = true).first())
+                assertEquals(DefaultProjectToolOrder.indexOf("compress"), app.absentmotion.ui.home.projectTools(settings, importer = true).indexOf("gif"))
                 onNodeWithContentDescription(Strings.get(R.string.palette_add) + " " + Strings.get(R.string.tools_merge)).performClick()
                 waitForIdle()
                 onNodeWithText(Strings.get(R.string.discard)).performClick()

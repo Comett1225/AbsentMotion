@@ -29,6 +29,7 @@ import app.absentmotion.media.Mesh
 import app.absentmotion.media.videoSamples
 import app.absentmotion.media.VideoProxies
 import app.absentmotion.media.mediaVersion
+import app.absentmotion.media.backwardVideoUris
 import app.absentmotion.media.videoUris
 import app.absentmotion.model.Scene
 import app.absentmotion.export.ExportDebug
@@ -114,6 +115,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
     private var engine: NativeEngine? = null
     private var pendingScene: Scene? = null
     private var shownScene: Scene? = null
+    private var renderedScene: app.absentmotion.model.XmlNode? = null
     private var fontsDirty = false
     @Volatile private var mediaScene: Scene? = null
     @Volatile private var mediaJob: Job? = null
@@ -216,7 +218,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
 
     internal fun publishSource(uri: String, identity: String?) = installedSources.update { if (identity == null) it - uri else it + (uri to identity) }
 
-    fun textIdentity(revision: Long): String = "$instance:$revision:${fonts?.androidEmoji() ?: false}"
+    fun textIdentity(revision: Long): String = "$instance:$revision:${fonts?.emojiIdentity() ?: app.absentmotion.fonts.EmojiStyle.System.id}"
 
     private var lostAt = 0L
 
@@ -255,9 +257,9 @@ class EngineThread(private val background: Int, private val context: Context? = 
 
     private fun applySurface() {
         val top = surfaces.lastOrNull()
-        outDivisor = top?.second ?: outDivisor
-        outSize = top?.third ?: outSize
-        requestRender()
+        outDivisor = top?.second ?: 1
+        outSize = top?.third ?: IntSize.Zero
+        if (top != null) requestRender()
     }
 
     fun attachDesktop(token: Any, divisor: Int, size: IntSize) = synchronized(surfaces) {
@@ -271,7 +273,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
         if (surfaces.removeAll { it.first === token }) {
             viewsBySurface.remove(token)
             val back = viewsBySurface[surfaces.lastOrNull()?.first]
-            if (back != null) synchronized(this) { view = back; viewSerial = serials.incrementAndGet() }
+            if (back != null || surfaces.isEmpty()) synchronized(this) { view = back; viewSerial = serials.incrementAndGet() }
             applySurface()
         }
     }
@@ -280,7 +282,11 @@ class EngineThread(private val background: Int, private val context: Context? = 
 
     private var fontNames: List<String>? = null
 
-    fun setScene(next: Scene) {
+    fun setScene(next: Scene) = setSceneAt(next, null)
+
+    fun setScene(next: Scene, timeMs: Int) = setSceneAt(next, timeMs)
+
+    private fun setSceneAt(next: Scene, timeMs: Int?) {
         ensureEffects()
         if (drawing != null && next.node !== mediaScene?.node) app.absentmotion.pc.engine.DesktopNative.stopPreview()
         synchronized(this) { pendingScene = next }
@@ -363,7 +369,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
             if (uri in unloaded) changed = true
         }
         context?.let { app ->
-            if (announce) scene.videoUris().forEach { VideoProxies.request(app, it) }
+            if (announce) { scene.backwardVideoUris().forEach { VideoProxies.requestBackward(app, it) }; scene.videoUris().forEach { VideoProxies.request(app, it) } }
             loadProxies(app, scene)
         }
         if (announce) {
@@ -477,7 +483,10 @@ class EngineThread(private val background: Int, private val context: Context? = 
     }
 
     private var timedText = false
+    private var physicsTextActive = false
     private var preparedAt = Int.MIN_VALUE
+    private var physicsAt = Int.MIN_VALUE
+    private val physicsText = app.absentmotion.editor.PhysicsTextCache()
     private var liveTime = Int.MIN_VALUE
     private var movedAt = 0L
     private var settleFor = -1L
@@ -486,14 +495,30 @@ class EngineThread(private val background: Int, private val context: Context? = 
     private fun applyPending(timeMs: Int) {
         if (closed || capturing) return
         val (pending, again) = synchronized(this) { pendingScene.also { pendingScene = null } to fontsDirty.also { fontsDirty = false } }
-        val next = pending ?: shownScene.takeIf { again || timedText && preparedAt != timeMs } ?: return
-        try {
-            installScene(next, timeMs, keepHeld = pending == null && !again)
-            if (next.node !== shownScene?.node) timedText = animatesTextSpacing(next.node)
-            preparedAt = timeMs
-            shownScene = next
-        } catch (e: IllegalArgumentException) {
-            android.util.Log.e("AMEngine", "scene rejected", e)
+        val next = pending ?: shownScene.takeIf { again || timedText && preparedAt != timeMs }
+        if (next != null) {
+            try {
+                installScene(next, timeMs, keepHeld = pending == null && !again)
+                if (next.node !== shownScene?.node) {
+                    timedText = animatesTextSpacing(next.node)
+                    physicsTextActive = app.absentmotion.editor.hasTextPhysics(next.node)
+                    physicsAt = Int.MIN_VALUE
+                }
+                preparedAt = timeMs
+                shownScene = next
+                if (physicsTextActive) {
+                    engine().applyTextPhysics(physicsText, next, timeMs)
+                    physicsAt = timeMs
+                }
+            } catch (e: IllegalArgumentException) {
+                android.util.Log.e("AMEngine", "scene rejected", e)
+            }
+            return
+        }
+        val active = shownScene
+        if (active != null && physicsTextActive && physicsAt != timeMs) {
+            engine().applyTextPhysics(physicsText, active, timeMs)
+            physicsAt = timeMs
         }
     }
 
@@ -560,7 +585,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
     private fun syncTrail(track: app.absentmotion.model.LayerTrack, at: Long, localMs: Double, exact: Boolean, sources: (String) -> AutoCloseable?): Boolean {
         val layer = track.layer
         val uri = layer.node["fillVideo"] ?: return true
-        val times = layer.feedbackTrail(localMs, track.scene)
+        val times = layer.feedbackTrail(localMs, track.scene, exact || playing)
         if (times == null) {
             if (trailed.remove(uri to layer.id)) engine().videoTrail(uri, layer.id, 0, LongArray(0), 1f)
             return true
@@ -603,8 +628,9 @@ class EngineThread(private val background: Int, private val context: Context? = 
                     mediaScope.launch { delay(SHARP_AFTER_MS + 5); requestRender() }
                 }
                 if (!syncVideo(mediaScene, v.timeMs, exact = false, preview = !sharp)) mediaScope.launch { delay(8); requestRender() }
+                val sceneChanged = shownScene?.node !== renderedScene
                 if (!unshown) unshownSince = 0L else if (unshownSince == 0L) unshownSince = System.nanoTime()
-                if (unshown && shownTarget != null && (playing && unseen || System.nanoTime() - unshownSince < UNSHOWN_HOLD_MS * 1_000_000L)) return@withAutoReleasePool
+                if (!sceneChanged && unshown && shownTarget != null && (playing && unseen || System.nanoTime() - unshownSince < UNSHOWN_HOLD_MS * 1_000_000L)) return@withAutoReleasePool
                 val native = engine()
                 native.setCameraView(v.camera)
                 native.setAccurateBlur(v.accurateBlur)
@@ -618,6 +644,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
                     drawing = null
                 }
                 if (drawn) {
+                    renderedScene = shownScene?.node
                     lastRenderMs = (System.nanoTime() - started) / 1e6
                     target.setImmutable()
                     shownTarget = target
@@ -669,8 +696,10 @@ class EngineThread(private val background: Int, private val context: Context? = 
 
     internal suspend fun previewForTest(width: Int, height: Int): ByteArray? = withContext(dispatcher) { applyPending(0); engine().still(0.0, width, height) }
 
-    private fun installScene(document: Scene, timeMs: Int, keepHeld: Boolean = false) =
+    private fun installScene(document: Scene, timeMs: Int, keepHeld: Boolean = false) {
         engine().setScene(fonts?.prepareText(document, timeMs) ?: document.node, context?.cacheDir, keepHeld)
+        if (app.absentmotion.editor.hasTextPhysics(document.node)) engine().applyTextPhysics(physicsText, document, timeMs)
+    }
 
     private suspend fun <T> withDocument(document: Scene, timeMs: Int, block: suspend () -> T): T = captureLock.withLock {
         awaitMedia()
@@ -691,8 +720,17 @@ class EngineThread(private val background: Int, private val context: Context? = 
             block()
         } finally {
             withContext(NonCancellable + dispatcher) {
-                try { shown?.let { val at = view?.timeMs ?: 0; installScene(it, at); preparedAt = at } }
-                finally {
+                try {
+                    (mediaScene ?: shown)?.let { back ->
+                        val at = view?.timeMs ?: 0
+                        installScene(back, at)
+                        shownScene = back
+                        timedText = animatesTextSpacing(back.node)
+                        physicsTextActive = app.absentmotion.editor.hasTextPhysics(back.node)
+                        preparedAt = at
+                        physicsAt = at
+                    }
+                } finally {
                     capturing = false
                     app.absentmotion.pc.engine.DesktopNative.ffampFullFrames(false)
                 }
@@ -744,7 +782,8 @@ class EngineThread(private val background: Int, private val context: Context? = 
             if (fresh && back == 1) {
                 app.absentmotion.platform.withAutoReleasePool { applyFonts(timeMs); syncVideo(document, timeMs, strict = true) }
                 interpolation?.apply(document, timeMs, engine())
-                app.absentmotion.platform.withAutoReleasePool { engine().exportFrame(timeMs.toDouble(), width, height, out) }
+                val queued = app.absentmotion.platform.withAutoReleasePool { engine().exportFrame(timeMs.toDouble(), width, height, out) }
+                if (queued < 0) return@withContext queued
             }
             back
         }
@@ -794,10 +833,12 @@ class EngineThread(private val background: Int, private val context: Context? = 
         suspend fun releaseBuffers() {}
         private var textTime = 0
         private val timedText by lazy { animatesTextSpacing(document.node) }
+        private val hasPhysics by lazy { app.absentmotion.editor.hasTextPhysics(document.node) }
         private fun applyFonts(timeMs: Int) {
             if (timeMs == textTime) return
             textTime = timeMs
             if (timedText) installScene(document, timeMs, keepHeld = true)
+            else if (hasPhysics) engine().applyTextPhysics(physicsText, document, timeMs)
         }
     }
 
@@ -806,7 +847,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
 
     suspend fun <T> exportSession(document: Scene, smoothing: Smoothing = Smoothing(), fps: Int = 0, block: suspend ExportSession.() -> T): T =
         withDocument(document, 0) {
-            val interpolation = if (smoothing.active) DeskInterpolation.open(checkNotNull(context), smoothing, fps) else null
+            val interpolation = if (smoothing.active) DeskInterpolation.open(checkNotNull(context) { "Frame Interpolation needs the app context" }, smoothing, fps) else null
             val session = ExportSession(document, interpolation)
             try { session.block() } finally {
                 interpolation?.close()

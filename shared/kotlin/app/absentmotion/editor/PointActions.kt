@@ -18,18 +18,18 @@ import app.absentmotion.model.withPointMoved
 import app.absentmotion.model.withPointRemoved
 
 fun EditorState.pointContours(mode: PointMode): List<Contour> =
-    (scene.layerAt(mode.layerId, sampleMs)?.contours ?: emptyList()).withEmptyTail(mode.contour)
+    (scene.layerAt(mode.layerId, sampleMs, drawn = true)?.contours ?: emptyList()).withEmptyTail(mode.contour)
 
 private fun EditorState.change(mode: PointMode, key: Any? = null, change: (List<Contour>) -> List<Contour>) {
-    edit(key) { s -> s.update(mode.layerId, sampleMs) { l -> l.withContoursAt(change((l.contours ?: emptyList()).withEmptyTail(mode.contour))) } }
+    edit(key) { s -> s.update(mode.layerId, sampleMs, drawn = true) { l -> l.withContoursAt(change((l.contours ?: emptyList()).withEmptyTail(mode.contour))) } }
 }
 
 private fun EditorState.reshape(mode: PointMode, change: (List<Contour>) -> List<Contour>) {
-    edit { s -> s.update(mode.layerId, sampleMs) { l -> l.withEveryShape { change(it.withEmptyTail(mode.contour)) } } }
+    edit { s -> s.update(mode.layerId, sampleMs, drawn = true) { l -> l.withEveryShape { change(it.withEmptyTail(mode.contour)) } } }
 }
 
 fun EditorState.toggleShapeKey(mode: PointMode) {
-    edit { s -> s.update(mode.layerId, sampleMs) { it.withShapeKeyToggled() } }
+    edit { s -> s.update(mode.layerId, sampleMs, drawn = true) { it.withShapeKeyToggled() } }
 }
 
 fun EditorState.shapeKeyFrames(mode: PointMode): List<Int> {
@@ -38,7 +38,7 @@ fun EditorState.shapeKeyFrames(mode: PointMode): List<Int> {
 }
 
 fun EditorState.onionShape(mode: PointMode): List<Contour>? {
-    val layer = scene.layerAt(mode.layerId, sampleMs) ?: return null
+    val layer = scene.layerAt(mode.layerId, sampleMs, drawn = true) ?: return null
     return layer.shapeKeys.lastOrNull { it.t < layer.snap.start }?.contours
 }
 

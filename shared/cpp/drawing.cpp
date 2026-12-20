@@ -106,12 +106,26 @@ const Anim* StrokeRecolor(const Layer& layer) {
     return p ? &p->anim : &fallback;
 }
 
+static std::mutex& BrushImageLock() {
+    static std::mutex lock;
+    return lock;
+}
+
+static std::map<std::string, sk_sp<SkImage>>& BrushImageCache() {
+    static std::map<std::string, sk_sp<SkImage>> made;
+    return made;
+}
+
+void ClearBrushImages() {
+    const std::lock_guard<std::mutex> hold(BrushImageLock());
+    BrushImageCache().clear();
+}
+
 namespace {
 
 sk_sp<SkImage> BrushImage(const char* key, const char* png) {
-    static std::mutex lock;
-    static std::map<std::string, sk_sp<SkImage>> made;
-    const std::lock_guard<std::mutex> hold(lock);
+    const std::lock_guard<std::mutex> hold(BrushImageLock());
+    auto& made = BrushImageCache();
     if (auto it = made.find(key); it != made.end()) return it->second;
     size_t size = 0;
     sk_sp<SkImage> image;
@@ -483,7 +497,7 @@ void Dabs(SkCanvas* canvas, const FreehandStroke& s, const std::vector<SkPoint>&
                 carry += d - done;
                 break;
             }
-            done += step - carry;
+            done += std::max(step - carry, 0.0f);
             carry = 0;
             const float v = done / d;
             dab(pts[i] + (pts[i + 1] - pts[i]) * v, radius[i] + (radius[i + 1] - radius[i]) * v, alphaAt(i) + (alphaAt(i + 1) - alphaAt(i)) * v);

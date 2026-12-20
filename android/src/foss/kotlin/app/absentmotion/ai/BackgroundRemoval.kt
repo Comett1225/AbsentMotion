@@ -10,6 +10,8 @@ import app.absentmotion.media.decodePicture
 import app.absentmotion.model.MediaDeclaration
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import java.io.File
 import kotlin.coroutines.coroutineContext
 
@@ -25,6 +27,7 @@ internal object BackgroundRemoval {
     val AVAILABLE: Boolean by lazy { runCatching { System.loadLibrary("amengine") }.isSuccess }
     private var handle = 0L
     private val users = java.util.concurrent.atomic.AtomicInteger()
+    private val modelLock = Mutex()
     @Volatile private var checked = false
 
     private external fun nativeLoad(path: String): Long
@@ -133,17 +136,19 @@ internal object BackgroundRemoval {
     private fun modelFile(context: Context) = File(context.filesDir, MODEL_ASSET)
 
     private suspend fun ensureModel(context: Context, progress: (Float) -> Unit) = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-        val target = modelFile(context)
-        File(context.filesDir, "$MODEL_ASSET.stamp").delete()
-        if (checked && target.length() == MODEL_BYTES) return@withContext
-        if (target.isFile && modelIntact(target)) { checked = true; return@withContext }
-        target.delete()
-        try {
-            fetch(addon(MODEL_ASSET, MODEL_BYTES, MODEL_SHA256), target, { ensureActive() }, progress)
-        } catch (_: java.io.IOException) {
-            error(AppText.get(R.string.ai_model_download_failed))
+        modelLock.withLock {
+            val target = modelFile(context)
+            File(context.filesDir, "$MODEL_ASSET.stamp").delete()
+            if (checked && target.length() == MODEL_BYTES) return@withLock
+            if (target.isFile && modelIntact(target)) { checked = true; return@withLock }
+            target.delete()
+            try {
+                fetch(addon(MODEL_ASSET, MODEL_BYTES, MODEL_SHA256), target, { ensureActive() }, progress)
+            } catch (_: java.io.IOException) {
+                error(AppText.get(R.string.ai_model_download_failed))
+            }
+            checked = true
         }
-        checked = true
     }
 
     private fun decode(context: Context, uri: Uri, limit: Int): Bitmap {

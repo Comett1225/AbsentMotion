@@ -179,11 +179,8 @@
     <string name="settings_vibration">Vibração</string>
     <string name="settings_timeline_snap">Ajuste magnético na linha do tempo</string>
     <string name="settings_legacy_rotation_dial">Seletor de rotação clássico</string>
-    <string name="settings_unsigned_tools">Permitir ferramentas não assinadas</string>
-    <string name="settings_unsigned_tools_title">Permitir ferramentas não assinadas?</string>
-    <string name="settings_unsigned_tools_text">Depois você poderá adicionar ferramentas de um arquivo em Ferramentas, por exemplo para testar uma que você fez. O AbsentMotion não verificou essas ferramentas, então adicione só as de sua confiança. Uma ferramenta ainda só pode fazer o que suas permissões permitem.</string>
-    <string name="settings_unsigned_tools_allow">Permitir</string>
     <string name="editor_missing_media_list">Estes arquivos foram movidos ou excluídos. Substitua um para corrigir todas as camadas que usam um arquivo com esse nome.</string>
+    <string name="editor_find_missing_media">Procurar no dispositivo</string>
     <plurals name="editor_missing_layers">
         <item quantity="one">Usado por %1$s camada</item>
         <item quantity="many">Usado por %1$s camadas</item>
@@ -196,6 +193,11 @@
     <string name="settings_emoji">Estilo de emoji</string>
     <string name="settings_emoji_system">Sistema</string>
     <string name="settings_emoji_android">Android</string>
+    <string name="settings_emoji_change">Alterar</string>
+    <string name="settings_emoji_custom">Personalizado</string>
+    <string name="settings_emoji_invalid">Arquivo de fonte de emoji inválido</string>
+    <string name="settings_emoji_missing">Arquivo de fonte de emoji ausente</string>
+    <string name="settings_emoji_too_large">A fonte de emoji excede 32 MB</string>
     <string name="settings_keep_media_copies">Manter uma cópia da mídia importada no projeto</string>
     <string name="settings_bundles_folder">Pasta de pacotes</string>
     <string name="settings_bundles_default">Usar a pasta de pacotes padrão</string>
@@ -315,6 +317,7 @@
     <string name="settings_level_low">Baixa</string>
     <string name="settings_level_high">Alta</string>
     <string name="settings_level_ultra">Ultra</string>
+    <string name="settings_preview_auto">Auto</string>
     <string name="settings_preview_full">Completa</string>
     <string name="settings_preview_half">Metade</string>
     <string name="settings_preview_quarter">Um quarto</string>
@@ -569,6 +572,7 @@
     <string name="home_save_project_failed">Não foi possível salvar o projeto. Libere espaço de armazenamento.</string>
     <string name="home_collect_unreadable_project">Não foi possível ler este projeto.</string>
     <string name="home_collect_already_kept">Todas as mídias já estão guardadas no projeto.</string>
+    <string name="home_collect_missing">Alguns arquivos estão faltando e não foram encontrados.</string>
     <plurals name="home_collect_could_not_read">
         <item quantity="one">%1$s arquivo está ausente ou não pôde ser lido.</item>
         <item quantity="many">%1$s arquivos estão ausentes ou não puderam ser lidos.</item>
@@ -758,6 +762,12 @@
     <string name="downloader_kbps">%1$d kbps</string>
     <string name="downloader_about_size">cerca de %1$s</string>
     <string name="downloader_downloading">Baixando… %1$d%%</string>
+    <string name="downloader_notify_title">Baixando vídeo</string>
+    <string name="downloader_notify_done">Download concluído</string>
+    <string name="downloader_notify_failed">O download não foi concluído</string>
+    <string name="import_notify_title">Importando projeto</string>
+    <string name="import_notify_done">Importação concluída</string>
+    <string name="import_notify_failed">A importação não foi concluída</string>
     <string name="downloader_saved_many">%1$d arquivos salvos em %2$s</string>
     <string name="downloader_new_project">Novo projeto</string>
     <string name="downloader_error_unsupported">Não é possível baixar este link.</string>
@@ -923,6 +933,15 @@
         <item quantity="other">%1$s (%2$s camadas)</item>
     </plurals>
     <string name="export_title">Exportar projeto</string>
+    <string name="export_group">Exportar grupo</string>
+    <string name="dont_show_again">Não mostrar novamente</string>
+    <string name="presets_preview_on">Pré-visualizar todas as predefinições na sua foto ou vídeo</string>
+    <string name="presets_preview_clear">Parar pré-visualização</string>
+    <string name="presets_back_up">Fazer backup das predefinições</string>
+    <string name="presets_load">Carregar predefinições</string>
+    <string name="presets_backed_up">Backup das predefinições feito: %1$s</string>
+    <string name="presets_loaded">Predefinições carregadas: %1$s</string>
+    <string name="presets_load_failed">Não foi possível carregar as predefinições deste arquivo</string>
     <string name="export_back">Voltar</string>
     <string name="export_info">Info</string>
     <string name="export_anyway">Exportar mesmo assim</string>
@@ -2715,6 +2734,11 @@
     <string name="desk_previous_frame">Quadro anterior</string>
     <string name="desk_next_frame">Próximo quadro</string>
     <string name="desk_loop">Repetir reprodução</string>
+    <string name="hot_color_shadows">Sombras</string>
+    <string name="hot_color_highlights">Realces</string>
+    <string name="timeline_auto_scroll">Rolagem automática da linha do tempo</string>
+    <string name="desk_key_wheel_up">Rolar para cima</string>
+    <string name="desk_key_wheel_down">Rolar para baixo</string>
     <string name="desk_mute">Silenciar som</string>
     <string name="desk_add">Adicionar</string>
     <string name="desk_reveal_file">Mostrar no gerenciador de arquivos</string>
@@ -3309,7 +3333,6 @@
     <string name="ctool_by">por %1$s</string>
     <string name="ctool_can_do">O que ela pode fazer</string>
     <string name="ctool_changed">Os arquivos desta ferramenta mudaram desde que ela foi adicionada. Adicione-a de novo pela comunidade.</string>
-    <string name="ctool_community_only">As ferramentas só podem ser adicionadas pela comunidade.</string>
     <string name="ctool_connects_to">Conecta-se a</string>
     <string name="ctool_duplicate">A ferramenta tem o mesmo arquivo duas vezes: %1$s</string>
     <string name="ctool_extra_file">As ferramentas só podem conter tool.json, main.js, logo.svg, arquivos WebAssembly, um leia-me e uma licença. Encontrado: %1$s</string>
@@ -3466,6 +3489,14 @@
     <string name="desk_key_canvas_zoom_in">Aumentar zoom da pré-visualização</string>
     <string name="desk_key_canvas_zoom_out">Diminuir zoom da pré-visualização</string>
     <string name="desk_key_canvas_reset">Redefinir zoom da pré-visualização</string>
+    <string name="desk_key_move_left">Mover camada para a esquerda</string>
+    <string name="desk_key_move_right">Mover camada para a direita</string>
+    <string name="desk_key_move_up">Mover camada para cima</string>
+    <string name="desk_key_move_down">Mover camada para baixo</string>
+    <string name="desk_key_move_left_10">Mover camada 10 pixels para a esquerda</string>
+    <string name="desk_key_move_right_10">Mover camada 10 pixels para a direita</string>
+    <string name="desk_key_move_up_10">Mover camada 10 pixels para cima</string>
+    <string name="desk_key_move_down_10">Mover camada 10 pixels para baixo</string>
     <string name="smooth_slowmo">Câmera lenta suave</string>
     <string name="smooth_slowmo_about">Crie câmera lenta com IA ultrassuave para clipes de vídeo.</string>
     <string name="smooth_slowmo_pick">Escolha um vídeo para deixar mais lento</string>
@@ -3577,4 +3608,11 @@
     <string name="sprite_record">Gravar</string>
     <string name="sprite_run">Correr</string>
     <string name="sprite_sprint">Sprint</string>
+    <string name="text_physics_collider_none">Nenhum</string>
+    <string name="style_color_fill">Cor e preenchimento</string>
+    <string name="style_border_shadow">Borda e sombra</string>
+    <string name="style_blending_opacity">Mesclagem e opacidade</string>
+    <string name="style_move_transform">Mover e transformar</string>
+    <string name="style_options">Opções de colar estilo</string>
+    <string name="style_locked">As camadas de destino estão bloqueadas</string>
 </resources>

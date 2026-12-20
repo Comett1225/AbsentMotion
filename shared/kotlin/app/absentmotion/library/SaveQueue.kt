@@ -106,6 +106,11 @@ class ProjectSaver(
 
     fun draft(scene: Scene) = drafts.submit(scene)
 
+    fun cancel() {
+        drafts.cancel()
+        project.cancel()
+    }
+
     fun flush(): Future<*> {
         drafts.flush()
         return project.flush()

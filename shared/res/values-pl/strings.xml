@@ -179,11 +179,8 @@
     <string name="settings_vibration">Wibracje</string>
     <string name="settings_timeline_snap">Przyciąganie na osi czasu</string>
     <string name="settings_legacy_rotation_dial">Klasyczne pokrętło obrotu</string>
-    <string name="settings_unsigned_tools">Zezwalaj na niepodpisane narzędzia</string>
-    <string name="settings_unsigned_tools_title">Zezwolić na niepodpisane narzędzia?</string>
-    <string name="settings_unsigned_tools_text">Potem w Narzędziach możesz dodawać narzędzia z pliku, na przykład żeby przetestować własne. AbsentMotion nie sprawdził tych narzędzi, więc dodawaj tylko takie, którym ufasz. Narzędzie nadal może robić tylko to, na co pozwalają jego uprawnienia.</string>
-    <string name="settings_unsigned_tools_allow">Zezwól</string>
     <string name="editor_missing_media_list">Te pliki zostały przeniesione lub usunięte. Zamień jeden, aby naprawić każdą warstwę używającą pliku o tej nazwie.</string>
+    <string name="editor_find_missing_media">Znajdź na urządzeniu</string>
     <plurals name="editor_missing_layers">
         <item quantity="one">Używany w %1$s warstwie</item>
         <item quantity="few">Używany w %1$s warstwach</item>
@@ -197,6 +194,11 @@
     <string name="settings_emoji">Styl emoji</string>
     <string name="settings_emoji_system">Systemowy</string>
     <string name="settings_emoji_android">Android</string>
+    <string name="settings_emoji_change">Zmień</string>
+    <string name="settings_emoji_custom">Własny</string>
+    <string name="settings_emoji_invalid">Nieprawidłowy plik czcionki emoji</string>
+    <string name="settings_emoji_missing">Brak pliku czcionki emoji</string>
+    <string name="settings_emoji_too_large">Czcionka emoji przekracza 32 MB</string>
     <string name="settings_keep_media_copies">Zachowaj kopię importowanych multimediów w projekcie</string>
     <string name="settings_bundles_folder">Folder pakietów</string>
     <string name="settings_bundles_default">Użyj domyślnego folderu pakietów</string>
@@ -316,6 +318,7 @@
     <string name="settings_level_low">Niska</string>
     <string name="settings_level_high">Wysoka</string>
     <string name="settings_level_ultra">Ultra</string>
+    <string name="settings_preview_auto">Auto</string>
     <string name="settings_preview_full">Pełna</string>
     <string name="settings_preview_half">Połowa</string>
     <string name="settings_preview_quarter">Ćwierć</string>
@@ -570,6 +573,7 @@
     <string name="home_save_project_failed">Nie udało się zapisać projektu. Zwolnij miejsce w pamięci.</string>
     <string name="home_collect_unreadable_project">Nie udało się odczytać tego projektu.</string>
     <string name="home_collect_already_kept">Wszystkie multimedia są już zapisane w projekcie.</string>
+    <string name="home_collect_missing">Brakuje niektórych plików i nie udało się ich znaleźć.</string>
     <plurals name="home_collect_could_not_read">
         <item quantity="one">Brakuje pliku lub nie można go odczytać.</item>
         <item quantity="few">Brakuje %1$s plików lub nie można ich odczytać.</item>
@@ -763,6 +767,12 @@
     <string name="downloader_kbps">%1$d kbps</string>
     <string name="downloader_about_size">około %1$s</string>
     <string name="downloader_downloading">Pobieranie… %1$d%%</string>
+    <string name="downloader_notify_title">Pobieranie filmu</string>
+    <string name="downloader_notify_done">Pobieranie zakończone</string>
+    <string name="downloader_notify_failed">Nie udało się pobrać</string>
+    <string name="import_notify_title">Importowanie projektu</string>
+    <string name="import_notify_done">Import zakończony</string>
+    <string name="import_notify_failed">Nie udało się zaimportować</string>
     <string name="downloader_saved_many">Zapisano pliki (%1$d) w %2$s</string>
     <string name="downloader_new_project">Nowy projekt</string>
     <string name="downloader_error_unsupported">Nie udało się pobrać zawartości tego linku.</string>
@@ -934,6 +944,15 @@
         <item quantity="other">%1$s (%2$s warstwy)</item>
     </plurals>
     <string name="export_title">Eksportuj projekt</string>
+    <string name="export_group">Eksportuj grupę</string>
+    <string name="dont_show_again">Nie pokazuj ponownie</string>
+    <string name="presets_preview_on">Podgląd wszystkich presetów na zdjęciu lub filmie</string>
+    <string name="presets_preview_clear">Zatrzymaj podgląd</string>
+    <string name="presets_back_up">Utwórz kopię presetów</string>
+    <string name="presets_load">Wczytaj presety</string>
+    <string name="presets_backed_up">Kopia presetów utworzona: %1$s</string>
+    <string name="presets_loaded">Wczytano presety: %1$s</string>
+    <string name="presets_load_failed">Nie udało się wczytać presetów z tego pliku</string>
     <string name="export_back">Wstecz</string>
     <string name="export_info">Informacje</string>
     <string name="export_anyway">Eksportuj mimo to</string>
@@ -2752,6 +2771,11 @@
     <string name="desk_previous_frame">Poprzednia klatka</string>
     <string name="desk_next_frame">Następna klatka</string>
     <string name="desk_loop">Odtwarzaj w pętli</string>
+    <string name="hot_color_shadows">Cienie</string>
+    <string name="hot_color_highlights">Światła</string>
+    <string name="timeline_auto_scroll">Autoprzewijanie osi czasu</string>
+    <string name="desk_key_wheel_up">Przewijanie w górę</string>
+    <string name="desk_key_wheel_down">Przewijanie w dół</string>
     <string name="desk_mute">Wycisz dźwięk</string>
     <string name="desk_add">Dodaj</string>
     <string name="desk_reveal_file">Pokaż w menedżerze plików</string>
@@ -3353,7 +3377,6 @@
     <string name="ctool_by">autor: %1$s</string>
     <string name="ctool_can_do">Co potrafi</string>
     <string name="ctool_changed">Pliki tego narzędzia zmieniły się od czasu dodania. Dodaj je ponownie ze Społeczności.</string>
-    <string name="ctool_community_only">Narzędzia można dodawać tylko ze Społeczności.</string>
     <string name="ctool_connects_to">Łączy się z</string>
     <string name="ctool_duplicate">Narzędzie zawiera dwa razy ten sam plik: %1$s</string>
     <string name="ctool_extra_file">Narzędzia mogą zawierać tylko tool.json, main.js, logo.svg, pliki WebAssembly, plik readme i licencję. Znaleziono: %1$s</string>
@@ -3511,6 +3534,14 @@
     <string name="desk_key_canvas_zoom_in">Powiększ podgląd</string>
     <string name="desk_key_canvas_zoom_out">Pomniejsz podgląd</string>
     <string name="desk_key_canvas_reset">Resetuj powiększenie podglądu</string>
+    <string name="desk_key_move_left">Przesuń warstwę w lewo</string>
+    <string name="desk_key_move_right">Przesuń warstwę w prawo</string>
+    <string name="desk_key_move_up">Przesuń warstwę w górę</string>
+    <string name="desk_key_move_down">Przesuń warstwę w dół</string>
+    <string name="desk_key_move_left_10">Przesuń warstwę o 10 pikseli w lewo</string>
+    <string name="desk_key_move_right_10">Przesuń warstwę o 10 pikseli w prawo</string>
+    <string name="desk_key_move_up_10">Przesuń warstwę o 10 pikseli w górę</string>
+    <string name="desk_key_move_down_10">Przesuń warstwę o 10 pikseli w dół</string>
     <string name="smooth_slowmo">Smooth Slowmo</string>
     <string name="smooth_slowmo_about">Twórz ultra płynne zwolnione tempo AI dla klipów wideo.</string>
     <string name="smooth_slowmo_pick">Wybierz wideo do zwolnienia</string>
@@ -3622,4 +3653,11 @@
     <string name="sprite_record">Nagraj</string>
     <string name="sprite_run">Bieg</string>
     <string name="sprite_sprint">Sprint</string>
+    <string name="text_physics_collider_none">Brak</string>
+    <string name="style_color_fill">Kolor i wypełnienie</string>
+    <string name="style_border_shadow">Obramowanie i cień</string>
+    <string name="style_blending_opacity">Mieszanie i krycie</string>
+    <string name="style_move_transform">Przesuń i przekształć</string>
+    <string name="style_options">Opcje wklejania stylu</string>
+    <string name="style_locked">Warstwy docelowe są zablokowane</string>
 </resources>

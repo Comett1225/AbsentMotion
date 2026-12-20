@@ -35,7 +35,20 @@ class Path internal constructor(internal val text: String) : Comparable<Path> {
     fun toAbsolutePath(): Path = Path(File(text).absolutePath)
     val nameCount: Int get() = text.split('/').count { it.isNotEmpty() }
     fun getName(index: Int): Path = Path(text.split('/').filter { it.isNotEmpty() }[index])
-    fun normalize(): Path = Path(text.split('/').fold(ArrayList<String>()) { out, part -> when (part) { "", "." -> if (out.isEmpty() && text.startsWith("/")) out.apply { add("") } else out; ".." -> out.apply { if (size > 1 || (size == 1 && first() != "")) removeAt(lastIndex) }; else -> out.apply { add(part) } } }.joinToString("/").ifEmpty { if (text.startsWith("/")) "/" else "" })
+    fun normalize(): Path {
+        val absolute = text.startsWith("/")
+        val parts = text.split('/').fold(ArrayList<String>()) { out, part ->
+            when (part) {
+                "", "." -> if (out.isEmpty() && absolute) out.apply { add("") } else out
+                ".." -> out.apply {
+                    if (isNotEmpty() && last() != "" && last() != "..") removeAt(lastIndex)
+                    else if (!absolute) add("..")
+                }
+                else -> out.apply { add(part) }
+            }
+        }
+        return Path(parts.joinToString("/").ifEmpty { if (absolute) "/" else "" })
+    }
     fun startsWith(other: Path): Boolean = text == other.text || text.startsWith(other.text.trimEnd('/') + "/")
     fun relativize(other: Path): Path = Path(other.text.removePrefix(text.trimEnd('/')).trimStart('/'))
     override fun compareTo(other: Path): Int = text.compareTo(other.text)
@@ -59,35 +72,55 @@ object Files {
         if (platform.posix.stat(path.text, st.ptr) != 0) throw NoSuchFileException(path.text)
         FileStore(st.st_dev.toLong())
     }
-    fun exists(path: Path, vararg options: LinkOption): Boolean = path.toFile().exists()
-    fun isDirectory(path: Path, vararg options: LinkOption): Boolean = path.toFile().isDirectory
-    fun isRegularFile(path: Path, vararg options: LinkOption): Boolean = path.toFile().isFile
+    private fun modeOf(path: Path, options: Array<out LinkOption>): Int? = memScoped {
+        val st = alloc<stat>()
+        val rc = if (LinkOption.NOFOLLOW_LINKS in options) lstat(path.text, st.ptr) else platform.posix.stat(path.text, st.ptr)
+        if (rc == 0) st.st_mode.toInt() else null
+    }
+    fun exists(path: Path, vararg options: LinkOption): Boolean = modeOf(path, options) != null
+    fun isDirectory(path: Path, vararg options: LinkOption): Boolean = modeOf(path, options)?.let { (it and platform.posix.S_IFMT) == platform.posix.S_IFDIR } == true
+    fun isRegularFile(path: Path, vararg options: LinkOption): Boolean = modeOf(path, options)?.let { (it and platform.posix.S_IFMT) == platform.posix.S_IFREG } == true
     fun isSymbolicLink(path: Path): Boolean = memScoped {
         val st = alloc<stat>()
         lstat(path.text, st.ptr) == 0 && (st.st_mode.toInt() and S_IFMT) == S_IFLNK
     }
 
     fun size(path: Path): Long = path.toFile().length()
-    fun getLastModifiedTime(path: Path, vararg options: LinkOption): FileTime = FileTime.fromMillis(path.toFile().lastModified())
+    fun getLastModifiedTime(path: Path, vararg options: LinkOption): FileTime = memScoped {
+        val st = alloc<stat>()
+        val rc = if (LinkOption.NOFOLLOW_LINKS in options) lstat(path.text, st.ptr) else platform.posix.stat(path.text, st.ptr)
+        if (rc != 0) throw NoSuchFileException(path.text)
+        FileTime.fromMillis(st.st_mtimespec.tv_sec * 1000L + st.st_mtimespec.tv_nsec / 1_000_000L)
+    }
 
     @Suppress("UNCHECKED_CAST")
-    fun <A : java.nio.file.attribute.BasicFileAttributes> readAttributes(path: Path, type: JavaClass<A>, vararg options: LinkOption): A {
-        val file = path.toFile()
-        if (!file.exists()) throw NoSuchFileException(path.toString())
-        val modified = FileTime.fromMillis(file.lastModified())
-        val length = file.length()
-        val key = file.path + ":" + file.lastModified() + ":" + length
-        return object : java.nio.file.attribute.BasicFileAttributes {
+    fun <A : java.nio.file.attribute.BasicFileAttributes> readAttributes(path: Path, type: JavaClass<A>, vararg options: LinkOption): A = memScoped {
+        val st = alloc<stat>()
+        val rc = if (LinkOption.NOFOLLOW_LINKS in options) lstat(path.text, st.ptr) else platform.posix.stat(path.text, st.ptr)
+        if (rc != 0) throw NoSuchFileException(path.toString())
+        val mode = st.st_mode.toInt() and platform.posix.S_IFMT
+        val modified = FileTime.fromMillis(st.st_mtimespec.tv_sec * 1000L + st.st_mtimespec.tv_nsec / 1_000_000L)
+        val length = st.st_size
+        val key = "${st.st_dev}:${st.st_ino}"
+        object : java.nio.file.attribute.BasicFileAttributes {
             override fun lastModifiedTime() = modified
             override fun lastAccessTime() = modified
             override fun creationTime() = modified
-            override fun isRegularFile() = file.isFile
-            override fun isDirectory() = file.isDirectory
+            override fun isRegularFile() = mode == platform.posix.S_IFREG
+            override fun isDirectory() = mode == platform.posix.S_IFDIR
             override fun size() = length
             override fun fileKey(): Any? = key
         } as A
     }
-    fun deleteIfExists(path: Path): Boolean = path.toFile().let { it.exists() && it.delete() }
+    fun deleteIfExists(path: Path): Boolean {
+        val file = path.toFile()
+        val rc = if (isDirectory(path, LinkOption.NOFOLLOW_LINKS)) platform.posix.rmdir(file.path) else platform.posix.unlink(file.path)
+        if (rc == 0) return true
+        val err = platform.posix.errno
+        if (err == platform.posix.ENOENT) return false
+        if (err == platform.posix.ENOTEMPTY) throw DirectoryNotEmptyException(path.text)
+        throw FileSystemException(path.text, reason = java.io.posixError("deleteIfExists"))
+    }
     fun delete(path: Path) {
         if (!path.toFile().delete()) throw NoSuchFileException(path.text)
     }

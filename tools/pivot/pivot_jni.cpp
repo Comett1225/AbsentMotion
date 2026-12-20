@@ -10,12 +10,37 @@
 #include "include/core/SkSurface.h"
 #include "scene.h"
 
+static std::string Utf8(JNIEnv* env, jstring value) {
+    if (!value) return {};
+    const jsize length = env->GetStringLength(value);
+    const jchar* chars = env->GetStringChars(value, nullptr);
+    if (!chars) return {};
+    std::string out;
+    out.reserve((size_t)length);
+    auto put = [&](uint32_t cp) {
+        if (cp < 0x80) out.push_back((char)cp);
+        else if (cp < 0x800) { out.push_back((char)(0xC0 | (cp >> 6))); out.push_back((char)(0x80 | (cp & 0x3F))); }
+        else if (cp < 0x10000) { out.push_back((char)(0xE0 | (cp >> 12))); out.push_back((char)(0x80 | ((cp >> 6) & 0x3F))); out.push_back((char)(0x80 | (cp & 0x3F))); }
+        else { out.push_back((char)(0xF0 | (cp >> 18))); out.push_back((char)(0x80 | ((cp >> 12) & 0x3F))); out.push_back((char)(0x80 | ((cp >> 6) & 0x3F))); out.push_back((char)(0x80 | (cp & 0x3F))); }
+    };
+    for (jsize i = 0; i < length; i++) {
+        uint32_t unit = chars[i];
+        if (unit >= 0xD800 && unit <= 0xDBFF && i + 1 < length) {
+            uint32_t low = chars[i + 1];
+            if (low >= 0xDC00 && low <= 0xDFFF) { put(0x10000 + (((unit - 0xD800) << 10) | (low - 0xDC00))); i++; continue; }
+        }
+        if (unit >= 0xD800 && unit <= 0xDFFF) unit = 0xFFFD;
+        put(unit);
+    }
+    env->ReleaseStringChars(value, chars);
+    return out;
+}
+
 extern "C" JNIEXPORT jfloatArray JNICALL Java_app_absentmotion_editor_PivotEngine_nativePlaces(JNIEnv* env, jclass, jstring xml, jlongArray ids, jdoubleArray times) {
-    const char* text = env->GetStringUTFChars(xml, nullptr);
+    const std::string text = Utf8(env, xml);
     am::Scene scene;
     std::string error;
     const bool parsed = am::ParseScene(text, &scene, &error);
-    env->ReleaseStringUTFChars(xml, text);
     if (!parsed) return nullptr;
     const jsize n = env->GetArrayLength(ids);
     std::vector<jlong> id((size_t)n);
@@ -42,11 +67,10 @@ extern "C" JNIEXPORT jfloatArray JNICALL Java_app_absentmotion_editor_PivotEngin
 }
 
 extern "C" JNIEXPORT jfloatArray JNICALL Java_app_absentmotion_editor_PivotEngine_nativeSelectionQuad(JNIEnv* env, jclass, jstring xml, jlong id, jdouble t) {
-    const char* text = env->GetStringUTFChars(xml, nullptr);
+    const std::string text = Utf8(env, xml);
     am::Scene scene;
     std::string error;
     const bool parsed = am::ParseScene(text, &scene, &error);
-    env->ReleaseStringUTFChars(xml, text);
     if (!parsed) return nullptr;
     const am::Layer* layer = scene.layer(id);
     if (!layer) return nullptr;
@@ -65,19 +89,17 @@ extern "C" JNIEXPORT jfloatArray JNICALL Java_app_absentmotion_editor_PivotEngin
 }
 
 extern "C" JNIEXPORT jstring JNICALL Java_app_absentmotion_editor_PivotEngine_nativeShapeOutline(JNIEnv* env, jclass, jstring xml, jfloat t, jboolean rounded) {
-    const char* text = env->GetStringUTFChars(xml, nullptr);
+    const std::string text = Utf8(env, xml);
     std::string svg;
     const bool made = am::ShapeOutlineSvg(text, t, rounded, &svg);
-    env->ReleaseStringUTFChars(xml, text);
     return made ? env->NewStringUTF(svg.c_str()) : nullptr;
 }
 
 extern "C" JNIEXPORT jbooleanArray JNICALL Java_app_absentmotion_editor_PivotEngine_nativeShapeHits(JNIEnv* env, jclass, jstring xml, jfloat t, jfloatArray points) {
-    const char* text = env->GetStringUTFChars(xml, nullptr);
+    const std::string text = Utf8(env, xml);
     am::Scene scene;
     std::string error;
     const bool parsed = am::ParseScene(text, &scene, &error);
-    env->ReleaseStringUTFChars(xml, text);
     if (!parsed || scene.layers.empty()) return nullptr;
     const am::SceneScope scope(scene);
     const SkPath path = am::ShapePath(scene.layers.front(), t);
@@ -92,11 +114,9 @@ extern "C" JNIEXPORT jbooleanArray JNICALL Java_app_absentmotion_editor_PivotEng
 }
 
 static bool ParsedScene(JNIEnv* env, jstring xml, am::Scene* scene) {
-    const char* text = env->GetStringUTFChars(xml, nullptr);
+    const std::string text = Utf8(env, xml);
     std::string error;
-    const bool parsed = am::ParseScene(text, scene, &error);
-    env->ReleaseStringUTFChars(xml, text);
-    return parsed;
+    return am::ParseScene(text, scene, &error);
 }
 
 static jbyteArray Alphas(JNIEnv* env, int width, int height, const std::function<void(SkCanvas*)>& draw) {

@@ -25,12 +25,21 @@ val syncPcStandins = tasks.register<Sync>("syncPcStandins") {
             if (skip) null else line
         }
     }
+    filesMatching("media/FfampEngine.kt") { filter { it.replace("if (app.absentmotion.export.EncoderGuard.prepare()) FfampNative.disableSystemEncoder()", "").replace("finally { app.absentmotion.export.EncoderGuard.finish() }", "finally { }") } }
     filesMatching("ai/DeskBackgroundRemoval.kt") { filter { bridgedExternals(it, "BackgroundRemovalJni") } }
     filesMatching("ai/DeskAiNative.kt") { filter { bridgedExternals(it, "DeskAiNativeJni") } }
     filesMatching("ai/DeskSubjects.kt") { filter { it.replace("!DeskOs.mac || ", "") } }
     filesMatching("**/*.kt") { filter { it.replace("object : LinkedHashMap<", "object : app.absentmotion.ios.AccessMap<") } }
     filesMatching(listOf("export/DeskExportStore.kt", "export/DeskVideoExport.kt")) {
-        filter { it.replace("val root = base.resolve(AppFolder)", "val root = base").replace("return if (local.startsWith(\"/\")) local else \"~/\$local\"", "return \"AbsentMotion/Exports\"").replace("absoluteFile.parentFile.", "absoluteFile.parentFile!!.").replace("temp.absoluteFile.parentFile.let", "temp.absoluteFile.parentFile!!.let").replace("File(System.getProperty(\"user.home\"))", "File(System.getProperty(\"user.home\").orEmpty())") }
+        filter {
+            it.replace("val root = base.resolve(AppFolder)", "val root = base")
+                .replace("return if (local.startsWith(\"/\")) local else \"~/\$local\"", "return \"AbsentMotion/Exports\"")
+                .replace("absoluteFile.parentFile.", "absoluteFile.parentFile!!.")
+                .replace("temp.absoluteFile.parentFile.let", "temp.absoluteFile.parentFile!!.let")
+                .replace("File(System.getProperty(\"user.home\"))", "File(System.getProperty(\"user.home\").orEmpty())")
+                .replace("ProcessHandle.of(pid).map { it.isAlive }.orElse(false)", "pid == android.os.Process.myPid().toLong()")
+                .replace("ProcessHandle.current().pid()", "android.os.Process.myPid().toLong()")
+        }
     }
     from("../pc/src/main/kotlin/app/absentmotion/pc/engine") { include("VideoSource.kt"); into("pcengine") }
     into(layout.buildDirectory.dir("generated/pc/app/absentmotion"))
@@ -131,8 +140,10 @@ val lockedShared = tasks.register("lockedShared") {
         val out = into.get().asFile
         out.deleteRecursively()
         from.walkTopDown().filter { it.isFile && it.extension == "kt" }.forEach { f ->
-            val text = f.readText()
             val relative = f.relativeTo(from).path
+            val source = f.relativeTo(from).invariantSeparatorsPath.removePrefix("app/absentmotion/")
+            if (source.startsWith("physics/") || source.startsWith("editor/Physics")) return@forEach
+            val text = f.readText()
             val fixed = sharedPatches.entries.fold(text) { t, (a, b) -> t.replace(a, b) }
             val patched = bridgedShared[relative]?.let { bridgedExternals(fixed, it) } ?: withoutExternals(fixed)
             File(out, f.relativeTo(from).path).apply { parentFile.mkdirs(); writeText(if ("@Synchronized" in patched) lockedBodies(patched) else patched) }
@@ -192,8 +203,10 @@ val generateStrings = tasks.register("generateStrings") {
 }
 
 val toolVerificationOff = providers.gradleProperty("toolVerificationOff").orNull == "true"
-if (toolVerificationOff && gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) || it.contains("IosArm64") }) {
-    throw GradleException("toolVerificationOff is for debug builds only: release builds always check tool signatures")
+gradle.taskGraph.whenReady {
+    if (toolVerificationOff && allTasks.any { it.project == project && (it.name.contains("Release", ignoreCase = true) || it.name.contains("IosArm64", ignoreCase = true)) }) {
+        throw GradleException("toolVerificationOff is for debug builds only: release builds always check tool signatures")
+    }
 }
 
 val generateBuildConfig = tasks.register("generateBuildConfig") {
@@ -207,7 +220,7 @@ val generateBuildConfig = tasks.register("generateBuildConfig") {
     inputs.property("versionCode", versionCode)
     outputs.file(out)
     doLast {
-        out.get().asFile.apply { parentFile.mkdirs(); writeText("package app.absentmotion\n\nobject BuildConfig {\n    const val APPLICATION_ID = \"app.absentmotion\"\n    const val FLAVOR = \"ios\"\n    const val DEBUG = false\n    const val COMPATIBLE = false\n    const val TOOL_VERIFY_OFF = $toolVerificationOff\n    const val VERSION_NAME = \"$versionName\"\n    const val VERSION_CODE = $versionCode\n}\n") }
+        out.get().asFile.apply { parentFile.mkdirs(); writeText("package app.absentmotion\n\nobject BuildConfig {\n    const val APPLICATION_ID = \"app.absentmotion\"\n    const val FLAVOR = \"ios\"\n    const val DEBUG = false\n    const val COMPATIBLE = false\n    const val TOOL_VERIFY_OFF = $toolVerificationOff\n    const val TESTER = false\n    const val VERSION_NAME = \"$versionName\"\n    const val VERSION_CODE = $versionCode\n}\n") }
     }
 }
 tasks.matching { it.name.startsWith("compileKotlinIos") || it.name.endsWith("KotlinMetadata") }.configureEach { dependsOn(generateStrings, generateBuildConfig) }

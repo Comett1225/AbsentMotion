@@ -223,7 +223,7 @@ internal fun Scene.smoothChange(layer: Layer): SmoothChange? {
 
 internal fun Scene.trimmedClip(layer: Layer, start: Int, end: Int): Layer {
     if (start == layer.startTime && end == layer.endTime) return layer
-    val plain = layer.trimmedTo(start, end, mediaLengthMs(layer))
+    val plain = layer.trimmedTo(start, end, mediaLengthMs(layer), ::mediaLengthMs)
     if (plain.startTime == start && plain.endTime == end) return plain
     val mark = layer.aiMarks.firstOrNull { it.kind == AiKind.Smooth && it.result == layer.mediaFill?.uri && it.original != null } ?: return plain
     val sourceMs = mark.media?.duration?.takeIf { it > 0 }?.let { (it / 1000).toInt() } ?: Int.MAX_VALUE
@@ -491,11 +491,30 @@ internal object ClipSmooth {
         } finally {
             withContext(NonCancellable + Dispatchers.IO) {
                 finished.set(true)
-                runCatching { encoder.stop() }
-                output?.join(1_000L)
-                runCatching { encoder.release() }
-                runCatching { surface?.release() }
-                runCatching { mux.release() }
+                val worker = output
+                val joined = if (worker == null) true else {
+                    worker.join(1_500L)
+                    if (worker.isAlive) {
+                        runCatching { encoder.stop() }
+                        worker.join(1_000L)
+                    }
+                    !worker.isAlive
+                }
+                if (joined) {
+                    runCatching { encoder.stop() }
+                    runCatching { encoder.release() }
+                    runCatching { surface?.release() }
+                    runCatching { mux.release() }
+                } else {
+                    val leftSurface = surface.also { surface = null }
+                    kotlin.concurrent.thread(isDaemon = true, name = "am-smooth-reap") {
+                        runCatching { worker?.join() }
+                        runCatching { encoder.stop() }
+                        runCatching { encoder.release() }
+                        runCatching { leftSurface?.release() }
+                        runCatching { mux.release() }
+                    }
+                }
             }
         }
     }

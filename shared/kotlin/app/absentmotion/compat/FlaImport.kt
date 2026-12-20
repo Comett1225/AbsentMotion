@@ -560,12 +560,21 @@ private class FlaReader(private val files: Map<String, String>, private val maxL
         ))
     }
 
+    private fun bitmapBounds(item: XmlNode): DoubleArray {
+        val left = (item["frameLeft"]?.toDoubleOrNull() ?: 0.0) / 20
+        val top = (item["frameTop"]?.toDoubleOrNull() ?: 0.0) / 20
+        val right = (item["frameRight"]?.toDoubleOrNull() ?: 0.0) / 20
+        val bottom = (item["frameBottom"]?.toDoubleOrNull() ?: 0.0) / 20
+        return doubleArrayOf(left, top, right - left, bottom - top)
+    }
+
     private fun bitmapItem(name: String?): Pair<String, XmlNode>? {
         val item = items[name ?: return null]?.takeIf { it.name == "DOMBitmapItem" } ?: return null
         val href = item["bitmapDataHRef"] ?: return null
         val uri = FLA_MEDIA + href
-        val w = (item["frameRight"]?.toDoubleOrNull() ?: 0.0) / 20
-        val h = (item["frameBottom"]?.toDoubleOrNull() ?: 0.0) / 20
+        val b = bitmapBounds(item)
+        val w = b[2]
+        val h = b[3]
         if (w <= 0 || h <= 0) return null
         media[uri] = "bin/$href"
         records.getOrPut(uri) {
@@ -601,17 +610,18 @@ private class FlaReader(private val files: Map<String, String>, private val maxL
     private fun bitmap(name: String?, placed: List<Pair<Int, Mat>>, to: Int): Item? {
         val (uri, item) = bitmapItem(name) ?: return null
         count(FlaPart.Pictures)
-        val w = (item["frameRight"]?.toDoubleOrNull() ?: 0.0) / 20
-        val h = (item["frameBottom"]?.toDoubleOrNull() ?: 0.0) / 20
-        return picture(uri, leafName(item["name"] ?: ""), w, h, placed, to, null)
+        val b = bitmapBounds(item)
+        val shifted = if (b[0] == 0.0 && b[1] == 0.0) placed else placed.map { (at, m) -> at to (m * Mat(1.0, 0.0, 0.0, 1.0, b[0], b[1])) }
+        return picture(uri, leafName(item["name"] ?: ""), b[2], b[3], shifted, to, null)
     }
 
     private fun bitmapFill(path: PathData, fill: XmlNode, m: Mat, from: Int, to: Int): Item? {
         val (uri, item) = bitmapItem(fill["bitmapPath"]) ?: return null
-        val w = (item["frameRight"]?.toDoubleOrNull() ?: 0.0) / 20
-        val h = (item["frameBottom"]?.toDoubleOrNull() ?: 0.0) / 20
+        val b = bitmapBounds(item)
+        val w = b[2]
+        val h = b[3]
         val f = matrix(fill)
-        val placed = m * Mat(f.a / 20, f.b / 20, f.c / 20, f.d / 20, f.tx, f.ty)
+        val placed = m * Mat(f.a / 20, f.b / 20, f.c / 20, f.d / 20, f.tx, f.ty) * Mat(1.0, 0.0, 0.0, 1.0, b[0], b[1])
         val box = path.box() ?: return null
         val rect = Box.of(sequenceOf(0.0 to 0.0, w to 0.0, 0.0 to h, w to h).map { (x, y) -> placed.x(x, y) to placed.y(x, y) }) ?: return null
         val straight = abs(placed.b) < 1e-6 && abs(placed.c) < 1e-6 && placed.a > 0 && placed.d > 0

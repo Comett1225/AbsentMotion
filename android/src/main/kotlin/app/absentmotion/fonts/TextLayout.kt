@@ -19,6 +19,11 @@ private val preparedTexts = object : LinkedHashMap<TextInput, XmlNode>(64, 0.75f
     override fun removeEldestEntry(eldest: MutableMap.MutableEntry<TextInput, XmlNode>) = size > 128
 }
 
+internal fun clearTextLayoutCache() {
+    lastPrepared = null
+    synchronized(preparedTexts) { preparedTexts.clear() }
+}
+
 fun FontLibrary.prepareText(xml: String, timeMs: Int = 0): String =
     if ("<text" in xml) prepareText(Scene.parse(xml), timeMs).toXml() else xml
 

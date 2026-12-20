@@ -1448,7 +1448,7 @@
     "Dinding",
     "Hitbox"
    ],
-   "description": "Dinding tak terlihat untuk karakter 2D Sprite Controller. Tambahkan ke layer apa pun, layer null cocok dipakai, lalu pilih persegi, segitiga, atau lingkaran dengan lebar dan tinggi sendiri; collider juga ikut bergerak, berputar, dan berubah skala bersama layer. Saat karakter diarahkan dengan joystick, ia tidak bisa masuk ke collider dan meluncur di sepanjang tepinya. Garis tepi hanya terlihat saat layer dipilih atau controller terbuka, dan collider tidak pernah mengubah tampilan atau hasil ekspor layer.",
+   "description": "Dinding tak terlihat untuk Sprite Controller dan Fisika Teks. Tambahkan ke layer apa pun, layer null cocok dipakai, lalu pilih persegi, segitiga, atau lingkaran dengan lebar dan tinggi sendiri; collider juga ikut bergerak, berputar, dan berubah skala bersama layer. Garis tepi hanya terlihat saat layer dipilih atau controller terbuka, dan collider tidak pernah mengubah tampilan atau hasil ekspor layer.",
    "name": "Collider 2D",
    "params": {
     "height": {
@@ -6834,6 +6834,9 @@
    }
   },
   "radialblur": {
+   "aliases": [
+    "Blur Radial"
+   ],
    "description": "Memberi blur zoom radial dengan merata-ratakan sampel di sepanjang sinar dari titik pusat, dengan kekuatan yang bisa diatur. Dengan Adaptif, guratan memanjang sesuai jarak dari pusat; jika dimatikan, semua guratan sama panjang.",
    "name": "Blur Zoom",
    "params": {
@@ -9348,6 +9351,62 @@
     }
    }
   },
+  "textphysics": {
+   "description": "Menjatuhkan huruf dengan gravitasi dan memecahkannya saat mengenai tepi layar, lantai, atau lapisan lain. Secara default memakai Tepi layar; pilih Lantai untuk mengatur tinggi lantai, atau Lapisan untuk bertabrakan dengan lapisan lain di proyek.",
+   "name": "Fisika Teks",
+   "params": {
+    "bounce": {
+     "label": "Pantul"
+    },
+    "colliderLayer": {
+     "label": "Lapisan"
+    },
+    "colliderMode": {
+     "label": "Tabrakan",
+     "options": [
+      "Lantai",
+      "Lapisan",
+      "Tepi layar"
+     ]
+    },
+    "fadeAfterImpact": {
+     "label": "Memudar"
+    },
+    "fadeDelay": {
+     "label": "Jeda pemudaran"
+    },
+    "fadeDuration": {
+     "label": "Durasi pemudaran"
+    },
+    "floorY": {
+     "label": "Tinggi lantai"
+    },
+    "friction": {
+     "label": "Gesekan"
+    },
+    "gravity": {
+     "label": "Gravitasi"
+    },
+    "gravityAngle": {
+     "label": "Arah"
+    },
+    "seed": {
+     "label": "Seed"
+    },
+    "shatterForce": {
+     "label": "Daya sebar"
+    },
+    "solidUntilImpact": {
+     "label": "Padat hingga benturan"
+    },
+    "spin": {
+     "label": "Rotasi"
+    },
+    "startTime": {
+     "label": "Waktu mulai"
+    }
+   }
+  },
   "textprogress": {
    "description": "Menampilkan teks antara Awal dan Akhir, per karakter, kata, atau baris, dengan pudar, geser, skala, atau blur opsional.",
    "name": "Progres Teks",
@@ -9869,6 +9928,33 @@
       "Klasik",
       "Standar"
      ]
+    }
+   }
+  },
+  "timeslice": {
+   "aliases": [
+    "Slit Scan",
+    "Pergeseran Waktu"
+   ],
+   "description": "Memotong bingkai menjadi strip atau cincin dan menampilkan lapisan pada momen berbeda di tiap bagian, sehingga gerakan bergeser dan memanjang di antara irisan. Berfungsi pada video, gambar, teks, dan bentuk.",
+   "name": "Time Slice",
+   "params": {
+    "direction": {
+     "label": "Arah",
+     "options": [
+      "Kiri ke Kanan",
+      "Kanan ke Kiri",
+      "Atas ke Bawah",
+      "Bawah ke Atas",
+      "Dari Tengah ke Luar",
+      "Dari Tepi ke Dalam"
+     ]
+    },
+    "frames": {
+     "label": "Frame per Irisan"
+    },
+    "slices": {
+     "label": "Irisan"
     }
    }
   },

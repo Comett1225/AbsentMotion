@@ -60,6 +60,7 @@ import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.PointerId
 import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.input.pointer.isAltPressed
+import androidx.compose.ui.input.pointer.isShiftPressed
 import androidx.compose.ui.input.pointer.isTertiaryPressed
 import androidx.compose.ui.input.pointer.isPrimaryPressed
 import androidx.compose.ui.input.pointer.pointerInput
@@ -168,13 +169,41 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
             val now = state.engine.renders
             if (now == seen) continue
             seen = now
-            val budget = 2000.0 / state.scene.fps.coerceAtLeast(1)
+            val budget = (2000.0 / state.scene.fps.coerceAtLeast(1)).coerceAtMost(66.7)
             val last = state.engine.lastRenderMs
             slow = if (last > budget) slow + 1 else 0
             if (slow >= 4 && playDivisor < PreviewQuality.Quarter.divisor) { playDivisor *= 2; slow = 0 }
         }
     }
+    val auto = state.settings.previewQuality == PreviewQuality.Auto
+    var autoDivisor by remember { mutableIntStateOf(1) }
+    var autoSettled by remember { mutableStateOf(true) }
+    LaunchedEffect(auto) {
+        if (!auto) return@LaunchedEffect
+        var slow = 0
+        var quick = 0
+        var seen = state.engine.renders
+        while (true) {
+            kotlinx.coroutines.delay(200)
+            val now = state.engine.renders
+            if (now == seen || autoSettled) continue
+            seen = now
+            val budget = (1000.0 / state.scene.fps.coerceAtLeast(1)).coerceAtMost(33.4) * (if (state.playing) 1.5 else 2.5)
+            val last = state.engine.lastRenderMs
+            if (last > budget) { slow++; quick = 0 } else if (last * 3 < budget) { quick++; slow = 0 } else { slow = 0; quick = 0 }
+            if (slow >= 2 && autoDivisor < PreviewQuality.Quarter.divisor) { autoDivisor *= 2; slow = 0 }
+            if (quick >= 6 && autoDivisor > 1) { autoDivisor /= 2; quick = 0 }
+        }
+    }
+    LaunchedEffect(auto) {
+        if (!auto) return@LaunchedEffect
+        snapshotFlow { Triple(state.timeMs, state.playing, gesture) }.collectLatest { (_, playing, moving) ->
+            autoSettled = false
+            if (!playing && moving == IDLE) { kotlinx.coroutines.delay(300); autoSettled = true }
+        }
+    }
     val divisor = when {
+        auto -> if (autoSettled) 1 else autoDivisor
         state.settings.quickerWhileMoving && (state.playing || gesture != IDLE) -> PreviewQuality.Quarter.divisor
         state.playing -> maxOf(state.settings.previewQuality.divisor, playDivisor)
         else -> state.settings.previewQuality.divisor
@@ -292,14 +321,15 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
         if (state.livePanel == EditorPanel.Crop) state.activeCropBox(state.selected)?.let { cropHandles(corners, it) }.orEmpty() else handlesOf(corners)
     }
     DisposableEffect(view, edgePoints, origin, state.drawing != null) {
-        if (Build.VERSION.SDK_INT >= 29 && state.drawing == null) {
+        val installed = Build.VERSION.SDK_INT >= 29 && state.drawing == null
+        if (installed) {
             view.systemGestureExclusionRects = GestureEdges.bands(edgePoints.map { it + origin }, view.width.toFloat(), screenDensity).map { Rect(it.left.toInt(), it.top.toInt(), it.right.toInt(), it.bottom.toInt()) }
         }
-        onDispose { if (Build.VERSION.SDK_INT >= 29 && state.drawing == null) view.systemGestureExclusionRects = emptyList() }
+        onDispose { if (installed) view.systemGestureExclusionRects = emptyList() }
     }
 
     var wheelEnd by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
-    val wheelView = if (!deskLayout || fixedView) Modifier else app.absentmotion.platform.previewWheel { delta, at, zoom, alt, shift ->
+    val wheelView = if (!app.absentmotion.ui.adaptive.DeskLayout.pointer || fixedView) Modifier else app.absentmotion.platform.previewWheel { delta, at, zoom, alt, shift ->
         if (alt && !zoom && state.selectedId != null && !state.playing) {
             val amount = if (delta.y != 0f) delta.y else delta.x
             if (shift) state.editSelected(key = WHEEL_KEY) { it.withRotation(it.rotation + wheelTurn(amount)) }
@@ -319,7 +349,7 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
         }
     }
     val panScale by rememberUpdatedState(scale)
-    val middlePan = if (!deskLayout || fixedView) Modifier else Modifier.pointerInput(state) {
+    val middlePan = if (!app.absentmotion.ui.adaptive.DeskLayout.pointer || fixedView) Modifier else Modifier.pointerInput(state) {
         awaitPointerEventScope {
             var last: Offset? = null
             while (true) {
@@ -544,24 +574,31 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
                                 val about = if (centroid.isSpecified) ((centroid - currentOffset) / s).let { Pt(it.x, it.y) }.let { planeView?.inverseMap(it) ?: it } else null
                                 if (snapping && (fingers > 1 || zoom != 1f)) {
                                     snapping = false
+                                    snapTravel = snapShown
                                     state.snapGuides = emptyList()
                                 }
+                                val mods = event.keyboardModifiers
+                                val axisLock = deskLayout && mods.isShiftPressed && fingers == 1 && zoom == 1f
+                                val unsnapped = deskLayout && mods.isAltPressed
                                 val axes = snapAxes?.takeIf { snapping }
-                                if (axes != null) {
+                                if (axes != null || zoom == 1f || about == null) {
                                     snapTravel += Offset(move.x, move.y)
-                                    val snapped = Offset(axes.first.map(snapTravel.x), axes.second.map(snapTravel.y))
+                                    val travel = if (axisLock) lockedAxis(snapTravel) else snapTravel
+                                    val snapped = if (axes == null || unsnapped) travel else Offset(axes.first.map(travel.x), axes.second.map(travel.y))
                                     val step = snapped - snapShown
                                     snapShown = snapped
-                                    val guides = axes.first.guidesAt(snapped.x) + axes.second.guidesAt(snapped.y)
-                                    if (guides.any { it !in state.snapGuides }) tick(HapticFeedbackType.SegmentTick)
-                                    state.snapGuides = guides
+                                    if (axes != null) {
+                                        val guides = if (unsnapped) emptyList() else axes.first.guidesAt(snapped.x) + axes.second.guidesAt(snapped.y)
+                                        if (guides.any { it !in state.snapGuides }) tick(HapticFeedbackType.SegmentTick)
+                                        state.snapGuides = guides
+                                    }
                                     if (step != Offset.Zero) state.editSelected(key = "preview-gesture") { layer ->
                                         state.scene.withWorldLocation(layer, state.sampleMs) { x, y -> x + step.x to y + step.y }
                                     }
-                                } else state.editSelected(key = "preview-gesture") { layer ->
-                                    if (zoom == 1f || about == null) {
-                                        state.scene.withWorldLocation(layer, state.sampleMs) { x, y -> x + move.x to y + move.y }
-                                    } else {
+                                } else {
+                                    snapTravel += Offset(move.x, move.y)
+                                    snapShown += Offset(move.x, move.y)
+                                    state.editSelected(key = "preview-gesture") { layer ->
                                         state.scene.withWorldLocation(layer, state.sampleMs) { x, y -> about.x + (x - about.x) * zoom + move.x to about.y + (y - about.y) * zoom + move.y }
                                             .withTransform("scale", grownScale(layer.scale[0], zoom), grownScale(layer.scale[1], zoom))
                                     }
@@ -780,6 +817,8 @@ private fun MultiSelectionBox(box: FloatArray, scale: Float, offset: Offset, px:
 }
 
 internal const val WHEEL_KEY = "preview-wheel"
+
+internal fun lockedAxis(travel: Offset): Offset = if (abs(travel.x) >= abs(travel.y)) Offset(travel.x, 0f) else Offset(0f, travel.y)
 internal const val WHEEL_IDLE_MS = 500L
 
 internal fun wheelFactor(amount: Float): Float = kotlin.math.exp(-amount * 0.06f).coerceIn(0.5f, 2f)

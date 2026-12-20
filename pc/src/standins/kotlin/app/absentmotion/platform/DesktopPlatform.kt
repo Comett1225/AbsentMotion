@@ -186,7 +186,7 @@ fun wheel(onScroll: (delta: androidx.compose.ui.geometry.Offset, at: androidx.co
                 while (true) {
                     val event = awaitPointerEvent()
                     if (event.type != PointerEventType.Scroll) continue
-                    val change = event.changes.firstOrNull() ?: continue
+                    val change = event.changes.firstOrNull()?.takeUnless { it.isConsumed } ?: continue
                     latest(change.scrollDelta, change.position, event.keyboardModifiers.isCtrlPressed || event.keyboardModifiers.isMetaPressed)
                     change.consume()
                 }
@@ -202,7 +202,7 @@ fun previewWheel(onScroll: (delta: androidx.compose.ui.geometry.Offset, at: andr
                 while (true) {
                     val event = awaitPointerEvent()
                     if (event.type != PointerEventType.Scroll) continue
-                    val change = event.changes.firstOrNull() ?: continue
+                    val change = event.changes.firstOrNull()?.takeUnless { it.isConsumed } ?: continue
                     val keys = event.keyboardModifiers
                     latest(change.scrollDelta, change.position, keys.isCtrlPressed || keys.isMetaPressed, keys.isAltPressed, keys.isShiftPressed)
                     change.consume()
@@ -245,7 +245,7 @@ fun stagedExportDir(context: Context): java.io.File? = null
 fun stagedExportUri(context: Context, file: java.io.File): Uri = Uri.fromFile(file)
 
 @Composable
-fun ExportMediaPreview(kind: app.absentmotion.export.ExportKind, uris: List<Uri>, large: Boolean = false, onTap: (() -> Unit)? = null) = app.absentmotion.ui.export.DeskExportPreview(kind, uris, large, onTap)
+fun ExportMediaPreview(kind: app.absentmotion.export.ExportKind, uris: List<Uri>, large: Boolean = false, onTap: (() -> Unit)? = null, window: IntRange? = null) = app.absentmotion.ui.export.DeskExportPreview(kind, uris, large, onTap, window)
 
 fun effectsMessageOnHome() = false
 
@@ -269,6 +269,7 @@ object PlatformFeatures {
     const val timelineSideButtons = true
     const val camera = true
     const val tools = true
+    const val physics = true
     const val userFiles = true
     const val linkFolders = true
     const val deviceSend = true

@@ -8,6 +8,7 @@ import app.absentmotion.model.PropRef
 import app.absentmotion.model.Scene
 import app.absentmotion.model.XmlNode
 import app.absentmotion.model.isKeyframed
+import app.absentmotion.model.keySegment
 import app.absentmotion.model.loopStart
 import app.absentmotion.model.valueAt
 import app.absentmotion.model.videoTiming
@@ -51,9 +52,21 @@ internal class AudioClip(layer: Layer, val uri: String, private val track: Layer
     private val timing = layer.videoTiming
     private val gainLayer = layer
     private val length = (layer.endTime - layer.startTime).coerceAtLeast(1).toFloat()
+    private val gainKeys = layer.element(GainRef)?.takeIf { it.isKeyframed }
 
-    fun gainAt(projectMs: Double): Float =
-        gainLayer.copy(t = (((track?.timeAt(projectMs, false, false)?.ms ?: projectMs) - gainLayer.startTime) / length).toFloat()).gain.coerceIn(0f, MAX_GAIN)
+    private fun localT(projectMs: Double): Float = (((track?.timeAt(projectMs, false, false)?.ms ?: projectMs) - gainLayer.startTime) / length).toFloat()
+
+    fun gainAt(projectMs: Double): Float = gainLayer.copy(t = localT(projectMs)).gain.coerceIn(0f, MAX_GAIN)
+
+    private fun keyCut(t0: Double, dt: Double, from: Int, last: Int): Int? {
+        val keys = gainKeys ?: return null
+        val first = keys.keySegment(localT(t0 + from * dt))
+        if (keys.keySegment(localT(t0 + last * dt)) == first) return null
+        var lo = from
+        var hi = last
+        while (hi - lo > 1) ((lo + hi) ushr 1).let { if (keys.keySegment(localT(t0 + it * dt)) == first) lo = it else hi = it }
+        return hi
+    }
 
     fun fxAt(projectMs: Double): FxSpec? =
         if (!fxKeyed) fx else effects.specAt((((track?.timeAt(projectMs, false, false)?.ms ?: projectMs) - gainLayer.startTime) / length).toFloat())
@@ -90,6 +103,7 @@ internal class AudioClip(layer: Layer, val uri: String, private val track: Layer
         }
         val samples = ceil((mark - pos) / step).coerceAtLeast(1.0)
         if (samples < to - from) to = from + samples.toInt()
+        keyCut(t0, dt, from, to - 1)?.let { to = it }
         val b = t0 + to * dt
         return Span(from, to, pos, step, gainAt(a), gainAt(b), a - startMs, (endMs - startMs).toDouble(),
             inMedia = pos >= inMs && pos < outMs, gains = gainCurve(a, to - from, to - from, dt))
@@ -115,6 +129,7 @@ internal class AudioClip(layer: Layer, val uri: String, private val track: Layer
                 abs(media - (pos + step * (to - from))) > maxOf(0.01, abs(step) * 0.05)) break
             to++
         }
+        keyCut(t0, dt, from, to - 1)?.let { to = it }
         return Span(from, to, pos, step, gainAt(at), gainAt(t0 + (to - 1) * dt),
             local.ms - gainLayer.startTime, length.toDouble(), inMedia, gainCurve(at, to - from, to - from - 1, dt))
     }

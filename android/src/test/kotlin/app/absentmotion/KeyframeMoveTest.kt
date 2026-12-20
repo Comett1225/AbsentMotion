@@ -79,4 +79,34 @@ class KeyframeMoveTest {
         assertEquals(listOf(40 to "s"), moved.keys(strength))
         assertEquals(listOf(40), moved.keyframeTimes().map { scene.frameAt(it) }.distinct())
     }
+
+    @Test fun movingOneSubFrameKeyKeepsItsSibling() {
+        val base = layer(listOf(kfAt(0.100000f, "a"), kfAt(0.105000f, "b")))
+        val from = scene.frameAt(base.timeOf(0.105000f))
+        assertEquals(from, scene.frameAt(base.timeOf(0.100000f)))
+        val moved = base.withKeyframesMoved(from, 30, scene)
+        val values = moved.keyframes(PropRef.Location).map { it.v }
+        assertEquals(listOf("a", "b"), values)
+    }
+
+    @Test fun draggingToFirstFrameLandsAtZero() {
+        val fps60 = Scene.create("t", 1080, 1080, 60, 0)
+        val start = 9266
+        val finish = 9715
+        val clip = shapeLayer(
+            start = start,
+            end = finish,
+            children = listOf(
+                XmlNode("transform", children = listOf(
+                    XmlNode("location", children = listOf(
+                        XmlNode("kf", mapOf("t" to "0.037862", "v" to "540,540,0")),
+                        XmlNode("kf", mapOf("t" to "0.835000", "v" to "587.5,912.38,0")),
+                    )),
+                )),
+            ),
+        )
+        assertEquals(557, fps60.frameAt(clip.timeOf(0.037862f)))
+        val moved = clip.withKeyframesMoved(557, 556, fps60)
+        assertEquals(0f, moved.keyframes(PropRef.Location).first().t, 0f)
+    }
 }

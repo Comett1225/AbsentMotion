@@ -32,6 +32,7 @@
 #include "src/core/SkDevice.h"
 #include "src/core/SkSpecialImage.h"
 
+#include <regex>
 #include <algorithm>
 #include <array>
 #include <cctype>
@@ -120,7 +121,7 @@ float Limit(const SkMatrix& matrix, float pixels) {
 SkRect Budgeted(const SkRect& wanted, const SkRect& local, const SkMatrix& matrix, float pixels) {
     const float limit = Limit(matrix, pixels);
     if (wanted.width() <= limit && wanted.height() <= limit) return wanted;
-    SkRect window = local.makeOutset(std::max(0.0f, (limit - local.width()) / 2), std::max(0.0f, (limit - local.height()) / 2));
+    SkRect window = local.makeOutset((limit - local.width()) / 2, (limit - local.height()) / 2);
     return window.intersect(wanted) ? window : SkRect::MakeEmpty();
 }
 
@@ -130,7 +131,7 @@ bool SmallMemory() {
 #else
     static const bool small = [] {
         const long pages = sysconf(_SC_PHYS_PAGES), page = sysconf(_SC_PAGE_SIZE);
-        return pages > 0 && page > 0 && (uint64_t)pages * (uint64_t)page < (5ull << 30);
+        return pages > 0 && page > 0 && (uint64_t)pages * (uint64_t)page < kSmallMemoryBytes;
     }();
     return small || MemoryTight();
 #endif
@@ -1121,7 +1122,7 @@ sk_sp<SkImageFilter> FeatherAlpha(sk_sp<SkImageFilter> input, float radius, floa
     const float steps = std::max(iterations, 1.0f);
     const int n = std::clamp((int)std::lround(steps), 1, 10);
     const int row = std::min(n, 5) - 1;
-    const float r = std::max(radius, 0.0f) / steps;
+    const float r = std::max(radius, 0.0f) / n;
     const auto box = [](sk_sp<SkImageFilter> in, float reach) {
         reach = std::min(reach, 128.0f * tZoom);
         return reach > 0 ? BoxPass(BoxPass(std::move(in), reach, {1, 0}, {0, 0}), reach, {0, 1}, {0, 0}) : in;
@@ -1544,11 +1545,20 @@ std::shared_ptr<const Palette> MakePalette(std::vector<uint32_t> colors) {
     return p;
 }
 
-std::shared_ptr<const Palette> PaletteFor(std::vector<uint32_t> colors) {
+static std::mutex& PaletteLock() {
     static std::mutex lock;
+    return lock;
+}
+
+static std::map<std::vector<uint32_t>, std::shared_ptr<const Palette>>& PaletteCache() {
     static std::map<std::vector<uint32_t>, std::shared_ptr<const Palette>> made;
+    return made;
+}
+
+std::shared_ptr<const Palette> PaletteFor(std::vector<uint32_t> colors) {
     if (colors.empty()) colors = {0x000000, 0xffffff};
-    std::lock_guard<std::mutex> hold(lock);
+    std::lock_guard<std::mutex> hold(PaletteLock());
+    auto& made = PaletteCache();
     if (auto found = made.find(colors); found != made.end()) return found->second;
     if (made.size() >= 24) made.clear();
     auto p = MakePalette(colors);
@@ -1562,15 +1572,24 @@ struct GlyphAtlas {
     float width = 1, height = 1;
 };
 
+static std::mutex& AtlasLock() {
+    static std::mutex lock;
+    return lock;
+}
+
+static std::map<std::string, std::shared_ptr<const GlyphAtlas>>& AtlasCache() {
+    static std::map<std::string, std::shared_ptr<const GlyphAtlas>> made;
+    return made;
+}
+
 std::shared_ptr<const GlyphAtlas> AtlasFor(const std::string& characters, float cell) {
     static const int ladder[] = {4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 24, 28, 32, 36, 40, 44, 48, 56, 64, 72, 80, 96, 112, 128};
     const int wanted = std::clamp((int)std::lround(std::isfinite(cell) ? cell : 12.0f), 4, 128);
     const int w = *std::lower_bound(std::begin(ladder), std::end(ladder), wanted), h = (int)std::lround(w * 1.6f);
     const std::string key = std::to_string(w) + "\n" + characters;
-    static std::mutex lock;
-    static std::map<std::string, std::shared_ptr<const GlyphAtlas>> made;
     {
-        std::lock_guard<std::mutex> hold(lock);
+        std::lock_guard<std::mutex> hold(AtlasLock());
+        auto& made = AtlasCache();
         if (auto found = made.find(key); found != made.end()) return found->second;
     }
     std::vector<uint32_t> ramp;
@@ -1637,7 +1656,8 @@ std::shared_ptr<const GlyphAtlas> AtlasFor(const std::string& characters, float 
     sheet->getCanvas()->clear(SK_ColorTRANSPARENT);
     for (size_t i = 0; i < order.size(); i++) draw(sheet->getCanvas(), order[i].second, (float)(i % atlas->columns * w), (float)(i / atlas->columns * h));
     atlas->image = sheet->makeImageSnapshot();
-    std::lock_guard<std::mutex> hold(lock);
+    std::lock_guard<std::mutex> hold(AtlasLock());
+    auto& made = AtlasCache();
     if (made.size() >= 48) made.clear();
     made[key] = atlas;
     return atlas;
@@ -1913,6 +1933,11 @@ std::string EffectRuntime::load(const std::string& xml) {
     } else {
         const auto compile = [](const char* text, sk_sp<SkRuntimeEffect>* out) {
             auto result = SkRuntimeEffect::MakeForShader(SkString(text));
+            if (!result.effect && std::strstr(text, "sample")) {
+                static const std::regex oldSample(R"(\bsample\s*\(\s*([A-Za-z_]\w*)\s*,)");
+                auto modern = SkRuntimeEffect::MakeForShader(SkString(std::regex_replace(std::string(text), oldSample, "$1.eval(").c_str()));
+                if (modern.effect) result = std::move(modern);
+            }
             *out = result.effect;
             const std::string error = result.errorText.c_str();
             return result.effect ? std::string() : "shader error: " + error.substr(0, error.find('\n')) + "\n" + error;
@@ -2102,11 +2127,31 @@ bool EffectRuntime::needs(const Layer& layer, bool Definition::*input) const {
     });
 }
 
-bool EffectRuntime::behind(const Layer& layer) const { return needs(layer, &Definition::backdrop); }
+bool EffectRuntime::behind(const Layer& layer) const {
+    return std::any_of(layer.effects.begin(), layer.effects.end(), [&](const LayerEffect& e) {
+        const Definition* d = e.hidden ? nullptr : find(e.id);
+        if (!d || !(d->shader || BuiltIn(e.id)) || !d->backdrop) return false;
+        if (e.id == "absent.displacementmap") {
+            const Property* map = e.prop("map");
+            if (map && map->anim.keys.empty() && map->anim.links.empty() && Value(e, &d->defaults, "map", 0, 0, 0) > 0.5f) return false;
+        }
+        return true;
+    });
+}
 
 void EffectRuntime::forgetHeld() {
-    std::lock_guard<std::mutex> lock(fHeldLock);
-    fHeld.clear();
+    {
+        std::lock_guard<std::mutex> lock(fHeldLock);
+        fHeld.clear();
+    }
+    {
+        std::lock_guard<std::mutex> lock(PaletteLock());
+        PaletteCache().clear();
+    }
+    {
+        std::lock_guard<std::mutex> lock(AtlasLock());
+        AtlasCache().clear();
+    }
 }
 
 sk_sp<SkImage> EffectRuntime::held(SkCanvas* canvas, const Scene& scene, const Layer& layer, double timeMs, const SkRect& bounds, SkIRect* taken,
@@ -2271,7 +2316,7 @@ sk_sp<SkImageFilter> EffectRuntime::staged(const Definition& d, const LayerEffec
 sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer, double timeMs, const SkRect& area, const SkRect& seen,
                                           const SkRect& drawn, const SkMatrix& placed, sk_sp<SkImageFilter> content,
                                           sk_sp<SkImageFilter> below, int before, int from, const SkRect* window, float sourceInset,
-                                          const std::vector<SkRect>* stepCrops, const std::vector<float>* stepRadii) const {
+                                          const std::vector<SkRect>* stepCrops, const std::vector<float>* stepRadii, float sourceScale) const {
     const float sceneW = scene.width * tZoom, sceneH = scene.height * tZoom;
     const auto Value = [](const LayerEffect& e, const std::map<std::string, Anim>* defaults, const std::string& name, int i, float t, float fallback) {
         return am::Value(e, defaults, name, i, t, fallback) * ZoomParam(e.id, name);
@@ -2467,7 +2512,7 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
                         const SkRect r = seen.makeOffset(-area.left(), -area.top());
                         put({r.left() * s, r.top() * s, r.right() * s, r.bottom() * s});
                     }
-                    else if (automatic && sv == "pixel") put({e.id == "absent.hexgrid" ? tEffectScale : (tPixel > 0 ? tPixel : 1.0f)});
+                    else if (automatic && sv == "pixel") put({e.id == "absent.hexgrid" ? tEffectScale : (tPixel > 0 ? tPixel : 1.0f) * ((int)k == from ? sourceScale : 1.0f)});
                     else if (automatic && sv == "sourceInset" && (e.id == "absent.box" || e.id == "absent.flip")) put({any ? 0.0f : sourceInset});
                     else if (automatic && sv == "screen") put({-area.left() * s, -area.top() * s, sceneW * s, sceneH * s});
                     else if (automatic && sv == "beat") put({particles::Envelope(beatNow().since, Value(e, defaults, "decay", 0, t, 0.4f))});
@@ -2650,7 +2695,8 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
             }
             if (d->backdrop) {
                 names.push_back("backdrop");
-                inputs.push_back(nullptr);
+                const bool unusedBackdrop = e.id == "absent.displacementmap" && Value(e, defaults, "map", 0, t, 0) > 0.5f;
+                inputs.push_back(unusedBackdrop ? BlankFilter() : nullptr);
             }
             if (d->below) {
                 names.push_back("below");
@@ -3446,7 +3492,7 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
     }
     sk_sp<SkImageFilter> filter = this->chain(scene, layer, timeMs, at, layerBounds, inside, placed, std::move(content), std::move(under), -1, reduced ? firstWrap : -1,
                                               capture && !window.isEmpty() ? &window : reduced ? &local : nullptr, sourceInset,
-                                              useTight ? &stepCrops : nullptr, useTight ? &stepRadii : nullptr);
+                                              useTight ? &stepCrops : nullptr, useTight ? &stepRadii : nullptr, reduced ? shrink : 1);
     if (!filter && lift < 0) return false;
     if (seesBehind) {
         float reach = 0;

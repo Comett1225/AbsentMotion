@@ -246,7 +246,7 @@ val AudioPresets: List<AudioPreset> by lazy { listOf(
         AudioFx.of(FxKind.Echo, "time" to 260f, "feedback" to 0.2f, "level" to 0.18f, "lowCut" to 200f),
     )),
     AudioPreset(R.string.audio_preset_underwater, listOf(
-        AudioFx.of(FxKind.LowPass, "freq" to 500f, "resonance" to 2.5f, "slope" to 24f),
+        AudioFx.of(FxKind.LowPass, "freq" to 500f, "resonance" to 0.70710677f, "slope" to 24f),
         AudioFx.of(FxKind.Reverb, "room" to 0.6f, "damping" to 0.85f, "wet" to 0.35f, "dry" to 0.8f, "width" to 0.6f, "preDelay" to 10f),
     )),
     AudioPreset(R.string.audio_fx_echo, listOf(

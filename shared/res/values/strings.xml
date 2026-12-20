@@ -179,11 +179,8 @@
     <string name="settings_vibration">Vibration</string>
     <string name="settings_timeline_snap">Snapping in the timeline</string>
     <string name="settings_legacy_rotation_dial">Legacy rotation dial</string>
-    <string name="settings_unsigned_tools">Allow unsigned tools</string>
-    <string name="settings_unsigned_tools_title">Allow unsigned tools?</string>
-    <string name="settings_unsigned_tools_text">You can then add tools from a file in Tools, for example to test one you made. AbsentMotion has not checked these tools, so only add ones you trust. A tool can still only do what its permissions allow.</string>
-    <string name="settings_unsigned_tools_allow">Allow</string>
     <string name="editor_missing_media_list">These files were moved or deleted. Replace one to fix every layer that uses a file with that name.</string>
+    <string name="editor_find_missing_media">Find on device</string>
     <plurals name="editor_missing_layers">
         <item quantity="one">Used by %1$s layer</item>
         <item quantity="other">Used by %1$s layers</item>
@@ -195,6 +192,11 @@
     <string name="settings_emoji">Emoji Style</string>
     <string name="settings_emoji_system">System</string>
     <string name="settings_emoji_android">Android</string>
+    <string name="settings_emoji_custom">Custom</string>
+    <string name="settings_emoji_change">Change</string>
+    <string name="settings_emoji_invalid">Invalid emoji font file</string>
+    <string name="settings_emoji_missing">Emoji font file missing</string>
+    <string name="settings_emoji_too_large">Emoji font exceeds 32 MB</string>
     <string name="settings_keep_media_copies">Keep a copy of imported media in the project</string>
     <string name="settings_bundles_folder">Bundles folder</string>
     <string name="settings_bundles_default">Use the default bundles folder</string>
@@ -314,6 +316,7 @@
     <string name="settings_level_low">Low</string>
     <string name="settings_level_high">High</string>
     <string name="settings_level_ultra">Ultra</string>
+    <string name="settings_preview_auto">Auto</string>
     <string name="settings_preview_full">Full</string>
     <string name="settings_preview_half">Half</string>
     <string name="settings_preview_quarter">Quarter</string>
@@ -568,6 +571,7 @@
     <string name="home_save_project_failed">Could not save the project. Free some storage space.</string>
     <string name="home_collect_unreadable_project">Could not read this project.</string>
     <string name="home_collect_already_kept">All media is already kept in the project.</string>
+    <string name="home_collect_missing">Some files are missing and were not found.</string>
     <plurals name="home_collect_could_not_read">
         <item quantity="one">%1$s file is missing or could not be read.</item>
         <item quantity="other">%1$s files are missing or could not be read.</item>
@@ -753,6 +757,12 @@
     <string name="downloader_kbps">%1$d kbps</string>
     <string name="downloader_about_size">about %1$s</string>
     <string name="downloader_downloading">Downloading… %1$d%%</string>
+    <string name="downloader_notify_title">Downloading video</string>
+    <string name="downloader_notify_done">Download finished</string>
+    <string name="downloader_notify_failed">The download did not finish</string>
+    <string name="import_notify_title">Importing project</string>
+    <string name="import_notify_done">Import finished</string>
+    <string name="import_notify_failed">The import did not finish</string>
     <string name="downloader_saved_many">%1$d files saved to %2$s</string>
     <string name="downloader_new_project">New project</string>
     <string name="downloader_error_unsupported">This link cannot be downloaded.</string>
@@ -913,6 +923,15 @@
         <item quantity="other">%1$s (%2$s layers)</item>
     </plurals>
     <string name="export_title">Export Project</string>
+    <string name="export_group">Export Group</string>
+    <string name="dont_show_again">Don\'t show again</string>
+    <string name="presets_preview_on">Preview all presets on your picture or video</string>
+    <string name="presets_preview_clear">Stop previewing</string>
+    <string name="presets_back_up">Back up presets</string>
+    <string name="presets_load">Load presets</string>
+    <string name="presets_backed_up">Presets backed up: %1$s</string>
+    <string name="presets_loaded">Presets loaded: %1$s</string>
+    <string name="presets_load_failed">Could not load presets from this file</string>
     <string name="export_back">Back</string>
     <string name="export_info">Info</string>
     <string name="export_anyway">Export Anyway</string>
@@ -2716,6 +2735,11 @@
     <string name="desk_previous_frame">Previous frame</string>
     <string name="desk_next_frame">Next frame</string>
     <string name="desk_loop">Loop playback</string>
+    <string name="hot_color_shadows">Shadows</string>
+    <string name="hot_color_highlights">Highlights</string>
+    <string name="timeline_auto_scroll">Timeline auto-scroll</string>
+    <string name="desk_key_wheel_up">Scroll up</string>
+    <string name="desk_key_wheel_down">Scroll down</string>
     <string name="desk_mute">Mute sound</string>
     <string name="desk_add">Add</string>
     <string name="desk_reveal_file">Show in file manager</string>
@@ -3306,7 +3330,6 @@
     <string name="ctool_by">by %1$s</string>
     <string name="ctool_can_do">What it can do</string>
     <string name="ctool_changed">This tool\'s files changed since it was added. Add it again from Community.</string>
-    <string name="ctool_community_only">Tools can only be added from Community.</string>
     <string name="ctool_connects_to">Connects to</string>
     <string name="ctool_duplicate">The tool has the same file twice: %1$s</string>
     <string name="ctool_extra_file">Tools can only hold tool.json, main.js, logo.svg, WebAssembly files, a readme and a licence. Found: %1$s</string>
@@ -3462,6 +3485,14 @@
     <string name="desk_key_canvas_zoom_in">Zoom preview in</string>
     <string name="desk_key_canvas_zoom_out">Zoom preview out</string>
     <string name="desk_key_canvas_reset">Reset preview zoom</string>
+    <string name="desk_key_move_left">Move layer left</string>
+    <string name="desk_key_move_right">Move layer right</string>
+    <string name="desk_key_move_up">Move layer up</string>
+    <string name="desk_key_move_down">Move layer down</string>
+    <string name="desk_key_move_left_10">Move layer left 10 pixels</string>
+    <string name="desk_key_move_right_10">Move layer right 10 pixels</string>
+    <string name="desk_key_move_up_10">Move layer up 10 pixels</string>
+    <string name="desk_key_move_down_10">Move layer down 10 pixels</string>
     <string name="smooth_slowmo">Smooth Slowmo</string>
     <string name="smooth_slowmo_about">Create ultra-smooth AI slow motion for video clips.</string>
     <string name="smooth_slowmo_pick">Choose a video to slow down</string>
@@ -3568,4 +3599,11 @@
     <string name="sprite_run">Run</string>
     <string name="sprite_sprint">Sprint</string>
     <string name="sprite_needs_picture">Sprites work on picture layers.</string>
+    <string name="text_physics_collider_none">None</string>
+    <string name="style_color_fill">Color &amp; Fill</string>
+    <string name="style_border_shadow">Border &amp; Shadow</string>
+    <string name="style_blending_opacity">Blending &amp; Opacity</string>
+    <string name="style_move_transform">Move &amp; Transform</string>
+    <string name="style_options">Paste Style Options</string>
+    <string name="style_locked">Target layers are locked</string>
 </resources>

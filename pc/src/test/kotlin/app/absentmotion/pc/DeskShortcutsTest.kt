@@ -173,7 +173,7 @@ class DeskShortcutsTest {
 
     @Test fun onlyKeysThatCanFireAreCaptured() {
         assertTrue(DeskKeys.bindable(mac = true, windows = false, ctrl = false, meta = true, alt = true))
-        assertFalse(DeskKeys.bindable(mac = true, windows = false, ctrl = true, meta = false, alt = false))
+        assertTrue(DeskKeys.bindable(mac = true, windows = false, ctrl = true, meta = false, alt = false))
         assertTrue(DeskKeys.bindable(mac = false, windows = true, ctrl = true, meta = false, alt = false))
         assertFalse(DeskKeys.bindable(mac = false, windows = true, ctrl = true, meta = false, alt = true))
         assertFalse(DeskKeys.bindable(mac = false, windows = true, ctrl = false, meta = true, alt = false))
@@ -388,11 +388,12 @@ class DeskShortcutsTest {
                 onNodeWithText(shortcutText(MenuKey(Key.B), DeskOs.mac)).performClick()
                 waitForIdle()
                 onNodeWithText("Press keys…").assertExists()
-                val foreign = if (DeskOs.mac) InputEvent.CTRL_DOWN_MASK else InputEvent.META_DOWN_MASK
-                runOnIdle { assertTrue(DeskKeys.viewer!!.invoke(event(java.awt.event.KeyEvent.VK_S, true, foreign))) }
-                waitForIdle()
-                onNodeWithText("Press keys…").assertExists()
-                assertEquals(Shortcut.Split.defaults, DeskShortcuts.keys(Shortcut.Split))
+                if (!DeskOs.mac) {
+                    runOnIdle { assertTrue(DeskKeys.viewer!!.invoke(event(java.awt.event.KeyEvent.VK_S, true, InputEvent.META_DOWN_MASK))) }
+                    waitForIdle()
+                    onNodeWithText("Press keys…").assertExists()
+                    assertEquals(Shortcut.Split.defaults, DeskShortcuts.keys(Shortcut.Split))
+                }
                 runOnIdle { assertTrue(DeskKeys.viewer!!.invoke(event(VK_D, true, command))) }
                 waitForIdle()
                 onNodeWithText("Already used by “Duplicate”.").assertExists()

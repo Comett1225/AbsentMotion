@@ -1,5 +1,6 @@
 package app.absentmotion.ui.editor.panels
 
+import app.absentmotion.model.shownName
 import app.absentmotion.ui.editor.deskSp
 import app.absentmotion.globalState
 import app.absentmotion.ui.adaptive.deskLayout
@@ -106,23 +107,24 @@ import kotlinx.coroutines.withContext
 
 @Composable
 internal fun EffectSettings(state: EditorState, layer: Layer, instance: XmlNode, definition: EffectDefinition,
-                            active: EffectParam?, select: (EffectParam?) -> Unit, scroll: ScrollState? = null) {
-    val index = state.effectIndex
+                            active: EffectParam?, select: (EffectParam?) -> Unit, scroll: ScrollState? = null,
+                            effectIndex: Int = state.effectIndex) {
+    val index = effectIndex
     val enabled = definition.available
-    val turn = effectTurn(definition, state.effectIndex)
-    if (turn != null && enabled) TurnHook(state, turn)
+    val turn = effectTurn(definition, index)
+    if (turn != null && enabled && state.effectIndex == index) TurnHook(state, turn)
     val moves = if (definition.isAdded) definition.addedMoves else definition.key in MovesTheLayer
     if (!moves && !(definition.native && definition.category == "repeat") && state.scene.hasChildren(layer)) {
         val rail = LocalRail.current
         Row(Modifier.fillMaxWidth().height(if (rail) 46.dp else 38.dp).padding(horizontal = if (rail) 12.dp else 8.dp).alpha(if (enabled) 1f else 0.35f), verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.apply_to_children), Modifier.weight(1f), color = Am.OnDark, fontSize = if (rail) 15.sp else 14.sp)
             PanelSwitch(instance.appliesToChildren) { on ->
-                if (enabled) state.editSelected { it.withEffect(state.effectIndex) { node -> node.applyingToChildren(on) } }
+                if (enabled && state.effectIndex == index) state.editSelected { it.withEffect(index) { node -> node.applyingToChildren(on) } }
             }
         }
     }
-    if (definition.key == "facetrack" || definition.key == "objecttrack") FaceTrackRow(state, layer, instance, enabled, objects = definition.key == "objecttrack")
-    if (definition.key == "stabilizer") StabilizerRow(state, layer, instance, enabled)
+    if (definition.key == "facetrack" || definition.key == "objecttrack") FaceTrackRow(state, layer, instance, enabled, objects = definition.key == "objecttrack", effectIndex = index)
+    if (definition.key == "stabilizer") StabilizerRow(state, layer, instance, enabled, effectIndex = index)
     if (definition.key == "spritecontroller") Box(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp)) {
         app.absentmotion.ui.home.AccentPill(stringResource(R.string.sprite_open_controller), Modifier.fillMaxWidth(), enabled) { state.playing = false; state.panel = app.absentmotion.editor.EditorPanel.SpriteController }
     }
@@ -137,6 +139,7 @@ internal fun EffectSettings(state: EditorState, layer: Layer, instance: XmlNode,
             current.withEffect(index) { it.withEffectProperty(param.id, param.type, text, current.t, current.snap) }
         }
     }
+    if (definition.key == "splittone") HotColorWheel(state, layer, instance, definition, enabled, active, select, effectIndex = index)
     val visible = definition.params.filter { definition.shown(it, instance, layer.t) }
     val shown = visible.filter { p -> !p.header && (p.section == null || EffectSections.isOpen(definition.key, p.section)) }
     val cut = rowCut(scroll, "${layer.id}:$index:${definition.id}", shown.count { it.tall })
@@ -145,7 +148,7 @@ internal fun EffectSettings(state: EditorState, layer: Layer, instance: XmlNode,
         visible.forEach { param ->
             val section = param.section
             if (section == null) {
-                key(param.id) { EffectRow(state, layer, instance, definition, param, raw(param), enabled, active, select, ::set) }
+                key(param.id) { EffectRow(state, layer, instance, definition, param, raw(param), enabled, active, select, ::set, effectIndex = index) }
                 return@forEach
             }
             if (!drawn.add(section)) return@forEach
@@ -159,7 +162,7 @@ internal fun EffectSettings(state: EditorState, layer: Layer, instance: XmlNode,
                 }
             }
             if (open) members.filterNot { it.header }.forEach { member ->
-                key(member.id) { EffectRow(state, layer, instance, definition, member, raw(member), enabled, active, select, ::set) }
+                key(member.id) { EffectRow(state, layer, instance, definition, member, raw(member), enabled, active, select, ::set, effectIndex = index) }
             }
         }
     }
@@ -168,7 +171,7 @@ internal fun EffectSettings(state: EditorState, layer: Layer, instance: XmlNode,
 
 @Composable
 private fun EffectRow(state: EditorState, layer: Layer, instance: XmlNode, definition: EffectDefinition, param: EffectParam, raw: String, enabled: Boolean,
-                      active: EffectParam?, select: (EffectParam?) -> Unit, set: (EffectParam, String, Boolean) -> Unit) {
+                      active: EffectParam?, select: (EffectParam?) -> Unit, set: (EffectParam, String, Boolean) -> Unit, effectIndex: Int) {
     val keyed = instance.effectProperty(param.id)?.isKeyframed == true
     val rail = LocalRail.current
     when (param.kind) {
@@ -177,10 +180,11 @@ private fun EffectRow(state: EditorState, layer: Layer, instance: XmlNode, defin
             PanelSwitch(raw == "true") { if (enabled) set(param, it.toString(), false) }
         }
         "wheel" -> EffectWheel(state, param, raw, enabled, active == param, keyed, { select(param) }) { text, gesture -> set(param, text, gesture) }
-        "color" -> key(layer.id, state.effectIndex, param.id) { EffectColor(state, layer.id, state.effectIndex, definition.category == "key", param, raw, enabled, active == param, keyed, { select(param) }) { text, gesture -> set(param, text, gesture) } }
-        "choice" -> if (definition.key == "textblips" && param.id == "voice") BlipVoice(state, param, raw, instance["src"] != null, enabled) { set(param, it, false) }
+        "color" -> key(layer.id, effectIndex, param.id) { EffectColor(state, layer.id, effectIndex, definition.category == "key", param, raw, enabled, active == param, keyed, { select(param) }) { text, gesture -> set(param, text, gesture) } }
+        "choice" -> if (definition.key == "textblips" && param.id == "voice") BlipVoice(state, param, raw, instance["src"] != null, enabled, effectIndex = effectIndex) { set(param, it, false) }
             else EffectChoice(param, raw, enabled, definition.key) { set(param, it, false) }
-        "text" -> if (param.palette) EffectPalette(param, raw, enabled, "${layer.id}:${state.effectIndex}") { set(param, it, false) }
+        "text" -> if (definition.key == "textphysics" && param.id == "colliderLayer") TextPhysicsColliderRow(state, layer, param, raw, enabled) { set(param, it, false) }
+            else if (param.palette) EffectPalette(param, raw, enabled, "${layer.id}:$effectIndex") { set(param, it, false) }
             else EffectText(param, raw, enabled, state::endGesture) { set(param, it, true) }
         else -> {
             val bounded = definition.bounded(param, (layer.endTime - layer.startTime) / 1000f) { p ->
@@ -193,7 +197,7 @@ private fun EffectRow(state: EditorState, layer: Layer, instance: XmlNode, defin
 }
 
 private val MovesTheLayer = setOf("autoshake", "echo", "facetrack", "movealongpath", "objecttrack", "offset", "oscillate", "parenthelper", "pulseopacity", "pulsesize",
-    "randomdisplace", "randomjitter", "rastertransform", "scaleassist", "shutterblur", "spin", "stabilizer", "stretchaxis", "swing", "timequant", "spritecontroller", "collider2d")
+    "randomdisplace", "randomjitter", "rastertransform", "scaleassist", "shutterblur", "spin", "stabilizer", "stretchaxis", "swing", "textphysics", "timequant", "spritecontroller", "collider2d")
 
 private val EffectParam.tall: Boolean get() = kind == "float" || kind == "angle" || kind == "point"
 
@@ -418,11 +422,14 @@ private fun EffectWheel(state: EditorState, param: EffectParam, raw: String, ena
                 drawCircle(Color.Black, 7.dp.toPx(), dot)
                 drawCircle(if (active) Am.Accent else Color.White, 5.5.dp.toPx(), dot)
             }
-            if (enabled) DragArea(Modifier.fillMaxSize(), state::endGesture) { p ->
+            if (enabled) RelativeDiscDrag(
+                Modifier.fillMaxSize(),
+                radius = half,
+                current = { latest[0] to latest[1] },
+                onEnd = state::endGesture,
+            ) { nextHue, nextAmount ->
                 select()
-                val dx = p.x - half
-                val dy = p.y - half
-                store(Math.toDegrees(atan2(dy, dx).toDouble()).toFloat(), hypot(dx, dy) / half, latest[2], true)
+                store(nextHue, nextAmount, latest[2], true)
             }
         }
         Column(Modifier.weight(1f).fillMaxHeight(), Arrangement.SpaceEvenly) {
@@ -432,6 +439,85 @@ private fun EffectWheel(state: EditorState, param: EffectParam, raw: String, ena
                 ValueBox(formatFixed(values[0], 0) + "\u00BA", false, active, Modifier.weight(1f).fillMaxHeight(), 5.5f, enabled, select) { keypad(0) }
                 ValueBox(formatFixed(values[1] * 100f, 0) + "%", false, active, Modifier.weight(1f).fillMaxHeight(), 5.5f, enabled, select) { keypad(1) }
                 ValueBox(formatFixed(values[2] * 100f, 0) + "%", false, active, Modifier.weight(1f).fillMaxHeight(), 5.5f, enabled, select) { keypad(2) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HotColorWheel(state: EditorState, layer: Layer, instance: XmlNode, definition: EffectDefinition, enabled: Boolean,
+                          active: EffectParam?, select: (EffectParam?) -> Unit, effectIndex: Int = state.effectIndex) {
+    val pairs = listOf("shadowHue" to "shadowAmount", "highlightHue" to "highlightAmount").mapNotNull { (h, a) ->
+        val hue = definition.params.find { it.id == h } ?: return@mapNotNull null
+        definition.params.find { it.id == a }?.let { hue to it }
+    }
+    if (pairs.size < 2) return
+    val index = effectIndex
+    fun value(p: EffectParam) = (instance.effectProperty(p.id)?.valueAt(layer.t) ?: p.missingDefault).finiteFloat() ?: 0f
+    var picked by remember(layer.id, index) { mutableIntStateOf(0) }
+    pairs.indexOfFirst { active == it.first || active == it.second }.takeIf { it >= 0 && it != picked }?.let { picked = it }
+    val values = pairs.map { (h, a) -> value(h) to value(a) }
+    val latest by rememberUpdatedState(values)
+    val chosen by rememberUpdatedState(picked)
+    fun store(angle: Float, amount: Float) {
+        if (state.selectedId != layer.id || state.effectIndex != index || state.selected?.effects?.getOrNull(index)?.get("id") != instance["id"]) return
+        val (hp, ap) = pairs[chosen]
+        val before = latest[chosen].first
+        val turn = ((angle % 360f) + 360f) % 360f
+        val hue = listOf(turn - 720f, turn - 360f, turn, turn + 360f).filter { it in hp.min..hp.max }.minByOrNull { abs(it - before) } ?: turn
+        select(hp)
+        state.editSelected("effect-$index-${hp.id}") { current ->
+            current.withEffect(index) {
+                it.withEffectProperty(hp.id, hp.type, formatFloats(floatArrayOf(round(hue))), current.t, current.snap)
+                    .withEffectProperty(ap.id, ap.type, formatFloats(floatArrayOf(round(amount.coerceIn(ap.min, ap.max) * 100f) / 100f)), current.t, current.snap)
+            }
+        }
+    }
+    val names = listOf(stringResource(R.string.hot_color_shadows), stringResource(R.string.hot_color_highlights))
+    val rail = LocalRail.current
+    val disc = if (rail) 112.dp else 104.dp
+    val half = with(LocalDensity.current) { disc.toPx() } / 2f
+    Row(Modifier.fillMaxWidth().height(disc + 12.dp).padding(horizontal = if (rail) 10.dp else 3.dp, vertical = 6.dp).alpha(if (enabled) 1f else 0.35f),
+        verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.width(if (rail) 112.dp else 96.dp).fillMaxHeight(), Arrangement.spacedBy(4.dp)) {
+            pairs.forEachIndexed { i, (hp, ap) ->
+                val on = i == picked
+                val keyed = instance.effectProperty(hp.id)?.isKeyframed == true || instance.effectProperty(ap.id)?.isKeyframed == true
+                Row(Modifier.weight(1f).fillMaxWidth().keyframeMark(keyed).clip(PanelShape).background(if (on) PanelDark else Am.FieldHi.copy(alpha = 0.3f))
+                    .clickable(enabled = enabled) { picked = i; select(hp) }.padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(12.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                        .background(Color(app.absentmotion.platform.Color.HSVToColor(floatArrayOf(((values[i].first % 360f) + 360f) % 360f, values[i].second.coerceIn(0f, 1f), 1f)))))
+                    Column(Modifier.padding(start = 6.dp)) {
+                        Text(names[i], color = if (on) Am.Accent else Am.OnDark, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(formatFixed(values[i].first, 0) + "\u00BA  " + formatFixed(values[i].second * 100f, 0) + "%", color = Am.Caption, fontSize = 11.sp, maxLines = 1)
+                    }
+                }
+            }
+        }
+        Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(disc)) {
+                val (hue, amount) = values[picked]
+                Canvas(Modifier.fillMaxSize().semantics { contentDescription = names[picked] }) {
+                    val centre = Offset(size.width / 2f, size.height / 2f)
+                    val radius = size.minDimension / 2f
+                    val hues = List(13) { Color(app.absentmotion.platform.Color.HSVToColor(floatArrayOf(it * 30f % 360f, 1f, 1f))) }
+                    drawCircle(androidx.compose.ui.graphics.Brush.sweepGradient(hues, centre), radius, centre)
+                    drawCircle(androidx.compose.ui.graphics.Brush.radialGradient(listOf(Color.White, Color.White.copy(alpha = 0f)), centre, radius), radius, centre)
+                    drawCircle(Color(0x66000000), radius, centre, style = androidx.compose.ui.graphics.drawscope.Stroke(1.dp.toPx()))
+                    val angle = Math.toRadians(hue.toDouble())
+                    val dot = centre + Offset(cos(angle).toFloat(), sin(angle).toFloat()) * (amount.coerceIn(0f, 1f) * radius)
+                    drawLine(Color.Black, centre, dot, 1.5.dp.toPx())
+                    drawCircle(Color.Black, 7.dp.toPx(), dot)
+                    drawCircle(Am.Accent, 5.5.dp.toPx(), dot)
+                }
+                if (enabled) RelativeDiscDrag(
+                    Modifier.fillMaxSize(),
+                    radius = half,
+                    current = { latest[chosen] },
+                    onEnd = state::endGesture,
+                ) { nextHue, nextAmount ->
+                    store(nextHue, nextAmount)
+                }
             }
         }
     }
@@ -497,16 +583,50 @@ internal fun ValueBox(text: String, chosen: Boolean, lit: Boolean, modifier: Mod
 }
 
 @Composable
-private fun BlipVoice(state: EditorState, param: EffectParam, raw: String, picked: Boolean, enabled: Boolean, set: (String) -> Unit) {
+private fun BlipVoice(state: EditorState, param: EffectParam, raw: String, picked: Boolean, enabled: Boolean, effectIndex: Int, set: (String) -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val index = state.effectIndex
+    val index = effectIndex
     val layerId = state.selectedId
     val picker = rememberDocumentPicker { uri -> if (uri != null && layerId != null) scope.launch { state.pickBlipSound(context, uri, layerId, index) } }
     val custom = app.absentmotion.audio.TextBlips.CUSTOM
     EffectChoice(param, raw, enabled, "textblips") { next ->
         val chosen = next.finiteFloat()?.roundToInt() == custom
         if (!chosen) set(next) else if (picked && raw.finiteFloat()?.roundToInt() != custom) set(next) else picker.launch()
+    }
+}
+
+@Composable
+private fun TextPhysicsColliderRow(state: EditorState, layer: Layer, param: EffectParam, raw: String, enabled: Boolean, set: (String) -> Unit) {
+    val candidates = remember(state.scene, layer.id) {
+        state.scene.layers.filter { it.id != layer.id && !it.hidden && it.kind in setOf("shape", "drawing", "text", "embedScene") }
+    }
+    val chosenId = raw.toLongOrNull()
+    val none = stringResource(R.string.text_physics_collider_none)
+    val chosenLabel = candidates.firstOrNull { it.id == chosenId }?.shownName() ?: none
+    var open by remember(param.id) { mutableStateOf(false) }
+    val rail = LocalRail.current
+    Row(Modifier.fillMaxWidth().height(if (rail) 46.dp else 38.dp).padding(start = if (rail) 12.dp else 8.dp, end = if (rail) 10.dp else 2.dp).alpha(if (enabled) 1f else 0.35f), verticalAlignment = Alignment.CenterVertically) {
+        Text(param.label, Modifier.width(if (rail) 96.dp else 70.dp).padding(end = 4.dp), color = Am.OnDark, maxLines = 2, lineHeight = if (rail) 16.sp else 13.sp,
+            autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(9.sp, if (rail) 14.sp else 12.sp, 0.5.sp))
+        Spacer(Modifier.width(4.dp))
+        Box(Modifier.weight(1f).height(if (rail) 34.dp else 30.dp)) {
+            Row(Modifier.fillMaxSize().clip(PanelShape).background(Color(0x33000000)).clickable(enabled = enabled, role = Role.DropdownList) { open = true }
+                .padding(start = 10.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(chosenLabel, Modifier.weight(1f), color = Am.Accent, fontSize = if (rail) 15.sp else 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.End)
+                Icon(app.absentmotion.ui.editor.ChromeIcons.ChevronDown, null, Modifier.padding(start = 4.dp).size(16.dp), tint = Am.Accent)
+            }
+            Presence(open) {
+                MenuPopup(DropOrRise, { open = false }) {
+                    Column(Modifier.heightIn(max = 360.dp).deskVerticalScroll()) {
+                        MenuRow(none) { set(""); open = false }
+                        candidates.forEach { target ->
+                            MenuRow(target.shownName()) { set(target.id.toString()); open = false }
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -528,9 +648,10 @@ private fun EffectChoice(param: EffectParam, raw: String, enabled: Boolean, effe
         if (param.options.size <= 3) Row(Modifier.weight(1f).height(if (rail) 34.dp else 30.dp).clip(PanelShape).selectableGroup(), Arrangement.spacedBy(1.dp)) {
             param.options.forEachIndexed { i, option ->
                 val on = i == chosen
-                Box(Modifier.weight(1f).fillMaxHeight().background(if (on) PanelDark else Am.FieldHi.copy(alpha = 0.3f))
+                Box(Modifier.weight(1f).fillMaxHeight().background(Am.FieldHi.copy(alpha = if (on) 0.75f else 0.3f))
                     .selectable(on, enabled, Role.RadioButton) { if (!on) pick(i) }.padding(horizontal = 4.dp), contentAlignment = Alignment.Center) {
-                    Text(option, color = if (on) Am.Accent else Am.OnDark, maxLines = 1, softWrap = false, textAlign = TextAlign.Center,
+                    Text(option.uppercase(java.util.Locale.getDefault()), color = if (on) Am.Accent else Am.OnDark, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                        maxLines = 1, softWrap = false, textAlign = TextAlign.Center,
                         autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(9.sp, if (rail) 14.sp else 13.sp, 0.5.sp))
                 }
             }
@@ -631,8 +752,8 @@ private fun EffectPalette(param: EffectParam, raw: String, enabled: Boolean, tar
 }
 
 @Composable
-private fun FaceTrackRow(state: EditorState, layer: Layer, instance: XmlNode, enabled: Boolean, objects: Boolean) {
-    val index = state.effectIndex
+private fun FaceTrackRow(state: EditorState, layer: Layer, instance: XmlNode, enabled: Boolean, objects: Boolean, effectIndex: Int) {
+    val index = effectIndex
     val scene = state.scene
     val face = remember(layer.node, instance, scene.fps) { scene.faceState(layer, instance) }
     Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 8.dp).alpha(if (enabled) 1f else 0.35f), verticalAlignment = Alignment.CenterVertically) {
@@ -649,29 +770,45 @@ private fun FaceTrackRow(state: EditorState, layer: Layer, instance: XmlNode, en
 }
 
 @Composable
-private fun StabilizerRow(state: EditorState, layer: Layer, instance: XmlNode, enabled: Boolean) {
-    val index = state.effectIndex
+private fun StabilizerRow(state: EditorState, layer: Layer, instance: XmlNode, enabled: Boolean, effectIndex: Int) {
+    val index = effectIndex
     val scene = state.scene
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val status = remember(layer.node, instance, scene.fps) { scene.stabState(layer, instance) }
-    var job by remember(layer.id) { mutableStateOf<kotlinx.coroutines.Job?>(null) }
-    var progress by remember(layer.id) { mutableFloatStateOf(0f) }
-    var note by remember(layer.id) { mutableStateOf<String?>(null) }
+    var job by remember(layer.id, effectIndex) { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    var progress by remember(layer.id, effectIndex) { mutableFloatStateOf(0f) }
+    var note by remember(layer.id, effectIndex) { mutableStateOf<String?>(null) }
     val failed = stringResource(R.string.track_motion_failed)
     val cancelled = stringResource(R.string.stabilizer_cancelled)
-    DisposableEffect(layer.id) { onDispose { job?.cancel() } }
+    DisposableEffect(layer.id, effectIndex) { onDispose { job?.cancel() } }
     fun analyze() {
         if (job != null) return
         val document = state.scene
         val uri = layer.mediaFill?.uri
+        val target = instance
+        val targetPath = target.child("stabpath")
+        val stabCount = layer.effects.count { it["id"] == app.absentmotion.editor.STABILIZER_EFFECT }
+        val stabBefore = layer.effects.take(index).count { it["id"] == app.absentmotion.editor.STABILIZER_EFFECT }
         progress = 0f
         note = null
         job = scope.launch {
             try {
                 val source = document.analyzeShake(context, layer.id) { withContext(Dispatchers.Main) { progress = it } }
                 if (source == null) note = failed
-                else state.edit { s -> if (s.layer(layer.id)?.mediaFill?.uri != uri) s else s.withStabSource(layer.id, index, source) }
+                else state.edit { s ->
+                    val currentLayer = s.layer(layer.id) ?: return@edit s
+                    val currentEffect = currentLayer.effects.getOrNull(index)
+                    val same = currentLayer.mediaFill?.uri == uri && currentEffect != null && (
+                        currentEffect === target || (
+                            currentEffect["id"] == app.absentmotion.editor.STABILIZER_EFFECT &&
+                            currentEffect.child("stabpath") == targetPath &&
+                            currentLayer.effects.count { it["id"] == app.absentmotion.editor.STABILIZER_EFFECT } == stabCount &&
+                            currentLayer.effects.take(index).count { it["id"] == app.absentmotion.editor.STABILIZER_EFFECT } == stabBefore
+                        )
+                    )
+                    if (!same) s else s.withStabSource(layer.id, index, source)
+                }
             } catch (_: kotlinx.coroutines.CancellationException) {
                 note = cancelled
             } catch (e: Exception) {

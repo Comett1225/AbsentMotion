@@ -156,6 +156,7 @@ internal fun SmoothSlowmoScreen(
     val activeOrientation = start?.media?.orientation ?: picked?.rotation ?: 0
     val activeFromMs = start?.fromMs ?: (range.startUs / 1000L).toInt()
     val activeSpanMs = start?.spanMs ?: (range.lengthUs / 1000L).toInt()
+    val beforeWindow = activeFromMs..(activeFromMs + activeSpanMs)
     val plan = remember(activeWidth, activeHeight, activeOrientation, activeFromMs, activeSpanMs, options, upright) {
         slowmoPlan(activeWidth, activeHeight, activeOrientation, activeFromMs, activeSpanMs, options, upright)
     }
@@ -245,7 +246,7 @@ internal fun SmoothSlowmoScreen(
 
     val startLabel = stringResource(if (missingBytes > 0) R.string.ai_download_and_start else R.string.smooth_slowmo_start)
     val canStart = activeUri != null && plan != null && !tooLong && !applying
-    val back = { if (work.running) work.cancel() else onClose() }
+    val back = { if (work.running) work.cancel() else if (!applying) onClose() }
 
     ToolSheet(
         stringResource(R.string.smooth_slowmo),
@@ -327,6 +328,7 @@ internal fun SmoothSlowmoScreen(
         if (done != null && beforeUri != null) {
             SmoothSlowmoCompare(
                 beforeUri = beforeUri,
+                beforeWindow = beforeWindow,
                 afterUri = Uri.fromFile(done.result.file),
                 showAfter = showAfter,
                 onSelect = { showAfter = it },
@@ -336,7 +338,7 @@ internal fun SmoothSlowmoScreen(
         } else if (start != null && beforeUri != null) {
             SectionTitle(start.name)
             Box(Modifier.fillMaxWidth().height(240.dp).clip(RoundedCornerShape(12.dp)).background(Am.Scrim)) {
-                key(beforeUri) { ExportMediaPreview(ExportKind.Video, listOf(beforeUri)) }
+                key(beforeUri, beforeWindow) { ExportMediaPreview(ExportKind.Video, listOf(beforeUri), window = beforeWindow) }
                 Text(
                     stringResource(R.string.ai_compare_before),
                     Modifier.align(Alignment.TopStart).padding(10.dp).clip(RoundedCornerShape(50))
@@ -441,6 +443,7 @@ private fun ModelChoice(model: SlowmoModel, about: Int, onClick: () -> Unit) {
 @Composable
 private fun SmoothSlowmoCompare(
     beforeUri: Uri,
+    beforeWindow: IntRange,
     afterUri: Uri,
     showAfter: Boolean,
     onSelect: (Boolean) -> Unit,
@@ -450,7 +453,7 @@ private fun SmoothSlowmoCompare(
     SectionTitle(stringResource(R.string.ai_compare))
     Box(Modifier.fillMaxWidth().height(260.dp).clip(RoundedCornerShape(12.dp)).background(Am.Scrim)) {
         val currentUri = if (showAfter) afterUri else beforeUri
-        key(showAfter, currentUri) { ExportMediaPreview(ExportKind.Video, listOf(currentUri)) }
+        key(showAfter, currentUri) { ExportMediaPreview(ExportKind.Video, listOf(currentUri), window = beforeWindow.takeUnless { showAfter }) }
         val badge = if (showAfter) {
             val fps = plan?.fps ?: options.fps
             "${stringResource(R.string.ai_compare_after)} · ${speedTag(options.speed)} · ${fps}fps"

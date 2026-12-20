@@ -1448,7 +1448,7 @@
     "Muro",
     "Hitbox"
    ],
-   "description": "Un muro invisibile per un personaggio 2D Sprite Controller. Aggiungilo a qualsiasi livello, un livello nullo va bene, e scegli un quadrato, un triangolo o un cerchio con larghezza e altezza proprie; si sposta, ruota e scala anche insieme al livello. Mentre guidi un personaggio con il joystick, questo non può entrare nel collider e scivola lungo il bordo. Il contorno si vede solo quando il livello è selezionato o il controller è aperto, e il collider non cambia mai l'aspetto del livello né l'esportazione.",
+   "description": "Un muro invisibile per Sprite Controller e Fisica del testo. Aggiungilo a qualsiasi livello, un livello nullo va bene, e scegli un quadrato, un triangolo o un cerchio con larghezza e altezza proprie; si sposta, ruota e scala anche insieme al livello. Il contorno si vede solo quando il livello è selezionato o il controller è aperto, e il collider non cambia mai l'aspetto del livello né l'esportazione.",
    "name": "Collider 2D",
    "params": {
     "height": {
@@ -6834,6 +6834,9 @@
    }
   },
   "radialblur": {
+   "aliases": [
+    "Sfocatura radiale"
+   ],
    "description": "Applica una sfocatura zoom radiale con intensità regolabile, calcolando la media dei campioni lungo i raggi che partono da un punto centrale. Con Adattivo le scie crescono con la distanza dal centro; se disattivato, tutte le scie hanno la stessa lunghezza.",
    "name": "Sfocatura zoom",
    "params": {
@@ -9348,6 +9351,62 @@
     }
    }
   },
+  "textphysics": {
+   "description": "Fa cadere le lettere per gravità e le frantuma quando toccano i bordi dello schermo, un pavimento o un altro livello. Per impostazione predefinita usa Bordi dello schermo; scegli Pavimento per regolare l'altezza del pavimento, oppure Livello per scontrarti con un altro livello del progetto.",
+   "name": "Fisica del testo",
+   "params": {
+    "bounce": {
+     "label": "Rimbalzo"
+    },
+    "colliderLayer": {
+     "label": "Livello"
+    },
+    "colliderMode": {
+     "label": "Collisione",
+     "options": [
+      "Pavimento",
+      "Livello",
+      "Bordi dello schermo"
+     ]
+    },
+    "fadeAfterImpact": {
+     "label": "Dissolvenza"
+    },
+    "fadeDelay": {
+     "label": "Ritardo dissolvenza"
+    },
+    "fadeDuration": {
+     "label": "Durata dissolvenza"
+    },
+    "floorY": {
+     "label": "Altezza pavimento"
+    },
+    "friction": {
+     "label": "Attrito"
+    },
+    "gravity": {
+     "label": "Gravità"
+    },
+    "gravityAngle": {
+     "label": "Direzione"
+    },
+    "seed": {
+     "label": "Seed"
+    },
+    "shatterForce": {
+     "label": "Forza di dispersione"
+    },
+    "solidUntilImpact": {
+     "label": "Solido fino all'impatto"
+    },
+    "spin": {
+     "label": "Rotazione"
+    },
+    "startTime": {
+     "label": "Ora di inizio"
+    }
+   }
+  },
   "textprogress": {
    "description": "Mostra il testo tra inizio e fine, per carattere, parola o riga, con dissolvenze, scorrimenti, ridimensionamenti o sfocature facoltativi.",
    "name": "Avanzamento testo",
@@ -9869,6 +9928,33 @@
       "Classico",
       "Standard"
      ]
+    }
+   }
+  },
+  "timeslice": {
+   "aliases": [
+    "Slit scan",
+    "Spostamento temporale"
+   ],
+   "description": "Divide il fotogramma in strisce o anelli e mostra il livello in un momento diverso in ciascuno, così il movimento si sfasa e si sfuma tra le sezioni. Funziona con video, immagini, testo e forme.",
+   "name": "Time slice",
+   "params": {
+    "direction": {
+     "label": "Direzione",
+     "options": [
+      "Da sinistra a destra",
+      "Da destra a sinistra",
+      "Dall’alto in basso",
+      "Dal basso in alto",
+      "Dal centro verso l’esterno",
+      "Dai bordi verso il centro"
+     ]
+    },
+    "frames": {
+     "label": "Fotogrammi per sezione"
+    },
+    "slices": {
+     "label": "Sezioni"
     }
    }
   },

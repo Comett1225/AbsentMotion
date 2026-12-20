@@ -241,7 +241,7 @@ internal class Mux(
     private val endedEarly = ArrayList<Int>()
 
     private inline fun <T> guarded(otherwise: T, op: () -> T): T {
-        if (broken) return otherwise
+        if (broken || released) return otherwise
         return try { op() } catch (t: Exception) { broken = true; onError(t); otherwise }
     }
 
@@ -284,6 +284,6 @@ internal class Mux(
     }
 
     @Synchronized fun release() {
-        if (!released) { released = true; runCatching { sink.release() } }
+        if (!released) { released = true; broken = true; runCatching { sink.release() } }
     }
 }

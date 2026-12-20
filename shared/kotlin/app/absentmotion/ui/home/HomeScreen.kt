@@ -300,7 +300,12 @@ fun HomeScreen(
                 val fill = Modifier.weight(1f)
                 if (page == 3) CommunityTab(fill, engine, settings::importTheme) { onImportFile(Uri.fromFile(it)) }
                 else if (page == 2) ToolsTab(fill, store, settings, customizingTools, { customizingTools = it }, onImportLink = { onImportLink?.invoke() }) { id -> version++; onOpen(id) }
-                else if (page == 1) TemplatesTab(version + changes, onTemplate, onTemplateProject, fill, query, engine) else {
+                else if (page == 1) TemplatesTab(version + changes, onTemplate, onTemplateProject, fill, query, engine)
+                else if (tab == 2) Column(fill) {
+                    Spacer(Modifier.height(if (wide) 8.dp else 24.dp))
+                    Chips(tab, { tab = it }, wide, onImportLink)
+                    TemplatesTab(version + changes, onTemplate, onTemplateProject, Modifier.weight(1f), query, engine, presetsOnly = true)
+                } else {
                     val assets = tab == 1
                     val drop = homeFileDropArea(dropEnabled && !drawer.isOpen && !settingsOpen && !creating && deletingMany == null && toReport.isEmpty()) {
                         pills.receive(it, assets, onHomeImport)
@@ -737,6 +742,7 @@ private fun Chips(tab: Int, onTab: (Int) -> Unit, crisp: Boolean, onImportLink: 
     ) {
         Chip(stringResource(R.string.home_tab_projects), tab == 0, crisp) { onTab(0) }
         Chip(stringResource(R.string.home_tab_assets), tab == 1, crisp) { onTab(1) }
+        Chip(stringResource(R.string.presets), tab == 2, crisp) { onTab(2) }
     }
 }
 
@@ -939,6 +945,9 @@ private fun Thumbnail(info: ProjectInfo, version: Int, cache: MutableMap<String,
         if (decoded != null) {
             cache[info.id] = Thumb(stamp, decoded)
             value = decoded
+        } else {
+            cache.remove(info.id)
+            value = null
         }
     }
     Box(modifier.size(80.dp).clip(RoundedCornerShape(8.dp)).background(Am.HomePanel)) {

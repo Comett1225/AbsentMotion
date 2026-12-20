@@ -45,6 +45,7 @@ import kotlin.math.roundToInt
 fun main(args: Array<String>) {
     System.getProperty("am.startMarker")?.let { runCatching { File(it).delete() } }
     if (args.firstOrNull() == app.absentmotion.engine.GpuGuard.PROBE) { app.absentmotion.engine.GpuGuard.probeChild(); return }
+    if (args.firstOrNull() == app.absentmotion.export.EncoderGuard.PROBE) { app.absentmotion.export.EncoderGuard.probeChild(); return }
     app.absentmotion.desk.DeskMemory.tune()
     System.setProperty("apple.awt.application.appearance", "system")
     app.absentmotion.ui.home.localFeed()?.let { app.absentmotion.ui.home.Updates.source = it }
@@ -69,6 +70,7 @@ fun main(args: Array<String>) {
     val files = DeskOpen.fromArguments(args)
     if (!DeskInstance.claim(files)) return
     runCatching { app.absentmotion.engine.GpuGuard.start() }
+    runCatching { app.absentmotion.export.EncoderGuard.start() }
     DeskOpen.offer(files)
     DeskOpen.listenForFiles()
     DeskInstance.serve { DeskOpen.offer(it); DeskOpen.raise() }

@@ -361,7 +361,7 @@ private fun SidePanels(state: EditorState, addLibrary: AddLibrary, textEdit: Boo
 fun PhoneScreen(fillWidth: Dp = 0.dp, onDismiss: () -> Unit = {}, title: String? = null, sheet: Boolean = false, onConfirm: (() -> Unit)? = null, plain: Boolean = false, content: @Composable () -> Unit) {
     if (deskLayout && LocalDeskEditor.current) {
         if (sheet) DeskSheetHost(onDismiss, content)
-        else DeskDialog(title, if (fillWidth == Dp.Infinity) Dp.Infinity else null, onDismiss, height = if (fillWidth == Dp.Infinity) Dp.Infinity else null, onConfirm = onConfirm, outside = fillWidth != Dp.Infinity, content = content)
+        else DeskDialog(title, fillWidth.takeIf { it > 0.dp }, onDismiss, height = if (fillWidth == Dp.Infinity) Dp.Infinity else null, onConfirm = onConfirm, outside = fillWidth != Dp.Infinity, content = content)
         return
     }
     if (!LocalWide.current && !(LocalTablet.current && !plain)) {

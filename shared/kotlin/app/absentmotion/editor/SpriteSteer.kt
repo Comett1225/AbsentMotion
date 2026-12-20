@@ -126,8 +126,11 @@ internal fun Scene.colliderOutline(layer: Layer, effect: XmlNode, timeMs: Int): 
     }
 }
 
+internal fun Layer.enabledColliders(): List<XmlNode> =
+    effects.filter { it["id"] == COLLIDER_EFFECT && it["hidden"] != "true" }
+
 internal fun Scene.colliders(timeMs: Int, skip: Long): List<FloatArray> = layers.filter { it.id != skip && it.activeAt(timeMs) }.flatMap { layer ->
-    layer.effects.filter { it["id"] == COLLIDER_EFFECT && it["hidden"] != "true" }.map { colliderOutline(layer, it, timeMs) }
+    layer.enabledColliders().map { colliderOutline(layer, it, timeMs) }
 }
 
 internal const val SpriteKeyTag = "sprite"

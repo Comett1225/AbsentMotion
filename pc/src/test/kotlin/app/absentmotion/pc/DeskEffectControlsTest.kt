@@ -58,10 +58,10 @@ class DeskEffectControlsTest {
             runOnIdle { editor.keypad = null; editor.effectIndex = 1 }
             settle()
 
-            onAllNodesWithText("Inside Tiles").filter(hasClickAction()).onFirst().performClick()
+            onAllNodesWithText("INSIDE TILES").filter(hasClickAction()).onFirst().performClick()
             settle()
             assertEquals(2f, value(1, "sizing").toFloat(), 0f)
-            assertTrue(onAllNodesWithText("Inside Tiles").filter(isSelected()).fetchSemanticsNodes().isNotEmpty())
+            assertTrue(onAllNodesWithText("INSIDE TILES").filter(isSelected()).fetchSemanticsNodes().isNotEmpty())
             runOnIdle { editor.effectIndex = 2 }
             settle()
 

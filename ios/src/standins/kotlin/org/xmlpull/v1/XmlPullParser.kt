@@ -34,9 +34,11 @@ class SimpleXmlParser : XmlPullParser {
     private var event = XmlPullParser.START_DOCUMENT
     private var tag: String? = null
     private var content: String? = null
+    private val attrNamespaces = ArrayList<String>()
     private val attrNames = ArrayList<String>()
     private val attrValues = ArrayList<String>()
     private val stack = ArrayList<String>()
+    private val nsStack = ArrayList<Map<String, String>>()
     private var pendingEnd: String? = null
 
     override fun setFeature(name: String, state: Boolean) {
@@ -49,6 +51,7 @@ class SimpleXmlParser : XmlPullParser {
         pos = 0
         event = XmlPullParser.START_DOCUMENT
         stack.clear()
+        nsStack.clear()
         pendingEnd = null
     }
 
@@ -59,7 +62,12 @@ class SimpleXmlParser : XmlPullParser {
     override val depth: Int get() = stack.size
     override fun getAttributeName(index: Int): String = attrNames[index]
     override fun getAttributeValue(index: Int): String = attrValues[index]
-    override fun getAttributeValue(namespace: String?, name: String): String? = attrNames.indexOf(name).takeIf { it >= 0 }?.let { attrValues[it] }
+    override fun getAttributeValue(namespace: String?, name: String): String? {
+        for (i in attrNames.indices) {
+            if (attrNames[i] == name && (namespace == null || attrNamespaces[i] == namespace)) return attrValues[i]
+        }
+        return null
+    }
 
     private fun fail(message: String): Nothing = throw XmlPullParserException("$message (position $pos)")
     private fun local(n: String) = if (namespaces) n.substringAfter(':') else n
@@ -76,6 +84,7 @@ class SimpleXmlParser : XmlPullParser {
     }
 
     override fun next(): Int {
+        attrNamespaces.clear()
         attrNames.clear()
         attrValues.clear()
         content = null
@@ -83,6 +92,7 @@ class SimpleXmlParser : XmlPullParser {
             pendingEnd = null
             tag = it
             stack.removeAt(stack.lastIndex)
+            if (nsStack.isNotEmpty()) nsStack.removeAt(nsStack.lastIndex)
             event = XmlPullParser.END_TAG
             return event
         }
@@ -93,6 +103,7 @@ class SimpleXmlParser : XmlPullParser {
                 tag = null
                 return event
             }
+            fail("Unexpected content after root element")
         }
         val text = StringBuilder()
         while (pos < src.length) {
@@ -195,11 +206,14 @@ class SimpleXmlParser : XmlPullParser {
             pos++
             if (stack.isEmpty() || local(stack.last()) != n) fail("End tag </$n> does not match")
             stack.removeAt(stack.lastIndex)
+            if (nsStack.isNotEmpty()) nsStack.removeAt(nsStack.lastIndex)
             tag = n
             event = XmlPullParser.END_TAG
             return event
         }
         val raw = readName()
+        val scope = HashMap<String, String>(nsStack.lastOrNull().orEmpty())
+        val rawAttrs = ArrayList<Pair<String, String>>()
         while (true) {
             skipSpace()
             if (pos >= src.length) fail("Unterminated tag")
@@ -233,11 +247,22 @@ class SimpleXmlParser : XmlPullParser {
                     pos++
                 }
             }
-            if (namespaces && (an == "xmlns" || an.startsWith("xmlns:"))) continue
+            if (namespaces && an == "xmlns") scope[""] = value.toString()
+            else if (namespaces && an.startsWith("xmlns:")) scope[an.substring(6)] = value.toString()
+            else rawAttrs += an to value.toString()
+        }
+        for ((an, v) in rawAttrs) {
+            if (namespaces && ':' in an) {
+                val prefix = an.substringBefore(':')
+                attrNamespaces += if (prefix == "xml") "http://www.w3.org/XML/1998/namespace" else scope[prefix].orEmpty()
+            } else {
+                attrNamespaces += ""
+            }
             attrNames += local(an)
-            attrValues += value.toString()
+            attrValues += v
         }
         stack += raw
+        nsStack += scope
         tag = local(raw)
         event = XmlPullParser.START_TAG
         return event

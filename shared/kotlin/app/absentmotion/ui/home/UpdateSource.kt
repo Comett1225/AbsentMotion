@@ -18,11 +18,11 @@ internal interface UpdateSource {
 internal val GitHubReleaseAssetHosts = setOf("objects.githubusercontent.com", "release-assets.githubusercontent.com")
 
 internal object GitHubSource : UpdateSource {
-    private val repository = HOME_PAGE.removePrefix("https://github.com/").lowercase(Locale.ROOT)
-    override val releases = "https://api.github.com/repos/" + HOME_PAGE.removePrefix("https://github.com/") + "/releases?per_page=10"
+    private val repository = UPDATE_HOME.removePrefix("https://github.com/").lowercase(Locale.ROOT)
+    override val releases = "https://api.github.com/repos/" + UPDATE_HOME.removePrefix("https://github.com/") + "/releases?per_page=10"
     override val signers = setOf(RELEASE_SIGNER)
 
-    override fun asset(tag: String, name: String) = "$HOME_PAGE/releases/download/$tag/$name"
+    override fun asset(tag: String, name: String) = "$UPDATE_HOME/releases/download/$tag/$name"
 
     override fun allows(url: URI, first: Boolean): Boolean {
         if (!url.isAbsolute || url.isOpaque || !url.scheme.equals("https", ignoreCase = true)) return false

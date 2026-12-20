@@ -27,6 +27,10 @@ internal class EncoderFeed(input: Surface, width: Int, height: Int, turn: Boolea
         HardwareBuffer.USAGE_GPU_COLOR_OUTPUT or HardwareBuffer.USAGE_GPU_SAMPLED_IMAGE) }
     private val copy = try { EncoderCopy(input, turn, padRight, padBottom) } catch (t: Throwable) { buffers.forEach { it.close() }; throw t }
     private val copier = Executors.newSingleThreadExecutor { Thread(it, "am-export-copy").apply { isDaemon = true } }
+    private val closeLock = Any()
+    private var closed = false
+    private var active = false
+    private var released = false
     private val copies = arrayOfNulls<Future<Boolean>>(2)
     private var sent = 0
     var waitedNs = 0L
@@ -38,9 +42,29 @@ internal class EncoderFeed(input: Surface, width: Int, height: Int, turn: Boolea
 
     suspend fun ready(): Boolean = done(sent % 2)
 
+    private fun releaseNative() {
+        if (released) return
+        released = true
+        copy.close()
+        buffers.forEach { it.close() }
+    }
+
     fun send(presentNs: Long) {
         val buffer = next
-        copies[sent++ % 2] = copier.submit<Boolean> { copy.copy(buffer, presentNs) }
+        copies[sent++ % 2] = copier.submit<Boolean> {
+            synchronized(closeLock) {
+                if (closed) return@submit false
+                active = true
+            }
+            try {
+                copy.copy(buffer, presentNs)
+            } finally {
+                synchronized(closeLock) {
+                    active = false
+                    if (closed) releaseNative()
+                }
+            }
+        }
     }
 
     suspend fun flush(): Boolean = done(sent % 2) and done((sent + 1) % 2)
@@ -67,10 +91,10 @@ internal class EncoderFeed(input: Surface, width: Int, height: Int, turn: Boolea
     override fun close() {
         copies.forEach { it?.let { f -> runCatching { f.get(CLOSE_TIMEOUT_MS, java.util.concurrent.TimeUnit.MILLISECONDS) }.onFailure { f.cancel(true) } } }
         copier.shutdownNow()
-        val stopped = runCatching { copier.awaitTermination(CLOSE_TIMEOUT_MS, java.util.concurrent.TimeUnit.MILLISECONDS) }.getOrDefault(false)
-        if (stopped) {
-            copy.close()
-            buffers.forEach { it.close() }
+        runCatching { copier.awaitTermination(CLOSE_TIMEOUT_MS, java.util.concurrent.TimeUnit.MILLISECONDS) }
+        synchronized(closeLock) {
+            closed = true
+            if (!active) releaseNative()
         }
     }
 

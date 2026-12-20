@@ -14,6 +14,8 @@ val appAbi = providers.gradleProperty("amAbi").getOrElse("arm64-v8a")
 require(appAbi in setOf("arm64-v8a", "x86_64")) { "amAbi must be arm64-v8a or x86_64, not $appAbi" }
 val toolVerificationOff = providers.gradleProperty("toolVerificationOff").orNull == "true"
 val testCopy = providers.gradleProperty("amTest").orNull == "true"
+val testerBuild = providers.gradleProperty("testerBuild").orNull == "true"
+require(!(testerBuild && testCopy)) { "testerBuild and amTest are separate apps: pick one" }
 val testModels = providers.gradleProperty("amTestModels").orNull?.takeIf { testCopy }
 val testModelAssets = layout.buildDirectory.dir("generated/testModels")
 if (toolVerificationOff && gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) || it.contains("bundle", ignoreCase = true) || it == "build" || it == "assemble" }) {
@@ -35,15 +37,16 @@ android {
     ndkVersion = "30.0.16248370"
 
     defaultConfig {
-        applicationId = if (testCopy) "app.absentmotion.test" else "app.absentmotion"
+        applicationId = if (testCopy) "app.absentmotion.test" else if (testerBuild) "app.absentmotion.tester" else "app.absentmotion"
         if (testCopy) versionNameSuffix = "-test"
-        manifestPlaceholders["appLabel"] = if (testCopy) "AbsentMotion Test" else "AbsentMotion"
+        manifestPlaceholders["appLabel"] = if (testCopy) "AbsentMotion Test" else if (testerBuild) "AbsentMotion Tester" else "AbsentMotion"
         minSdk = 33
         targetSdk = 37
         versionCode = appVersion.getProperty("versionCode").toInt()
         versionName = appVersion.getProperty("versionName")
         buildConfigField("boolean", "COMPATIBLE", "false")
         buildConfigField("boolean", "TOOL_VERIFY_OFF", "false")
+        buildConfigField("boolean", "TESTER", testerBuild.toString())
         externalNativeBuild {
             cmake { arguments += listOf("-DANDROID_STL=c++_static") }
         }
@@ -72,10 +75,10 @@ android {
 
     buildTypes {
         debug {
-            buildConfigField("boolean", "TOOL_VERIFY_OFF", toolVerificationOff.toString())
+            buildConfigField("boolean", "TOOL_VERIFY_OFF", (toolVerificationOff || testerBuild).toString())
         }
         release {
-            buildConfigField("boolean", "TOOL_VERIFY_OFF", "false")
+            buildConfigField("boolean", "TOOL_VERIFY_OFF", testerBuild.toString())
             signingConfig = signingConfigs.findByName("release")
             vcsInfo.include = false
             isMinifyEnabled = true
@@ -169,7 +172,9 @@ abstract class PackLanguages : DefaultTask() {
         val to = output.get().asFile
         to.deleteRecursively()
         val lighter = slow.orNull?.asFile
-        val languages = from.resolve("help").listFiles().orEmpty().filter { it.isDirectory && it.name !in setOf("assets", "effects") }.map { it.name }.sorted()
+        val helpLanguages = from.resolve("help").listFiles().orEmpty().filter { it.isDirectory && it.name !in setOf("assets", "effects") }.map { it.name }
+        val effectLanguages = from.resolve("effects/i18n").listFiles().orEmpty().filter { it.isFile && it.extension == "json" }.map { it.nameWithoutExtension }
+        val languages = (helpLanguages + effectLanguages).distinct().sorted()
         val packed = languages.map { "help/$it/" } + "effects/i18n/"
         from.walkTopDown().filter { it.isFile && !it.name.startsWith(".") }.forEach { file ->
             val path = file.relativeTo(from).invariantSeparatorsPath
@@ -227,6 +232,7 @@ tasks.withType<Test>().configureEach {
 }
 
 dependencies {
+    implementation("org.dyn4j:dyn4j:5.0.2")
     implementation(platform("androidx.compose:compose-bom:2026.09.00"))
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.foundation:foundation")

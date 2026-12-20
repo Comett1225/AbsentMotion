@@ -99,10 +99,25 @@ import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.ui.res.stringResource
 import app.absentmotion.R
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animate
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.TileMode
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.ui.graphics.graphicsLayer
@@ -134,8 +149,11 @@ import kotlin.math.sign
 import app.absentmotion.ui.HoldName
 
 internal val LocalBlockedCategory = androidx.compose.runtime.staticCompositionLocalOf<String?> { null }
+internal val LocalLayerKind = androidx.compose.runtime.staticCompositionLocalOf<String?> { null }
 
-internal fun EffectDefinition.usable(blocked: String?): Boolean = available && (blocked == null || category != blocked || id == "absent.pagecurl")
+internal fun EffectDefinition.usable(blocked: String?, layerKind: String? = null): Boolean =
+    available && (blocked == null || category != blocked || id == "absent.pagecurl") &&
+        (layerKind == null || id != "absent.textphysics" || layerKind == "text")
 
 internal fun blockedCategory(layer: app.absentmotion.model.Layer?): String? = if (layer?.kind == "model") "3d" else null
 
@@ -173,18 +191,57 @@ private val NewBadgeNeon = androidx.compose.ui.graphics.Brush.linearGradient(lis
 private fun NeonLabel(text: String, size: androidx.compose.ui.unit.TextUnit, line: androidx.compose.ui.unit.TextUnit, outline: Float, modifier: Modifier) {
     Box(modifier) {
         Text(text, color = Color.Black, fontSize = size, lineHeight = line, fontWeight = FontWeight.Black, maxLines = 1,
-            style = androidx.compose.ui.text.TextStyle(drawStyle = androidx.compose.ui.graphics.drawscope.Stroke(width = outline, join = androidx.compose.ui.graphics.StrokeJoin.Round)))
+            style = androidx.compose.ui.text.TextStyle(drawStyle = Stroke(width = outline, join = StrokeJoin.Round)))
         Text(text, fontSize = size, lineHeight = line, fontWeight = FontWeight.Black, maxLines = 1,
-            style = androidx.compose.ui.text.TextStyle(brush = NewBadgeNeon, shadow = androidx.compose.ui.graphics.Shadow(Color(0x99FF2D95), blurRadius = 8f)))
+            style = androidx.compose.ui.text.TextStyle(brush = NewBadgeNeon, shadow = Shadow(Color(0x99FF2D95), blurRadius = 8f)))
+    }
+}
+
+@Composable
+private fun AnimatedNewCategoryLabel(text: String, size: androidx.compose.ui.unit.TextUnit, line: androidx.compose.ui.unit.TextUnit, outline: Float, modifier: Modifier) {
+    val accent = Am.Accent
+    val accentLit = Am.AccentLit
+    val accentGlow = Am.AccentGlow
+    val colors = remember(accent, accentLit, accentGlow) { listOf(accent, accentLit, accentGlow, accentLit, accent) }
+    val transition = rememberInfiniteTransition(label = "new-category-shimmer")
+    val phase = transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(durationMillis = 3600, easing = LinearEasing), RepeatMode.Restart),
+        label = "new-category-phase",
+    )
+    Box(modifier) {
+        Text(text, color = Color.Black, fontSize = size, lineHeight = line, fontWeight = FontWeight.Black, maxLines = 1,
+            style = TextStyle(drawStyle = Stroke(width = outline, join = StrokeJoin.Round), shadow = Shadow(accent.copy(alpha = 0.55f), blurRadius = 8f)))
+        Text(
+            text,
+            Modifier.graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen).drawWithCache {
+                val span = this.size.width.coerceAtLeast(1f) * 2f
+                val brush = Brush.linearGradient(colors = colors, start = Offset.Zero, end = Offset(span, 0f), tileMode = TileMode.Repeated)
+                onDrawWithContent {
+                    drawContent()
+                    val offset = phase.value * span
+                    translate(left = offset) {
+                        drawRect(brush = brush, topLeft = Offset(-offset, 0f), size = this.size, blendMode = BlendMode.SrcIn)
+                    }
+                }
+            },
+            color = Color.White,
+            fontSize = size,
+            lineHeight = line,
+            fontWeight = FontWeight.Black,
+            maxLines = 1,
+        )
     }
 }
 
 @Composable
 fun EffectBrowser(state: EditorState) {
     val blocked = if (state.effectTargets == null) blockedCategory(state.selectedLayer) else null
+    val layerKind = if (state.effectTargets == null) state.selectedLayer?.kind else null
     val context = LocalContext.current
     val importer = remember(state.engine, context) { AddedEffectImport(context) { state.engine } }
-    CompositionLocalProvider(LocalBlockedCategory provides blocked, LocalAddedEffectImport provides importer, LocalAllPacksMerged provides state.settings.packsInCategories) {
+    CompositionLocalProvider(LocalBlockedCategory provides blocked, LocalLayerKind provides layerKind, LocalAddedEffectImport provides importer, LocalAllPacksMerged provides state.settings.packsInCategories) {
         val pickFile = rememberAddedEffectPicker(importer)
         BrowserBody(state, pickFile)
         AddedEffectDialogs(importer, pickFile = pickFile)
@@ -194,6 +251,7 @@ fun EffectBrowser(state: EditorState) {
 @Composable
 private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
     val blocked = LocalBlockedCategory.current
+    val layerKind = LocalLayerKind.current
     val catalog by state.engine.effects.collectAsState()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -208,6 +266,13 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
     val layer = state.selectedLayer
     val audio = layer?.kind == "audio"
     val hasSound = audio || layer?.mediaFill?.video == true
+    LaunchedEffect(ai, layer?.id) {
+        val action = QuickAiRequest.action ?: return@LaunchedEffect
+        val targetId = QuickAiRequest.layerId
+        QuickAiRequest.action = null
+        QuickAiRequest.layerId = null
+        if (targetId == layer?.id && action.unavailable(layer) == null && ai.running == null) ai.apply(action)
+    }
     var category by remember { mutableStateOf<String?>(state.effectCategory ?: if (audio) "audio" else null) }
     var creator by remember { mutableStateOf<String?>(null) }
     var packCategory by remember { mutableStateOf<String?>(null) }
@@ -316,11 +381,11 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
         history.edit().putString("habits", habits.encode()).apply()
     }
     fun add(effect: EffectDefinition, preset: EffectPreset? = null) {
-        if (!effect.usable(blocked)) return
+        if (!effect.usable(blocked, layerKind)) return
         app.absentmotion.library.CrashLogs.note("added effect ${effect.id}")
         val targets = state.effectTargets
         if (targets != null) {
-            val added = state.addEffectToChosen(targets, skip = { !effect.usable(blockedCategory(it)) }) { layer: app.absentmotion.model.Layer -> effect.instance(preset, layer.endTime - layer.startTime) }
+            val added = state.addEffectToChosen(targets, skip = { !effect.usable(blockedCategory(it), it.kind) }) { layer: app.absentmotion.model.Layer -> effect.instance(preset, layer.endTime - layer.startTime) }
             if (added == 0) app.absentmotion.platform.Toast.makeText(context, context.getString(R.string.effects_paste_no_target), app.absentmotion.platform.Toast.LENGTH_LONG).show() else learn(effect)
             recent = (listOf(effect.id) + recent.filterNot { it == effect.id }).take(40)
             history.edit().putString("recent", recent.joinToString("|")).apply()
@@ -334,7 +399,7 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
         state.effectIndex = (state.selected?.effects?.size ?: 0) - 1
         close()
     }
-    fun pick(effect: EffectDefinition) { if (!effect.isAdded && effect.usable(blocked)) add(effect) else detail = effect }
+    fun pick(effect: EffectDefinition) { if (!effect.isAdded && effect.usable(blocked, layerKind)) add(effect) else detail = effect }
     fun editAudio(index: Int) {
         state.audioFxFocus = index
         state.panel = EditorPanel.Tools
@@ -877,7 +942,7 @@ private fun EffectsCategoryTile(
         }
         Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.55f)))
         if (key == "new") {
-            NeonLabel(name, 16.sp, 20.sp, 5f, Modifier.padding(horizontal = 8.dp))
+            AnimatedNewCategoryLabel(name, 16.sp, 20.sp, 5f, Modifier.padding(horizontal = 8.dp))
         } else if (deskLayout) {
             Text(name, Modifier.padding(horizontal = 8.dp), color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, maxLines = 1)
         } else {
@@ -905,7 +970,7 @@ private fun EffectTile(catalog: EffectCatalog, effect: EffectDefinition, width: 
     val scope = rememberCoroutineScope()
     var menu by remember(effect.id) { mutableStateOf(false) }
     val hold: () -> Unit = if (effect.isAdded && importer != null) ({ menu = true }) else onLongClick
-    Column(Modifier.width(width.dp).tutorialTarget(target).tutorialGuard().pressScale(press, TilePress).alpha(if (effect.usable(LocalBlockedCategory.current)) 1f else 0.35f).clip(RoundedCornerShape(6.dp)).hoverFill(6.dp, Am.Field).handCursor()
+    Column(Modifier.width(width.dp).tutorialTarget(target).tutorialGuard().pressScale(press, TilePress).alpha(if (effect.usable(LocalBlockedCategory.current, LocalLayerKind.current)) 1f else 0.35f).clip(RoundedCornerShape(6.dp)).hoverFill(6.dp, Am.Field).handCursor()
         .rightClick(hold).combinedClickable(press, LocalIndication.current, onClick = onClick, onLongClick = hold).padding(5.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Box {
             Thumbnail(catalog, preset?.let(effect::thumbnail) ?: effect.thumbnail, Modifier.size((width - 7).dp).clip(RoundedCornerShape(5.dp)))

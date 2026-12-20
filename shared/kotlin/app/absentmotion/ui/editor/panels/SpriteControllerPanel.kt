@@ -529,13 +529,16 @@ private fun SpriteSetup(state: EditorState, layer: Layer, advanced: Boolean, onA
         scope.launch {
             val declared = imageDeclaration(context, uri)
             if (declared == null) Toast.makeText(context, failed, Toast.LENGTH_SHORT).show()
-            else sheet = state.keepCopy(context, declared)
+            else sheet = declared
         }
     }
     sheet?.let { media ->
         SpriteSheetDialog(media, onDismiss = { sheet = null }) { frames ->
             sheet = null
-            if (frames.isNotEmpty()) addFrames(listOf(media), frames)
+            if (frames.isNotEmpty()) scope.launch {
+                val kept = state.keepCopy(context, media)
+                addFrames(listOf(kept), frames)
+            }
         }
     }
     if (renaming) RenameStateDialog(chosen.name, onDismiss = { renaming = false }) { name ->

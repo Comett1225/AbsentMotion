@@ -101,7 +101,7 @@ internal fun VoiceSheet(state: EditorState, onClose: () -> Unit) {
             finally { job = null }
         }
     }
-    fun dismiss() { job?.cancel() ?: onClose() }
+    fun dismiss() { job?.cancel(); onClose() }
 
     val fade = app.absentmotion.ui.theme.rememberWindowFade(::dismiss)
     Dialog(fade::close, sheetDialogProperties()) {

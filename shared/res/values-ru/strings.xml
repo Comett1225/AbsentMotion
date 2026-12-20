@@ -179,11 +179,8 @@
     <string name="settings_vibration">Вибрация</string>
     <string name="settings_timeline_snap">Привязка на таймлайне</string>
     <string name="settings_legacy_rotation_dial">Классический диск поворота</string>
-    <string name="settings_unsigned_tools">Разрешить неподписанные инструменты</string>
-    <string name="settings_unsigned_tools_title">Разрешить неподписанные инструменты?</string>
-    <string name="settings_unsigned_tools_text">Тогда в Инструментах можно будет добавлять инструменты из файла, например чтобы проверить свой. AbsentMotion не проверял эти инструменты, поэтому добавляйте только те, которым доверяете. Инструмент всё равно может делать только то, что разрешают его права.</string>
-    <string name="settings_unsigned_tools_allow">Разрешить</string>
     <string name="editor_missing_media_list">Эти файлы были перемещены или удалены. Замените один, чтобы исправить все слои, использующие файл с этим именем.</string>
+    <string name="editor_find_missing_media">Найти на устройстве</string>
     <plurals name="editor_missing_layers">
         <item quantity="one">Используется в %1$s слое</item>
         <item quantity="few">Используется в %1$s слоях</item>
@@ -197,6 +194,11 @@
     <string name="settings_emoji">Стиль эмодзи</string>
     <string name="settings_emoji_system">Системные</string>
     <string name="settings_emoji_android">Android</string>
+    <string name="settings_emoji_change">Изменить</string>
+    <string name="settings_emoji_custom">Свой</string>
+    <string name="settings_emoji_invalid">Недопустимый файл шрифта эмодзи</string>
+    <string name="settings_emoji_missing">Файл шрифта эмодзи отсутствует</string>
+    <string name="settings_emoji_too_large">Шрифт эмодзи превышает 32 МБ</string>
     <string name="settings_keep_media_copies">Хранить копию импортированных медиа в проекте</string>
     <string name="settings_bundles_folder">Папка пакетов</string>
     <string name="settings_bundles_default">Использовать папку пакетов по умолчанию</string>
@@ -316,6 +318,7 @@
     <string name="settings_level_low">Низкий</string>
     <string name="settings_level_high">Высокий</string>
     <string name="settings_level_ultra">Ультра</string>
+    <string name="settings_preview_auto">Авто</string>
     <string name="settings_preview_full">Полное</string>
     <string name="settings_preview_half">Половина</string>
     <string name="settings_preview_quarter">Четверть</string>
@@ -570,6 +573,7 @@
     <string name="home_save_project_failed">Не удалось сохранить проект. Освободите место в памяти.</string>
     <string name="home_collect_unreadable_project">Не удалось прочитать этот проект.</string>
     <string name="home_collect_already_kept">Все медиа уже сохранены в проекте.</string>
+    <string name="home_collect_missing">Некоторые файлы отсутствуют и не были найдены.</string>
     <plurals name="home_collect_could_not_read">
         <item quantity="one">%1$s файл отсутствует или его не удалось прочитать.</item>
         <item quantity="few">%1$s файла отсутствуют или их не удалось прочитать.</item>
@@ -763,6 +767,12 @@
     <string name="downloader_kbps">%1$d kbps</string>
     <string name="downloader_about_size">около %1$s</string>
     <string name="downloader_downloading">Скачиваем… %1$d%%</string>
+    <string name="downloader_notify_title">Скачиваем видео</string>
+    <string name="downloader_notify_done">Скачивание завершено</string>
+    <string name="downloader_notify_failed">Не удалось завершить скачивание</string>
+    <string name="import_notify_title">Импортируем проект</string>
+    <string name="import_notify_done">Импорт завершён</string>
+    <string name="import_notify_failed">Не удалось завершить импорт</string>
     <string name="downloader_saved_many">В %2$s сохранено файлов: %1$d</string>
     <string name="downloader_new_project">Новый проект</string>
     <string name="downloader_error_unsupported">Эту ссылку нельзя скачать.</string>
@@ -934,6 +944,15 @@
         <item quantity="other">%1$s (%2$s слоя)</item>
     </plurals>
     <string name="export_title">Экспорт проекта</string>
+    <string name="export_group">Экспорт группы</string>
+    <string name="dont_show_again">Больше не показывать</string>
+    <string name="presets_preview_on">Просмотр всех пресетов на вашем фото или видео</string>
+    <string name="presets_preview_clear">Остановить просмотр</string>
+    <string name="presets_back_up">Сделать резервную копию пресетов</string>
+    <string name="presets_load">Загрузить пресеты</string>
+    <string name="presets_backed_up">Резервная копия пресетов создана: %1$s</string>
+    <string name="presets_loaded">Пресеты загружены: %1$s</string>
+    <string name="presets_load_failed">Не удалось загрузить пресеты из этого файла</string>
     <string name="export_back">Назад</string>
     <string name="export_info">Инфо</string>
     <string name="export_anyway">Всё равно экспортировать</string>
@@ -2752,6 +2771,11 @@
     <string name="desk_previous_frame">Предыдущий кадр</string>
     <string name="desk_next_frame">Следующий кадр</string>
     <string name="desk_loop">Зациклить воспроизведение</string>
+    <string name="hot_color_shadows">Тени</string>
+    <string name="hot_color_highlights">Света</string>
+    <string name="timeline_auto_scroll">Автопрокрутка таймлайна</string>
+    <string name="desk_key_wheel_up">Прокрутка вверх</string>
+    <string name="desk_key_wheel_down">Прокрутка вниз</string>
     <string name="desk_mute">Отключить звук</string>
     <string name="desk_add">Добавить</string>
     <string name="desk_reveal_file">Показать в файловом менеджере</string>
@@ -3353,7 +3377,6 @@
     <string name="ctool_by">автор: %1$s</string>
     <string name="ctool_can_do">Что он умеет</string>
     <string name="ctool_changed">Файлы этого инструмента изменились после добавления. Добавьте его снова из сообщества.</string>
-    <string name="ctool_community_only">Инструменты можно добавлять только из сообщества.</string>
     <string name="ctool_connects_to">Подключается к</string>
     <string name="ctool_duplicate">В инструменте дважды встречается один и тот же файл: %1$s</string>
     <string name="ctool_extra_file">Инструмент может содержать только tool.json, main.js, logo.svg, файлы WebAssembly, файл readme и лицензию. Найдено: %1$s</string>
@@ -3511,6 +3534,14 @@
     <string name="desk_key_canvas_zoom_in">Увеличить предпросмотр</string>
     <string name="desk_key_canvas_zoom_out">Уменьшить предпросмотр</string>
     <string name="desk_key_canvas_reset">Сбросить масштаб предпросмотра</string>
+    <string name="desk_key_move_left">Сдвинуть слой влево</string>
+    <string name="desk_key_move_right">Сдвинуть слой вправо</string>
+    <string name="desk_key_move_up">Сдвинуть слой вверх</string>
+    <string name="desk_key_move_down">Сдвинуть слой вниз</string>
+    <string name="desk_key_move_left_10">Сдвинуть слой на 10 пикселей влево</string>
+    <string name="desk_key_move_right_10">Сдвинуть слой на 10 пикселей вправо</string>
+    <string name="desk_key_move_up_10">Сдвинуть слой на 10 пикселей вверх</string>
+    <string name="desk_key_move_down_10">Сдвинуть слой на 10 пикселей вниз</string>
     <string name="smooth_slowmo">Smooth Slowmo</string>
     <string name="smooth_slowmo_about">Создавайте сверхплавное замедление с ИИ для видеоклипов.</string>
     <string name="smooth_slowmo_pick">Выберите видео для замедления</string>
@@ -3622,4 +3653,11 @@
     <string name="sprite_record">Запись</string>
     <string name="sprite_run">Бег</string>
     <string name="sprite_sprint">Спринт</string>
+    <string name="text_physics_collider_none">Нет</string>
+    <string name="style_color_fill">Цвет и заливка</string>
+    <string name="style_border_shadow">Рамка и тень</string>
+    <string name="style_blending_opacity">Смешивание и непрозрачность</string>
+    <string name="style_move_transform">Перемещение и трансформация</string>
+    <string name="style_options">Параметры вставки стиля</string>
+    <string name="style_locked">Целевые слои заблокированы</string>
 </resources>

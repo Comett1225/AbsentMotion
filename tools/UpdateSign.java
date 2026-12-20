@@ -51,9 +51,16 @@ public class UpdateSign {
 
     static void keygen(Path privateOut, Path publicOut) throws Exception {
         KeyPair pair = KeyPairGenerator.getInstance("Ed25519").generateKeyPair();
+        var perms = java.nio.file.attribute.PosixFilePermissions.fromString("rw-------");
+        try {
+            Files.createFile(privateOut, java.nio.file.attribute.PosixFilePermissions.asFileAttribute(perms));
+        } catch (java.nio.file.FileAlreadyExistsException exists) {
+            try { Files.setPosixFilePermissions(privateOut, perms); } catch (UnsupportedOperationException ignored) { }
+        } catch (UnsupportedOperationException ignored) {
+        }
         Files.writeString(privateOut, Base64.getEncoder().encodeToString(pair.getPrivate().getEncoded()) + "\n");
+        try { Files.setPosixFilePermissions(privateOut, perms); } catch (UnsupportedOperationException ignored) { }
         Files.writeString(publicOut, Base64.getEncoder().encodeToString(pair.getPublic().getEncoded()) + "\n");
-        try { Files.setPosixFilePermissions(privateOut, java.nio.file.attribute.PosixFilePermissions.fromString("rw-------")); } catch (UnsupportedOperationException ignored) { }
     }
 
     static String sha256(Path file) throws Exception {

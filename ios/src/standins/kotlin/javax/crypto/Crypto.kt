@@ -21,29 +21,38 @@ open class AEADBadTagException(message: String? = null) : GeneralSecurityExcepti
 open class BadPaddingException(message: String? = null) : GeneralSecurityException(message)
 
 class Mac private constructor(val algorithm: String) {
-    private var key = ByteArray(0)
+    private var key: ByteArray? = null
     private val data = java.io.ByteArrayOutputStream()
 
     fun init(key: Key) {
-        this.key = key.encoded
+        this.key = key.encoded.copyOf()
         data.reset()
     }
 
-    fun update(input: ByteArray) = data.write(input)
-    fun update(input: ByteArray, offset: Int, len: Int) = data.write(input, offset, len)
+    fun update(input: ByteArray) {
+        if (key == null) throw IllegalStateException("MAC not initialized")
+        data.write(input)
+    }
+
+    fun update(input: ByteArray, offset: Int, len: Int) {
+        if (key == null) throw IllegalStateException("MAC not initialized")
+        data.write(input, offset, len)
+    }
+
     fun doFinal(input: ByteArray): ByteArray {
         update(input)
         return doFinal()
     }
 
     fun doFinal(): ByteArray {
+        val secret = key ?: throw IllegalStateException("MAC not initialized")
         val message = data.toByteArray()
         data.reset()
         val out = ByteArray(32)
-        val k = if (key.isEmpty()) ByteArray(1) else key
+        val k = if (secret.isEmpty()) ByteArray(1) else secret
         val m = if (message.isEmpty()) ByteArray(1) else message
         k.usePinned { kp -> m.usePinned { mp -> out.usePinned { op ->
-            CCHmac(kCCHmacAlgSHA256, kp.addressOf(0), key.size.convert(), mp.addressOf(0), message.size.convert(), op.addressOf(0))
+            CCHmac(kCCHmacAlgSHA256, kp.addressOf(0), secret.size.convert(), mp.addressOf(0), message.size.convert(), op.addressOf(0))
         } } }
         return out
     }

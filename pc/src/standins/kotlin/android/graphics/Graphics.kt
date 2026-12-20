@@ -71,6 +71,46 @@ class Bitmap(val image: BufferedImage) {
             val g = out.createGraphics()
             if (filter) g.setRenderingHint(java.awt.RenderingHints.KEY_INTERPOLATION, java.awt.RenderingHints.VALUE_INTERPOLATION_BILINEAR)
             val v = m.v
+            if (v[6] != 0f || v[7] != 0f || v[8] != 1f) {
+                val inv = Matrix()
+                if (m.invert(inv)) {
+                    val srcW = part.width
+                    val srcH = part.height
+                    val dst = FloatArray(2)
+                    for (oy in 0 until outH) {
+                        for (ox in 0 until outW) {
+                            dst[0] = ox + minX
+                            dst[1] = oy + minY
+                            inv.mapPoints(dst)
+                            val sx = dst[0]
+                            val sy = dst[1]
+                            if (sx < 0f || sy < 0f || sx >= srcW || sy >= srcH) continue
+                            if (filter) {
+                                val x0 = sx.toInt().coerceIn(0, srcW - 1)
+                                val y0 = sy.toInt().coerceIn(0, srcH - 1)
+                                val x1 = (x0 + 1).coerceAtMost(srcW - 1)
+                                val y1 = (y0 + 1).coerceAtMost(srcH - 1)
+                                val fx = sx - x0
+                                val fy = sy - y0
+                                val c00 = part.getRGB(x0, y0)
+                                val c10 = part.getRGB(x1, y0)
+                                val c01 = part.getRGB(x0, y1)
+                                val c11 = part.getRGB(x1, y1)
+                                fun mix(shift: Int): Int {
+                                    val a0 = ((c00 ushr shift) and 0xff) * (1f - fx) + ((c10 ushr shift) and 0xff) * fx
+                                    val a1 = ((c01 ushr shift) and 0xff) * (1f - fx) + ((c11 ushr shift) and 0xff) * fx
+                                    return Math.round(a0 * (1f - fy) + a1 * fy).coerceIn(0, 255) shl shift
+                                }
+                                out.setRGB(ox, oy, mix(24) or mix(16) or mix(8) or mix(0))
+                            } else {
+                                out.setRGB(ox, oy, part.getRGB(sx.toInt(), sy.toInt()))
+                            }
+                        }
+                    }
+                    g.dispose()
+                    return Bitmap(out)
+                }
+            }
             g.transform(java.awt.geom.AffineTransform(v[0].toDouble(), v[3].toDouble(), v[1].toDouble(), v[4].toDouble(), (v[2] - minX).toDouble(), (v[5] - minY).toDouble()))
             g.drawImage(part, 0, 0, null); g.dispose()
             return Bitmap(out)

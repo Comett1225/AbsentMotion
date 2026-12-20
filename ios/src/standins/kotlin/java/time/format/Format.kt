@@ -13,6 +13,7 @@ import platform.Foundation.NSDateFormatterFullStyle
 import platform.Foundation.NSLocale
 import platform.Foundation.dateWithTimeIntervalSince1970
 import platform.Foundation.localTimeZone
+import platform.Foundation.timeZoneForSecondsFromGMT
 import platform.Foundation.timeZoneWithName
 
 enum class FormatStyle { FULL, LONG, MEDIUM, SHORT }
@@ -33,7 +34,11 @@ class DateTimeFormatter private constructor(private val pattern: String?, privat
         val zone = ZoneId.systemDefault()
         val f = NSDateFormatter()
         f.locale = NSLocale(localeIdentifier = locale.toLanguageTag().replace('-', '_') + if (pattern != null) "@calendar=gregorian;numbers=latn" else if (ascii) "@numbers=latn" else "")
-        f.timeZone = (temporal as? java.time.ZonedDateTime)?.zone?.let { ZoneId.of(it.id) }?.let { platform.Foundation.NSTimeZone.timeZoneWithName(it.id) } ?: platform.Foundation.NSTimeZone.localTimeZone
+        f.timeZone = when (temporal) {
+            is java.time.ZonedDateTime -> platform.Foundation.NSTimeZone.timeZoneWithName(temporal.zone.id)
+            is java.time.OffsetDateTime -> platform.Foundation.NSTimeZone.timeZoneForSecondsFromGMT(temporal.offset.totalSeconds.toLong())
+            else -> null
+        } ?: platform.Foundation.NSTimeZone.localTimeZone
         if (pattern != null) f.dateFormat = pattern else {
             f.dateStyle = when (style) {
                 FormatStyle.FULL -> NSDateFormatterFullStyle
