@@ -285,7 +285,24 @@ private:
     void collectTimings(Target*);
     void syncGpu();
     void deleteDeadTextures(skgpu::graphite::Recorder* cleanup = nullptr);
+    void tidyGanesh(bool forEncoder) {
+        if (!fGanesh || fGpuFailed) return;
+        ++fFrameCount;
+        if (forEncoder) {
+            fGanesh->performDeferredCleanup(std::chrono::milliseconds(0));
+            if (fFrameCount % 4 == 0) {
+                fGanesh->submit(GrSyncCpu::kYes);
+                fGanesh->purgeUnlockedResources(GrPurgeResourceOptions::kAllResources);
+            }
+        } else if (fFrameCount % 15 == 0) {
+            fGanesh->performDeferredCleanup(std::chrono::milliseconds(0));
+            if (fGanesh->getResourceCachePurgeableBytes() > (32u << 20)) {
+                fGanesh->purgeUnlockedResources(GrPurgeResourceOptions::kAllResources);
+            }
+        }
+    }
     int failGpu(Target* target);
+    uint64_t fFrameCount = 0;
     bool fGpuFailed = false;
     bool fNoGrab = false;
     bool fCameraView = true;
@@ -582,7 +599,8 @@ bool EngineImpl::initGl(std::string* error) {
     if (!PipelineDir().empty()) glOptions.fPersistentCache = &gDiskPipelines;
     fGanesh = GrDirectContexts::MakeGL(gl, glOptions);
     if (!fGanesh) { *error = "Ganesh OpenGL context creation failed"; return false; }
-    if (const size_t budget = LowRamGpuBudget()) fGanesh->setResourceCacheLimit(budget);
+    const size_t budget = LowRamGpuBudget();
+    fGanesh->setResourceCacheLimit(budget ? std::min(budget, size_t(96) << 20) : (96u << 20));
     fInfo = std::string("{\"backend\":\"gl\",\"device\":\"") + Printable((const char*)glGetString(GL_RENDERER)) +
             "\",\"vendor\":\"" + Printable((const char*)glGetString(GL_VENDOR)) + "\",\"api\":\"" +
             Printable((const char*)glGetString(GL_VERSION)) + "\",\"displayTiming\":" + (fPresentationTime && recordable ? "true" : "false") +
@@ -631,7 +649,10 @@ bool EngineImpl::init(std::string* error) {
             if (!PipelineDir().empty()) vkOptions.fPersistentCache = &gDiskPipelines;
             fGanesh = GrDirectContexts::MakeVulkan(bc, vkOptions);
             ready = fGanesh != nullptr;
-            if (ready) if (const size_t budget = LowRamGpuBudget()) fGanesh->setResourceCacheLimit(budget);
+            if (ready) {
+                const size_t budget = LowRamGpuBudget();
+                fGanesh->setResourceCacheLimit(budget ? std::min(budget, size_t(96) << 20) : (96u << 20));
+            }
             if (!ready) *error = "Ganesh context creation failed";
         }
         if (ready) {
@@ -1063,7 +1084,7 @@ sk_sp<SkImage> EngineImpl::copyFrame(AHardwareBuffer* buffer, bool opaque, int c
     const auto info = SkImageInfo::Make(std::max(1, (int)std::lround(bounds.width() * fit)), std::max(1, (int)std::lround(bounds.height() * fit)),
             kRGBA_8888_SkColorType, opaque ? kOpaque_SkAlphaType : kPremul_SkAlphaType, SkColorSpace::MakeSRGB());
     auto surface = fGraphite ? SkSurfaces::RenderTarget(fRecorder.get(), info)
-                            : SkSurfaces::RenderTarget(fGanesh.get(), skgpu::Budgeted::kNo, info);
+                            : SkSurfaces::RenderTarget(fGanesh.get(), skgpu::Budgeted::kYes, info);
     if (!surface) return nullptr;
     SkPaint paint;
     if (rawYuv) {
@@ -1119,7 +1140,7 @@ bool EngineImpl::setPicture(const std::string& uri, int64_t layerId, AHardwareBu
         image = SkImages::RasterFromPixmapCopy(source);
         if (image && fRecorder) image = SkImages::TextureFromImage(fRecorder.get(), image.get(), {uri.find('#') == std::string::npos});
         else if (image && fGanesh && uri.find('#') == std::string::npos) {
-            if (auto texture = SkImages::TextureFromImage(fGanesh.get(), image.get(), skgpu::Mipmapped::kYes, skgpu::Budgeted::kNo)) image = std::move(texture);
+            if (auto texture = SkImages::TextureFromImage(fGanesh.get(), image.get(), skgpu::Mipmapped::kYes, skgpu::Budgeted::kYes)) image = std::move(texture);
         }
         if (!opaque) mask = AlphaMask(source);
     }
@@ -1163,7 +1184,7 @@ Trails::Shrink EngineImpl::shrink() {
         const auto info = SkImageInfo::Make(width, height, kRGBA_8888_SkColorType, image->isOpaque() ? kOpaque_SkAlphaType : kPremul_SkAlphaType,
                                             SkColorSpace::MakeSRGB());
         auto surface = fGraphite ? SkSurfaces::RenderTarget(fRecorder.get(), info)
-                                : SkSurfaces::RenderTarget(fGanesh.get(), skgpu::Budgeted::kNo, info);
+                                : SkSurfaces::RenderTarget(fGanesh.get(), skgpu::Budgeted::kYes, info);
         if (!surface) return nullptr;
         if (!image->isOpaque()) surface->getCanvas()->clear(SK_ColorTRANSPARENT);
         surface->getCanvas()->drawImageRect(image, SkRect::MakeIWH(width, height), SkSamplingOptions(SkCubicResampler::CatmullRom()));
@@ -1394,6 +1415,10 @@ SkSurface* EngineImpl::bufferSurface(AHardwareBuffer* buffer) {
     if (found != fBufferSurfaces.end()) return found->second.get();
     AHardwareBuffer_Desc desc;
     AHardwareBuffer_describe(buffer, &desc);
+    if (fBufferSurfaces.size() >= 8) {
+        this->syncGpu();
+        fBufferSurfaces.clear();
+    }
     if (!fGraphite) {
         SkSurfaceProps props(0, kUnknown_SkPixelGeometry);
         auto surface = SkSurfaces::WrapAndroidHardwareBuffer(fGanesh.get(), buffer, kTopLeft_GrSurfaceOrigin, SkColorSpace::MakeSRGB(), &props);
@@ -1453,6 +1478,7 @@ int EngineImpl::renderBuffer(AHardwareBuffer* buffer, double timeMs, uint32_t ba
     if (fGpuFailed) return -1000;
     if (!fGraphite) {
         fGanesh->flushAndSubmit(surface, GrSyncCpu::kYes);
+        this->tidyGanesh(true);
         return fGanesh->abandoned() ? this->failGpu(nullptr) : 0;
     }
     auto foreign = skgpu::MutableTextureStates::MakeVulkan(VK_IMAGE_LAYOUT_GENERAL, VK_QUEUE_FAMILY_FOREIGN_EXT);
@@ -1717,7 +1743,7 @@ bool EngineImpl::offscreen(int width, int height, bool premultiplied,
                                                SkColorSpace::MakeSRGB());
     const SkImageInfo out = premultiplied ? info : info.makeAlphaType(kUnpremul_SkAlphaType);
     sk_sp<SkSurface> surface = fGraphite ? SkSurfaces::RenderTarget(fRecorder.get(), info)
-                                         : SkSurfaces::RenderTarget(fGanesh.get(), skgpu::Budgeted::kNo, info);
+                                         : SkSurfaces::RenderTarget(fGanesh.get(), skgpu::Budgeted::kYes, info);
     if (!surface) return false;
     SkCanvas* canvas = surface->getCanvas();
     canvas->clear(SK_ColorTRANSPARENT);
@@ -1732,7 +1758,7 @@ bool EngineImpl::grab(int width, int height, const std::function<void(SkCanvas*)
     if (fGpuFailed || fNoGrab || width <= 0 || height <= 0) return false;
     const SkImageInfo info = SkImageInfo::Make(width, height, kRGBA_8888_SkColorType, kPremul_SkAlphaType, SkColorSpace::MakeSRGB());
     sk_sp<SkSurface> surface = fGraphite ? SkSurfaces::RenderTarget(fRecorder.get(), info)
-                                         : SkSurfaces::RenderTarget(fGanesh.get(), skgpu::Budgeted::kNo, info);
+                                         : SkSurfaces::RenderTarget(fGanesh.get(), skgpu::Budgeted::kYes, info);
     if (!surface) return false;
     surface->getCanvas()->clear(SK_ColorTRANSPARENT);
     paint(surface->getCanvas());
@@ -1743,9 +1769,11 @@ bool EngineImpl::readSurface(SkSurface* surface, const SkImageInfo& out, bool ti
     if (fGpuFailed) return false;
     const int width = out.width(), height = out.height();
     const size_t bytes = (size_t)width * height * 4;
-    void* probe = std::malloc(bytes);
-    if (!probe) return false;
-    std::free(probe);
+    if (rgba->capacity() < bytes) {
+        void* probe = std::malloc(bytes);
+        if (!probe) return false;
+        std::free(probe);
+    }
     rgba->resize(bytes);
     if (fGanesh) return surface->readPixels(out, rgba->data(), (size_t)width * 4, 0, 0);
 
@@ -1911,6 +1939,7 @@ int EngineImpl::frame(Target* target, int64_t presentTimeNs, bool sync,
             return this->failGpu(target);
         }
         if (!fGanesh->submit(sync ? GrSyncCpu::kYes : GrSyncCpu::kNo)) return this->failGpu(target);
+        this->tidyGanesh(target->encoder);
     }
 
     VkPresentTimeGOOGLE time = {target->nextPresentId++, presentTimeNs > 0 ? (uint64_t)presentTimeNs : 0};
@@ -1959,6 +1988,7 @@ int EngineImpl::glFrame(Target* target, int64_t presentTimeNs, bool sync, const 
     }
     fGanesh->flushAndSubmit(surface.get(), sync ? GrSyncCpu::kYes : GrSyncCpu::kNo);
     surface.reset();
+    this->tidyGanesh(target->encoder);
     if (presentTimeNs > 0) fPresentationTime(fDisplay, target->eglSurface, presentTimeNs);
     const bool swapped = eglSwapBuffers(fDisplay, target->eglSurface);
     const EGLint swapError = swapped ? EGL_SUCCESS : eglGetError();
