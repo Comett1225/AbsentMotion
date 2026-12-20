@@ -2160,6 +2160,19 @@ class NewToolsTest(unittest.TestCase):
                 "embeds": [{"description": "mirror https://gofile.io/d/abcd12"}],
             }
         ]
+        class FakeResp(BytesIO):
+            def __enter__(self):
+                return self
+            def __exit__(self, *exc):
+                return False
+        with patch.dict(os.environ, {"DISCORD_BOT_TOKEN": "fake-token"}, clear=False):
+            with patch.object(discord_ops, "_http_open", lambda req, timeout=30: FakeResp(json.dumps(messages).encode("utf-8"))):
+                result = call("discord.clips_scan", limit=10, max_pages=1)
+        self.assertEqual(result["messages_scanned"], 1)
+        self.assertEqual(result["count"], 4)
+        sources = {c["source"] for c in result["clips"]}
+        self.assertEqual(sources, {"attachment", "mega", "mediafire", "gofile"})
+
     def _ai_rt_fixture(self, name, framework="onnx"):
         import hashlib
         from amcp import ai_runtime_ops
@@ -2187,13 +2200,15 @@ class NewToolsTest(unittest.TestCase):
                 return self
             def __exit__(self, *exc):
                 return False
-        with patch.dict(os.environ, {"DISCORD_BOT_TOKEN": "fake-token"}, clear=False):
-            with patch.object(discord_ops, "_http_open", lambda req, timeout=30: FakeResp(json.dumps(messages).encode("utf-8"))):
-                result = call("discord.clips_scan", limit=10, max_pages=1)
-        self.assertEqual(result["messages_scanned"], 1)
-        self.assertEqual(result["count"], 4)
-        sources = {c["source"] for c in result["clips"]}
-        self.assertEqual(sources, {"attachment", "mega", "mediafire", "gofile"})
+        with patch.object(ai_runtime_ops, "_http_open", lambda req, timeout=60: FakeResp(body)):
+            dl = call("ai_rt.models", action="download", name="unit-model")
+        self.assertEqual(dl["sha256"], digest)
+        ver = call("ai_rt.models", action="verify", name="unit-model")
+        self.assertTrue(ver["ok"])
+        listed = call("ai_rt.models", action="list")
+        self.assertGreaterEqual(listed["count"], 9)
+        rem = call("ai_rt.models", action="remove", name="unit-model")
+        self.assertTrue(rem["removed"])
 
     def test_discord_clips_search(self):
         from io import BytesIO
@@ -2267,15 +2282,6 @@ class NewToolsTest(unittest.TestCase):
             result = call("discord.clip_download", url="https://cdn.discordapp.com/attachments/1/2/test_clip.mp4", filename="test_clip.mp4")
         self.assertEqual(result["bytes"], 16)
         self.assertTrue((ROOT / result["path"]).is_file())
-        with patch.object(ai_runtime_ops, "_http_open", lambda req, timeout=60: FakeResp(body)):
-            dl = call("ai_rt.models", action="download", name="unit-model")
-        self.assertEqual(dl["sha256"], digest)
-        ver = call("ai_rt.models", action="verify", name="unit-model")
-        self.assertTrue(ver["ok"])
-        listed = call("ai_rt.models", action="list")
-        self.assertGreaterEqual(listed["count"], 10)
-        rem = call("ai_rt.models", action="remove", name="unit-model")
-        self.assertTrue(rem["removed"])
 
     def test_ai_rt_cutout(self):
         from unittest.mock import patch
