@@ -516,6 +516,26 @@ void ParseCamera(const XmlNode& n, Camera* c) {
             c->fogColor = ParseAnim(k->child("color"));
             c->fogNear = ParseAnim(k->child("near-z"));
             c->fogFar = ParseAnim(k->child("far-z"));
+        } else if (k->name == "orbit") {
+            const char* target = k->attr("target");
+            const int64_t tid = target ? strtoll(target, nullptr, 10) : 0;
+            if (tid > 0) {
+                c->orbit.target = tid;
+                c->orbit.px = StrAttr(*k, "px") != "0";
+                c->orbit.py = StrAttr(*k, "py") != "0";
+                c->orbit.pz = StrAttr(*k, "pz") != "0";
+                c->orbit.rx = StrAttr(*k, "rx") == "1";
+                c->orbit.ry = StrAttr(*k, "ry") == "1";
+                c->orbit.rz = StrAttr(*k, "rz") == "1";
+                const std::vector<float> ap = ParseValue(k->attr("anchorPos"));
+                for (int i = 0; i < 3 && i < (int)ap.size(); i++) c->orbit.anchorPos[i] = ap[i];
+                const std::vector<float> ar = ParseValue(k->attr("anchorRot"));
+                for (int i = 0; i < 3 && i < (int)ar.size(); i++) c->orbit.anchorRot[i] = ar[i];
+            }
+        } else if (k->name == "lookAt") {
+            const char* target = k->attr("target");
+            const int64_t tid = target ? strtoll(target, nullptr, 10) : 0;
+            if (tid > 0) c->lookAtTarget = tid;
         }
     }
 }

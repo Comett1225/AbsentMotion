@@ -3663,4 +3663,27 @@
     <string name="style_options">Параметри вставлення стилю</string>
     <string name="style_locked">Цільові шари заблоковано</string>
     <string name="settings_computer_layout">Комп\'ютерний інтерфейс із клавіатурою або мишею</string>
+    <string name="transform_reference_space">Reference space</string>
+    <string name="transform_space_world">WORLD</string>
+    <string name="transform_space_local">LOCAL</string>
+    <string name="camera_orbit_title">360° Camera Orbit</string>
+    <string name="camera_orbit_subtitle">Bind the camera to a target layer to orbit around it</string>
+    <string name="camera_orbit_bind">Bind camera to layer</string>
+    <string name="camera_orbit_target">Target layer</string>
+    <string name="camera_orbit_no_targets">Add another layer to bind the camera to</string>
+    <string name="camera_orbit_follow">Follow target transform</string>
+    <string name="camera_orbit_position">Position</string>
+    <string name="camera_orbit_rotation">Rotation</string>
+    <string name="camera_orbit_hint">X controls 360° azimuth, Y 360° elevation, and Z rope distance. Unchecked axes stay frozen at bind time.</string>
+    <string name="camera_orbit_unbind_note">Orbit is off. Tap Unbind to release the camera while keeping its current pose.</string>
+    <string name="camera_orbit_apply">Apply Orbit</string>
+    <string name="camera_orbit_unbind">Unbind</string>
+    <string name="camera_orbit_on">ON</string>
+    <string name="camera_orbit_off">OFF</string>
+    <string name="camera_orbit_badge">ORBIT 360°</string>
+    <string name="camera_lookat_title">Camera Look-At</string>
+    <string name="camera_lookat_subtitle">Always aim the camera at a target layer while moving freely in 3D</string>
+    <string name="camera_lookat_enable">Enable Camera Look-At</string>
+    <string name="camera_lookat_apply">Apply Look-At</string>
+    <string name="camera_lookat_badge">LOOK-AT</string>
 </resources>

@@ -3528,4 +3528,27 @@
     <string name="style_options">Opsi Tempel Gaya</string>
     <string name="style_locked">Layer target terkunci</string>
     <string name="settings_computer_layout">Tata letak komputer dengan keyboard atau mouse</string>
+    <string name="transform_reference_space">Acuan ruang</string>
+    <string name="transform_space_world">WORLD</string>
+    <string name="transform_space_local">LOCAL</string>
+    <string name="camera_orbit_title">Orbit Kamera 360°</string>
+    <string name="camera_orbit_subtitle">Ikat kamera ke layer target untuk mengorbit di sekitarnya</string>
+    <string name="camera_orbit_bind">Ikat kamera ke layer</string>
+    <string name="camera_orbit_target">Layer target</string>
+    <string name="camera_orbit_no_targets">Tambahkan layer lain untuk menjadi target ikatan</string>
+    <string name="camera_orbit_follow">Ikuti transform target</string>
+    <string name="camera_orbit_position">Posisi</string>
+    <string name="camera_orbit_rotation">Rotasi</string>
+    <string name="camera_orbit_hint">X mengatur azimuth 360°, Y elevasi 360°, dan Z panjang tali. Axis yang tidak dicentang dibekukan saat ikatan diterapkan.</string>
+    <string name="camera_orbit_unbind_note">Orbit dinonaktifkan. Tekan Lepas Ikatan untuk melepas kamera sambil mempertahankan pose saat ini.</string>
+    <string name="camera_orbit_apply">Terapkan Orbit</string>
+    <string name="camera_orbit_unbind">Lepas Ikatan</string>
+    <string name="camera_orbit_on">ON</string>
+    <string name="camera_orbit_off">OFF</string>
+    <string name="camera_orbit_badge">ORBIT 360°</string>
+    <string name="camera_lookat_title">Look-At Kamera</string>
+    <string name="camera_lookat_subtitle">Arahkan kamera otomatis ke target layer meski posisi kamera digerakkan bebas di ruang 3D</string>
+    <string name="camera_lookat_enable">Aktifkan Look-At Kamera</string>
+    <string name="camera_lookat_apply">Terapkan Look-At</string>
+    <string name="camera_lookat_badge">LOOK-AT</string>
 </resources>
