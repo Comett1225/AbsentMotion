@@ -5,6 +5,27 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 LAUNCHER = HERE / "launcher.py"
+EXCLUDES = (
+    "torch",
+    "torchvision",
+    "torchaudio",
+    "tensorflow",
+    "onnxruntime",
+    "faster_whisper",
+    "cv2",
+    "numpy",
+    "scipy",
+    "pandas",
+    "matplotlib",
+    "sklearn",
+    "sympy",
+    "skia",
+    "yt_dlp",
+    "tkinter",
+    "PyQt5",
+    "PyQt6",
+    "PySide6",
+)
 
 
 def build(name="absentmotion-mcp"):
@@ -14,12 +35,16 @@ def build(name="absentmotion-mcp"):
     cmd = [
         "pyinstaller",
         "--onefile",
+        "--clean",
+        "--noconfirm",
         "--name",
         name,
         "--paths",
         str(HERE),
-        str(LAUNCHER),
     ]
+    for mod in EXCLUDES:
+        cmd.extend(["--exclude-module", mod])
+    cmd.append(str(LAUNCHER))
     return subprocess.call(cmd, cwd=str(HERE))
 
 
