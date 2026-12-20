@@ -5452,7 +5452,9 @@
      "options": [
       "Normaal",
       "Vermenigvuldigen",
-      "Bleken"
+      "Bleken",
+      "Erboven",
+      "Eronder"
      ]
     },
     "center": {

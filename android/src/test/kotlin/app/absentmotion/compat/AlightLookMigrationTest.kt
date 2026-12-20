@@ -25,9 +25,13 @@ class AlightLookMigrationTest {
     private fun XmlNode.number(name: String) = children.single { it["name"] == name }["value"]!!.toFloat()
 
     @Test fun mirrorKeepsItsBlendOffsetAndDirection() {
-        val mirror = migrate("""<effect id="com.alightcreative.effects.mirror"><property name="type" type="int" value="1" /><property name="blendMode" type="int" value="1" /><property name="offset" type="float" value="0.5" /><property name="alpha" type="float" value="0.75" /></effect>""")
+        val mirror = migrate("""<effect id="com.alightcreative.effects.mirror"><property name="type" type="int" value="1" /><property name="blendMode" type="int" value="3" /><property name="offset" type="float" value="0.5" /><property name="alpha" type="float" value="0.75" /></effect>""")
         assertEquals("absent.mirror", mirror["id"])
         for ((name, value) in mapOf("angle" to 0f, "style" to 1f, "blend" to 1f, "offset" to 0.5f, "alpha" to 0.75f)) assertEquals(name, value, mirror.number(name), 1e-5f)
+        for ((alightMode, absentMode) in mapOf(0 to 0f, 1 to 3f, 2 to 4f, 3 to 1f, 4 to 2f)) {
+            val imported = migrate("""<effect id="com.alightcreative.effects.mirror"><property name="blendMode" type="int" value="$alightMode" /></effect>""")
+            assertEquals("blendMode $alightMode", absentMode, imported.number("blend"), 1e-5f)
+        }
         assertEquals(1f, migrate("""<effect id="com.alightcreative.effects.mirror" />""").number("style"), 0f)
         assertEquals(0f, catalog.definitions.single { it.key == "mirror" }.params.single { it.id == "blend" }.missingDefault.toFloat(), 0f)
     }

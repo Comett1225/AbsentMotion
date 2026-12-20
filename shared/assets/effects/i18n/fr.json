@@ -5452,7 +5452,9 @@
      "options": [
       "Normal",
       "Produit",
-      "Superposition"
+      "Superposition",
+      "Au-dessus",
+      "En dessous"
      ]
     },
     "center": {

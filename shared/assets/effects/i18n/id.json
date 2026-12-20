@@ -5452,7 +5452,9 @@
      "options": [
       "Normal",
       "Kalikan",
-      "Layar"
+      "Layar",
+      "Di Atas",
+      "Di Bawah"
      ]
     },
     "center": {

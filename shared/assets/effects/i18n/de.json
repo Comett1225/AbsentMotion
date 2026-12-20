@@ -5452,7 +5452,9 @@
      "options": [
       "Normal",
       "Multiplizieren",
-      "Negativ multiplizieren"
+      "Negativ multiplizieren",
+      "Darüber",
+      "Darunter"
      ]
     },
     "center": {

@@ -5452,7 +5452,9 @@
      "options": [
       "Normal",
       "Darab",
-      "Skrin"
+      "Skrin",
+      "Di Atas",
+      "Di Bawah"
      ]
     },
     "center": {

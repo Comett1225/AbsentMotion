@@ -5452,7 +5452,9 @@
      "options": [
       "Normal",
       "Çarpma",
-      "Ekran"
+      "Ekran",
+      "Üstte",
+      "Altta"
      ]
     },
     "center": {
