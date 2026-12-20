@@ -29,6 +29,7 @@ from . import benchmark_ops
 from . import discord_ops
 from . import ai_runtime_ops
 from . import ci_ops
+from . import stress_ops
 from . import tools2_ops
 
 __all__ = ["PROTOCOL_VERSION", "REGISTRY", "VERSION", "ToolError", "audit", "jsonable", "root_path", "validate"]
