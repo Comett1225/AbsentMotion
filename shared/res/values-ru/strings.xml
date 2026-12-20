@@ -3660,4 +3660,7 @@
     <string name="style_move_transform">Перемещение и трансформация</string>
     <string name="style_options">Параметры вставки стиля</string>
     <string name="style_locked">Целевые слои заблокированы</string>
+    <string name="director_title">Режиссёр</string>
+    <string name="director_build">Собрать сцену</string>
+    <string name="director_remove_cut">Нажми, чтобы убрать</string>
 </resources>

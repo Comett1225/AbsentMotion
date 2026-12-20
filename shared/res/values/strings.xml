@@ -3606,4 +3606,7 @@
     <string name="style_move_transform">Move &amp; Transform</string>
     <string name="style_options">Paste Style Options</string>
     <string name="style_locked">Target layers are locked</string>
+    <string name="director_title">Director</string>
+    <string name="director_build">Build scene</string>
+    <string name="director_remove_cut">Tap to remove</string>
 </resources>
