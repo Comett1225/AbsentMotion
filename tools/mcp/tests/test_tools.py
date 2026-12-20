@@ -2114,6 +2114,117 @@ class NewToolsTest(unittest.TestCase):
     def test_yaml_parse_check(self):
         self._probe("yaml.parse_check", {"path": ".github"}, True)
 
+    def test_discord_config(self):
+        from unittest.mock import patch
+        with patch.dict(os.environ, {"DISCORD_BOT_TOKEN": ""}, clear=False):
+            result = call("discord.config")
+            self.assertEqual(result["guild_id"], "1566601705691549739")
+            self.assertEqual(result["channel_id"], "1583978551533895690")
+            self.assertFalse(result["has_token"])
+
+    def test_discord_clips_scan(self):
+        from io import BytesIO
+        from unittest.mock import patch
+        from amcp import discord_ops
+        messages = [
+            {
+                "id": "200",
+                "timestamp": "2026-12-20T10:00:00Z",
+                "author": {"username": "editor"},
+                "content": "pack https://mega.nz/file/abc#key and https://www.mediafire.com/file/xyz/clip.mp4/file",
+                "attachments": [
+                    {"filename": "clip.mp4", "url": "https://cdn.discordapp.com/attachments/1/2/clip.mp4", "size": 1234},
+                    {"filename": "thumb.png", "url": "https://cdn.discordapp.com/attachments/1/2/thumb.png", "content_type": "image/png"},
+                ],
+                "embeds": [{"description": "mirror https://gofile.io/d/abcd12"}],
+            }
+        ]
+        class FakeResp(BytesIO):
+            def __enter__(self):
+                return self
+            def __exit__(self, *exc):
+                return False
+        with patch.dict(os.environ, {"DISCORD_BOT_TOKEN": "fake-token"}, clear=False):
+            with patch.object(discord_ops, "_http_open", lambda req, timeout=30: FakeResp(json.dumps(messages).encode("utf-8"))):
+                result = call("discord.clips_scan", limit=10, max_pages=1)
+        self.assertEqual(result["messages_scanned"], 1)
+        self.assertEqual(result["count"], 4)
+        sources = {c["source"] for c in result["clips"]}
+        self.assertEqual(sources, {"attachment", "mega", "mediafire", "gofile"})
+
+    def test_discord_clips_search(self):
+        from io import BytesIO
+        from unittest.mock import patch
+        from amcp import discord_ops
+        payload = {
+            "total_results": 1,
+            "messages": [
+                [
+                    {
+                        "id": "201",
+                        "hit": True,
+                        "timestamp": "2026-12-20T11:00:00Z",
+                        "author": {"username": "u"},
+                        "content": "https://drive.google.com/file/d/1A2b3C4d/view",
+                        "attachments": [],
+                        "embeds": [],
+                    }
+                ]
+            ],
+        }
+        class FakeResp(BytesIO):
+            def __enter__(self):
+                return self
+            def __exit__(self, *exc):
+                return False
+        with patch.dict(os.environ, {"DISCORD_BOT_TOKEN": "fake-token"}, clear=False):
+            with patch.object(discord_ops, "_http_open", lambda req, timeout=30: FakeResp(json.dumps(payload).encode("utf-8"))):
+                result = call("discord.clips_search", query="drive")
+        self.assertEqual(result["count"], 1)
+        self.assertEqual(result["clips"][0]["source"], "gdrive")
+
+    def test_discord_mediafire_direct(self):
+        from io import BytesIO
+        from unittest.mock import patch
+        from amcp import discord_ops
+        html = '<a class="input" href="https://download123.mediafire.com/tok/clip.mp4">Download</a>'
+        class FakeResp(BytesIO):
+            def __enter__(self):
+                return self
+            def __exit__(self, *exc):
+                return False
+        with patch.object(discord_ops, "_http_open", lambda req, timeout=30: FakeResp(html.encode("utf-8"))):
+            result = call("discord.mediafire_direct", url="https://www.mediafire.com/file/abc/clip.mp4/file")
+        self.assertEqual(result["direct_url"], "https://download123.mediafire.com/tok/clip.mp4")
+
+    def test_discord_clips_index(self):
+        call("discord.clips_index", action="reset")
+        merged = call("discord.clips_index", action="upsert", items=[
+            {"message_id": "10", "source": "mega", "url": "https://mega.nz/file/1#a", "title": "Alpha", "author": "a", "timestamp": "2026-12-19T00:00:00Z"},
+            {"message_id": "11", "source": "attachment", "url": "https://cdn.discordapp.com/11/b.mp4", "title": "Beta", "author": "b", "timestamp": "2026-12-20T00:00:00Z"},
+            {"message_id": "10", "source": "mega", "url": "https://mega.nz/file/1#a", "title": "Alpha", "author": "a", "timestamp": "2026-12-19T00:00:00Z"},
+        ])
+        self.assertEqual(merged["added"], 2)
+        self.assertEqual(merged["total"], 2)
+        listed = call("discord.clips_index", action="list", query="beta")
+        self.assertEqual(listed["count"], 1)
+        self.assertEqual(listed["items"][0]["message_id"], "11")
+        call("discord.clips_index", action="reset")
+
+    def test_discord_clip_download(self):
+        from io import BytesIO
+        from unittest.mock import patch
+        from amcp import discord_ops
+        class FakeResp(BytesIO):
+            def __enter__(self):
+                return self
+            def __exit__(self, *exc):
+                return False
+        with patch.object(discord_ops, "_http_open", lambda req, timeout=60: FakeResp(b"fake-video-bytes")):
+            result = call("discord.clip_download", url="https://cdn.discordapp.com/attachments/1/2/test_clip.mp4", filename="test_clip.mp4")
+        self.assertEqual(result["bytes"], 16)
+        self.assertTrue((ROOT / result["path"]).is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

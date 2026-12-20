@@ -1,6 +1,6 @@
 # AbsentMotion MCP Server
 
-One agent-agnostic Model Context Protocol server for the AbsentMotion repository. It exposes 506 typed tools across 22 groups over stdio and Streamable HTTP so any coding agent can inspect, edit, build, render and release the project from a reference alone.
+One agent-agnostic Model Context Protocol server for the AbsentMotion repository. It exposes 512 typed tools across 23 groups over stdio and Streamable HTTP so any coding agent can inspect, edit, build, render and release the project from a reference alone.
 
 ## Install
 
@@ -48,6 +48,7 @@ Python 3.11+. Optional packages unlock extra tools: `Pillow`, `numpy`, `opencv-p
 | build | 43 | gradle/CMake plans, log parsing, host checks, manifest and plist config, LOC stats |
 | capabilities | 3 |  |
 | codegen | 32 | effect/amtool/Kotlin/C++/i18n/vector scaffold and generators |
+| discord | 6 | Discord clips config, channel scan, search, MediaFire resolve, local index, download |
 | discovery | 15 | capabilities search, recipes, runtime info and audit |
 | docs | 19 | outline, toc, links, checklists, numbered counters, front matter, split/concat |
 | effects | 46 | registry, params, validation, shader stats and scans, CSV export/import, scene usage |
@@ -67,7 +68,7 @@ Python 3.11+. Optional packages unlock extra tools: `Pillow`, `numpy`, `opencv-p
 | toml | 1 |  |
 | xml | 1 |  |
 | yaml | 1 |  |
-| **total** | **506** | 22 groups |
+| **total** | **512** | 23 groups |
 
 ## Discovery
 
