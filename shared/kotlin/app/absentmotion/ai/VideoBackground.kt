@@ -85,6 +85,76 @@ internal fun smoothMatte(previous: ByteArray, current: ByteArray, next: ByteArra
 
 private const val STABLE_SPREAD = 64
 
+internal fun estimateMotionShift(previous: ByteArray, current: ByteArray, width: Int, height: Int, maxShift: Int = 8, stride: Int = 4): Pair<Int, Int> {
+    if (width <= 0 || height <= 0 || previous.size < width * height || current.size < width * height) return 0 to 0
+    val step = max(1, stride)
+    val radius = max(0, maxShift)
+    var bestDx = 0
+    var bestDy = 0
+    var bestSad = Long.MAX_VALUE
+    for (dy in -radius..radius step 2) {
+        for (dx in -radius..radius step 2) {
+            var sad = 0L
+            var y = radius
+            while (y < height - radius) {
+                val row = y * width
+                val prow = (y + dy) * width
+                var x = radius
+                while (x < width - radius) {
+                    val c = current[row + x].toInt() and 0xFF
+                    val p = previous[prow + x + dx].toInt() and 0xFF
+                    sad += abs(c - p)
+                    x += step
+                }
+                y += step
+            }
+            if (sad < bestSad || (sad == bestSad && abs(dx) + abs(dy) < abs(bestDx) + abs(bestDy))) {
+                bestSad = sad
+                bestDx = dx
+                bestDy = dy
+            }
+        }
+    }
+    return bestDx to bestDy
+}
+
+internal fun shiftMatte(matte: ByteArray, width: Int, height: Int, dx: Int, dy: Int): ByteArray {
+    if (dx == 0 && dy == 0) return matte
+    val out = ByteArray(width * height)
+    for (y in 0 until height) {
+        val sy = (y + dy).coerceIn(0, height - 1)
+        val dstRow = y * width
+        val srcRow = sy * width
+        for (x in 0 until width) {
+            val sx = (x + dx).coerceIn(0, width - 1)
+            out[dstRow + x] = matte[srcRow + sx]
+        }
+    }
+    return out
+}
+
+internal fun smoothMatteAdaptive(previous: ByteArray, current: ByteArray, next: ByteArray, width: Int, height: Int, maxShift: Int = 8): ByteArray {
+    val (pdx, pdy) = estimateMotionShift(previous, current, width, height, maxShift)
+    val (ndx, ndy) = estimateMotionShift(next, current, width, height, maxShift)
+    val prevW = shiftMatte(previous, width, height, pdx, pdy)
+    val nextW = shiftMatte(next, width, height, ndx, ndy)
+    return ByteArray(current.size) { i ->
+        val p = prevW[i].toInt() and 0xFF
+        val c = current[i].toInt() and 0xFF
+        val n = nextW[i].toInt() and 0xFF
+        val spread = abs(p - n)
+        val diff = max(abs(p - c), abs(n - c))
+        if (spread >= STABLE_SPREAD || diff >= STABLE_SPREAD) {
+            c.toByte()
+        } else {
+            val motion = diff.toFloat() / STABLE_SPREAD
+            val histWeight = 0.5f * (1f - motion)
+            val blended = c * (1f - histWeight) + ((p + n) * 0.5f) * histWeight
+            (blended + 0.5f).toInt().coerceIn(0, 255).toByte()
+        }
+    }
+}
+
 internal class MatteSmoother {
     private var before: ByteArray? = null
     private var pending: Pair<Long, ByteArray>? = null

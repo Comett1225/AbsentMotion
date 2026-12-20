@@ -68,6 +68,25 @@ class VideoBackgroundTest {
         assertEquals(126, matteLuma(128))
     }
 
+    @Test fun adaptiveMotionAwareSmootherTracksMovingRectangle() {
+        val w = 32
+        val h = 32
+        fun rect(ox: Int): ByteArray = ByteArray(w * h) { i ->
+            val x = i % w
+            val y = i / w
+            if (x in ox until (ox + 10) && y in 10 until 22) 255.toByte() else 0
+        }
+        val prev = rect(8)
+        val curr = rect(10)
+        val next = rect(12)
+        val shift = estimateMotionShift(prev, curr, w, h, maxShift = 4, stride = 1)
+        assertEquals(-2 to 0, shift)
+        val out = smoothMatteAdaptive(prev, curr, next, w, h, maxShift = 4)
+        for (i in curr.indices) {
+            assertEquals(curr[i].toInt() and 0xFF, out[i].toInt() and 0xFF)
+        }
+    }
+
     private fun yuv(width: Int, height: Int, y: Int, u: Int, v: Int): Yuv {
         val plane = { size: Int, value: Int -> ByteBuffer.wrap(ByteArray(size) { value.toByte() }) }
         return Yuv(plane(width * height, y), width, 1, plane(width * height / 4, u), plane(width * height / 4, v), width / 2, 1, 0, 0, width, height)
