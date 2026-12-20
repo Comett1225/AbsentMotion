@@ -110,7 +110,10 @@ bool Deep(const Layer& l, double timeMs) {
 }
 
 bool Spatial(const Layer& l, const Placement& p, double timeMs) {
-    if (l.force3d || p.z != 0 || Solid(l, p) || HasComponent(l.location, 2) || HasComponent(l.tilt, 0) || HasComponent(l.tilt, 1)) return true;
+    const bool zAnim = l.hasLocationZ ? HasComponent(l.locationZ, 0) : HasComponent(l.location, 2);
+    const bool txAnim = l.hasTiltX ? HasComponent(l.tiltX, 0) : HasComponent(l.tilt, 0);
+    const bool tyAnim = l.hasTiltY ? HasComponent(l.tiltY, 0) : HasComponent(l.tilt, 1);
+    if (l.force3d || p.z != 0 || Solid(l, p) || zAnim || txAnim || tyAnim) return true;
     return Deep(l, timeMs);
 }
 

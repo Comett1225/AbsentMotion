@@ -31,6 +31,7 @@ import app.absentmotion.model.Scene
 import app.absentmotion.model.mediaUris
 import app.absentmotion.model.XmlNode
 import app.absentmotion.model.Keyframe
+import app.absentmotion.model.PropRef
 import app.absentmotion.model.Easing
 import app.absentmotion.model.floats
 import app.absentmotion.model.formatFloats
@@ -356,14 +357,46 @@ private fun XmlNode.withMoved(name: String, element: XmlNode): XmlNode =
     withChild("transform", (child("transform") ?: XmlNode("transform")).withChild(name, element))
 
 private fun XmlNode.shifted(name: String, by: FloatArray): XmlNode {
+    if (name == "tilt" && PropRef.TiltAxes.any { child("transform")?.child(it.name) != null }) {
+        return PropRef.TiltAxes.foldIndexed(this) { i, acc, ref ->
+            val el = acc.child("transform")?.child(ref.name) ?: XmlNode(ref.name, linkedMapOf("value" to "0.000000"))
+            val d = by.getOrElse(i) { 0f }
+            if (d == 0f && acc.child("transform")?.child(ref.name) == null) acc else acc.withMoved(
+                ref.name,
+                if (el.isKeyframed) el.withKeyframes(el.keyframes.map { k ->
+                    val v = (floats(k.v, FloatArray(1)).getOrNull(0) ?: 0f) + d
+                    k.copy(v = formatFloats(floatArrayOf(v)))
+                }) else el.with("value", formatFloats(floatArrayOf((floats(el["value"], FloatArray(1)).getOrNull(0) ?: 0f) + d))),
+            )
+        }
+    }
     val element = child("transform")?.child(name) ?: XmlNode(name)
     fun moved(text: String?) = formatFloats(floats(text, FloatArray(by.size)).copyOf(by.size).also { v -> for (i in by.indices) v[i] += by[i] })
     return withMoved(name, if (element.isKeyframed) element.withKeyframes(element.keyframes.map { it.copy(v = moved(it.v)) }) else element.with("value", moved(element["value"])))
 }
 
-private fun Layer.converted(own: Place, convert: (Place) -> Place?): Layer? {
+private fun Layer.withCombinedLocation(): Layer {
+    if (!hasSplitLocation) return this
     val transform = node.child("transform")
-    var out = node
+    val axisNodes = PropRef.LocationAxes.mapNotNull { transform?.child(it.name) }
+    val times = axisNodes.flatMap { it.keyframes }.map { it.t }.sorted().distinct()
+    val merged = if (times.isEmpty()) {
+        XmlNode("location", linkedMapOf("value" to formatFloats(location)))
+    } else {
+        XmlNode("location").withKeyframes(times.map { kt ->
+            val sampled = copy(t = kt)
+            val ease = axisNodes.firstNotNullOfOrNull { n -> n.keyframes.firstOrNull { abs(it.t - kt) <= 1e-5f }?.e }
+            Keyframe(kt, formatFloats(sampled.location), ease)
+        })
+    }
+    val cleared = PropRef.LocationAxes.fold(this) { acc, r -> acc.removeTransform(r.name) }
+    return cleared.copy(node = cleared.node.withMoved("location", merged))
+}
+
+private fun Layer.converted(own: Place, convert: (Place) -> Place?): Layer? {
+    val prepared = withCombinedLocation()
+    val transform = prepared.node.child("transform")
+    var out = prepared.node
     for (name in MOVED) {
         val element = transform?.child(name) ?: XmlNode(name)
         val keys = element.keyframes
