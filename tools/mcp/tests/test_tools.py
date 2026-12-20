@@ -2114,6 +2114,28 @@ class NewToolsTest(unittest.TestCase):
     def test_yaml_parse_check(self):
         self._probe("yaml.parse_check", {"path": ".github"}, True)
 
+    def test_benchmark_run(self):
+        res = call("benchmark.run", pipeline="baseline_bilinear", name="test_base", limit=4)
+        self.assertEqual(res["cases_count"], 4)
+        self.assertEqual(res["videos_count"], 5)
+        self.assertIn("sad", res["summary"])
+        self.assertIn("flicker_l1", res["summary"])
+
+    def test_benchmark_compare(self):
+        call("benchmark.run", pipeline="baseline_bilinear", name="test_cmp_a", limit=4)
+        call("benchmark.run", pipeline="guided_refine", name="test_cmp_b", limit=4)
+        cmp_res = call("benchmark.compare", before="test_cmp_a", after="test_cmp_b")
+        self.assertLess(cmp_res["deltas"]["sad"]["delta_pct"], 0.0)
+        self.assertIn("sad_reduced_25pct", cmp_res["gates"])
+
+    def test_benchmark_report(self):
+        call("benchmark.run", pipeline="baseline_bilinear", name="test_rep_a", limit=4)
+        call("benchmark.run", pipeline="guided_refine", name="test_rep_b", limit=4)
+        rep = call("benchmark.report", run="test_rep_b", compare_to="test_rep_a", output="test_report.md")
+        self.assertTrue((ROOT / rep["path"]).is_file())
+        text = (ROOT / rep["path"]).read_text(encoding="utf-8")
+        self.assertIn("Acceptance Gates", text)
+
 
 if __name__ == "__main__":
     unittest.main()
