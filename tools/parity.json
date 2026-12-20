@@ -1713,7 +1713,7 @@
     {
       "id": "plat.android_codec_api",
       "name": "Android MediaCodec export and decode classes",
-      "where": "STANDINS DeskVideoExport.kt, DeskEngineThread.kt, android/media/MediaExtractor.kt",
+      "where": "STANDINS DeskVideoExport.kt, DeskEngineThread.kt, android/media/MediaExtractor.kt, android/media/MediaMetadataRetriever.kt",
       "android": "works",
       "macos": "works",
       "windows": "untested",
@@ -1722,7 +1722,8 @@
       "standins": [
         "pc/src/standins/kotlin/app/absentmotion/export/DeskVideoExport.kt",
         "pc/src/standins/kotlin/app/absentmotion/engine/DeskEngineThread.kt",
-        "pc/src/standins/kotlin/android/media/MediaExtractor.kt"
+        "pc/src/standins/kotlin/android/media/MediaExtractor.kt",
+        "pc/src/standins/kotlin/android/media/MediaMetadataRetriever.kt"
       ]
     },
     {

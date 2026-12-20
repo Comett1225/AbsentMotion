@@ -654,7 +654,7 @@ private fun EffectChoice(param: EffectParam, raw: String, enabled: Boolean, effe
                 val on = i == chosen
                 Box(Modifier.weight(1f).fillMaxHeight().background(Am.FieldHi.copy(alpha = if (on) 0.75f else 0.3f))
                     .selectable(on, enabled, Role.RadioButton) { if (!on) pick(i) }.padding(horizontal = 4.dp), contentAlignment = Alignment.Center) {
-                    Text(option.uppercase(java.util.Locale.getDefault()), color = if (on) Am.Accent else Am.OnDark, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                    Text(option.uppercase(androidx.compose.ui.platform.LocalConfiguration.current.locales[0]), color = if (on) Am.Accent else Am.OnDark, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                         maxLines = 1, softWrap = false, textAlign = TextAlign.Center,
                         autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(9.sp, if (rail) 14.sp else 13.sp, 0.5.sp))
                 }
