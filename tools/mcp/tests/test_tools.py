@@ -2396,6 +2396,104 @@ class NewToolsTest(unittest.TestCase):
         self.assertIn("keys", res)
         self.assertIsInstance(res["keys"], dict)
 
+    def _wav_fixture(self):
+        import struct, wave
+        p = WORK / "unit_audio.wav"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        with wave.open(str(p), "wb") as wf:
+            wf.setnchannels(1)
+            wf.setsampwidth(2)
+            wf.setframerate(8000)
+            samples = [0] * 2000 + [16000] * 2000 + [0] * 2000
+            wf.writeframes(struct.pack(f"<{len(samples)}h", *samples))
+        return p
+
+    def test_srt_parse(self):
+        raw = "1\n00:00:01,000 --> 00:00:03,000\nHello\n\n2\n00:00:04,000 --> 00:00:05,000\nWorld"
+        res = call("srt.parse", text=raw)
+        self.assertEqual(res["count"], 2)
+
+    def test_srt_validate(self):
+        raw = "1\n00:00:01,000 --> 00:00:03,000\nHello"
+        res = call("srt.validate", text=raw)
+        self.assertTrue(res["ok"])
+
+    def test_srt_shift(self):
+        raw = "1\n00:00:01,000 --> 00:00:03,000\nHello"
+        res = call("srt.shift", text=raw, offset_ms=500)
+        self.assertIn("00:00:01,500", res["srt"])
+
+    def test_srt_merge(self):
+        a = "1\n00:00:03,000 --> 00:00:04,000\nSecond"
+        b = "1\n00:00:01,000 --> 00:00:02,000\nFirst"
+        res = call("srt.merge", a=a, b=b)
+        self.assertEqual(res["count"], 2)
+        self.assertTrue(res["srt"].index("First") < res["srt"].index("Second"))
+
+    def test_srt_diff(self):
+        a = "1\n00:00:01,000 --> 00:00:02,000\nA"
+        b = "1\n00:00:01,000 --> 00:00:02,000\nB"
+        res = call("srt.diff", a=a, b=b)
+        self.assertEqual(res["diff_count"], 1)
+
+    def test_locale_placeholders(self):
+        res = call("locale.placeholders", limit=10)
+        self.assertIn("mismatches", res)
+
+    def test_locale_missing(self):
+        res = call("locale.missing", locale="values-ru")
+        self.assertIn("report", res)
+
+    def test_locale_summary(self):
+        res = call("locale.summary")
+        self.assertIn("summary", res)
+
+    def test_audio_stats(self):
+        p = self._wav_fixture()
+        res = call("audio.stats", path=str(p))
+        self.assertGreater(res["peak"], 0.4)
+
+    def test_audio_silence(self):
+        p = self._wav_fixture()
+        res = call("audio.silence", path=str(p), threshold=0.05, min_ms=100)
+        self.assertGreaterEqual(res["count"], 2)
+
+    def test_audio_peaks(self):
+        p = self._wav_fixture()
+        res = call("audio.peaks", path=str(p), buckets=12)
+        self.assertEqual(len(res["buckets"]), 12)
+
+    def test_model_probe(self):
+        p = self._wav_fixture()
+        res = call("model.probe", path=str(p))
+        self.assertEqual(len(res["sha256"]), 64)
+
+    def test_model_pins(self):
+        res = call("model.pins")
+        self.assertIn("pins", res)
+
+    def test_effects_sksl_lint(self):
+        from unittest.mock import patch
+        from amcp import tools2_ops
+        class P:
+            returncode = 0
+            stdout = "effect_lint: 251 effects, 0 errors, 37 warnings\n"
+            stderr = ""
+        with patch.object(tools2_ops.subprocess, "run", lambda *a, **k: P()):
+            res = call("effects.sksl_lint")
+        self.assertEqual(res["returncode"], 0)
+
+    def test_runtime_checks(self):
+        from unittest.mock import patch
+        from amcp import tools2_ops
+        class P:
+            returncode = 0
+            stdout = "OK\n"
+            stderr = ""
+        with patch.object(tools2_ops.subprocess, "run", lambda *a, **k: P()):
+            res = call("runtime.checks", checks=["comment_check.py"])
+        self.assertTrue(res["ok"])
+
 
 if __name__ == "__main__":
     unittest.main()
