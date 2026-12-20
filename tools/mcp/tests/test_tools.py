@@ -2326,6 +2326,75 @@ class NewToolsTest(unittest.TestCase):
             res = call("ai_rt.captions", input=str(sample), language="ru")
         self.assertEqual(res["task"], "captions")
         self.assertTrue(res["output"].endswith(".srt"))
+    def _scene_fixture(self):
+        p = WORK / "ci_scene.xml"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text('<scene totalTime="5000"><shape id="1" label="Box" startTime="0" endTime="2500"/></scene>', encoding="utf-8")
+        return p
+
+    def test_ci_trigger(self):
+        from unittest.mock import patch
+        from amcp import ci_ops
+        with patch.object(ci_ops, "_run_gh", lambda args, cwd=None, timeout=60: "queued"):
+            res = call("ci.trigger", workflow="build.yml", ref="main")
+        self.assertEqual(res["output"], "queued")
+
+    def test_ci_status(self):
+        from unittest.mock import patch
+        from amcp import ci_ops
+        with patch.object(ci_ops, "_run_gh", lambda args, cwd=None, timeout=60: '[{"databaseId": 1, "status": "completed"}]'):
+            res = call("ci.status", limit=5)
+        self.assertEqual(res["count"], 1)
+
+    def test_ci_pr_checks(self):
+        from unittest.mock import patch
+        from amcp import ci_ops
+        with patch.object(ci_ops, "_run_gh", lambda args, cwd=None, timeout=60: '[{"name": "build", "state": "SUCCESS"}]'):
+            res = call("ci.pr_checks", pr="153")
+        self.assertEqual(res["count"], 1)
+
+    def test_ci_artifacts(self):
+        from unittest.mock import patch
+        from amcp import ci_ops
+        with patch.object(ci_ops, "_run_gh", lambda args, cwd=None, timeout=60: '{"artifacts": [{"id": 7, "name": "app.apk"}]}'):
+            res = call("ci.artifacts", run_id="123")
+        self.assertEqual(res["count"], 1)
+
+    def test_release_artifacts(self):
+        from unittest.mock import patch
+        from amcp import ci_ops
+        with patch.object(ci_ops, "_run_gh", lambda args, cwd=None, timeout=60: "downloaded"):
+            res = call("release.artifacts", pattern="*.apk")
+        self.assertEqual(res["output"], "downloaded")
+
+    def test_repo_git_pr(self):
+        from unittest.mock import patch
+        from amcp import ci_ops
+        with patch.object(ci_ops, "_run_gh", lambda args, cwd=None, timeout=60: "https://github.com/Comett1225/AbsentMotion/pull/999"):
+            res = call("repo.git_pr", action="create", base="main", title="Test PR")
+        self.assertIn("pull/999", res["url"])
+
+    def test_scene_preview(self):
+        p = self._scene_fixture()
+        res = call("scene.preview", path=str(p), output="unit_preview.html")
+        self.assertEqual(res["layers"], 1)
+        self.assertTrue((ROOT / res["output"]).is_file())
+
+    def test_scene_timeline_sheet(self):
+        p = self._scene_fixture()
+        res = call("scene.timeline_sheet", path=str(p), output="unit_timeline.svg")
+        self.assertEqual(res["layers"], 1)
+        self.assertTrue((ROOT / res["output"]).is_file())
+
+    def test_effects_preview_pack(self):
+        res = call("effects.preview_pack", effects=["blur", "glow"], output="unit_pack.html")
+        self.assertEqual(res["count"], 2)
+        self.assertTrue((ROOT / res["output"]).is_file())
+
+    def test_settings_schema(self):
+        res = call("settings.schema", max_files=50)
+        self.assertIn("keys", res)
+        self.assertIsInstance(res["keys"], dict)
 
 
 if __name__ == "__main__":
