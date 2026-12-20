@@ -1,4 +1,7 @@
 build/
+tools/mcp/dist/
+tools/mcp/build/
+tools/mcp/absentmotion-mcp.spec
 .gradle/
 .gradle-user/
 .kotlin/
