@@ -166,6 +166,58 @@ bool lowFuse(const float *image, const float *alpha, int w, int h, float *fore, 
 
 inline bool edge(float a) { return a > .004f && a < .996f; }
 
+bool guidedRefineBand(const uint8_t *rgba, size_t stride, int width, int ya, int n, int c0, int wide, float *al) {
+    constexpr int Radius = 2;
+    constexpr float Eps = 0.04f;
+    const size_t count = static_cast<size_t>(n) * wide;
+    Buffer<float> guide(count), src(count), ii(count), ip(count);
+    Buffer<float> meanI(count), meanP(count), meanII(count), meanIP(count);
+    Buffer<float> a(count), b(count), meanA(count), meanB(count);
+    if (!guide.data || !src.data || !ii.data || !ip.data ||
+        !meanI.data || !meanP.data || !meanII.data || !meanIP.data ||
+        !a.data || !b.data || !meanA.data || !meanB.data) return false;
+    for (int r = 0; r < n; r++) {
+        const uint8_t *px = rgba + static_cast<size_t>(ya + r) * stride;
+        const float *arow = al + static_cast<size_t>(r) * width;
+        for (int dx = 0; dx < wide; dx++) {
+            const uint8_t *p = px + static_cast<size_t>(c0 + dx) * 4;
+            float luma = (0.299f * p[0] + 0.587f * p[1] + 0.114f * p[2]) / 255.f;
+            float av = arow[c0 + dx];
+            size_t idx = static_cast<size_t>(r) * wide + dx;
+            guide[idx] = luma;
+            src[idx] = av;
+            ii[idx] = luma * luma;
+            ip[idx] = luma * av;
+        }
+    }
+    if (!box(guide.data, meanI.data, n, wide, 1, Radius) ||
+        !box(src.data, meanP.data, n, wide, 1, Radius) ||
+        !box(ii.data, meanII.data, n, wide, 1, Radius) ||
+        !box(ip.data, meanIP.data, n, wide, 1, Radius)) return false;
+    for (size_t i = 0; i < count; i++) {
+        float varI = std::max(0.f, meanII[i] - meanI[i] * meanI[i]);
+        float covIP = meanIP[i] - meanI[i] * meanP[i];
+        float ai = covIP / (varI + Eps);
+        a[i] = ai;
+        b[i] = meanP[i] - ai * meanI[i];
+    }
+    if (!box(a.data, meanA.data, n, wide, 1, Radius) ||
+        !box(b.data, meanB.data, n, wide, 1, Radius)) return false;
+    for (int r = 0; r < n; r++) {
+        float *arow = al + static_cast<size_t>(r) * width;
+        for (int dx = 0; dx < wide; dx++) {
+            int x = c0 + dx;
+            float orig = arow[x];
+            if (!edge(orig)) continue;
+            size_t idx = static_cast<size_t>(r) * wide + dx;
+            float refined = std::clamp(meanA[idx] * guide[idx] + meanB[idx], 0.f, 1.f);
+            float soft = 0.5f * refined + 0.5f * meanP[idx];
+            arow[x] = soft > .999f ? 1.f : soft < .001f ? 0.f : soft;
+        }
+    }
+    return true;
+}
+
 }
 
 Letterbox letterbox(int width, int height, int size) {
@@ -313,6 +365,7 @@ int refine(uint8_t *rgba, size_t stride, int width, int height, const float *alp
         }
         if (ex1 >= 0) {
             int c0 = std::max(0, ex0 - Fine), c1 = std::min(width - 1, ex1 + Fine), span = ex1 - ex0 + 1, wide = c1 - c0 + 1;
+            if (!guidedRefineBand(rgba, stride, width, ya, n, c0, wide, al.data)) return -2;
             Buffer<float> sums(static_cast<size_t>(Channels) * n * span), prod(static_cast<size_t>(Channels) * wide);
             if (!sums.data || !prod.data) return -2;
             for (int r = 0; r < n; r++) {
