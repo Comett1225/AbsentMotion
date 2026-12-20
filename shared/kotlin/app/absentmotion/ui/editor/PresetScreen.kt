@@ -131,7 +131,7 @@ fun PresetScreen(state: EditorState) {
     }
     val length = (shown.endTime - shown.startTime).coerceAtLeast(1)
     val fps = scene.fps
-    fun timecode(ms: Int) = TimelineMath.timecode((ms * fps / 1000f).roundToInt(), fps)
+    fun timecode(ms: Int) = TimelineMath.timecode((ms.toLong() * fps / 1000.0).roundToInt(), fps)
 
     LaunchedEffect(scene) { state.engine.setScene(scene) }
     DisposableEffect(Unit) {
@@ -309,9 +309,16 @@ fun PresetScreen(state: EditorState) {
             confirmButton = {
                 DialogPill(stringResource(R.string.delete)) {
                     deleting = null
-                    scope.launch { withContext(Dispatchers.IO) { store.delete(preset.id) }; rev++ }
-                    if (chosen == preset.id) { chosen = null; pos = pos.coerceAtMost((base.endTime - base.startTime).coerceAtLeast(1)) }
-                    Toast.makeText(context, context.getString(R.string.preset_deleted), Toast.LENGTH_SHORT).show()
+                    scope.launch {
+                        val removed = withContext(Dispatchers.IO) { runCatching { store.delete(preset.id) }.getOrDefault(false) }
+                        rev++
+                        if (removed) {
+                            if (chosen == preset.id) { chosen = null; pos = pos.coerceAtMost((base.endTime - base.startTime).coerceAtLeast(1)) }
+                            Toast.makeText(context, context.getString(R.string.preset_deleted), Toast.LENGTH_SHORT).show()
+                        } else {
+                            Toast.makeText(context, context.getString(R.string.preset_save_failed), Toast.LENGTH_SHORT).show()
+                        }
+                    }
                 }
             },
             dismissButton = { DialogPill(stringResource(R.string.cancel), primary = false, editor = true) { deleting = null } },

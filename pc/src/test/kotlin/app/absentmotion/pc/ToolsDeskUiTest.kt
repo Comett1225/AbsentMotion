@@ -111,7 +111,7 @@ class ToolsDeskUiTest {
             }
             waitUntil(timeoutMillis = 10_000) { onAllNodesWithText("Build Timer").fetchSemanticsNodes().isNotEmpty() }
             onNodeWithText("Added tools").assertExists()
-            onNodeWithText("Add from file").assertDoesNotExist()
+            onNodeWithText("Add from file").assertExists()
             onNodeWithText("Build Timer").performClick()
             waitUntil(timeoutMillis = 10_000) { open != null }
             onNodeWithText("Signed by AbsentMotion").assertExists()

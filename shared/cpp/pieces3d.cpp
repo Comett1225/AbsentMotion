@@ -60,10 +60,54 @@ struct Mesh {
         }
         return out->isFinite();
     }
-    void add(Vertex a, Vertex b, Vertex c) {
+    static Vertex lerp(const Vertex& a, const Vertex& b, float t) {
+        auto chan = [&](int shift) {
+            const float ca = (float)((a.color >> shift) & 0xff), cb = (float)((b.color >> shift) & 0xff);
+            return (uint32_t)std::clamp(std::lround(ca + (cb - ca) * t), 0L, 255L) << shift;
+        };
+        return {
+            {a.p.x + (b.p.x - a.p.x) * t, a.p.y + (b.p.y - a.p.y) * t, a.p.z + (b.p.z - a.p.z) * t},
+            {a.uv.x() + (b.uv.x() - a.uv.x()) * t, a.uv.y() + (b.uv.y() - a.uv.y()) * t},
+            chan(24) | chan(16) | chan(8) | chan(0),
+        };
+    }
+    float nearDist(V p) const {
+        if (lens) {
+            const SkV4 h = lens->map(p.x, p.y, p.z, 1);
+            return std::min(h.z - 1.0f, h.w - 1e-4f);
+        }
+        return p.z + distance * 0.95f;
+    }
+    void push(const Vertex& a, const Vertex& b, const Vertex& c) {
         SkPoint pa, pb, pc;
         if (!project(a.p, &pa) || !project(b.p, &pb) || !project(c.p, &pc)) return;
         triangles.push_back({{pa, pb, pc}, {a.uv, b.uv, c.uv}, {a.color, b.color, c.color}, depthKey, {key(a.p), key(b.p), key(c.p)}});
+    }
+    void add(Vertex a, Vertex b, Vertex c) {
+        auto clipPlane = [&](const std::vector<Vertex>& in, auto distFn) {
+            std::vector<Vertex> out;
+            if (in.empty()) return out;
+            Vertex prev = in.back();
+            float dp = distFn(prev.p);
+            for (const Vertex& cur : in) {
+                const float dc = distFn(cur.p);
+                const bool pi = dp >= 0, ci = dc >= 0;
+                if (pi && ci) out.push_back(cur);
+                else if (pi && !ci) out.push_back(lerp(prev, cur, dp / (dp - dc)));
+                else if (!pi && ci) { out.push_back(lerp(prev, cur, dp / (dp - dc))); out.push_back(cur); }
+                prev = cur;
+                dp = dc;
+            }
+            return out;
+        };
+        std::vector<Vertex> poly = {a, b, c};
+        if (lens) {
+            poly = clipPlane(poly, [&](V p) { return lens->map(p.x, p.y, p.z, 1).z - 1.0f; });
+            poly = clipPlane(poly, [&](V p) { return lens->map(p.x, p.y, p.z, 1).w - 1e-4f; });
+        } else {
+            poly = clipPlane(poly, [&](V p) { return p.z + distance * 0.95f; });
+        }
+        for (size_t i = 1; i + 1 < poly.size(); i++) push(poly[0], poly[i], poly[i + 1]);
     }
     void quad(Vertex a, Vertex b, Vertex c, Vertex d) { add(a, b, c); add(a, c, d); }
     void draw(SkCanvas* canvas, SkImage* image, depth::Pass* pass) {

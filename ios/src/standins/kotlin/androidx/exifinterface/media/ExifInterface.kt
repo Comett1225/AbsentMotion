@@ -11,7 +11,7 @@ class ExifInterface private constructor(private val values: MutableMap<String, S
     fun getAttributeInt(tag: String, default: Int): Int = values[tag]?.toIntOrNull() ?: if (tag == TAG_ORIENTATION) orientation else default
     fun getAttribute(tag: String): String? = values[tag]
     fun setAttribute(tag: String, value: String?) { if (value == null) values.remove(tag) else values[tag] = value }
-    fun saveAttributes() {}
+    fun saveAttributes(): Unit = throw UnsupportedOperationException("Saving EXIF attributes is not supported on iOS")
     val rotationDegrees: Int get() = when (getAttributeInt(TAG_ORIENTATION, ORIENTATION_NORMAL)) { 6, 7 -> 90; 3, 4 -> 180; 5, 8 -> 270; else -> 0 }
     companion object {
         private const val HEAD = 256 shl 10

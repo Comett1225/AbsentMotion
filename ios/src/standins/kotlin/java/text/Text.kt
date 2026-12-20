@@ -60,17 +60,20 @@ open class NumberFormat private constructor(private val locale: Locale, private 
     var minimumFractionDigits: Int = 0
     var isGroupingUsed: Boolean = true
 
-    fun format(value: Number): String = format(value.toDouble())
-    fun format(value: Long): String = format(value.toDouble())
-    fun format(value: Double): String {
-        val f = NSNumberFormatter()
+    private fun formatter(): NSNumberFormatter = NSNumberFormatter().also { f ->
         f.locale = nsLocale(locale)
         f.numberStyle = NSNumberFormatterDecimalStyle
         f.maximumFractionDigits = maximumFractionDigits.toULong()
         f.minimumFractionDigits = minimumFractionDigits.toULong()
         f.usesGroupingSeparator = isGroupingUsed
-        return f.stringFromNumber(NSNumber(double = value)) ?: value.toString()
     }
+
+    fun format(value: Number): String = when (value) {
+        is Long, is Int, is Short, is Byte -> format(value.toLong())
+        else -> format(value.toDouble())
+    }
+    fun format(value: Long): String = formatter().stringFromNumber(NSNumber(longLong = value)) ?: value.toString()
+    fun format(value: Double): String = formatter().stringFromNumber(NSNumber(double = value)) ?: value.toString()
 
     companion object {
         fun getIntegerInstance(): NumberFormat = NumberFormat(Locale.getDefault(), true)

@@ -233,7 +233,7 @@ fun encodeRgba(pixels: ByteArray, width: Int, height: Int, settings: app.absentm
     val source = if (kind.alpha) pixels else app.absentmotion.export.ImageEncode.flatten(pixels, settings.background, pixels)
     if (kind == app.absentmotion.export.ImageKind.Bmp) return app.absentmotion.export.ImageEncode.bmp(source, width, height, out)
     val webp = kind == app.absentmotion.export.ImageKind.Webp || kind == app.absentmotion.export.ImageKind.WebpLossless
-    val data = if (webp) org.jetbrains.skia.Image.makeRaster(org.jetbrains.skia.ImageInfo(width, height, org.jetbrains.skia.ColorType.RGBA_8888, org.jetbrains.skia.ColorAlphaType.UNPREMUL), source, width * 4).use { image -> image.encodeToData(org.jetbrains.skia.EncodedImageFormat.WEBP, if (kind.lossy) settings.imageQuality else 100)?.use { it.bytes } } else {
+    val data = if (webp) app.absentmotion.pc.engine.DesktopNative.encodeWebp(source, width, height, if (kind.lossy) settings.imageQuality else 100, !kind.lossy) else {
         val format = if (kind == app.absentmotion.export.ImageKind.Jpeg) org.jetbrains.skia.EncodedImageFormat.JPEG else org.jetbrains.skia.EncodedImageFormat.PNG
         val info = org.jetbrains.skia.ImageInfo(width, height, org.jetbrains.skia.ColorType.RGBA_8888, org.jetbrains.skia.ColorAlphaType.UNPREMUL)
         org.jetbrains.skia.Image.makeRaster(info, source, width * 4).use { image -> image.encodeToData(format, if (kind.lossy) settings.imageQuality else 100)?.use { it.bytes } }
@@ -296,6 +296,7 @@ object PlatformFeatures {
     const val timelineSideButtons = false
     const val camera = true
     const val tools = true
+    const val physics = false
     const val userFiles = true
     const val linkFolders = true
     const val deviceSend = false

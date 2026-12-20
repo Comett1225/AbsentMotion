@@ -180,6 +180,7 @@
     <string name="settings_timeline_snap">Bắt dính trên dòng thời gian</string>
     <string name="settings_legacy_rotation_dial">Vòng xoay kiểu cũ</string>
     <string name="editor_missing_media_list">Các tệp này đã bị di chuyển hoặc xóa. Thay một tệp để sửa mọi lớp dùng tệp có tên đó.</string>
+    <string name="editor_find_missing_media">Tìm trên thiết bị</string>
     <plurals name="editor_missing_layers">
         <item quantity="other">Được %1$s lớp sử dụng</item>
     </plurals>
@@ -190,6 +191,11 @@
     <string name="settings_emoji">Kiểu emoji</string>
     <string name="settings_emoji_system">Hệ thống</string>
     <string name="settings_emoji_android">Android</string>
+    <string name="settings_emoji_change">Đổi</string>
+    <string name="settings_emoji_custom">Tùy chỉnh</string>
+    <string name="settings_emoji_invalid">Tệp phông chữ emoji không hợp lệ</string>
+    <string name="settings_emoji_missing">Thiếu tệp phông chữ emoji</string>
+    <string name="settings_emoji_too_large">Phông chữ emoji vượt quá 32 MB</string>
     <string name="settings_keep_media_copies">Giữ bản sao phương tiện đã nhập trong dự án</string>
     <string name="settings_bundles_folder">Thư mục gói</string>
     <string name="settings_bundles_default">Dùng thư mục gói mặc định</string>
@@ -564,6 +570,7 @@
     <string name="home_save_project_failed">Không thể lưu dự án. Hãy giải phóng dung lượng lưu trữ.</string>
     <string name="home_collect_unreadable_project">Không thể đọc dự án này.</string>
     <string name="home_collect_already_kept">Mọi phương tiện đã được giữ trong dự án.</string>
+    <string name="home_collect_missing">Một số tệp bị thiếu và không tìm thấy.</string>
     <plurals name="home_collect_could_not_read">
         <item quantity="other">%1$s tệp bị thiếu hoặc không thể đọc được.</item>
     </plurals>
@@ -745,6 +752,12 @@
     <string name="downloader_kbps">%1$d kbps</string>
     <string name="downloader_about_size">khoảng %1$s</string>
     <string name="downloader_downloading">Đang tải xuống… %1$d%%</string>
+    <string name="downloader_notify_title">Đang tải video xuống</string>
+    <string name="downloader_notify_done">Đã tải xuống xong</string>
+    <string name="downloader_notify_failed">Tải xuống chưa hoàn tất</string>
+    <string name="import_notify_title">Đang nhập dự án</string>
+    <string name="import_notify_done">Đã nhập xong</string>
+    <string name="import_notify_failed">Nhập chưa hoàn tất</string>
     <string name="downloader_saved_many">Đã lưu %1$d tệp vào %2$s</string>
     <string name="downloader_new_project">Dự án mới</string>
     <string name="downloader_error_unsupported">Không thể tải xuống liên kết này.</string>
@@ -2647,6 +2660,11 @@
     <string name="desk_previous_frame">Khung hình trước</string>
     <string name="desk_next_frame">Khung hình tiếp theo</string>
     <string name="desk_loop">Phát lặp lại</string>
+    <string name="hot_color_shadows">Vùng tối</string>
+    <string name="hot_color_highlights">Vùng sáng</string>
+    <string name="timeline_auto_scroll">Tự cuộn dòng thời gian</string>
+    <string name="desk_key_wheel_up">Cuộn lên</string>
+    <string name="desk_key_wheel_down">Cuộn xuống</string>
     <string name="desk_mute">Tắt tiếng</string>
     <string name="desk_add">Thêm</string>
     <string name="desk_reveal_file">Hiện trong trình quản lý tệp</string>
@@ -3227,7 +3245,6 @@
     <string name="ctool_by">bởi %1$s</string>
     <string name="ctool_can_do">Những gì nó có thể làm</string>
     <string name="ctool_changed">Các tệp của công cụ này đã thay đổi kể từ khi được thêm. Hãy thêm lại từ Cộng đồng.</string>
-    <string name="ctool_community_only">Chỉ có thể thêm công cụ từ Cộng đồng.</string>
     <string name="ctool_connects_to">Kết nối tới</string>
     <string name="ctool_duplicate">Công cụ có cùng một tệp hai lần: %1$s</string>
     <string name="ctool_extra_file">Công cụ chỉ có thể chứa tool.json, main.js, logo.svg, tệp WebAssembly, readme và giấy phép. Tìm thấy: %1$s</string>
@@ -3382,6 +3399,14 @@
     <string name="desk_key_canvas_zoom_in">Phóng to bản xem trước</string>
     <string name="desk_key_canvas_zoom_out">Thu nhỏ bản xem trước</string>
     <string name="desk_key_canvas_reset">Đặt lại thu phóng bản xem trước</string>
+    <string name="desk_key_move_left">Dời lớp sang trái</string>
+    <string name="desk_key_move_right">Dời lớp sang phải</string>
+    <string name="desk_key_move_up">Dời lớp lên trên</string>
+    <string name="desk_key_move_down">Dời lớp xuống dưới</string>
+    <string name="desk_key_move_left_10">Dời lớp sang trái 10 pixel</string>
+    <string name="desk_key_move_right_10">Dời lớp sang phải 10 pixel</string>
+    <string name="desk_key_move_up_10">Dời lớp lên trên 10 pixel</string>
+    <string name="desk_key_move_down_10">Dời lớp xuống dưới 10 pixel</string>
     <string name="smooth_slowmo">Chuyển động chậm mượt</string>
     <string name="smooth_slowmo_about">Tạo chuyển động chậm AI siêu mượt cho các clip video.</string>
     <string name="smooth_slowmo_pick">Chọn video để làm chậm</string>
@@ -3493,4 +3518,11 @@
     <string name="sprite_record">Ghi</string>
     <string name="sprite_run">Chạy</string>
     <string name="sprite_sprint">Chạy nước rút</string>
+    <string name="text_physics_collider_none">Không</string>
+    <string name="style_color_fill">Màu &amp; tô</string>
+    <string name="style_border_shadow">Viền &amp; bóng</string>
+    <string name="style_blending_opacity">Hòa trộn &amp; độ mờ</string>
+    <string name="style_move_transform">Di chuyển &amp; biến đổi</string>
+    <string name="style_options">Tùy chọn dán kiểu</string>
+    <string name="style_locked">Các lớp đích đã bị khóa</string>
 </resources>

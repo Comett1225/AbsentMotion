@@ -257,9 +257,8 @@ On another chip or an older system, build it from source ([`docs/BUILD.md`](docs
 
 [Go here for the full roadmap.](https://absentmotion.com/roadmap.html)
 
-- **5.6.x:** bug fixes, stability fixes and speed-ups only.
-- **5.7:** the last big 5.x feature release. There will be no 5.8, 5.9 or 5.10.
-- **6.0:** the iPhone and iPad app rewritten natively in Swift on top of the shared C++ engine.
+- **5.7.x:** one patch for 5.7, then a week's pause before 6.0. There will be no 5.8.
+- **6.0:** the iPhone and iPad app rewritten natively in Swift on top of the shared C++ engine, a 16-bit or 24-bit choice for FLAC audio export, voiceover recording while the video plays, loudness normalisation on export, more physics effects, proxy files for 4K editing, a pre-render that updates itself after changes, and a documented Tools API.
 
 ## Updates to AbsentMotion
 
@@ -317,8 +316,12 @@ ideas, including the Particles effect.
 Thanks to [Absent Motion Pro](https://github.com/duplexspy/AbsentMotion-pro) by duplexspy, a project based on AbsentMotion,
 for suggesting online font search.
 
+Thanks to [AbsentMotion](https://github.com/skybord32222/AbsentMotion) by skybord32222, a project based on AbsentMotion, for the
+physics code that Text Physics is built on.
+
 Thanks to [dexkaua](https://github.com/dexkaua/AbsentMotionteste/tree/codex/font-library-desktop) for the desktop font library
-work that informed the font import fixes.
+work that informed the font import fixes, and for the [selective Paste Style](https://github.com/dexkaua/AbsentMotion/tree/codex/selective-paste-style)
+work that Paste Style options are based on.
 
 Thanks to [krutkrutaya](https://github.com/krutkrutaya), [sanzydev](https://github.com/sanzydev) and [Hada45](https://github.com/Hada45)
 for the features and fixes they contributed, listed in each release's notes.

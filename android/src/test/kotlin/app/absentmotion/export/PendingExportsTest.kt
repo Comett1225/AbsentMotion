@@ -71,4 +71,14 @@ class PendingExportsTest {
         pending.add("content://media/external/video/media/7")
         assertEquals(emptyList<String>(), nextStart(file).abandoned())
     }
+
+    @Test fun failedAddReturnsFalseAndDoesNotHideEntryFromAbandoned() {
+        val folder = tmp.newFolder()
+        val file = folder.resolve("pending.txt")
+        file.mkdirs()
+        val mine = HashSet<String>()
+        val pending = PendingExports(file, mine)
+        assertFalse(pending.add("content://media/external/video/media/99"))
+        assertFalse("content://media/external/video/media/99" in mine)
+    }
 }

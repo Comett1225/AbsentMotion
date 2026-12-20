@@ -180,6 +180,7 @@
     <string name="settings_timeline_snap">Magnétisme dans la timeline</string>
     <string name="settings_legacy_rotation_dial">Cadran de rotation classique</string>
     <string name="editor_missing_media_list">Ces fichiers ont été déplacés ou supprimés. Remplacez-en un pour réparer tous les calques qui utilisent un fichier portant ce nom.</string>
+    <string name="editor_find_missing_media">Rechercher sur l\'appareil</string>
     <plurals name="editor_missing_layers">
         <item quantity="one">Utilisé par %1$s calque</item>
         <item quantity="many">Utilisé par %1$s calques</item>
@@ -192,6 +193,11 @@
     <string name="settings_emoji">Style des émojis</string>
     <string name="settings_emoji_system">Système</string>
     <string name="settings_emoji_android">Android</string>
+    <string name="settings_emoji_change">Modifier</string>
+    <string name="settings_emoji_custom">Personnalisé</string>
+    <string name="settings_emoji_invalid">Fichier de police d’émojis non valide</string>
+    <string name="settings_emoji_missing">Fichier de police d’émojis manquant</string>
+    <string name="settings_emoji_too_large">La police d’émojis dépasse 32 Mo</string>
     <string name="settings_keep_media_copies">Conserver une copie des médias importés dans le projet</string>
     <string name="settings_bundles_folder">Dossier des paquets</string>
     <string name="settings_bundles_default">Utiliser le dossier des paquets par défaut</string>
@@ -566,6 +572,7 @@
     <string name="home_save_project_failed">Impossible d’enregistrer le projet. Libérez de l’espace de stockage.</string>
     <string name="home_collect_unreadable_project">Impossible de lire ce projet.</string>
     <string name="home_collect_already_kept">Tous les médias sont déjà conservés dans le projet.</string>
+    <string name="home_collect_missing">Certains fichiers sont manquants et n\'ont pas été trouvés.</string>
     <plurals name="home_collect_could_not_read">
         <item quantity="one">%1$s fichier est manquant ou illisible.</item>
         <item quantity="many">%1$s fichiers sont manquants ou illisibles.</item>
@@ -755,6 +762,12 @@
     <string name="downloader_kbps">%1$d kbps</string>
     <string name="downloader_about_size">environ %1$s</string>
     <string name="downloader_downloading">Téléchargement… %1$d %%</string>
+    <string name="downloader_notify_title">Téléchargement de la vidéo</string>
+    <string name="downloader_notify_done">Téléchargement terminé</string>
+    <string name="downloader_notify_failed">Le téléchargement n’a pas abouti</string>
+    <string name="import_notify_title">Importation du projet</string>
+    <string name="import_notify_done">Importation terminée</string>
+    <string name="import_notify_failed">L’importation n’a pas abouti</string>
     <string name="downloader_saved_many">%1$d fichiers enregistrés dans %2$s</string>
     <string name="downloader_new_project">Nouveau projet</string>
     <string name="downloader_error_unsupported">Ce lien ne peut pas être téléchargé.</string>
@@ -2721,6 +2734,11 @@
     <string name="desk_previous_frame">Image précédente</string>
     <string name="desk_next_frame">Image suivante</string>
     <string name="desk_loop">Lecture en boucle</string>
+    <string name="hot_color_shadows">Ombres</string>
+    <string name="hot_color_highlights">Hautes lumières</string>
+    <string name="timeline_auto_scroll">Défilement auto de la timeline</string>
+    <string name="desk_key_wheel_up">Molette haut</string>
+    <string name="desk_key_wheel_down">Molette bas</string>
     <string name="desk_mute">Couper le son</string>
     <string name="desk_add">Ajouter</string>
     <string name="desk_reveal_file">Afficher dans le gestionnaire de fichiers</string>
@@ -3315,7 +3333,6 @@
     <string name="ctool_by">par %1$s</string>
     <string name="ctool_can_do">Ce qu\'il peut faire</string>
     <string name="ctool_changed">Les fichiers de cet outil ont changé depuis son ajout. Ajoutez-le à nouveau depuis la Communauté.</string>
-    <string name="ctool_community_only">Les outils ne peuvent être ajoutés que depuis la Communauté.</string>
     <string name="ctool_connects_to">Se connecte à</string>
     <string name="ctool_duplicate">L\'outil contient deux fois le même fichier : %1$s</string>
     <string name="ctool_extra_file">Les outils ne peuvent contenir que tool.json, main.js, logo.svg, des fichiers WebAssembly, un fichier lisez-moi et une licence. Trouvé : %1$s</string>
@@ -3472,6 +3489,14 @@
     <string name="desk_key_canvas_zoom_in">Zoom avant sur l’aperçu</string>
     <string name="desk_key_canvas_zoom_out">Zoom arrière sur l’aperçu</string>
     <string name="desk_key_canvas_reset">Réinitialiser le zoom de l’aperçu</string>
+    <string name="desk_key_move_left">Déplacer le calque vers la gauche</string>
+    <string name="desk_key_move_right">Déplacer le calque vers la droite</string>
+    <string name="desk_key_move_up">Déplacer le calque vers le haut</string>
+    <string name="desk_key_move_down">Déplacer le calque vers le bas</string>
+    <string name="desk_key_move_left_10">Déplacer le calque de 10 pixels vers la gauche</string>
+    <string name="desk_key_move_right_10">Déplacer le calque de 10 pixels vers la droite</string>
+    <string name="desk_key_move_up_10">Déplacer le calque de 10 pixels vers le haut</string>
+    <string name="desk_key_move_down_10">Déplacer le calque de 10 pixels vers le bas</string>
     <string name="smooth_slowmo">Ralenti fluide</string>
     <string name="smooth_slowmo_about">Créez un ralenti IA ultra-fluide pour vos clips vidéo.</string>
     <string name="smooth_slowmo_pick">Choisir une vidéo à ralentir</string>
@@ -3583,4 +3608,11 @@
     <string name="sprite_record">Enregistrer</string>
     <string name="sprite_run">Course</string>
     <string name="sprite_sprint">Sprint</string>
+    <string name="text_physics_collider_none">Aucun</string>
+    <string name="style_color_fill">Couleur et remplissage</string>
+    <string name="style_border_shadow">Bordure et ombre</string>
+    <string name="style_blending_opacity">Fusion et opacité</string>
+    <string name="style_move_transform">Déplacer et transformer</string>
+    <string name="style_options">Options de collage du style</string>
+    <string name="style_locked">Les calques cibles sont verrouillés</string>
 </resources>

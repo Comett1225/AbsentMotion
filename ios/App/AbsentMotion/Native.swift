@@ -255,7 +255,7 @@ final class CameraTake: NSObject, UIImagePickerControllerDelegate, UINavigationC
 final class NativeHost: NSObject, IosNative, PHPhotoLibraryChangeObserver {
     private var held: [NSObject] = []
     private var names: [String: (String, String)] = [:]
-    private var scoped: [String: URL] = [:]
+    private var scoped: [String: (url: URL, count: Int)] = [:]
     private let scopedLock = NSLock()
     private let gallery = DispatchQueue(label: "app.absentmotion.gallery")
     private var watching = false
@@ -467,7 +467,11 @@ final class NativeHost: NSObject, IosNative, PHPhotoLibraryChangeObserver {
         var stale = false
         guard let url = try? URL(resolvingBookmarkData: data, bookmarkDataIsStale: &stale) else { return [] }
         scopedLock.lock()
-        if scoped[url.path] == nil, url.startAccessingSecurityScopedResource() { scoped[url.path] = url }
+        if let entry = scoped[url.path] {
+            scoped[url.path] = (entry.url, entry.count + 1)
+        } else if url.startAccessingSecurityScopedResource() {
+            scoped[url.path] = (url, 1)
+        }
         scopedLock.unlock()
         guard stale, let fresh = try? url.bookmarkData() else { return [url.path] }
         return [url.path, fresh.base64EncodedString()]
@@ -475,9 +479,17 @@ final class NativeHost: NSObject, IosNative, PHPhotoLibraryChangeObserver {
 
     func closeBookmark(path: String) {
         scopedLock.lock()
-        let url = scoped.removeValue(forKey: path)
+        var release: URL?
+        if let entry = scoped[path] {
+            if entry.count > 1 {
+                scoped[path] = (entry.url, entry.count - 1)
+            } else {
+                scoped.removeValue(forKey: path)
+                release = entry.url
+            }
+        }
         scopedLock.unlock()
-        url?.stopAccessingSecurityScopedResource()
+        release?.stopAccessingSecurityScopedResource()
     }
 
     private static func level(_ status: PHAuthorizationStatus) -> Int32 {
@@ -558,7 +570,9 @@ final class NativeHost: NSObject, IosNative, PHPhotoLibraryChangeObserver {
             data = image?.jpegData(compressionQuality: 0.85)
         }
         guard let data else { return false }
-        return FileManager.default.createFile(atPath: path, contents: data)
+        let ok = FileManager.default.createFile(atPath: path, contents: data)
+        if !ok { try? FileManager.default.removeItem(atPath: path) }
+        return ok
     }
 
     func galleryFile(id: String, dir: String) -> String? {
@@ -567,22 +581,64 @@ final class NativeHost: NSObject, IosNative, PHPhotoLibraryChangeObserver {
         let order: [PHAssetResourceType] = asset.mediaType == .video ? [.fullSizeVideo, .video] : [.fullSizePhoto, .photo]
         guard let resource = order.lazy.compactMap({ type in resources.first { $0.type == type } }).first else { return nil }
         let target = Files.free(resource.originalFilename, in: URL(fileURLWithPath: dir))
+        FileManager.default.createFile(atPath: target.path, contents: nil)
+        guard let handle = try? FileHandle(forWritingTo: target) else {
+            try? FileManager.default.removeItem(at: target)
+            return nil
+        }
         let options = PHAssetResourceRequestOptions()
         options.isNetworkAccessAllowed = true
         let moved = NSLock()
         var progressed = false
         options.progressHandler = { _ in moved.lock(); progressed = true; moved.unlock() }
-        let wait = DispatchSemaphore(value: 0)
+        let ioLock = NSLock()
+        var closed = false
+        var writeError: Error?
         var failed: Error?
-        PHAssetResourceManager.default().writeData(for: resource, toFile: target, options: options) { failed = $0; wait.signal() }
+        let wait = DispatchSemaphore(value: 0)
+        let requestId = PHAssetResourceManager.default().requestData(for: resource, options: options, dataReceivedHandler: { chunk in
+            ioLock.lock()
+            defer { ioLock.unlock() }
+            guard !closed, writeError == nil else { return }
+            do {
+                try handle.write(contentsOf: chunk)
+            } catch {
+                writeError = error
+            }
+        }) { error in
+            ioLock.lock()
+            let wasClosed = closed
+            closed = true
+            failed = error ?? writeError
+            if !wasClosed { try? handle.close() }
+            ioLock.unlock()
+            wait.signal()
+        }
         while wait.wait(timeout: .now() + 30) == .timedOut {
             moved.lock()
             let alive = progressed
             progressed = false
             moved.unlock()
-            if !alive { return nil }
+            if !alive {
+                PHAssetResourceManager.default().cancelDataRequest(requestId)
+                ioLock.lock()
+                if !closed {
+                    closed = true
+                    try? handle.close()
+                }
+                ioLock.unlock()
+                try? FileManager.default.removeItem(at: target)
+                return nil
+            }
         }
-        return failed == nil ? Files.usablePicture(target).path : nil
+        ioLock.lock()
+        let error = failed
+        ioLock.unlock()
+        guard error == nil else {
+            try? FileManager.default.removeItem(at: target)
+            return nil
+        }
+        return Files.usablePicture(target).path
     }
 
     func share(paths: [String]) {
@@ -731,15 +787,19 @@ final class NativeHost: NSObject, IosNative, PHPhotoLibraryChangeObserver {
             self.writers.append(writer)
             var file: AVAudioFile?
             var finished = false
+            var writeFailed = false
+            var wroteFrames = false
             let lock = NSLock()
             DispatchQueue.main.asyncAfter(deadline: .now() + 30 + 0.2 * Double(text.count)) {
                 lock.lock()
                 let open = !finished
+                let created = file != nil || wroteFrames
                 finished = true
                 file = nil
                 lock.unlock()
                 guard open else { return }
                 writer.stopSpeaking(at: .immediate)
+                if created { try? FileManager.default.removeItem(atPath: path) }
                 done(KotlinBoolean(bool: false))
                 self.writers.removeAll { $0 === writer }
             }
@@ -750,14 +810,27 @@ final class NativeHost: NSObject, IosNative, PHPhotoLibraryChangeObserver {
                 if pcm.frameLength == 0 {
                     finished = true
                     file = nil
-                    done(KotlinBoolean(bool: FileManager.default.fileExists(atPath: path)))
+                    let ok = !writeFailed && wroteFrames && FileManager.default.fileExists(atPath: path)
+                    if !ok && (writeFailed || wroteFrames) { try? FileManager.default.removeItem(atPath: path) }
+                    done(KotlinBoolean(bool: ok))
                     DispatchQueue.main.async { self.writers.removeAll { $0 === writer } }
                     return
                 }
+                guard !writeFailed else { return }
                 if file == nil {
-                    file = try? AVAudioFile(forWriting: URL(fileURLWithPath: path), settings: pcm.format.settings, commonFormat: pcm.format.commonFormat, interleaved: pcm.format.isInterleaved)
+                    do {
+                        file = try AVAudioFile(forWriting: URL(fileURLWithPath: path), settings: pcm.format.settings, commonFormat: pcm.format.commonFormat, interleaved: pcm.format.isInterleaved)
+                    } catch {
+                        writeFailed = true
+                        return
+                    }
                 }
-                try? file?.write(from: pcm)
+                do {
+                    try file?.write(from: pcm)
+                    wroteFrames = true
+                } catch {
+                    writeFailed = true
+                }
             }
         }
     }

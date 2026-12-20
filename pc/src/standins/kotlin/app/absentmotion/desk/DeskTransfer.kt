@@ -31,7 +31,7 @@ internal object DeskTransfer {
 
     fun markLayers() { runCatching { clipboard?.setContents(Layers, Layers) } }
 
-    fun layersOnClipboard(): Boolean = runCatching { clipboard?.isDataFlavorAvailable(LayerFlavor) ?: true }.getOrDefault(false)
+    fun layersOnClipboard(): Boolean = runCatching { clipboard?.isDataFlavorAvailable(LayerFlavor) ?: true }.getOrDefault(true)
 
     fun clipboard(inbox: File): Incoming? = runCatching { clipboard?.getContents(null) }.getOrNull()?.let { read(it, inbox) }
 

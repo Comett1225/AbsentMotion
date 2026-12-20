@@ -156,6 +156,10 @@ class MainActivity : ComponentActivity() {
     internal var editor by mutableStateOf<EditorState?>(null)
     private var crashSaver: RecoveryHandler? = null
         private set
+    private val crashProject = { editor?.project }
+    private val sendChanged: () -> Unit = { projectsChanged++ }
+    private val sendImporter: suspend (java.io.File) -> List<ImportReport> = { file -> importProjectFiles(listOf(Uri.fromFile(file)), quiet = true) }
+    private val sendOpener: (String) -> Unit = ::open
     private var closingEditor = false
     private var cameFromEditor = false
     private var exportingFromList by mutableStateOf<Scene?>(null)
@@ -287,7 +291,7 @@ class MainActivity : ComponentActivity() {
             androidx.compose.runtime.snapshotFlow { editor }.collectLatest { state ->
                 if (state == null) return@collectLatest
                 while (true) {
-                    androidx.compose.runtime.snapshotFlow { MediaPicks.waiting }.first { it > 0 }
+                    androidx.compose.runtime.snapshotFlow { MediaPicks.waitingFor(state.projectId) }.first { it > 0 }
                     MediaPicks.deliver(state, applicationContext)
                 }
             }
@@ -506,7 +510,7 @@ class MainActivity : ComponentActivity() {
         settings.updatesAsked && !app.absentmotion.export.ExportRun.running
 
     private fun ownSharedHooks() {
-        CrashLogs.project = { editor?.project }
+        CrashLogs.project = crashProject
         app.absentmotion.editor.ElementNav.open = elementNav
         MediaPicks.install(
             this,
@@ -515,9 +519,9 @@ class MainActivity : ComponentActivity() {
             { soundPicker.launch(arrayOf("audio/*", "application/ogg", "application/x-flac")) },
         ) { editor?.projectId }
         app.absentmotion.platform.LinkedMediaTrees.install(this, applicationContext) { treePicker.launch(null) }
-        app.absentmotion.ui.home.DeviceSend.importer = { file -> importProjectFiles(listOf(Uri.fromFile(file)), quiet = true) }
-        app.absentmotion.ui.home.DeviceSend.opener = ::open
-        app.absentmotion.ui.home.DeviceSend.changed = { projectsChanged++ }
+        app.absentmotion.ui.home.DeviceSend.importer = sendImporter
+        app.absentmotion.ui.home.DeviceSend.opener = sendOpener
+        app.absentmotion.ui.home.DeviceSend.changed = sendChanged
     }
 
     private fun updateVisible() = lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
@@ -562,7 +566,17 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun importShared() {
-        val uris = ImportHandOff.take().map(Uri::parse)
+        val fromHandOff = ImportHandOff.take()
+        val uris = if (fromHandOff.isNotEmpty()) {
+            intent?.putExtra(ImportHandOff.EXTRA_CONSUMED, true)
+            fromHandOff.map(Uri::parse)
+        } else if (intent != null && intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0 && !intent.getBooleanExtra(ImportHandOff.EXTRA_CONSUMED, false)) {
+            intent.putExtra(ImportHandOff.EXTRA_CONSUMED, true)
+            val fromClip = intent.clipData?.let { clip -> (0 until clip.itemCount).mapNotNull { clip.getItemAt(it).uri } }.orEmpty()
+            fromClip.ifEmpty { intent.getStringArrayListExtra(ImportHandOff.EXTRA_URIS).orEmpty().map(Uri::parse) }
+        } else {
+            emptyList()
+        }
         if (uris.isEmpty()) return
         val target = editor?.takeUnless { closingEditor }
         lifecycleScope.launch {
@@ -635,6 +649,8 @@ class MainActivity : ComponentActivity() {
             var presetsAdded = 0
             val overlay = !opening && !quiet && !fromLink && homeBatch == null
             if (overlay) { opening = true; openJob = coroutineContext.job }
+            val importJob = coroutineContext.job
+            app.absentmotion.export.ImportRun.begin(this@MainActivity, R.string.import_notify_title) { importJob.cancel() }
             try {
                 CrashLogs.during("importing") { withContext(Dispatchers.IO) {
                     val job = coroutineContext.job
@@ -643,6 +659,7 @@ class MainActivity : ComponentActivity() {
                     for (uri in uris) try {
                         val items = importer.import(
                             onProgress = { fraction ->
+                                app.absentmotion.export.ImportRun.progress = fraction.coerceIn(0f, 1f)
                                 progress?.report(app.absentmotion.library.LinkImportUpdate(fraction = fraction * 0.88f))
                             },
                         ) { contentResolver.openInputStream(uri)?.stoppableImport(job) }
@@ -681,6 +698,7 @@ class MainActivity : ComponentActivity() {
             } finally {
                 if (overlay) opening = false
                 projectsChanged++
+                app.absentmotion.export.ImportRun.end(if (importJob.isCancelled) null else failure == null)
             }
             if (!fromLink && !quiet) failure?.let { importFailed = it }
             if (presetsAdded > 0) Toast.makeText(this@MainActivity, getString(R.string.community_added_preset), Toast.LENGTH_SHORT).show()
@@ -841,8 +859,12 @@ class MainActivity : ComponentActivity() {
         val scene = loadInBackground(id) ?: return null
         addedEffects.confirmMissing(scene, id)
         cameFromEditor = true
+        return prepareOpenedProject(id, scene, emptyList()).also { editor = it }
+    }
+
+    private fun prepareOpenedProject(id: String, scene: Scene, path: List<Long>): EditorState {
         val saver = ProjectSaver(id, store, recovery, failed = { runOnUiThread { Toast.makeText(this, getString(R.string.home_save_project_failed), Toast.LENGTH_LONG).show() } })
-        return EditorState(id, scene, store, engine, settings, saver).also { editor = it; installFonts(it); CrashLogs.opened(scene) }
+        return EditorState(id, scene, store, engine, settings, saver).also { next -> path.forEach(next::enterGroup); installFonts(next); CrashLogs.opened(scene) }
     }
 
     private fun collectMedia(id: String) {
@@ -864,6 +886,7 @@ class MainActivity : ComponentActivity() {
             projectsChanged++
             val message = when {
                 result == null -> getString(R.string.home_collect_unreadable_project)
+                result.copied == 0 && result.unreadable == 0 && !result.noSpace && result.scene.media.any { result.scene.isMissing(it.uri) } -> getString(R.string.home_collect_missing)
                 result.copied == 0 && result.unreadable == 0 && !result.noSpace -> getString(R.string.home_collect_already_kept)
                 else -> listOfNotNull(
                     result.copied.takeIf { it > 0 }?.let { resources.getQuantityString(R.plurals.home_collect_copied, it, it.toString()) },
@@ -915,7 +938,23 @@ class MainActivity : ComponentActivity() {
         historyFor = null
         openJob = lifecycleScope.launch {
             val failure = try {
-                if (state != null) withContext(Dispatchers.IO) { runCatching { state.saver.flush().get() } }
+                if (state != null) {
+                    val flushed = withContext(Dispatchers.IO) {
+                        try {
+                            state.saver.flush().get()
+                            !state.saver.failing
+                        } catch (e: kotlinx.coroutines.CancellationException) {
+                            throw e
+                        } catch (e: Exception) {
+                            Log.e("AMStore", "cannot save edits before restoring $id", e)
+                            false
+                        }
+                    }
+                    if (!flushed) {
+                        Toast.makeText(this@MainActivity, getString(R.string.home_restore_version_failed), Toast.LENGTH_LONG).show()
+                        return@launch
+                    }
+                }
                 withContext(DiskThread.dispatcher) {
                     runCatching { store.restore(id, version) }.onFailure { Log.e("AMStore", "cannot restore a version of $id", it) }.exceptionOrNull()
                 }
@@ -962,6 +1001,10 @@ class MainActivity : ComponentActivity() {
             if (withContext(Dispatchers.IO) { (drawn && saved != null && store.revision(id)?.let {
                 it.fileKey() == saved.fileKey() && it.lastModifiedTime() == saved.lastModifiedTime() && it.size() == saved.size()
             } == true && temp.renameTo(thumbnail)).also { temp.delete() } }) projectsChanged++
+            if (editor == null) {
+                withContext(kotlinx.coroutines.NonCancellable) { runCatching { engine.forgetMedia() } }
+                freeMemory(TRIM_RUNNING_LOW)
+            }
         }
     }
 
@@ -986,8 +1029,19 @@ class MainActivity : ComponentActivity() {
         }
         if (state != null && (event.action == android.view.KeyEvent.ACTION_DOWN || event.action == android.view.KeyEvent.ACTION_UP) && app.absentmotion.platform.DeskKeys.handle(state, androidx.compose.ui.input.key.KeyEvent(event), ::closeEditor)) return true
         if (firstRun == null && app.absentmotion.platform.DeskKeys.global(androidx.compose.ui.input.key.KeyEvent(event), deskMenu)) return true
+        if (state != null && event.keyCode == android.view.KeyEvent.KEYCODE_ESCAPE && (app.absentmotion.ui.adaptive.deskLayout || app.absentmotion.platform.Peripherals.keyboard)) {
+            val taken = super.dispatchKeyEvent(event)
+            if (event.action == android.view.KeyEvent.ACTION_DOWN) escapeTaken = taken
+            else if (event.action == android.view.KeyEvent.ACTION_UP && !taken && !escapeTaken && !event.isCanceled && onBackPressedDispatcher.hasEnabledCallbacks()) {
+                app.absentmotion.ui.adaptive.DeskLayout.escaping = true
+                try { onBackPressedDispatcher.onBackPressed() } finally { app.absentmotion.ui.adaptive.DeskLayout.escaping = false }
+            }
+            return true
+        }
         return super.dispatchKeyEvent(event)
     }
+
+    private var escapeTaken = false
 
     private val devices = object : android.hardware.input.InputManager.InputDeviceListener {
         override fun onInputDeviceAdded(deviceId: Int) = peripheralsChanged()
@@ -997,6 +1051,7 @@ class MainActivity : ComponentActivity() {
 
     private fun peripheralsChanged() {
         app.absentmotion.platform.Peripherals.refresh(this)
+        app.absentmotion.platform.DeskDetect.refresh(this)
     }
 
     private fun followScreenSize(config: Configuration) {
@@ -1038,10 +1093,17 @@ class MainActivity : ComponentActivity() {
         distrustVideoThumbnails()
         editor?.saver?.flush()
         app.absentmotion.export.ExportRun.resumeService(this)
+        app.absentmotion.export.DownloadRun.resumeService(this)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        app.absentmotion.export.ImportRun.visible = true
     }
 
     override fun onStop() {
         super.onStop()
+        app.absentmotion.export.ImportRun.visible = false
         editor?.let { it.playing = false; engine.audio?.stop() }
     }
 
@@ -1053,6 +1115,10 @@ class MainActivity : ComponentActivity() {
         MediaPicks.release(this)
         app.absentmotion.platform.LinkedMediaTrees.release(this)
         crashSaver?.current = { null }
+        if (CrashLogs.project === crashProject) CrashLogs.project = { null }
+        if (app.absentmotion.ui.home.DeviceSend.importer === sendImporter) app.absentmotion.ui.home.DeviceSend.importer = null
+        if (app.absentmotion.ui.home.DeviceSend.opener === sendOpener) app.absentmotion.ui.home.DeviceSend.opener = null
+        if (app.absentmotion.ui.home.DeviceSend.changed === sendChanged) app.absentmotion.ui.home.DeviceSend.changed = {}
         if (Updater.calm == ::updateCalm) Updater.calm = { false }
         app.absentmotion.export.ExportEngine.release(engine)
     }
@@ -1099,6 +1165,8 @@ class MainActivity : ComponentActivity() {
         dropThumbnails()
         dropVideoThumbnails()
         dropShapeIcons()
+        app.absentmotion.ui.editor.dropBrushPreviews()
+        app.absentmotion.fonts.clearTextLayoutCache()
         engine.trimMemory()
         app.absentmotion.ai.BackgroundRemoval.release()
     }
@@ -1123,7 +1191,7 @@ class MainActivity : ComponentActivity() {
         const val EDITOR_FONT_LIMIT = 1.3f
         const val TRIM_RUNNING_LOW = 10
         const val MEMORY_CHECK_MS = 5_000L
-        const val MEMORY_REST_MS = 60_000L
+        const val MEMORY_REST_MS = 15_000L
     }
 }
 

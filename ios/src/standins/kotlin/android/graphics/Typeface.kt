@@ -27,7 +27,7 @@ class Typeface private constructor(val file: File?, val family: String?, val wei
         @JvmField val SERIF = Typeface(null, "serif", 400, false)
         @JvmField val MONOSPACE = Typeface(null, "monospace", 400, false)
         @JvmStatic fun create(family: String?, style: Int) = Typeface(null, family, if (style and BOLD != 0) 700 else 400, style and ITALIC != 0)
-        @JvmStatic fun create(face: Typeface?, style: Int) = Typeface(face?.file, face?.family, if (style and BOLD != 0) 700 else face?.weight ?: 400, style and ITALIC != 0, face?.index ?: 0)
+        @JvmStatic fun create(face: Typeface?, style: Int) = Typeface(face?.file, face?.family, if (style and BOLD != 0) 700 else 400, style and ITALIC != 0, face?.index ?: 0)
         @JvmStatic fun create(face: Typeface?, weight: Int, italic: Boolean) = Typeface(face?.file, face?.family, weight, italic, face?.index ?: 0)
         @JvmStatic fun createFromFile(file: File) = Builder(file).build() ?: DEFAULT
         @JvmStatic fun createFromFile(path: String) = createFromFile(File(path))

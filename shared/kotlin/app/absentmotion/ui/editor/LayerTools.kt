@@ -119,6 +119,7 @@ import app.absentmotion.ui.editor.panels.keypadOutside
 import app.absentmotion.ui.editor.panels.keypadRange
 import androidx.compose.foundation.focusable
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
@@ -773,7 +774,7 @@ fun ValueKeypad(request: KeypadRequest, onClose: () -> Unit, modifier: Modifier 
         when (event.key) {
             androidx.compose.ui.input.key.Key.Backspace -> backspace()
             androidx.compose.ui.input.key.Key.Enter, androidx.compose.ui.input.key.Key.NumPadEnter -> done()
-            androidx.compose.ui.input.key.Key.Tab -> { active = (active + 1) % fields.size; selected = true }
+            androidx.compose.ui.input.key.Key.Tab -> { active = (active + (if (event.isShiftPressed) fields.size - 1 else 1)) % fields.size; selected = true }
             else -> when (val c = keypadChar(event.utf16CodePoint.toChar())) {
                 null -> return@onPreviewKeyEvent false
                 '-' -> flipSign()

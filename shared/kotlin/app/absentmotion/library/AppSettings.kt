@@ -27,6 +27,7 @@ class AppSettings(private val context: Context) {
     private var lighterPreviewState by mutableStateOf(if (prefs.contains(LIGHTER_PREVIEW)) prefs.getBoolean(LIGHTER_PREVIEW, false) else null)
     private var demoModeState by mutableStateOf(prefs.getBoolean("demoMode", false))
     private var loopingPlayState by mutableStateOf(prefs.getBoolean("loopingPlay", false))
+    private var timelineAutoScrollState by mutableStateOf(prefs.getBoolean("timelineAutoScroll", true))
     private var countInState by mutableIntStateOf(prefs.getInt("playCountIn", 0).coerceIn(0, 3))
     private var overwriteRecordingState by mutableStateOf(prefs.getBoolean("overwriteRecording", false))
     private var askMobileDataState by mutableStateOf(prefs.getBoolean(app.absentmotion.platform.MobileData.KEY, true))
@@ -147,6 +148,10 @@ class AppSettings(private val context: Context) {
         get() = loopingPlayState
         set(value) { loopingPlayState = value; prefs.edit().putBoolean("loopingPlay", value).apply() }
 
+    var timelineAutoScroll: Boolean
+        get() = timelineAutoScrollState
+        set(value) { timelineAutoScrollState = value; prefs.edit().putBoolean("timelineAutoScroll", value).apply() }
+
     var overwriteRecording: Boolean
         get() = overwriteRecordingState
         set(value) { overwriteRecordingState = value; prefs.edit().putBoolean("overwriteRecording", value).apply() }
@@ -231,11 +236,137 @@ class AppSettings(private val context: Context) {
         get() = packsInCategoriesState
         set(value) { packsInCategoriesState = value; prefs.edit().putBoolean("packsInCategories", value).apply() }
 
-    private var androidEmojiState by mutableStateOf(prefs.getBoolean(app.absentmotion.fonts.FontLibrary.ANDROID_EMOJI, false))
+    private var emojiStyleState by mutableStateOf(app.absentmotion.fonts.migrateEmojiStyle(prefs))
+    private var customEmojiFileState by mutableStateOf(prefs.getString(app.absentmotion.fonts.FontLibrary.CUSTOM_EMOJI_FILE, null))
+    private var customEmojiNameState by mutableStateOf(prefs.getString(app.absentmotion.fonts.FontLibrary.CUSTOM_EMOJI_NAME, null))
+    private val customEmojiDir: java.io.File get() = java.io.File(context.filesDir, app.absentmotion.fonts.FontLibrary.CUSTOM_EMOJI_DIR)
 
-    var androidEmoji: Boolean
-        get() = androidEmojiState
-        set(value) { androidEmojiState = value; prefs.edit().putBoolean(app.absentmotion.fonts.FontLibrary.ANDROID_EMOJI, value).apply() }
+    sealed interface CustomEmojiImport {
+        class Saved(val fileName: String, val displayName: String) : CustomEmojiImport
+        class Failed(val problem: app.absentmotion.fonts.FontProblem) : CustomEmojiImport
+    }
+
+    var emojiStyle: app.absentmotion.fonts.EmojiStyle
+        get() = emojiStyleState
+        set(value) {
+            emojiStyleState = value
+            prefs.edit()
+                .putString(app.absentmotion.fonts.FontLibrary.EMOJI_STYLE, value.id)
+                .putBoolean(app.absentmotion.fonts.FontLibrary.ANDROID_EMOJI, value == app.absentmotion.fonts.EmojiStyle.Android)
+                .apply()
+        }
+
+    val customEmojiFileName: String? get() = customEmojiFileState
+    val customEmojiName: String? get() = customEmojiNameState
+
+    val effectiveEmojiStyle: app.absentmotion.fonts.EmojiStyle
+        get() = app.absentmotion.fonts.emojiSelection(emojiStyleState, customEmojiFileState, customEmojiDir).first
+
+    val emojiCacheKey: String
+        get() = app.absentmotion.fonts.emojiIdentity(emojiStyleState, customEmojiFileState, customEmojiDir)
+
+    fun validCustomEmojiFile(): java.io.File? =
+        app.absentmotion.fonts.resolveCustomEmojiFile(customEmojiDir, customEmojiFileState)
+
+    fun customEmojiExists(): Boolean {
+        val name = customEmojiFileState ?: return false
+        if (name.contains('/') || name.contains('\\') || name == "." || name == "..") return false
+        return java.io.File(customEmojiDir, name).isFile
+    }
+
+    fun setCustomEmoji(fileName: String, displayName: String) {
+        val oldName = customEmojiFileState
+        customEmojiFileState = fileName
+        customEmojiNameState = displayName
+        emojiStyleState = app.absentmotion.fonts.EmojiStyle.Custom
+        prefs.edit()
+            .putString(app.absentmotion.fonts.FontLibrary.EMOJI_STYLE, app.absentmotion.fonts.EmojiStyle.Custom.id)
+            .putString(app.absentmotion.fonts.FontLibrary.CUSTOM_EMOJI_FILE, fileName)
+            .putString(app.absentmotion.fonts.FontLibrary.CUSTOM_EMOJI_NAME, displayName)
+            .putBoolean(app.absentmotion.fonts.FontLibrary.ANDROID_EMOJI, false)
+            .apply()
+        if (oldName != null && oldName != fileName && !oldName.contains('/') && !oldName.contains('\\')) {
+            runCatching { java.io.File(customEmojiDir, oldName).delete() }
+        }
+    }
+
+    fun fallbackCustomEmoji() {
+        val oldName = customEmojiFileState
+        customEmojiFileState = null
+        customEmojiNameState = null
+        emojiStyleState = app.absentmotion.fonts.EmojiStyle.System
+        prefs.edit()
+            .putString(app.absentmotion.fonts.FontLibrary.EMOJI_STYLE, app.absentmotion.fonts.EmojiStyle.System.id)
+            .remove(app.absentmotion.fonts.FontLibrary.CUSTOM_EMOJI_FILE)
+            .remove(app.absentmotion.fonts.FontLibrary.CUSTOM_EMOJI_NAME)
+            .putBoolean(app.absentmotion.fonts.FontLibrary.ANDROID_EMOJI, false)
+            .apply()
+        if (oldName != null && !oldName.contains('/') && !oldName.contains('\\')) {
+            runCatching { java.io.File(customEmojiDir, oldName).delete() }
+        }
+    }
+
+    fun importCustomEmoji(uri: android.net.Uri): CustomEmojiImport {
+        val displayName = readEmojiDisplayName(uri)
+        val raw = try {
+            context.contentResolver.openInputStream(uri)?.use { input ->
+                val out = java.io.ByteArrayOutputStream()
+                val buf = ByteArray(8192)
+                var total = 0
+                while (true) {
+                    val n = input.read(buf)
+                    if (n < 0) break
+                    total += n
+                    if (total > app.absentmotion.fonts.MAX_FONT_BYTES) throw app.absentmotion.fonts.FontImportError(app.absentmotion.fonts.FontProblem.TooLarge)
+                    out.write(buf, 0, n)
+                }
+                out.toByteArray()
+            } ?: throw app.absentmotion.fonts.FontImportError(app.absentmotion.fonts.FontProblem.Unreadable)
+        } catch (e: app.absentmotion.fonts.FontImportError) {
+            return CustomEmojiImport.Failed(e.problem)
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (_: OutOfMemoryError) {
+            return CustomEmojiImport.Failed(app.absentmotion.fonts.FontProblem.TooLarge)
+        } catch (_: Exception) {
+            return CustomEmojiImport.Failed(app.absentmotion.fonts.FontProblem.Unreadable)
+        }
+        val (checked, kind) = try {
+            app.absentmotion.fonts.checkedFont(raw)
+        } catch (e: app.absentmotion.fonts.FontImportError) {
+            return CustomEmojiImport.Failed(e.problem)
+        } catch (_: Exception) {
+            return CustomEmojiImport.Failed(app.absentmotion.fonts.FontProblem.Corrupted)
+        }
+        return try {
+            val dir = customEmojiDir.apply { mkdirs() }
+            val digest = java.security.MessageDigest.getInstance("SHA-256").digest(checked)
+                .take(8).joinToString("") { "%02x".format(it) }
+            val target = java.io.File(dir, "custom-$digest.${kind.extension.ifBlank { "ttf" }}")
+            if (!target.isFile || target.length() != checked.size.toLong()) {
+                val pending = java.io.File.createTempFile("custom-", ".part", dir)
+                try {
+                    pending.writeBytes(checked)
+                    java.nio.file.Files.move(pending.toPath(), target.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+                } finally {
+                    pending.delete()
+                }
+            }
+            CustomEmojiImport.Saved(target.name, displayName)
+        } catch (_: Exception) {
+            CustomEmojiImport.Failed(app.absentmotion.fonts.FontProblem.Unreadable)
+        }
+    }
+
+    private fun readEmojiDisplayName(uri: android.net.Uri): String {
+        val queried = runCatching {
+            context.contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
+                if (it.moveToFirst()) it.getString(0) else null
+            }
+        }.getOrNull()
+        val raw = queried?.takeIf { it.isNotBlank() } ?: uri.lastPathSegment
+        return raw?.substringAfterLast('/')?.substringAfterLast('\\')?.takeIf { it.isNotBlank() } ?: "emoji.ttf"
+    }
 
     private var previewCopiesState by mutableStateOf(prefs.getBoolean(app.absentmotion.media.VideoProxies.SETTING, true))
 

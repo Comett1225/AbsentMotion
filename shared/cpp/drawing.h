@@ -34,4 +34,6 @@ struct Piece {
 };
 std::vector<Piece> Pieces(const SkPath& path);
 
+void ClearBrushImages();
+
 }

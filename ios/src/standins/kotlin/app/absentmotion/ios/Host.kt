@@ -66,6 +66,7 @@ object IosGallery {
 
     @Volatile private var byKey: Map<Long, Item> = emptyMap()
     private val fileLocks = java.util.concurrent.ConcurrentHashMap<Long, Any>()
+    private val thumbLocks = java.util.concurrent.ConcurrentHashMap<String, Any>()
     private var listed: Pair<Long, List<Item>>? = null
 
     private fun key(id: String): Long = id.fold(1125899906842597L) { h, c -> 31 * h + c.code } and Long.MAX_VALUE
@@ -116,7 +117,7 @@ object IosGallery {
     fun fileOf(uri: android.net.Uri): File? {
         val item = item(uri) ?: return null
         val k = key(item.id)
-        val dir = File(IosOs.cacheDir, "gallery/$k")
+        val dir = File(IosOs.cacheDir, "gallery/$k-${item.modified}")
         dir.listFiles()?.firstOrNull { it.isFile && !it.name.startsWith(".") }?.let { return it }
         val lock = fileLocks.computeIfAbsent(k) { Any() }
         synchronized(lock) {
@@ -134,10 +135,22 @@ object IosGallery {
 
     fun thumbnail(uri: android.net.Uri, side: Int): android.graphics.Bitmap? {
         val item = item(uri) ?: return null
-        val file = File(IosOs.cacheDir, "thumbs/${key(item.id)}-${item.modified}-$side.jpg")
+        val name = "${key(item.id)}-${item.modified}-$side.jpg"
+        val file = File(IosOs.cacheDir, "thumbs/$name")
         if (!file.isFile) {
-            file.parentFile?.mkdirs()
-            if (IosHost.native?.galleryThumb(item.id, side, file.path) != true) return null
+            val lock = thumbLocks.computeIfAbsent(name) { Any() }
+            synchronized(lock) {
+                if (!file.isFile) {
+                    file.parentFile?.mkdirs()
+                    val tmp = File(file.parentFile, ".tmp-${java.util.UUID.randomUUID()}.jpg")
+                    try {
+                        if (IosHost.native?.galleryThumb(item.id, side, tmp.path) != true) return null
+                        if (!tmp.renameTo(file) && !file.isFile) return null
+                    } finally {
+                        tmp.delete()
+                    }
+                }
+            }
         }
         return android.graphics.BitmapFactory.decodeFile(file.path)
     }

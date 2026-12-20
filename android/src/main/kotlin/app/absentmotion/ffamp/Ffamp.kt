@@ -223,6 +223,7 @@ internal class FfampRetriever(context: Context, uri: Uri) : FrameGrabber {
     private val source = FfampSource.open(context, uri)
     private val video = source.first(1)
     private var reader: FrameReader? = null
+    private var table: Table? = null
 
     init {
         if (video < 0) {
@@ -246,8 +247,18 @@ internal class FfampRetriever(context: Context, uri: Uri) : FrameGrabber {
 
     override fun scaledFrame(timeUs: Long, option: Int, width: Int, height: Int): Bitmap? {
         val frames = reader ?: FrameReader(context, uri).also { reader = it }
-        val wanted = if (option == MediaMetadataRetriever.OPTION_CLOSEST) nearestStamp(frames.timestamps, timeUs) else frames.timestamps.let { stamps ->
-            stamps.lastOrNull { it <= timeUs } ?: stamps.firstOrNull() ?: timeUs
+        val wanted = when (option) {
+            MediaMetadataRetriever.OPTION_CLOSEST -> nearestStamp(frames.timestamps, timeUs)
+            MediaMetadataRetriever.OPTION_PREVIOUS_SYNC, MediaMetadataRetriever.OPTION_NEXT_SYNC, MediaMetadataRetriever.OPTION_CLOSEST_SYNC -> {
+                val t = table ?: Table(source, video).also { table = it }
+                val idx = when (option) {
+                    MediaMetadataRetriever.OPTION_PREVIOUS_SYNC -> t.syncBefore(timeUs)
+                    MediaMetadataRetriever.OPTION_NEXT_SYNC -> t.syncAfter(timeUs).takeIf { it < t.count } ?: t.syncBefore(timeUs)
+                    else -> t.syncNear(timeUs)
+                }
+                t.pts.getOrElse(idx) { nearestStamp(frames.timestamps, timeUs) }
+            }
+            else -> frames.timestamps.lastOrNull { it <= timeUs } ?: frames.timestamps.firstOrNull() ?: timeUs
         }
         val turn = Math.floorMod(source.info(video)[3].toInt(), 360)
         val sideways = turn % 180 != 0
@@ -259,6 +270,7 @@ internal class FfampRetriever(context: Context, uri: Uri) : FrameGrabber {
     override fun release() {
         reader?.close()
         reader = null
+        table = null
         source.close()
     }
 }

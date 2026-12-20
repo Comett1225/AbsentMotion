@@ -399,9 +399,9 @@ internal class SoundPreview(private val context: Context) {
             player = nextPlayer
             nextPlayer.apply {
                 setDataSource(context, Uri.parse(next))
-                setOnPreparedListener { it.start() }
-                setOnCompletionListener { stop() }
-                setOnErrorListener { _, _, _ -> stop(); true }
+                setOnPreparedListener { if (player === it) it.start() }
+                setOnCompletionListener { if (player === it) stop() }
+                setOnErrorListener { mp, _, _ -> if (player === mp) stop(); true }
                 prepareAsync()
             }
             uri = next
@@ -409,8 +409,14 @@ internal class SoundPreview(private val context: Context) {
     }
 
     fun stop() {
-        player?.release()
+        val current = player
         player = null
         uri = null
+        current?.apply {
+            setOnPreparedListener(null)
+            setOnCompletionListener(null)
+            setOnErrorListener(null)
+            release()
+        }
     }
 }

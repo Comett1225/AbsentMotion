@@ -45,7 +45,13 @@ object DeskGallery {
         if (!video && !text.startsWith("content://media/external/images")) return null
         val columns = projection ?: arrayOf("_id", "_display_name", "bucket_id", "bucket_display_name", "date_added", "date_modified", "mime_type")
         val byNameAndSize = selection != null && args?.size == 2 && "_display_name" in selection && "_size" in selection
-        val files = scan(video).filter { !byNameAndSize || it.name == args!![0] && it.length().toString() == args[1] }.map { it to it.lastModified() }.sortedByDescending { it.second }.map { it.first }
+        val byId = selection != null && args?.size == 1 && selection.replace(" ", "") == "_id=?"
+        val files = when {
+            selection.isNullOrBlank() -> scan(video)
+            byNameAndSize -> scan(video).filter { it.name == args!![0] && it.length().toString() == args[1] }
+            byId -> scan(video).filter { idOf(it).toString() == args!![0] }
+            else -> emptyList()
+        }.map { it to it.lastModified() }.sortedByDescending { it.second }.map { it.first }
         if (video && "duration" in columns) {
             val known = durations.size
             files.parallelStream().forEach { duration(it) }

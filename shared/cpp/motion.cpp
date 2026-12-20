@@ -46,7 +46,8 @@ double Integral(const LayerEffect& e, const char* name, const Layer& l, double s
     if ((a->keys.empty() && a->links.empty()) || !(length > 0)) return a->get(0, 0, fallback) * seconds;
     auto f = [&](double s) { return (double)a->get(0, (float)(s / length), fallback); };
     std::vector<double> marks = {0, seconds};
-    const auto mark = [&](double s) { if (s > 0 && s < seconds) marks.push_back(s); };
+    const double lo = std::min(0.0, seconds), hi = std::max(0.0, seconds);
+    const auto mark = [&](double s) { if (s > lo && s < hi) marks.push_back(s); };
     for (size_t k = 0; k < a->keys.size(); k++) {
         const Keyframe& key = a->keys[k];
         mark(key.t * length);
@@ -80,7 +81,7 @@ double Sum120(const LayerEffect& e, const char* name, const Layer& l, double sec
     const double span = std::round((l.endTime - l.startTime) * 0.12) / 120;
     if (!f || (f->keys.empty() && f->links.empty()) || !(span > 0)) return Integral(e, name, l, seconds, fallback);
     const long n = std::lround(seconds * 120);
-    const long first = n >= 0 ? 0 : n + 1, last = n >= 0 ? n : -1;
+    const long first = n >= 0 ? 0 : n, last = n >= 0 ? n : 0;
     const auto at = [&](long k) { return (float)(k / 120.0 / span); };
     const auto value = [&](long k) { return (double)(f->get(0, at(k), fallback) / 120); };
     long from = first, to = last + 1;

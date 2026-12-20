@@ -180,6 +180,7 @@
     <string name="settings_timeline_snap">المحاذاة في الخط الزمني</string>
     <string name="settings_legacy_rotation_dial">قرص التدوير القديم</string>
     <string name="editor_missing_media_list">تم نقل هذه الملفات أو حذفها. استبدل ملفًا واحدًا لإصلاح كل طبقة تستخدم ملفًا بهذا الاسم.</string>
+    <string name="editor_find_missing_media">ابحث على الجهاز</string>
     <plurals name="editor_missing_layers">
         <item quantity="zero">مستخدم في %1$s طبقة</item>
         <item quantity="one">مستخدم في طبقة واحدة (%1$s)</item>
@@ -195,6 +196,11 @@
     <string name="settings_emoji">نمط الإيموجي</string>
     <string name="settings_emoji_system">النظام</string>
     <string name="settings_emoji_android">Android</string>
+    <string name="settings_emoji_change">تغيير</string>
+    <string name="settings_emoji_custom">مخصص</string>
+    <string name="settings_emoji_invalid">ملف خط إيموجي غير صالح</string>
+    <string name="settings_emoji_missing">ملف خط الإيموجي مفقود</string>
+    <string name="settings_emoji_too_large">خط الإيموجي يتجاوز 32 ميغابايت</string>
     <string name="settings_keep_media_copies">الاحتفاظ بنسخة من الوسائط المستوردة في المشروع</string>
     <string name="settings_bundles_folder">مجلد الحزم</string>
     <string name="settings_bundles_default">استخدام مجلد الحزم الافتراضي</string>
@@ -569,6 +575,7 @@
     <string name="home_save_project_failed">تعذّر حفظ المشروع. حرّر بعض مساحة التخزين.</string>
     <string name="home_collect_unreadable_project">تعذّر قراءة هذا المشروع.</string>
     <string name="home_collect_already_kept">جميع الوسائط محفوظة في المشروع بالفعل.</string>
+    <string name="home_collect_missing">بعض الملفات مفقودة ولم يتم العثور عليها.</string>
     <plurals name="home_collect_could_not_read">
         <item quantity="zero">لا توجد ملفات مفقودة أو غير قابلة للقراءة.</item>
         <item quantity="one">ملف مفقود أو غير قابل للقراءة.</item>
@@ -770,6 +777,12 @@
     <string name="downloader_kbps">%1$d kbps</string>
     <string name="downloader_about_size">حوالي %1$s</string>
     <string name="downloader_downloading">جارٍ التنزيل… %1$d%%</string>
+    <string name="downloader_notify_title">جارٍ تنزيل الفيديو</string>
+    <string name="downloader_notify_done">اكتمل التنزيل</string>
+    <string name="downloader_notify_failed">لم يكتمل التنزيل</string>
+    <string name="import_notify_title">جارٍ استيراد المشروع</string>
+    <string name="import_notify_done">اكتمل الاستيراد</string>
+    <string name="import_notify_failed">لم يكتمل الاستيراد</string>
     <string name="downloader_saved_many">تم حفظ %1$d ملفات في %2$s</string>
     <string name="downloader_new_project">مشروع جديد</string>
     <string name="downloader_error_unsupported">لا يمكن تنزيل هذا الرابط.</string>
@@ -2832,6 +2845,11 @@
     <string name="desk_previous_frame">الإطار السابق</string>
     <string name="desk_next_frame">الإطار التالي</string>
     <string name="desk_loop">تكرار التشغيل</string>
+    <string name="hot_color_shadows">ظلال</string>
+    <string name="hot_color_highlights">إضاءات</string>
+    <string name="timeline_auto_scroll">تمرير الخط الزمني تلقائيًا</string>
+    <string name="desk_key_wheel_up">تمرير لأعلى</string>
+    <string name="desk_key_wheel_down">تمرير لأسفل</string>
     <string name="desk_mute">كتم الصوت</string>
     <string name="desk_add">إضافة</string>
     <string name="desk_reveal_file">إظهار في مدير الملفات</string>
@@ -3447,7 +3465,6 @@
     <string name="ctool_by">بواسطة %1$s</string>
     <string name="ctool_can_do">ما يمكنها فعله</string>
     <string name="ctool_changed">تغيّرت ملفات هذه الأداة منذ إضافتها. أضفها مرة أخرى من المجتمع.</string>
-    <string name="ctool_community_only">لا يمكن إضافة الأدوات إلا من المجتمع.</string>
     <string name="ctool_connects_to">تتصل بـ</string>
     <string name="ctool_duplicate">تحتوي الأداة على الملف نفسه مرتين: %1$s</string>
     <string name="ctool_extra_file">يمكن أن تحتوي الأدوات على tool.json وmain.js وlogo.svg وملفات WebAssembly وملف اقرأني وترخيص فقط. الموجود: %1$s</string>
@@ -3607,6 +3624,14 @@
     <string name="desk_key_canvas_zoom_in">تكبير المعاينة</string>
     <string name="desk_key_canvas_zoom_out">تصغير المعاينة</string>
     <string name="desk_key_canvas_reset">إعادة ضبط تكبير المعاينة</string>
+    <string name="desk_key_move_left">تحريك الطبقة إلى اليسار</string>
+    <string name="desk_key_move_right">تحريك الطبقة إلى اليمين</string>
+    <string name="desk_key_move_up">تحريك الطبقة للأعلى</string>
+    <string name="desk_key_move_down">تحريك الطبقة للأسفل</string>
+    <string name="desk_key_move_left_10">تحريك الطبقة 10 بكسل إلى اليسار</string>
+    <string name="desk_key_move_right_10">تحريك الطبقة 10 بكسل إلى اليمين</string>
+    <string name="desk_key_move_up_10">تحريك الطبقة 10 بكسل للأعلى</string>
+    <string name="desk_key_move_down_10">تحريك الطبقة 10 بكسل للأسفل</string>
     <string name="smooth_slowmo">حركة بطيئة سلسة</string>
     <string name="smooth_slowmo_about">أنشئ حركة بطيئة سلسة للغاية بالذكاء الاصطناعي لمقاطع الفيديو.</string>
     <string name="smooth_slowmo_pick">اختر فيديو لإبطائه</string>
@@ -3718,4 +3743,11 @@
     <string name="sprite_record">تسجيل</string>
     <string name="sprite_run">الجري</string>
     <string name="sprite_sprint">عدو سريع</string>
+    <string name="text_physics_collider_none">بلا</string>
+    <string name="style_color_fill">اللون والتعبئة</string>
+    <string name="style_border_shadow">الإطار والظل</string>
+    <string name="style_blending_opacity">الدمج والعتامة</string>
+    <string name="style_move_transform">نقل وتحويل</string>
+    <string name="style_options">خيارات لصق النمط</string>
+    <string name="style_locked">الطبقات المستهدفة مقفلة</string>
 </resources>

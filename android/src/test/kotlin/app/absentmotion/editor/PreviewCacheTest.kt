@@ -97,32 +97,35 @@ class PreviewCacheTest {
     @Test fun anyEditQualityOrEmojiChangeOutdatesTheCacheAndUndoBringsItBack() {
         val xml = """<scene width="100" height="100" fps="30" totalTime="1000"><shape id="1" startTime="0" endTime="999"><fillColor value="#ffff0000"/></shape></scene>"""
         val scene = Scene.parse(xml)
-        val key = CacheKey("p", scene, 1, false)
+        val key = CacheKey("p", scene, 1, "system")
         val edited = Scene(scene.node.copy(attrs = scene.node.attrs + ("bgcolor" to "#ff00ff00")))
-        assertEquals(key, CacheKey("p", Scene.parse(xml), 1, false))
-        assertNotEquals(key, CacheKey("p", edited, 1, false))
-        assertNotEquals(key, CacheKey("p", scene, 2, false))
-        assertNotEquals(key, CacheKey("p", scene, 1, true))
-        assertNotEquals(key, CacheKey("q", scene, 1, false))
-        assertEquals(key, CacheKey("p", Scene(edited.node.copy(attrs = edited.node.attrs - "bgcolor")), 1, false))
+        assertEquals(key, CacheKey("p", Scene.parse(xml), 1, "system"))
+        assertNotEquals(key, CacheKey("p", edited, 1, "system"))
+        assertNotEquals(key, CacheKey("p", scene, 2, "system"))
+        assertNotEquals(key, CacheKey("p", scene, 1, "android"))
+        assertNotEquals(key, CacheKey("p", scene, 1, "custom:a.ttf:100:1"))
+        assertNotEquals(CacheKey("p", scene, 1, "custom:a.ttf:100:1"), CacheKey("p", scene, 1, "custom:b.ttf:100:1"))
+        assertNotEquals(CacheKey("p", scene, 1, "custom:a.ttf:100:1"), CacheKey("p", scene, 1, "custom:a.ttf:101:1"))
+        assertNotEquals(key, CacheKey("q", scene, 1, "system"))
+        assertEquals(key, CacheKey("p", Scene(edited.node.copy(attrs = edited.node.attrs - "bgcolor")), 1, "system"))
     }
 
     @Test fun theLineStaysUpWhileTheCacheCatchesUpWithAnEdit() {
         val scene = Scene.parse("""<scene width="100" height="100" fps="30" totalTime="1000"><shape id="1" startTime="0" endTime="999"/></scene>""")
         val edited = Scene(scene.node.copy(attrs = scene.node.attrs + ("bgcolor" to "#ff00ff00")))
-        val cached = CacheKey("p", scene, 1, false)
-        assertTrue(cacheBarShows(cached, CacheKey("p", scene, 2, false), catchingUp = false))
-        assertTrue(cacheBarShows(cached, CacheKey("p", edited, 1, false), catchingUp = true))
-        assertFalse(cacheBarShows(cached, CacheKey("p", edited, 1, false), catchingUp = false))
-        assertFalse(cacheBarShows(cached, CacheKey("p", edited, 2, false), catchingUp = true))
-        assertFalse(cacheBarShows(cached, CacheKey("p", edited, 1, false, group = listOf(1L)), catchingUp = true))
-        assertFalse(cacheBarShows(cached, CacheKey("q", scene, 1, false), catchingUp = true))
+        val cached = CacheKey("p", scene, 1, "system")
+        assertTrue(cacheBarShows(cached, CacheKey("p", scene, 2, "system"), catchingUp = false))
+        assertTrue(cacheBarShows(cached, CacheKey("p", edited, 1, "system"), catchingUp = true))
+        assertFalse(cacheBarShows(cached, CacheKey("p", edited, 1, "system"), catchingUp = false))
+        assertFalse(cacheBarShows(cached, CacheKey("p", edited, 2, "system"), catchingUp = true))
+        assertFalse(cacheBarShows(cached, CacheKey("p", edited, 1, "system", group = listOf(1L)), catchingUp = true))
+        assertFalse(cacheBarShows(cached, CacheKey("q", scene, 1, "system"), catchingUp = true))
     }
 
     @Test fun aReplacedPictureOrNewFontOutdatesTheCache() {
         val scene = Scene.parse("""<scene width="100" height="100" fps="30" totalTime="1000"><shape id="1" startTime="0" endTime="999" fillType="media" fillImage="file:///a.png"/></scene>""")
-        assertNotEquals(CacheKey("p", scene, 1, false, 3), CacheKey("p", scene, 1, false, 4))
-        assertEquals(CacheKey("p", scene, 1, false, 4), CacheKey("p", Scene(scene.node), 1, false, 4))
+        assertNotEquals(CacheKey("p", scene, 1, "system", 3), CacheKey("p", scene, 1, "system", 4))
+        assertEquals(CacheKey("p", scene, 1, "system", 4), CacheKey("p", Scene(scene.node), 1, "system", 4))
     }
 
     @Test fun decodedPlaybackFramesAreChargedToTheBudget() {

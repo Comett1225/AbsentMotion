@@ -90,4 +90,23 @@ class DeskExportStorageTest {
             assertEquals(listOf("Cannot create the export folder ${folder.path} or write to it.", "${folder.path} is not a folder."), failure.message.lines())
         }
     }
+
+    @Test fun failedFolderExportPreservesExistingFile() {
+        val dir = tmp.newFolder("folder-export")
+        val target = dir.resolve("existing.mp4").apply { writeText("keep me") }
+        val store = app.absentmotion.export.FolderExport(dir)
+        val opened = store.open(null, "existing.mp4", "video/mp4")
+        opened.discard()
+        assertEquals("keep me", target.readText())
+        val err = runCatching {
+            store.save(null, "existing.mp4", "video/mp4") {
+                it.write(byteArrayOf(1, 2, 3))
+                throw IOException("boom")
+            }
+        }.exceptionOrNull()
+        assertTrue(err is IOException)
+        assertEquals("keep me", target.readText())
+        store.save(null, "existing.mp4", "video/mp4") { it.write("replaced".toByteArray()) }
+        assertEquals("replaced", target.readText())
+    }
 }

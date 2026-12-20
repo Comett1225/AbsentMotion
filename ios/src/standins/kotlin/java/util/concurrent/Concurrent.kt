@@ -147,7 +147,7 @@ interface ScheduledExecutorService : ExecutorService {
 }
 
 open class ThreadPool(private val size: Int, private val factory: ThreadFactory?) : ScheduledExecutorService {
-    private class Job(val at: Long, val order: Long, val task: FutureTask<*>, val repeat: Long)
+    private class Job(val at: Long, val order: Long, val task: FutureTask<*>, val repeat: Long, val fixedRate: Boolean = false)
 
     private val state = NSCondition()
     private val jobs = ArrayList<Job>()
@@ -189,7 +189,7 @@ open class ThreadPool(private val size: Int, private val factory: ThreadFactory?
             kotlinx.cinterop.autoreleasepool { job.task.run() }
             if (job.repeat != 0L && !job.task.isCancelled) {
                 state.lock()
-                if (!stopped) jobs += Job(System.nanoTime() + job.repeat, order++, job.task, job.repeat)
+                if (!stopped) jobs += Job(if (job.fixedRate) job.at + job.repeat else System.nanoTime() + job.repeat, order++, job.task, job.repeat, job.fixedRate)
                 state.signal()
                 state.unlock()
             }
@@ -236,8 +236,11 @@ open class ThreadPool(private val size: Int, private val factory: ThreadFactory?
         return handle
     }
 
-    override fun scheduleAtFixedRate(command: Runnable, initialDelay: Long, period: Long, unit: TimeUnit): ScheduledFuture<*> =
-        scheduleWithFixedDelay(command, initialDelay, period, unit)
+    override fun scheduleAtFixedRate(command: Runnable, initialDelay: Long, period: Long, unit: TimeUnit): ScheduledFuture<*> {
+        val handle = FutureTask { Unit }
+        add(Job(System.nanoTime() + unit.toNanos(initialDelay), nextOrder(), RepeatTask(handle, command), unit.toNanos(period).coerceAtLeast(1), fixedRate = true))
+        return handle
+    }
 
     private class RepeatTask(val handle: FutureTask<Unit>, val command: Runnable) : FutureTask<Unit>(Callable { Unit }) {
         override fun run() {
@@ -275,8 +278,8 @@ open class ThreadPool(private val size: Int, private val factory: ThreadFactory?
     override fun awaitTermination(timeout: Long, unit: TimeUnit): Boolean {
         val until = deadline(unit.toNanos(timeout))
         state.lock()
-        while (running > 0 && state.waitUntilDate(until)) Unit
-        val done = running == 0
+        while (!(stopped && running == 0) && state.waitUntilDate(until)) Unit
+        val done = stopped && running == 0
         state.unlock()
         return done
     }
@@ -570,7 +573,15 @@ class CopyOnWriteArraySet<E> : AbstractMutableSet<E>() {
     override fun add(element: E): Boolean = synchronized(this) { if (element in items) false else { items = items + element; true } }
     override fun remove(element: E): Boolean = synchronized(this) { if (element !in items) false else { items = items - element; true } }
     override fun contains(element: E): Boolean = element in items
-    override fun iterator(): MutableIterator<E> = items.toMutableSet().iterator()
+    override fun clear() = synchronized(this) { items = emptySet() }
+    override fun iterator(): MutableIterator<E> {
+        val base = items.iterator()
+        return object : MutableIterator<E> {
+            override fun hasNext() = base.hasNext()
+            override fun next() = base.next()
+            override fun remove() = throw UnsupportedOperationException()
+        }
+    }
 }
 
 class CompletableFuture<T> : Future<T> {

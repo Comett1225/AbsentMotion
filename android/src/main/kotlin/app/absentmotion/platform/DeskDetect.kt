@@ -21,6 +21,9 @@ object DeskDetect {
 
     fun roomy(widthDp: Int, heightDp: Int): Boolean = widthDp >= 820 && heightDp >= 560
 
+    fun decide(forced: Boolean, facts: DisplayFacts, keyboard: Boolean, mouse: Boolean, widthDp: Int, heightDp: Int): Boolean =
+        forced || (wanted(facts) || keyboard || mouse) && roomy(widthDp, heightDp)
+
     fun samsung(manufacturer: String?): Boolean = manufacturer.equals("samsung", ignoreCase = true)
 
     fun dexOn(type: Class<*>, config: Any): Boolean = runCatching {
@@ -39,6 +42,8 @@ object DeskDetect {
         if (Build.VERSION.SDK_INT >= 30) activity.display?.displayId ?: Display.DEFAULT_DISPLAY else activity.windowManager.defaultDisplay.displayId
 
     fun refresh(activity: Activity) {
-        DeskLayout.detected = forced || wanted(facts(activity)) && activity.resources.configuration.let { roomy(it.screenWidthDp, it.screenHeightDp) }
+        val config = activity.resources.configuration
+        val next = decide(forced, facts(activity), Peripherals.keyboard, Peripherals.mouse, config.screenWidthDp, config.screenHeightDp)
+        if (DeskLayout.detected != next) DeskLayout.detected = next
     }
 }

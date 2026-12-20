@@ -68,6 +68,7 @@ val generateBuildConfig = tasks.register("generateBuildConfig") {
 tasks.matching { it.name == "compileKotlin" }.configureEach { dependsOn(generateBuildConfig) }
 
 dependencies {
+    implementation("org.dyn4j:dyn4j:5.0.2")
     implementation(compose.desktop.currentOs)
     implementation(compose.material3)
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-swing:1.9.0")
@@ -321,13 +322,13 @@ tasks.register("installMac") {
     onlyIf { isMac }
     dependsOn("createDistributable")
     doLast {
-        val built = layout.buildDirectory.dir("compose/binaries/main/app/AbsentMotion.app").get().asFile
-        val app = File(providers.gradleProperty("installDir").getOrElse("/Applications"), "AbsentMotion.app")
-        if (ProcessHandle.allProcesses().anyMatch { it.info().command().orElse("").startsWith(app.path + "/") }) throw GradleException("Quit AbsentMotion first: ${app.path} is running")
+        val built = layout.buildDirectory.dir("compose/binaries/main/app/$macAppName.app").get().asFile
+        val app = File(providers.gradleProperty("installDir").getOrElse("/Applications"), "$macAppName.app")
+        if (ProcessHandle.allProcesses().anyMatch { it.info().command().orElse("").startsWith(app.path + "/") }) throw GradleException("Quit $macAppName first: ${app.path} is running")
         fun run(vararg command: String) = check(ProcessBuilder(*command).inheritIO().start().waitFor() == 0) { command.joinToString(" ") }
         run("rm", "-rf", app.path)
         run("ditto", built.path, app.path)
-        val launcher = app.resolve("Contents/MacOS/AbsentMotion")
+        val launcher = app.resolve("Contents/MacOS/$macAppName")
         val archive = app.resolve("Contents/app/app.jsa")
         val list = layout.buildDirectory.file("cds/classes.lst").get().asFile.apply { parentFile.mkdirs(); delete() }
         fun launch(options: String) = ProcessBuilder(launcher.path, "--warmup").apply { environment()["JAVA_TOOL_OPTIONS"] = options }

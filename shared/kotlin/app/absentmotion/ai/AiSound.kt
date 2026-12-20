@@ -63,9 +63,9 @@ internal class PcmFeed(private val source: PcmSource, first: PcmChunk, private v
     private fun place(chunk: PcmChunk, least: Long) {
         val start = (chunk.ptsUs * rate + 500_000L) / 1_000_000L
         val gap = start - placed
-        if (gap > least && gap <= rate * 600L) {
-            silence = gap
-            placed += gap
+        if (gap > least) {
+            if (gap <= rate * 600L) silence = gap
+            placed = start
         }
         val skip = (placed - start).coerceIn(0L, chunk.frames.toLong()).toInt()
         pending = chunk.pcm.copyOfRange(skip * 2, chunk.frames * 2)

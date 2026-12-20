@@ -121,7 +121,7 @@ internal class AddedEffectImport(private val context: Context, private val getEn
         private set
     var removing by mutableStateOf<EffectDefinition?>(null)
     val engine get() = getEngine()
-    val idle: Boolean get() = previews.isEmpty() && loading == null && error == null && projectPrompt == null && removing == null && !handlingProject
+    val idle: Boolean get() = previews.isEmpty() && loading == null && error == null && projectPrompt == null && removing == null && !handlingProject && !busy
 
     suspend fun showInCategory(id: String, show: Boolean) =
         engine.updateAddedEffectPlacement { it.placeAddedEffect(store, id, show) }

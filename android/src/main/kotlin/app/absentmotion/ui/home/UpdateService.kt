@@ -75,9 +75,11 @@ internal class UpdateService : Service() {
         }
         watching?.cancel()
         downloadId = id
-        if (lock == null) lock = runCatching {
-            getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "absentmotion:update").apply { setReferenceCounted(false); acquire(WakeMs) }
+        val wake = lock ?: runCatching {
+            getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "absentmotion:update").apply { setReferenceCounted(false) }
         }.getOrNull()
+        lock = wake
+        runCatching { wake?.acquire(WakeMs) }
         watching = scope.launch {
             val progress = launch {
                 var shown = -1L

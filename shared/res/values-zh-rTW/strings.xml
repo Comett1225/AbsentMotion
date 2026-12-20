@@ -180,6 +180,7 @@
     <string name="settings_timeline_snap">時間軸吸附</string>
     <string name="settings_legacy_rotation_dial">舊版旋轉撥盤</string>
     <string name="editor_missing_media_list">這些檔案已被移動或刪除。替換其中一個，即可修復所有使用該名稱檔案的圖層。</string>
+    <string name="editor_find_missing_media">在裝置上尋找</string>
     <plurals name="editor_missing_layers">
         <item quantity="other">被 %1$s 個圖層使用</item>
     </plurals>
@@ -190,6 +191,11 @@
     <string name="settings_emoji">表情符號樣式</string>
     <string name="settings_emoji_system">系統</string>
     <string name="settings_emoji_android">Android</string>
+    <string name="settings_emoji_change">變更</string>
+    <string name="settings_emoji_custom">自訂</string>
+    <string name="settings_emoji_invalid">表情符號字型檔無效</string>
+    <string name="settings_emoji_missing">缺少表情符號字型檔</string>
+    <string name="settings_emoji_too_large">表情符號字型超過 32 MB</string>
     <string name="settings_keep_media_copies">在專案中保留匯入媒體的副本</string>
     <string name="settings_bundles_folder">套件資料夾</string>
     <string name="settings_bundles_default">使用預設套件資料夾</string>
@@ -564,6 +570,7 @@
     <string name="home_save_project_failed">無法儲存專案。請釋出一些儲存空間。</string>
     <string name="home_collect_unreadable_project">無法讀取此專案。</string>
     <string name="home_collect_already_kept">所有媒體都已保存在專案中。</string>
+    <string name="home_collect_missing">部分檔案遺失，找不到。</string>
     <plurals name="home_collect_could_not_read">
         <item quantity="other">%1$s個檔案遺失或無法讀取。</item>
     </plurals>
@@ -745,6 +752,12 @@
     <string name="downloader_kbps">%1$d kbps</string>
     <string name="downloader_about_size">約 %1$s</string>
     <string name="downloader_downloading">下載中… %1$d%%</string>
+    <string name="downloader_notify_title">正在下載影片</string>
+    <string name="downloader_notify_done">下載完成</string>
+    <string name="downloader_notify_failed">下載未完成</string>
+    <string name="import_notify_title">正在匯入專案</string>
+    <string name="import_notify_done">匯入完成</string>
+    <string name="import_notify_failed">匯入未完成</string>
     <string name="downloader_saved_many">已將 %1$d個檔案儲存至 %2$s</string>
     <string name="downloader_new_project">新增專案</string>
     <string name="downloader_error_unsupported">無法下載此連結。</string>
@@ -2647,6 +2660,11 @@
     <string name="desk_previous_frame">上一個影格</string>
     <string name="desk_next_frame">下一個影格</string>
     <string name="desk_loop">循環播放</string>
+    <string name="hot_color_shadows">陰影</string>
+    <string name="hot_color_highlights">亮部</string>
+    <string name="timeline_auto_scroll">時間軸自動捲動</string>
+    <string name="desk_key_wheel_up">向上捲動</string>
+    <string name="desk_key_wheel_down">向下捲動</string>
     <string name="desk_mute">靜音</string>
     <string name="desk_add">新增</string>
     <string name="desk_reveal_file">在檔案管理員中顯示</string>
@@ -3227,7 +3245,6 @@
     <string name="ctool_by">作者：%1$s</string>
     <string name="ctool_can_do">可執行的操作</string>
     <string name="ctool_changed">此工具的檔案在新增後已變更。請從社群重新新增。</string>
-    <string name="ctool_community_only">只能從社群新增工具。</string>
     <string name="ctool_connects_to">連線至</string>
     <string name="ctool_duplicate">此工具包含兩個相同的檔案：%1$s</string>
     <string name="ctool_extra_file">工具只能包含 tool.json、main.js、logo.svg、WebAssembly 檔案、說明檔和授權條款。發現：%1$s</string>
@@ -3382,6 +3399,14 @@
     <string name="desk_key_canvas_zoom_in">放大預覽</string>
     <string name="desk_key_canvas_zoom_out">縮小預覽</string>
     <string name="desk_key_canvas_reset">重設預覽縮放</string>
+    <string name="desk_key_move_left">圖層左移</string>
+    <string name="desk_key_move_right">圖層右移</string>
+    <string name="desk_key_move_up">圖層上移</string>
+    <string name="desk_key_move_down">圖層下移</string>
+    <string name="desk_key_move_left_10">圖層左移10像素</string>
+    <string name="desk_key_move_right_10">圖層右移10像素</string>
+    <string name="desk_key_move_up_10">圖層上移10像素</string>
+    <string name="desk_key_move_down_10">圖層下移10像素</string>
     <string name="smooth_slowmo">流暢慢動作</string>
     <string name="smooth_slowmo_about">為影片片段製作超流暢的 AI 慢動作。</string>
     <string name="smooth_slowmo_pick">選擇要放慢的影片</string>
@@ -3493,4 +3518,11 @@
     <string name="sprite_record">錄製</string>
     <string name="sprite_run">跑步</string>
     <string name="sprite_sprint">衝刺</string>
+    <string name="text_physics_collider_none">無</string>
+    <string name="style_color_fill">顏色與填色</string>
+    <string name="style_border_shadow">邊框與陰影</string>
+    <string name="style_blending_opacity">混合與不透明度</string>
+    <string name="style_move_transform">移動與變形</string>
+    <string name="style_options">貼上樣式選項</string>
+    <string name="style_locked">目標圖層已鎖定</string>
 </resources>

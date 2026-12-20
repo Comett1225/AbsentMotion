@@ -25,9 +25,10 @@ object DeskSounds {
             try { stale.associateWith { f -> pool.submit<DeskProbe?> { runCatching { DeskProbe.of(f) }.getOrNull() } }.mapValues { it.value.get() } } finally { pool.shutdown() }
         }
         val found = files.mapNotNull { f ->
-            val entry = if (f in probed) probed[f].let { p ->
-                JSONObject().put("stamp", stamp(f)).put("ms", if (p?.audio != null) p.durationUs / 1000 else 0L)
-                    .put("title", p?.tags?.get("title").orEmpty()).put("artist", p?.tags?.get("artist").orEmpty()).put("album", p?.tags?.get("album").orEmpty())
+            val entry = if (f in probed) {
+                val p = probed[f] ?: return@mapNotNull null
+                JSONObject().put("stamp", stamp(f)).put("ms", if (p.audio != null) p.durationUs / 1000 else 0L)
+                    .put("title", p.tags["title"].orEmpty()).put("artist", p.tags["artist"].orEmpty()).put("album", p.tags["album"].orEmpty())
             } else cache.optJSONObject(f.path)
             entry ?: return@mapNotNull null
             fresh.put(f.path, entry)

@@ -423,9 +423,13 @@ private fun encoderCaps(info: MediaCodecInfo, mime: String): EncoderCaps? {
         )
     }
     caps.audioCapabilities?.let { a ->
-        val rates = a.supportedSampleRates?.toList() ?: a.supportedSampleRateRanges.flatMap { r -> listOf(44100, 48000).filter { it in r.lower..r.upper } }
+        val rates = audioSampleRates(a.supportedSampleRates, a.supportedSampleRateRanges.map { it.lower..it.upper })
         return EncoderCaps(info.name, mime, info.hardware, bitrates = a.bitrateRange.lower..a.bitrateRange.upper,
             sampleRates = rates, maxChannels = a.maxInputChannelCount)
     }
     return null
 }
+
+internal fun audioSampleRates(supported: IntArray?, ranges: List<IntRange>): List<Int> =
+    supported?.toList() ?: ranges.flatMap { r -> listOf(44100, 48000).filter { it in r } }
+        .ifEmpty { if (ranges.isEmpty()) emptyList() else listOf(-1) }

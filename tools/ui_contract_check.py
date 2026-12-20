@@ -71,7 +71,8 @@ class UiContracts(unittest.TestCase):
         self.assertIn('player = nextPlayer', text)
         self.assertLess(text.index('player = nextPlayer'), text.index('setDataSource(context, Uri.parse(next))'))
         self.assertIn('catch (_: Exception) { stop() }', text)
-        self.assertIn('player?.release()', text)
+        self.assertIn('current?.apply {', text)
+        self.assertIn('release()', text.split('fun stop()', 1)[1])
 
     def test_template_and_preset_files_change_off_the_main_thread(self):
         tab = source('ui/home/TemplatesTab.kt')
@@ -81,7 +82,7 @@ class UiContracts(unittest.TestCase):
         self.assertIn('runCatching { if (template) templates.rename(id, name) else presets.rename(id, name) }', tab)
         presets = source('ui/editor/PresetScreen.kt')
         self.assertIn('value = withContext(Dispatchers.IO) { store.list(runCatching { app.absentmotion.compat.EffectMigration.read(context) }.getOrNull()) }', presets)
-        self.assertIn('withContext(Dispatchers.IO) { store.delete(preset.id) }', presets)
+        self.assertIn('withContext(Dispatchers.IO) { runCatching { store.delete(preset.id) }', presets)
         self.assertEqual(2, presets.count('withContext(Dispatchers.IO) { runCatching { store.rename(preset.id, title) }'))
 
     def test_playback_clock_restarts_when_preset_changes(self):

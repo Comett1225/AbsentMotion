@@ -25,6 +25,7 @@ class Looper private constructor(val main: Boolean, internal val worker: java.ut
     companion object {
         private val mainLooper = Looper(true)
         private val other = Looper(false)
+        internal val otherTimer by lazy { java.util.concurrent.Executors.newSingleThreadScheduledExecutor { Thread(it, "handler").apply { isDaemon = true } } }
         @JvmStatic fun getMainLooper() = mainLooper
         @JvmStatic fun myLooper(): Looper? = if (app.absentmotion.ios.Main.isMain) mainLooper else other
         @JvmStatic fun prepare() {}
@@ -37,7 +38,7 @@ class Looper private constructor(val main: Boolean, internal val worker: java.ut
 }
 
 open class Handler(private val looper: Looper = Looper.getMainLooper()) {
-    private val timer by lazy { looper.worker ?: if (looper.main) mainTimer else java.util.concurrent.Executors.newSingleThreadScheduledExecutor { Thread(it, "handler").apply { isDaemon = true } } }
+    private val timer by lazy { looper.worker ?: if (looper.main) mainTimer else Looper.otherTimer }
     private class Post { var future: java.util.concurrent.Future<*>? = null; var fired = false }
     private val pending = HashMap<Runnable, ArrayList<Post>>()
     private fun run(r: Runnable) { if (looper.main) app.absentmotion.ios.Main.post { r.run() } else r.run() }

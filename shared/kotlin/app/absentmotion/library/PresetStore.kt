@@ -151,9 +151,10 @@ class PresetStore(private val dir: File) {
         write(id, preset.scene.withPlaceholder(choice))
     }
 
-    fun delete(id: String) {
+    fun delete(id: String): Boolean {
         file(id).delete()
         mediaDir(id).deleteRecursively()
+        return !file(id).exists()
     }
 
     fun deleteAll() {

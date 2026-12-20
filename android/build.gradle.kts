@@ -172,7 +172,9 @@ abstract class PackLanguages : DefaultTask() {
         val to = output.get().asFile
         to.deleteRecursively()
         val lighter = slow.orNull?.asFile
-        val languages = from.resolve("help").listFiles().orEmpty().filter { it.isDirectory && it.name !in setOf("assets", "effects") }.map { it.name }.sorted()
+        val helpLanguages = from.resolve("help").listFiles().orEmpty().filter { it.isDirectory && it.name !in setOf("assets", "effects") }.map { it.name }
+        val effectLanguages = from.resolve("effects/i18n").listFiles().orEmpty().filter { it.isFile && it.extension == "json" }.map { it.nameWithoutExtension }
+        val languages = (helpLanguages + effectLanguages).distinct().sorted()
         val packed = languages.map { "help/$it/" } + "effects/i18n/"
         from.walkTopDown().filter { it.isFile && !it.name.startsWith(".") }.forEach { file ->
             val path = file.relativeTo(from).invariantSeparatorsPath
@@ -230,6 +232,7 @@ tasks.withType<Test>().configureEach {
 }
 
 dependencies {
+    implementation("org.dyn4j:dyn4j:5.0.2")
     implementation(platform("androidx.compose:compose-bom:2026.09.00"))
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.foundation:foundation")

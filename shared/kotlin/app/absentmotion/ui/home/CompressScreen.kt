@@ -150,6 +150,7 @@ internal fun CompressScreen(initial: android.net.Uri? = null, onClose: () -> Uni
     }
     fun change(block: () -> Unit) { if (!running) { block(); step = Step.Ready } }
     fun start() {
+        if (step is Step.Running || work?.isActive == true) return
         val media = picked ?: return
         step = Step.Running(0, false)
         work = scope.launch {

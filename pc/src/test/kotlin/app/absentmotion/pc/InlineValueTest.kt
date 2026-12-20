@@ -311,7 +311,7 @@ class InlineValueTest {
             fun keypads() = onAllNodesWithContentDescription(Strings.get(R.string.a11y_backspace)).fetchSemanticsNodes().size
             fun frozen() = editor.scene.layer(8)!!.node.child("speedMap") != null
             waitUntil(timeoutMillis = 10_000) { onAllNodes(isDialog()).fetchSemanticsNodes().isNotEmpty() }
-            onNode(hasClickAction() and hasAnyAncestor(isDialog())).performClick()
+            onNode(hasText(Strings.get(R.string.ok)) and hasClickAction() and hasAnyAncestor(isDialog())).performClick()
             runOnIdle { editor.selectedId = 8; editor.frame = 30; editor.panel = EditorPanel.Speed }
             settle()
             val chip = onNode(hasText(Strings.get(R.string.speed_freeze_frame)) and hasClickAction())

@@ -14,6 +14,13 @@ val RemapRef = PropRef(PropRef.Kind.Child, "timeRemap")
 
 val Layer.remapped: Boolean get() = node.child("timeRemap") != null
 
+val Layer.playsBackward: Boolean get() {
+    if (!remapped || endTime <= startTime) return false
+    val timing = videoTiming
+    val span = (endTime - startTime).toDouble()
+    return (1..200).any { timing.mediaMs(span * it / 200) < timing.mediaMs(span * (it - 1) / 200) - 1.0 }
+}
+
 fun XmlNode.reversedInTime(): XmlNode {
     val keys = children.filter { it.name == "kf" && it["t"]?.toFloatOrNull() != null }.sortedBy { it["t"]!!.toFloat() }
     if (keys.size < 2) return this
@@ -504,7 +511,7 @@ fun Layer.withFreezeFrame(projectTime: Int, holdMs: Int, fps: Int): Layer? {
 
 fun Layer.withKeyframesMoved(from: Int, to: Int, scene: Scene, scope: KeyScope? = null): Layer {
     val length = endTime - startTime
-    val target = scene.frameTime(to).coerceIn(startTime, endTime)
+    val target = scene.frameStart(to).coerceIn(startTime, endTime)
     if (length <= 0 || scene.frameAt(target) == from) return this
     val timing = VideoTiming(this)
     val map = node.child("speedMap").takeIf { scope?.ref == SpeedRef }
@@ -539,7 +546,7 @@ private val XmlNode.time: Float get() = this["t"]?.finiteFloat() ?: 0f
 private fun XmlNode.keysMoved(to: Float, moving: (Float) -> Boolean, colliding: (Float) -> Boolean): XmlNode {
     val keys = children.filter { it.name == "kf" }
     val moved = keys.lastOrNull { moving(it.time) } ?: return this
-    val kept = keys.filter { !moving(it.time) && !colliding(it.time) } + moved.with("t", String.format(java.util.Locale.US, "%.6f", to))
+    val kept = keys.filter { it !== moved && !colliding(it.time) } + moved.with("t", String.format(java.util.Locale.US, "%.6f", to))
     return copy(children = children.filterNot { it.name == "kf" } + kept.sortedBy { it.time })
 }
 

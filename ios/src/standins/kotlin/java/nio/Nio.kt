@@ -12,6 +12,7 @@ class ByteOrder private constructor(private val name: String) {
 
 open class BufferUnderflowException : RuntimeException()
 open class BufferOverflowException : RuntimeException()
+open class ReadOnlyBufferException : UnsupportedOperationException()
 
 abstract class Buffer(internal var cap: Int) {
     internal var pos = 0
@@ -46,15 +47,17 @@ abstract class Buffer(internal var cap: Int) {
         return pos.also { pos += n }
     }
     internal fun nextPut(n: Int): Int {
+        if (isReadOnly) throw ReadOnlyBufferException()
         if (lim - pos < n) throw BufferOverflowException()
         return pos.also { pos += n }
     }
 }
 
-open class ByteBuffer internal constructor(internal val hb: ByteArray, internal val offset: Int, capacity: Int, private val direct: Boolean) : Buffer(capacity), Comparable<ByteBuffer> {
+open class ByteBuffer internal constructor(internal val hb: ByteArray, internal val offset: Int, capacity: Int, private val direct: Boolean, private val readOnly: Boolean = false) : Buffer(capacity), Comparable<ByteBuffer> {
     private var bigEndian = true
 
     override val isDirect: Boolean get() = direct
+    override val isReadOnly: Boolean get() = readOnly
     override fun position(newPosition: Int): ByteBuffer = apply { super.position(newPosition) }
     override fun limit(newLimit: Int): ByteBuffer = apply { super.limit(newLimit) }
     override fun mark(): ByteBuffer = apply { super.mark() }
@@ -68,9 +71,13 @@ open class ByteBuffer internal constructor(internal val hb: ByteArray, internal 
     fun array(): ByteArray = hb
     fun arrayOffset(): Int = offset
 
-    private fun at(index: Int): Int {
-        if (index < 0 || index >= lim) throw IndexOutOfBoundsException("index $index")
+    private fun at(index: Int, size: Int = 1): Int {
+        if (index < 0 || size < 0 || size > lim - index) throw IndexOutOfBoundsException("index $index")
         return offset + index
+    }
+
+    private fun checkWrite() {
+        if (readOnly) throw ReadOnlyBufferException()
     }
 
     fun get(): Byte = hb[offset + next(1)]
@@ -80,16 +87,21 @@ open class ByteBuffer internal constructor(internal val hb: ByteArray, internal 
         val p = next(len)
         hb.copyInto(dst, off, offset + p, offset + p + len)
     }
-    fun get(index: Int, dst: ByteArray): ByteBuffer = apply { hb.copyInto(dst, 0, at(index), at(index) + dst.size) }
+    fun get(index: Int, dst: ByteArray): ByteBuffer = apply {
+        val p = at(index, dst.size)
+        hb.copyInto(dst, 0, p, p + dst.size)
+    }
 
-    fun put(b: Byte): ByteBuffer = apply { hb[offset + nextPut(1)] = b }
-    fun put(index: Int, b: Byte): ByteBuffer = apply { hb[at(index)] = b }
+    fun put(b: Byte): ByteBuffer = apply { checkWrite(); hb[offset + nextPut(1)] = b }
+    fun put(index: Int, b: Byte): ByteBuffer = apply { checkWrite(); hb[at(index)] = b }
     fun put(src: ByteArray): ByteBuffer = put(src, 0, src.size)
     fun put(src: ByteArray, off: Int, len: Int): ByteBuffer = apply {
+        checkWrite()
         val p = nextPut(len)
         src.copyInto(hb, offset + p, off, off + len)
     }
     fun put(src: ByteBuffer): ByteBuffer = apply {
+        checkWrite()
         val n = src.remaining()
         val p = nextPut(n)
         src.hb.copyInto(hb, offset + p, src.offset + src.pos, src.offset + src.pos + n)
@@ -111,12 +123,12 @@ open class ByteBuffer internal constructor(internal val hb: ByteArray, internal 
     }
 
     fun getShort(): Short = readLong(offset + next(2), 2).toShort()
-    fun getShort(index: Int): Short = readLong(at(index), 2).toShort()
+    fun getShort(index: Int): Short = readLong(at(index, 2), 2).toShort()
     fun getChar(): Char = readLong(offset + next(2), 2).toInt().toChar()
     fun getInt(): Int = readLong(offset + next(4), 4).toInt()
-    fun getInt(index: Int): Int = readLong(at(index), 4).toInt()
+    fun getInt(index: Int): Int = readLong(at(index, 4), 4).toInt()
     fun getLong(): Long = readLong(offset + next(8), 8)
-    fun getLong(index: Int): Long = readLong(at(index), 8)
+    fun getLong(index: Int): Long = readLong(at(index, 8), 8)
     fun getFloat(): Float = Float.fromBits(getInt())
     fun getFloat(index: Int): Float = Float.fromBits(getInt(index))
     fun getDouble(): Double = Double.fromBits(getLong())
@@ -127,28 +139,34 @@ open class ByteBuffer internal constructor(internal val hb: ByteArray, internal 
     val float: Float get() = getFloat()
     val double: Double get() = getDouble()
 
-    fun putShort(v: Short): ByteBuffer = apply { writeLong(offset + nextPut(2), 2, v.toLong()) }
-    fun putShort(index: Int, v: Short): ByteBuffer = apply { writeLong(at(index), 2, v.toLong()) }
-    fun putChar(v: Char): ByteBuffer = apply { writeLong(offset + nextPut(2), 2, v.code.toLong()) }
-    fun putInt(v: Int): ByteBuffer = apply { writeLong(offset + nextPut(4), 4, v.toLong()) }
-    fun putInt(index: Int, v: Int): ByteBuffer = apply { writeLong(at(index), 4, v.toLong()) }
-    fun putLong(v: Long): ByteBuffer = apply { writeLong(offset + nextPut(8), 8, v) }
-    fun putLong(index: Int, v: Long): ByteBuffer = apply { writeLong(at(index), 8, v) }
+    fun putShort(v: Short): ByteBuffer = apply { checkWrite(); writeLong(offset + nextPut(2), 2, v.toLong()) }
+    fun putShort(index: Int, v: Short): ByteBuffer = apply { checkWrite(); writeLong(at(index, 2), 2, v.toLong()) }
+    fun putChar(v: Char): ByteBuffer = apply { checkWrite(); writeLong(offset + nextPut(2), 2, v.code.toLong()) }
+    fun putInt(v: Int): ByteBuffer = apply { checkWrite(); writeLong(offset + nextPut(4), 4, v.toLong()) }
+    fun putInt(index: Int, v: Int): ByteBuffer = apply { checkWrite(); writeLong(at(index, 4), 4, v.toLong()) }
+    fun putLong(v: Long): ByteBuffer = apply { checkWrite(); writeLong(offset + nextPut(8), 8, v) }
+    fun putLong(index: Int, v: Long): ByteBuffer = apply { checkWrite(); writeLong(at(index, 8), 8, v) }
     fun putFloat(v: Float): ByteBuffer = putInt(v.toRawBits())
     fun putFloat(index: Int, v: Float): ByteBuffer = putInt(index, v.toRawBits())
     fun putDouble(v: Double): ByteBuffer = putLong(v.toRawBits())
     fun putDouble(index: Int, v: Double): ByteBuffer = putLong(index, v.toRawBits())
 
-    fun slice(): ByteBuffer = ByteBuffer(hb, offset + pos, remaining(), direct).order(order())
-    fun slice(index: Int, length: Int): ByteBuffer = ByteBuffer(hb, offset + index, length, direct).order(order())
-    fun duplicate(): ByteBuffer = ByteBuffer(hb, offset, cap, direct).also {
+    fun slice(): ByteBuffer = ByteBuffer(hb, offset + pos, remaining(), direct, readOnly).order(order())
+    fun slice(index: Int, length: Int): ByteBuffer = ByteBuffer(hb, offset + index, length, direct, readOnly).order(order())
+    fun duplicate(): ByteBuffer = ByteBuffer(hb, offset, cap, direct, readOnly).also {
         it.pos = pos
         it.lim = lim
         it.markAt = markAt
         it.bigEndian = bigEndian
     }
-    fun asReadOnlyBuffer(): ByteBuffer = duplicate()
+    fun asReadOnlyBuffer(): ByteBuffer = ByteBuffer(hb, offset, cap, direct, readOnly = true).also {
+        it.pos = pos
+        it.lim = lim
+        it.markAt = markAt
+        it.bigEndian = bigEndian
+    }
     fun compact(): ByteBuffer = apply {
+        checkWrite()
         val n = remaining()
         hb.copyInto(hb, offset, offset + pos, offset + lim)
         pos = n
@@ -187,7 +205,7 @@ open class ByteBuffer internal constructor(internal val hb: ByteArray, internal 
     }
 }
 
-class MappedByteBuffer internal constructor(hb: ByteArray, private val flush: (ByteArray) -> Unit) : ByteBuffer(hb, 0, hb.size, true) {
+class MappedByteBuffer internal constructor(hb: ByteArray, readOnly: Boolean = false, private val flush: (ByteArray) -> Unit) : ByteBuffer(hb, 0, hb.size, true, readOnly) {
     fun force(): MappedByteBuffer = apply { flush(hb) }
     fun load(): MappedByteBuffer = this
     fun isLoaded(): Boolean = true

@@ -201,13 +201,18 @@ private class CameraSession(input: CameraInput, record: File?, private val onFra
 
     override fun finish(timeoutMs: Long): Boolean {
         stopping = true
-        synchronized(lock) {
+        val active = synchronized(lock) {
             if (handle == 0L) return false
-            val told = FfampNative.cameraFinish(handle)
-            FfampNative.cameraClose(handle)
-            handle = 0L
-            return told == null
+            handle.also { handle = 0L }
         }
+        val ok = java.util.concurrent.atomic.AtomicBoolean(false)
+        val worker = kotlin.concurrent.thread(isDaemon = true, name = "am-camera-finish") {
+            val told = FfampNative.cameraFinish(active)
+            FfampNative.cameraClose(active)
+            ok.set(told == null)
+        }
+        worker.join(timeoutMs.coerceAtLeast(1))
+        return !worker.isAlive && ok.get()
     }
 
     override fun stop() {
@@ -289,6 +294,30 @@ private class Frames(file: File, askedWidth: Int, askedHeight: Int, layout: Int,
     }
 }
 
+internal fun syncTimestampsUs(file: File): LongArray {
+    val video = runCatching { DeskProbe.of(file).video }.getOrNull() ?: return LongArray(0)
+    return runCatching {
+        MediaEngine.current.packets(file, video.index).filter { it.sync }.map { Math.round(it.seconds * 1_000_000.0) }.sorted().toLongArray()
+    }.getOrDefault(LongArray(0))
+}
+
+internal fun syncTimeUs(syncs: LongArray, timeUs: Long, option: Int): Long {
+    if (option == 3 || syncs.isEmpty()) return timeUs
+    val before = syncs.lastOrNull { it <= timeUs }
+    val after = syncs.firstOrNull { it >= timeUs }
+    return when (option) {
+        0 -> before ?: after ?: timeUs
+        1 -> after ?: before ?: timeUs
+        2 -> when {
+            before == null -> after ?: timeUs
+            after == null -> before
+            timeUs - before <= after - timeUs -> before
+            else -> after
+        }
+        else -> before ?: after ?: timeUs
+    }
+}
+
 class Stills(file: File, val maxSide: Int) : Closeable {
     private val frames: Frames?
     private val width: Int
@@ -362,7 +391,7 @@ private class FfampVideoSource(file: File, maxSide: Int, maxPixels: Int) : Video
 
     init {
         val probe = DeskProbe.of(file)
-        val video = checkNotNull(probe.video)
+        val video = checkNotNull(probe.video) { AppText.get(R.string.media_error_video_unavailable, "${file.name}: ${AppText.get(R.string.export_verify_no_video)}") }
         val scale = minOf(1.0, maxSide.toDouble() / maxOf(video.width, video.height), kotlin.math.sqrt(maxPixels.toDouble() / (video.width.toDouble() * video.height)))
         val width = maxOf(2, (video.width * scale).toInt() / 2 * 2)
         val height = maxOf(2, (video.height * scale).toInt() / 2 * 2)

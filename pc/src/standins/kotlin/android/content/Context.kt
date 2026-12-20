@@ -84,7 +84,14 @@ class DisplayMetrics { var density = 2f; var widthPixels = 2560; var heightPixel
 object ContentResolver {
     fun file(uri: Uri): File? = uri.toFile()
     fun openInputStream(uri: Uri): InputStream? = file(uri)?.takeIf { it.isFile }?.inputStream()
-    fun openOutputStream(uri: Uri, mode: String = "w"): OutputStream? = file(uri)?.let { it.parentFile?.mkdirs(); java.io.FileOutputStream(it, mode.contains("a")) }
+    fun openOutputStream(uri: Uri, mode: String = "w"): OutputStream? = file(uri)?.let {
+        it.parentFile?.mkdirs()
+        when {
+            mode.contains("a") -> java.io.FileOutputStream(it, true)
+            mode.contains("r") && !mode.contains("t") -> java.nio.file.Files.newOutputStream(it.toPath(), java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.WRITE)
+            else -> java.io.FileOutputStream(it, false)
+        }
+    }
     fun getType(uri: Uri): String? = file(uri)?.let { Desk.mime(it.name) ?: java.net.URLConnection.guessContentTypeFromName(it.name) }
     fun delete(uri: Uri, where: String?, args: Array<String>?): Int = if (file(uri)?.delete() == true) 1 else 0
     fun query(uri: Uri, projection: Array<String>?, selection: String?, args: Array<String>?, sort: String?): android.database.Cursor? = app.absentmotion.desk.DeskGallery.query(uri, projection, selection, args) ?: fileQuery(uri, projection)
@@ -124,7 +131,12 @@ object ContentResolver {
         val side = maxOf(size.width, size.height)
         val video = Desk.mime(f.name)?.startsWith("video/") == true
         val img = if (video) app.absentmotion.desk.DeskMedia.frame(f, 0, side)
-            else android.graphics.BitmapFactory.decodeThumb(f, side)?.let { android.graphics.Bitmap.createScaledBitmap(it, side, (side * it.height / it.width.coerceAtLeast(1)).coerceAtLeast(1), true).image }
+            else android.graphics.BitmapFactory.decodeThumb(f, side)?.let {
+                val scale = minOf(size.width.toFloat() / it.width.coerceAtLeast(1), size.height.toFloat() / it.height.coerceAtLeast(1))
+                val tw = (it.width * scale).toInt().coerceAtLeast(1)
+                val th = (it.height * scale).toInt().coerceAtLeast(1)
+                android.graphics.Bitmap.createScaledBitmap(it, tw, th, true).image
+            }
                 ?.let { upright(it, androidx.exifinterface.media.ExifInterface(f).getAttributeInt(androidx.exifinterface.media.ExifInterface.TAG_ORIENTATION, 1)) }
         return android.graphics.Bitmap((img ?: throw java.io.IOException("No thumbnail")).let { src -> java.awt.image.BufferedImage(src.width, src.height, java.awt.image.BufferedImage.TYPE_INT_ARGB).also { it.createGraphics().apply { drawImage(src, 0, 0, null); dispose() } } })
     }

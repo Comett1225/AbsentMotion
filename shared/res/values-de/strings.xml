@@ -180,6 +180,7 @@
     <string name="settings_timeline_snap">Einrasten in der Zeitleiste</string>
     <string name="settings_legacy_rotation_dial">Klassisches Drehregler-Rad</string>
     <string name="editor_missing_media_list">Diese Dateien wurden verschoben oder gelöscht. Ersetze eine Datei, um jede Ebene zu reparieren, die eine Datei mit diesem Namen verwendet.</string>
+    <string name="editor_find_missing_media">Auf dem Gerät suchen</string>
     <plurals name="editor_missing_layers">
         <item quantity="one">Von %1$s Ebene verwendet</item>
         <item quantity="other">Von %1$s Ebenen verwendet</item>
@@ -191,6 +192,11 @@
     <string name="settings_emoji">Emoji-Stil</string>
     <string name="settings_emoji_system">System</string>
     <string name="settings_emoji_android">Android</string>
+    <string name="settings_emoji_change">Ändern</string>
+    <string name="settings_emoji_custom">Benutzerdefiniert</string>
+    <string name="settings_emoji_invalid">Ungültige Emoji-Schriftdatei</string>
+    <string name="settings_emoji_missing">Emoji-Schriftdatei fehlt</string>
+    <string name="settings_emoji_too_large">Emoji-Schrift überschreitet 32 MB</string>
     <string name="settings_keep_media_copies">Eine Kopie importierter Medien im Projekt behalten</string>
     <string name="settings_bundles_folder">Paketordner</string>
     <string name="settings_bundles_default">Standard-Paketordner verwenden</string>
@@ -565,6 +571,7 @@
     <string name="home_save_project_failed">Das Projekt konnte nicht gespeichert werden. Gib Speicherplatz frei.</string>
     <string name="home_collect_unreadable_project">Dieses Projekt konnte nicht gelesen werden.</string>
     <string name="home_collect_already_kept">Alle Medien sind bereits im Projekt gespeichert.</string>
+    <string name="home_collect_missing">Einige Dateien fehlen und wurden nicht gefunden.</string>
     <plurals name="home_collect_could_not_read">
         <item quantity="one">%1$s Datei fehlt oder konnte nicht gelesen werden.</item>
         <item quantity="other">%1$s Dateien fehlen oder konnten nicht gelesen werden.</item>
@@ -750,6 +757,12 @@
     <string name="downloader_kbps">%1$d kbps</string>
     <string name="downloader_about_size">ca. %1$s</string>
     <string name="downloader_downloading">Wird heruntergeladen… %1$d%%</string>
+    <string name="downloader_notify_title">Video wird heruntergeladen</string>
+    <string name="downloader_notify_done">Download abgeschlossen</string>
+    <string name="downloader_notify_failed">Der Download wurde nicht abgeschlossen</string>
+    <string name="import_notify_title">Projekt wird importiert</string>
+    <string name="import_notify_done">Import abgeschlossen</string>
+    <string name="import_notify_failed">Der Import wurde nicht abgeschlossen</string>
     <string name="downloader_saved_many">%1$d Dateien in %2$s gespeichert</string>
     <string name="downloader_new_project">Neues Projekt</string>
     <string name="downloader_error_unsupported">Dieser Link kann nicht heruntergeladen werden.</string>
@@ -2684,6 +2697,11 @@
     <string name="desk_previous_frame">Vorheriges Bild</string>
     <string name="desk_next_frame">Nächstes Bild</string>
     <string name="desk_loop">Endlosschleife</string>
+    <string name="hot_color_shadows">Schatten</string>
+    <string name="hot_color_highlights">Lichter</string>
+    <string name="timeline_auto_scroll">Zeitleiste automatisch scrollen</string>
+    <string name="desk_key_wheel_up">Hochscrollen</string>
+    <string name="desk_key_wheel_down">Runterscrollen</string>
     <string name="desk_mute">Ton stummschalten</string>
     <string name="desk_add">Hinzufügen</string>
     <string name="desk_reveal_file">Im Dateimanager anzeigen</string>
@@ -3271,7 +3289,6 @@
     <string name="ctool_by">von %1$s</string>
     <string name="ctool_can_do">Was es kann</string>
     <string name="ctool_changed">Die Dateien dieses Werkzeugs haben sich seit dem Hinzufügen geändert. Füge es erneut aus der Community hinzu.</string>
-    <string name="ctool_community_only">Werkzeuge können nur aus der Community hinzugefügt werden.</string>
     <string name="ctool_connects_to">Verbindet sich mit</string>
     <string name="ctool_duplicate">Das Werkzeug enthält dieselbe Datei zweimal: %1$s</string>
     <string name="ctool_extra_file">Werkzeuge dürfen nur tool.json, main.js, logo.svg, WebAssembly-Dateien, eine Readme und eine Lizenz enthalten. Gefunden: %1$s</string>
@@ -3427,6 +3444,14 @@
     <string name="desk_key_canvas_zoom_in">Vorschau vergrößern</string>
     <string name="desk_key_canvas_zoom_out">Vorschau verkleinern</string>
     <string name="desk_key_canvas_reset">Vorschau-Zoom zurücksetzen</string>
+    <string name="desk_key_move_left">Ebene nach links verschieben</string>
+    <string name="desk_key_move_right">Ebene nach rechts verschieben</string>
+    <string name="desk_key_move_up">Ebene nach oben verschieben</string>
+    <string name="desk_key_move_down">Ebene nach unten verschieben</string>
+    <string name="desk_key_move_left_10">Ebene um 10 Pixel nach links verschieben</string>
+    <string name="desk_key_move_right_10">Ebene um 10 Pixel nach rechts verschieben</string>
+    <string name="desk_key_move_up_10">Ebene um 10 Pixel nach oben verschieben</string>
+    <string name="desk_key_move_down_10">Ebene um 10 Pixel nach unten verschieben</string>
     <string name="smooth_slowmo">Smooth Slowmo</string>
     <string name="smooth_slowmo_about">Erzeuge ultraweiche KI-Zeitlupe für Videoclips.</string>
     <string name="smooth_slowmo_pick">Video für die Zeitlupe auswählen</string>
@@ -3538,4 +3563,11 @@
     <string name="sprite_record">Aufnehmen</string>
     <string name="sprite_run">Rennen</string>
     <string name="sprite_sprint">Sprinten</string>
+    <string name="text_physics_collider_none">Keine</string>
+    <string name="style_color_fill">Farbe und Füllung</string>
+    <string name="style_border_shadow">Rahmen und Schatten</string>
+    <string name="style_blending_opacity">Mischmodus und Deckkraft</string>
+    <string name="style_move_transform">Verschieben und Transformieren</string>
+    <string name="style_options">Optionen für Stil einfügen</string>
+    <string name="style_locked">Zielebenen sind gesperrt</string>
 </resources>

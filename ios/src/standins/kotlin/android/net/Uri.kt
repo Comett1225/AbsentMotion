@@ -35,7 +35,14 @@ class Uri private constructor(private val text: String) : Comparable<Uri> {
         private val params = mutableListOf<Pair<String, String>>()
         fun scheme(s: String) = apply { base = "$s:" + base.substringAfter(':', base) }
         fun appendQueryParameter(k: String, v: String) = apply { params += k to v }
-        fun build(): Uri = parse(if (params.isEmpty()) base else base + (if ('?' in base) "&" else "?") + params.joinToString("&") { "${encode(it.first)}=${encode(it.second)}" })
+        fun build(): Uri {
+            if (params.isEmpty()) return parse(base)
+            val hash = base.indexOf('#')
+            val head = if (hash >= 0) base.substring(0, hash) else base
+            val frag = if (hash >= 0) base.substring(hash) else ""
+            val sep = if ('?' in head) "&" else "?"
+            return parse(head + sep + params.joinToString("&") { "${encode(it.first)}=${encode(it.second)}" } + frag)
+        }
     }
 
     companion object {

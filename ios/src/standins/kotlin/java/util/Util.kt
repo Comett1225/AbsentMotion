@@ -220,31 +220,36 @@ class IdentityHashMap<K, V>(expected: Int = 16) : AbstractMutableMap<K, V>() {
 
 class TreeMap<K, V>(private val comparator: Comparator<in K>? = null) : AbstractMutableMap<K, V>() {
     private val keyList = ArrayList<K>()
-    private val store = HashMap<K, V>()
+    private val valueList = ArrayList<V>()
 
     @Suppress("UNCHECKED_CAST")
     private fun cmp(a: K, b: K): Int = comparator?.compare(a, b) ?: (a as Comparable<K>).compareTo(b)
     private fun search(key: K): Int = keyList.binarySearch { cmp(it, key) }
 
     override val size: Int get() = keyList.size
-    override fun get(key: K): V? = store[key]
+    override fun get(key: K): V? = search(key).let { if (it >= 0) valueList[it] else null }
     override fun containsKey(key: K): Boolean = search(key) >= 0
     override fun put(key: K, value: V): V? {
         val i = search(key)
-        if (i < 0) keyList.add(-i - 1, key)
-        return store.put(key, value)
+        if (i < 0) {
+            val at = -i - 1
+            keyList.add(at, key)
+            valueList.add(at, value)
+            return null
+        }
+        return valueList.set(i, value)
     }
 
     override fun remove(key: K): V? {
         val i = search(key)
         if (i < 0) return null
         keyList.removeAt(i)
-        return store.remove(key)
+        return valueList.removeAt(i)
     }
 
     override fun clear() {
         keyList.clear()
-        store.clear()
+        valueList.clear()
     }
 
     fun firstKey(): K = keyList.firstOrNull() ?: throw NoSuchElementException()
@@ -253,7 +258,16 @@ class TreeMap<K, V>(private val comparator: Comparator<in K>? = null) : Abstract
     fun ceilingKey(key: K): K? = search(key).let { if (it >= 0) keyList[it] else keyList.getOrNull(-it - 1) }
     fun lowerKey(key: K): K? = search(key).let { if (it >= 0) keyList.getOrNull(it - 1) else keyList.getOrNull(-it - 2) }
     fun higherKey(key: K): K? = search(key).let { if (it >= 0) keyList.getOrNull(it + 1) else keyList.getOrNull(-it - 1) }
-    private fun entryOf(key: K?): MutableMap.MutableEntry<K, V>? = key?.let { k -> entries.first { cmp(it.key, k) == 0 } }
+    private fun entryOf(key: K?): MutableMap.MutableEntry<K, V>? = key?.let { k ->
+        val i = search(k)
+        if (i < 0) null else entryAt(keyList[i])
+    }
+    private fun entryAt(k: K): MutableMap.MutableEntry<K, V> = object : MutableMap.MutableEntry<K, V> {
+        override val key: K get() = k
+        @Suppress("UNCHECKED_CAST")
+        override val value: V get() = get(k) as V
+        override fun setValue(newValue: V): V = put(k, newValue) as V
+    }
     fun floorEntry(key: K) = entryOf(floorKey(key))
     fun ceilingEntry(key: K) = entryOf(ceilingKey(key))
     fun firstEntry() = entryOf(keyList.firstOrNull())
@@ -271,12 +285,7 @@ class TreeMap<K, V>(private val comparator: Comparator<in K>? = null) : Abstract
                     override fun next(): MutableMap.MutableEntry<K, V> {
                         val k = inner.next()
                         last = k
-                        return object : MutableMap.MutableEntry<K, V> {
-                            override val key: K get() = k
-                            @Suppress("UNCHECKED_CAST")
-                            override val value: V get() = store[k] as V
-                            override fun setValue(newValue: V): V = put(k, newValue) as V
-                        }
+                        return entryAt(k)
                     }
                     @Suppress("UNCHECKED_CAST")
                     override fun remove() {
@@ -337,8 +346,66 @@ class PriorityQueue<E>(initialCapacity: Int = 11, private val comparator: Compar
 
 object Collections {
     fun <T> synchronizedSet(set: MutableSet<T>): MutableSet<T> = java.util.concurrent.SynchronizedSet(set)
-    fun <T> synchronizedList(list: MutableList<T>): MutableList<T> = list
-    fun <K, V> synchronizedMap(map: MutableMap<K, V>): MutableMap<K, V> = map
+    fun <T> synchronizedList(list: MutableList<T>): MutableList<T> = object : AbstractMutableList<T>() {
+        override val size: Int get() = synchronized(list) { list.size }
+        override fun get(index: Int): T = synchronized(list) { list[index] }
+        override fun add(index: Int, element: T) = synchronized(list) { list.add(index, element) }
+        override fun removeAt(index: Int): T = synchronized(list) { list.removeAt(index) }
+        override fun set(index: Int, element: T): T = synchronized(list) { list.set(index, element) }
+        override fun clear() = synchronized(list) { list.clear() }
+        override fun iterator(): MutableIterator<T> {
+            val snapshot = synchronized(list) { list.toMutableList() }.iterator()
+            var last: T? = null
+            var hasLast = false
+            return object : MutableIterator<T> {
+                override fun hasNext() = snapshot.hasNext()
+                override fun next(): T = snapshot.next().also { last = it; hasLast = true }
+                override fun remove() { if (hasLast) synchronized(list) { list.remove(last) } }
+            }
+        }
+    }
+    fun <K, V> synchronizedMap(map: MutableMap<K, V>): MutableMap<K, V> = object : AbstractMutableMap<K, V>() {
+        override val size: Int get() = synchronized(map) { map.size }
+        override fun get(key: K): V? = synchronized(map) { map[key] }
+        override fun containsKey(key: K): Boolean = synchronized(map) { map.containsKey(key) }
+        override fun put(key: K, value: V): V? = synchronized(map) { map.put(key, value) }
+        override fun remove(key: K): V? = synchronized(map) { map.remove(key) }
+        override fun clear() = synchronized(map) { map.clear() }
+        override val entries: MutableSet<MutableMap.MutableEntry<K, V>>
+            get() = object : AbstractMutableSet<MutableMap.MutableEntry<K, V>>() {
+                override val size: Int get() = synchronized(map) { map.size }
+                override fun add(element: MutableMap.MutableEntry<K, V>): Boolean = synchronized(map) {
+                    val had = map.containsKey(element.key)
+                    val prev = map.put(element.key, element.value)
+                    !had || prev != element.value
+                }
+                override fun iterator(): MutableIterator<MutableMap.MutableEntry<K, V>> {
+                    val snapshot = synchronized(map) { map.entries.map { it.key to it.value } }.iterator()
+                    var last: K? = null
+                    var hasLast = false
+                    return object : MutableIterator<MutableMap.MutableEntry<K, V>> {
+                        override fun hasNext() = snapshot.hasNext()
+                        override fun next(): MutableMap.MutableEntry<K, V> {
+                            val (k, v) = snapshot.next()
+                            last = k
+                            hasLast = true
+                            return object : MutableMap.MutableEntry<K, V> {
+                                override val key: K get() = k
+                                override val value: V get() = v
+                                @Suppress("UNCHECKED_CAST")
+                                override fun setValue(newValue: V): V = synchronized(map) { map.put(k, newValue) as V }
+                            }
+                        }
+                        override fun remove() {
+                            if (hasLast) synchronized(map) {
+                                @Suppress("UNCHECKED_CAST")
+                                map.remove(last as K)
+                            }
+                        }
+                    }
+                }
+            }
+    }
     fun <T> newSetFromMap(map: MutableMap<T, Boolean>): MutableSet<T> = object : AbstractMutableSet<T>() {
         override val size: Int get() = map.size
         override fun add(element: T): Boolean = map.put(element, true) == null

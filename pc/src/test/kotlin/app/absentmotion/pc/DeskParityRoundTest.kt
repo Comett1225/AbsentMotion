@@ -690,18 +690,18 @@ class DeskParityRoundTest {
             runOnIdle { editor.keypad = null; editor.editSelected { it.withRotation(30f) } }
             onAllNodes(hasText(text(R.string.a11y_tab_rotate)) and hasClickAction()).onFirst().performClick()
             settle(600)
-            onNode(hasText("30º") and hasClickAction()).performMouseInput { click() }
+            onNode(hasText("30\u00B0") and hasClickAction()).performMouseInput { click() }
             settle()
             assertNotNull(editor.keypad)
             runOnIdle { editor.keypad = null }
             settle()
-            onNode(hasText("30º") and hasClickAction()).performMouseInput { doubleClick() }
+            onNode(hasText("30\u00B0") and hasClickAction()).performMouseInput { doubleClick() }
             settle()
             assertNotNull(editor.keypad)
             assertEquals(30f, editor.selected!!.rotation, 1e-3f)
             runOnIdle { editor.keypad = null }
             settle()
-            onNode(hasText("30º") and hasClickAction()).performTouchInput {
+            onNode(hasText("30\u00B0") and hasClickAction()).performTouchInput {
                 val pad = Offset(-80f, height / 2f)
                 down(pad)
                 up()

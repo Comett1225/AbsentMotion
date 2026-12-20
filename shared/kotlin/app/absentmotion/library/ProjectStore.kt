@@ -343,7 +343,8 @@ class ProjectStore(private val root: File, private val dropProxies: (Collection<
                     if (uris == null) { damaged += text; emptyList() } else uris.map(::fileForm)
                 }
         }
-        runCatching { dropProxies(ownUris) { fileForm(it) in others } }
+        val otherUris = others
+        if (!unreadable) runCatching { dropProxies(ownUris) { fileForm(it) in otherUris } }
         val targets = owners.filter { it in ids || !sceneFile(it).exists() }
         if (aiDir?.list().isNullOrEmpty() && targets.all { mediaDir(it).list().isNullOrEmpty() }) {
             targets.forEach { mediaDir(it).delete() }

@@ -216,10 +216,10 @@ class DeskCameraController(private val folder: File, private val scope: Coroutin
             val active = session
             session = null
             generation++
-            withContext(Dispatchers.IO) { active?.finish() }
+            val finished = withContext(Dispatchers.IO) { active?.finish() == true }
             recording = false
             target = null
-            val kept = file.takeIf { it.isFile && it.length() > 0 }
+            val kept = file.takeIf { finished && it.isFile && it.length() > 0 }
             if (kept == null) file.delete()
             begin(null)
             return kept

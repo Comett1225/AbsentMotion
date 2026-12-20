@@ -92,6 +92,13 @@ object ExportRun {
     }
 }
 
+object DownloadRun {
+    @Volatile var progress = 0f
+    @Volatile var visible = true
+    fun begin(context: Context, @StringRes title: Int, stop: () -> Unit) {}
+    fun end(done: Boolean?) {}
+}
+
 internal class NotifyAsk(
     private val sdk: Int, private val granted: () -> Boolean, private val asked: () -> Boolean, private val remember: () -> Unit, private val ask: () -> Unit,
 ) {

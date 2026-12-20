@@ -5,7 +5,12 @@ fun <K, V> MutableMap<K, V>.putIfAbsent(key: K, value: V): V? = get(key) ?: run 
 fun <K, V> MutableMap<K, V>.computeIfAbsent(key: K, mapping: (K) -> V): V = getOrPut(key) { mapping(key) }
 fun <K, V> MutableMap<K, V>.computeIfPresent(key: K, remap: (K, V) -> V?): V? = get(key)?.let { old -> remap(key, old).also { if (it == null) remove(key) else put(key, it) } }
 fun <K, V> MutableMap<K, V>.compute(key: K, remap: (K, V?) -> V?): V? = remap(key, get(key)).also { if (it == null) remove(key) else put(key, it) }
-fun <K, V> MutableMap<K, V>.merge(key: K, value: V, remap: (V, V) -> V?): V? = (get(key)?.let { remap(it, value) } ?: value).also { if (it == null) remove(key) else put(key, it) }
+fun <K, V> MutableMap<K, V>.merge(key: K, value: V, remap: (V, V) -> V?): V? {
+    val old = get(key)
+    val next = if (old == null) value else remap(old, value)
+    if (next == null) remove(key) else put(key, next)
+    return next
+}
 fun <K, V> Map<K, V>.getOrDefault(key: K, fallback: V): V = get(key) ?: fallback
 fun <K, V> MutableMap<K, V>.replaceAll(transform: (K, V) -> V) {
     for (e in entries) e.setValue(transform(e.key, e.value))

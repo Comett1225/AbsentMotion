@@ -180,6 +180,7 @@
     <string name="settings_timeline_snap">Lekapan pada garis masa</string>
     <string name="settings_legacy_rotation_dial">Dail putaran lama</string>
     <string name="editor_missing_media_list">Fail ini telah dialihkan atau dipadam. Ganti satu fail untuk membetulkan setiap lapisan yang menggunakan fail dengan nama itu.</string>
+    <string name="editor_find_missing_media">Cari pada peranti</string>
     <plurals name="editor_missing_layers">
         <item quantity="other">Digunakan oleh %1$s lapisan</item>
     </plurals>
@@ -190,6 +191,11 @@
     <string name="settings_emoji">Gaya Emoji</string>
     <string name="settings_emoji_system">Sistem</string>
     <string name="settings_emoji_android">Android</string>
+    <string name="settings_emoji_change">Tukar</string>
+    <string name="settings_emoji_custom">Tersuai</string>
+    <string name="settings_emoji_invalid">Fail fon emoji tidak sah</string>
+    <string name="settings_emoji_missing">Fail fon emoji tiada</string>
+    <string name="settings_emoji_too_large">Fon emoji melebihi 32 MB</string>
     <string name="settings_keep_media_copies">Simpan salinan media yang diimport dalam projek</string>
     <string name="settings_bundles_folder">Folder bundel</string>
     <string name="settings_bundles_default">Gunakan folder bundel lalai</string>
@@ -564,6 +570,7 @@
     <string name="home_save_project_failed">Projek tidak dapat disimpan. Kosongkan sedikit ruang storan.</string>
     <string name="home_collect_unreadable_project">Projek ini tidak dapat dibaca.</string>
     <string name="home_collect_already_kept">Semua media sudah disimpan dalam projek.</string>
+    <string name="home_collect_missing">Sesetengah fail hilang dan tidak ditemui.</string>
     <plurals name="home_collect_could_not_read">
         <item quantity="other">%1$s fail hilang atau tidak dapat dibaca.</item>
     </plurals>
@@ -745,6 +752,12 @@
     <string name="downloader_kbps">%1$d kbps</string>
     <string name="downloader_about_size">kira-kira %1$s</string>
     <string name="downloader_downloading">Memuat turun… %1$d%%</string>
+    <string name="downloader_notify_title">Memuat turun video</string>
+    <string name="downloader_notify_done">Muat turun selesai</string>
+    <string name="downloader_notify_failed">Muat turun tidak selesai</string>
+    <string name="import_notify_title">Mengimport projek</string>
+    <string name="import_notify_done">Import selesai</string>
+    <string name="import_notify_failed">Import tidak selesai</string>
     <string name="downloader_saved_many">%1$d fail disimpan ke %2$s</string>
     <string name="downloader_new_project">Projek baharu</string>
     <string name="downloader_error_unsupported">Pautan ini tidak boleh dimuat turun.</string>
@@ -2647,6 +2660,11 @@
     <string name="desk_previous_frame">Bingkai sebelumnya</string>
     <string name="desk_next_frame">Bingkai seterusnya</string>
     <string name="desk_loop">Main berulang</string>
+    <string name="hot_color_shadows">Bayang</string>
+    <string name="hot_color_highlights">Serlahan</string>
+    <string name="timeline_auto_scroll">Tatal auto garis masa</string>
+    <string name="desk_key_wheel_up">Tatal ke atas</string>
+    <string name="desk_key_wheel_down">Tatal ke bawah</string>
     <string name="desk_mute">Senyapkan bunyi</string>
     <string name="desk_add">Tambah</string>
     <string name="desk_reveal_file">Tunjukkan dalam pengurus fail</string>
@@ -3227,7 +3245,6 @@
     <string name="ctool_by">oleh %1$s</string>
     <string name="ctool_can_do">Perkara yang boleh dilakukannya</string>
     <string name="ctool_changed">Fail alat ini telah berubah sejak ditambah. Tambah semula daripada Komuniti.</string>
-    <string name="ctool_community_only">Alat hanya boleh ditambah daripada Komuniti.</string>
     <string name="ctool_connects_to">Bersambung ke</string>
     <string name="ctool_duplicate">Alat ini mempunyai fail yang sama dua kali: %1$s</string>
     <string name="ctool_extra_file">Alat hanya boleh mengandungi tool.json, main.js, logo.svg, fail WebAssembly, readme dan lesen. Ditemui: %1$s</string>
@@ -3382,6 +3399,14 @@
     <string name="desk_key_canvas_zoom_in">Zum masuk pratonton</string>
     <string name="desk_key_canvas_zoom_out">Zum keluar pratonton</string>
     <string name="desk_key_canvas_reset">Set semula zum pratonton</string>
+    <string name="desk_key_move_left">Alih lapisan ke kiri</string>
+    <string name="desk_key_move_right">Alih lapisan ke kanan</string>
+    <string name="desk_key_move_up">Alih lapisan ke atas</string>
+    <string name="desk_key_move_down">Alih lapisan ke bawah</string>
+    <string name="desk_key_move_left_10">Alih lapisan 10 piksel ke kiri</string>
+    <string name="desk_key_move_right_10">Alih lapisan 10 piksel ke kanan</string>
+    <string name="desk_key_move_up_10">Alih lapisan 10 piksel ke atas</string>
+    <string name="desk_key_move_down_10">Alih lapisan 10 piksel ke bawah</string>
     <string name="smooth_slowmo">Gerak Perlahan Lancar</string>
     <string name="smooth_slowmo_about">Cipta gerak perlahan AI yang sangat lancar untuk klip video.</string>
     <string name="smooth_slowmo_pick">Pilih video untuk diperlahankan</string>
@@ -3493,4 +3518,11 @@
     <string name="sprite_record">Rakam</string>
     <string name="sprite_run">Lari</string>
     <string name="sprite_sprint">Pecut</string>
+    <string name="text_physics_collider_none">Tiada</string>
+    <string name="style_color_fill">Warna &amp; Isi</string>
+    <string name="style_border_shadow">Sempadan &amp; Bayang</string>
+    <string name="style_blending_opacity">Campuran &amp; Kelegapan</string>
+    <string name="style_move_transform">Alih &amp; Transformasi</string>
+    <string name="style_options">Pilihan Tampal Gaya</string>
+    <string name="style_locked">Lapisan sasaran dikunci</string>
 </resources>

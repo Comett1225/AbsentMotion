@@ -43,4 +43,21 @@ class PresetBackupTest {
         assertEquals(2, Backup.restorePresets(third, other, full))
         assertEquals(0, third.list().size)
     }
+
+    @Test fun restorePresetsRejectsDecompressionBomb() {
+        val bomb = tmp.newFile("bomb.absbackup")
+        java.util.zip.ZipOutputStream(bomb.outputStream()).use { zip ->
+            zip.putNextEntry(java.util.zip.ZipEntry("absentmotion-backup.txt"))
+            zip.write("AbsentMotion backup 1\n\n\n".toByteArray())
+            zip.closeEntry()
+            zip.putNextEntry(java.util.zip.ZipEntry("presets/huge.xml"))
+            val zeros = ByteArray(1 shl 16)
+            repeat(1200) { zip.write(zeros) }
+            zip.closeEntry()
+        }
+        val root = tmp.newFolder("bomb-root")
+        val store = ProjectStore(root)
+        val err = runCatching { Backup.restorePresets(store, root, bomb) }.exceptionOrNull()
+        assertTrue(err is ImportFailed)
+    }
 }

@@ -194,7 +194,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
         if (it[uri] == identity) it else if (identity == null) it - uri else it + (uri to identity)
     }
 
-    fun textIdentity(revision: Long): String = "$instance:$revision:${fonts?.androidEmoji() ?: false}"
+    fun textIdentity(revision: Long): String = "$instance:$revision:${fonts?.emojiIdentity() ?: app.absentmotion.fonts.EmojiStyle.System.id}"
 
     private var engine: NativeEngine? = null
     private var target = 0L
@@ -298,6 +298,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
                 val prepared = fonts?.prepareText(document, textTime) ?: document.node
                 next.setScene(prepared, gpuCache)
                 installed = prepared
+                if (physicsTextActive) next.applyTextPhysics(physicsText, document, textTime)
             }
             effectCatalog.value.loadInto(next::loadEffect)
         }
@@ -554,6 +555,32 @@ class EngineThread(private val background: Int, context: Context? = null, privat
 
     fun holdVideo(active: Boolean = false): Job? = videos?.hold(active)
 
+    suspend fun forgetMedia() {
+        val empty = Scene.parse("""<scene width="1" height="1" fps="30" totalTime="0"/>""")
+        mediaScene = null
+        mediaKey = null
+        walkNode = null
+        walkBudget = -1
+        walkKey = emptyList()
+        walkFonts = emptyList()
+        walkImages = emptySet()
+        still = null
+        mediaJob?.cancel()
+        mediaJob = null
+        captureLock.withLock {
+            if (closed) return
+            media?.update(empty)
+            videos?.update(empty, 0, false)
+            videos?.trim()?.join()
+            withContext(dispatcher) {
+                if (!closed) {
+                    setEngineScene(empty, 0)
+                    runCatching { engine?.trim() }
+                }
+            }
+        }
+    }
+
     fun trimMemory() {
         videos?.trim()
         handler.post { if (!closed && !capturing) runCatching { engine?.trim(); videos?.refresh() } }
@@ -674,7 +701,10 @@ class EngineThread(private val background: Int, context: Context? = null, privat
     }
 
     private var animatedText = false
+    private var physicsTextActive = false
     private var textTime = Int.MIN_VALUE
+    private var physicsTime = Int.MIN_VALUE
+    private val physicsText = app.absentmotion.editor.PhysicsTextCache()
 
     private var installed: app.absentmotion.model.XmlNode? = null
     private var renderedScene: app.absentmotion.model.XmlNode? = null
@@ -682,15 +712,24 @@ class EngineThread(private val background: Int, context: Context? = null, privat
     private fun setEngineScene(document: Scene, timeMs: Int = view?.timeMs ?: 0, keepHeld: Boolean = false) {
         val native = engine()
         val prepared = fonts?.prepareText(document, timeMs) ?: document.node
-        if (prepared !== installed) {
+        val sceneChanged = prepared !== installed
+        if (sceneChanged) {
             native.setScene(prepared, gpuCache, keepHeld)
             installed = prepared
         } else if (!keepHeld) native.forgetHeld()
         rememberScene(document, timeMs)
+        if (physicsTextActive && (sceneChanged || physicsTime != timeMs)) {
+            native.applyTextPhysics(physicsText, document, timeMs)
+            physicsTime = timeMs
+        }
     }
 
     private fun rememberScene(document: Scene?, timeMs: Int) {
-        if (scene?.node !== document?.node) animatedText = document?.node?.let(::animatesTextSpacing) == true
+        if (scene?.node !== document?.node) {
+            animatedText = document?.node?.let(::animatesTextSpacing) == true
+            physicsTextActive = document?.node?.let { app.absentmotion.editor.hasTextPhysics(it) } == true
+            physicsTime = Int.MIN_VALUE
+        }
         scene = document
         textTime = timeMs
     }
@@ -703,6 +742,10 @@ class EngineThread(private val background: Int, context: Context? = null, privat
 
     private fun prepareTextTime(timeMs: Int) {
         if (animatedText && textTime != timeMs) scene?.let { setEngineScene(it, timeMs, keepHeld = true) }
+        if (physicsTextActive && physicsTime != timeMs) scene?.let {
+            engine().applyTextPhysics(physicsText, it, timeMs)
+            physicsTime = timeMs
+        }
     }
 
     private fun pauseWatch() {
@@ -980,7 +1023,11 @@ class EngineThread(private val background: Int, context: Context? = null, privat
                     try {
                         droppedVideoWhileCapturing = false
                         if (swapped) restoreScene(mediaScene ?: shown)
-                    } finally { capturing = false; noPreview = target == 0L }
+                    } finally {
+                        capturing = false
+                        noPreview = target == 0L
+                        if (!closed) runCatching { engine?.trim() }
+                    }
                 }
             } finally {
                 if (noPreview) videos?.suspendPreview()

@@ -67,6 +67,19 @@ class DeskDetectTest {
     }
 
     @Test
+    fun aKeyboardOrMouseTurnsTheDeskLayoutOnOnlyInRoomyWindows() {
+        val plain = DisplayFacts()
+        assertFalse(DeskDetect.decide(false, plain, keyboard = false, mouse = false, widthDp = 1280, heightDp = 800))
+        assertTrue(DeskDetect.decide(false, plain, keyboard = true, mouse = false, widthDp = 1280, heightDp = 800))
+        assertTrue(DeskDetect.decide(false, plain, keyboard = false, mouse = true, widthDp = 1280, heightDp = 800))
+        assertFalse(DeskDetect.decide(false, plain, keyboard = true, mouse = true, widthDp = 411, heightDp = 891))
+        assertFalse(DeskDetect.decide(false, plain, keyboard = true, mouse = true, widthDp = 891, heightDp = 411))
+        assertTrue(DeskDetect.decide(false, DisplayFacts(dex = true), keyboard = false, mouse = false, widthDp = 1280, heightDp = 800))
+        assertFalse(DeskDetect.decide(false, DisplayFacts(dex = true), keyboard = false, mouse = false, widthDp = 600, heightDp = 800))
+        assertTrue(DeskDetect.decide(true, plain, keyboard = false, mouse = false, widthDp = 411, heightDp = 891))
+    }
+
+    @Test
     fun manufacturerMatchIgnoresCase() {
         assertTrue(DeskDetect.samsung("samsung"))
         assertTrue(DeskDetect.samsung("Samsung"))

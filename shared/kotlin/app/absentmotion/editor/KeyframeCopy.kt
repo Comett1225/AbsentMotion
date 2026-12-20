@@ -44,7 +44,7 @@ internal fun Layer.withKeysPasted(keys: List<CopiedKey>): Layer {
 private var copiedKeys: List<CopiedKey> = emptyList()
 
 fun EditorState.copyKeyframes(): Boolean {
-    val layer = (selectedId ?: chosenLayers.firstOrNull()?.id)?.let { scene.layerAt(it, sampleMs) } ?: return false
+    val layer = (selectedId ?: chosenLayers.firstOrNull()?.id)?.let { scene.layerAt(it, sampleMs, drawn = true) } ?: return false
     val keys = layer.keysAtPlayhead(if (layer.id == selectedId) keyScope else null)
     if (keys.isEmpty()) return false
     copiedKeys = keys
@@ -55,7 +55,7 @@ fun EditorState.pasteKeyframes(): Boolean {
     val ids = chosenLayers.map { it.id }.toSet()
     if (ids.isEmpty() || copiedKeys.isEmpty()) return false
     val keys = copiedKeys
-    edit { it.updateAll(ids, sampleMs) { layer -> layer.withKeysPasted(keys) } }
+    edit { it.updateAll(ids, sampleMs, drawn = true) { layer -> layer.withKeysPasted(keys) } }
     return true
 }
 

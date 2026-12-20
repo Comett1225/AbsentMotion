@@ -31,7 +31,9 @@ object DrawingKeys {
         if (app.absentmotion.ui.editor.panels.SpriteInput.key(event)) return true
         val mode = state.drawing
         if (mode !is FreehandMode && mode !is PointMode) { space = false; return false }
-        if (DeskModals.open > (if (mode is FreehandMode) 1 else 0) || state.keypad != null || state.fullColor != null || !DeskShortcuts.bindable(event)) return false
+        if (event.type == KeyEventType.KeyUp && event.key == Key.Spacebar) space = false
+        if (DeskModals.open > (if (mode is FreehandMode) 1 else 0) || state.keypad != null || state.fullColor != null) { space = false; return false }
+        if (!DeskShortcuts.bindable(event)) return false
         val chord = DeskShortcuts.chord(event)
         val plain = !chord.command && !chord.alt && !event.isCtrlPressed && !event.isMetaPressed
         val down = event.type == KeyEventType.KeyDown

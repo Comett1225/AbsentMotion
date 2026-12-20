@@ -95,7 +95,7 @@ internal class LiveRecording(
     val active: Boolean get() = tracks.isNotEmpty()
 
     private fun sampled(layer: Layer, node: XmlNode, frame: Int, scene: Scene): Layer =
-        if (node.name == "speedMap") layer.atVideoTime(scene.frameTime(frame), scene.fps) else layer.at(scene.frameTime(frame), scene.fps)
+        if (node.name == "speedMap") layer.atVideoTime(scene.frameTime(frame), scene.fps) else layer.at(scene.frameTime(frame), scene.fps, drawn = true)
 
     private fun tolerance(scene: Scene, layer: Layer, node: XmlNode, frame: Int, effect: String?): Float = when {
         effect != null && (node["type"] == "vec2" || node["type"] == "vec3") && normalized(effect, node["name"].orEmpty()) -> 0.5f / max(1, max(scene.width, scene.height))
@@ -170,7 +170,7 @@ internal class LiveRecording(
         if (pivotId != null) {
             val track = tracks.values.singleOrNull() ?: return scene
             val value = recordingNumbers(track.samples.last().value) ?: return scene
-            val next = scene.withPivotMoved(pivotId, scene.frameTime(frame), value[0], value[1], scene.frameStart(frame))
+            val next = scene.withPivotMoved(pivotId, scene.frameStart(frame), value[0], value[1], scene.frameStart(frame))
             val layer = next.layer(pivotId) ?: return next
             val node = layer.element(PropRef.Pivot) ?: return next
             append(track, layer, node, frame, track.samples.last().value, next)

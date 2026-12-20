@@ -8,7 +8,7 @@ Tools are written in **JavaScript**. Heavy maths can go in a **WebAssembly** mod
 JavaScript loads. Everything runs inside the app, in a sandbox, with limits on time and memory and only the permissions the
 tool asks for.
 
-Tools come from **Home › Community › Tools**. Every tool there is read, scanned and signed by the AbsentMotion
+Tools come from **Home › Community › Tools**, or from a signed `.amtool` file with **Home › Tools › Added tools › Add from file**. Every tool is read, scanned and signed by the AbsentMotion
 maintainer. The app refuses a tool that is not signed, that was changed after signing, or that was signed with another key:
 "This tool is not signed by AbsentMotion." To try your own tool, use **AbsentMotion Tester**
 (see [Testing your tool](#testing-your-tool)).
@@ -552,7 +552,6 @@ To try the maths of a WebAssembly module quickly, keep a small `run` that calls 
 | Message | Why |
 |---|---|
 | This tool is not signed by AbsentMotion. | No signature, a changed file, or another key. |
-| Tools can only be added from Community. | Add from file in a normal build. |
 | tool.json has a missing or wrong value: X | Check the key X against the tables above. |
 | The tool's logo.svg isn't a plain icon of shapes. | See [Logo](#logo). |
 | Update AbsentMotion to use this tool. | `minVersion` or `api` is newer than the app. |

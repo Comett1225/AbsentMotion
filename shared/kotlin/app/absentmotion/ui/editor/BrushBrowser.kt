@@ -88,10 +88,13 @@ internal fun brushFailureLines(failures: List<Pair<String, BrushProblem>>): Stri
 private class Failure(val title: Int, val lines: String)
 
 private val previewLock = Mutex()
-private val previews = HashMap<String, ImageBitmap>()
+private val previews = HashMap<Any, ImageBitmap>()
+
+internal fun dropBrushPreviews() = synchronized(previews) { previews.clear() }
 
 internal suspend fun brushPreview(engine: EngineThread, key: String, look: BrushLook?, hardness: Float, images: Map<String, String>, color: Int): ImageBitmap? = previewLock.withLock {
-    previews["$key:$color"]?.let { return it }
+    val cacheKey: Any = listOf(key, color, hardness, look, images)
+    synchronized(previews) { previews[cacheKey] }?.let { return it }
     val points = List(48) { i ->
         val t = i / 47f
         StrokePoint(-150f + 300f * t, 34f * sin(t * 2 * PI).toFloat(), 0.25f + 0.75f * sin(t * PI).toFloat())
@@ -102,8 +105,10 @@ internal suspend fun brushPreview(engine: EngineThread, key: String, look: Brush
     val side = 300
     val bitmap = runCatching { engine.shapeIcon(scene.toXml(), side, color) }.getOrNull() ?: return null
     val cropped = android.graphics.Bitmap.createBitmap(bitmap, 0, side / 3, side, side / 3).asImageBitmap()
-    if (previews.size > 300) previews.clear()
-    previews["$key:$color"] = cropped
+    synchronized(previews) {
+        if (previews.size > 300) previews.clear()
+        previews[cacheKey] = cropped
+    }
     cropped
 }
 

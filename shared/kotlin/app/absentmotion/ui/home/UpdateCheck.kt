@@ -199,9 +199,14 @@ internal fun installerName(names: List<String>, version: String, os: String = Sy
     val own = installerExtensions(os, site)
     val wanted = if (arch.contains("aarch64", ignoreCase = true) || arch.contains("arm", ignoreCase = true)) ARM_TAGS else INTEL_TAGS
     val others = (ARM_TAGS + INTEL_TAGS) - wanted.toSet()
-    val candidates = names.filter { n -> n.startsWith("absentmotion", ignoreCase = true) && version in n && own.any { n.endsWith(it, ignoreCase = true) } && others.none { n.contains(it, ignoreCase = true) } }
+    val versionRegex = Regex("(?<![0-9A-Za-z.])${Regex.escape(version)}(?![0-9A-Za-z.])")
     return own.firstNotNullOfOrNull { ext ->
-        val list = candidates.filter { it.endsWith(ext, ignoreCase = true) }
+        val list = names.filter { n ->
+            n.startsWith("absentmotion", ignoreCase = true) &&
+                n.endsWith(ext, ignoreCase = true) &&
+                versionRegex.containsMatchIn(n.dropLast(ext.length)) &&
+                others.none { n.contains(it, ignoreCase = true) }
+        }
         list.firstOrNull { c -> wanted.any { c.contains(it, ignoreCase = true) } } ?: list.firstOrNull()
     }
 }

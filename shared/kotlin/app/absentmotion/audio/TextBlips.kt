@@ -67,7 +67,9 @@ internal object TextBlips {
         val variation = value("variation", 1f).coerceAtLeast(0f)
         val seed = value("seed", 1f).roundToInt()
         val key = "$voice|$volume|$pitch|$variation|$seed|${times.joinToString(",")}" + (custom?.let { "|$it" } ?: "")
-        val file = File(folder, "blips-${Integer.toHexString(key.hashCode())}-${key.length}.wav")
+        val digest = java.security.MessageDigest.getInstance("SHA-256").digest(key.toByteArray(Charsets.UTF_8))
+            .joinToString("") { "%02x".format(it) }
+        val file = File(folder, "blips-$digest.wav")
         fun build(): Boolean {
             if (file.isFile) { file.setLastModified(System.currentTimeMillis()); return true }
             failed[file.path]?.let { if (System.currentTimeMillis() - it < RETRY_MS) return false }

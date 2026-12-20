@@ -102,6 +102,7 @@ internal fun TexturesPanel(state: EditorState, layer: Layer, modifier: Modifier 
     fun add(uris: List<Uri>, targets: (List<String>) -> List<Pair<Int, Int>>) {
         val dir = folder ?: return
         val id = layer.id
+        val src = layer.node["src"]
         scope.launch {
             val resolver = context.contentResolver
             val names = withContext(Dispatchers.IO) {
@@ -111,7 +112,12 @@ internal fun TexturesPanel(state: EditorState, layer: Layer, modifier: Modifier 
             val stored = withContext(Dispatchers.IO) { pairs.map { it.second }.distinct().associateWith { copyModelPicture(resolver, dir, uris[it], names[it]) } }
             val placed = pairs.mapNotNull { (index, at) -> stored[at]?.let { index to it } }
             if (placed.isEmpty()) { Toast.makeText(context, failed, Toast.LENGTH_SHORT).show(); return@launch }
-            state.edit { scene -> scene.update(id, state.sampleMs) { l -> placed.fold(l) { next, (index, name) -> next.withMaterialPicture(index, name) } } }
+            state.edit { scene ->
+                scene.update(id, state.sampleMs) { l ->
+                    if (l.kind != "model" || l.node["src"] != src) l
+                    else placed.fold(l) { next, (index, name) -> next.withMaterialPicture(index, name) }
+                }
+            }
             val count = placed.map { it.second }.distinct().size
             Toast.makeText(context, context.resources.getQuantityString(R.plurals.model_pictures_added, count, "$count", layer.label), Toast.LENGTH_SHORT).show()
         }

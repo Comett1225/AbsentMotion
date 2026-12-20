@@ -69,13 +69,13 @@ internal object BackgroundRemoval {
 
     suspend fun <T> withFrameMatte(context: Context, block: suspend (suspend (IntArray, Int, Int) -> ByteArray) -> T): T {
         if (!AVAILABLE) throw ModelNotReady()
-        val handle = model(context)
+        model(context)
         return block { argb, width, height ->
             val rgb = ByteArray(width * height * 3)
             for (i in 0 until width * height) {
                 rgb[3 * i] = (argb[i] shr 16).toByte(); rgb[3 * i + 1] = (argb[i] shr 8).toByte(); rgb[3 * i + 2] = argb[i].toByte()
             }
-            synchronized(this) { nativeMatte(handle, rgb, width, height) }
+            synchronized(this) { nativeMatte(model(context), rgb, width, height) }
         }
     }
 

@@ -142,6 +142,7 @@ data class EffectCatalog(
             fun text(path: String) = open(path).bufferedReader().use { it.readText() }
             val keys = JSONArray(text("index.json"))
             val definitions = List(keys.length()) { keys.getString(it) }.mapNotNull { key ->
+                if (!app.absentmotion.platform.PlatformFeatures.physics && key == "textphysics") return@mapNotNull null
                 runCatching { EffectDefinition.parse(JSONObject(text("$key.json")), open) }.getOrNull()
             }
             val releases = runCatching { JSONArray(text("releases.json")).let { a -> List(a.length()) { a.getString(it) } } }.getOrDefault(emptyList())

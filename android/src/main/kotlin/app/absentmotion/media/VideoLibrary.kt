@@ -135,6 +135,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
                 if (proxiesFor !== request.scene.node || proxySettings != VideoProxies.settings.value) {
                     proxiesFor = request.scene.node
                     proxySettings = VideoProxies.settings.value
+                    request.scene.backwardVideoUris().forEach { VideoProxies.requestBackward(context, it) }
                     request.scene.videoUris().forEach { VideoProxies.request(context, it) }
                 }
                 reconcile(request)
@@ -441,8 +442,13 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
             var added = false
             for (pts in missing.sorted()) {
                 if (obsolete(request, exact)) return
-                val image = source.frame(pts, true) { obsolete(request, exact) } ?: continue
-                if (image.hardwareBuffer!!.use { engine.videoTrailFrame(uri, it, id, pts, exact, source.colorStandard, source.colorRange, image.cropRect) { !obsolete(request, exact) } }) added = true
+                val image = source.frame(pts, true) { obsolete(request, exact) } ?: run {
+                    exportCheck(!exact) { txt(R.string.media_error_decode_frame, source.timestamps.frameNumber(pts)) }
+                    continue
+                }
+                val kept = image.hardwareBuffer!!.use { engine.videoTrailFrame(uri, it, id, pts, exact, source.colorStandard, source.colorRange, image.cropRect) { !obsolete(request, exact) } }
+                if (exact) exportCheck(kept) { txt(R.string.media_error_import_frame, source.timestamps.frameNumber(pts), uri) }
+                if (kept) added = true
             }
             if (added && !exact && !obsolete(request, exact)) engine.videoFrameReady()
         }

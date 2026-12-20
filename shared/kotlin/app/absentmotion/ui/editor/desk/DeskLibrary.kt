@@ -21,6 +21,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -131,10 +132,7 @@ internal fun DeskLibrary(state: EditorState, library: AddLibrary, tab: Int, modi
                 5 -> DeskTemplates(state)
                 7 -> Column(Modifier.fillMaxSize().deskVerticalScroll().padding(horizontal = 12.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     val importLink = app.absentmotion.ui.home.LocalImportLink.current
-                    app.absentmotion.ui.home.projectTools(state.settings, importLink != null).forEach { id ->
-                        val tool = app.absentmotion.ui.home.toolInfo(id)
-                        androidx.compose.runtime.key(id) { DeskToolRow(tool.icon, stringResource(tool.title), stringResource(tool.about)) { state.openTool(id, importLink) } }
-                    }
+                    DeskProjectTools(state, importLink)
                     app.absentmotion.ui.home.rememberUserTools().filter { "editor" in it.manifest.where && it.usable }.forEach { tool ->
                         androidx.compose.runtime.key(app.absentmotion.ui.home.UserToolPrefix + tool.key) {
                             DeskToolRow(app.absentmotion.ui.home.HomeIcons.ToolsTab, tool.manifest.name, tool.manifest.description) { state.openUserTool(tool.key, tool.manifest.panel) }
@@ -184,6 +182,14 @@ internal fun DeskTile(state: EditorState, label: String, picture: @Composable ()
         }
     }
     DeskTip(if (detail != null) "$label · $detail" else label) { if (direct && enabled) DeskContext(add, reveal, remove) { body() } else body() }
+}
+
+@Composable
+internal fun DeskProjectTools(state: EditorState, importLink: (() -> Unit)?) {
+    app.absentmotion.ui.home.projectTools(state.settings, importLink != null).forEach { id ->
+        val tool = app.absentmotion.ui.home.toolInfo(id)
+        androidx.compose.runtime.key(id) { Box(Modifier.testTag("project-tool-$id")) { DeskToolRow(tool.icon, stringResource(tool.title), stringResource(tool.about)) { state.openTool(id, importLink) } } }
+    }
 }
 
 @Composable

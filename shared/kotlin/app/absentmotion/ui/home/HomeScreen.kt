@@ -945,6 +945,9 @@ private fun Thumbnail(info: ProjectInfo, version: Int, cache: MutableMap<String,
         if (decoded != null) {
             cache[info.id] = Thumb(stamp, decoded)
             value = decoded
+        } else {
+            cache.remove(info.id)
+            value = null
         }
     }
     Box(modifier.size(80.dp).clip(RoundedCornerShape(8.dp)).background(Am.HomePanel)) {

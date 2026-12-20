@@ -45,18 +45,18 @@ internal class PcmDecoder(private val context: Context, private val uri: String)
     private var float = false
     private var mix: FloatArray? = null
 
-    override val durationUs: Long
+    private var systemDurationUs = -1L
+    override val durationUs: Long get() = soft?.durationUs ?: systemDurationUs
 
     init {
         val ready = soft
-        if (ready != null) durationUs = ready.durationUs
-        else try {
+        if (ready == null) try {
             extractor = openDemuxer(context, Uri.parse(openableUri(uri)), "audio/")
             val track = (0 until extractor.trackCount).firstOrNull {
                 extractor.getTrackFormat(it).getString(MediaFormat.KEY_MIME)?.startsWith("audio/") == true
             } ?: error(AppText.get(R.string.ai_no_audio_track, uri))
             val format = extractor.getTrackFormat(track)
-            durationUs = if (format.containsKey(MediaFormat.KEY_DURATION)) format.getLong(MediaFormat.KEY_DURATION) else -1
+            systemDurationUs = if (format.containsKey(MediaFormat.KEY_DURATION)) format.getLong(MediaFormat.KEY_DURATION) else -1
             extractor.selectTrack(track)
             systemOrFfamp({
                 val decoder = MediaCodec.createDecoderByType(format.getString(MediaFormat.KEY_MIME)!!)
@@ -214,8 +214,8 @@ internal fun downmixGains(channels: Int, mask: Int): FloatArray {
     }
     val bits = (0 until 32).map { 1 shl it }.filter { layout and it != 0 }
     val gains = FloatArray(2 * channels)
-    for (c in 0 until minOf(channels, bits.size)) {
-        val (l, r) = when (bits[c]) {
+    for (c in 0 until channels) {
+        val (l, r) = when (bits.getOrNull(c)) {
             AudioFormat.CHANNEL_OUT_FRONT_LEFT, AudioFormat.CHANNEL_OUT_FRONT_LEFT_OF_CENTER -> 1f to 0f
             AudioFormat.CHANNEL_OUT_FRONT_RIGHT, AudioFormat.CHANNEL_OUT_FRONT_RIGHT_OF_CENTER -> 0f to 1f
             AudioFormat.CHANNEL_OUT_FRONT_CENTER -> SIDE to SIDE

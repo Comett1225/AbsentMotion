@@ -99,11 +99,13 @@ private fun PicturePreview(uri: Uri) {
 
 @Composable
 private fun SequencePreview(uris: List<Uri>) {
-    var index by remember { mutableIntStateOf(0) }
+    if (uris.isEmpty()) return
+    var index by remember(uris) { mutableIntStateOf(0) }
+    val at = index.coerceIn(0, uris.lastIndex)
     Column(Modifier.fillMaxSize()) {
-        Box(Modifier.weight(1f).fillMaxWidth()) { PicturePreview(uris[index]) }
+        Box(Modifier.weight(1f).fillMaxWidth()) { PicturePreview(uris[at]) }
         Row(Modifier.fillMaxWidth().height(62.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(62.dp).clickable(enabled = index > 0) { index-- }, contentAlignment = Alignment.Center) {
+            Box(Modifier.size(62.dp).clickable(enabled = at > 0) { index = at - 1 }, contentAlignment = Alignment.Center) {
                 Icon(ExportIcons.Prev, stringResource(R.string.export_previous), tint = Am.OnScrim.copy(alpha = if (index > 0) 1f else 0.4f))
             }
             Text("${index + 1} / ${uris.size}", Modifier.weight(1f), color = Am.OnScrim, fontSize = 13.sp, textAlign = TextAlign.Center)

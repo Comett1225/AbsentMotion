@@ -83,19 +83,24 @@ object IosGalleryAccess {
         android.Manifest.permission.READ_MEDIA_IMAGES, android.Manifest.permission.READ_MEDIA_VIDEO, android.Manifest.permission.READ_EXTERNAL_STORAGE -> level() == Full
         android.Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED -> level() >= Limited
         android.Manifest.permission.RECORD_AUDIO -> IosHost.native?.micAccess() == 2
-        else -> true
+        android.Manifest.permission.READ_MEDIA_AUDIO -> true
+        else -> false
     }
 
     fun ask(permissions: Array<String>, done: (Map<String, Boolean>) -> Unit) {
         val photos = permissions.any { it.startsWith("android.permission.READ_MEDIA_") || it == android.Manifest.permission.READ_EXTERNAL_STORAGE }
         val answer = { done(permissions.associateWith(::granted)) }
         val native = IosHost.native
-        when {
-            native != null && android.Manifest.permission.RECORD_AUDIO in permissions -> native.askMic { Main.post(answer) }
-            !photos || native == null -> answer()
-            level() == Limited -> native.morePhotos { Main.post(answer) }
-            else -> native.askPhotos { Main.post(answer) }
+        if (native == null) { answer(); return }
+        val askPhotosNext = {
+            when {
+                !photos -> Main.post(answer)
+                level() == Limited -> native.morePhotos { Main.post(answer) }
+                else -> native.askPhotos { Main.post(answer) }
+            }
         }
+        if (android.Manifest.permission.RECORD_AUDIO in permissions) native.askMic { askPhotosNext() }
+        else askPhotosNext()
     }
 }
 

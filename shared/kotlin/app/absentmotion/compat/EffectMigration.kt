@@ -76,9 +76,7 @@ class EffectMigration(
         val prefer: List<Rule> = emptyList(),
     )
 
-    data class Result(val scene: Scene, val converted: Map<String, Int>, val dropped: Set<String>) {
-        val changed: Boolean get() = converted.isNotEmpty()
-    }
+    data class Result(val scene: Scene, val converted: Map<String, Int>, val dropped: Set<String>, val changed: Boolean = converted.isNotEmpty())
 
     private val BlendAliases = mapOf("difference" to "diff", "add" to "linear-dodge", "luminosity" to "luminance")
     private val textureProperties = rules.mapValues { (_, rule) ->
@@ -127,7 +125,8 @@ class EffectMigration(
         var root = visit(scene.node, floatArrayOf(w, h, 0f, w, h, w, h))
         val foreign = root["am"]?.startsWith("com.alightcreative") == true
         if (foreign) root = root.copy(attrs = root.attrs + ("am" to "app.absentmotion") + ("alightImport" to "true") + ("alightPivots" to "true"), children = root.children.map { heldGroup(alightStrokes(pixelText(premulBlend(squaredBlendOpacity(it))))) }).let(::pivotPlaced)
-        return Result(if (converted.isEmpty() && !renamed && !foreign) scene else Scene(root), converted, dropped)
+        val modified = converted.isNotEmpty() || renamed || foreign
+        return Result(if (!modified) scene else Scene(root), converted, dropped, modified)
     }
 
     private fun oldAlightCube(effect: XmlNode): XmlNode? {

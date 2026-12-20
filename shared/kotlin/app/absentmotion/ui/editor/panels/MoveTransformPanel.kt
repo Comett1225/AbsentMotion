@@ -621,8 +621,9 @@ private fun LegacyRotationTab(state: EditorState, layer: Layer) {
             val centre = Offset(size.width / 2f, size.height / 2f)
             val radius = 227.px.toPx()
             drawCircle(Am.Well, radius, centre, style = Stroke(7.px.toPx()))
-            drawArc(
-                PanelGreen, startAngle = 0f, sweepAngle = -(angle % 360f), useCenter = false,
+            val sweep = if (abs(angle) >= 360f) 360f else -(angle % 360f)
+            if (sweep != 0f) drawArc(
+                PanelGreen, startAngle = 0f, sweepAngle = sweep, useCenter = false,
                 topLeft = centre - Offset(radius, radius), size = Size(radius * 2, radius * 2), style = Stroke(6.px.toPx()),
             )
             val radians = Math.toRadians(angle.toDouble())
@@ -678,7 +679,15 @@ internal fun sidesOf(q: FloatArray): Sides {
     return Sides(hypot(dx, dy), hypot(q[6] - q[0], q[7] - q[1]), abs(dy) > abs(dx) * 1.001f)
 }
 
-private class BoxAt(val sides: Sides, val sx: Float, val sy: Float)
+internal class BoxAt(val sides: Sides, val sx: Float, val sy: Float)
+
+internal fun measureLayerBox(quad: FloatArray, scale: FloatArray): BoxAt = BoxAt(sidesOf(quad), scale[0], scale[1])
+
+internal fun resolveLayerSize(measured: BoxAt, scale: FloatArray): Pair<Float, Float> {
+    val x = measured.sides.x * if (measured.sx != 0f) abs(scale[0] / measured.sx) else 1f
+    val y = measured.sides.y * if (measured.sy != 0f) abs(scale[1] / measured.sy) else 1f
+    return if (measured.sides.upright) y to x else x to y
+}
 
 private const val NO_SIDE = 1e-3f
 
@@ -698,17 +707,15 @@ internal fun typedScale(scale: FloatArray, x: Boolean, value: Float, linked: Boo
 
 @Composable
 private fun layerBox(state: EditorState, layer: Layer): Pair<BoxAt?, Pair<Float, Float>?> {
-    var measured by remember { mutableStateOf<BoxAt?>(null) }
-    LaunchedEffect(layer.node) {
+    var measured by remember(layer.id) { mutableStateOf<BoxAt?>(null) }
+    LaunchedEffect(layer.id, layer.node) {
         snapshotFlow { state.sampleMs.takeUnless { state.playing } }.collectLatest { sampleMs ->
-            if (sampleMs != null) measured = state.engine.layerQuad(layer.id, sampleMs)?.let { q -> BoxAt(sidesOf(q), layer.scale[0], layer.scale[1]) }
+            if (sampleMs == null) return@collectLatest
+            val sampled = state.scene.layerAt(layer.id, sampleMs, drawn = true) ?: return@collectLatest
+            measured = state.engine.layerQuad(layer.id, sampleMs)?.let { q -> measureLayerBox(q, sampled.scale) }
         }
     }
-    return measured to measured?.let { m ->
-        val x = m.sides.x * if (m.sx != 0f) abs(layer.scale[0] / m.sx) else 1f
-        val y = m.sides.y * if (m.sy != 0f) abs(layer.scale[1] / m.sy) else 1f
-        if (m.sides.upright) y to x else x to y
-    }
+    return measured to measured?.let { resolveLayerSize(it, layer.scale) }
 }
 
 @Composable

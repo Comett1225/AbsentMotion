@@ -11,6 +11,6 @@ object FileProvider {
 object ContextCompat {
     @JvmStatic fun getMainExecutor(context: Context): java.util.concurrent.Executor = java.util.concurrent.Executor { app.absentmotion.ios.Main.post { it.run() } }
     @JvmStatic fun startForegroundService(context: Context, intent: android.content.Intent) {}
-    @JvmStatic fun checkSelfPermission(context: Context, permission: String) = 0
+    @JvmStatic fun checkSelfPermission(context: Context, permission: String) = context.checkSelfPermission(permission)
     @JvmStatic fun getColor(context: Context, id: Int) = 0
 }

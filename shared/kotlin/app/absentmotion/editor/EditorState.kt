@@ -272,6 +272,9 @@ class EditorState(
 
     var transformTab by mutableIntStateOf(0)
 
+    internal var stylePasteOpen by mutableStateOf(false)
+    internal var stylePasteFeedback by mutableStateOf<PastedStyle?>(null)
+
     var quickEffectsOpen by mutableStateOf(false)
 
     var exportOpen by mutableStateOf(false)
@@ -282,6 +285,7 @@ class EditorState(
     var historyOpen by mutableStateOf(false)
 
     var presetsOpen by mutableStateOf(false)
+
 
     var toolOpen by mutableStateOf(0)
     var userTool by mutableStateOf<String?>(null)
@@ -409,7 +413,7 @@ class EditorState(
 
     private val history = EditHistory({ root }, ::apply)
 
-    val selected: Layer? get() = selectedId?.let { scene.layerAt(it, sampleMs) }
+    val selected: Layer? get() = selectedId?.let { scene.layerAt(it, sampleMs, drawn = true) }
 
     val selectedLayer: Layer? get() = selectedId?.let(scene::layer)
 
@@ -480,6 +484,13 @@ class EditorState(
         if (!lookOnly) engine.setScene(scene)
     }
 
+    private fun normalizeEdit(before: Scene, direct: Scene, flags: Int): Scene {
+        var changed = direct
+        if (flags and EDIT_FLAG_GROUPS != 0) changed = changed.withMattesFollowing(before)
+        if (flags and EDIT_FLAG_OUTLINE != 0) changed = changed.withOutlinesFollowing(before)
+        return changed
+    }
+
     fun edit(key: Any? = null, pivot: Long? = null, change: (Scene) -> Scene) {
         val step = key ?: batchKey
         Glide.interrupt()
@@ -489,9 +500,7 @@ class EditorState(
         val before = scene
         val direct = change(before)
         val flags = direct.node.editFlags()
-        var changed = direct.landing()
-        if (flags and EDIT_FLAG_GROUPS != 0) changed = changed.withMattesFollowing(before)
-        if (flags and EDIT_FLAG_OUTLINE != 0) changed = changed.withOutlinesFollowing(before)
+        var changed = normalizeEdit(before, direct.landing(), flags)
         if (flags and (EDIT_FLAG_FACE or EDIT_FLAG_STAB) != 0) {
             if (step != null && !playing) staleKey = step
             else {
@@ -619,7 +628,7 @@ class EditorState(
 
     fun editSelected(key: Any? = null, change: (Layer) -> Layer) {
         val id = selectedId ?: return
-        edit(key) { it.update(id, sampleMs, change) }
+        edit(key) { it.update(id, sampleMs, drawn = true, change = change) }
     }
 
     val historyNotes = mutableStateListOf<HistoryNote>()

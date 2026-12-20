@@ -87,6 +87,18 @@ class NativeEngine(backend: Backend = Backend.GANESH, processor: Boolean = false
     fun layerBounds(layerId: Long, timeMs: Double): FloatArray? = DesktopNative.layerBounds(handle, layerId, timeMs)
     fun modelJoints(layerId: Long, timeMs: Double): FloatArray? = DesktopNative.modelJoints(handle, layerId, timeMs)
     fun layerOutline(layerId: Long, timeMs: Double): String? = DesktopNative.layerOutline(handle, layerId, timeMs)
+    fun textGlyphs(layerId: Long, timeMs: Double): FloatArray? = DesktopNative.textGlyphs(handle, layerId, timeMs)
+    fun setTextGlyphs(layerId: Long, values: FloatArray?): Boolean = DesktopNative.setTextGlyphs(handle, layerId, values)
+    internal fun applyTextPhysics(cache: app.absentmotion.editor.PhysicsTextCache, scene: app.absentmotion.model.Scene, timeMs: Int) {
+        cache.apply(
+            scene,
+            timeMs,
+            layerMatrix = ::layerMatrix,
+            textGlyphs = ::textGlyphs,
+            setTextGlyphs = ::setTextGlyphs,
+            layerOutline = ::layerOutline,
+        )
+    }
     fun hitTest(x: Float, y: Float, timeMs: Double): Long = DesktopNative.hitTest(handle, x, y, timeMs)
     fun still(timeMs: Double, width: Int, height: Int): ByteArray? = DesktopNative.still(handle, timeMs, width, height, true)
     fun stillInto(timeMs: Double, width: Int, height: Int, out: ByteArray): Boolean = DesktopNative.stillInto(handle, timeMs, width, height, out)

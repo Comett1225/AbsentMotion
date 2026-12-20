@@ -17,6 +17,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
+import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.Key
@@ -40,25 +43,25 @@ internal fun ShortcutItems(action: Shortcut, divider: Boolean = false, onDone: (
     var capturing by remember { mutableStateOf(false) }
     var clash by remember { mutableStateOf<List<MenuKey>?>(null) }
     val focus = remember { FocusRequester() }
+    val pick = rememberUpdatedState { chord: MenuKey ->
+        capturing = false
+        if (DeskShortcuts.conflict(action, chord) == null) { DeskShortcuts.bind(action, chord); onDone() } else clash = listOf(chord)
+    }
     val take = rememberUpdatedState { event: KeyEvent ->
         when {
             !capturing -> false
             event.type != KeyEventType.KeyDown -> true
             event.key == Key.Escape -> { capturing = false; true }
             event.key in ModifierKeys || !DeskShortcuts.bindable(event) -> true
-            else -> {
-                val chord = DeskShortcuts.chord(event)
-                capturing = false
-                if (DeskShortcuts.conflict(action, chord) == null) { DeskShortcuts.bind(action, chord); onDone() } else clash = listOf(chord)
-                true
-            }
+            else -> { pick.value(DeskShortcuts.chord(event)); true }
         }
     }
     DisposableEffect(capturing) {
         val active = capturing
         val before = DeskShortcuts.viewer
-        if (active) DeskShortcuts.viewer = { take.value(it) }
-        onDispose { if (active) DeskShortcuts.viewer = before }
+        val mine: ((KeyEvent) -> Boolean)? = if (active) { event -> take.value(event) } else null
+        if (mine != null) DeskShortcuts.viewer = mine
+        onDispose { if (mine != null && DeskShortcuts.viewer === mine) DeskShortcuts.viewer = before }
     }
     app.absentmotion.platform.BackHandler(capturing) { capturing = false }
     LaunchedEffect(capturing) { if (capturing) runCatching { focus.requestFocus() } }
@@ -70,7 +73,7 @@ internal fun ShortcutItems(action: Shortcut, divider: Boolean = false, onDone: (
         trailingIcon = { keys(DeskShortcuts.text(action)) },
         colors = colors,
         onClick = { clash = null; capturing = !capturing },
-        modifier = Modifier.focusRequester(focus).onPreviewKeyEvent { take.value(it) },
+        modifier = Modifier.focusRequester(focus).onPreviewKeyEvent { take.value(it) }.wheelCapture(capturing) { pick.value(it) },
     )
     clash?.let { chords ->
         Box(Modifier.widthIn(max = 260.dp).padding(horizontal = 12.dp, vertical = 4.dp)) {
@@ -104,6 +107,22 @@ internal fun ShortcutMenuBox(action: Shortcut, modifier: Modifier = Modifier, co
         content()
         DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = Am.Field) {
             ShortcutItems(action) { open = false }
+        }
+    }
+}
+
+internal fun Modifier.wheelCapture(active: Boolean, onChord: (MenuKey) -> Unit): Modifier = if (!active) this else composed {
+    val latest = rememberUpdatedState(onChord)
+    pointerInput(Unit) {
+        awaitPointerEventScope {
+            while (true) {
+                val event = awaitPointerEvent()
+                if (event.type != PointerEventType.Scroll) continue
+                val chord = DeskShortcuts.wheelChord(event) ?: continue
+                event.changes.forEach { it.consume() }
+                latest.value(chord)
+                return@awaitPointerEventScope
+            }
         }
     }
 }

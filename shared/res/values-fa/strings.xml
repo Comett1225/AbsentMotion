@@ -180,6 +180,7 @@
     <string name="settings_timeline_snap">چسبیدن در تایم‌لاین</string>
     <string name="settings_legacy_rotation_dial">صفحه چرخش قدیمی</string>
     <string name="editor_missing_media_list">این فایل‌ها جابه‌جا یا حذف شده‌اند. با جایگزین کردن یک فایل، همه لایه‌هایی که فایلی با همین نام دارند درست می‌شوند.</string>
+    <string name="editor_find_missing_media">جستجو در دستگاه</string>
     <plurals name="editor_missing_layers">
         <item quantity="one">‏%1$s لایه از آن استفاده می‌کند</item>
         <item quantity="other">‏%1$s لایه از آن استفاده می‌کنند</item>
@@ -191,6 +192,11 @@
     <string name="settings_emoji">سبک ایموجی</string>
     <string name="settings_emoji_system">سیستم</string>
     <string name="settings_emoji_android">اندروید</string>
+    <string name="settings_emoji_change">تغییر</string>
+    <string name="settings_emoji_custom">سفارشی</string>
+    <string name="settings_emoji_invalid">فایل فونت ایموجی نامعتبر است</string>
+    <string name="settings_emoji_missing">فایل فونت ایموجی وجود ندارد</string>
+    <string name="settings_emoji_too_large">فونت ایموجی از ۳۲ مگابایت بیشتر است</string>
     <string name="settings_keep_media_copies">نگه‌داشتن نسخه‌ای از رسانه‌های واردشده در پروژه</string>
     <string name="settings_bundles_folder">پوشه بسته‌ها</string>
     <string name="settings_bundles_default">استفاده از پوشه پیش‌فرض بسته‌ها</string>
@@ -565,6 +571,7 @@
     <string name="home_save_project_failed">پروژه ذخیره نشد. مقداری از فضای ذخیره‌سازی را آزاد کنید.</string>
     <string name="home_collect_unreadable_project">این پروژه خوانده نشد.</string>
     <string name="home_collect_already_kept">همه رسانه‌ها از قبل در پروژه نگه داشته شده‌اند.</string>
+    <string name="home_collect_missing">برخی فایل‌ها وجود ندارند و پیدا نشدند.</string>
     <plurals name="home_collect_could_not_read">
         <item quantity="one">‏%1$s فایل در دسترس نیست یا خوانده نشد.</item>
         <item quantity="other">‏%1$s فایل در دسترس نیستند یا خوانده نشدند.</item>
@@ -750,6 +757,12 @@
     <string name="downloader_kbps">%1$d kbps</string>
     <string name="downloader_about_size">حدود %1$s</string>
     <string name="downloader_downloading">در حال دانلود… %1$d%%</string>
+    <string name="downloader_notify_title">در حال دانلود ویدیو</string>
+    <string name="downloader_notify_done">دانلود تمام شد</string>
+    <string name="downloader_notify_failed">دانلود کامل نشد</string>
+    <string name="import_notify_title">در حال وارد کردن پروژه</string>
+    <string name="import_notify_done">وارد کردن تمام شد</string>
+    <string name="import_notify_failed">وارد کردن کامل نشد</string>
     <string name="downloader_saved_many">‏%1$d فایل در %2$s ذخیره شد</string>
     <string name="downloader_new_project">پروژه جدید</string>
     <string name="downloader_error_unsupported">این لینک قابل دانلود نیست.</string>
@@ -2684,6 +2697,11 @@
     <string name="desk_previous_frame">فریم قبلی</string>
     <string name="desk_next_frame">فریم بعدی</string>
     <string name="desk_loop">پخش حلقه‌ای</string>
+    <string name="hot_color_shadows">سایه‌ها</string>
+    <string name="hot_color_highlights">هایلایت‌ها</string>
+    <string name="timeline_auto_scroll">اسکرول خودکار تایم‌لاین</string>
+    <string name="desk_key_wheel_up">اسکرول به بالا</string>
+    <string name="desk_key_wheel_down">اسکرول به پایین</string>
     <string name="desk_mute">قطع صدا</string>
     <string name="desk_add">افزودن</string>
     <string name="desk_reveal_file">نمایش در مدیر فایل</string>
@@ -3271,7 +3289,6 @@
     <string name="ctool_by">توسط %1$s</string>
     <string name="ctool_can_do">کارهایی که می‌تواند انجام دهد</string>
     <string name="ctool_changed">فایل‌های این ابزار از زمان افزودن تغییر کرده‌اند. دوباره از انجمن اضافه‌اش کنید.</string>
-    <string name="ctool_community_only">ابزارها را فقط از انجمن می‌توان اضافه کرد.</string>
     <string name="ctool_connects_to">به این‌ها وصل می‌شود</string>
     <string name="ctool_duplicate">ابزار یک فایل را دو بار دارد: %1$s</string>
     <string name="ctool_extra_file">ابزارها فقط می‌توانند tool.json، main.js، logo.svg، فایل‌های WebAssembly، یک راهنما و یک مجوز داشته باشند. پیدا شد: %1$s</string>
@@ -3427,6 +3444,14 @@
     <string name="desk_key_canvas_zoom_in">بزرگ‌نمایی پیش‌نمایش</string>
     <string name="desk_key_canvas_zoom_out">کوچک‌نمایی پیش‌نمایش</string>
     <string name="desk_key_canvas_reset">بازنشانی زوم پیش‌نمایش</string>
+    <string name="desk_key_move_left">جابه‌جایی لایه به چپ</string>
+    <string name="desk_key_move_right">جابه‌جایی لایه به راست</string>
+    <string name="desk_key_move_up">جابه‌جایی لایه به بالا</string>
+    <string name="desk_key_move_down">جابه‌جایی لایه به پایین</string>
+    <string name="desk_key_move_left_10">جابه‌جایی لایه 10 پیکسل به چپ</string>
+    <string name="desk_key_move_right_10">جابه‌جایی لایه 10 پیکسل به راست</string>
+    <string name="desk_key_move_up_10">جابه‌جایی لایه 10 پیکسل به بالا</string>
+    <string name="desk_key_move_down_10">جابه‌جایی لایه 10 پیکسل به پایین</string>
     <string name="smooth_slowmo">اسلوموشن روان</string>
     <string name="smooth_slowmo_about">اسلوموشن فوق‌روان با هوش مصنوعی برای کلیپ‌های ویدیویی بسازید.</string>
     <string name="smooth_slowmo_pick">ویدیویی را برای کند کردن انتخاب کنید</string>
@@ -3538,4 +3563,11 @@
     <string name="sprite_record">ضبط</string>
     <string name="sprite_run">دویدن</string>
     <string name="sprite_sprint">دوی سرعت</string>
+    <string name="text_physics_collider_none">هیچ‌کدام</string>
+    <string name="style_color_fill">رنگ و پرشدگی</string>
+    <string name="style_border_shadow">حاشیه و سایه</string>
+    <string name="style_blending_opacity">ترکیب و شفافیت</string>
+    <string name="style_move_transform">جابه‌جایی و ترنسفورم</string>
+    <string name="style_options">گزینه‌های چسباندن استایل</string>
+    <string name="style_locked">لایه‌های مقصد قفل هستند</string>
 </resources>

@@ -257,9 +257,9 @@ private fun DeskHeader(
     val context = LocalContext.current
     val notes = remember { WhatsNewNotes.currentName(context) != null }
     var changelog by remember { mutableStateOf(false) }
-    val compact = maxWidth < 1180.dp
-    val iconNew = maxWidth < 900.dp
-    val tight = maxWidth < 780.dp
+    val compact = maxWidth < 1240.dp
+    val iconNew = maxWidth < 1100.dp
+    val tight = maxWidth < 1000.dp
     val fixed = (if (tight) 680.dp else 662.dp + (if (compact) 72.dp else 216.dp) + (if (iconNew) 36.dp else 150.dp) + 32.dp) + (if (notes) 44.dp else 0.dp) + 30.dp
     val searchWidth = (maxWidth - fixed).coerceIn(if (tight) 110.dp else 140.dp, 300.dp)
     Box(Modifier.fillMaxWidth(), Alignment.TopCenter) {
@@ -462,6 +462,7 @@ private fun rememberProjectThumb(info: ProjectInfo, version: Int, cache: Mutable
         cache[info.id]?.takeIf { it.stamp == stamp }?.let { value = it.image; return@produceState }
         val decoded = withContext(Dispatchers.IO) { BitmapFactory.decodeFile(file.path)?.asImageBitmap() }
         if (decoded != null) { cache[info.id] = Thumb(stamp, decoded); value = decoded }
+        else { cache.remove(info.id); value = null }
     }
     return bitmap
 }

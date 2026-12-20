@@ -100,7 +100,7 @@ fun TemplatesTab(version: Int, onTemplate: (String) -> Unit, onProject: (Scene) 
 
     Column(modifier.fillMaxSize()) {
         if (presetsOnly) {
-            Spacer(Modifier.height(13.dp))
+            Spacer(Modifier.height(8.dp))
             PresetTools(savedPresets.isNotEmpty()) { rev++ }
         } else {
         Spacer(Modifier.height(if (wide) 8.dp else 24.dp))

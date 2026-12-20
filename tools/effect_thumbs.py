@@ -121,10 +121,17 @@ def value(kind, v):
     return f"{float(v):.6f}"
 
 
+def key_tag(v, kind, format_value):
+    return f'<kf t="{v["t"]:.6f}" v="{format_value(v["v"])}"' + (f' e="{v["e"]}"' if v.get("e") else "") + "/>"
+
+
 def prop(p, v):
     kind = TYPES.get(p["type"], "float")
     if isinstance(v, tuple):
         keys = "".join(f'<kf t="{t:.6f}" v="{value(p["type"], x)}"' + (f' e="{e}"' if e else "") + "/>" for t, x, e in v)
+        return f'<property name="{p["id"]}" type="{kind}">{keys}</property>'
+    if isinstance(v, list) and v and isinstance(v[0], dict):
+        keys = "".join(key_tag(k, kind, lambda x: value(p["type"], x)) for k in v)
         return f'<property name="{p["id"]}" type="{kind}">{keys}</property>'
     if isinstance(v, list) and (p["type"] in ("float", "angle") or isinstance(v[0], list)):
         keys = "".join(f'<kf t="{k / (len(v) - 1):.6f}" v="{value(p["type"], x)}"/>' for k, x in enumerate(v))
@@ -135,8 +142,12 @@ def prop(p, v):
 def layer(id, image, effect="", half=RENDER // 2, keys=None, end=999, shape=".rect"):
     c = RENDER // 2
     hw, hh = half if isinstance(half, list) else (half, half)
-    location = (f'<location value="{c},{c},0"/>' if not keys else
-                "<location>" + "".join(f'<kf t="{k / (len(keys) - 1):.6f}" v="{c + x},{c + y},0"/>' for k, (x, y) in enumerate(keys)) + "</location>")
+    if not keys:
+        location = f'<location value="{c},{c},0"/>'
+    elif isinstance(keys[0], dict):
+        location = "<location>" + "".join(key_tag(k, "vec2", lambda xy: f"{c + xy[0]},{c + xy[1]},0") for k in keys) + "</location>"
+    else:
+        location = "<location>" + "".join(f'<kf t="{k / (len(keys) - 1):.6f}" v="{c + x},{c + y},0"/>' for k, (x, y) in enumerate(keys)) + "</location>"
     return (f'<shape id="{id}" label="{image}" startTime="0" endTime="{end}" s="{shape}" fillType="media" mediaFillMode="fill" '
             f'fillImage="file://{APP_PATH}/{image}.png"><transform>{location}</transform>'
             f'<property name="size" type="vec2" value="{hw},{hh}"/>{effect}</shape>')
@@ -153,11 +164,23 @@ def parented(id, image, effect, half, end):
     return parent + child
 
 
-def words(id, content, effect="", end=999, font="googlefonts?name=Montserrat&amp;weight=700", size=18):
+def words(id, content, effect="", end=999, font="googlefonts?name=Montserrat&amp;weight=700", size=18, y=0, opacity=None):
     c = RENDER // 2
+    alpha = ""
+    if isinstance(opacity, list) and opacity and isinstance(opacity[0], dict):
+        alpha = "<opacity>" + "".join(key_tag(k, "float", lambda x: f"{float(x):.6f}") for k in opacity) + "</opacity>"
+    elif opacity is not None:
+        alpha = f'<opacity value="{float(opacity):.6f}"/>'
     return (f'<text id="{id}" label="text" startTime="0" endTime="{end}" fillType="color" size="{size}" wrapWidth="{RENDER - 48}" '
-            f'align="center" font="{font}"><transform><location value="{c},{c},0"/></transform>'
+            f'align="center" font="{font}"><transform><location value="{c},{c + y},0"/>{alpha}</transform>'
             f'<fillColor value="#ffffffff"/><content>{content}</content>{effect}</text>')
+
+
+def floor_bar(at, end):
+    c = RENDER // 2
+    return (f'<shape id="5" label="floor" startTime="0" endTime="{end}" s=".rect" fillType="color">'
+            f'<transform><location value="{c},{at * RENDER:.2f},0"/></transform>'
+            f'<property name="size" type="vec2" value="{c - 28},2"/><fillColor value="#99ffffff"/></shape>')
 
 
 def sketch(id, effect="", end=999):
@@ -212,8 +235,10 @@ def scene(show, effect, preset=None):
     layers = [layer(1, name, end=total - 1) for name in backdrops(show)]
     if "path" in show:
         layers.append(path_layer(show, total - 1))
+    if "floor" in show:
+        layers.append(floor_bar(show["floor"], total - 1))
     if show.get("layout") == "text":
-        layers.append(words(2, show["text"], fx, total - 1, show.get("font", "googlefonts?name=Montserrat&amp;weight=700"), show.get("size", 18)))
+        layers.append(words(2, show["text"], fx, total - 1, show.get("font", "googlefonts?name=Montserrat&amp;weight=700"), show.get("size", 18), show.get("y", 0), show.get("opacity")))
     elif show.get("layout") == "drawing":
         layers.append(sketch(2, fx, total - 1))
     elif show.get("layout") == "parent":
@@ -288,7 +313,7 @@ def save_animated(frames, path, fps=ANIM_FPS, limit=ANIM_BYTES):
     frames = [f.convert("RGB") if opaque else f for f in frames]
     for quality in [q - step for q in range(80, 20, -10) for step in (0, 2, 4)]:
         frames[0].save(path, save_all=True, append_images=frames[1:], duration=round(1000 / fps), loop=0,
-                       quality=quality, method=6, minimize_size=True)
+                       quality=quality, method=6, minimize_size=False)
         if path.stat().st_size <= limit and clean(path):
             return quality
     sys.exit(f"{path.name} stays above {limit} bytes")
@@ -405,7 +430,8 @@ def main():
         animated = show.get("animate", 0)
         frames = list(range(span(animated))) if animated else show.get("frames", [show.get("frame", 0)])
         base = (show.get("photo"), show.get("text"), show.get("under"), show.get("split"), tuple(frames), show.get("layout"),
-                json.dumps(show.get("keys")), animated, json.dumps(show.get("path")), json.dumps(show.get("half")), show.get("shape"))
+                json.dumps(show.get("keys")), animated, json.dumps(show.get("path")), json.dumps(show.get("half")), show.get("shape"),
+                show.get("y"), json.dumps(show.get("opacity")), show.get("floor"))
         if base not in plain:
             plain[base] = batch.add(f"plain{len(plain)}", scene(show, None), frames)
         effect = json.loads((PACK / f"{show.get('effect', key)}.json").read_text())

@@ -33,6 +33,10 @@ import javax.net.ssl.HttpsURLConnection
 class FontLibrary(context: Context) {
     companion object {
         const val ANDROID_EMOJI = "androidEmoji"
+        const val EMOJI_STYLE = "emojiStyle"
+        const val CUSTOM_EMOJI_FILE = "customEmojiFile"
+        const val CUSTOM_EMOJI_NAME = "customEmojiName"
+        const val CUSTOM_EMOJI_DIR = "fonts/emoji"
         private val ImportLock = Any()
         private val WindowsDeviceName = Regex("(?i)^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?: *[.]|$)")
         private const val EMOJI = "NotoColorEmoji.ttf"
@@ -176,9 +180,28 @@ class FontLibrary(context: Context) {
             unicodeCopies[key] = it
         }
     }
-    fun androidEmoji(): Boolean = context.getSharedPreferences("settings", Context.MODE_PRIVATE).getBoolean(ANDROID_EMOJI, false)
-    fun emojiFile(flags: Boolean = false): File? =
-        if (androidEmoji()) bundledFile(if (flags) EMOJI_FLAGS else EMOJI, "emoji") else null
+    fun emojiStyle(): EmojiStyle = migrateEmojiStyle(context.getSharedPreferences("settings", Context.MODE_PRIVATE))
+    fun androidEmoji(): Boolean = emojiStyle() == EmojiStyle.Android
+    fun customEmojiFile(): File? {
+        val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+        return resolveCustomEmojiFile(File(context.filesDir, CUSTOM_EMOJI_DIR), prefs.getString(CUSTOM_EMOJI_FILE, null))
+    }
+    fun emojiSelection(): Pair<EmojiStyle, File?> {
+        val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+        return emojiSelection(migrateEmojiStyle(prefs), prefs.getString(CUSTOM_EMOJI_FILE, null), File(context.filesDir, CUSTOM_EMOJI_DIR))
+    }
+    fun emojiIdentity(): String {
+        val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+        return emojiIdentity(migrateEmojiStyle(prefs), prefs.getString(CUSTOM_EMOJI_FILE, null), File(context.filesDir, CUSTOM_EMOJI_DIR))
+    }
+    fun emojiFile(flags: Boolean = false): File? {
+        val (style, custom) = emojiSelection()
+        return when (style) {
+            EmojiStyle.System -> null
+            EmojiStyle.Android -> bundledFile(if (flags) EMOJI_FLAGS else EMOJI, "emoji")
+            EmojiStyle.Custom -> if (flags) null else custom
+        }
+    }
     private val faces = ConcurrentHashMap<String, Pair<String, Typeface>>()
     private val unloaded = ConcurrentHashMap.newKeySet<String>()
     fun cachedTypeface(name: String): Typeface? = faces[name]?.second
@@ -432,4 +455,93 @@ internal fun weightAxis(font: FontName, file: File?): Boolean = font.source != "
 internal fun sameWriting(a: java.util.Locale, b: java.util.Locale): Boolean {
     fun script(l: java.util.Locale) = l.script.ifEmpty { if (l.language == "zh") if (l.country in setOf("TW", "HK", "MO")) "Hant" else "Hans" else "" }
     return a.language == b.language && script(a) == script(b)
+}
+
+enum class EmojiStyle(val id: String) {
+    System("system"),
+    Android("android"),
+    Custom("custom");
+
+    companion object {
+        fun fromId(value: String?): EmojiStyle? = entries.firstOrNull { it.id == value }
+    }
+}
+
+private data class EmojiHeaderStamp(val path: String, val length: Long, val modified: Long, val valid: Boolean)
+
+@Volatile private var lastEmojiHeader: EmojiHeaderStamp? = null
+
+internal fun resolveEmojiStyle(stored: String?, legacyAndroid: Boolean): EmojiStyle =
+    EmojiStyle.fromId(stored) ?: if (legacyAndroid) EmojiStyle.Android else EmojiStyle.System
+
+internal fun migrateEmojiStyle(prefs: android.content.SharedPreferences): EmojiStyle {
+    val existing = EmojiStyle.fromId(prefs.getString(FontLibrary.EMOJI_STYLE, null))
+    if (existing != null) return existing
+    val migrated = resolveEmojiStyle(null, prefs.getBoolean(FontLibrary.ANDROID_EMOJI, false))
+    if (prefs.contains(FontLibrary.ANDROID_EMOJI)) {
+        prefs.edit().putString(FontLibrary.EMOJI_STYLE, migrated.id).apply()
+    }
+    return migrated
+}
+
+internal fun isValidEmojiHeader(file: File): Boolean {
+    val length = file.length()
+    if (length !in 12L..MAX_FONT_BYTES.toLong()) return false
+    val modified = file.lastModified()
+    val path = file.path
+    val cached = lastEmojiHeader
+    if (cached != null && cached.path == path && cached.length == length && cached.modified == modified) {
+        return cached.valid
+    }
+    val valid = runCatching {
+        val header = ByteArray(12)
+        val read = file.inputStream().use { input ->
+            var offset = 0
+            while (offset < header.size) {
+                val n = input.read(header, offset, header.size - offset)
+                if (n < 0) break
+                offset += n
+            }
+            offset
+        }
+        val kind = if (read == header.size) fontKind(header) else null
+        when (kind) {
+            FontKind.Ttf, FontKind.Otf -> {
+                val count = ((header[4].toInt() and 0xFF) shl 8) or (header[5].toInt() and 0xFF)
+                count >= 1 && 12L + count * 16L <= length
+            }
+            FontKind.Ttc -> {
+                val count = ((header[8].toInt() and 0xFF) shl 24) or ((header[9].toInt() and 0xFF) shl 16) or
+                    ((header[10].toInt() and 0xFF) shl 8) or (header[11].toInt() and 0xFF)
+                count in 1..1000 && 12L + count * 4L <= length
+            }
+            else -> false
+        }
+    }.getOrDefault(false)
+    lastEmojiHeader = EmojiHeaderStamp(path, length, modified, valid)
+    return valid
+}
+
+internal fun resolveCustomEmojiFile(dir: File, fileName: String?): File? {
+    if (fileName.isNullOrBlank() || fileName.contains('/') || fileName.contains('\\')) return null
+    if (fileName == "." || fileName == "..") return null
+    val file = File(dir, fileName)
+    if (!file.isFile || Files.isSymbolicLink(file.toPath())) return null
+    return file.takeIf(::isValidEmojiHeader)
+}
+
+internal fun emojiSelection(style: EmojiStyle, customFileName: String?, dir: File): Pair<EmojiStyle, File?> =
+    if (style == EmojiStyle.Custom) {
+        resolveCustomEmojiFile(dir, customFileName)?.let { EmojiStyle.Custom to it } ?: (EmojiStyle.System to null)
+    } else {
+        style to null
+    }
+
+internal fun emojiIdentity(style: EmojiStyle, customFileName: String?, dir: File): String {
+    val (resolved, file) = emojiSelection(style, customFileName, dir)
+    return if (resolved == EmojiStyle.Custom && file != null) {
+        "custom:${file.name}:${file.length()}:${file.lastModified()}"
+    } else {
+        resolved.id
+    }
 }

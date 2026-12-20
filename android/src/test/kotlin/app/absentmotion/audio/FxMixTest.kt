@@ -247,4 +247,12 @@ class FxMixTest {
             stream.close()
         }
     }
+
+    @Test fun reverseVoiceWindowCoversWholeResamplingSpan() {
+        val voice = Voice()
+        voice.begin(1000.0, -1.0, 100)
+        assertEquals(901L - Resampler.TAPS, voice.base)
+        assertTrue(voice.size >= 100 + 2 * Resampler.TAPS)
+        assertTrue(voice.win.size >= 2 * voice.size)
+    }
 }

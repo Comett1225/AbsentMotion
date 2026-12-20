@@ -36,8 +36,9 @@ internal fun EditorState.applyBeatLinkHits(
         val target = next.layer(targetId) ?: return@edit next
         val keyedBefore = target.hasBeatKeys(property)
         val base = if (keyedBefore) null else target.beatBase(property) ?: return@edit next
-        next = next.withBeatLink(targetId, project, property, strength, tag = beatTag(sourceId, property, targetId))
-        if (next.layer(targetId)?.hasBeatKeys(property) != true) return@edit next
+        val linked = next.withBeatLink(targetId, project, property, strength, tag = beatTag(sourceId, property, targetId))
+        if (linked.layer(targetId)?.node === target.node || linked.layer(targetId)?.hasBeatKeys(property) != true) return@edit next
+        next = linked
         val times = project.map { it.atMs }
         val had = next.bookmarks.toHashSet()
         val markerTimes = times

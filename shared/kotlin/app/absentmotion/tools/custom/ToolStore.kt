@@ -159,7 +159,6 @@ class ToolStore internal constructor(private val root: File, private val appVers
     }
 
     suspend fun review(context: Context, uri: Uri): Review = withContext(Dispatchers.IO) {
-        if (!ToolVerification.off) problem(R.string.ctool_community_only)
         val copy = File(context.cacheDir, "tool-${System.nanoTime()}.zip")
         try {
             context.contentResolver.openInputStream(uri)?.use { input ->

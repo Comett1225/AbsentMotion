@@ -368,21 +368,22 @@ internal fun ExportScreen(scene: Scene, frame: Int, engine: EngineThread, appSet
         onDispose { engine.releaseVideo() }
     }
     val anyAudio = remember(scene) { ExportAudio.mixFor != null && AudioClip.of(scene).isNotEmpty() }
-    val hasAudio by produceState(anyAudio, scene) {
-        value = anyAudio
-        if (anyAudio) value = withContext(Dispatchers.IO) { OfflineMix.audible(context, scene).isNotEmpty() }
+    val audioProbe by produceState<Boolean?>(if (anyAudio) null else false, scene) {
+        value = if (!anyAudio) false else withContext(Dispatchers.IO) { OfflineMix.audible(context, scene).isNotEmpty() }
     }
+    val hasAudio = audioProbe ?: anyAudio
     val gifSettings = settings.getValue(ExportKind.Gif)
     var gifFailed by remember { mutableStateOf(false) }
-    val gifSample by produceState<GifSample?>(null, kind, scene, gifSettings, phase) {
+    val gifMeasured by produceState<Pair<Pair<Scene, ExportSettings>, GifSample>?>(null, kind, scene, gifSettings, phase) {
         value = null
         gifFailed = false
         if (kind == ExportKind.Gif && phase is Phase.Idle) {
-            try { delay(MeasureDelayMs); value = measureGif(engine, scene, gifSettings) }
+            try { delay(MeasureDelayMs); value = (scene to gifSettings) to measureGif(engine, scene, gifSettings) }
             catch (e: CancellationException) { throw e }
             catch (e: Exception) { Log.w("AMExport", "Cannot sample GIF size", e); gifFailed = true }
         }
     }
+    val gifSample = gifMeasured?.second
     val caps = remember { DeviceCapabilities.of(context) }
     val report by caps.report.collectAsState()
     val videoSettings = settings.getValue(ExportKind.Video)
@@ -573,8 +574,18 @@ internal fun ExportScreen(scene: Scene, frame: Int, engine: EngineThread, appSet
             failure = Failure(R.string.export_failed_title, txt(R.string.export_failed_empty))
             return
         }
-        if (kind == ExportKind.Audio && !hasAudio) {
+        if (kind == ExportKind.Audio && audioProbe == false) {
             failure = Failure(R.string.export_nothing_title, NoSound)
+            return
+        }
+        if (kind == ExportKind.Audio && audioProbe == null) {
+            checking = true
+            scope.launch {
+                val audible = withContext(Dispatchers.IO) { OfflineMix.audible(context, scene).isNotEmpty() }
+                checking = false
+                if (!audible) failure = Failure(R.string.export_nothing_title, NoSound)
+                else start(ignoreMissing, aiReady)
+            }
             return
         }
         val fresh = check(s)
@@ -602,13 +613,14 @@ internal fun ExportScreen(scene: Scene, frame: Int, engine: EngineThread, appSet
         val chosen = kind
         val estimateAtStart = estimate.takeIf { it >= 0 }
         val estimated = rawEstimate
+        val sampledGif = gifMeasured?.takeIf { chosen == ExportKind.Gif && it.first.first == scene && it.first.second == s }?.second?.bytes
         val bitrates = if (chosen == ExportKind.Video) videoSize.let { (w, h) -> report?.bitrates(s, w, h) } else null
         val sizeOnFailure by lazy { estimateAtStart ?: estimateBytes(chosen, scene, s, hasAudio, bitrates) }
         val learnKey = sizeKey
         val modelled = modelMs
         val ratio = ratioKey(chosen, s)
         persist()
-        val alsoTemplate = asTemplate && page != ExportKind.FrameAs
+        val alsoTemplate = asTemplate && kind != ExportKind.FrameAs
         val name = exportName.next(chosen)
         val planned = timeMs
         note = null
@@ -700,7 +712,7 @@ internal fun ExportScreen(scene: Scene, frame: Int, engine: EngineThread, appSet
                 }
                 var predicted = estimated
                 if (chosen == ExportKind.Gif) {
-                    val measured = measureGif(engine, exported, s).bytes
+                    val measured = sampledGif.takeIf { exported == scene } ?: measureGif(engine, exported, s).bytes
                     predicted = measured
                     gifBytes = measured
                     blockedBySpace(measured)?.let { space ->
@@ -715,8 +727,8 @@ internal fun ExportScreen(scene: Scene, frame: Int, engine: EngineThread, appSet
                     activeExporter.export(chosen, exported, s, frame, name, { note = it }, community.takeIf { chosen == ExportKind.Package }, includeAddedEffects, report)
                 }
                 outcome = true
-                if (background) app.absentmotion.platform.exportDone(result)
-                val ready = staged()
+                if (background) runCatching { app.absentmotion.platform.exportDone(result) }.onFailure { Log.w("AMExport", "export completion callback failed", it) }
+                val ready = runCatching { staged() }.onFailure { Log.w("AMExport", "could not inspect staged export", it) }.getOrNull()
                 ready?.let { withContext(NonCancellable + Dispatchers.IO) { runCatching { StagedExports.markChecked(it.file, result.verification) } } }
                 phase = Phase.Done(chosen, result, ready)
                 if (ready != null && StagedExports.savesByItself(scope.isActive, ExportRun.visible)) withContext(NonCancellable + Dispatchers.IO) {
@@ -733,13 +745,15 @@ internal fun ExportScreen(scene: Scene, frame: Int, engine: EngineThread, appSet
                     }
                     PresetSharing.revision++
                 }
-                ratio?.let { key -> modelled?.let { sizes.record(key, it, (System.nanoTime() - began) / 1_000_000) } }
+                ratio?.let { key -> modelled?.let { runCatching { sizes.record(key, it, (System.nanoTime() - began) / 1_000_000) } } }
                 learnKey?.let { key ->
-                    withContext(Dispatchers.IO) {
-                        val written = result.uris.sumOf { uri ->
-                            runCatching { context.contentResolver.query(uri, arrayOf(OpenableColumns.SIZE), null, null, null)?.use { if (it.moveToFirst()) it.getLong(0) else 0L } }.getOrNull() ?: 0L
+                    withContext(NonCancellable + Dispatchers.IO) {
+                        runCatching {
+                            val written = result.uris.sumOf { uri ->
+                                runCatching { context.contentResolver.query(uri, arrayOf(OpenableColumns.SIZE), null, null, null)?.use { if (it.moveToFirst()) it.getLong(0) else 0L } }.getOrNull() ?: 0L
+                            }
+                            sizes.record(key, predicted, written)
                         }
-                        sizes.record(key, predicted, written)
                     }
                 }
                 if (alsoTemplate) withContext(NonCancellable) {

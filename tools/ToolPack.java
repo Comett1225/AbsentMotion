@@ -75,10 +75,30 @@ public class ToolPack {
     }
 
     static boolean verify(Path amtool) throws Exception {
+        final int maxEntries = 256;
+        final int maxEntryBytes = 32 * 1024 * 1024;
+        final int maxTotalBytes = 64 * 1024 * 1024;
+        int totalBytes = 0;
         TreeMap<String, byte[]> files = new TreeMap<>();
         try (ZipInputStream zip = new ZipInputStream(Files.newInputStream(amtool))) {
+            byte[] chunk = new byte[8192];
             for (ZipEntry e; (e = zip.getNextEntry()) != null; ) {
-                if (e.isDirectory() || !(allowed(e.getName()) || e.getName().equals("signature.json")) || files.put(e.getName(), zip.readAllBytes()) != null) {
+                if (files.size() >= maxEntries || e.isDirectory() || !(allowed(e.getName()) || e.getName().equals("signature.json"))) {
+                    System.out.println("not a tool package: " + e.getName());
+                    return false;
+                }
+                java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+                int entryBytes = 0;
+                for (int n; (n = zip.read(chunk)) >= 0; ) {
+                    entryBytes += n;
+                    totalBytes += n;
+                    if (entryBytes > maxEntryBytes || totalBytes > maxTotalBytes) {
+                        System.out.println("not a tool package: " + e.getName());
+                        return false;
+                    }
+                    out.write(chunk, 0, n);
+                }
+                if (files.put(e.getName(), out.toByteArray()) != null) {
                     System.out.println("not a tool package: " + e.getName());
                     return false;
                 }

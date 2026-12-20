@@ -156,8 +156,6 @@ internal object ChromeIcons {
             "A0.5 0.5 0 0 0 14.357 6.641ZM9 8C7.196 10.71 5.03 11.46 2.417 11.948A0.507 0.507 0 0 0 2.115 12.767L9.435 21.65A1 1 0 0 0 10.62 21.854" +
             "C12.735 20.405 16 16.792 16 15")
     val ChevronRight = icon("ChevronRight", stroke = "M9 18L15 12L9 6")
-    val KeyPrevious = icon("KeyPrevious", stroke = "M8.5 7L3.5 12L8.5 17M15.5 5.5L21 12L15.5 18.5L10 12Z")
-    val KeyNext = icon("KeyNext", stroke = "M15.5 7L20.5 12L15.5 17M8.5 5.5L14 12L8.5 18.5L3 12Z")
 }
 
 private val PREVIEW_FRAME = "M3 13L3 11A2 2 0 0 1 5 9L7 9M17 9L19 9A2 2 0 0 1 21 11L21 13M21 23L21 25A2 2 0 0 1 19 27L17 27M7 27L5 27A2 2 0 0 1 3 25L3 23M9 14.6L15 14.6" +

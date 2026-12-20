@@ -33,12 +33,28 @@ internal fun startAudioTake(context: Context): AudioTake {
 
 private class AndroidAudioTake(override val file: File, private var recorder: MediaRecorder?) : AudioTake {
     override val mime = "audio/mp4"
+    private var paused = false
     override val peak: Float
-        @Synchronized get() = runCatching { (recorder?.maxAmplitude ?: 0) / 32767f }.getOrDefault(0f)
+        @Synchronized get() = if (paused) 0f else runCatching { (recorder?.maxAmplitude ?: 0) / 32767f }.getOrDefault(0f)
+
+    @Synchronized override fun pause() {
+        val active = recorder ?: return
+        if (paused) return
+        active.pause()
+        paused = true
+    }
+
+    @Synchronized override fun resume() {
+        val active = recorder ?: return
+        if (!paused) return
+        active.resume()
+        paused = false
+    }
 
     @Synchronized override fun stop() {
         val active = recorder ?: return
         recorder = null
+        paused = false
         try { active.stop() } finally { active.release() }
     }
 

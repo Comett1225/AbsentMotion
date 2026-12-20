@@ -12,6 +12,7 @@ void AlightText(TextLayout& text, bool transformed);
 SkPath TextPath(const Layer& layer, float t);
 SkPath TextHitPath(const Layer& layer, float t);
 SkPath TextGlyphPath(const Layer& layer, float t = 0, int fps = 30);
+std::vector<float> TextGlyphBoxes(const Layer& layer, float t, int fps);
 void DrawText(SkCanvas* canvas, const Layer& layer, float t, const SkPaint& paint, int fps = 30, TextPart part = TextPart::kAll);
 bool TextAnimated(const Layer& layer);
 SkRect TextInkBounds(const Layer& layer);

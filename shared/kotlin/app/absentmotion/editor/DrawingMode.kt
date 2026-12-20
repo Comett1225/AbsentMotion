@@ -307,7 +307,7 @@ fun EditorState.convertToPoints(): Boolean {
     val layer = selected ?: return false
     if (layer.kind != "shape" || layer.shape.isEmpty() && layer.outlineShape == null) return false
     val before = scene
-    edit { s -> s.update(id, sampleMs) { it.asPoints() ?: it } }
+    edit { s -> s.update(id, sampleMs, drawn = true) { it.asPoints() ?: it } }
     return scene.node !== before.node
 }
 

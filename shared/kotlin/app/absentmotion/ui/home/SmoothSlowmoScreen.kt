@@ -246,7 +246,7 @@ internal fun SmoothSlowmoScreen(
 
     val startLabel = stringResource(if (missingBytes > 0) R.string.ai_download_and_start else R.string.smooth_slowmo_start)
     val canStart = activeUri != null && plan != null && !tooLong && !applying
-    val back = { if (work.running) work.cancel() else onClose() }
+    val back = { if (work.running) work.cancel() else if (!applying) onClose() }
 
     ToolSheet(
         stringResource(R.string.smooth_slowmo),

@@ -62,21 +62,7 @@ object Backup {
     fun restorePresets(store: ProjectStore, root: File, backup: File, access: MediaAccess = MediaAccess.forPhone(root)): Int {
         fun count() = File(root, "presets").listFiles { f -> f.extension == "xml" }.orEmpty().size
         val before = count()
-        val kept = File.createTempFile("presets-", ".zip", root)
-        try {
-            java.util.zip.ZipInputStream(backup.inputStream().buffered()).use { input ->
-                ZipOutputStream(kept.outputStream().buffered()).use { out ->
-                    generateSequence { input.nextEntry }.filter { it.name == MARKER || isPresetEntry(it.name) }.forEach { entry ->
-                        out.putNextEntry(ZipEntry(entry.name))
-                        input.copyTo(out)
-                        out.closeEntry()
-                    }
-                }
-            }
-            kept.inputStream().use { restore(store, root, it, access) }
-        } finally {
-            kept.delete()
-        }
+        backup.inputStream().use { restoreFiltered(store, root, it, access, ai = null, onlyPresets = true, progress = {}) }
         return count() - before
     }
 
@@ -107,7 +93,10 @@ object Backup {
         }
     }
 
-    fun restore(store: ProjectStore, root: File, input: InputStream, access: MediaAccess = MediaAccess.forPhone(root), ai: File? = null, progress: (read: Long) -> Unit = {}): Restored {
+    fun restore(store: ProjectStore, root: File, input: InputStream, access: MediaAccess = MediaAccess.forPhone(root), ai: File? = null, progress: (read: Long) -> Unit = {}): Restored =
+        restoreFiltered(store, root, input, access, ai, onlyPresets = false, progress = progress)
+
+    private fun restoreFiltered(store: ProjectStore, root: File, input: InputStream, access: MediaAccess, ai: File?, onlyPresets: Boolean, progress: (read: Long) -> Unit): Restored {
         val projects = File(root, "projects").apply { mkdirs() }
         val renamed = HashMap<String, String>()
         val skipped = HashSet<String>()
@@ -303,6 +292,7 @@ object Backup {
                     if (++entries > MAX_ENTRIES) throw ImportFailed(txt(R.string.library_err_too_many_files, MAX_ENTRIES.toString()))
                     val parts = entry.name.replace('\\', '/').split('/')
                     if (entry.isDirectory || !parts.all(::safeSegment)) continue
+                    if (onlyPresets && !isPresetEntry(parts.joinToString("/"))) continue
                     val isScene = parts.size == 2 && parts[0] == "projects" && parts[1].endsWith(".xml")
                     if (isScene) {
                         val id = parts[1].removeSuffix(".xml")

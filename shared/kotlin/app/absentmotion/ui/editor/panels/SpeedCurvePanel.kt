@@ -112,7 +112,7 @@ internal fun CurvePresets(state: EditorState, layer: Layer, modifier: Modifier, 
     Column(modifier.padding(top = 8.dp), Arrangement.spacedBy(6.dp)) {
         Row(Modifier.fillMaxWidth().height(100.dp).horizontalScroll(rememberScrollState()).padding(horizontal = 15.dp), Arrangement.spacedBy(8.dp)) {
             CurveTile(stringResource(R.string.none), null, curve == null) { if (curve != null) state.applySpeedCurve(null) }
-            CurveTile(stringResource(R.string.speed_curve_custom), if (custom) curve else Flat, custom) { edit(Flat) }
+            CurveTile(stringResource(R.string.speed_curve_custom), if (custom) curve else Flat, custom) { edit(curve.takeIf { custom } ?: Flat) }
             for (preset in SpeedRamp.entries) {
                 val chosen = ramp == preset
                 CurveTile(stringResource(preset.label), preset.curve, chosen) { if (chosen) edit(preset.curve) else state.applySpeedCurve(preset.curve) }

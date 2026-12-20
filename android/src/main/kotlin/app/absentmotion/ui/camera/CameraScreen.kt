@@ -117,7 +117,6 @@ private val RecordRed = Color(0xFFE53935)
 private val KeptVideo = setOf(
     VideoRecordEvent.Finalize.ERROR_NONE, VideoRecordEvent.Finalize.ERROR_SOURCE_INACTIVE,
     VideoRecordEvent.Finalize.ERROR_DURATION_LIMIT_REACHED, VideoRecordEvent.Finalize.ERROR_FILE_SIZE_LIMIT_REACHED,
-    VideoRecordEvent.Finalize.ERROR_INSUFFICIENT_STORAGE,
 )
 
 internal fun cameraRatio(aspect: Float, portrait: Boolean): Int {

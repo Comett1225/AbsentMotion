@@ -98,9 +98,13 @@ open class MediaPlayer {
         return r.finish()
     }
 
-    private fun finished(r: Runner) = main.post {
+    private fun finished(r: Runner, error: Exception? = null) = main.post {
         if (runner !== r || released) return@post
         runner = null
+        if (error != null) {
+            if (failed?.onError(this, MEDIA_ERROR_UNKNOWN, 0) != true) completed?.onCompletion(this)
+            return@post
+        }
         positionMs = 0
         if (isLooping) start() else completed?.onCompletion(this)
     }
@@ -143,6 +147,7 @@ open class MediaPlayer {
         }
 
         override fun run() {
+            var error: Exception? = null
             try {
                 began = System.nanoTime()
                 if (probe.audio == null) {
@@ -150,11 +155,12 @@ open class MediaPlayer {
                     while (!done && positionMs() < probe.durationUs / 1000) sleep(10)
                 } else play()
             } catch (_: InterruptedException) {
-            } catch (_: Exception) {
+            } catch (e: Exception) {
+                error = e
             } finally {
                 runCatching { line?.close() }
                 stream?.close()
-                if (!done) { done = true; finished(this) }
+                if (!done) { done = true; finished(this, error) }
             }
         }
 

@@ -12,11 +12,27 @@ import kotlinx.cinterop.usePinned
 import platform.posix.SEEK_CUR
 import platform.posix.SEEK_END
 import platform.posix.SEEK_SET
+import platform.posix.LOCK_EX
+import platform.posix.LOCK_UN
+import platform.posix.flock
 import platform.posix.fsync
 import platform.posix.ftruncate
 import platform.posix.lseek
 import platform.posix.pread
 import platform.posix.pwrite
+
+class FileLock internal constructor(private val fd: Int) : Closeable {
+    private var released = false
+
+    fun release() {
+        if (!released) {
+            released = true
+            flock(fd, LOCK_UN)
+        }
+    }
+
+    override fun close() = release()
+}
 
 class FileChannel internal constructor(private val fd: Int, private val owner: Closeable? = null) : Closeable {
     enum class MapMode { READ_ONLY, READ_WRITE, PRIVATE }
@@ -30,9 +46,17 @@ class FileChannel internal constructor(private val fd: Int, private val owner: C
         return end
     }
 
+    fun lock(): FileLock {
+        while (flock(fd, LOCK_EX) != 0) {
+            if (platform.posix.errno == platform.posix.EINTR) continue
+            throw IOException("lock failed")
+        }
+        return FileLock(fd)
+    }
+
     fun truncate(size: Long): FileChannel = apply { ftruncate(fd, size) }
     fun force(metaData: Boolean) {
-        fsync(fd)
+        if (fsync(fd) != 0) throw IOException("fsync failed")
     }
 
     fun read(dst: ByteBuffer): Int {
@@ -67,13 +91,43 @@ class FileChannel internal constructor(private val fd: Int, private val owner: C
     }
 
     fun map(mode: MapMode, position: Long, size: Long): MappedByteBuffer {
-        val bytes = ByteArray(size.toInt())
-        bytes.usePinned { pread(fd, it.addressOf(0), size.convert(), position) }
-        return MappedByteBuffer(bytes) { data -> if (mode == MapMode.READ_WRITE) data.usePinned { pwrite(fd, it.addressOf(0), data.size.convert(), position) } }
+        if (position < 0 || size < 0 || size > Int.MAX_VALUE) throw IllegalArgumentException("size $size")
+        val len = size.toInt()
+        val bytes = ByteArray(len)
+        if (len > 0) {
+            bytes.usePinned {
+                var got = 0
+                while (got < len) {
+                    val n = pread(fd, it.addressOf(got), (len - got).convert(), position + got)
+                    if (n < 0) {
+                        if (platform.posix.errno == platform.posix.EINTR) continue
+                        throw IOException("read failed")
+                    }
+                    if (n == 0L) break
+                    got += n.toInt()
+                }
+            }
+        }
+        return MappedByteBuffer(bytes, mode == MapMode.READ_ONLY) { data ->
+            if (mode == MapMode.READ_WRITE && data.isNotEmpty()) data.usePinned {
+                var sent = 0
+                while (sent < data.size) {
+                    val n = pwrite(fd, it.addressOf(sent), (data.size - sent).convert(), position + sent)
+                    if (n < 0) {
+                        if (platform.posix.errno == platform.posix.EINTR) continue
+                        throw IOException("write failed")
+                    }
+                    if (n == 0L) throw IOException("short write")
+                    sent += n.toInt()
+                }
+            }
+        }
     }
 
     fun transferTo(position: Long, count: Long, target: FileChannel): Long {
-        val buffer = ByteBuffer.allocate(minOf(count, 1L shl 20).toInt().coerceAtLeast(1))
+        if (position < 0 || count < 0) throw IllegalArgumentException()
+        if (count == 0L) return 0
+        val buffer = ByteBuffer.allocate(minOf(count, 1L shl 20).toInt())
         val n = read(buffer, position)
         if (n <= 0) return 0
         buffer.flip()

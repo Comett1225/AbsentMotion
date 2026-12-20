@@ -74,7 +74,7 @@ open class MediaExtractor {
             val stream = streams[track]
             MediaEngine.current.packets(source, stream.index).forEach { list += Sample(track, Math.round(it.seconds * 1_000_000) - stream.startUs, it.size, it.sync) }
         }
-        if (selected.size > 1) list.sortBy { it.timeUs }
+        list.sortBy { it.timeUs }
         at = 0
         return list.also { samples = it }
     }

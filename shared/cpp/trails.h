@@ -85,7 +85,8 @@ struct Trails {
 
     static bool Thin(const Layer& layer, int64_t tag) {
         const auto found = layer.frames.find(tag);
-        return found == layer.frames.end() || found->second->width() < Size(layer, tag).width() * kThin;
+        const SkISize need = Size(layer, tag);
+        return found == layer.frames.end() || found->second->width() < need.width() * kThin || found->second->height() < need.height() * kThin;
     }
 
     bool keep(const Key& key, int64_t tag, const sk_sp<SkImage>& image, const Shrink& shrink) {

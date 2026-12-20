@@ -273,12 +273,20 @@ private suspend fun EditorState.addGif(context: Context, uri: Uri, alwaysCopy: B
     return true
 }
 
+private object MediaSpot {
+    var album: String? = null
+    var index = 0
+    var offset = 0
+}
+
 @Composable
 internal fun MediaTab(state: EditorState, modifier: Modifier, library: AddLibrary) {
     val context = LocalContext.current
     val scope = LocalEditorScope.current
-    var album by remember { mutableStateOf<String?>(null) }
+    var album by remember { mutableStateOf(MediaSpot.album) }
     var albumsOpen by remember { mutableStateOf(false) }
+    val grid = androidx.compose.foundation.lazy.grid.rememberLazyGridState(MediaSpot.index, MediaSpot.offset)
+    DisposableEffect(Unit) { onDispose { MediaSpot.album = album; MediaSpot.index = grid.firstVisibleItemIndex; MediaSpot.offset = grid.firstVisibleItemScrollOffset } }
     var search by remember { mutableStateOf("") }
     var searching by remember { mutableStateOf(false) }
     val focus = LocalFocusManager.current
@@ -412,8 +420,8 @@ internal fun MediaTab(state: EditorState, modifier: Modifier, library: AddLibrar
                 }
             }
         }
-        if (tall) androidx.compose.foundation.lazy.grid.LazyVerticalGrid(androidx.compose.foundation.lazy.grid.GridCells.Adaptive(96.dp), Modifier.fillMaxSize(), content = cells)
-        else LazyHorizontalGrid(AtLeastTwo(96.dp), Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(0.dp), content = cells)
+        if (tall) androidx.compose.foundation.lazy.grid.LazyVerticalGrid(androidx.compose.foundation.lazy.grid.GridCells.Adaptive(96.dp), Modifier.fillMaxSize(), grid, content = cells)
+        else LazyHorizontalGrid(AtLeastTwo(96.dp), Modifier.fillMaxSize(), grid, horizontalArrangement = Arrangement.spacedBy(0.dp), content = cells)
         Presence(searching) {
             Box(Modifier.align(Alignment.TopCenter).presence(slide = -1f).fillMaxWidth().background(Am.Panel).padding(6.dp)) {
                 SearchField(search, { search = it }, Modifier.fillMaxWidth().height(36.dp), hint = stringResource(R.string.mediatab_search_hint), autoFocus = true,

@@ -180,6 +180,7 @@
     <string name="settings_timeline_snap">টাইমলাইনে স্ন্যাপিং</string>
     <string name="settings_legacy_rotation_dial">পুরোনো ঘূর্ণন ডায়াল</string>
     <string name="editor_missing_media_list">এই ফাইলগুলো সরানো হয়েছে বা মুছে ফেলা হয়েছে। একটি ফাইল বদলালে ওই নামের ফাইল ব্যবহার করা সব লেয়ার ঠিক হয়ে যাবে।</string>
+    <string name="editor_find_missing_media">ডিভাইসে খুঁজুন</string>
     <plurals name="editor_missing_layers">
         <item quantity="one">%1$sটি লেয়ারে ব্যবহৃত</item>
         <item quantity="other">%1$sটি লেয়ারে ব্যবহৃত</item>
@@ -191,6 +192,11 @@
     <string name="settings_emoji">ইমোজি স্টাইল</string>
     <string name="settings_emoji_system">সিস্টেম</string>
     <string name="settings_emoji_android">Android</string>
+    <string name="settings_emoji_change">পরিবর্তন</string>
+    <string name="settings_emoji_custom">কাস্টম</string>
+    <string name="settings_emoji_invalid">ইমোজি ফন্ট ফাইলটি অবৈধ</string>
+    <string name="settings_emoji_missing">ইমোজি ফন্ট ফাইল পাওয়া যায়নি</string>
+    <string name="settings_emoji_too_large">ইমোজি ফন্ট 32 MB ছাড়িয়ে গেছে</string>
     <string name="settings_keep_media_copies">প্রজেক্টে ইমপোর্ট করা মিডিয়ার কপি রাখুন</string>
     <string name="settings_bundles_folder">বান্ডল ফোল্ডার</string>
     <string name="settings_bundles_default">ডিফল্ট বান্ডল ফোল্ডার ব্যবহার করুন</string>
@@ -565,6 +571,7 @@
     <string name="home_save_project_failed">প্রজেক্ট সেভ করা যায়নি। কিছু স্টোরেজ খালি করুন।</string>
     <string name="home_collect_unreadable_project">এই প্রজেক্টটি পড়া যায়নি।</string>
     <string name="home_collect_already_kept">সব মিডিয়া ইতিমধ্যে প্রজেক্টে রাখা আছে।</string>
+    <string name="home_collect_missing">কিছু ফাইল নেই এবং খুঁজে পাওয়া যায়নি।</string>
     <plurals name="home_collect_could_not_read">
         <item quantity="one">%1$s ফাইল পাওয়া যায়নি বা পড়া যায়নি।</item>
         <item quantity="other">%1$s ফাইল পাওয়া যায়নি বা পড়া যায়নি।</item>
@@ -750,6 +757,12 @@
     <string name="downloader_kbps">%1$d kbps</string>
     <string name="downloader_about_size">প্রায় %1$s</string>
     <string name="downloader_downloading">ডাউনলোড হচ্ছে… %1$d%%</string>
+    <string name="downloader_notify_title">ভিডিও ডাউনলোড হচ্ছে</string>
+    <string name="downloader_notify_done">ডাউনলোড শেষ হয়েছে</string>
+    <string name="downloader_notify_failed">ডাউনলোড শেষ হয়নি</string>
+    <string name="import_notify_title">প্রজেক্ট ইমপোর্ট হচ্ছে</string>
+    <string name="import_notify_done">ইমপোর্ট শেষ হয়েছে</string>
+    <string name="import_notify_failed">ইমপোর্ট শেষ হয়নি</string>
     <string name="downloader_saved_many">%1$dটি ফাইল %2$s-এ সেভ হয়েছে</string>
     <string name="downloader_new_project">নতুন প্রজেক্ট</string>
     <string name="downloader_error_unsupported">এই লিঙ্ক ডাউনলোড করা যায় না।</string>
@@ -2684,6 +2697,11 @@
     <string name="desk_previous_frame">আগের ফ্রেম</string>
     <string name="desk_next_frame">পরের ফ্রেম</string>
     <string name="desk_loop">লুপ প্লেব্যাক</string>
+    <string name="hot_color_shadows">শ্যাডো</string>
+    <string name="hot_color_highlights">হাইলাইট</string>
+    <string name="timeline_auto_scroll">টাইমলাইন অটো-স্ক্রল</string>
+    <string name="desk_key_wheel_up">স্ক্রল আপ</string>
+    <string name="desk_key_wheel_down">স্ক্রল ডাউন</string>
     <string name="desk_mute">শব্দ বন্ধ করুন</string>
     <string name="desk_add">যোগ করুন</string>
     <string name="desk_reveal_file">ফাইল ম্যানেজারে দেখান</string>
@@ -3271,7 +3289,6 @@
     <string name="ctool_by">%1$s-এর তৈরি</string>
     <string name="ctool_can_do">এটি যা করতে পারে</string>
     <string name="ctool_changed">যোগ করার পর এই টুলের ফাইল বদলে গেছে। কমিউনিটি থেকে আবার যোগ করুন।</string>
-    <string name="ctool_community_only">টুল শুধু কমিউনিটি থেকে যোগ করা যায়।</string>
     <string name="ctool_connects_to">যেখানে সংযুক্ত হয়</string>
     <string name="ctool_duplicate">টুলে একই ফাইল দুবার আছে: %1$s</string>
     <string name="ctool_extra_file">টুলে শুধু tool.json, main.js, logo.svg, WebAssembly ফাইল, একটি readme ও একটি লাইসেন্স থাকতে পারে। পাওয়া গেছে: %1$s</string>
@@ -3427,6 +3444,14 @@
     <string name="desk_key_canvas_zoom_in">প্রিভিউ জুম ইন করুন</string>
     <string name="desk_key_canvas_zoom_out">প্রিভিউ জুম আউট করুন</string>
     <string name="desk_key_canvas_reset">প্রিভিউ জুম রিসেট করুন</string>
+    <string name="desk_key_move_left">লেয়ার বামে সরান</string>
+    <string name="desk_key_move_right">লেয়ার ডানে সরান</string>
+    <string name="desk_key_move_up">লেয়ার উপরে সরান</string>
+    <string name="desk_key_move_down">লেয়ার নিচে সরান</string>
+    <string name="desk_key_move_left_10">লেয়ার 10 পিক্সেল বামে সরান</string>
+    <string name="desk_key_move_right_10">লেয়ার 10 পিক্সেল ডানে সরান</string>
+    <string name="desk_key_move_up_10">লেয়ার 10 পিক্সেল উপরে সরান</string>
+    <string name="desk_key_move_down_10">লেয়ার 10 পিক্সেল নিচে সরান</string>
     <string name="smooth_slowmo">স্মুথ স্লো-মো</string>
     <string name="smooth_slowmo_about">ভিডিও ক্লিপের জন্য AI দিয়ে অতি মসৃণ স্লো মোশন তৈরি করুন।</string>
     <string name="smooth_slowmo_pick">ধীর করতে একটি ভিডিও বেছে নিন</string>
@@ -3538,4 +3563,11 @@
     <string name="sprite_record">রেকর্ড</string>
     <string name="sprite_run">রান</string>
     <string name="sprite_sprint">স্প্রিন্ট</string>
+    <string name="text_physics_collider_none">কোনোটিই না</string>
+    <string name="style_color_fill">কালার ও ফিল</string>
+    <string name="style_border_shadow">ফ্রেম ও শ্যাডো</string>
+    <string name="style_blending_opacity">ব্লেন্ডিং ও অপাসিটি</string>
+    <string name="style_move_transform">সরান ও ট্রান্সফর্ম</string>
+    <string name="style_options">স্টাইল পেস্ট করার অপশন</string>
+    <string name="style_locked">টার্গেট লেয়ারগুলো লক করা আছে</string>
 </resources>

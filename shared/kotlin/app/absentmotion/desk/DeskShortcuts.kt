@@ -7,15 +7,21 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.isAltPressed
+import androidx.compose.ui.input.key.isCtrlPressed
 import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.pointer.PointerEvent
+import androidx.compose.ui.input.pointer.isAltPressed
+import androidx.compose.ui.input.pointer.isCtrlPressed
+import androidx.compose.ui.input.pointer.isMetaPressed
+import androidx.compose.ui.input.pointer.isShiftPressed
 import app.absentmotion.R
 import app.absentmotion.audio.soundUri
 import app.absentmotion.editor.EditorPanel
 import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.EffectClipboard
 import app.absentmotion.editor.MultiSelect
-import app.absentmotion.editor.StyleAll
+import app.absentmotion.editor.canPasteStyle
 import app.absentmotion.editor.addKeyframe
 import app.absentmotion.editor.askUngroup
 import app.absentmotion.editor.canClip
@@ -45,6 +51,7 @@ import app.absentmotion.editor.trimEnd
 import app.absentmotion.editor.trimChosen
 import app.absentmotion.editor.endChosenAtPlayhead
 import app.absentmotion.editor.moveClipEdges
+import app.absentmotion.editor.moveChosen
 import app.absentmotion.editor.toggleBookmark
 import app.absentmotion.editor.skipBack
 import app.absentmotion.editor.skipForward
@@ -57,7 +64,10 @@ import app.absentmotion.ui.editor.TimelineMath
 import org.json.JSONArray
 import org.json.JSONObject
 
-data class MenuKey(val key: Key, val command: Boolean = true, val alt: Boolean = false, val shift: Boolean = false)
+data class MenuKey(val key: Key, val command: Boolean = true, val alt: Boolean = false, val shift: Boolean = false, val ctrl: Boolean = false)
+
+val WheelUp = Key(0x7E57_0000_0001L)
+val WheelDown = Key(0x7E57_0000_0002L)
 
 val ModifierKeys = setOf(Key.ShiftLeft, Key.ShiftRight, Key.CtrlLeft, Key.CtrlRight, Key.AltLeft, Key.AltRight, Key.MetaLeft, Key.MetaRight, Key.CapsLock, Key.Function)
 
@@ -73,18 +83,21 @@ internal fun shortcutText(shortcut: MenuKey, mac: Boolean): String {
         Key.DirectionUp -> "↑"
         Key.DirectionDown -> "↓"
         Key.Spacebar -> "Space"
+        WheelUp -> AppText.get(R.string.desk_key_wheel_up)
+        WheelDown -> AppText.get(R.string.desk_key_wheel_down)
         else -> ShortcutPlatform.keyName(shortcut.key)
     }
-    return if (mac) (if (shortcut.alt) "⌥" else "") + (if (shortcut.shift) "⇧" else "") + (if (shortcut.command) "⌘" else "") + key
+    return if (mac) (if (shortcut.ctrl) "⌃" else "") + (if (shortcut.alt) "⌥" else "") + (if (shortcut.shift) "⇧" else "") + (if (shortcut.command) "⌘" else "") + key
     else (if (shortcut.command) "Ctrl+" else "") + (if (shortcut.alt) "Alt+" else "") + (if (shortcut.shift) "Shift+" else "") + key
 }
 
-private fun cmd(key: Key, shift: Boolean = false) = MenuKey(key, command = true, shift = shift)
+private fun cmd(key: Key, shift: Boolean = false, alt: Boolean = false) = MenuKey(key, command = true, alt = alt, shift = shift)
 private fun plain(key: Key, shift: Boolean = false, alt: Boolean = false) = MenuKey(key, command = false, alt = alt, shift = shift)
 
 enum class Shortcut(val group: Int, val label: Int, val defaults: List<MenuKey>, val repeats: Boolean = false, val global: Boolean = false) {
     NewProject(R.string.desk_menu_file, R.string.desk_menu_new_project, listOf(cmd(Key.N)), global = true),
     Settings(R.string.desk_menu_file, R.string.settings, listOf(cmd(Key.Comma)), global = true),
+    Save(R.string.desk_menu_file, R.string.tools_save, listOf(cmd(Key.S))),
     Export(R.string.desk_menu_file, R.string.desk_export, listOf(cmd(Key.E))),
     CloseProject(R.string.desk_menu_file, R.string.desk_menu_close_project, listOf(cmd(Key.W))),
     Quit(R.string.desk_menu_file, R.string.desk_export_quit, listOf(cmd(Key.Q)), global = true),
@@ -115,11 +128,19 @@ enum class Shortcut(val group: Int, val label: Int, val defaults: List<MenuKey>,
     FlipVertical(R.string.history_edit, R.string.menu_flip_vertically, emptyList()),
     ResetTransform(R.string.history_edit, R.string.menu_reset_transform, emptyList()),
     ToggleClippingMask(R.string.history_edit, R.string.menu_create_clipping_mask, emptyList()),
-    GroupLayers(R.string.history_edit, R.string.desk_key_group_layers, emptyList()),
-    UngroupLayer(R.string.history_edit, R.string.layer_tool_ungroup, emptyList()),
+    GroupLayers(R.string.history_edit, R.string.desk_key_group_layers, listOf(cmd(Key.G))),
+    UngroupLayer(R.string.history_edit, R.string.layer_tool_ungroup, listOf(cmd(Key.G, shift = true))),
+    MoveLeft(R.string.history_edit, R.string.desk_key_move_left, listOf(cmd(Key.DirectionLeft)), repeats = true),
+    MoveRight(R.string.history_edit, R.string.desk_key_move_right, listOf(cmd(Key.DirectionRight)), repeats = true),
+    MoveUp(R.string.history_edit, R.string.desk_key_move_up, listOf(cmd(Key.DirectionUp)), repeats = true),
+    MoveDown(R.string.history_edit, R.string.desk_key_move_down, listOf(cmd(Key.DirectionDown)), repeats = true),
+    MoveLeft10(R.string.history_edit, R.string.desk_key_move_left_10, listOf(cmd(Key.DirectionLeft, shift = true)), repeats = true),
+    MoveRight10(R.string.history_edit, R.string.desk_key_move_right_10, listOf(cmd(Key.DirectionRight, shift = true)), repeats = true),
+    MoveUp10(R.string.history_edit, R.string.desk_key_move_up_10, listOf(cmd(Key.DirectionUp, shift = true)), repeats = true),
+    MoveDown10(R.string.history_edit, R.string.desk_key_move_down_10, listOf(cmd(Key.DirectionDown, shift = true)), repeats = true),
     CopyEffects(R.string.history_edit, R.string.effects_copy_effects, emptyList()),
     PasteEffects(R.string.history_edit, R.string.effects_paste_effects, emptyList()),
-    PasteStyle(R.string.history_edit, R.string.menu_paste_style, emptyList()),
+    PasteStyle(R.string.history_edit, R.string.menu_paste_style, listOf(cmd(Key.V, alt = true))),
     SplitIntoLayers(R.string.history_edit, R.string.split_layers_title, emptyList()),
     BeatMarkers(R.string.history_edit, R.string.beat_markers_title, emptyList()),
     BeatLink(R.string.history_edit, R.string.beat_link, emptyList()),
@@ -183,7 +204,50 @@ object DeskShortcuts {
 
     fun keys(action: Shortcut): List<MenuKey> = custom[action] ?: action.defaults
 
-    fun chord(event: KeyEvent): MenuKey = MenuKey(event.key, command = ShortcutPlatform.isCommand(event), alt = event.isAltPressed, shift = event.isShiftPressed)
+    fun chord(event: KeyEvent): MenuKey = MenuKey(event.key, command = ShortcutPlatform.isCommand(event), alt = event.isAltPressed, shift = event.isShiftPressed, ctrl = ShortcutPlatform.mac && event.isCtrlPressed)
+
+    fun wheelChord(event: PointerEvent): MenuKey? {
+        val delta = event.changes.firstOrNull()?.scrollDelta ?: return null
+        val amount = if (delta.y != 0f) delta.y else delta.x
+        if (amount == 0f) return null
+        val keys = event.keyboardModifiers
+        val mac = ShortcutPlatform.mac
+        return MenuKey(if (amount < 0f) WheelUp else WheelDown, command = if (mac) keys.isMetaPressed else keys.isCtrlPressed, alt = keys.isAltPressed, shift = keys.isShiftPressed, ctrl = mac && keys.isCtrlPressed)
+    }
+
+    fun blocked(state: EditorState): Boolean =
+        app.absentmotion.ui.home.DeskModals.open > 0 || state.exportOpen || state.effectBrowserOpen || state.quickEffectsOpen || state.historyOpen || state.presetsOpen || state.cameraOpen ||
+            state.tutorialAnimation != null || state.toolOpen != 0 || state.userTool != null || state.pointsAsk != null ||
+            (state.drawing != null && state.drawing !is app.absentmotion.editor.PointMode) || state.fullColor != null || state.keypad != null || state.easingHint || state.ungroupAsk ||
+            state.splitLayer != null || state.smoothSlowmoLayer != null || state.beatMarkersOpen || state.beatLinkOpen ||
+            app.absentmotion.ui.home.EmbedRequest.templateId != null
+
+    private var wheelSum = 0f
+    private var wheelLast: Shortcut? = null
+    private var wheelAt = 0L
+
+    fun wheel(state: EditorState, event: PointerEvent, close: () -> Unit): Boolean {
+        val chord = wheelChord(event) ?: return false
+        if (DeskTyping.active > 0 || blocked(state)) return false
+        val action = find(chord) { !it.global } ?: return false
+        if (state.drawing is app.absentmotion.editor.PointMode && action !in pointModeKeys) return false
+        val delta = event.changes.first().scrollDelta
+        val amount = kotlin.math.abs(if (delta.y != 0f) delta.y else delta.x)
+        if (action != wheelLast) wheelSum = 0f
+        wheelLast = action
+        wheelSum += amount
+        val now = System.nanoTime()
+        if (wheelSum < 1f || (!action.repeats && now - wheelAt < 400_000_000L)) return true
+        val times = if (action.repeats) wheelSum.toInt().coerceAtMost(5) else 1
+        wheelSum -= wheelSum.toInt()
+        wheelAt = now
+        repeat(times) { run(state, action, close) }
+        return true
+    }
+
+    val pointModeKeys = setOf(Shortcut.PlayPause, Shortcut.PreviousFrame, Shortcut.NextFrame, Shortcut.Back10, Shortcut.Forward10, Shortcut.GoStart, Shortcut.GoEnd,
+        Shortcut.PreviousBookmark, Shortcut.NextBookmark, Shortcut.PreviousKeyframe, Shortcut.NextKeyframe, Shortcut.AddKeyframe, Shortcut.GraphEditor,
+        Shortcut.TimelineFit, Shortcut.TimelineZoomIn, Shortcut.TimelineZoomOut, Shortcut.Undo, Shortcut.Redo)
 
     fun bindable(event: KeyEvent): Boolean = ShortcutPlatform.bindable(event)
 
@@ -228,6 +292,7 @@ object DeskShortcuts {
             if (delta != 0) state.edit { TimelineMath.movedClips(it, firstLayer, layers.drop(1), frame) }
         }
         fun delete() { if (MultiSelect.active) state.deleteChosen() else state.deleteSelected() }
+        fun move(dx: Float, dy: Float): Boolean = state.moveChosen(dx, dy)
         when (action) {
             Shortcut.PlayPause -> state.togglePlayback()
             Shortcut.PreviousFrame -> step(-1)
@@ -312,7 +377,7 @@ object DeskShortcuts {
                 EffectClipboard.copy(list, list.indices.toSet())
             }
             Shortcut.PasteEffects -> if (picked && EffectClipboard.effects.isNotEmpty()) state.pasteEffectsOnChosen() else return false
-            Shortcut.PasteStyle -> if (picked && state.canPaste) state.pasteStyleOnChosen(StyleAll) else return false
+            Shortcut.PasteStyle -> if (state.canPasteStyle) state.stylePasteFeedback = state.pasteStyleOnChosen() else return false
             Shortcut.SplitIntoLayers -> {
                 val layer = state.selectedLayer?.takeIf { it.mediaFill?.video == false } ?: return false
                 state.playing = false
@@ -407,6 +472,15 @@ object DeskShortcuts {
             Shortcut.CanvasZoomOut -> state.zoomStep(false)
             Shortcut.CanvasReset -> state.resetCanvasView()
             Shortcut.Library, Shortcut.Inspector -> DeskDrop.panelKey?.invoke(action == Shortcut.Library) ?: return false
+            Shortcut.MoveLeft -> return move(-1f, 0f)
+            Shortcut.MoveRight -> return move(1f, 0f)
+            Shortcut.MoveUp -> return move(0f, -1f)
+            Shortcut.MoveDown -> return move(0f, 1f)
+            Shortcut.MoveLeft10 -> return move(-10f, 0f)
+            Shortcut.MoveRight10 -> return move(10f, 0f)
+            Shortcut.MoveUp10 -> return move(0f, -10f)
+            Shortcut.MoveDown10 -> return move(0f, 10f)
+            Shortcut.Save -> { state.commitTyping(); state.endGesture(); state.hint(R.string.compress_saved) }
             Shortcut.Export -> { state.playing = false; state.exportOpen = true }
             Shortcut.CloseProject -> close()
             else -> return false
@@ -428,7 +502,7 @@ object DeskShortcuts {
 
     internal fun encode(map: Map<Shortcut, List<MenuKey>>): String = JSONObject().also { json ->
         map.forEach { (action, keys) ->
-            json.put(action.name, JSONArray(keys.map { k -> "${k.key.keyCode}:" + (if (k.command) "c" else "") + (if (k.alt) "a" else "") + (if (k.shift) "s" else "") }))
+            json.put(action.name, JSONArray(keys.map { k -> "${k.key.keyCode}:" + (if (k.command) "c" else "") + (if (k.alt) "a" else "") + (if (k.shift) "s" else "") + (if (k.ctrl) "t" else "") }))
         }
     }.toString()
 
@@ -442,7 +516,7 @@ object DeskShortcuts {
                 runCatching {
                     val raw = list.opt(i) as? String ?: return@mapNotNull null
                     val (code, mods) = raw.split(':').let { it[0] to it.getOrElse(1) { "" } }
-                    code.toLongOrNull()?.let { MenuKey(Key(it), command = 'c' in mods, alt = 'a' in mods, shift = 's' in mods) }
+                    code.toLongOrNull()?.let { MenuKey(Key(it), command = 'c' in mods, alt = 'a' in mods, shift = 's' in mods, ctrl = 't' in mods) }
                 }.getOrNull()
             }
         }

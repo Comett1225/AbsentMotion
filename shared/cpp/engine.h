@@ -129,6 +129,10 @@ public:
     virtual bool shapeIcon(const std::string& xml, int size, uint32_t color, std::vector<uint8_t>* rgba) = 0;
 
     virtual bool layerOutline(int64_t layerId, double timeMs, std::string* svg) = 0;
+
+    virtual std::vector<float> textGlyphs(int64_t layerId, double timeMs) = 0;
+
+    virtual bool setTextGlyphs(int64_t layerId, const std::vector<float>& values) = 0;
 };
 
 }

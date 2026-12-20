@@ -86,9 +86,20 @@ class Bitmap(val width: Int, val height: Int, internal val pixels: IntArray = In
     }
     val image: org.jetbrains.skia.Image get() = toSkia().use { org.jetbrains.skia.Image.makeFromBitmap(it) }
     fun compress(format: CompressFormat, quality: Int, out: OutputStream): Boolean {
-        val kind = when (format) { CompressFormat.PNG -> EncodedImageFormat.PNG; CompressFormat.JPEG -> EncodedImageFormat.JPEG; else -> EncodedImageFormat.WEBP }
         val q = if (format == CompressFormat.WEBP_LOSSLESS) 100 else quality.coerceIn(0, 100)
-        val data = image.use { it.encodeToData(kind, q)?.use { d -> d.bytes } } ?: return false
+        val data = if (format == CompressFormat.WEBP || format == CompressFormat.WEBP_LOSSY || format == CompressFormat.WEBP_LOSSLESS) {
+            val rgba = ByteArray(pixels.size * 4)
+            for ((i, c) in pixels.withIndex()) {
+                rgba[4 * i] = (c shr 16).toByte()
+                rgba[4 * i + 1] = (c shr 8).toByte()
+                rgba[4 * i + 2] = c.toByte()
+                rgba[4 * i + 3] = (c ushr 24).toByte()
+            }
+            app.absentmotion.pc.engine.DesktopNative.encodeWebp(rgba, width, height, q, format == CompressFormat.WEBP_LOSSLESS || (format == CompressFormat.WEBP && q == 100))
+        } else {
+            val kind = if (format == CompressFormat.PNG) EncodedImageFormat.PNG else EncodedImageFormat.JPEG
+            image.use { it.encodeToData(kind, q)?.use { d -> d.bytes } }
+        } ?: return false
         out.write(data)
         return true
     }
@@ -212,7 +223,25 @@ object BitmapFactory {
         try { return drawInto(image, width, height, out) } finally { CGImageRelease(image) }
     }
 
-    @JvmStatic fun decodeStream(input: InputStream?, pad: Rect? = null, options: Options? = null): Bitmap? = input?.let { decodeBytes(it.readBytes(), options) }
+    private const val MAX_ENCODED_BYTES = 128 * 1024 * 1024
+
+    private fun readBounded(input: InputStream, limit: Int = MAX_ENCODED_BYTES): ByteArray? {
+        val out = java.io.ByteArrayOutputStream()
+        val buffer = ByteArray(16 * 1024)
+        var total = 0
+        while (true) {
+            val n = input.read(buffer)
+            if (n < 0) return out.toByteArray()
+            total += n
+            if (total > limit) return null
+            out.write(buffer, 0, n)
+        }
+    }
+
+    @JvmStatic fun decodeStream(input: InputStream?, pad: Rect? = null, options: Options? = null): Bitmap? = input?.let {
+        val bytes = try { readBounded(it) } catch (_: OutOfMemoryError) { null } catch (_: Throwable) { null } ?: return null
+        decodeBytes(bytes, options)
+    }
 
     private fun decodeBytes(bytes: ByteArray, options: Options?): Bitmap? {
         return runCatching {
@@ -364,8 +393,17 @@ class Canvas(private val bitmap: Bitmap) {
             val s = source.getPixel(x, y); val a = s ushr 24
             if (a == 255) bitmap.setPixel(tx, ty, s) else if (a > 0) {
                 val d = bitmap.getPixel(tx, ty)
-                fun mix(sc: Int, dc: Int) = (sc * a + dc * (255 - a)) / 255
-                bitmap.setPixel(tx, ty, (maxOf(a, d ushr 24) shl 24) or (mix((s shr 16) and 255, (d shr 16) and 255) shl 16) or (mix((s shr 8) and 255, (d shr 8) and 255) shl 8) or mix(s and 255, d and 255))
+                val da = d ushr 24
+                if (da == 0) {
+                    bitmap.setPixel(tx, ty, s)
+                } else {
+                    val saTerm = a * 255
+                    val daTerm = da * (255 - a)
+                    val oaNum = saTerm + daTerm
+                    val oa = (oaNum + 127) / 255
+                    fun mix(sc: Int, dc: Int) = (sc * saTerm + dc * daTerm + oaNum / 2) / oaNum
+                    bitmap.setPixel(tx, ty, (oa shl 24) or (mix((s shr 16) and 255, (d shr 16) and 255) shl 16) or (mix((s shr 8) and 255, (d shr 8) and 255) shl 8) or mix(s and 255, d and 255))
+                }
             }
         }
     }

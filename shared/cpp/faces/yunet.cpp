@@ -72,7 +72,7 @@ std::vector<Face> Detector::detect(const std::uint8_t* rgb, int width, int heigh
         if (n.op == "Conv") {
             auto w = graph_->weights.find(n.in.size() > 1 ? n.in[1] : "");
             auto b = graph_->weights.find(n.in.size() > 2 ? n.in[2] : "");
-            if (w == graph_->weights.end() || n.get("dilations", 1) != 1) throw std::runtime_error("Unsupported face model convolution");
+            if (w == graph_->weights.end() || n.get("dilations", 1) != 1 || n.get("dilations", 1, 1) != 1) throw std::runtime_error("Unsupported face model convolution");
             if (n.get("pads", 0, 0) != n.get("pads", 0, 2) || n.get("pads", 0, 0) != n.get("pads", 0, 1) || n.get("strides", 1, 0) != n.get("strides", 1, 1))
                 throw std::runtime_error("Unsupported face model convolution");
             onnx::Convolve(in->second, w->second, b == graph_->weights.end() ? nullptr : &b->second, int(n.get("strides", 1)), int(n.get("pads", 0)),

@@ -120,7 +120,7 @@ internal fun EffectRuler(
                             val e = awaitPointerEvent()
                             val now = e.changes.firstOrNull()?.uptimeMillis ?: continue
                             if (e.type == PointerEventType.Enter) passing = now
-                            if (e.type != PointerEventType.Scroll) continue
+                            if (e.type != PointerEventType.Scroll || e.changes.first().isConsumed) continue
                             if (!open && now - passing < RestMs) { passing = now; continue }
                             val d = e.changes.first().scrollDelta
                             val amount = if (abs(d.x) > abs(d.y)) d.x else d.y

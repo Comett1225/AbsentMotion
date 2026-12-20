@@ -805,6 +805,38 @@ JNIEXPORT jfloatArray JNICALL JNI(modelJoints)(JNIEnv* e, jobject, jlong h, jlon
     const std::vector<float> xy = am::ModelJoints(d->scene.layers, *layer, d->scene.width, d->scene.height, t, d->scene.depthOrder);
     return xy.empty() ? nullptr : floats(e, xy.data(), (int)xy.size());
 }
+static am::Layer* findMutableLayer(std::vector<am::Layer>& layers, int64_t id) {
+    for (am::Layer& l : layers) {
+        if (l.id == id) return &l;
+        if (l.children) {
+            if (am::Layer* found = findMutableLayer(*l.children, id)) return found;
+        }
+    }
+    return nullptr;
+}
+JNIEXPORT jfloatArray JNICALL JNI(textGlyphs)(JNIEnv* e, jobject, jlong h, jlong id, jdouble t) {
+    Desktop* d = ptr(h);
+    const am::SceneScope scope(d->scene);
+    const am::Layer* layer = findMutableLayer(d->scene.layers, id);
+    if (!layer || !layer->text) return nullptr;
+    const std::vector<float> boxes = am::TextGlyphBoxes(*layer, layer->localTime(t), d->scene.fps);
+    return boxes.empty() ? nullptr : floats(e, boxes.data(), (int)boxes.size());
+}
+JNIEXPORT jboolean JNICALL JNI(setTextGlyphs)(JNIEnv* e, jobject, jlong h, jlong id, jfloatArray values) {
+    Desktop* d = ptr(h);
+    am::Layer* layer = findMutableLayer(d->scene.layers, id);
+    if (!layer) return JNI_FALSE;
+    std::vector<float> data;
+    if (values) {
+        const jsize n = e->GetArrayLength(values);
+        if (n > 0) {
+            data.resize((size_t)n);
+            e->GetFloatArrayRegion(values, 0, n, data.data());
+        }
+    }
+    layer->textGlyphs = std::move(data);
+    return JNI_TRUE;
+}
 JNIEXPORT jstring JNICALL JNI(layerOutline)(JNIEnv* e, jobject, jlong h, jlong id, jdouble t) {
     Desktop* d = ptr(h);
     const am::SceneScope scope(d->scene);

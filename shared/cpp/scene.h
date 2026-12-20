@@ -214,6 +214,7 @@ struct Layer {
     std::vector<LayerEffect> effects;
     Stroke stroke;
     std::shared_ptr<TextLayout> text;
+    std::vector<float> textGlyphs;
     SkPath outline;
     std::vector<Edge> borders;
     Edge shadow;
@@ -475,6 +476,7 @@ private:
 };
 void SetLayerBreak(const std::function<void()>* each);
 const std::function<void()>* LayerBreak();
+constexpr uint64_t kSmallMemoryBytes = 6ull << 30;
 void SetMemoryTight(bool tight);
 bool MemoryTight();
 void SetPreviewSettle(const std::function<void()>* settle);

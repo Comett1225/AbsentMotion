@@ -46,6 +46,15 @@ class DeskHomeTest {
         TemplateStore(clean.context).let { templates -> templates.list().forEach { templates.delete(it.id) } }
     }
 
+    @Test fun settingsStaysOnTheTopBarAtEveryWindowWidth() {
+        for (w in listOf(820, 900, 999, 1000, 1024, 1099, 1100, 1239, 1240, 1400)) session(w, 700) { _ ->
+            mainClock.advanceTimeBy(1000)
+            waitForIdle()
+            val settings = onAllNodes(hasText("Settings") or hasContentDescription("Settings")).filter(hasClickAction()).fetchSemanticsNodes()
+            assertTrue("width $w", settings.isNotEmpty() && settings.all { it.boundsInRoot.width >= 30f && it.boundsInRoot.right <= w + 0.5f })
+        }
+    }
+
     private fun scene(name: String): Scene {
         val xml = repo.resolve("testdata/scenes/$name").readText().replace("\"testdata/", "\"" + repo.resolve("testdata").toURI().toString().replaceFirst("file:/", "file:///") + "/")
         return Scene.parse(xml)
@@ -91,7 +100,7 @@ class DeskHomeTest {
         for ((w, h) in sizes) session(w, h) { app ->
             settle()
             shot("$w-01-home-empty")
-            onAllNodesWithText("New project").onFirst().performClick()
+            onAllNodes((hasText("New project") or hasContentDescription("New project")) and hasClickAction()).onFirst().performClick()
             settle()
             shot("$w-09-new-project")
             DeskBack.back()

@@ -41,6 +41,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -76,7 +77,6 @@ import app.absentmotion.ui.editor.deskVerticalScroll
 import app.absentmotion.ui.editor.ValueKeypad
 import app.absentmotion.ui.theme.Am
 import app.absentmotion.ui.theme.Swap
-import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.roundToInt
@@ -234,12 +234,17 @@ private fun Wheel(hsva: Hsva, start: Int, argb: Int, onChange: (Hsva) -> Unit, o
             drawCircle(Color.White, HUE_KNOB * u, knob)
             drawCircle(Color(app.absentmotion.platform.Color.HSVToColor(floatArrayOf(hsva.h % 360f, 1f, 1f))), (HUE_KNOB - 8) * u, knob)
         }
-        DragArea(
-            Modifier.fillMaxSize(), onEnd,
-            accept = { hypot(it.x - WHEEL / 2 * u, it.y - WHEEL / 2 * u) >= 380f * u },
-        ) { p ->
-            val degrees = Math.toDegrees(atan2(p.y - WHEEL / 2 * u, p.x - WHEEL / 2 * u).toDouble()).toFloat()
-            onChange(hsva.copy(h = (degrees + 360f) % 360f))
+        val latestHsva by rememberUpdatedState(hsva)
+        val latestOnChange by rememberUpdatedState(onChange)
+        RelativeRingDrag(
+            Modifier.fillMaxSize(),
+            centre = Offset(WHEEL / 2f * u, WHEEL / 2f * u),
+            hue = { latestHsva.h },
+            onEnd = onEnd,
+            accept = { hypot(it.x - WHEEL / 2f * u, it.y - WHEEL / 2f * u) >= 380f * u },
+            minRadius = 8f * u,
+        ) { nextHue ->
+            latestOnChange(latestHsva.copy(h = nextHue))
         }
         val hue = (hsva.h.roundToInt() % 360).toFloat()
         TypedValue(KeypadField("", hue, "°", 0f, 360f), Modifier.offset(0.dp, 189.px).fillMaxWidth().wrapContentWidth(), onDone = { if (it != hue) { onChange(hsva.copy(h = it % 360f)); onEnd() } }) {
@@ -313,19 +318,24 @@ internal fun EyedropperLoupe(state: EditorState, modifier: Modifier = Modifier) 
     if (state.eyedropper == null) return
     var box by remember { mutableStateOf(IntSize.Zero) }
     var moved by remember { mutableStateOf<Offset?>(null) }
-    var busy by remember { mutableStateOf(false) }
+    val tracker = remember { intArrayOf(0, 0, 0) }
     fun at() = moved ?: Offset(box.width / 2f, box.height / 2f)
 
     fun sample(last: Boolean) {
-        if (box.width == 0 || box.height == 0 || (busy && !last)) {
+        if (box.width == 0 || box.height == 0 || (tracker[2] > 0 && !last)) {
             if (last) state.endGesture()
             return
         }
-        busy = true
+        val seq = ++tracker[0]
+        val target = state.eyedropper
+        tracker[2]++
         readPreviewPixel(state.previewSurface, at().x / box.width, at().y / box.height) { colour ->
-            busy = false
-            if (colour != null) state.eyedropper?.invoke(colour)
-            if (last) state.endGesture()
+            tracker[2] = (tracker[2] - 1).coerceAtLeast(0)
+            if (colour != null && seq > tracker[1] && state.eyedropper === target) {
+                tracker[1] = seq
+                target?.invoke(colour)
+            }
+            if (last && state.eyedropper === target) state.endGesture()
         }
     }
 

@@ -110,7 +110,7 @@ std::vector<Tensor> Run(const Graph& g, std::map<std::string, Tensor> values, st
             const Weights* w = Weight(g, n, 1);
             const Weights* b = Weight(g, n, 2);
             const std::size_t k = x.data.size();
-            if (!w || w->dims.size() != 2 || std::size_t(w->dims[1]) != k || n.get("transB", 0) != 1 || (b && b->values.size() != std::size_t(w->dims[0])))
+            if (!w || w->dims.size() != 2 || std::size_t(w->dims[1]) != k || n.get("transB", 0) != 1 || n.get("transA", 0) != 0 || n.real("alpha", 1.0f) != 1.0f || n.real("beta", 1.0f) != 1.0f || (b && b->values.size() != std::size_t(w->dims[0])))
                 throw std::runtime_error("Unsupported tracking model layer");
             out = Tensor(int(w->dims[0]), 1, 1);
             for (int o = 0; o < out.c; o++) {

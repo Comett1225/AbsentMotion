@@ -387,7 +387,7 @@ JNIEXPORT jboolean JNICALL Java_app_absentmotion_ffamp_FfampNative_clearFrame(JN
     if (!raw) return JNI_FALSE;
     const bool ok = c->encoder->encodeRGBA(reinterpret_cast<const uint8_t*>(raw), false, c->frames, 1) && c->drain();
     env->ReleaseByteArrayElements(rgba, raw, JNI_ABORT);
-    c->frames++;
+    if (ok) c->frames++;
     return ok ? JNI_TRUE : JNI_FALSE;
 }
 

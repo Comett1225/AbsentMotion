@@ -349,7 +349,11 @@ private fun DaFontPanel(initial: String?, add: suspend (String) -> String?, use:
     var failed by remember { mutableStateOf(false) }
     val adding = remember { mutableStateListOf<String>() }
     val added = remember { mutableStateMapOf<String, String>() }
-    val previews = remember { HashMap<String, androidx.compose.ui.graphics.ImageBitmap>() }
+    val previews = remember {
+        object : LinkedHashMap<String, androidx.compose.ui.graphics.ImageBitmap>(64, 0.75f, true) {
+            override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, androidx.compose.ui.graphics.ImageBitmap>) = size > 128
+        }
+    }
     suspend fun load(next: Int) {
         val asked = query
         if (next == 1) busy = true

@@ -68,4 +68,25 @@ class AudioClipTest {
         assertEquals(0f, gains.min(), 0.1f)
         assertEquals(null, AudioClip(Layer(XmlNode("audio", linkedMapOf("id" to "5", "startTime" to "0", "endTime" to "1000", "src" to "a.m4a"))), "a.m4a").span(0.0, 1024, 1000.0 / 48000)!!.gains)
     }
+
+    @Test fun volumeDipBetweenTwoGainStepsStillGoesSilent() {
+        val clip = AudioClip(
+            Layer(XmlNode("audio", linkedMapOf("id" to "6", "startTime" to "0", "endTime" to "1000", "src" to "a.m4a"), mutableListOf(
+                XmlNode("gain", children = mutableListOf(
+                    XmlNode("kf", linkedMapOf("t" to "0", "v" to "1")),
+                    XmlNode("kf", linkedMapOf("t" to "0.0095", "v" to "1")),
+                    XmlNode("kf", linkedMapOf("t" to "0.00975", "v" to "0")),
+                    XmlNode("kf", linkedMapOf("t" to "0.01025", "v" to "0")),
+                    XmlNode("kf", linkedMapOf("t" to "0.0105", "v" to "1")),
+                )),
+            ))),
+            "a.m4a",
+        )
+        val dt = 1000.0 / 48000
+        val spans = generateSequence(clip.span(0.0, 1024, dt)) { clip.span(0.0, 1024, dt, it.to) }.toList()
+        assertEquals(0, spans.first().from)
+        spans.zipWithNext().forEach { (a, b) -> assertEquals(a.to, b.from) }
+        assertEquals(1024, spans.last().to)
+        assertEquals(0f, spans.minOf { minOf(it.g0, it.gains?.min() ?: it.g0) }, 1e-6f)
+    }
 }

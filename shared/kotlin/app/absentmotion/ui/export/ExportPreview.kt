@@ -103,6 +103,7 @@ private const val MaxSide = 2048
 
 @Composable
 internal fun ExportMediaPreview(kind: ExportKind, uris: List<Uri>, large: Boolean = false, onTap: (() -> Unit)? = null, window: IntRange? = null) {
+    if (uris.isEmpty()) return
     when(kind) {
         ExportKind.Video -> VideoPreview(uris.first(), large, onTap, window)
         ExportKind.Gif -> GifPreview(uris.first())
@@ -121,8 +122,8 @@ private fun Modifier.fadeInWhen(ready: Boolean, from: Float = 0f): Modifier {
 @Composable
 private fun StillImage(uri: Uri, modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    var bitmap by remember { mutableStateOf<ImageBitmap?>(null) }
-    LaunchedEffect(uri) { loadImage(context, uri)?.let { bitmap = it } }
+    var bitmap by remember(uri) { mutableStateOf<ImageBitmap?>(null) }
+    LaunchedEffect(uri) { bitmap = loadImage(context, uri) }
     Box(modifier.fillMaxSize().fadeInWhen(bitmap != null)) {
         bitmap?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) }
     }
@@ -140,13 +141,14 @@ private suspend fun loadImage(context: Context, uri: Uri): ImageBitmap? = withCo
 
 @Composable
 private fun SequencePreview(uris: List<Uri>) {
-    var index by remember { mutableIntStateOf(0) }
+    var index by remember(uris) { mutableIntStateOf(0) }
+    val at = index.coerceIn(0, uris.lastIndex)
     Column(Modifier.fillMaxSize()) {
-        Box(Modifier.weight(1f).fillMaxWidth()) { StillImage(uris[index]) }
+        Box(Modifier.weight(1f).fillMaxWidth()) { StillImage(uris[at]) }
         Row(Modifier.fillMaxWidth().height(62.dp), verticalAlignment = Alignment.CenterVertically) {
-            StepButton(ExportIcons.Prev, stringResource(R.string.export_previous), index > 0) { index-- }
-            Text("${index + 1} / ${uris.size}", Modifier.weight(1f), color = Am.OnScrim, fontSize = 13.sp, textAlign = TextAlign.Center)
-            StepButton(ExportIcons.Next, stringResource(R.string.export_next), index < uris.size - 1) { index++ }
+            StepButton(ExportIcons.Prev, stringResource(R.string.export_previous), at > 0) { index = at - 1 }
+            Text("${at + 1} / ${uris.size}", Modifier.weight(1f), color = Am.OnScrim, fontSize = 13.sp, textAlign = TextAlign.Center)
+            StepButton(ExportIcons.Next, stringResource(R.string.export_next), at < uris.lastIndex) { index = at + 1 }
         }
     }
 }

@@ -77,7 +77,7 @@ fun daFontUrl(query: String?): String {
 }
 
 private val RequiredTables = listOf("cmap", "head", "maxp")
-private val OutlineTables = listOf("glyf", "CFF ", "CFF2", "CBDT", "EBDT", "sbix")
+private val OutlineTables = listOf("glyf", "CFF ", "CFF2", "COLR", "CBDT", "EBDT", "sbix")
 private val NeededTables = RequiredTables + OutlineTables + listOf("loca", "hhea")
 
 fun fontKind(bytes: ByteArray): FontKind? = when (tag(bytes, 0)) {
@@ -322,29 +322,48 @@ fun fontFace(file: java.io.File, index: Int = 0): FontFace? {
 
 private fun unicodeMapped(cmap: ByteArray) = (0 until u16(cmap, 2)).any { u16(cmap, 4 + it * 8) == 0 || u16(cmap, 4 + it * 8) == 3 && u16(cmap, 6 + it * 8) in setOf(1, 10) }
 
-fun unicodeCopy(file: java.io.File, target: java.io.File): java.io.File? = runCatching {
-    if (target.isFile) return@runCatching target
-    if (file.length() > MAX_FONT_BYTES || cmapOf(file, 0, collections = false)?.let(::unicodeMapped) != false) return@runCatching null
+private fun unicodeCopyResult(file: java.io.File, target: java.io.File): java.io.File? {
+    if (target.isFile) return target
+    if (file.length() > MAX_FONT_BYTES) return null
+    val cmap = cmapOf(file, 0, collections = false) ?: return null
+    if (unicodeMapped(cmap)) return null
     val bytes = file.readBytes()
-    val fixed = withUnicodeCmap(bytes).takeIf { it !== bytes } ?: return@runCatching null
+    val fixed = withUnicodeCmap(bytes).takeIf { it !== bytes } ?: return null
     target.parentFile?.mkdirs()
     val part = java.io.File.createTempFile(".font-", ".part", target.parentFile)
     try {
         part.writeBytes(fixed)
         java.nio.file.Files.move(part.toPath(), target.toPath(), java.nio.file.StandardCopyOption.ATOMIC_MOVE, java.nio.file.StandardCopyOption.REPLACE_EXISTING)
     } finally { part.delete() }
-    target
-}.getOrNull()
+    return target
+}
+
+fun unicodeCopy(file: java.io.File, target: java.io.File): java.io.File? = runCatching { unicodeCopyResult(file, target) }.getOrNull()
 
 fun unicodeMapsOnce(dir: java.io.File, marker: java.io.File) {
     if (marker.exists()) return
+    var failed = false
     dir.listFiles()?.filter { it.isFile && !java.nio.file.Files.isSymbolicLink(it.toPath()) && it.extension.lowercase() in setOf("ttf", "otf") }?.forEach { file ->
         val fixed = java.io.File(dir, ".font-${file.name}.part").also { it.delete() }
-        if (unicodeCopy(file, fixed) == null) return@forEach
-        runCatching { java.nio.file.Files.move(fixed.toPath(), file.toPath(), java.nio.file.StandardCopyOption.ATOMIC_MOVE, java.nio.file.StandardCopyOption.REPLACE_EXISTING) }
-        fixed.delete()
+        val made = try {
+            unicodeCopyResult(file, fixed)
+        } catch (_: java.io.IOException) {
+            failed = true
+            fixed.delete()
+            return@forEach
+        } catch (_: Throwable) {
+            fixed.delete()
+            return@forEach
+        } ?: return@forEach
+        try {
+            java.nio.file.Files.move(made.toPath(), file.toPath(), java.nio.file.StandardCopyOption.ATOMIC_MOVE, java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+        } catch (_: java.io.IOException) {
+            failed = true
+        } finally {
+            fixed.delete()
+        }
     }
-    runCatching { marker.parentFile?.mkdirs(); marker.createNewFile() }
+    if (!failed) runCatching { marker.parentFile?.mkdirs(); marker.createNewFile() }
 }
 
 internal fun unicodeGlyph(cmap: ByteArray, code: Int): Int = (0 until u16(cmap, 2))

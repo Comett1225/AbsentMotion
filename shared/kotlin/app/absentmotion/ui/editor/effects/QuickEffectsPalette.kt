@@ -152,6 +152,11 @@ private sealed interface QuickEntry {
     }
 }
 
+internal object QuickAiRequest {
+    var action: AiAction? = null
+    var layerId: Long? = null
+}
+
 @Composable
 internal fun QuickEffectsPalette(state: EditorState, onDismiss: () -> Unit) {
     val context = LocalContext.current
@@ -191,12 +196,12 @@ internal fun QuickEffectsPalette(state: EditorState, onDismiss: () -> Unit) {
             }
             val defs = if (query.isBlank()) {
                 val seen = HashSet<String>()
-                val rec = recent.mapNotNull(catalog::find).filter { it.usable(blocked) && seen.add(it.id) }
-                val fav = favourites.mapNotNull(catalog::find).filter { it.usable(blocked) && seen.add(it.id) }.sortedBy { it.name.lowercase() }
-                val rest = catalog.definitions.filter { it.usable(blocked) && seen.add(it.id) }.sortedBy { it.name.lowercase() }
+                val rec = recent.mapNotNull(catalog::find).filter { it.usable(blocked, layer?.kind) && seen.add(it.id) }
+                val fav = favourites.mapNotNull(catalog::find).filter { it.usable(blocked, layer?.kind) && seen.add(it.id) }.sortedBy { it.name.lowercase() }
+                val rest = catalog.definitions.filter { it.usable(blocked, layer?.kind) && seen.add(it.id) }.sortedBy { it.name.lowercase() }
                 rec + fav + rest
             } else {
-                catalog.search(query).filter { it.usable(blocked) }
+                catalog.search(query).filter { it.usable(blocked, layer?.kind) }
             }
             defs.forEach { effect ->
                 out.add(QuickEntry.Visual(effect, labelFor(effect), recent = effect.id in recentSet, favourite = effect.id in favourites))
@@ -246,7 +251,7 @@ internal fun QuickEffectsPalette(state: EditorState, onDismiss: () -> Unit) {
                 val effect = entry.effect
                 app.absentmotion.library.CrashLogs.note("added effect ${effect.id}")
                 if (multi) {
-                    val added = state.addEffectToChosen(MultiSelect.ids, skip = { !effect.usable(blockedCategory(it)) }) { target ->
+                    val added = state.addEffectToChosen(MultiSelect.ids, skip = { !effect.usable(blockedCategory(it), it.kind) }) { target ->
                         effect.instance(null, target.endTime - target.startTime)
                     }
                     if (added == 0) {
@@ -297,6 +302,8 @@ internal fun QuickEffectsPalette(state: EditorState, onDismiss: () -> Unit) {
                     close()
                     return
                 }
+                QuickAiRequest.action = entry.action
+                QuickAiRequest.layerId = id
                 state.effectCategory = "ai"
                 state.effectBrowserOpen = true
                 close()
@@ -353,9 +360,10 @@ internal fun QuickEffectsPalette(state: EditorState, onDismiss: () -> Unit) {
     DisposableEffect(Unit) {
         DeskModals.open++
         val before = DeskShortcuts.viewer
-        DeskShortcuts.viewer = { latestKey(it) }
+        val mine: (KeyEvent) -> Boolean = { latestKey(it) }
+        DeskShortcuts.viewer = mine
         onDispose {
-            if (DeskShortcuts.viewer !== before) DeskShortcuts.viewer = before
+            if (DeskShortcuts.viewer === mine) DeskShortcuts.viewer = before
             DeskModals.open--
             if (DeskModals.open == 0) DeskModals.fade = 0f
             focus.clearFocus()

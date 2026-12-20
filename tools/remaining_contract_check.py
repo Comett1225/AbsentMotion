@@ -76,7 +76,7 @@ class RemainingContracts(unittest.TestCase):
 
     def test_gif_storage_gate_uses_an_encoded_measurement(self):
         text = kotlin('ui/export/ExportScreen.kt')
-        self.assertIn('val measured = measureGif(engine, exported, s).bytes', text)
+        self.assertIn('val measured = sampledGif.takeIf { exported == scene } ?: measureGif(engine, exported, s).bytes', text)
         self.assertIn('blockedBySpace(measured)?.let { space ->', text)
         self.assertIn('space.details(measured)', text)
         self.assertIn('if (chosen != ExportKind.Gif) blockedBySpace(estimateAtStart)', text)

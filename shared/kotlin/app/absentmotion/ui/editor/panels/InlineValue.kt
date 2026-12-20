@@ -63,7 +63,6 @@ import androidx.compose.ui.window.PopupProperties
 import app.absentmotion.ui.home.AtPosition
 import app.absentmotion.editor.KeypadField
 import app.absentmotion.editor.KeypadRequest
-import app.absentmotion.platform.PlatformFeatures
 import app.absentmotion.ui.theme.Am
 import kotlinx.coroutines.delay
 import kotlin.math.abs
@@ -82,7 +81,7 @@ internal object ValueBoxes {
 
     @Composable
     fun slot(): Slot? {
-        if (PlatformFeatures.desktop) {
+        if (app.absentmotion.ui.adaptive.DeskLayout.keys) {
             val slot = remember { Slot() }
             slot.rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
             DisposableEffect(slot) { slots += slot; onDispose { slots -= slot } }
@@ -95,7 +94,7 @@ internal object ValueBoxes {
         if (slot == null) Modifier else Modifier.onGloballyPositioned { slot.rect = Rect(it.positionInWindow(), it.size.toSize()) }
 
     fun opening(slot: Slot) {
-        opened = slot.takeUnless { it.touch }
+        opened = slot.takeUnless { it.touch && !app.absentmotion.ui.adaptive.DeskLayout.keyboard }
         openedAt = System.nanoTime()
         bound = null
         slot.touch = false
@@ -221,7 +220,7 @@ internal fun InlineValue(request: KeypadRequest, anchor: ValueBoxes.Slot, onClos
 
 @Composable
 internal fun TypedValue(field: KeypadField, modifier: Modifier = Modifier, enabled: Boolean = true, onDone: (Float) -> Unit, content: @Composable () -> Unit) {
-    if (PlatformFeatures.desktop) DeskTypedValue(field, modifier, enabled, onDone, content) else Box(modifier, Alignment.Center) { content() }
+    if (app.absentmotion.ui.adaptive.DeskLayout.keys) DeskTypedValue(field, modifier, enabled, onDone, content) else Box(modifier, Alignment.Center) { content() }
 }
 
 @Composable

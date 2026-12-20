@@ -253,6 +253,7 @@ internal suspend fun rewriteVideo(context: Context, job: VideoJob, progress: AiP
             }
             val started = System.nanoTime()
             var done = 0
+            var workNs = 0L
             for (batch in stamps.chunked(enhanceBatch(media.width, media.height))) {
                 val frames = ArrayList<Pair<Long, IntArray>>(batch.size)
                 reader.read(batch) { pts, yuv ->
@@ -260,8 +261,10 @@ internal suspend fun rewriteVideo(context: Context, job: VideoJob, progress: AiP
                     frames += pts to yuv.argb(yuv.width, yuv.height, reader.colorStandard, reader.fullRange)
                 }
                 for ((pts, argb) in frames) {
-                    cool(thermal, progress, done.toFloat() / stamps.size)
+                    cool(thermal, progress, done.toFloat() / stamps.size, workNs)
+                    val working = System.nanoTime()
                     work.frame(pts, argb, size.first, size.second, emit)
+                    workNs = System.nanoTime() - working
                     done++
                     progress(0.01f + 0.97f * done / stamps.size, frameStatus(done, stamps.size, System.nanoTime() - started))
                 }
@@ -291,13 +294,16 @@ internal inline fun releaseJob(encoder: Closeable?, stopThermal: () -> Unit, dis
     }
 }
 
-private suspend fun cool(thermal: ThermalMonitor, progress: AiProgress, at: Float) {
-    if (thermal.state.value.level == ThermalLevel.Hot) delay(HOT_PAUSE_MS)
+private suspend fun cool(thermal: ThermalMonitor, progress: AiProgress, at: Float, workNs: Long) {
+    aiThermalPauseMs(thermal.state.value.level, workNs).takeIf { it > 0 }?.let { delay(it) }
     while (thermal.state.value.level >= ThermalLevel.Critical) {
         progress(at, AppText.get(R.string.ai_cooling_down))
         delay(HOT_PAUSE_MS)
     }
 }
+
+internal fun aiThermalPauseMs(level: ThermalLevel, workNs: Long): Long =
+    if (level == ThermalLevel.Hot) (workNs / 2_000_000L).coerceIn(0L, HOT_PAUSE_MS) else 0L
 
 internal fun frameStatus(done: Int, total: Int, elapsedNs: Long): String {
     if (done < 3) return AppText.get(R.string.ai_frames_start, done.toString(), total.toString())

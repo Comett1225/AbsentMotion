@@ -180,6 +180,7 @@
     <string name="settings_timeline_snap">타임라인에서 스냅</string>
     <string name="settings_legacy_rotation_dial">기존 회전 다이얼</string>
     <string name="editor_missing_media_list">이 파일들이 이동되었거나 삭제되었습니다. 파일 하나를 교체하면 같은 이름의 파일을 쓰는 모든 레이어가 고쳐집니다.</string>
+    <string name="editor_find_missing_media">기기에서 찾기</string>
     <plurals name="editor_missing_layers">
         <item quantity="other">레이어 %1$s개에서 사용 중</item>
     </plurals>
@@ -190,6 +191,11 @@
     <string name="settings_emoji">이모지 스타일</string>
     <string name="settings_emoji_system">시스템</string>
     <string name="settings_emoji_android">Android</string>
+    <string name="settings_emoji_change">변경</string>
+    <string name="settings_emoji_custom">사용자 지정</string>
+    <string name="settings_emoji_invalid">잘못된 이모지 글꼴 파일</string>
+    <string name="settings_emoji_missing">이모지 글꼴 파일 없음</string>
+    <string name="settings_emoji_too_large">이모지 글꼴이 32 MB를 초과합니다</string>
     <string name="settings_keep_media_copies">가져온 미디어의 사본을 프로젝트에 보관</string>
     <string name="settings_bundles_folder">번들 폴더</string>
     <string name="settings_bundles_default">기본 번들 폴더 사용</string>
@@ -564,6 +570,7 @@
     <string name="home_save_project_failed">프로젝트를 저장할 수 없습니다. 저장 공간을 확보하세요.</string>
     <string name="home_collect_unreadable_project">이 프로젝트를 읽을 수 없습니다.</string>
     <string name="home_collect_already_kept">모든 미디어가 이미 프로젝트에 저장되어 있습니다.</string>
+    <string name="home_collect_missing">일부 파일이 없어서 찾을 수 없었습니다.</string>
     <plurals name="home_collect_could_not_read">
         <item quantity="other">%1$s개 파일이 없거나 읽을 수 없습니다.</item>
     </plurals>
@@ -745,6 +752,12 @@
     <string name="downloader_kbps">%1$d kbps</string>
     <string name="downloader_about_size">약 %1$s</string>
     <string name="downloader_downloading">다운로드 중… %1$d%%</string>
+    <string name="downloader_notify_title">동영상 다운로드 중</string>
+    <string name="downloader_notify_done">다운로드 완료</string>
+    <string name="downloader_notify_failed">다운로드를 완료하지 못했습니다</string>
+    <string name="import_notify_title">프로젝트 가져오는 중</string>
+    <string name="import_notify_done">가져오기 완료</string>
+    <string name="import_notify_failed">가져오기를 완료하지 못했습니다</string>
     <string name="downloader_saved_many">파일 %1$d개를 %2$s에 저장했습니다</string>
     <string name="downloader_new_project">새 프로젝트</string>
     <string name="downloader_error_unsupported">이 링크는 다운로드할 수 없습니다.</string>
@@ -2647,6 +2660,11 @@
     <string name="desk_previous_frame">이전 프레임</string>
     <string name="desk_next_frame">다음 프레임</string>
     <string name="desk_loop">반복 재생</string>
+    <string name="hot_color_shadows">그림자</string>
+    <string name="hot_color_highlights">하이라이트</string>
+    <string name="timeline_auto_scroll">타임라인 자동 스크롤</string>
+    <string name="desk_key_wheel_up">위로 스크롤</string>
+    <string name="desk_key_wheel_down">아래로 스크롤</string>
     <string name="desk_mute">소리 끄기</string>
     <string name="desk_add">추가</string>
     <string name="desk_reveal_file">파일 관리자에서 보기</string>
@@ -3227,7 +3245,6 @@
     <string name="ctool_by">제작: %1$s</string>
     <string name="ctool_can_do">할 수 있는 일</string>
     <string name="ctool_changed">이 도구의 파일이 추가된 후 변경되었습니다. 커뮤니티에서 다시 추가하세요.</string>
-    <string name="ctool_community_only">도구는 커뮤니티에서만 추가할 수 있습니다.</string>
     <string name="ctool_connects_to">연결 대상</string>
     <string name="ctool_duplicate">이 도구에 같은 파일이 두 개 있습니다: %1$s</string>
     <string name="ctool_extra_file">도구에는 tool.json, main.js, logo.svg, WebAssembly 파일, 읽어보기 파일, 라이선스만 넣을 수 있습니다. 발견된 파일: %1$s</string>
@@ -3382,6 +3399,14 @@
     <string name="desk_key_canvas_zoom_in">미리보기 확대</string>
     <string name="desk_key_canvas_zoom_out">미리보기 축소</string>
     <string name="desk_key_canvas_reset">미리보기 확대/축소 초기화</string>
+    <string name="desk_key_move_left">레이어를 왼쪽으로 이동</string>
+    <string name="desk_key_move_right">레이어를 오른쪽으로 이동</string>
+    <string name="desk_key_move_up">레이어를 위로 이동</string>
+    <string name="desk_key_move_down">레이어를 아래로 이동</string>
+    <string name="desk_key_move_left_10">레이어를 왼쪽으로 10픽셀 이동</string>
+    <string name="desk_key_move_right_10">레이어를 오른쪽으로 10픽셀 이동</string>
+    <string name="desk_key_move_up_10">레이어를 위로 10픽셀 이동</string>
+    <string name="desk_key_move_down_10">레이어를 아래로 10픽셀 이동</string>
     <string name="smooth_slowmo">스무스 슬로모</string>
     <string name="smooth_slowmo_about">동영상 클립을 아주 부드러운 AI 슬로 모션으로 만듭니다.</string>
     <string name="smooth_slowmo_pick">느리게 할 동영상 선택</string>
@@ -3493,4 +3518,11 @@
     <string name="sprite_record">기록</string>
     <string name="sprite_run">달리기</string>
     <string name="sprite_sprint">스프린트</string>
+    <string name="text_physics_collider_none">없음</string>
+    <string name="style_color_fill">색상 및 채우기</string>
+    <string name="style_border_shadow">테두리 및 그림자</string>
+    <string name="style_blending_opacity">블렌딩 및 불투명도</string>
+    <string name="style_move_transform">이동 및 변형</string>
+    <string name="style_options">스타일 붙여넣기 옵션</string>
+    <string name="style_locked">대상 레이어가 잠겨 있습니다</string>
 </resources>

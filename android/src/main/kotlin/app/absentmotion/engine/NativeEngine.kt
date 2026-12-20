@@ -104,6 +104,21 @@ class NativeEngine(internal val backend: Backend) : AutoCloseable {
 
     fun layerOutline(layerId: Long, timeMs: Double): String? = nativeLayerOutline(handle, layerId, timeMs)
 
+    fun textGlyphs(layerId: Long, timeMs: Double): FloatArray? = nativeTextGlyphs(handle, layerId, timeMs)
+
+    fun setTextGlyphs(layerId: Long, values: FloatArray?): Boolean = nativeSetTextGlyphs(handle, layerId, values)
+
+    internal fun applyTextPhysics(cache: app.absentmotion.editor.PhysicsTextCache, scene: app.absentmotion.model.Scene, timeMs: Int) {
+        cache.apply(
+            scene,
+            timeMs,
+            layerMatrix = ::layerMatrix,
+            textGlyphs = ::textGlyphs,
+            setTextGlyphs = ::setTextGlyphs,
+            layerOutline = ::layerOutline,
+        )
+    }
+
     fun hitTest(x: Float, y: Float, timeMs: Double): Long = nativeHitTest(handle, x, y, timeMs)
 
     fun still(timeMs: Double, width: Int, height: Int): ByteArray? = nativeStill(handle, timeMs, width, height)
@@ -204,6 +219,8 @@ class NativeEngine(internal val backend: Backend) : AutoCloseable {
         @JvmStatic private external fun nativePropertyNumbers(engine: Long, layerId: Long, effect: Int, name: String, timeMs: Double): FloatArray?
         @JvmStatic private external fun nativeLayerMatrix(engine: Long, layerId: Long, timeMs: Double): FloatArray?
         @JvmStatic private external fun nativeLayerOutline(engine: Long, layerId: Long, timeMs: Double): String?
+        @JvmStatic private external fun nativeTextGlyphs(engine: Long, layerId: Long, timeMs: Double): FloatArray?
+        @JvmStatic private external fun nativeSetTextGlyphs(engine: Long, layerId: Long, values: FloatArray?): Boolean
         @JvmStatic private external fun nativeHitTest(engine: Long, x: Float, y: Float, timeMs: Double): Long
         @JvmStatic private external fun nativeStill(engine: Long, timeMs: Double, width: Int, height: Int): ByteArray?
         @JvmStatic private external fun nativePreviewStill(engine: Long, timeMs: Double, width: Int, height: Int, accurateBlur: Boolean): ByteArray?

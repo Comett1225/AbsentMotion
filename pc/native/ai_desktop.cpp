@@ -253,7 +253,7 @@ void boxDown(ncnn::Mat &mat, const uint32_t *argb, int w, int h, int nw, int nh)
         float *r = mat.channel(0).row(y), *g = mat.channel(1).row(y), *bl = mat.channel(2).row(y);
         for (int x = 0; x < nw; x++) {
             int x0 = xs[x], x1 = std::max(xs[x + 1], x0 + 1);
-            uint32_t sr = 0, sg = 0, sb = 0;
+            uint64_t sr = 0, sg = 0, sb = 0;
             for (int sy = y0; sy < y1; sy++) {
                 const uint32_t *row = argb + static_cast<size_t>(sy) * w;
                 for (int sx = x0; sx < x1; sx++) {

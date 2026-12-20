@@ -1,5 +1,7 @@
 package app.absentmotion.ui.editor
 
+import app.absentmotion.editor.canPasteStyle
+import app.absentmotion.editor.pasteStyleOnChosen
 import app.absentmotion.model.withEdgeMotions
 import app.absentmotion.ui.AppDialog
 import app.absentmotion.ui.adaptive.deskLayout
@@ -15,6 +17,7 @@ import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.animateDecay
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.splineBasedDecay
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.calculateZoom
@@ -33,6 +36,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MenuDefaults
@@ -125,6 +129,8 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import app.absentmotion.platform.SystemClock
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
@@ -141,6 +147,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import app.absentmotion.editor.renameLayer
 import app.absentmotion.editor.copySelected
+import app.absentmotion.editor.copyKeyframes
+import app.absentmotion.editor.pasteKeyframes
 import app.absentmotion.editor.deleteChosen
 import app.absentmotion.editor.duplicateChosen
 import app.absentmotion.editor.pasteLayer
@@ -196,7 +204,6 @@ import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlin.coroutines.coroutineContext
 import app.absentmotion.ui.home.DialogPill
-import app.absentmotion.desk.DeskJump
 import app.absentmotion.editor.jumpAlong
 
 private val RulerHeight = 42.dp
@@ -216,8 +223,6 @@ private val PillHeight = 16.7.dp
 private val PillNotch = 5.dp
 
 private val ReadoutHalfWidth = PillWidth / 2 + 12.dp
-private val KeyNavWidth = 72.dp
-private val KeyNavGap = 6.dp
 private val NoteGap = 3.dp
 private val NotePad = 5.dp
 private val PillInset = 2.dp
@@ -419,7 +424,6 @@ fun Timeline(state: EditorState, modifier: Modifier = Modifier) {
     ) {
         HeaderPictures(view) { drawLifted(view, measurer, styles, eye, eyeOff, locks, outline, mediaPictures, appear.value) }
         RowSemantics(view)
-        KeyNav(view, locale)
         TimingStrip(view)
         LockMenu(view)
         if (!state.lookOnly) LaunchedEffect(view) {
@@ -431,32 +435,6 @@ fun Timeline(state: EditorState, modifier: Modifier = Modifier) {
         if (deskLayout) {
             DesktopTimelineMenu(view)
             DesktopTimelineRename(view)
-        }
-    }
-}
-
-@Composable
-private fun BoxScope.KeyNav(view: TimelineView, locale: java.util.Locale) {
-    val state = view.state
-    if (view.layers.isEmpty() || state.lookOnly) return
-    val keys by remember(view) { derivedStateOf { DeskJump.keyFrames(state) } }
-    val back by remember(view) { derivedStateOf { keys.any { it < state.frame } } }
-    val ahead by remember(view) { derivedStateOf { keys.any { it > state.frame } } }
-    val note by remember(view, locale) { derivedStateOf { view.keyNote(locale)?.let { TimelineMath.timecode(state.frame, view.fps) + " " + it } } }
-    val place = if (deskLayout) Modifier.align(androidx.compose.ui.AbsoluteAlignment.TopLeft).absoluteOffset(x = view.headerDp.dp - KeyNavWidth - KeyNavGap)
-    else Modifier.align(androidx.compose.ui.AbsoluteAlignment.TopRight)
-    val previous = stringResource(R.string.desk_key_previous_keyframe)
-    val next = stringResource(R.string.desk_key_next_keyframe)
-    val previousHint = if (deskLayout) deskShortcut(R.string.desk_key_previous_keyframe, deskKeys("PreviousKeyframe", "J")) else null
-    val nextHint = if (deskLayout) deskShortcut(R.string.desk_key_next_keyframe, deskKeys("NextKeyframe", "K")) else null
-    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
-        androidx.compose.foundation.layout.Row(
-            place.zIndex(2f).width(KeyNavWidth).height(RulerHeight).background(if (deskLayout) Am.Panel else Am.TimelineBg)
-                .semantics { note?.let { stateDescription = it } },
-        ) {
-            val cell = Modifier.weight(1f).fillMaxHeight()
-            BarButton(ChromeIcons.KeyPrevious, previous, cell, enabled = back, iconSize = DpSize(20.dp, 20.dp), hint = previousHint) { DeskJump.previousKey(state) }
-            BarButton(ChromeIcons.KeyNext, next, cell, enabled = ahead, iconSize = DpSize(20.dp, 20.dp), hint = nextHint) { DeskJump.nextKey(state) }
         }
     }
 }
@@ -511,22 +489,64 @@ private fun DesktopTimelineMenu(view: TimelineView) {
     var styleAt by remember { mutableStateOf<Offset?>(null) }
     val scope = rememberCoroutineScope()
     stretch?.let { StretchSheet(view.state, it) { stretch = null } }
-    styleAt?.let { p -> Box(Modifier.offset { IntOffset(p.x.roundToInt(), p.y.roundToInt()) }) { PasteStyleMenu(view.state, chosen = MultiSelect.active) { styleAt = null } } }
+    styleAt?.let { p ->
+        PasteStylePopup(
+            state = view.state,
+            position = object : androidx.compose.ui.window.PopupPositionProvider {
+                override fun calculatePosition(
+                    anchorBounds: androidx.compose.ui.unit.IntRect,
+                    windowSize: androidx.compose.ui.unit.IntSize,
+                    layoutDirection: androidx.compose.ui.unit.LayoutDirection,
+                    popupContentSize: androidx.compose.ui.unit.IntSize,
+                ) = androidx.compose.ui.unit.IntOffset(
+                    p.x.roundToInt().coerceIn(0, maxOf(0, windowSize.width - popupContentSize.width)),
+                    p.y.roundToInt().coerceIn(0, maxOf(0, windowSize.height - popupContentSize.height)),
+                )
+            },
+        ) { styleAt = null }
+    }
     val at = view.menuAt ?: return
     val state = view.state
+    val context = androidx.compose.ui.platform.LocalContext.current
     val id = view.menuId
     val layer = id?.let { state.scene.layer(it) }
     val menuColors = MenuDefaults.itemColors(textColor = Am.OnDark, disabledTextColor = Am.OnDark.copy(alpha = 0.38f))
     Box(Modifier.offset { IntOffset(at.x.roundToInt(), at.y.roundToInt()) }) {
         DropdownMenu(expanded = true, onDismissRequest = { view.menuAt = null }, containerColor = Am.Field) {
             fun close(action: () -> Unit) { view.menuAt = null; action() }
+            if (id != null && view.menuOnKey) {
+                DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.desk_key_copy_keyframes), fontSize = 14.sp) }, onClick = { close { state.copyKeyframes() } })
+                DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.desk_key_paste_keyframes), fontSize = 14.sp) }, onClick = { close { state.pasteKeyframes() } })
+                HorizontalDivider(color = Am.OnDark.copy(alpha = 0.12f))
+            }
             if (id != null) {
                 DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.timeline_cut), fontSize = 14.sp) }, onClick = { close { state.copySelected(); state.deleteChosen() } })
                 DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.crash_copy), fontSize = 14.sp) }, onClick = { close { state.copySelected() } })
             }
             DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.downloader_paste), fontSize = 14.sp) }, enabled = state.canPaste, onClick = { close { state.pasteLayer() } })
-            if (id != null) DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.menu_paste_style), fontSize = 14.sp) }, enabled = state.canPaste, onClick = { close { styleAt = at } },
-                trailingIcon = { Icon(ChromeIcons.ChevronRight, null, Modifier.size(16.dp), tint = Am.OnDarkDim) })
+            if (id != null) {
+                val styleEnabled = state.canPasteStyle
+                DropdownMenuItem(
+                    colors = menuColors,
+                    text = { Text(stringResource(R.string.menu_paste_style), fontSize = 14.sp) },
+                    enabled = styleEnabled,
+                    onClick = { close { styleToast(context, state.pasteStyleOnChosen()) } },
+                    trailingIcon = {
+                        Box(
+                            Modifier.size(28.dp).testTag("timeline-paste-style-options")
+                                .then(if (styleEnabled) Modifier.clickable(role = Role.Button) { close { styleAt = at } } else Modifier),
+                            Alignment.Center,
+                        ) {
+                            Icon(
+                                ChromeIcons.ChevronRight,
+                                stringResource(R.string.style_options),
+                                Modifier.size(16.dp),
+                                tint = if (styleEnabled) Am.OnDarkDim else Am.OnDark.copy(alpha = 0.38f),
+                            )
+                        }
+                    },
+                )
+            }
             if (id != null) {
                 DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.home_duplicate), fontSize = 14.sp) }, onClick = { close { state.duplicateChosen() } })
                 DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.timeline_split), fontSize = 14.sp) }, onClick = { close { state.split() } })
@@ -853,6 +873,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
     var hoveredKey by mutableStateOf<Pair<Long, Int>?>(null)
     var menuAt by mutableStateOf<Offset?>(null)
     var menuId by mutableStateOf<Long?>(null)
+    var menuOnKey by mutableStateOf(false)
     var renameId by mutableStateOf<Long?>(null)
     var lockMenu by mutableStateOf<Pair<Long, Offset>?>(null)
     var snapDisabled = false
@@ -1006,7 +1027,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
     private var barProject: String? = null
     private var barMedia = -1L
     private var barDivisor = -1
-    private var barEmoji = false
+    private var barEmoji = ""
     private var barBlur = false
     private var barProxies = false
     private var barGroup = 0
@@ -1017,7 +1038,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
         val project = state.projectId
         val media = state.engine.mediaRevision.value
         val divisor = state.settings.previewQuality.divisor
-        val emoji = state.settings.androidEmoji
+        val emoji = state.settings.emojiCacheKey
         val blur = state.settings.fullMotionBlur
         val proxies = state.settings.useProxies
         val group = state.groupPath.hashCode()
@@ -1055,7 +1076,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
     }
 
     fun pagePlayback() {
-        if (size.width <= headerWidth) return
+        if (size.width <= headerWidth || !state.settings.timelineAutoScroll) return
         val x = timeScale().originX
         if (x >= size.width || x < headerWidth) setViewStart(nowMs)
     }
@@ -1069,7 +1090,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
     }
 
     fun revealPlayhead() {
-        if (size.width <= headerWidth || desktopDragging) return
+        if (size.width <= headerWidth || desktopDragging || !state.settings.timelineAutoScroll) return
         val x = timeScale().originX
         if (x > size.width || x < headerWidth) setViewStart(nowMs - visibleMs * 0.1f)
     }
@@ -1081,8 +1102,8 @@ private class TimelineView(val state: EditorState, density: Density, private val
     val slider: (Boolean) -> Unit = { slide(it) }
 
     fun slide(later: Boolean) {
-        startWheelScrub()
         if (deskLayout) return setViewStart(TimelineMath.slid(viewStartMs, visibleMs, panMax, later))
+        startWheelScrub()
         state.playing = false
         dragBy(Drag.Scrub, Offset(size.width / (if (later) -4f else 4f), 0f), Offset.Zero)
         finishWheelScrub()
@@ -1399,13 +1420,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
         scrollPx = TimelineMath.centredScroll(layers.lastIndex - index, rowH, rulerH, rowsBottom)
     }
 
-    fun isCovered(at: Offset): Boolean = (covered && at.y >= panelTop) || (multiBar > 0f && at.y >= size.height - multiBar) || overKeyNav(at)
-
-    private fun overKeyNav(at: Offset): Boolean {
-        if (layers.isEmpty() || state.lookOnly || at.y >= rulerH || timingId != null) return false
-        val right = if (deskLayout) headerWidth - KeyNavGap.px else size.width.toFloat()
-        return at.x in right - KeyNavWidth.px..right
-    }
+    fun isCovered(at: Offset): Boolean = (covered && at.y >= panelTop) || (multiBar > 0f && at.y >= size.height - multiBar)
 
     fun keyNote(locale: java.util.Locale): String? {
         if (state.atEnd) return null
@@ -2079,6 +2094,7 @@ private suspend fun PointerInputScope.desktopTimelineGestures(view: TimelineView
             val plain = !command && !modifiers.isShiftPressed
             when (event.type) {
                 PointerEventType.Scroll -> {
+                    if (change.isConsumed) continue
                     if (drag == null) view.wheel(change.scrollDelta, at, modifiers.isCtrlPressed || modifiers.isMetaPressed, modifiers.isShiftPressed)
                     if (rubbering) view.rubberRefresh()
                     if (down == null) view.hover(at)
@@ -2114,6 +2130,8 @@ private suspend fun PointerInputScope.desktopTimelineGestures(view: TimelineView
                 else {
                     val id = view.clipId(pressed)
                     if (id != null) view.selectDesktop(id, false, false)
+                    if (pressed is Hit.Key) { view.state.playing = false; view.state.stepTo(pressed.frame) }
+                    view.menuOnKey = pressed is Hit.Key
                     view.menuId = id
                     view.menuAt = at
                 }

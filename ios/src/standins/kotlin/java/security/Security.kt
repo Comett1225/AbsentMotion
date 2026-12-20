@@ -50,6 +50,7 @@ abstract class MessageDigest internal constructor(val algorithm: String) {
         private val cleaner = kotlin.native.ref.createCleaner(ctx) { nativeHeap.free(it.rawPtr) }
         override val digestLength = 32
         override fun update(input: ByteArray, offset: Int, len: Int) {
+            checkRange(input.size, offset, len)
             if (len > 0) input.usePinned { CC_SHA256_Update(ctx.ptr, it.addressOf(offset), len.convert()) }
         }
         override fun digest(): ByteArray = UByteArray(32).also { out ->
@@ -67,6 +68,7 @@ abstract class MessageDigest internal constructor(val algorithm: String) {
         private val cleaner = kotlin.native.ref.createCleaner(ctx) { nativeHeap.free(it.rawPtr) }
         override val digestLength = 64
         override fun update(input: ByteArray, offset: Int, len: Int) {
+            checkRange(input.size, offset, len)
             if (len > 0) input.usePinned { CC_SHA512_Update(ctx.ptr, it.addressOf(offset), len.convert()) }
         }
         override fun digest(): ByteArray = UByteArray(64).also { out ->
@@ -84,6 +86,7 @@ abstract class MessageDigest internal constructor(val algorithm: String) {
         private val cleaner = kotlin.native.ref.createCleaner(ctx) { nativeHeap.free(it.rawPtr) }
         override val digestLength = 20
         override fun update(input: ByteArray, offset: Int, len: Int) {
+            checkRange(input.size, offset, len)
             if (len > 0) input.usePinned { CC_SHA1_Update(ctx.ptr, it.addressOf(offset), len.convert()) }
         }
         override fun digest(): ByteArray = UByteArray(20).also { out ->
@@ -101,6 +104,7 @@ abstract class MessageDigest internal constructor(val algorithm: String) {
         private val cleaner = kotlin.native.ref.createCleaner(ctx) { nativeHeap.free(it.rawPtr) }
         override val digestLength = 16
         override fun update(input: ByteArray, offset: Int, len: Int) {
+            checkRange(input.size, offset, len)
             if (len > 0) input.usePinned { CC_MD5_Update(ctx.ptr, it.addressOf(offset), len.convert()) }
         }
         override fun digest(): ByteArray = UByteArray(16).also { out ->
@@ -113,6 +117,10 @@ abstract class MessageDigest internal constructor(val algorithm: String) {
     }
 
     companion object {
+        private fun checkRange(size: Int, offset: Int, len: Int) {
+            if (offset < 0 || len < 0 || len > size - offset) throw IndexOutOfBoundsException()
+        }
+
         fun getInstance(algorithm: String): MessageDigest = when (algorithm.uppercase()) {
             "SHA-256", "SHA256" -> Sha256()
             "SHA-512", "SHA512" -> Sha512()

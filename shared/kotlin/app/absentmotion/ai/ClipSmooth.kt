@@ -491,11 +491,30 @@ internal object ClipSmooth {
         } finally {
             withContext(NonCancellable + Dispatchers.IO) {
                 finished.set(true)
-                runCatching { encoder.stop() }
-                output?.join(1_000L)
-                runCatching { encoder.release() }
-                runCatching { surface?.release() }
-                runCatching { mux.release() }
+                val worker = output
+                val joined = if (worker == null) true else {
+                    worker.join(1_500L)
+                    if (worker.isAlive) {
+                        runCatching { encoder.stop() }
+                        worker.join(1_000L)
+                    }
+                    !worker.isAlive
+                }
+                if (joined) {
+                    runCatching { encoder.stop() }
+                    runCatching { encoder.release() }
+                    runCatching { surface?.release() }
+                    runCatching { mux.release() }
+                } else {
+                    val leftSurface = surface.also { surface = null }
+                    kotlin.concurrent.thread(isDaemon = true, name = "am-smooth-reap") {
+                        runCatching { worker?.join() }
+                        runCatching { encoder.stop() }
+                        runCatching { encoder.release() }
+                        runCatching { leftSurface?.release() }
+                        runCatching { mux.release() }
+                    }
+                }
             }
         }
     }

@@ -18,6 +18,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runSkikoComposeUiTest
 import app.absentmotion.desk.DeskAppState
+import app.absentmotion.desk.DeskJump
 import app.absentmotion.editor.MultiSelect
 import app.absentmotion.editor.jumpAlong
 import app.absentmotion.model.Scene
@@ -69,16 +70,14 @@ class DeskKeyControlsTest {
             waitForIdle()
             val off = onRoot().captureToImage().toAwtImage()
             ImageIO.write(off, "png", shots.resolve("desk-off-key.png"))
-            val previous = onAllNodesWithContentDescription("Previous keyframe").onFirst()
-            val next = onAllNodesWithContentDescription("Next keyframe").onFirst()
+            assertEquals(0, onAllNodesWithContentDescription("Previous keyframe").fetchSemanticsNodes().size)
+            assertEquals(0, onAllNodesWithContentDescription("Next keyframe").fetchSemanticsNodes().size)
 
-            next.performClick()
+            runOnIdle { DeskJump.nextKey(state) }
             runOnIdle { assertEquals(18, state.frame) }
-            next.performClick()
+            runOnIdle { DeskJump.nextKey(state) }
             runOnIdle { assertEquals(36, state.frame) }
             waitForIdle()
-            val expected = "00:01:06 " + TimelineMath.keyPercent(1200, 2400, Locale.getDefault())
-            onNode(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, expected)).assertExists()
             val on = onRoot().captureToImage().toAwtImage()
             ImageIO.write(on, "png", shots.resolve("desk-on-key.png"))
             val lit = accentInRow(on)
@@ -87,21 +86,19 @@ class DeskKeyControlsTest {
             val ruler = (180 until 1280).sumOf { x -> (16 until 38).count { y -> near(on.getRGB(x, y), accent) } }
             assertTrue("percent readout pixels $ruler", ruler > 20)
 
-            next.performClick()
+            runOnIdle { DeskJump.nextKey(state) }
             runOnIdle { assertEquals(54, state.frame) }
-            next.performClick()
+            runOnIdle { DeskJump.nextKey(state) }
             runOnIdle { assertEquals(54, state.frame) }
-            previous.performClick()
+            runOnIdle { DeskJump.previousKey(state) }
             runOnIdle { assertEquals(36, state.frame) }
-            onNode(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, expected)).assertExists()
-            previous.performClick()
-            previous.performClick()
+            runOnIdle { DeskJump.previousKey(state) }
+            runOnIdle { DeskJump.previousKey(state) }
             runOnIdle { assertEquals(18, state.frame) }
-            previous.performClick()
+            runOnIdle { DeskJump.previousKey(state) }
             runOnIdle { assertEquals(18, state.frame) }
             runOnIdle { state.frame = 40 }
             waitForIdle()
-            onNode(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, expected)).assertDoesNotExist()
             ImageIO.write(onRoot().captureToImage().toAwtImage(), "png", shots.resolve("desk-between-keys.png"))
 
             runOnIdle {

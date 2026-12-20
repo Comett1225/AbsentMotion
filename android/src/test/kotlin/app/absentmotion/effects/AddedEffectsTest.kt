@@ -178,7 +178,7 @@ class AddedEffectsTest {
         val pack = pack("first.json" to first, "second.json" to second, "sub/invalid.json" to "ignored", "readme.txt" to "ignored")
         assertEquals(listOf("user.unknown.colour", "user.unknown.light"),
             readAddedEffects("pack.abmfx", pack.inputStream(), temp.root).map { it.definition.id })
-        val many = pack(*Array(21) { "$it.json" to first })
+        val many = pack(*Array(201) { "$it.json" to effect("e$it").toString() })
         assertThrows(IllegalArgumentException::class.java) { readAddedEffects("pack.abmfx", many.inputStream(), temp.root) }
     }
 
