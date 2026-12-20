@@ -1,9 +1,6 @@
 # AbsentMotion MCP Server
 
-One agent-agnostic Model Context Protocol server for the AbsentMotion repository. It exposes 509 typed tools across 23 groups over stdio and Streamable HTTP so any coding agent can inspect, edit, build, render and release the project from a reference alone.
-One agent-agnostic Model Context Protocol server for the AbsentMotion repository. It exposes 512 typed tools across 23 groups over stdio and Streamable HTTP so any coding agent can inspect, edit, build, render and release the project from a reference alone.
-One agent-agnostic Model Context Protocol server for the AbsentMotion repository. It exposes 513 typed tools across 23 groups over stdio and Streamable HTTP so any coding agent can inspect, edit, build, render and release the project from a reference alone.
-One agent-agnostic Model Context Protocol server for the AbsentMotion repository. It exposes 516 typed tools across 23 groups over stdio and Streamable HTTP so any coding agent can inspect, edit, build, render and release the project from a reference alone.
+One agent-agnostic Model Context Protocol server for the AbsentMotion repository. It exposes 532 typed tools across 26 groups over stdio and Streamable HTTP so any coding agent can inspect, edit, build, render and release the project from a reference alone.
 
 ## Install
 
@@ -77,27 +74,24 @@ Python 3.11+. Optional packages unlock extra tools: `Pillow`, `numpy`, `opencv-p
 | discord | 6 | Discord clips config, channel scan, search, MediaFire resolve, local index, download |
 | discovery | 15 | capabilities search, recipes, runtime info and audit |
 | docs | 19 | outline, toc, links, checklists, numbered counters, front matter, split/concat |
-| effects | 46 | registry, params, validation, shader stats and scans, CSV export/import, scene usage |
+| effects | 47 | registry, params, validation, shader stats and scans, CSV export/import, scene usage |
 | image | 17 | resize/crop/rotate, filters, composite, dominant colors, grid split, ssim |
 | json | 16 | dotted get/set, deep merge/diff, yaml/csv conversion, schema inference |
 | kotlin | 1 |  |
-| project | 21 | kotlin inventory, compose screens, packages, strings usage, cpp and assets |
+| project | 22 | kotlin inventory, compose screens, packages, strings usage, cpp and assets |
 | recipe | 1 |  |
 | reference | 33 | video info, stills, palettes, offsets, shot boundaries, similarity scores |
-| release | 31 | version bump, changelog, manifests, checksums, packaging, rollout plans |
+| release | 32 | version bump, changelog, manifests, checksums, packaging, rollout plans |
 | render | 34 | effect frames, scene frames, charts, GIF assembly, batch convert, vignette |
-| repo | 75 | file/symbol index, call graph, xrefs, git ops, JSONL notes, file ops |
+| repo | 76 | file/symbol index, call graph, xrefs, git ops, JSONL notes, file ops |
 | runtime | 10 | tool help, schema dump, self test, markdown reports, cache cleanup |
-| scene | 81 | Alight scene XML parse/emit, layers, keyframes, easing, camera, audio, batching |
+| scene | 83 | Alight scene XML parse/emit, layers, keyframes, easing, camera, audio, batching |
 | search | 3 | unified search across repo/docs/effects, xml/yaml/toml/json parse checks |
 | text | 22 | regex replace, diff, line edits, case, hash, base64, csv columns |
 | toml | 1 |  |
 | xml | 1 |  |
 | yaml | 1 |  |
-| **total** | **509** | 23 groups |
-| **total** | **512** | 23 groups |
-| **total** | **513** | 23 groups |
-| **total** | **516** | 23 groups |
+| **total** | **532** | 26 groups |
 
 ## Discovery
 
