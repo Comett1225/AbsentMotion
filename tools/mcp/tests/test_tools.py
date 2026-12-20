@@ -2435,8 +2435,9 @@ class NewToolsTest(unittest.TestCase):
 
     def test_qa_visual_regression(self):
         from unittest.mock import patch
+        from amcp import qa_ops
         with patch.object(REGISTRY, "call", lambda name, args, root: {"result": {"ssim": 0.98}}):
-            res = call("qa.visual_regression", actual="a.png", golden="b.png", threshold=0.95)
+            res = qa_ops.qa_visual_regression(ROOT, {"actual": "a.png", "golden": "b.png", "threshold": 0.95})
         self.assertTrue(res["ok"])
 
     def test_crash_analyze(self):
