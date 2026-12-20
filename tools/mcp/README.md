@@ -27,6 +27,26 @@ stdio (default, used by agent configs):
 python tools/mcp/server.py --root .
 ```
 
+## Desktop launcher
+
+Build the standalone single-file executable (`absentmotion-mcp.exe`):
+
+```
+python tools/mcp/build_exe.py
+```
+
+CLI:
+
+```
+absentmotion-mcp.exe serve --root <path> [--http --port 8787]
+absentmotion-mcp.exe install [--root <path>] [--agent all|claude|cursor|opencode|codex|gemini]
+absentmotion-mcp.exe verify [--root <path>]
+absentmotion-mcp.exe doctor [--json]
+absentmotion-mcp.exe version
+```
+
+See [docs/mcp-exe-guide.md](../../docs/mcp-exe-guide.md) for human and AI agent setup guides.
+
 Streamable HTTP:
 
 ```
