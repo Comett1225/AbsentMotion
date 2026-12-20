@@ -205,8 +205,9 @@ struct Layer {
     std::string label, shape, fillType, outlineShape;
     std::string mediaUri, mediaFillMode;
     MediaCrop mediaCrop;
-    int startTime = 0, endTime = 0;
-    bool hidden = false, video = false, force3d = false, mixPieces = true, alight = false;
+    int startTime = 0, endTime = 0, mediaInTime = 0;
+    float mediaSpeed = 1.0f, mediaGain = 1.0f;
+    bool hidden = false, video = false, mediaLoop = false, force3d = false, mixPieces = true, alight = false;
     Anim location, pivot, scale, rotation, skew, opacity, fillColor, tilt;
     std::vector<Property> props;
     std::shared_ptr<const LiveBoneDynamics> liveBones;
@@ -367,11 +368,20 @@ bool HasRepeat(const Layer& layer);
 bool RepeatsAlongPath(const Layer& layer);
 void RepeatCopies(const Layer& layer, double timeMs, const RepeatSpace& space, std::vector<RepeatCopy>* copies);
 
+struct AudioTrack {
+    int64_t layerId = 0;
+    std::string uri;
+    int startTime = 0, endTime = 0, inTime = 0;
+    float speed = 1.0f, gain = 1.0f;
+    bool loop = false, hidden = false, isVideo = false;
+};
+
 struct Scene {
     int width = 0, height = 0, fps = 30, totalTime = 0;
     bool depthOrder = false, pieceOrder = false;
     uint32_t bgColor = 0;
     std::vector<Layer> layers;
+    std::vector<AudioTrack> audioTracks;
     std::map<std::string, int> mediaOrientation;
     std::vector<double> beats;
 
