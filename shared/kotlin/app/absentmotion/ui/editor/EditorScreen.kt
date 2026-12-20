@@ -163,6 +163,7 @@ private fun EditorBody(state: EditorState, onExit: () -> Unit) {
     }
     LaunchedEffect(state.panel, state.selectedId) {
         state.easingOpen = false
+        state.valueCurveOpen = false
         state.keypad = null
         if (state.panel == EditorPanel.Tools && state.drawing !is app.absentmotion.editor.PointMode) state.keyTarget = null
     }
@@ -378,6 +379,7 @@ private val MinLower = 140.dp
 
 @Composable
 internal fun LowerPanels(state: EditorState, addLibrary: AddLibrary, top: Boolean = false, transitionHere: Boolean = true) {
+    val curveOverlay = state.easingOpen || state.valueCurveOpen
     Swap(
         when {
             state.sourcePick != null -> "pick"
@@ -385,15 +387,15 @@ internal fun LowerPanels(state: EditorState, addLibrary: AddLibrary, top: Boolea
             state.addOpen -> "add"
             MultiSelect.active -> "multi"
             state.selectedId == null -> "button"
-            state.panel == EditorPanel.Tools -> if (state.volumeOpen) "volume" to state.easingOpen else "tools"
-            else -> state.panel to state.easingOpen
+            state.panel == EditorPanel.Tools -> if (state.volumeOpen) "volume" to curveOverlay else "tools"
+            else -> Triple(state.panel, state.easingOpen, state.valueCurveOpen)
         },
         Modifier.fillMaxSize(),
     ) {
         val rail = LocalRail.current
         val lower = Modifier.align(if (top) Alignment.TopCenter else Alignment.BottomCenter).fillMaxWidth().pointerInput(Unit) {}.tutorialGuard(any = true)
-        val tall = (top && (rail || !state.easingOpen) && (state.panel == EditorPanel.Blending || state.panel == EditorPanel.Effects || state.panel == EditorPanel.MoveTransform || (rail && state.panel == EditorPanel.BorderShadow))) ||
-            (state.panel == EditorPanel.SpriteController && !state.easingOpen)
+        val tall = (top && (rail || !curveOverlay) && (state.panel == EditorPanel.Blending || state.panel == EditorPanel.Effects || state.panel == EditorPanel.MoveTransform || (rail && state.panel == EditorPanel.BorderShadow))) ||
+            (state.panel == EditorPanel.SpriteController && !curveOverlay)
         val nativeScale = rail && (state.panel == EditorPanel.Effects || state.panel == EditorPanel.BorderShadow || state.panel == EditorPanel.Blending)
         when {
             state.sourcePick != null -> SourcePickBar(state, lower)

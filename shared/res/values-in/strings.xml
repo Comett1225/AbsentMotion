@@ -3528,4 +3528,13 @@
     <string name="style_options">Opsi Tempel Gaya</string>
     <string name="style_locked">Layer target terkunci</string>
     <string name="settings_computer_layout">Tata letak komputer dengan keyboard atau mouse</string>
+    <string name="easing_save_preset">Simpan preset kurva</string>
+    <string name="easing_save_preset_hint">Nama preset</string>
+    <string name="easing_saved_presets">Preset kurva saya</string>
+    <string name="easing_saved_empty">Belum ada preset kurva tersimpan. Buka menu kurva untuk menyimpan kurva favorit.</string>
+    <string name="curve_editor_title">Curve Editor Nilai</string>
+    <string name="curve_editor_add_key">+ Keyframe</string>
+    <string name="curve_mode_value">VALUE</string>
+    <string name="curve_mode_speed">SPEED</string>
+    <string name="curve_open_easing">Easing</string>
 </resources>

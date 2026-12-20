@@ -3528,4 +3528,13 @@
     <string name="style_options">스타일 붙여넣기 옵션</string>
     <string name="style_locked">대상 레이어가 잠겨 있습니다</string>
     <string name="settings_computer_layout">키보드 또는 마우스 사용 시 컴퓨터 레이아웃</string>
+    <string name="easing_save_preset">Save curve preset</string>
+    <string name="easing_save_preset_hint">Preset name</string>
+    <string name="easing_saved_presets">My curve presets</string>
+    <string name="easing_saved_empty">No saved curve presets yet. Open Easing overflow menu to save a favorite curve.</string>
+    <string name="curve_editor_title">Value Curve Editor</string>
+    <string name="curve_editor_add_key">+ Keyframe</string>
+    <string name="curve_mode_value">VALUE</string>
+    <string name="curve_mode_speed">SPEED</string>
+    <string name="curve_open_easing">Easing</string>
 </resources>

@@ -298,8 +298,9 @@ private fun RailEditorBody(state: EditorState, onExit: () -> Unit, addLibrary: A
                     }
                 }
             }) { PanelRail(state, Modifier.fillMaxSize()) }
+            val curveOpen = state.easingOpen || state.valueCurveOpen
             AnimatedVisibility(
-                visible = state.easingOpen,
+                visible = curveOpen,
                 enter = fadeIn(tween(140)),
                 exit = fadeOut(tween(130)),
             ) {
@@ -307,11 +308,11 @@ private fun RailEditorBody(state: EditorState, onExit: () -> Unit, addLibrary: A
                     Modifier.fillMaxSize()
                         .padding(end = if (dock == null) SideWidth + SideRailWidth else SideRailWidth)
                         .background(Color.Black.copy(alpha = 0.22f))
-                        .pointerInput(Unit) { detectTapGestures { state.easingOpen = false } },
+                        .pointerInput(Unit) { detectTapGestures { state.easingOpen = false; state.valueCurveOpen = false } },
                 )
             }
             AnimatedVisibility(
-                visible = state.easingOpen,
+                visible = curveOpen,
                 modifier = Modifier.align(Alignment.BottomStart).padding(start = LeftRailWidth + 12.dp, bottom = 16.dp),
                 enter = scaleIn(
                     animationSpec = spring(dampingRatio = 0.72f, stiffness = 420f),
@@ -330,7 +331,13 @@ private fun RailEditorBody(state: EditorState, onExit: () -> Unit, addLibrary: A
                         .shadow(20.dp, bubbleShape).clip(bubbleShape).border(1.dp, Am.FieldHi, bubbleShape).background(Am.Field)
                         .pointerInput(Unit) { detectTapGestures { } },
                 ) {
-                    EasingPanel(state, Modifier.fillMaxSize())
+                    if (state.valueCurveOpen) {
+                        state.selected?.let { sel ->
+                            app.absentmotion.ui.editor.panels.ValueCurvePanel(state, sel, state.keyTarget?.ref, Modifier.fillMaxSize())
+                        }
+                    } else {
+                        EasingPanel(state, Modifier.fillMaxSize())
+                    }
                 }
             }
         }
