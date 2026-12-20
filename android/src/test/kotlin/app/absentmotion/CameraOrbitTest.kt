@@ -170,9 +170,7 @@ class CameraOrbitTest {
             linkedMapOf("id" to "11", "label" to "Kamera 1", "startTime" to "0", "endTime" to "4000"),
             listOf(
                 XmlNode("transform", children = listOf(
-                    XmlNode("locationX", linkedMapOf("value" to "45")),
-                    XmlNode("locationY", linkedMapOf("value" to "-10")),
-                    XmlNode("locationZ", linkedMapOf("value" to "2977.5476")),
+                    XmlNode("location", linkedMapOf("value" to "45,-10,2977.5476")),
                 )),
                 XmlNode("fov", linkedMapOf("value" to "60")),
             ),
@@ -185,7 +183,7 @@ class CameraOrbitTest {
         val scene = Scene(XmlNode("scene", linkedMapOf("width" to "1920", "height" to "1080", "fps" to "60", "totalTime" to "4000"), listOf(target, cam, child)))
             .applyCameraOrbit(11L, 0, true, 10L, true, true, true, false, false, false)
             .update(11L) {
-                it.withLocationAxis(0, 45f).withLocationAxis(1, -10f).withLocationAxis(2, 2977.5476f)
+                it.withTransform("location", 45f, -10f, 2977.5476f)
             }
         val before = scene.place(scene.layer(12L)!!, 0)
         val reparented = scene.rebased(scene.layer(12L)!!, 11L, 0)!!
