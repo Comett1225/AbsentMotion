@@ -2421,6 +2421,107 @@ class NewToolsTest(unittest.TestCase):
         self.assertTrue(res["ok"])
         self.assertEqual(res["unhandled_count"], 0)
         self.assertGreater(len(res["detected_issues"]), 0)
+    def test_device_install(self):
+        from unittest.mock import patch
+        from amcp import qa_ops
+        apk = WORK / "fake.apk"
+        apk.parent.mkdir(parents=True, exist_ok=True)
+        apk.write_bytes(b"apk")
+        with patch.object(qa_ops, "_run_adb", lambda args, timeout=60: "Success"):
+            res = call("device.install", apk=str(apk))
+        self.assertEqual(res["output"], "Success")
+
+    def test_device_screenshot(self):
+        from unittest.mock import patch
+        from amcp import qa_ops
+        with patch.object(qa_ops, "_run_adb", lambda args, timeout=60: ""):
+            res = call("device.screenshot", output="unit_screen.png")
+        self.assertTrue(res["path"].endswith("unit_screen.png"))
+
+    def test_device_logcat_tail(self):
+        from unittest.mock import patch
+        from amcp import qa_ops
+        with patch.object(qa_ops, "_run_adb", lambda args, timeout=60: "line1\nline2"):
+            res = call("device.logcat_tail", lines=2)
+        self.assertEqual(res["count"], 2)
+
+    def test_device_ui_dump(self):
+        from unittest.mock import patch
+        from amcp import qa_ops
+        with patch.object(qa_ops, "_run_adb", lambda args, timeout=60: ""):
+            res = call("device.ui_dump", output="unit_ui.xml")
+        self.assertTrue(res["path"].endswith("unit_ui.xml"))
+
+    def test_qa_visual_regression(self):
+        from unittest.mock import patch
+        from amcp import qa_ops
+        with patch.object(REGISTRY, "call", lambda name, args, root: {"result": {"ssim": 0.98}}):
+            res = qa_ops.qa_visual_regression(ROOT, {"actual": "a.png", "golden": "b.png", "threshold": 0.95})
+        self.assertTrue(res["ok"])
+
+    def test_crash_analyze(self):
+        trace = "java.lang.NullPointerException: boom\n    at app.absentmotion.ai.BestCutout.run(BestCutout.kt:95)"
+        res = call("crash.analyze", trace=trace, blame=False)
+        self.assertEqual(res["count"], 1)
+        self.assertIn("BestCutout.kt", str(res["suspects"][0]["repo_path"]))
+
+    def test_perf_track(self):
+        call("perf.track", action="reset")
+        r1 = call("perf.track", action="record", preset="layers-8192", p50_ms=10.0)
+        self.assertFalse(r1["regression_alert"])
+        r2 = call("perf.track", action="record", preset="layers-8192", p50_ms=12.0)
+        self.assertTrue(r2["regression_alert"])
+        chk = call("perf.track", action="check", preset="layers-8192")
+        self.assertTrue(chk["regression_alert"])
+        call("perf.track", action="reset")
+
+    def test_effects_autotest(self):
+        res = call("effects.autotest", effects=["missing_fx"])
+        self.assertEqual(res["checked"], 1)
+        self.assertEqual(res["failed"], 1)
+
+    def test_scene_diff(self):
+        a = WORK / "diff_a.xml"
+        b = WORK / "diff_b.xml"
+        a.parent.mkdir(parents=True, exist_ok=True)
+        a.write_text('<scene><shape id="1" label="A" startTime="0" endTime="100"/></scene>', encoding="utf-8")
+        b.write_text('<scene><shape id="1" label="B" startTime="0" endTime="100"/><shape id="2" label="New" startTime="0" endTime="50"/></scene>', encoding="utf-8")
+        res = call("scene.diff", before=str(a), after=str(b))
+        self.assertEqual(res["added"], ["2"])
+        self.assertEqual(len(res["changed"]), 1)
+
+    def test_scene_undo(self):
+        snap = WORK / "snap.xml"
+        tgt = WORK / "tgt.xml"
+        snap.parent.mkdir(parents=True, exist_ok=True)
+        snap.write_text("<scene/>", encoding="utf-8")
+        res = call("scene.undo", snapshot=str(snap), target=str(tgt))
+        self.assertTrue(tgt.is_file())
+        self.assertGreater(res["bytes"], 0)
+
+    def test_asset_iconset(self):
+        from PIL import Image
+        src = WORK / "icon_src.png"
+        src.parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGBA", (64, 64), (255, 0, 0, 255)).save(src)
+        res = call("asset.iconset", source=str(src))
+        self.assertEqual(res["count"], 6)
+
+    def test_runtime_onboarding(self):
+        res = call("runtime.onboarding")
+        self.assertTrue(res["ready"])
+        self.assertGreaterEqual(res["tools"], 550)
+
+    def test_changelog_check(self):
+        res = call("changelog.check", limit=5)
+        self.assertIn("missing_count", res)
+
+    def test_github_mirror_status(self):
+        from unittest.mock import patch, MagicMock
+        fake = MagicMock(returncode=0, stdout="[]")
+        with patch("subprocess.run", return_value=fake):
+            res = call("github.mirror_status")
+        self.assertEqual(res["upstream_open"], 0)
 
     def _wav_fixture(self):
         import struct, wave
