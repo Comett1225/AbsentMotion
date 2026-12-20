@@ -13,6 +13,7 @@
 #include "include/core/SkShader.h"
 #include "include/core/SkVertices.h"
 #include "depth.h"
+#include "gpu3d.h"
 #include "scene.h"
 
 namespace am {
@@ -982,6 +983,137 @@ void DrawModel(SkCanvas* canvas, const Layer& l, double timeMs, float alpha, con
         canvas->drawVertices(builder.detach(), SkBlendMode::kModulate, paint);
     }
     canvas->restore();
+}
+
+bool CollectModelGpu3d(const Layer& l, double timeMs, float alpha, const MediaPictures& pictures, gpu3d::Pass* outPass) {
+    if (!outPass) return false;
+    auto found = Models().find(l.mediaUri);
+    if (found == Models().end() || !l.placed || !l.sight.layers || !l.sight.layer) return false;
+    const Model& m = *found->second;
+    if (m.positions.empty() || m.triangles.empty()) return true;
+
+    const Placement wp = EffectivePlacement(*l.sight.layers, *l.sight.layer, timeMs);
+    const float t = l.localTime(timeMs);
+    const float size = l.value("size", 0, t, 200);
+    const SkM44 spin = Spin(l, timeMs);
+    const float sx = wp.scale.fX, sy = wp.scale.fY;
+    const float sz = std::sqrt(std::fabs(sx * sy));
+    const SkM44 worldRot = SkM44::Rotate({0, 0, 1}, wp.rotation * kRadians) * wp.tilt;
+    const SkM44 worldMat = SkM44::Translate(wp.location.fX, wp.location.fY, wp.z) * worldRot *
+                           SkM44::Scale(sx, sy, sz) * SkM44::Translate(-wp.pivot.fX, -wp.pivot.fY) *
+                           spin * SkM44::Scale(size, size, size);
+    const SkM44 unscale = SkM44::Scale(sx != 0 ? 1 / sx : 0, sy != 0 ? 1 / sy : 0, sz != 0 ? 1 / sz : 0);
+    const SkM44 worldNormalMat = worldRot * unscale * spin;
+
+    const LightSet lights = SceneLights(*l.sight.layers, timeMs);
+    if (lights.count > 0 && outPass->lightCount == 0) {
+        outPass->lightCount = std::min(lights.count, (int)outPass->lights.size());
+        for (int i = 0; i < outPass->lightCount; i++) {
+            const Light& src = lights.lights[(size_t)i];
+            gpu3d::Light& dst = outPass->lights[(size_t)i];
+            dst.type = src.type;
+            dst.position = src.position;
+            dst.direction = src.direction;
+            dst.color = src.color;
+            dst.intensity = src.intensity;
+            dst.falloff = src.falloff;
+        }
+    }
+
+    const float angle = l.value("lightAngle", 0, t, 135) * kRadians;
+    const SkV3 defaultDir = SkV3{std::cos(angle), -std::sin(angle), -1.2f}.normalize();
+    const float ambient = l.value("ambient", 0, t, 0.35f);
+    const float intensity = l.value("intensity", 0, t, 1.0f);
+    const float centerDepth = outPass->camera.eye.map(wp.location.fX, wp.location.fY, wp.z, 1.0f).z;
+    const float clampedAlpha = std::clamp(alpha, 0.0f, 1.0f);
+
+    const Shape shape = Posed(m, l, t, timeMs);
+    const float* vertexAt = shape.positions(m);
+    const float* normalAt = shape.normals(m);
+
+    std::vector<uint32_t> tints;
+    if (!l.tints.empty() && !m.parts.empty()) {
+        int most = -1;
+        for (const auto& [index, tint] : l.tints) most = std::max(most, index);
+        most = std::min(most, *std::max_element(m.parts.begin(), m.parts.end()));
+        if (most >= 0) tints.assign((size_t)most + 1, 0xffffffffu);
+        for (const auto& [index, tint] : l.tints) {
+            if (index >= 0 && (size_t)index < tints.size()) tints[(size_t)index] = tint;
+        }
+    }
+
+    const size_t vertCount = m.positions.size() / 3;
+    const size_t normCount = m.normals.size() / 3;
+    const size_t uvCount = m.uvs.size() / 2;
+    const size_t colorCount = m.colors.size();
+
+    std::vector<SkV3> wPos(vertCount), wNorm(vertCount);
+    for (size_t v = 0; v < vertCount; v++) {
+        const SkV4 p4 = worldMat.map(vertexAt[v * 3], vertexAt[v * 3 + 1], vertexAt[v * 3 + 2], 1.0f);
+        wPos[v] = {p4.x, p4.y, p4.z};
+        if (v < normCount) {
+            const SkV4 n4 = worldNormalMat.map(normalAt[v * 3], normalAt[v * 3 + 1], normalAt[v * 3 + 2], 0.0f);
+            wNorm[v] = {n4.x, n4.y, n4.z};
+        } else {
+            wNorm[v] = {0.0f, 0.0f, 1.0f};
+        }
+    }
+
+    std::map<int, gpu3d::MeshBatch> bySlot;
+    const size_t triCount = m.triangles.size() / 3;
+    for (size_t f = 0; f < triCount; f++) {
+        const int a = m.triangles[f * 3 + 0];
+        const int b = m.triangles[f * 3 + 1];
+        const int c = m.triangles[f * 3 + 2];
+        if (a < 0 || b < 0 || c < 0 ||
+            (size_t)a >= vertCount || (size_t)b >= vertCount || (size_t)c >= vertCount) {
+            continue;
+        }
+        const int slot = f < m.slots.size() ? m.slots[f] : -1;
+        auto [it, inserted] = bySlot.try_emplace(slot);
+        gpu3d::MeshBatch& batch = it->second;
+        if (inserted) {
+            if (slot >= 0) batch.texture = pictures(l.mediaUri + "#" + std::to_string(slot), 0);
+            batch.opacity = clampedAlpha;
+            batch.centerDepth = centerDepth;
+            batch.twoSided = m.twoSided;
+            batch.mirrorWinding = (sx * sy < 0.0f);
+            batch.useSceneLights = lights.count > 0;
+            batch.defaultLightDir = defaultDir;
+            batch.defaultAmbient = ambient;
+            batch.defaultIntensity = intensity;
+        }
+        const int part = (f < m.parts.size() && !tints.empty()) ? m.parts[f] : -1;
+        const uint32_t tint = (part >= 0 && (size_t)part < tints.size()) ? tints[(size_t)part] : 0xffffffffu;
+
+        const int corners[3] = {a, b, c};
+        for (int i = 0; i < 3; i++) {
+            const int v = corners[i];
+            const uint32_t rawC = (size_t)v < colorCount ? m.colors[(size_t)v] : 0xffffffffu;
+            const uint32_t vc = tint == 0xffffffffu ? rawC : Tinted(rawC, tint);
+            gpu3d::MeshVertex mv;
+            mv.x = wPos[(size_t)v].x;
+            mv.y = wPos[(size_t)v].y;
+            mv.z = wPos[(size_t)v].z;
+            mv.nx = wNorm[(size_t)v].x;
+            mv.ny = wNorm[(size_t)v].y;
+            mv.nz = wNorm[(size_t)v].z;
+            mv.u = (size_t)v < uvCount ? m.uvs[(size_t)v * 2 + 0] : 0.0f;
+            mv.v = (size_t)v < uvCount ? m.uvs[(size_t)v * 2 + 1] : 0.0f;
+            mv.a = ((vc >> 24) & 0xffu) / 255.0f;
+            mv.r = ((vc >> 16) & 0xffu) / 255.0f;
+            mv.g = ((vc >> 8) & 0xffu) / 255.0f;
+            mv.b = (vc & 0xffu) / 255.0f;
+            batch.vertices.push_back(mv);
+        }
+    }
+
+    for (auto& [slot, batch] : bySlot) {
+        if (!batch.vertices.empty()) {
+            outPass->meshes.push_back(std::move(batch));
+        }
+    }
+    return true;
 }
 
 }
