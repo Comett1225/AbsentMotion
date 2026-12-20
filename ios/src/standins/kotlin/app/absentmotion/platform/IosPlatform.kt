@@ -103,7 +103,9 @@ fun SceneSurface(engine: app.absentmotion.engine.EngineThread, divisor: Int, siz
         val w = Math.round(frame.width * s)
         val h = Math.round(frame.height * s)
         drawImage(frame, dstOffset = IntOffset(Math.round((box.width - w) / 2), Math.round((box.height - h) / 2)), dstSize = IntSize(w, h))
-    })
+    }) {
+        SceneLoadingOverlay(waiting = engine.frame == null, key = stillKey)
+    }
 }
 
 fun fontFamily(library: app.absentmotion.fonts.FontLibrary, name: String) = library.composeFamily(name)
