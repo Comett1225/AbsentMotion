@@ -2114,6 +2114,93 @@ class NewToolsTest(unittest.TestCase):
     def test_yaml_parse_check(self):
         self._probe("yaml.parse_check", {"path": ".github"}, True)
 
+    def _ai_rt_fixture(self, name, framework="onnx"):
+        import hashlib
+        from amcp import ai_runtime_ops
+        data = f"fake-{name}".encode("utf-8")
+        digest = hashlib.sha256(data).hexdigest()
+        call("ai_rt.models", action="register", name=name, task="test", url="https://example.invalid/m.bin", sha256=digest, size_bytes=len(data), framework=framework)
+        entry = ai_runtime_ops._find_model(ROOT, name)
+        target = ai_runtime_ops._model_file(ROOT, entry)
+        target.write_bytes(data)
+        sample = WORK / "ai_sample.png"
+        sample.parent.mkdir(parents=True, exist_ok=True)
+        sample.write_bytes(b"png")
+        return sample, digest
+
+    def test_ai_rt_models(self):
+        from io import BytesIO
+        from unittest.mock import patch
+        from amcp import ai_runtime_ops
+        import hashlib
+        body = b"model-payload-123"
+        digest = hashlib.sha256(body).hexdigest()
+        call("ai_rt.models", action="register", name="unit-model", task="cutout", url="https://example.invalid/unit.onnx", sha256=digest, size_bytes=len(body), framework="onnx")
+        class FakeResp(BytesIO):
+            def __enter__(self):
+                return self
+            def __exit__(self, *exc):
+                return False
+        with patch.object(ai_runtime_ops, "_http_open", lambda req, timeout=60: FakeResp(body)):
+            dl = call("ai_rt.models", action="download", name="unit-model")
+        self.assertEqual(dl["sha256"], digest)
+        ver = call("ai_rt.models", action="verify", name="unit-model")
+        self.assertTrue(ver["ok"])
+        listed = call("ai_rt.models", action="list")
+        self.assertGreaterEqual(listed["count"], 10)
+        rem = call("ai_rt.models", action="remove", name="unit-model")
+        self.assertTrue(rem["removed"])
+
+    def test_ai_rt_cutout(self):
+        from unittest.mock import patch
+        from amcp import ai_runtime_ops
+        sample, _ = self._ai_rt_fixture("cutout")
+        with patch.object(ai_runtime_ops, "_require_runtime", lambda fw: ["CPUExecutionProvider"]):
+            res = call("ai_rt.cutout", input=str(sample), model="cutout", quality="best", tiled=True)
+        self.assertEqual(res["task"], "cutout")
+        self.assertTrue(res["output"].endswith(".png"))
+
+    def test_ai_rt_enhance(self):
+        from unittest.mock import patch
+        from amcp import ai_runtime_ops
+        sample, _ = self._ai_rt_fixture("realesrgan-x2")
+        with patch.object(ai_runtime_ops, "_require_runtime", lambda fw: ["CPUExecutionProvider"]):
+            res = call("ai_rt.enhance", input=str(sample), scale=2)
+        self.assertEqual(res["task"], "enhance")
+
+    def test_ai_rt_denoise(self):
+        from unittest.mock import patch
+        from amcp import ai_runtime_ops
+        sample, _ = self._ai_rt_fixture("dpdfnet")
+        with patch.object(ai_runtime_ops, "_require_runtime", lambda fw: ["CPUExecutionProvider"]):
+            res = call("ai_rt.denoise", input=str(sample), strength=80)
+        self.assertEqual(res["task"], "denoise")
+
+    def test_ai_rt_interpolate(self):
+        from unittest.mock import patch
+        from amcp import ai_runtime_ops
+        sample, _ = self._ai_rt_fixture("rife")
+        with patch.object(ai_runtime_ops, "_require_runtime", lambda fw: ["CPUExecutionProvider"]):
+            res = call("ai_rt.interpolate", input=str(sample), times=2)
+        self.assertEqual(res["task"], "interpolate")
+
+    def test_ai_rt_remove_object(self):
+        from unittest.mock import patch
+        from amcp import ai_runtime_ops
+        sample, _ = self._ai_rt_fixture("migan-512")
+        with patch.object(ai_runtime_ops, "_require_runtime", lambda fw: ["CPUExecutionProvider"]):
+            res = call("ai_rt.remove_object", input=str(sample), mask=str(sample), model="migan-512")
+        self.assertEqual(res["task"], "remove_object")
+
+    def test_ai_rt_captions(self):
+        from unittest.mock import patch
+        from amcp import ai_runtime_ops
+        sample, _ = self._ai_rt_fixture("whisper-small", framework="faster-whisper")
+        with patch.object(ai_runtime_ops, "_require_runtime", lambda fw: ["CPUExecutionProvider"]):
+            res = call("ai_rt.captions", input=str(sample), language="ru")
+        self.assertEqual(res["task"], "captions")
+        self.assertTrue(res["output"].endswith(".srt"))
+
 
 if __name__ == "__main__":
     unittest.main()
