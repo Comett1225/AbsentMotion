@@ -230,7 +230,32 @@ fun Regex.matchValues(text: CharSequence): Sequence<String> = sequence {
 
 private val PathToken = Regex("[MLHVCSQTAZmlhvcsqtaz]|-?\\d*\\.?\\d+(?:[eE][-+]?\\d+)?")
 
+internal object SvgPathCache {
+    private const val MAX_ENTRIES = 128
+    private const val MAX_PATH_CHARS = 100_000
+    private val map = object : LinkedHashMap<String, List<Contour>>(MAX_ENTRIES, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, List<Contour>>?): Boolean = size > MAX_ENTRIES
+    }
+
+    @Synchronized fun get(d: String): List<Contour>? = if (d.length > MAX_PATH_CHARS) null else map[d]
+
+    @Synchronized fun put(d: String, contours: List<Contour>) {
+        if (d.length <= MAX_PATH_CHARS) map[d] = contours
+    }
+
+    @Synchronized fun clear() = map.clear()
+
+    @Synchronized fun size(): Int = map.size
+}
+
 fun parseSvgPath(d: String): List<Contour> {
+    SvgPathCache.get(d)?.let { return it }
+    val result = parseSvgPathUncached(d)
+    SvgPathCache.put(d, result)
+    return result
+}
+
+private fun parseSvgPathUncached(d: String): List<Contour> {
     val tokens = PathToken.matchValues(d).take(500_000).toMutableList()
     val out = ArrayList<Contour>()
     var knots = ArrayList<Knot>()
