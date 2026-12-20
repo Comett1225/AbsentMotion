@@ -2402,6 +2402,59 @@ class NewToolsTest(unittest.TestCase):
         self.assertIn("keys", res)
         self.assertIsInstance(res["keys"], dict)
 
+    def test_device_install(self):
+        from unittest.mock import patch
+        from amcp import qa_ops
+        apk = WORK / "fake.apk"
+        apk.parent.mkdir(parents=True, exist_ok=True)
+        apk.write_bytes(b"apk")
+        with patch.object(qa_ops, "_run_adb", lambda args, timeout=60: "Success"):
+            res = call("device.install", apk=str(apk))
+        self.assertEqual(res["output"], "Success")
+
+    def test_device_screenshot(self):
+        from unittest.mock import patch
+        from amcp import qa_ops
+        with patch.object(qa_ops, "_run_adb", lambda args, timeout=60: ""):
+            res = call("device.screenshot", output="unit_screen.png")
+        self.assertTrue(res["path"].endswith("unit_screen.png"))
+
+    def test_device_logcat_tail(self):
+        from unittest.mock import patch
+        from amcp import qa_ops
+        with patch.object(qa_ops, "_run_adb", lambda args, timeout=60: "line1\nline2"):
+            res = call("device.logcat_tail", lines=2)
+        self.assertEqual(res["count"], 2)
+
+    def test_device_ui_dump(self):
+        from unittest.mock import patch
+        from amcp import qa_ops
+        with patch.object(qa_ops, "_run_adb", lambda args, timeout=60: ""):
+            res = call("device.ui_dump", output="unit_ui.xml")
+        self.assertTrue(res["path"].endswith("unit_ui.xml"))
+
+    def test_qa_visual_regression(self):
+        from unittest.mock import patch
+        with patch.object(REGISTRY, "call", lambda name, args, root: {"result": {"ssim": 0.98}}):
+            res = call("qa.visual_regression", actual="a.png", golden="b.png", threshold=0.95)
+        self.assertTrue(res["ok"])
+
+    def test_crash_analyze(self):
+        trace = "java.lang.NullPointerException: boom\n    at app.absentmotion.ai.BestCutout.run(BestCutout.kt:95)"
+        res = call("crash.analyze", trace=trace, blame=False)
+        self.assertEqual(res["count"], 1)
+        self.assertIn("BestCutout.kt", str(res["suspects"][0]["repo_path"]))
+
+    def test_perf_track(self):
+        call("perf.track", action="reset")
+        r1 = call("perf.track", action="record", preset="layers-8192", p50_ms=10.0)
+        self.assertFalse(r1["regression_alert"])
+        r2 = call("perf.track", action="record", preset="layers-8192", p50_ms=12.0)
+        self.assertTrue(r2["regression_alert"])
+        chk = call("perf.track", action="check", preset="layers-8192")
+        self.assertTrue(chk["regression_alert"])
+        call("perf.track", action="reset")
+
     def _wav_fixture(self):
         import struct, wave
         p = WORK / "unit_audio.wav"
