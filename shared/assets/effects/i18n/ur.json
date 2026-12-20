@@ -175,6 +175,103 @@
     "terminal": "ٹرمینل"
    }
   },
+  "audiospectrum": {
+   "aliases": [
+    "اسپیکٹرم",
+    "ویژولائزر",
+    "ایکوالائزر",
+    "eq",
+    "fft",
+    "آڈیو",
+    "ویو فارم",
+    "بارز"
+   ],
+   "description": "Renders an audio-reactive frequency spectrum (Bars, Line Wave, Dots, or Circular Polar Ring) using a 2048-point Hann-windowed FFT driven by your project audio or video tracks.",
+   "name": "Audio Spectrum",
+   "params": {
+    "bands": {
+     "label": "Bands"
+    },
+    "composite": {
+     "label": "Composite on Original"
+    },
+    "display": {
+     "label": "Display",
+     "options": [
+      "Bars",
+      "Line",
+      "Dots"
+     ]
+    },
+    "endX": {
+     "label": "End X"
+    },
+    "endY": {
+     "label": "End Y"
+    },
+    "height": {
+     "label": "Max Height"
+    },
+    "hueInterp": {
+     "label": "Hue Cycle"
+    },
+    "insideColor": {
+     "label": "Inside Color"
+    },
+    "outsideColor": {
+     "label": "Outside Color"
+    },
+    "polar": {
+     "label": "Circular (Polar)"
+    },
+    "sensitivity": {
+     "label": "Sensitivity"
+    },
+    "side": {
+     "label": "Side",
+     "options": [
+      "Side A",
+      "Side B",
+      "Both Sides"
+     ]
+    },
+    "smoothing": {
+     "label": "Smoothing"
+    },
+    "softness": {
+     "label": "Softness"
+    },
+    "source": {
+     "label": "Audio Source",
+     "options": [
+      "Auto",
+      "This Layer",
+      "First with Audio"
+     ]
+    },
+    "startX": {
+     "label": "Start X"
+    },
+    "startY": {
+     "label": "Start Y"
+    },
+    "thickness": {
+     "label": "Thickness"
+    }
+   },
+   "presets": {
+    "chunky": "Chunky",
+    "classic-bars": "Classic Bars",
+    "dense": "Dense",
+    "dots": "Dots",
+    "double-line": "Double Line",
+    "inner-ring": "Inner Ring",
+    "line-wave": "Line Wave",
+    "mirror": "Mirror",
+    "polar-ring": "Polar Ring",
+    "soft-glow": "Soft Glow"
+   }
+  },
   "autoshake": {
    "description": "لیئر کو مقررہ حدود میں وقت کے ساتھ بے ترتیب طور پر حرکت دیتا ہے۔",
    "name": "آٹو شیک",

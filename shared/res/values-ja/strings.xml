@@ -2559,6 +2559,8 @@
     <string name="effect_section_back">レイヤーの裏面</string>
     <string name="effect_section_colorblend">色とブレンド</string>
     <string name="effect_section_randomization">ランダム化</string>
+    <string name="effect_section_style">スタイル</string>
+    <string name="effect_section_colors">色</string>
     <string name="palettes">パレット</string>
     <string name="palette_untitled">名称未設定</string>
     <string name="palette_new">新規</string>

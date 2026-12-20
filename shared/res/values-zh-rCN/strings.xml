@@ -2559,6 +2559,8 @@
     <string name="effect_section_back">图层背面</string>
     <string name="effect_section_colorblend">颜色与混合</string>
     <string name="effect_section_randomization">随机化</string>
+    <string name="effect_section_style">样式</string>
+    <string name="effect_section_colors">颜色</string>
     <string name="palettes">调色板</string>
     <string name="palette_untitled">未命名</string>
     <string name="palette_new">新建</string>

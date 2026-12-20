@@ -2623,6 +2623,8 @@
     <string name="effect_section_back">Verso da camada</string>
     <string name="effect_section_colorblend">Cor e mesclagem</string>
     <string name="effect_section_randomization">Aleatorização</string>
+    <string name="effect_section_style">Estilo</string>
+    <string name="effect_section_colors">Cores</string>
     <string name="palettes">Paletas</string>
     <string name="palette_untitled">Sem título</string>
     <string name="palette_new">Nova</string>

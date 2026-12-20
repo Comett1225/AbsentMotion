@@ -13,6 +13,7 @@
 #include <string>
 #include <vector>
 
+#include "audiospectrum.h"
 #include "easing.h"
 #include "engine.h"
 #include "gl_yuv.h"
@@ -508,6 +509,24 @@ JNIEXPORT jboolean JNICALL JNI_FN(nativeSetModel)(JNIEnv* env, jclass, jbyteArra
                     am::SetModelParts(model.get(), ints(parts), ints(skinInts), floats(skinFloats));
     if (ok) am::SetModel(key, std::move(model));
     return ok;
+}
+
+JNIEXPORT jboolean JNICALL JNI_FN(nativeSetAudioPcm)(JNIEnv* env, jclass, jbyteArray uri, jint sampleRate, jfloatArray mono) {
+    std::string key((size_t)env->GetArrayLength(uri), '\0');
+    env->GetByteArrayRegion(uri, 0, (jsize)key.size(), reinterpret_cast<jbyte*>(key.data()));
+    if (!mono) {
+        am::audiospectrum::ClearPcm(key);
+        return true;
+    }
+    const jsize len = env->GetArrayLength(mono);
+    if (sampleRate <= 0 || len <= 0) {
+        am::audiospectrum::ClearPcm(key);
+        return false;
+    }
+    auto data = std::make_shared<std::vector<float>>((size_t)len);
+    env->GetFloatArrayRegion(mono, 0, len, data->data());
+    am::audiospectrum::SetPcm(key, sampleRate, std::move(data));
+    return true;
 }
 
 }

@@ -2623,6 +2623,8 @@
     <string name="effect_section_back">Dos du calque</string>
     <string name="effect_section_colorblend">Couleur et fusion</string>
     <string name="effect_section_randomization">Aléatoire</string>
+    <string name="effect_section_style">Style</string>
+    <string name="effect_section_colors">Couleurs</string>
     <string name="palettes">Palettes</string>
     <string name="palette_untitled">Sans titre</string>
     <string name="palette_new">Nouvelle</string>

@@ -43,6 +43,8 @@ import app.absentmotion.model.moshPlan
 import app.absentmotion.model.imageUris
 import app.absentmotion.model.modelUris
 import app.absentmotion.model.layerTracks
+import app.absentmotion.audio.decodeMonoPcm
+import app.absentmotion.audio.spectrumAudioUris
 import app.absentmotion.model.mediaName
 import app.absentmotion.media.loadModel
 import app.absentmotion.model.videoTimeUs
@@ -131,6 +133,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
     private var pictured: Set<Long> = emptySet()
     private var unshownSince = 0L
     private val loadedModels = HashMap<String, Pair<String, Int>>()
+    private val loadedAudioPcm = HashMap<String, String>()
     private var loadedPictures: Map<String, String> = emptyMap()
     @Volatile private var unloaded: Set<String> = emptySet()
     @Volatile private var reloadAll = true
@@ -236,6 +239,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
             lost.close()
             engine = null
             loadedModels.clear()
+            loadedAudioPcm.clear()
             loadedPictures = emptyMap()
             reloadAll = true
             generation++
@@ -300,7 +304,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
         val previous = mediaScene
         mediaScene = next
         audio?.setScene(next)
-        val key = listOf(next.node.imageUris(), next.node.modelUris(), next.media, videoUris(next), app.absentmotion.media.ModelDetail.budget.value)
+        val key = listOf(next.node.imageUris(), next.node.modelUris(), next.media, videoUris(next), app.absentmotion.media.ModelDetail.budget.value, spectrumAudioUris(next))
         if (previous == null || key != mediaKey) {
             mediaKey = key
             mediaJob?.cancel()
@@ -345,6 +349,11 @@ class EngineThread(private val background: Int, private val context: Context? = 
                 repeat(count) { native.setPicture("$uri#$it", null) }
                 native.setModel(uri, null)
             }
+            val spectrumUris = spectrumAudioUris(scene)
+            (loadedAudioPcm.keys - spectrumUris).forEach { uri ->
+                loadedAudioPcm.remove(uri)
+                native.setAudioPcm(uri, 0, null)
+            }
             (videos.keys - clips).forEach { uri -> videos.remove(uri)?.close(); mosh?.drop(uri); native.dropVideo(uri) }
             loadedModels.mapValues { it.value.first } to videos.keys.toSet()
         }
@@ -367,6 +376,18 @@ class EngineThread(private val background: Int, private val context: Context? = 
             var handed = false
             try { withContext(dispatcher) { handed = true; if (closed || videos.containsKey(uri)) source.close() else videos[uri] = source } } finally { if (!handed) source.close() }
             if (uri in unloaded) changed = true
+        }
+        context?.let { app ->
+            for (uri in spectrumAudioUris(scene)) {
+                val f = file(uri) ?: continue
+                val version = "${f.length()}:${f.lastModified()}"
+                if (loadedAudioPcm[uri] == version) continue
+                val decoded = withContext(Dispatchers.IO) { decodeMonoPcm(app, uri) } ?: continue
+                if (withContext(dispatcher) { !closed && engine().setAudioPcm(uri, decoded.first, decoded.second) }) {
+                    loadedAudioPcm[uri] = version
+                    changed = true
+                }
+            }
         }
         context?.let { app ->
             if (announce) { scene.backwardVideoUris().forEach { VideoProxies.requestBackward(app, it) }; scene.videoUris().forEach { VideoProxies.request(app, it) } }
@@ -457,6 +478,18 @@ class EngineThread(private val background: Int, private val context: Context? = 
         val native = engine()
         textures.forEachIndexed { index, bitmap -> native.setPicture("$uri#$index", bitmap) }
         native.setModel(uri, mesh).also { if (mesh != null) { native.forgetHeld(); pictureRevision.update { it + 1 } }; requestRender() }
+    }
+
+    suspend fun setAudioPcm(uri: String, sampleRate: Int, mono: FloatArray?): Boolean = withContext(dispatcher) {
+        if (closed) return@withContext false
+        val native = engine()
+        native.setAudioPcm(uri, sampleRate, mono).also {
+            if (mono != null) {
+                native.forgetHeld()
+                pictureRevision.update { it + 1 }
+            }
+            requestRender()
+        }
     }
 
     suspend fun setPicture(uri: String, buffer: HardwareBuffer, layerId: Long = 0, opaque: Boolean = true): Boolean = false
@@ -892,6 +925,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
         old.close()
         engine = null
         loadedModels.clear()
+        loadedAudioPcm.clear()
         loadedPictures = emptyMap()
         reloadAll = true
         generation++

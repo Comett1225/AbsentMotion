@@ -244,6 +244,10 @@ private fun sectionTitle(key: String): String = when (key) {
     "colorblend" -> stringResource(R.string.effect_section_colorblend)
     "randomization" -> stringResource(R.string.effect_section_randomization)
     "advanced" -> stringResource(R.string.shape_param_advanced)
+    "audio" -> stringResource(R.string.effects_category_audio)
+    "path" -> stringResource(R.string.shape_name_path)
+    "style" -> stringResource(R.string.effect_section_style)
+    "colors" -> stringResource(R.string.effect_section_colors)
     else -> key
 }
 

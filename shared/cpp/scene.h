@@ -362,6 +362,7 @@ struct RepeatSpace {
 
 bool RepeatEffect(const std::string& id);
 bool ParticleEffect(const std::string& id);
+bool AudioSpectrumEffect(const std::string& id);
 bool HasRepeat(const Layer& layer);
 bool RepeatsAlongPath(const Layer& layer);
 void RepeatCopies(const Layer& layer, double timeMs, const RepeatSpace& space, std::vector<RepeatCopy>* copies);
