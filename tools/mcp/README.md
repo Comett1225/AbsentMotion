@@ -143,3 +143,16 @@ python -m unittest discover -s tools/mcp/tests -p "test_*.py"
 ```
 
 The suite contains one test per registered tool plus schema, path-scope, stdio, HTTP and install contract checks.
+
+## Checks
+
+Run before every push:
+
+```
+python tools/comment_check.py
+python tools/parity_check.py
+python tools/ui_contract_check.py
+python tools/remaining_contract_check.py
+python tools/effect_lint.py
+python tools/mcp/install.py --check
+```
