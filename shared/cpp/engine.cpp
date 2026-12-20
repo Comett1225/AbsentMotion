@@ -229,6 +229,9 @@ public:
     int renderScene(Target*, double timeMs, float scale, float dx, float dy, uint32_t background,
                     int64_t selectedId, int handles, const PreviewOptions& view) override;
     void setCameraView(bool on) override { fCameraView = on; }
+    void setSpaceView(bool on, float yaw, float pitch, float distance, float panX, float panY, float panZ) override {
+        fSpaceView = {on, yaw, pitch, distance, panX, panY, panZ};
+    }
     void setAccurateBlur(bool on) override { fAccurateBlur = on; }
     int renderFrame(Target*, double timeMs, uint32_t background, int64_t presentTimeNs) override;
     int renderBuffer(AHardwareBuffer* buffer, double timeMs, uint32_t background) override;
@@ -289,6 +292,7 @@ private:
     bool fGpuFailed = false;
     bool fNoGrab = false;
     bool fCameraView = true;
+    SpaceView fSpaceView;
     bool fAccurateBlur = false;
     std::vector<VkSemaphore> fFailedSemaphores;
     std::vector<VkSemaphore> fSpareSemaphores;
@@ -1369,8 +1373,10 @@ int EngineImpl::renderScene(Target* target, double timeMs, float scale, float dx
         const std::function<void()> settle = [this] { this->flushPartial(true); };
         SetFastShutterBlur(!fAccurateBlur);
         SetPreviewSettle(fAccurateBlur ? &settle : nullptr);
+        SetSpaceView(fSpaceView);
         RenderPreview(canvas, target->width, target->height, fScene, timeMs, scale, dx, dy, background,
                       selectedId, handles, view, fCameraView, this->pictures(), fx);
+        SetSpaceView({});
         SetPreviewSettle(nullptr);
         SetFastShutterBlur(false);
     }, timeMs);
@@ -1379,6 +1385,7 @@ int EngineImpl::renderScene(Target* target, double timeMs, float scale, float dx
 int EngineImpl::renderFrame(Target* target, double timeMs, uint32_t background, int64_t presentTimeNs) {
     if (fScene.width <= 0 || fScene.height <= 0) return -1;
     SetCameraView(true);
+    SetSpaceView({});
     return this->frame(target, presentTimeNs, false, [&](SkCanvas* canvas) {
         canvas->clear(background);
         canvas->scale((float)target->width / fScene.width, (float)target->height / fScene.height);
@@ -1439,6 +1446,7 @@ int EngineImpl::renderBuffer(AHardwareBuffer* buffer, double timeMs, uint32_t ba
     SkSurface* surface = this->bufferSurface(buffer);
     if (!surface) return -2;
     SetCameraView(true);
+    SetSpaceView({});
     {
         SkCanvas* canvas = surface->getCanvas();
         SkAutoCanvasRestore restore(canvas, true);
@@ -1554,12 +1562,14 @@ void EngineImpl::trim() {
 bool EngineImpl::layerQuad(int64_t layerId, double timeMs, float xy[8]) {
     const SceneScope scope(fScene);
     SetCameraView(fCameraView);
+    SetSpaceView(fSpaceView);
     const Layer* layer = fScene.layer(layerId);
-    if (!layer || !layer->activeAt(timeMs)) return false;
+    if (!layer || !layer->activeAt(timeMs)) { SetSpaceView({}); return false; }
     SkPoint corners[4];
     LayerEffects fx;
     fx.turn = [this](const Layer& l, double t, SkPoint* c) { return fEffects.turnCorners(l, t, c); };
-    if (!SelectionQuad(fScene, *layer, timeMs, corners, &fx)) return false;
+    if (!SelectionQuad(fScene, *layer, timeMs, corners, &fx)) { SetSpaceView({}); return false; }
+    SetSpaceView({});
     for (int i = 0; i < 4; i++) {
         xy[2 * i] = corners[i].fX;
         xy[2 * i + 1] = corners[i].fY;
@@ -1576,19 +1586,23 @@ bool EngineImpl::propertyNumbers(int64_t layerId, int effect, const std::string&
 bool EngineImpl::layerMatrix(int64_t layerId, double timeMs, float m[18]) {
     const SceneScope scope(fScene);
     SetCameraView(fCameraView);
+    SetSpaceView(fSpaceView);
     const Layer* layer = fScene.layer(layerId);
-    if (!layer) return false;
+    if (!layer) { SetSpaceView({}); return false; }
     WorldMatrix(fScene, *layer, timeMs).get9(m);
     PlaneMatrix(fScene.layers, *layer, fScene.width, fScene.height, timeMs, fScene.depthOrder).get9(m + 9);
+    SetSpaceView({});
     return true;
 }
 
 bool EngineImpl::layerBounds(int64_t layerId, double timeMs, float ltrb[4]) {
     const SceneScope scope(fScene);
     SetCameraView(fCameraView);
+    SetSpaceView(fSpaceView);
     const Layer* layer = fScene.layer(layerId);
-    if (!layer) return false;
+    if (!layer) { SetSpaceView({}); return false; }
     const SkRect bounds = SelectionBounds(*layer, timeMs, WorldMatrix(fScene, *layer, timeMs));
+    SetSpaceView({});
     ltrb[0] = bounds.left(); ltrb[1] = bounds.top();
     ltrb[2] = bounds.right(); ltrb[3] = bounds.bottom();
     return !bounds.isEmpty();
@@ -1597,14 +1611,20 @@ bool EngineImpl::layerBounds(int64_t layerId, double timeMs, float ltrb[4]) {
 std::vector<float> EngineImpl::modelJoints(int64_t layerId, double timeMs) {
     const SceneScope scope(fScene);
     SetCameraView(fCameraView);
+    SetSpaceView(fSpaceView);
     const Layer* layer = fScene.layer(layerId);
-    return layer && layer->kind == "model" ? ModelJoints(fScene.layers, *layer, fScene.width, fScene.height, timeMs, fScene.depthOrder) : std::vector<float>{};
+    auto out = layer && layer->kind == "model" ? ModelJoints(fScene.layers, *layer, fScene.width, fScene.height, timeMs, fScene.depthOrder) : std::vector<float>{};
+    SetSpaceView({});
+    return out;
 }
 
 int64_t EngineImpl::hitTest(float x, float y, double timeMs) {
     const SceneScope scope(fScene);
     SetCameraView(fCameraView);
-    return TopLayerAt(fScene, timeMs, x, y, this->masks());
+    SetSpaceView(fSpaceView);
+    const int64_t hit = TopLayerAt(fScene, timeMs, x, y, this->masks());
+    SetSpaceView({});
+    return hit;
 }
 
 static Layer* FindMutableLayer(std::vector<Layer>& layers, int64_t id) {
@@ -1643,6 +1663,7 @@ bool EngineImpl::layerOutline(int64_t layerId, double timeMs, std::string* svg) 
 bool EngineImpl::still(double timeMs, int width, int height, std::vector<uint8_t>* rgba) {
     if (fScene.width <= 0) return false;
     SetCameraView(true);
+    SetSpaceView({});
     return this->offscreen(width, height, false, [&](SkCanvas* canvas) {
         canvas->scale((float)width / fScene.width, (float)height / fScene.height);
         const LayerEffects fx = this->layerEffects();
@@ -1653,6 +1674,7 @@ bool EngineImpl::still(double timeMs, int width, int height, std::vector<uint8_t
 bool EngineImpl::previewStill(double timeMs, int width, int height, bool accurateBlur, std::vector<uint8_t>* rgba) {
     if (fScene.width <= 0) return false;
     SetCameraView(true);
+    SetSpaceView({});
     const bool made = this->offscreen(width, height, false, [&](SkCanvas* canvas) {
         canvas->scale((float)width / fScene.width, (float)height / fScene.height);
         const LayerEffects fx = this->layerEffects();

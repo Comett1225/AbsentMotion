@@ -3663,4 +3663,10 @@
     <string name="style_options">Параметры вставки стиля</string>
     <string name="style_locked">Целевые слои заблокированы</string>
     <string name="settings_computer_layout">Компьютерный интерфейс с клавиатурой или мышью</string>
+    <string name="preview_3d_space">3D-пространство</string>
+    <string name="preview_3d_reset">Сбросить 3D-вид</string>
+    <string name="preview_3d_iso">Iso</string>
+    <string name="preview_3d_front">Front</string>
+    <string name="preview_3d_top">Top</string>
+    <string name="preview_3d_side">Side</string>
 </resources>

@@ -2552,7 +2552,7 @@ int64_t TopLayerAt(const Scene& scene, double timeMs, float x, float y, const Me
     for (auto it = list.rbegin(); it != list.rend(); ++it) {
         if (depth::Inside(it->sight.cuts, {x, y}) && Contains(list, *it, timeMs, {x, y}, scene.width, scene.height, masks)) return it->id;
     }
-    if (CameraViewOn()) return 0;
+    if (CameraViewOn() || SpaceViewOn()) return 0;
     for (auto it = scene.layers.rbegin(); it != scene.layers.rend(); ++it) {
         SkPoint frame[4];
         if (it->kind == "camera" && it->activeAt(timeMs) && CameraFrame(scene.layers, *it, scene.width, scene.height, timeMs, frame, scene.depthOrder) &&

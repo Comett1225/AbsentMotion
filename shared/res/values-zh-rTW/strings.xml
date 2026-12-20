@@ -3528,4 +3528,10 @@
     <string name="style_options">貼上樣式選項</string>
     <string name="style_locked">目標圖層已鎖定</string>
     <string name="settings_computer_layout">使用鍵盤或滑鼠時的電腦版版面</string>
+    <string name="preview_3d_space">3D 空間</string>
+    <string name="preview_3d_reset">重設 3D 檢視</string>
+    <string name="preview_3d_iso">Iso</string>
+    <string name="preview_3d_front">Front</string>
+    <string name="preview_3d_top">Top</string>
+    <string name="preview_3d_side">Side</string>
 </resources>

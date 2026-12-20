@@ -120,6 +120,7 @@ struct Desktop {
     am::Trails trails;
     std::unique_ptr<DesktopGpu> gpu;
     bool cameraView = true;
+    am::SpaceView spaceView;
     bool accurateBlur = true;
     std::vector<uint8_t> frameBytes;
     std::shared_ptr<ExportRead> exportPending;
@@ -590,6 +591,7 @@ JNIEXPORT jboolean JNICALL JNI(render)(JNIEnv* e, jobject, jlong h, jdouble time
     canvas->clear(SK_ColorTRANSPARENT);
     canvas->scale((float)w / d->scene.width, (float)height / d->scene.height);
     am::SetCameraView(d->cameraView);
+    am::SetSpaceView({});
     am::SetFastShutterBlur(!d->accurateBlur);
     DrawCounted(canvas, d, time, fx);
     am::SetFastShutterBlur(false);
@@ -628,7 +630,9 @@ JNIEXPORT jboolean JNICALL JNI(renderPreview)(JNIEnv* e, jobject, jlong h, jdoub
     am::SetPreviewSettle(d->accurateBlur ? &settle : nullptr);
     {
         SkAutoCanvasRestore keep(surface->getCanvas(), true);
+        am::SetSpaceView(d->spaceView);
         am::RenderPreview(surface->getCanvas(), w, height, d->scene, time, scale, dx, dy, (uint32_t)background, selectedId, handles, view, d->cameraView, d->media(), fx);
+        am::SetSpaceView({});
     }
     am::SetPreviewSettle(nullptr);
     am::SetFastShutterBlur(false);
@@ -640,6 +644,7 @@ JNIEXPORT jbyteArray JNICALL JNI(still)(JNIEnv* e, jobject, jlong h, jdouble tim
     if (d->scene.width <= 0) return nullptr;
     std::vector<uint8_t> rgba;
     am::SetCameraView(true);
+    am::SetSpaceView({});
     const am::LayerEffects fx = d->effects();
     const bool ok = d->offscreen(w, height, false, [&](SkCanvas* c) {
         c->scale((float)w / d->scene.width, (float)height / d->scene.height);
@@ -654,6 +659,7 @@ JNIEXPORT jboolean JNICALL JNI(stillInto)(JNIEnv* e, jobject, jlong h, jdouble t
     Desktop* d = ptr(h);
     if (d->scene.width <= 0 || d->scene.height <= 0 || w <= 0 || height <= 0 || (int64_t)e->GetArrayLength(out) < (int64_t)w * height * 4) return false;
     am::SetCameraView(true);
+    am::SetSpaceView({});
     const am::LayerEffects fx = d->effects();
     const bool ok = d->offscreen(w, height, true, [&](SkCanvas* c) {
         c->scale((float)w / d->scene.width, (float)height / d->scene.height);
@@ -676,6 +682,7 @@ JNIEXPORT jint JNICALL JNI(exportFrame)(JNIEnv* e, jobject, jlong h, jdouble tim
         c->clear(SK_ColorTRANSPARENT);
         c->scale((float)w / d->scene.width, (float)height / d->scene.height);
         am::SetCameraView(true);
+        am::SetSpaceView({});
         const am::LayerEffects fx = d->effects();
         DrawCounted(c, d, time, fx);
     }
@@ -766,6 +773,9 @@ JNIEXPORT void JNICALL JNI(dropPicture)(JNIEnv* e, jobject, jlong h, jstring uri
     ptr(h)->masks.erase(key);
 }
 JNIEXPORT void JNICALL JNI(setCameraView)(JNIEnv*, jobject, jlong h, jboolean on) { ptr(h)->cameraView = on == JNI_TRUE; }
+JNIEXPORT void JNICALL JNI(setSpaceView)(JNIEnv*, jobject, jlong h, jboolean on, jfloat yaw, jfloat pitch, jfloat distance, jfloat panX, jfloat panY, jfloat panZ) {
+    ptr(h)->spaceView = {on == JNI_TRUE, yaw, pitch, distance, panX, panY, panZ};
+}
 JNIEXPORT void JNICALL JNI(setAccurateBlur)(JNIEnv*, jobject, jlong h, jboolean on) { ptr(h)->accurateBlur = on == JNI_TRUE; }
 JNIEXPORT void JNICALL JNI(stopPreview)(JNIEnv*, jobject) { am::StopPreview(); }
 JNIEXPORT jfloatArray JNICALL JNI(propertyNumbers)(JNIEnv* e, jobject, jlong h, jlong id, jint effect, jstring name, jdouble t) {
@@ -779,20 +789,24 @@ JNIEXPORT jfloatArray JNICALL JNI(layerMatrix)(JNIEnv* e, jobject, jlong h, jlon
     Desktop* d = ptr(h);
     const am::SceneScope scope(d->scene);
     am::SetCameraView(d->cameraView);
+    am::SetSpaceView(d->spaceView);
     const auto* layer = d->scene.layer(id);
-    if (!layer) return nullptr;
+    if (!layer) { am::SetSpaceView({}); return nullptr; }
     float m[18];
     am::WorldMatrix(d->scene, *layer, t).get9(m);
     am::PlaneMatrix(d->scene.layers, *layer, d->scene.width, d->scene.height, t, d->scene.depthOrder).get9(m + 9);
+    am::SetSpaceView({});
     return floats(e, m, 18);
 }
 JNIEXPORT jfloatArray JNICALL JNI(layerBounds)(JNIEnv* e, jobject, jlong h, jlong id, jdouble t) {
     Desktop* d = ptr(h);
     const am::SceneScope scope(d->scene);
     am::SetCameraView(d->cameraView);
+    am::SetSpaceView(d->spaceView);
     const auto* layer = d->scene.layer(id);
-    if (!layer) return nullptr;
+    if (!layer) { am::SetSpaceView({}); return nullptr; }
     const SkRect b = am::SelectionBounds(*layer, t, am::WorldMatrix(d->scene, *layer, t));
+    am::SetSpaceView({});
     if (b.isEmpty()) return nullptr;
     float v[4] = {b.left(), b.top(), b.right(), b.bottom()};
     return floats(e, v, 4);
@@ -801,9 +815,11 @@ JNIEXPORT jfloatArray JNICALL JNI(modelJoints)(JNIEnv* e, jobject, jlong h, jlon
     Desktop* d = ptr(h);
     const am::SceneScope scope(d->scene);
     am::SetCameraView(d->cameraView);
+    am::SetSpaceView(d->spaceView);
     const auto* layer = d->scene.layer(id);
-    if (!layer || layer->kind != "model") return nullptr;
+    if (!layer || layer->kind != "model") { am::SetSpaceView({}); return nullptr; }
     const std::vector<float> xy = am::ModelJoints(d->scene.layers, *layer, d->scene.width, d->scene.height, t, d->scene.depthOrder);
+    am::SetSpaceView({});
     return xy.empty() ? nullptr : floats(e, xy.data(), (int)xy.size());
 }
 static am::Layer* findMutableLayer(std::vector<am::Layer>& layers, int64_t id) {
@@ -900,18 +916,24 @@ JNIEXPORT jlong JNICALL JNI(hitTest)(JNIEnv*, jobject, jlong h, jfloat x, jfloat
     Desktop* d = ptr(h);
     const am::SceneScope scope(d->scene);
     am::SetCameraView(d->cameraView);
-    return am::TopLayerAt(d->scene, t, x, y, d->maskLookup());
+    am::SetSpaceView(d->spaceView);
+    const jlong hit = am::TopLayerAt(d->scene, t, x, y, d->maskLookup());
+    am::SetSpaceView({});
+    return hit;
 }
 JNIEXPORT jfloatArray JNICALL JNI(layerQuad)(JNIEnv* e, jobject, jlong h, jlong id, jdouble t) {
     Desktop* d = ptr(h);
     const am::SceneScope scope(d->scene);
     am::SetCameraView(d->cameraView);
+    am::SetSpaceView(d->spaceView);
     const auto* layer = d->scene.layer(id);
-    if (!layer || !layer->activeAt(t)) return nullptr;
+    if (!layer || !layer->activeAt(t)) { am::SetSpaceView({}); return nullptr; }
     SkPoint p[4];
     am::LayerEffects fx;
     fx.turn = [d](const am::Layer& l, double time, SkPoint* c) { return d->runtime.turnCorners(l, time, c); };
-    if (!am::SelectionQuad(d->scene, *layer, t, p, &fx)) return nullptr;
+    const bool ok = am::SelectionQuad(d->scene, *layer, t, p, &fx);
+    am::SetSpaceView({});
+    if (!ok) return nullptr;
     float values[8];
     for (int i = 0; i < 4; ++i) { values[2*i] = p[i].x(); values[2*i+1] = p[i].y(); }
     auto result = e->NewFloatArray(8);

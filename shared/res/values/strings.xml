@@ -3609,4 +3609,10 @@
     <string name="style_move_transform">Move &amp; Transform</string>
     <string name="style_options">Paste Style Options</string>
     <string name="style_locked">Target layers are locked</string>
+    <string name="preview_3d_space">3D Space</string>
+    <string name="preview_3d_reset">Reset 3D view</string>
+    <string name="preview_3d_iso">Iso</string>
+    <string name="preview_3d_front">Front</string>
+    <string name="preview_3d_top">Top</string>
+    <string name="preview_3d_side">Side</string>
 </resources>

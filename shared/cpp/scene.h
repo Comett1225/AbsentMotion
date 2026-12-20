@@ -394,9 +394,22 @@ Placement EffectivePlacement(const std::vector<Layer>& siblings, const Layer& la
 const Layer* ActiveCamera(const std::vector<Layer>& layers, double timeMs);
 double NestedTime(const Layer& group, double timeMs);
 double RetimedTime(const Retiming& r, int startTime, int endTime, double at);
+struct SpaceView {
+    bool enabled = false;
+    float yaw = 32.0f;
+    float pitch = 22.0f;
+    float distance = 1.6f;
+    float panX = 0.0f;
+    float panY = 0.0f;
+    float panZ = 0.0f;
+};
+
 void SetCameraView(bool on);
+void SetSpaceView(const SpaceView& view);
 SkMatrix PlaneMatrix(const std::vector<Layer>& layers, const Layer& layer, int width, int height, double timeMs, bool depthOrder = false);
 bool CameraViewOn();
+bool SpaceViewOn();
+bool SpaceViewMatrices(int width, int height, SkM44* eye, SkM44* lens);
 bool CameraFrame(const std::vector<Layer>& layers, const Layer& camera, int width, int height, double timeMs, SkPoint corners[4], bool depthOrder = false);
 bool SeeLayers(const std::vector<Layer>& layers, int width, int height, bool top, int fps, double timeMs, bool depthOrder, std::vector<Layer>* seen,
                bool pieces = false);

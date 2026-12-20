@@ -270,6 +270,11 @@ JNIEXPORT void JNICALL JNI_FN(nativeSetCameraView)(JNIEnv*, jclass, jlong engine
     engineOf(engine)->setCameraView(on);
 }
 
+JNIEXPORT void JNICALL JNI_FN(nativeSetSpaceView)(JNIEnv*, jclass, jlong engine, jboolean on, jfloat yaw, jfloat pitch,
+                                                  jfloat distance, jfloat panX, jfloat panY, jfloat panZ) {
+    engineOf(engine)->setSpaceView(on, yaw, pitch, distance, panX, panY, panZ);
+}
+
 JNIEXPORT void JNICALL JNI_FN(nativeStopPreview)(JNIEnv*, jclass) { am::StopPreview(); }
 
 JNIEXPORT void JNICALL JNI_FN(nativeSetAccurateBlur)(JNIEnv*, jclass, jlong engine, jboolean on) {

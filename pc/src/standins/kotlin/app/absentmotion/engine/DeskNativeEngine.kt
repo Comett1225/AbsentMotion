@@ -62,6 +62,8 @@ class NativeEngine(backend: Backend = Backend.GANESH, processor: Boolean = false
     fun showVideoLayer(uri: String, layer: Long, source: app.absentmotion.pc.engine.NativeVideoSource, timeUs: Long, exact: Boolean, waitMs: Int = if (exact) 15000 else 30): Int = source.showLayer(handle, uri, layer, timeUs, exact, waitMs)
 
     fun setCameraView(on: Boolean) = DesktopNative.setCameraView(handle, on)
+    fun setSpaceView(on: Boolean, yaw: Float, pitch: Float, distance: Float, panX: Float, panY: Float, panZ: Float) =
+        DesktopNative.setSpaceView(handle, on, yaw, pitch, distance, panX, panY, panZ)
     fun setAccurateBlur(on: Boolean) = DesktopNative.setAccurateBlur(handle, on)
     fun trim() { if (handle != 0L) DesktopNative.trim(handle) }
     fun release() { if (handle != 0L) DesktopNative.release(handle) }
