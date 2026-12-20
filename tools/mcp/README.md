@@ -2,6 +2,7 @@
 
 One agent-agnostic Model Context Protocol server for the AbsentMotion repository. It exposes 509 typed tools across 23 groups over stdio and Streamable HTTP so any coding agent can inspect, edit, build, render and release the project from a reference alone.
 One agent-agnostic Model Context Protocol server for the AbsentMotion repository. It exposes 512 typed tools across 23 groups over stdio and Streamable HTTP so any coding agent can inspect, edit, build, render and release the project from a reference alone.
+One agent-agnostic Model Context Protocol server for the AbsentMotion repository. It exposes 513 typed tools across 23 groups over stdio and Streamable HTTP so any coding agent can inspect, edit, build, render and release the project from a reference alone.
 
 ## Install
 
@@ -67,6 +68,7 @@ Python 3.11+. Optional packages unlock extra tools: `Pillow`, `numpy`, `opencv-p
 | Group | Tools | Scope |
 | --- | --- | --- |
 | benchmark | 3 | synthetic matting and temporal benchmark run, compare, markdown report |
+| ai_rt | 7 | local AI runtime model registry (SHA-256) and subprocess-isolated cutout/enhance/denoise/interpolate/inpaint/captions |
 | build | 43 | gradle/CMake plans, log parsing, host checks, manifest and plist config, LOC stats |
 | capabilities | 3 |  |
 | codegen | 32 | effect/amtool/Kotlin/C++/i18n/vector scaffold and generators |
@@ -92,6 +94,7 @@ Python 3.11+. Optional packages unlock extra tools: `Pillow`, `numpy`, `opencv-p
 | yaml | 1 |  |
 | **total** | **509** | 23 groups |
 | **total** | **512** | 23 groups |
+| **total** | **513** | 23 groups |
 
 ## Discovery
 
