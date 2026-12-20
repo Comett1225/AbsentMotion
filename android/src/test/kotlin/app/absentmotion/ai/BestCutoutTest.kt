@@ -43,7 +43,7 @@ class BestCutoutTest {
         store["q"] = "Ultra"
         assertNull(choice().saved)
         assertTrue(choice().asks(offered = true))
-        assertEquals(CutoutQuality.Standard, choice().quality(offered = true))
+        assertEquals(CutoutQuality.Best, choice().quality(offered = true))
     }
 
     private class Calls {
