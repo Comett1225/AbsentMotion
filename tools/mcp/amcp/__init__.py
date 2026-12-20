@@ -30,6 +30,7 @@ from . import discord_ops
 from . import ai_runtime_ops
 from . import ci_ops
 from . import qa_ops
+from . import menu_ops
 from . import tools2_ops
 
 __all__ = ["PROTOCOL_VERSION", "REGISTRY", "VERSION", "ToolError", "audit", "jsonable", "root_path", "validate"]
