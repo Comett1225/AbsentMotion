@@ -11,18 +11,114 @@ from .core import REGISTRY, ToolError, s_bool, s_int, s_string
 
 MODELS_DIR = ("build", "mcp", "models")
 WORK_AI_DIR = ("build", "mcp", "work", "ai")
+RELEASE_1 = "https://github.com/Comett1225/AbsentMotion/releases/download/ai-models-1/"
+RELEASE_3 = "https://github.com/Comett1225/AbsentMotion/releases/download/ai-models-3/"
+RELEASE_5 = "https://github.com/Comett1225/AbsentMotion/releases/download/ai-models-5/"
+RELEASE_7 = "https://github.com/Comett1225/AbsentMotion/releases/download/ai-models-7/"
+RELEASE_9 = "https://github.com/Comett1225/AbsentMotion/releases/download/ai-models-9/"
+RIFE_BASE = "https://raw.githubusercontent.com/TNTwise/rife-ncnn-vulkan/13338e38debe2e400b3eeecf6792312d01a692f9/models/"
 DEFAULT_REGISTRY = {
     "models": [
-        {"name": "cutout-s", "task": "cutout", "url": "", "sha256": "", "size_bytes": 0, "framework": "onnx"},
-        {"name": "cutout", "task": "cutout", "url": "", "sha256": "", "size_bytes": 0, "framework": "onnx"},
-        {"name": "rvm", "task": "cutout", "url": "", "sha256": "", "size_bytes": 0, "framework": "onnx"},
-        {"name": "realesrgan-x2", "task": "enhance", "url": "", "sha256": "", "size_bytes": 0, "framework": "onnx"},
-        {"name": "realesrgan-x4", "task": "enhance", "url": "", "sha256": "", "size_bytes": 0, "framework": "onnx"},
-        {"name": "dpdfnet", "task": "denoise", "url": "", "sha256": "", "size_bytes": 0, "framework": "onnx"},
-        {"name": "rife", "task": "interpolate", "url": "", "sha256": "", "size_bytes": 0, "framework": "onnx"},
-        {"name": "migan-512", "task": "remove_object", "url": "", "sha256": "", "size_bytes": 0, "framework": "onnx"},
-        {"name": "big-lama", "task": "remove_object", "url": "", "sha256": "", "size_bytes": 0, "framework": "onnx"},
-        {"name": "whisper-small", "task": "captions", "url": "", "sha256": "", "size_bytes": 0, "framework": "faster-whisper"},
+        {
+            "name": "cutout-s",
+            "task": "cutout",
+            "url": RELEASE_9 + "absent-cutout-s.bin",
+            "sha256": "7f7faf281eb7e1f6e5382856f809ac9e7f082000d5d101cb553af5b3f58e51a2",
+            "size_bytes": 16815884,
+            "framework": "ncnn",
+            "license": "Apache-2.0",
+            "restricted": False,
+        },
+        {
+            "name": "cutout",
+            "task": "cutout",
+            "url": RELEASE_3 + "absent-cutout.bin",
+            "sha256": "14d86bb8fa66fc57d900dcf8bba6c823008917bcf2db4207188ba844957acff7",
+            "size_bytes": 64875088,
+            "framework": "ncnn",
+            "license": "Apache-2.0",
+            "restricted": False,
+        },
+        {
+            "name": "rvm",
+            "task": "cutout",
+            "url": "https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx",
+            "sha256": "",
+            "size_bytes": 0,
+            "framework": "onnx",
+            "license": "GPL-3.0",
+            "restricted": False,
+        },
+        {
+            "name": "realesrgan-x2",
+            "task": "enhance",
+            "url": RELEASE_1 + "realesr-general-x4v3.bin",
+            "sha256": "01450f4a79b81c0f1f3eeefc31121167886125c25e41a6d4773e8ec8062528a1",
+            "size_bytes": 2435272,
+            "framework": "ncnn",
+            "license": "BSD-3-Clause",
+            "restricted": False,
+        },
+        {
+            "name": "realesrgan-x4",
+            "task": "enhance",
+            "url": RELEASE_5 + "realesrgan-x4plus.bin",
+            "sha256": "713ee713b0353afaa27976f0563a64a5043bd70b9bd8936c2e26e25ebcdbcddf",
+            "size_bytes": 33424520,
+            "framework": "ncnn",
+            "license": "BSD-3-Clause",
+            "restricted": False,
+        },
+        {
+            "name": "dpdfnet",
+            "task": "denoise",
+            "url": RELEASE_9 + "dpdfnet2_48khz_hr.bin",
+            "sha256": "fb1e77583c6e1aa4e384345c431838068f6cf55f33ada51bef5446451e756e65",
+            "size_bytes": 10327188,
+            "framework": "ncnn",
+            "license": "Apache-2.0",
+            "restricted": False,
+        },
+        {
+            "name": "rife",
+            "task": "interpolate",
+            "url": RIFE_BASE + "rife-v4.25/flownet.bin",
+            "sha256": "10de487a095e61cb2971c39e3b5e17005a70fba6201c77fb96e063f4423b583f",
+            "size_bytes": 11360684,
+            "framework": "ncnn",
+            "license": "MIT",
+            "restricted": False,
+        },
+        {
+            "name": "migan-512",
+            "task": "remove_object",
+            "url": RELEASE_7 + "migan-512.bin",
+            "sha256": "0ffaf6b31639df0dc2e1fc82574a4c25d01d4473b74d496851b582f8ad4cfcdb",
+            "size_bytes": 16166264,
+            "framework": "ncnn",
+            "license": "MIT",
+            "restricted": False,
+        },
+        {
+            "name": "big-lama",
+            "task": "remove_object",
+            "url": RELEASE_7 + "big-lama.bin",
+            "sha256": "9aade5ef3043ca152e2bf2d74099c709f644c9bf088b379a66a3975d730f11e2",
+            "size_bytes": 102172944,
+            "framework": "ncnn",
+            "license": "Apache-2.0",
+            "restricted": False,
+        },
+        {
+            "name": "whisper-small",
+            "task": "captions",
+            "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin",
+            "sha256": "",
+            "size_bytes": 0,
+            "framework": "faster-whisper",
+            "license": "MIT",
+            "restricted": False,
+        },
     ]
 }
 
@@ -231,6 +327,8 @@ def ai_rt_models(root, args):
         expected = str(entry.get("sha256") or "").strip().lower()
         ok = (not expected) or (actual.lower() == expected)
         return {"action": "verify", "name": name, "exists": True, "ok": ok, "sha256": actual, "expected": expected}
+    if entry.get("restricted"):
+        raise ToolError(f"model {name} is marked restricted and requires maintainer-provided access")
     url = str(entry.get("url") or "").strip()
     if not url:
         raise ToolError(f"model {name} has no download URL configured in models.json")
