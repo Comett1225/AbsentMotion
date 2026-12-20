@@ -2559,6 +2559,12 @@
     <string name="effect_section_back">ด้านหลังของเลเยอร์</string>
     <string name="effect_section_colorblend">สีและการผสม</string>
     <string name="effect_section_randomization">การสุ่ม</string>
+    <string name="effect_section_emitter">ตัวปล่อย</string>
+    <string name="effect_section_velocity">ความเร็ว</string>
+    <string name="effect_section_physics">ฟิสิกส์</string>
+    <string name="effect_section_particle">อนุภาค</string>
+    <string name="effect_section_shape">รูปร่างอนุภาค</string>
+    <string name="effect_section_render">เรนเดอร์</string>
     <string name="palettes">จานสี</string>
     <string name="palette_untitled">ไม่มีชื่อ</string>
     <string name="palette_new">ใหม่</string>

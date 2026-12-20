@@ -2623,6 +2623,12 @@
     <string name="effect_section_back">Retro del livello</string>
     <string name="effect_section_colorblend">Colore e fusione</string>
     <string name="effect_section_randomization">Casualità</string>
+    <string name="effect_section_emitter">Emettitore</string>
+    <string name="effect_section_velocity">Velocità</string>
+    <string name="effect_section_physics">Fisica</string>
+    <string name="effect_section_particle">Particella</string>
+    <string name="effect_section_shape">Forma particella</string>
+    <string name="effect_section_render">Rendering</string>
     <string name="palettes">Tavolozze</string>
     <string name="palette_untitled">Senza titolo</string>
     <string name="palette_new">Nuova</string>

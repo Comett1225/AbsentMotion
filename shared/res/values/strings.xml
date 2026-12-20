@@ -2629,6 +2629,12 @@
     <string name="effect_section_back">Back of Layer</string>
     <string name="effect_section_colorblend">Color &amp; Blending</string>
     <string name="effect_section_randomization">Randomization</string>
+    <string name="effect_section_emitter">Emitter</string>
+    <string name="effect_section_velocity">Velocity</string>
+    <string name="effect_section_physics">Physics</string>
+    <string name="effect_section_particle">Particle</string>
+    <string name="effect_section_shape">Particle Shape</string>
+    <string name="effect_section_render">Render</string>
     <string name="palettes">Palettes</string>
     <string name="palette_untitled">Untitled</string>
     <string name="palette_new">New</string>

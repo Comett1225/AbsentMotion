@@ -2591,6 +2591,12 @@
     <string name="effect_section_back">लेयर का पिछला भाग</string>
     <string name="effect_section_colorblend">रंग और ब्लेंडिंग</string>
     <string name="effect_section_randomization">रैंडमाइज़ेशन</string>
+    <string name="effect_section_emitter">एमिटर</string>
+    <string name="effect_section_velocity">वेग</string>
+    <string name="effect_section_physics">भौतिकी</string>
+    <string name="effect_section_particle">कण</string>
+    <string name="effect_section_shape">कण का आकार</string>
+    <string name="effect_section_render">रेंडर</string>
     <string name="palettes">पैलेट</string>
     <string name="palette_untitled">बिना नाम</string>
     <string name="palette_new">नया</string>

@@ -2591,6 +2591,12 @@
     <string name="effect_section_back">Katmanın Arkası</string>
     <string name="effect_section_colorblend">Renk ve Karıştırma</string>
     <string name="effect_section_randomization">Rastgelelik</string>
+    <string name="effect_section_emitter">Yayıcı</string>
+    <string name="effect_section_velocity">Hız</string>
+    <string name="effect_section_physics">Fizik</string>
+    <string name="effect_section_particle">Parçacık</string>
+    <string name="effect_section_shape">Parçacık Şekli</string>
+    <string name="effect_section_render">Oluşturma</string>
     <string name="palettes">Paletler</string>
     <string name="palette_untitled">Adsız</string>
     <string name="palette_new">Yeni</string>

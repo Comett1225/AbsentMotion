@@ -2623,6 +2623,12 @@
     <string name="effect_section_back">Dos du calque</string>
     <string name="effect_section_colorblend">Couleur et fusion</string>
     <string name="effect_section_randomization">Aléatoire</string>
+    <string name="effect_section_emitter">Émetteur</string>
+    <string name="effect_section_velocity">Vélocité</string>
+    <string name="effect_section_physics">Physique</string>
+    <string name="effect_section_particle">Particule</string>
+    <string name="effect_section_shape">Forme de particule</string>
+    <string name="effect_section_render">Rendu</string>
     <string name="palettes">Palettes</string>
     <string name="palette_untitled">Sans titre</string>
     <string name="palette_new">Nouvelle</string>

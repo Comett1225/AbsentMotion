@@ -2655,6 +2655,12 @@
     <string name="effect_section_back">Tył warstwy</string>
     <string name="effect_section_colorblend">Kolor i mieszanie</string>
     <string name="effect_section_randomization">Losowość</string>
+    <string name="effect_section_emitter">Emiter</string>
+    <string name="effect_section_velocity">Prędkość</string>
+    <string name="effect_section_physics">Fizyka</string>
+    <string name="effect_section_particle">Cząsteczka</string>
+    <string name="effect_section_shape">Kształt cząsteczki</string>
+    <string name="effect_section_render">Renderowanie</string>
     <string name="palettes">Palety</string>
     <string name="palette_untitled">Bez nazwy</string>
     <string name="palette_new">Nowa</string>

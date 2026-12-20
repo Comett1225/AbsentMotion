@@ -2623,6 +2623,12 @@
     <string name="effect_section_back">Reverso de la capa</string>
     <string name="effect_section_colorblend">Color y fusión</string>
     <string name="effect_section_randomization">Aleatorización</string>
+    <string name="effect_section_emitter">Emisor</string>
+    <string name="effect_section_velocity">Velocidad</string>
+    <string name="effect_section_physics">Física</string>
+    <string name="effect_section_particle">Partícula</string>
+    <string name="effect_section_shape">Forma de partícula</string>
+    <string name="effect_section_render">Renderizado</string>
     <string name="palettes">Paletas</string>
     <string name="palette_untitled">Sin título</string>
     <string name="palette_new">Nueva</string>

@@ -2559,6 +2559,12 @@
     <string name="effect_section_back">레이어 뒷면</string>
     <string name="effect_section_colorblend">색상 및 블렌딩</string>
     <string name="effect_section_randomization">무작위화</string>
+    <string name="effect_section_emitter">이미터</string>
+    <string name="effect_section_velocity">속도</string>
+    <string name="effect_section_physics">물리</string>
+    <string name="effect_section_particle">파티클</string>
+    <string name="effect_section_shape">파티클 모양</string>
+    <string name="effect_section_render">렌더</string>
     <string name="palettes">팔레트</string>
     <string name="palette_untitled">제목 없음</string>
     <string name="palette_new">새로 만들기</string>

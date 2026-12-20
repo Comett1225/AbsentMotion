@@ -2559,6 +2559,12 @@
     <string name="effect_section_back">レイヤーの裏面</string>
     <string name="effect_section_colorblend">色とブレンド</string>
     <string name="effect_section_randomization">ランダム化</string>
+    <string name="effect_section_emitter">エミッター</string>
+    <string name="effect_section_velocity">速度</string>
+    <string name="effect_section_physics">物理</string>
+    <string name="effect_section_particle">パーティクル</string>
+    <string name="effect_section_shape">パーティクル形状</string>
+    <string name="effect_section_render">レンダリング</string>
     <string name="palettes">パレット</string>
     <string name="palette_untitled">名称未設定</string>
     <string name="palette_new">新規</string>

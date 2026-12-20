@@ -40,6 +40,7 @@
 #include "depth.h"
 #include "drawing.h"
 #include "particles.h"
+#include "particular.h"
 #include "pieces3d.h"
 #include "scene.h"
 #include "text.h"
@@ -945,8 +946,9 @@ void ReleaseLayers(SkCanvas* canvas) {
 }
 
 const char* const kParticles = "absent.particles";
+const char* const kParticular = "absent.particular";
 
-bool Emits(const LayerEffect& e) { return !e.hidden && e.id == kParticles; }
+bool Emits(const LayerEffect& e) { return !e.hidden && (e.id == kParticles || e.id == kParticular); }
 
 float Setting(const LayerEffect& e, const char* name, float t, float fallback, int i = 0) {
     const Property* p = e.prop(name);
@@ -1317,7 +1319,11 @@ void DrawContent(SkCanvas* canvas, const std::vector<Layer>& siblings, const Lay
             if (!l.effects[i].hidden && l.effects[i].id == "absent.backdrop") lift = (int)i;
         }
     }
-    const bool alone = emits && std::any_of(l.effects.begin(), l.effects.end(), [&](const LayerEffect& e) { return Emits(e) && order(e) == 2; });
+    const bool alone = emits && std::any_of(l.effects.begin(), l.effects.end(), [&](const LayerEffect& e) {
+        if (!Emits(e)) return false;
+        if (e.id == kParticular) return !particular::ShowSource(e, t);
+        return order(e) == 2;
+    });
     SkMatrix flat, projection, unproject;
     Placement facing;
     const bool onPlane = effects && l.projected && l.kind != "model" && !copies && !emits && !gEffects->lifted(l) && !gEffects->behind(l) &&
@@ -1437,7 +1443,14 @@ void DrawContent(SkCanvas* canvas, const std::vector<Layer>& siblings, const Lay
         const auto pass = [&](bool behind) {
             for (size_t i = 0; i < l.effects.size(); i++) {
                 const LayerEffect& e = l.effects[i];
-                if (Emits(e) && (lift < 0 || (int)i < lift) && (order(e) == 1) == behind) DrawParticles(canvas, siblings, l, e, timeMs, t, m, path, alpha, pictures);
+                if (!Emits(e) || (lift >= 0 && (int)i >= lift)) continue;
+                const bool isBehind = e.id == kParticles && order(e) == 1;
+                if (isBehind != behind) continue;
+                if (e.id == kParticles) {
+                    DrawParticles(canvas, siblings, l, e, timeMs, t, m, path, alpha, pictures);
+                } else if (e.id == kParticular) {
+                    particular::Draw(canvas, gScene, siblings, l, e, timeMs, t, path.getBounds(), alpha);
+                }
             }
         };
         pass(true);
@@ -1459,9 +1472,13 @@ void DrawContent(SkCanvas* canvas, const std::vector<Layer>& siblings, const Lay
         for (size_t i = (size_t)lift + 1; i < l.effects.size(); i++) {
             const LayerEffect& e = l.effects[i];
             if (!Emits(e)) continue;
-            const bool behind = order(e) == 1;
+            const bool behind = e.id == kParticles && order(e) == 1;
             if (behind) canvas->saveLayer(nullptr, &beneath);
-            DrawParticles(canvas, siblings, l, e, timeMs, t, m, path, alpha, pictures);
+            if (e.id == kParticles) {
+                DrawParticles(canvas, siblings, l, e, timeMs, t, m, path, alpha, pictures);
+            } else if (e.id == kParticular) {
+                particular::Draw(canvas, gScene, siblings, l, e, timeMs, t, path.getBounds(), alpha);
+            }
             if (behind) canvas->restore();
         }
     };
@@ -1617,7 +1634,7 @@ float Reach(const std::vector<Layer>& siblings, const Layer& l, double timeMs, d
 bool Changing(const LayerEffect& e) {
     if (e.hidden) return false;
     if (e.id == "absent.shutterblur" || e.id == "absent.motionblur" || e.id == "absent.echo" || e.id == "absent.videofeedback") return false;
-    return MotionEffect(e.id) || RepeatEffect(e.id) || TextEffect(e.id) || DrawingEffect(e.id) || e.id == kParticles;
+    return MotionEffect(e.id) || RepeatEffect(e.id) || TextEffect(e.id) || DrawingEffect(e.id) || e.id == kParticles || e.id == kParticular;
 }
 
 bool SteadyPlacement(const std::vector<Layer>& siblings, const Layer& l, double from, double to, int depth) {
@@ -2243,6 +2260,7 @@ int64_t LayerWork() { return gWork.load(std::memory_order_relaxed); }
 void NoteWork() { gWork.fetch_add(1, std::memory_order_relaxed); }
 
 bool ParticleEffect(const std::string& id) { return id == kParticles; }
+bool ParticularEffect(const std::string& id) { return id == kParticular; }
 
 void SetLayerEffects(const LayerEffects* effects, const Scene* scene, bool world) {
     gEffects = effects;
@@ -2688,8 +2706,13 @@ bool Mixable(const std::vector<Layer>& layers, const Layer& l, double timeMs) {
         if (pieces3d::IsEffect(e.id)) last = (int)k;
         if (Emits(e)) {
             emits = true;
-            deep = deep || Setting(e, "depth", t, 0) >= 0.5f;
-            tinted = tinted || std::lround(Setting(e, "blend", t, 0)) != 0;
+            if (e.id == kParticular) {
+                deep = true;
+                tinted = tinted || Setting(e, "addMode", t, 1.0f) >= 0.5f;
+            } else {
+                deep = deep || Setting(e, "depth", t, 0) >= 0.5f;
+                tinted = tinted || std::lround(Setting(e, "blend", t, 0)) != 0;
+            }
         }
     }
     if (last >= 0) {
@@ -2726,7 +2749,12 @@ void DrawList(SkCanvas* canvas, const std::vector<Layer>& listed, int width, int
               const MediaPictures& pictures) {
     std::vector<Layer> inherited, storage;
     const std::vector<Layer>& source = InheritEffects(listed, &inherited) ? inherited : listed;
-    const bool pieces = gScene && gScene->depthOrder && gScene->pieceOrder;
+    const bool hasParticular = std::any_of(source.begin(), source.end(), [&](const Layer& l) {
+        return l.activeAt(timeMs) && std::any_of(l.effects.begin(), l.effects.end(), [](const LayerEffect& e) {
+            return !e.hidden && ParticularEffect(e.id);
+        });
+    });
+    const bool pieces = gScene && gScene->depthOrder && (gScene->pieceOrder || hasParticular);
     const bool seen = SeeLayers(source, width, height, top, gScene ? gScene->fps : 30, timeMs, gScene && gScene->depthOrder, &storage, pieces);
     if (seen) FaceForward(&storage);
     if (seen && !pieces) SplitSeen(&storage, timeMs);

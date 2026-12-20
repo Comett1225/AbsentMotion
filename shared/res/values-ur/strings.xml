@@ -2591,6 +2591,12 @@
     <string name="effect_section_back">لیئر کا پچھلا حصہ</string>
     <string name="effect_section_colorblend">رنگ اور بلینڈنگ</string>
     <string name="effect_section_randomization">بے ترتیبی</string>
+    <string name="effect_section_emitter">ایمیٹر</string>
+    <string name="effect_section_velocity">رفتار</string>
+    <string name="effect_section_physics">فزکس</string>
+    <string name="effect_section_particle">ذرہ</string>
+    <string name="effect_section_shape">ذرے کی شکل</string>
+    <string name="effect_section_render">رینڈر</string>
     <string name="palettes">پیلیٹس</string>
     <string name="palette_untitled">بے نام</string>
     <string name="palette_new">نیا</string>

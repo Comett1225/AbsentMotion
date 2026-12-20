@@ -2591,6 +2591,12 @@
     <string name="effect_section_back">پشت لایه</string>
     <string name="effect_section_colorblend">رنگ و ترکیب</string>
     <string name="effect_section_randomization">تصادفی‌سازی</string>
+    <string name="effect_section_emitter">منتشرکننده</string>
+    <string name="effect_section_velocity">سرعت</string>
+    <string name="effect_section_physics">فیزیک</string>
+    <string name="effect_section_particle">ذره</string>
+    <string name="effect_section_shape">شکل ذره</string>
+    <string name="effect_section_render">رندر</string>
     <string name="palettes">پالت‌ها</string>
     <string name="palette_untitled">بدون عنوان</string>
     <string name="palette_new">جدید</string>

@@ -2655,6 +2655,12 @@
     <string name="effect_section_back">Зворотний бік шару</string>
     <string name="effect_section_colorblend">Колір і змішування</string>
     <string name="effect_section_randomization">Випадковість</string>
+    <string name="effect_section_emitter">Емітер</string>
+    <string name="effect_section_velocity">Швидкість</string>
+    <string name="effect_section_physics">Фізика</string>
+    <string name="effect_section_particle">Частинка</string>
+    <string name="effect_section_shape">Форма частинки</string>
+    <string name="effect_section_render">Рендер</string>
     <string name="palettes">Палітри</string>
     <string name="palette_untitled">Без назви</string>
     <string name="palette_new">Нова</string>

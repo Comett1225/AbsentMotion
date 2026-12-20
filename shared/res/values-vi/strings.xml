@@ -2559,6 +2559,12 @@
     <string name="effect_section_back">Mặt sau của lớp</string>
     <string name="effect_section_colorblend">Màu và hòa trộn</string>
     <string name="effect_section_randomization">Ngẫu nhiên hóa</string>
+    <string name="effect_section_emitter">Bộ phát</string>
+    <string name="effect_section_velocity">Vận tốc</string>
+    <string name="effect_section_physics">Vật lý</string>
+    <string name="effect_section_particle">Hạt</string>
+    <string name="effect_section_shape">Hình dạng hạt</string>
+    <string name="effect_section_render">Kết xuất</string>
     <string name="palettes">Bảng màu</string>
     <string name="palette_untitled">Chưa đặt tên</string>
     <string name="palette_new">Mới</string>

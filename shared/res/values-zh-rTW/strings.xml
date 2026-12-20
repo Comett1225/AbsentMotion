@@ -2559,6 +2559,12 @@
     <string name="effect_section_back">圖層背面</string>
     <string name="effect_section_colorblend">顏色與混合</string>
     <string name="effect_section_randomization">隨機化</string>
+    <string name="effect_section_emitter">發射器</string>
+    <string name="effect_section_velocity">速度</string>
+    <string name="effect_section_physics">物理</string>
+    <string name="effect_section_particle">粒子</string>
+    <string name="effect_section_shape">粒子形狀</string>
+    <string name="effect_section_render">算圖</string>
     <string name="palettes">調色盤</string>
     <string name="palette_untitled">未命名</string>
     <string name="palette_new">新增</string>
