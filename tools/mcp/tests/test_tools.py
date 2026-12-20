@@ -2402,6 +2402,26 @@ class NewToolsTest(unittest.TestCase):
         self.assertIn("keys", res)
         self.assertIsInstance(res["keys"], dict)
 
+    def test_stress_gen(self):
+        res = call("stress.gen", preset="layers-8192", ci=True)
+        self.assertTrue((ROOT / res["path"]).is_file())
+
+    def test_stress_bench(self):
+        res = call("stress.bench", preset="layers-8192", frames=10, ci=True)
+        self.assertEqual(res["layers"], 512)
+        self.assertIn("culled_p50_ms", res)
+
+    def test_stress_report(self):
+        res = call("stress.report", ci=True, frames=6)
+        self.assertTrue((ROOT / res["json"]).is_file())
+        self.assertTrue((ROOT / res["markdown"]).is_file())
+
+    def test_stress_fuzz(self):
+        res = call("stress.fuzz", ci=True)
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["unhandled_count"], 0)
+        self.assertGreater(len(res["detected_issues"]), 0)
+
     def _wav_fixture(self):
         import struct, wave
         p = WORK / "unit_audio.wav"
