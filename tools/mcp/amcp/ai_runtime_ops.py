@@ -40,16 +40,6 @@ DEFAULT_REGISTRY = {
             "restricted": False,
         },
         {
-            "name": "rvm",
-            "task": "cutout",
-            "url": "https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx",
-            "sha256": "",
-            "size_bytes": 0,
-            "framework": "onnx",
-            "license": "GPL-3.0",
-            "restricted": False,
-        },
-        {
             "name": "realesrgan-x2",
             "task": "enhance",
             "url": RELEASE_1 + "realesr-general-x4v3.bin",
@@ -395,10 +385,10 @@ def _dispatch_ai_task(root, task, model_name, input_path, output_name, timeout=1
 @REGISTRY.register(
     "ai_rt.cutout",
     "ai_rt",
-    "Run background removal on an image or video using a local cutout/RVM model in a timeout-guarded subprocess.",
+    "Run background removal on an image or video using a local cutout model in a timeout-guarded subprocess.",
     properties={
         "input": s_string("Input image or video path"),
-        "model": s_string("Model name", enum=["cutout-s", "cutout", "rvm"], default="cutout"),
+        "model": s_string("Model name", enum=["cutout-s", "cutout"], default="cutout"),
         "quality": s_string("Quality preset", enum=["fast", "best"], default="best"),
         "tiled": s_bool("Enable overlapping tile inference for high-res frames", default=True),
         "max_side": s_int("Maximum side length", minimum=128, maximum=8192, default=2048),

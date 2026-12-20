@@ -49,7 +49,6 @@ All URLs and SHA-256 pins are populated from `shared/kotlin/app/absentmotion/ai/
 | `migan-512` | MIT | 16,166,264 | `0ffaf6b3...fcdb` | `ai-models-7/migan-512.bin` |
 | `big-lama` | Apache-2.0 | 102,172,944 | `9aade5ef...1e2` | `ai-models-7/big-lama.bin` |
 | `whisper-small` | MIT | — | external | `huggingface.co/ggerganov/whisper.cpp` |
-| `rvm` | GPL-3.0 | — | external | `PeterL1n/RobustVideoMatting` (review GPL-3.0 license before bundling) |
 
 ## 3. Standalone `.exe` Launcher
 
@@ -59,7 +58,7 @@ All URLs and SHA-256 pins are populated from `shared/kotlin/app/absentmotion/ai/
 
 ## 4. Remaining Manual Actions / Open Decisions
 
-1. Wait for `Comett1225` to review & merge upstream PRs `#153`, `#174`, `#175`, `#176`, `#177`.
-2. Decide whether to accept `GPL-3.0` for `rvm` (or keep MIT/Apache-2.0 alternatives only).
+1. Wait for `Comett1225` to review & merge upstream PRs `#153`, `#174`, `#175`, `#176`, `#177`, `#178`.
+2. GPL-3.0 `rvm` removed from `ai_runtime_ops.py` (all remaining models are MIT / Apache-2.0 / BSD-3-Clause).
 3. Run `workflow_dispatch` on `build.yml` (`mcp-exe` job) and attach the built `absentmotion-mcp.exe` to a fork release `mcp-exe-v1` (or run `python -m pip uninstall pathlib && python tools/mcp/build_exe.py` locally).
 4. Optional cleanup: remove the abandoned half-created locked worktree `C:\Users\varenya\AbsentMotion-video` (`git worktree unlock` + `git worktree remove --force`).

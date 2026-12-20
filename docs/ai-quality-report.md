@@ -32,7 +32,7 @@ Reproducible synthetic matting & temporal suite (`tools/mcp/amcp/benchmark_ops.p
 | Feature | Current Model | License | Source | Status |
 | --- | --- | --- | --- | --- |
 | Background removal (image) | `absent-cutout` / `absent-cutout-s` | Apache-2.0 | `Comett1225/AbsentMotion` Releases (`ai-models-3`, `ai-models-9`) | Phase 1 PRs #174–#176 |
-| Background removal (video) | `absent-cutout` + `smoothMatteAdaptive` / optional RVM | Apache-2.0 / GPL-3.0 | Releases / `PeterL1n/RobustVideoMatting` | Phase 2 PR #177 (RVM license note: GPL-3.0 — verify before bundling) |
+| Background removal (video) | `absent-cutout` + `smoothMatteAdaptive` | Apache-2.0 | `Comett1225/AbsentMotion` Releases (`ai-models-3`) | Phase 2 PR #177 (GPL-3.0 RVM removed per maintainer) |
 | AI Enhance | Real-ESRGAN (`general-x4v3`, `x4plus`) | BSD-3-Clause | `Comett1225/AbsentMotion` Releases (`ai-models-1`, `ai-models-5`) | Pins synced in `ai_runtime_ops.py` |
 | Noise Reduction | DPDFNet `dpdfnet2_48khz_hr` | Apache-2.0 | `Comett1225/AbsentMotion` Releases (`ai-models-9`) | Pins synced in `ai_runtime_ops.py` |
 | AI Smooth / ClipSmooth | RIFE `v4.25` | MIT | `TNTwise/rife-ncnn-vulkan` | Pins synced in `ai_runtime_ops.py` |
