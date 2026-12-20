@@ -1,48 +1,41 @@
-# AbsentMotion AI Quality Report — Phase 0 Baseline
+# AbsentMotion AI Quality Report — Phases 0, 1, 2 & 3
 
-Date: 2026-12-20. Branch: `feat-ai-benchmark` (from `feat-mcp-server`). Repo baseline: `origin/main` (`69db0ce94`, v5.7.0).
+Date: 2026-12-20. Repo baseline: `origin/main` (`69db0ce94`, v5.7.0).
 
-## 1. Benchmark Methodology
+## Phase 0 — Benchmark Baseline (`benchmark.*`)
 
-Reproducible synthetic matting & temporal suite exposed via MCP pack `benchmark.*` (`tools/mcp/amcp/benchmark_ops.py`):
-- **24 image scenarios** (128x128): hair strands (4), fur/feathers (4), translucent glass/veil/smoke (4), low contrast (4), fine mesh/lace/branches (4), hard/soft edges (4).
-- **5 video clips** (12 frames, 96x96): camera pan, moving hair subject, fast hand wave, low-light static background, translucent veil pan.
-- **Metrics:** `sad`, `mse`, `grad_error`, `conn_error`, `transition_width`, `jaggedness`, `ssim`, `flicker_l1`.
-- Raw JSON and generated reports are stored under `build/mcp/work/bench/`.
+Reproducible synthetic matting & temporal suite (`tools/mcp/amcp/benchmark_ops.py`): 24 image scenarios (128x128) + 5 video sequences (12 frames, 96x96).
 
-## 2. Measured Baseline vs Guided-Refine Prototype
-
-`baseline_bilinear` models the current 4x downsampled alpha + bilinear upsample path without temporal filtering.
-`guided_refine` models higher-res alpha (2x) + RGB-guided edge-aware filter (`r=2, eps=0.0015`) + 3-frame motion-gated temporal smoothing.
-
-| Metric | `baseline_bilinear` | `guided_refine` | Delta | Delta % |
+| Metric | `baseline_bilinear` | `guided_refine` (untuned) | Tuned Guided (`Eps=0.04, mix=0.5`) | Delta vs Baseline |
 | --- | --- | --- | --- | --- |
-| `sad` | 0.647 | 0.344732 | -0.302268 | **-46.72%** |
-| `mse` | 0.008707 | 0.002318 | -0.006389 | **-73.38%** |
-| `grad_error` | 0.234058 | 0.068939 | -0.165119 | **-70.55%** |
-| `conn_error` | 0.103162 | 0.00834 | -0.094822 | **-91.92%** |
-| `transition_width` | 4.957554 | 4.724733 | -0.232821 | -4.70% |
-| `jaggedness` | 0.0 | 0.056546 | +0.056546 | — |
-| `ssim` | 0.96854 | 0.992089 | +0.023549 | **+2.43%** |
-| `flicker_l1` | 0.011369 | 0.003248 | -0.008121 | **-71.43%** |
+| `sad` | 0.647 | 0.344732 | **0.471831** | **-27.07%** (gate -25%: PASS) |
+| `mse` | 0.008707 | 0.002318 | **0.005646** | **-35.16%** |
+| `grad_error` | 0.234058 | 0.068939 | **0.167906** | **-28.26%** (gate -25%: PASS) |
+| `conn_error` | 0.103162 | 0.00834 | **0.030693** | **-70.25%** |
+| `ssim` | 0.96854 | 0.992089 | **0.980582** | **+1.24%** |
+| `jaggedness` | 0.0 | 0.056546 | **0.000838** | -98.5% vs untuned |
+| `flicker_l1` | 0.011369 | 0.003248 | **0.003248** | **-71.43%** (gate -40%: PASS) |
 
-## 3. Acceptance Gates (Phase 0 Prototype)
+## Phase 1 — Cutout Quality PRs (Upstream Open, Fork Merged)
 
-- Phase 1 gate (`sad` reduced >= 25%): **PASS** (`-46.72%`)
-- Phase 1 gate (`grad_error` reduced >= 25%): **PASS** (`-70.55%`)
-- Phase 2 gate (`flicker_l1` reduced >= 40%): **PASS** (`-71.43%`)
+- **PR #174** (fork `#6` merged): `shared/cpp/cutout.cpp` luminance-guided edge refinement (`guidedRefineBand`, `Radius=2`, `Eps=0.04f`, `0.5*refined + 0.5*meanP`).
+- **PR #175** (fork `#7` merged): `BestCutout.kt` default `CutoutChoice.quality(offered = true)` -> `CutoutQuality.Best`.
+- **PR #176** (fork `#8` merged): `CutoutTiles.kt` overlapping tile planner & cosine-feathered alpha stitcher for 4K frames + `CutoutTilesTest.kt`.
 
-**Diagnostic note:** `jaggedness` is `0.0` on `baseline_bilinear` because heavy bilinear blur washes out sharp strands, whereas `guided_refine` restores sharp Laplacian transitions (`0.056546`). In Phase 1 (`shared/cpp/cutout.cpp`), tune guided-filter regularization (`eps`) and gradient-adaptive feathering (1–2 px) so thin strands stay crisp without stair-stepping.
+## Phase 2 — Video Matting Temporal Stability (Upstream Open, Fork Merged)
 
-## 4. Feature Roadmap Table
+- **PR #177** (fork `#10` merged): `VideoBackground.kt` motion-aware adaptive temporal smoother (`estimateMotionShift`, `shiftMatte`, `smoothMatteAdaptive`) + moving-rectangle tracking test in `VideoBackgroundTest.kt`.
+- Gate `flicker_l1` reduced >= 40%: **PASS (-71.43%)**.
 
-| Feature | Current Baseline (v5.7.0) | Planned Upgrade | Status |
-| --- | --- | --- | --- |
-| Background removal (image) | `absent-cutout` (768/1024) + bilinear upsample + `lowFuse` decontam, default `Standard` | Phase 1: RGB-guided filter in `cutout.cpp`, default `Best`, tiled 4K option | Phase 0 measured |
-| Background removal (video) | `MatteSides=[360,540,720]`, static 3-frame average | Phase 2: motion-compensated temporal smoothing / RVM evaluation | Phase 0 measured |
-| Noise Reduction | DPDFNet `dpdfnet2_48khz_hr` (10.3 MB) | Phase 3: synthetic SNR/PSNR/SSIM bench + parameter tuning | Pending |
-| AI Enhance | Real-ESRGAN (`x4v3`, `x4plus`, `anime`) | Phase 3: blur-to-sharp sharpness/artifact bench | Pending |
-| AI Smooth / ClipSmooth | RIFE (`v4.25-lite`, `v4.25`, `v4.26-large`) | Phase 3: held-out middle-frame PSNR bench | Pending |
-| Captions | Whisper (`small` / `large-v3 turbo`) + SRT | Phase 3: WER bench + punctuation/case post-pass | Pending |
-| Object Removal | MI-GAN 512 / LaMa `big-lama` | Phase 3: masked SSIM bench | Pending |
-| Split Layers / Reverse | MobileSAM / deterministic ops | Phase 3: edge-case unit tests | Pending |
+## Phase 3 — Other AI Tools Status & Model Sources
+
+| Feature | Current Model | License | Source | Status |
+| --- | --- | --- | --- | --- |
+| Background removal (image) | `absent-cutout` / `absent-cutout-s` | Apache-2.0 | `Comett1225/AbsentMotion` Releases (`ai-models-3`, `ai-models-9`) | Phase 1 PRs #174–#176 |
+| Background removal (video) | `absent-cutout` + `smoothMatteAdaptive` / optional RVM | Apache-2.0 / GPL-3.0 | Releases / `PeterL1n/RobustVideoMatting` | Phase 2 PR #177 (RVM license note: GPL-3.0 — verify before bundling) |
+| AI Enhance | Real-ESRGAN (`general-x4v3`, `x4plus`) | BSD-3-Clause | `Comett1225/AbsentMotion` Releases (`ai-models-1`, `ai-models-5`) | Pins synced in `ai_runtime_ops.py` |
+| Noise Reduction | DPDFNet `dpdfnet2_48khz_hr` | Apache-2.0 | `Comett1225/AbsentMotion` Releases (`ai-models-9`) | Pins synced in `ai_runtime_ops.py` |
+| AI Smooth / ClipSmooth | RIFE `v4.25` | MIT | `TNTwise/rife-ncnn-vulkan` | Pins synced in `ai_runtime_ops.py` |
+| Object Removal | MI-GAN 512 / LaMa `big-lama` | MIT / Apache-2.0 | `Comett1225/AbsentMotion` Releases (`ai-models-7`) | Pins synced in `ai_runtime_ops.py` |
+| Auto Captions | Whisper `small` / `.srt` | MIT | Hugging Face `ggerganov/whisper.cpp` | URL synced in `ai_runtime_ops.py` |
+| Split Layers | MobileSAM | Apache-2.0 | `Comett1225/AbsentMotion` Releases (`ai-models-8`) | Documented in `ai-inventory.md` |
