@@ -2421,6 +2421,32 @@ class NewToolsTest(unittest.TestCase):
         self.assertTrue(res["ok"])
         self.assertEqual(res["unhandled_count"], 0)
         self.assertGreater(len(res["detected_issues"]), 0)
+
+    def test_director_plan(self):
+        edl = call("director.plan", clips=[{"path": "a.mp4", "duration_ms": 5000, "score": 0.9}], duration_ms=6000, bpm=120.0, style="dynamic", format="9:16")
+        self.assertEqual(edl["version"], 1)
+        self.assertGreater(len(edl["segments"]), 0)
+
+    def test_director_validate(self):
+        edl = call("director.plan", clips=[{"path": "a.mp4", "duration_ms": 5000, "score": 0.9}], duration_ms=6000, bpm=120.0, style="dynamic", format="9:16")
+        res = call("director.validate", edl=edl)
+        self.assertTrue(res["ok"])
+
+    def test_director_diff(self):
+        a = call("director.plan", clips=[{"path": "a.mp4", "duration_ms": 5000, "score": 0.9}], duration_ms=6000, bpm=120.0, style="dynamic", format="9:16")
+        b = call("director.plan", clips=[{"path": "a.mp4", "duration_ms": 5000, "score": 0.9}], duration_ms=6000, bpm=120.0, style="calm", format="9:16")
+        res = call("director.diff", before=a, after=b)
+        self.assertTrue(res["style_changed"])
+
+    def test_director_assemble(self):
+        edl = call("director.plan", clips=[{"path": "a.mp4", "duration_ms": 5000, "score": 0.9}], duration_ms=6000, bpm=120.0, style="dynamic", format="9:16")
+        res = call("director.assemble", edl=edl, output="unit_dir.xml")
+        self.assertTrue((ROOT / res["path"]).is_file())
+
+    def test_director_bench(self):
+        res = call("director.bench")
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["passed"], 3)
     def test_device_install(self):
         from unittest.mock import patch
         from amcp import qa_ops
