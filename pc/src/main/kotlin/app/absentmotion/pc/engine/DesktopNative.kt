@@ -18,10 +18,13 @@ object NativeLoad {
         override fun exceptionHandler(window: java.awt.Window): WindowExceptionHandler {
             val default = DefaultWindowExceptionHandlerFactory.exceptionHandler(window)
             return object : WindowExceptionHandler {
-                override fun onException(throwable: Throwable) = default.onException(problem?.takeIf { throwable is LinkageError }?.let(::UnsatisfiedLinkError) ?: throwable)
+                override fun onException(throwable: Throwable) = default.onException(problem?.takeIf { throwable is LinkageError }?.let(::UnsatisfiedLinkError) ?: named(throwable))
             }
         }
     }
+
+    internal fun named(error: Throwable): Throwable =
+        if (!error.message.isNullOrBlank()) error else RuntimeException("${Strings.get(R.string.crash_reason_error)}\n${error.javaClass.simpleName}", error)
 
     fun load(file: File) {
         try {

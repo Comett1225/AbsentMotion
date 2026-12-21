@@ -3,6 +3,30 @@ package app.absentmotion.export
 import java.io.ByteArrayOutputStream
 import java.io.OutputStream
 
+private fun gifEndCs(endTimeMs: Long): Int = ((endTimeMs + 5) / 10).toInt()
+
+internal fun gifEndMs(index: Int, fps: Int): Long {
+    val end = (index + 1) * 1000L / fps
+    if (fps <= 50) return end
+    val cs = gifEndCs(end)
+    return (cs + cs % 2) * 10L
+}
+
+fun gifFrameCount(frames: Int, fps: Int): Int {
+    if (frames <= 0) return 0
+    if (fps <= 50) return frames
+    var count = 0
+    var timeCs = 0
+    for (k in 0 until frames) {
+        val endCs = gifEndCs(gifEndMs(k, fps))
+        if (count == 0 || endCs - timeCs >= 2) {
+            count++
+            timeCs += (endCs - timeCs).coerceAtLeast(2)
+        }
+    }
+    return count
+}
+
 class GifWriter(private val out: OutputStream, private val width: Int, private val height: Int, loop: Boolean = true) {
     private val coder by lazy { GifFrameCoder(width, height) }
     private var timeCs = 0
@@ -14,9 +38,10 @@ class GifWriter(private val out: OutputStream, private val width: Int, private v
         if (loop) out.write(byteArrayOf(0x21, 0xFF.toByte(), 11) + "NETSCAPE2.0".toByteArray() + byteArrayOf(3, 1, 0, 0, 0))
     }
 
+    fun due(endTimeMs: Long): Boolean = gifEndCs(endTimeMs) - timeCs >= 2
+
     fun delay(endTimeMs: Long): Int {
-        val endCs = ((endTimeMs + 5) / 10).toInt()
-        val delay = (endCs - timeCs).coerceAtLeast(2)
+        val delay = (gifEndCs(endTimeMs) - timeCs).coerceAtLeast(2)
         timeCs += delay
         return delay
     }

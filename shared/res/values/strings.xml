@@ -1326,6 +1326,8 @@
     <string name="menu_fill_the_canvas">Fill the Canvas</string>
     <string name="menu_stretch_to_canvas">Stretch to Canvas</string>
     <string name="menu_release_clipping_mask">Release Clipping Mask</string>
+    <string name="menu_ignore_camera">Ignore Camera</string>
+    <string name="menu_follow_camera">Follow Camera</string>
     <string name="menu_create_clipping_mask">Create Clipping Mask</string>
     <string name="menu_convert_to_outline">Convert to Outline</string>
     <string name="menu_extract_audio">Extract Audio</string>
@@ -3425,6 +3427,7 @@
     <string name="ios_media_error_mpeg4_asp_iphone">This DivX or Xvid video uses features (such as B-frames) that this iPhone cannot play. The sound plays, but there is no picture.</string>
     <string name="ios_media_error_mpeg4_asp_ipad">This DivX or Xvid video uses features (such as B-frames) that this iPad cannot play. The sound plays, but there is no picture.</string>
     <string name="settings_allow_landscape">Allow landscape</string>
+    <string name="settings_computer_layout">Computer layout with a keyboard or mouse</string>
     <string name="settings_scrim_closes">Tap the dimmed background to close a window</string>
     <string name="project_link_paste">Paste link</string>
     <string name="project_link_scan_image">Scan QR image</string>

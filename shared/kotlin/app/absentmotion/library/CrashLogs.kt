@@ -205,6 +205,7 @@ object CrashLogs {
     @Volatile private var screen = "starting"
     @Volatile var gpu = ""
     @Volatile var display = ""
+    @Volatile var graphicsMb: () -> Long = { -1L }
     @Volatile var project: () -> Scene? = { null }
     private val crumbs = Ring<Crumb>(30)
     private val memory = Ring<MemorySample>(12)
@@ -291,7 +292,7 @@ object CrashLogs {
         activities?.getMemoryInfo(info)
         val rss = runCatching { File("/proc/self/status").useLines { lines -> lines.first { it.startsWith("VmRSS:") }.filter(Char::isDigit).toLong() / 1024 } }
             .getOrElse { Runtime.getRuntime().run { totalMemory() - freeMemory() } shr 20 }
-        memory.add(MemorySample(rss, info.availMem shr 20, info.lowMemory))
+        memory.add(MemorySample(rss, info.availMem shr 20, info.lowMemory, runCatching { graphicsMb() }.getOrDefault(-1L)))
     }
 
     private fun gb(bytes: Long) = String.format(java.util.Locale.ROOT, "%.1f GB", bytes / 1073741824.0)

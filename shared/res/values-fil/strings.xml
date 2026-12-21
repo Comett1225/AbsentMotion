@@ -1304,6 +1304,8 @@
     <string name="menu_fill_the_canvas">I-fill ang canvas</string>
     <string name="menu_stretch_to_canvas">I-stretch sa canvas</string>
     <string name="menu_release_clipping_mask">I-release ang clipping mask</string>
+    <string name="menu_ignore_camera">Balewalain ang Camera</string>
+    <string name="menu_follow_camera">Sundan ang Camera</string>
     <string name="menu_create_clipping_mask">Gumawa ng clipping mask</string>
     <string name="menu_convert_to_outline">I-convert sa outline</string>
     <string name="menu_extract_audio">I-extract ang audio</string>
@@ -3570,4 +3572,5 @@
     <string name="style_move_transform">Ilipat at Transform</string>
     <string name="style_options">Mga opsyon sa pag-paste ng estilo</string>
     <string name="style_locked">Naka-lock ang mga target na layer</string>
+    <string name="settings_computer_layout">Layout ng computer na may keyboard o mouse</string>
 </resources>

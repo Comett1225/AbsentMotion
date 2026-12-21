@@ -365,6 +365,7 @@ JNIEXPORT void JNICALL JNI(trim)(JNIEnv*, jobject, jlong h) {
     d->previewSurface.reset();
     if (!d->exportPending) d->exportSurface.reset();
     std::vector<uint8_t>().swap(d->frameBytes);
+    d->runtime.forgetHeld(true);
     if (GrDirectContext* context = DesktopContext(h)) context->freeGpuResources();
 }
 JNIEXPORT void JNICALL JNI(release)(JNIEnv* e, jobject o, jlong h) {
@@ -386,7 +387,7 @@ JNIEXPORT jstring JNICALL JNI(gpuName)(JNIEnv* e, jobject) {
 }
 JNIEXPORT void JNICALL JNI(destroy)(JNIEnv*, jobject, jlong h) {
     AutoReleaseScope autoreleaseScope;
-    ptr(h)->runtime.forgetHeld();
+    ptr(h)->runtime.forgetHeld(true);
     delete ptr(h);
 }
 JNIEXPORT jstring JNICALL JNI(loadEffect)(JNIEnv* e, jobject, jlong h, jstring xml) {

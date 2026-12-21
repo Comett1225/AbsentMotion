@@ -267,6 +267,13 @@ internal class FfampRetriever(context: Context, uri: Uri) : FrameGrabber {
         return picture?.let { flat -> flat.turned(turn).also { if (it !== flat) flat.recycle() } }
     }
 
+    override fun tileFrame(timeUs: Long, nearUs: Long, width: Int, height: Int): Bitmap? {
+        val t = table ?: Table(source, video).also { table = it }
+        val key = t.pts.getOrNull(t.syncNear(timeUs))
+        val near = key != null && kotlin.math.abs(key - timeUs) <= nearUs
+        return scaledFrame(timeUs, if (near) MediaMetadataRetriever.OPTION_CLOSEST_SYNC else MediaMetadataRetriever.OPTION_CLOSEST, width, height)
+    }
+
     override fun release() {
         reader?.close()
         reader = null

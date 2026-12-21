@@ -34,6 +34,7 @@ program() {
   if stale "$OUT/$1.o" "$ROOT/tools/render_bench/$1.cpp"; then clang++ $FLAGS -c "$ROOT/tools/render_bench/$1.cpp" -o "$OUT/$1.o"; fi
   link "$OUT/$1" "$OUT/$1.o"
 }
+[ -f "$OUT/obj/gpu_mtl.o" ] && [ "$OUT/obj/gpu_mtl.o" -nt "$ROOT/tools/render_bench/gpu_mtl.mm" ] || clang++ $FLAGS -fobjc-arc -c "$ROOT/tools/render_bench/gpu_mtl.mm" -o "$OUT/obj/gpu_mtl.o"
 program render_bench
 program engine_test
 [ -z "$EXTRA" ] || program steady_test

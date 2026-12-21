@@ -278,8 +278,10 @@ internal fun AddedToolsSection(onOpen: (InstalledTool) -> Unit) {
         }
     }
     Text(stringResource(R.string.ctool_get_more), Modifier.padding(top = 8.dp), color = Am.HomeDim, fontSize = 14.sp, lineHeight = 19.sp)
-    Spacer(Modifier.height(8.dp))
-    BigButton(stringResource(R.string.ctool_add_from_file), Modifier.fillMaxWidth(), HomeIcons.ImportFile, primary = false, onClick = pickFile)
+    if (ToolVerification.off) {
+        Spacer(Modifier.height(8.dp))
+        BigButton(stringResource(R.string.ctool_add_from_file), Modifier.fillMaxWidth(), HomeIcons.ImportFile, primary = false, onClick = pickFile)
+    }
     review?.let { r -> ToolReviewDialog(r) { review = null } }
 }
 

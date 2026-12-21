@@ -123,6 +123,9 @@ object VideoProxies {
     private val owners = HashMap<String, String>()
     private val evicted = HashSet<String>()
     private val open = java.util.concurrent.ConcurrentHashMap<Any, Set<String>>()
+    private val copying = HashSet<String>()
+
+    internal fun copying(uri: String, on: Boolean) { synchronized(stateLock) { if (on) copying += uri else copying -= uri } }
     private val making = MutableStateFlow<Map<String, Float>>(emptyMap())
     private val made = MutableStateFlow(0)
     private val changes = MutableStateFlow(0)
@@ -190,7 +193,7 @@ object VideoProxies {
 
     internal fun request(context: Context, uri: String) {
         synchronized(stateLock) {
-            if (uri in settled || uri in removing || paused || !enabled(context) || (retryAt[uri] ?: 0L) - System.nanoTime() > 0) return
+            if (uri in settled || uri in removing || uri in copying || paused || !enabled(context) || (retryAt[uri] ?: 0L) - System.nanoTime() > 0) return
             enqueueLocked(context, uri)
         }
     }

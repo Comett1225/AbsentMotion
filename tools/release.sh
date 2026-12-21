@@ -41,6 +41,14 @@ echo "AbsentMotion $version (versionCode $(sed -n 's/^versionCode=//p' version.p
 printf '\n== Quick check before the long builds\n'
 tools/check.sh --quick
 
+printf '\n== Playback speed against the last release\n'
+last=$(git tag -l 'v[0-9]*' --sort=-v:refname | grep -vx "v$version" | head -1)
+if [ "$(uname)" = Darwin ] && [ -d third_party/skia/out/mac-v2-2-arm64 ] && [ -n "$last" ]; then
+    python3 tools/render_bench/run.py --base "$last" --playing --gpu --gate 1.15
+else
+    echo "skipped: the playback speed check needs a Mac with the host Skia build and an earlier release tag"
+fi
+
 printf '\n== Android: release APKs (the standard build and the Compatible builds for Android 8 to 12, 64-bit and 32-bit, for ARM and for x86_64)\n'
 [ -f third_party/skia/out/android-arm64-compat/libskia.a ] || sh tools/build_skia.sh compat
 [ -f third_party/skia/out/android-arm-compat/libskia.a ] || sh tools/build_skia.sh compat32

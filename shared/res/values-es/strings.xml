@@ -1319,6 +1319,8 @@
     <string name="menu_fill_the_canvas">Rellenar el lienzo</string>
     <string name="menu_stretch_to_canvas">Estirar al lienzo</string>
     <string name="menu_release_clipping_mask">Liberar máscara de recorte</string>
+    <string name="menu_ignore_camera">Ignorar cámara</string>
+    <string name="menu_follow_camera">Seguir cámara</string>
     <string name="menu_create_clipping_mask">Crear máscara de recorte</string>
     <string name="menu_convert_to_outline">Convertir en contorno</string>
     <string name="menu_extract_audio">Extraer audio</string>
@@ -3615,4 +3617,5 @@
     <string name="style_move_transform">Mover y transformar</string>
     <string name="style_options">Opciones de pegar estilo</string>
     <string name="style_locked">Las capas de destino están bloqueadas</string>
+    <string name="settings_computer_layout">Diseño de computadora con teclado o ratón</string>
 </resources>

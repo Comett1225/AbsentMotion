@@ -104,6 +104,7 @@ internal suspend fun measureGif(engine: EngineThread, scene: Scene, settings: Ex
     val (width, height) = exportSize(scene, settings.shortSide, false)
     engine.checkSample(width, height)
     val frames = frameCount(scene, settings.fps)
+    val kept = gifFrameCount(frames, settings.fps)
     return engine.exportSession(scene, settings.smoothing, settings.fps) {
         val renderMs = ArrayList<Double>()
         val samples = sizeSamples(frames).map { index ->
@@ -112,6 +113,6 @@ internal suspend fun measureGif(engine: EngineThread, scene: Scene, settings: Ex
                 renderMs += (System.nanoTime() - started) / 1e6
             }
         }
-        withContext(Dispatchers.Default) { gifSampleEstimate(width, height, frames, samples) }.copy(renderMs = renderMs, lanes = workLanes(width.toLong() * height * 6))
+        withContext(Dispatchers.Default) { gifSampleEstimate(width, height, kept, samples) }.copy(renderMs = renderMs, lanes = workLanes(width.toLong() * height * 6))
     }
 }

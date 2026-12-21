@@ -35,6 +35,13 @@ class CrashLogsTest {
         assertTrue(hidden, hidden.contains("/lib/arm64/libengine.so (render+12)"))
     }
 
+    @Test fun theMemoryLineShowsGraphicsMemoryWhenItIsKnown() {
+        assertNull(memoryLine(emptyList()))
+        assertEquals("Memory, last minute (MB): app 90 85; free 2000 1900", memoryLine(listOf(MemorySample(90, 2000, false), MemorySample(85, 1900, false))))
+        assertEquals("Memory, last minute (MB): app 90 85; graphics ? 2400; free 2000 300, low memory",
+            memoryLine(listOf(MemorySample(90, 2000, false), MemorySample(85, 300, true, 2400))))
+    }
+
     @Test fun heavyProjectsAndWeakDevicesGetALikelyCause() {
         assertNull(likelyCause(40, 12288, 6000, false))
         val heavy = likelyCause(2012, 6144, 1500, false)!!

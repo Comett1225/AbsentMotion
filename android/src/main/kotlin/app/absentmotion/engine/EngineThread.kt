@@ -1,5 +1,6 @@
 package app.absentmotion.engine
 
+import app.absentmotion.effects.usedEffectIds
 import android.graphics.Rect
 import android.graphics.Bitmap
 import android.content.Context
@@ -237,7 +238,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
         val app = appContext ?: return
         effectJob = mediaScope.launch {
             val catalog = EffectCatalog.read(app)
-            val used = (mediaScene ?: scene)?.node?.let(::collectUsedEffectIds).orEmpty()
+            val used = (mediaScene ?: scene)?.node?.let(::usedEffectIds).orEmpty()
             val ordered = catalog.definitions.sortedBy { if (it.id in used) 0 else 1 }
             val sources = ordered.map { it.runtimeXml() }
             val ids = ordered.map { it.id }
@@ -1087,16 +1088,6 @@ class EngineThread(private val background: Int, context: Context? = null, privat
             }
         }
     }
-}
-
-private fun collectUsedEffectIds(root: app.absentmotion.model.XmlNode): Set<String> {
-    val out = HashSet<String>()
-    fun walk(node: app.absentmotion.model.XmlNode) {
-        if (node.name == "effect" && node["hidden"] != "true") node["id"]?.let(out::add)
-        for (child in node.children) walk(child)
-    }
-    walk(root)
-    return out
 }
 
 private val instances = java.util.concurrent.atomic.AtomicLong()

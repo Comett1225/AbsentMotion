@@ -1304,6 +1304,8 @@
     <string name="menu_fill_the_canvas">Tuvali doldur</string>
     <string name="menu_stretch_to_canvas">Tuvale uzat</string>
     <string name="menu_release_clipping_mask">Kırpma maskesini kaldır</string>
+    <string name="menu_ignore_camera">Kamerayı Yoksay</string>
+    <string name="menu_follow_camera">Kamerayı Takip Et</string>
     <string name="menu_create_clipping_mask">Kırpma maskesi oluştur</string>
     <string name="menu_convert_to_outline">Dış çizgiye dönüştür</string>
     <string name="menu_extract_audio">Sesi çıkar</string>
@@ -3570,4 +3572,5 @@
     <string name="style_move_transform">Taşı ve Dönüştür</string>
     <string name="style_options">Stili Yapıştırma Seçenekleri</string>
     <string name="style_locked">Hedef katmanlar kilitli</string>
+    <string name="settings_computer_layout">Klavye veya fare ile bilgisayar düzeni</string>
 </resources>

@@ -61,6 +61,8 @@ import app.absentmotion.model.outlineShape
 import app.absentmotion.audio.soundUri
 import app.absentmotion.editor.canClip
 import app.absentmotion.editor.toggleClippingMask
+import app.absentmotion.editor.toggleIgnoreCamera
+import app.absentmotion.editor.canIgnoreCamera
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
@@ -249,6 +251,10 @@ internal fun LayerMenu(state: EditorState, position: PopupPositionProvider = Rig
             MenuRow(stringResource(R.string.menu_fit_to_canvas)) { scope.launch { state.compositionArea("fit"); onDismiss() } }
             MenuRow(stringResource(R.string.menu_fill_the_canvas)) { scope.launch { state.compositionArea("fill"); onDismiss() } }
             MenuRow(stringResource(R.string.menu_stretch_to_canvas)) { scope.launch { state.compositionArea("stretch"); onDismiss() } }
+            if (state.canIgnoreCamera && !MultiSelect.active) MenuRow(stringResource(if (state.selectedLayer?.node?.get("ignoreCamera") == "true") R.string.menu_follow_camera else R.string.menu_ignore_camera)) {
+                state.toggleIgnoreCamera()
+                onDismiss()
+            }
             val group = state.selectedLayer?.isPlainGroup == true && !MultiSelect.active
             MenuRow(stringResource(if (state.selectedLayer?.node?.get("clippingMask") == "true") R.string.menu_release_clipping_mask else R.string.menu_create_clipping_mask), enabled = state.canClip, divider = !group) {
                 state.toggleClippingMask()

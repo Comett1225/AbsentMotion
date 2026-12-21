@@ -6227,7 +6227,9 @@
  "menu_fit_to_canvas": "Fit to Canvas",
  "menu_flip_horizontally": "Flip Horizontally",
  "menu_flip_vertically": "Flip Vertically",
+ "menu_follow_camera": "Follow Camera",
  "menu_frame_rate": "Frame Rate",
+ "menu_ignore_camera": "Ignore Camera",
  "menu_mark_beats": "Mark Beats",
  "menu_no_new_beats": "No new beats found",
  "menu_paste_layers": {
@@ -6774,6 +6776,7 @@
  "settings_background_preview": "Pre-render the preview while idle",
  "settings_bundles_default": "Use the default bundles folder",
  "settings_bundles_folder": "Bundles folder",
+ "settings_computer_layout": "Computer layout with a keyboard or mouse",
  "settings_cutout_quality": "Cut-out quality",
  "settings_delete_model_text": "It can be downloaded again later.",
  "settings_delete_model_title": "Delete %1$s?",

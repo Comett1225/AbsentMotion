@@ -34,7 +34,7 @@ Keyframes show as small diamonds on a layer's bar. On the selected layer they ar
 
 - **Jump between them.** **Skip back** and **Skip forward** in the play bar stop at the keyframes of the selected layer (only the open property's or effect's when one is open).
 - **Move a keyframe (retime).** Press and hold a diamond on the selected layer until it lifts, then drag sideways. It snaps to the playhead, bookmarks, other layers' ends and other keyframes (with a property or effect open, also the dim diamonds of the same layer), and stays inside the clip. One move is one undo step. If no property or effect is open, all of the layer's keyframes at that frame move together; if one is open, only its keyframes move. Adding a second finger cancels the move.
-- **Speed** has no keyframes of its own. Change it over time with a speed curve: see [Photos, video and speed](@media).
+- **Speed** keyframes are added in the **Time Remapping** panel's **Normal** tab, and show on the timeline while that panel is open: see [Photos, video and speed](@media).
 
 There is no copy and paste for a single keyframe. To reuse keyframes, copy the whole layer (they travel with it), copy an effect, or save a [preset](@assets-templates).
 

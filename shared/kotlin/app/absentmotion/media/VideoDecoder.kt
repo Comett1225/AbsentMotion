@@ -79,6 +79,14 @@ internal fun openDecoder(format: MediaFormat, surface: android.view.Surface?): M
 private const val MAX_IMAGES = 3
 private const val DECODER_WAITS = 10
 private const val DECODER_WAIT_MS = 300L
+private const val BEHIND_BYTES = 32L shl 20
+private const val MOST_BEHIND = 8
+
+internal fun framesBehind(width: Int, height: Int): Int =
+    (BEHIND_BYTES / (width.toLong() * height * 3 / 2).coerceAtLeast(1)).toInt().coerceIn(2, MOST_BEHIND)
+
+internal fun LongArray.keptFrom(wanted: Long, count: Int): Long =
+    this[(binarySearch(wanted).let { if (it >= 0) it else -it - 1 } - count).coerceIn(0, lastIndex)]
 
 internal fun codecBusy(e: Throwable): Boolean = e is MediaCodec.CodecException &&
     (e.isTransient || e.errorCode == MediaCodec.CodecException.ERROR_INSUFFICIENT_RESOURCE || e.errorCode == MediaCodec.CodecException.ERROR_RECLAIMED)
@@ -94,6 +102,8 @@ internal class VideoDecoder(private val context: Context, private val uri: Strin
     private var outputEnded = false
     private var current: DecodedFrame? = null
     private var currentPts = Long.MIN_VALUE
+    private val behind = ArrayDeque<Pair<Long, DecodedFrame>>()
+    private var behindCount = 2
     private var positioned = false
     private var skipped = false
     private var decodedTo = Long.MIN_VALUE
@@ -118,7 +128,10 @@ internal class VideoDecoder(private val context: Context, private val uri: Strin
             extractor.selectTrack(track)
             timestamps = VideoSources.timestamps(context, uri)
             extractor.seekTo(0, MediaExtractor.SEEK_TO_PREVIOUS_SYNC)
-            frames = decodedFrames(format.getInteger(MediaFormat.KEY_WIDTH), format.getInteger(MediaFormat.KEY_HEIGHT), MAX_IMAGES)
+            val width = format.getInteger(MediaFormat.KEY_WIDTH)
+            val height = format.getInteger(MediaFormat.KEY_HEIGHT)
+            behindCount = framesBehind(width, height)
+            frames = decodedFrames(width, height, MAX_IMAGES + behindCount)
             format.setInteger(MediaFormat.KEY_ROTATION, 0)
             hdr = format.requestSdr()
             soft = ffamp?.softFrames(context, uri)
@@ -144,12 +157,35 @@ internal class VideoDecoder(private val context: Context, private val uri: Strin
         if (wanted == currentPts) return current
         soft?.let { return softFrame(it, wanted, exact, obsolete) }
         val decoder = codec ?: return current
+        if (behind.any { it.first == wanted }) return takeBehind(wanted, wanted)
         return systemOrFfamp({ decoded(decoder, wanted, exact, obsolete) }, ::rescued) { softFrame(it, wanted, exact, obsolete) }
+    }
+
+    private fun takeBehind(pts: Long, shownAs: Long): DecodedFrame? {
+        val image = behind.first { it.first == pts }.also { behind.remove(it) }.second
+        current?.close()
+        current = image
+        currentPts = shownAs
+        positioned = false
+        skipped = false
+        return image
+    }
+
+    private fun keepBehind(decoder: MediaCodec, index: Int, pts: Long) {
+        if (behind.size >= behindCount) behind.removeFirst().second.close()
+        decoder.releaseOutputBuffer(index, true)
+        val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(2)
+        while (true) {
+            val next = frames?.poll(deadline - System.nanoTime()) ?: return
+            if (kotlin.math.abs(next.timestamp / 1000 - pts) <= 1000) { behind.addLast(pts to next); return }
+            next.close()
+        }
     }
 
     private fun decoded(decoder: MediaCodec, wanted: Long, exact: Boolean, obsolete: () -> Boolean): DecodedFrame? {
         val at = if (skipped) decodedTo else currentPts
         if (!positioned || (if (skipped) wanted <= at else wanted < at) || wanted - at > 1_000_000 || outputEnded) reposition(decoder, wanted)
+        val keepFrom = if (wanted < currentPts) timestamps.keptFrom(wanted, behindCount) else Long.MAX_VALUE
         val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(10)
         var held = -1
         var heldPts = 0L
@@ -183,8 +219,9 @@ internal class VideoDecoder(private val context: Context, private val uri: Strin
                     decoder.releaseOutputBuffer(index, false)
                 } else if (info.presentationTimeUs < wanted && !outputEnded) {
                     if (held >= 0) decoder.releaseOutputBuffer(held, false)
-                    held = index
-                    heldPts = info.presentationTimeUs
+                    held = -1
+                    if (info.presentationTimeUs >= keepFrom) keepBehind(decoder, index, info.presentationTimeUs)
+                    else { held = index; heldPts = info.presentationTimeUs }
                 } else {
                     if (held >= 0) decoder.releaseOutputBuffer(held, false)
                     held = -1
@@ -201,7 +238,7 @@ internal class VideoDecoder(private val context: Context, private val uri: Strin
                 flushable = false
                 if (exact) return null
             }
-            if (held < 0) return current
+            if (held < 0) return behind.lastOrNull()?.let { takeBehind(it.first, if (outputEnded) wanted else it.first) } ?: current
             return show(decoder, held, heldPts, wanted, exact).also { held = -1 }
         } finally {
             if (held >= 0) decoder.releaseOutputBuffer(held, false)
@@ -254,10 +291,15 @@ internal class VideoDecoder(private val context: Context, private val uri: Strin
         return image
     }
 
-    private fun drainImages() { frames?.drain() }
+    private fun drainImages() {
+        behind.forEach { it.second.close() }
+        behind.clear()
+        frames?.drain()
+    }
 
     override fun close() {
         current?.close(); current = null
+        behind.forEach { it.second.close() }; behind.clear()
         soft?.close(); soft = null
         runCatching { codec?.stop() }; runCatching { codec?.release() }; codec = null
         frames?.close(); frames = null

@@ -469,6 +469,23 @@ fun Layer.withSpeedKeyframeToggled(projectTime: Int, fps: Int): Layer {
     return copy(node = node.withChild("speedMap", changed))
 }
 
+private fun Layer.speedKeyIndex(timing: VideoTiming, projectTime: Int, fps: Int): Int =
+    node.child("speedMap")?.keyframes.orEmpty().indexOfFirst { speedKeyFrame(timing, it, fps) == frameOfMs(projectTime.toLong(), fps) }
+
+fun Layer.speedKeyMs(projectTime: Int, fps: Int): Double {
+    val timing = videoTiming
+    val here = speedKeyIndex(timing, projectTime, fps)
+    return if (here >= 0) node.child("speedMap")!!.keyframes[here].t / 1e6 else timing.mediaMs((projectTime - startTime).toDouble())
+}
+
+fun Layer.withSpeedAt(projectTime: Int, fps: Int, speed: Float): Layer {
+    val map = node.child("speedMap")?.takeIf { it.isKeyframed } ?: return withNormalSpeed(speed)
+    val keys = map.keyframes
+    val here = speedKeyIndex(videoTiming, projectTime, fps)
+    val key = keys.getOrNull(here)?.copy(v = speed.toString()) ?: Keyframe((speedKeyMs(projectTime, fps) * 1_000_000).toFloat(), speed.toString())
+    return withVideoSpeedMap(map.withKeyframes(keys.filterIndexed { i, _ -> i != here } + key))
+}
+
 enum class SpeedRamp(@StringRes val label: Int, val points: List<Pair<Float, Float>>) {
     Montage(R.string.timing_ramp_montage, listOf(0f to 1f, 0.25f to 2.5f, 0.5f to 0.6f, 0.75f to 2.5f, 1f to 1f)),
     Hero(R.string.timing_ramp_hero, listOf(0f to 2.5f, 0.4f to 0.3f, 0.6f to 0.3f, 1f to 2.5f)),

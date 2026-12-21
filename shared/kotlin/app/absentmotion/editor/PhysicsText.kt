@@ -53,13 +53,15 @@ internal class PhysicsTextCache(private val maxEntries: Int = 8) {
         val params: TextPhysicsParams,
     )
 
+    private val touched = HashSet<CacheKey>()
     private val cache = object : LinkedHashMap<CacheKey, TextPhysicsSimulation>(16, 0.75f, true) {
-        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<CacheKey, TextPhysicsSimulation>): Boolean = size > maxEntries
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<CacheKey, TextPhysicsSimulation>): Boolean = size > maxEntries && eldest.key !in touched
     }
 
     @Synchronized
     fun reset() {
         cache.clear()
+        touched.clear()
     }
 
     fun apply(
@@ -70,6 +72,7 @@ internal class PhysicsTextCache(private val maxEntries: Int = 8) {
         setTextGlyphs: (Long, FloatArray?) -> Boolean,
         layerOutline: (Long, Double) -> String? = { _, _ -> null },
     ) {
+        synchronized(this) { touched.clear() }
         walk(scene, timeMs.toDouble(), depth = 0, layerMatrix, textGlyphs, setTextGlyphs, layerOutline)
     }
 
@@ -119,7 +122,7 @@ internal class PhysicsTextCache(private val maxEntries: Int = 8) {
                 startTransform,
                 params,
             )
-            var sim = synchronized(this) { cache[key] }
+            var sim = synchronized(this) { touched += key; cache[key] }
             if (sim == null) {
                 val rawGlyphs = textGlyphs(layer.id, params.startMs)
                 val boxes = parseGlyphBoxes(rawGlyphs)

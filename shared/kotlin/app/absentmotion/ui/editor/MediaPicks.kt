@@ -14,6 +14,7 @@ import app.absentmotion.model.withEffectProperty
 import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.addAudio
 import app.absentmotion.editor.keepCopy
+import app.absentmotion.editor.copyLater
 import app.absentmotion.i18n.AppText
 import app.absentmotion.model.MediaDeclaration
 import app.absentmotion.platform.Context
@@ -140,7 +141,7 @@ internal suspend fun EditorState.addSounds(context: Context, uris: List<Uri>) {
 }
 
 internal suspend fun EditorState.keepPickedCopy(context: Context, media: MediaDeclaration, alwaysCopy: Boolean): MediaDeclaration? =
-    keepCopy(context, media, always = alwaysCopy).takeIf { (!alwaysCopy || store.inMediaFolder(it.uri)) && !app.absentmotion.editor.inCache(context, it.uri) }
+    if (!alwaysCopy && copyLater(context, media)) media else keepCopy(context, media, always = alwaysCopy).takeIf { (!alwaysCopy || store.inMediaFolder(it.uri)) && !app.absentmotion.editor.inCache(context, it.uri) }
 
 internal suspend fun EditorState.pickBlipSound(context: Context, uri: Uri, layerId: Long, effect: Int) {
     keepAccess(context, listOf(uri))

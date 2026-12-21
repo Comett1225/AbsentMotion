@@ -154,7 +154,7 @@ class ColourWheelVideoTest {
                 val app = DeskAppState()
                 setContent { DeskApp(app) }
                 runBlocking { app.openNow(app.store.create(scene)) }
-                waitUntil(timeoutMillis = 30_000) { app.engine.frame != null }
+                waitUntil(timeoutMillis = 30_000) { app.engine.effects.value.definitions.isNotEmpty() && app.engine.frame != null }
                 mainClock.advanceTimeBy(1000)
                 val editor = app.editor!!
                 runOnIdle {

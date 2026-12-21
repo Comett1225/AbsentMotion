@@ -246,6 +246,7 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
     private suspend fun gif(scene: Scene, s: ExportSettings, out: OutputStream, pauseMs: () -> Long, checkStorage: () -> Unit, progress: (Float) -> Unit) {
         val (width, height) = exportSize(scene, s.shortSide, even = false)
         val frames = frameCount(scene, s.fps)
+        val kept = gifFrameCount(frames, s.fps)
         val lanes = workLanes(width.toLong() * height * 6)
         val coders = java.util.concurrent.ConcurrentLinkedQueue<GifFrameCoder>()
         engine.exportSession(scene, s.smoothing, s.fps) {
@@ -253,22 +254,26 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
                 val writer = GifWriter(stream, width, height)
                 coroutineScope {
                     val coding = ArrayDeque<Deferred<ByteArray>>()
+                    var written = 0
                     for (k in 0 until frames) {
                         currentCoroutineContext().ensureActive()
+                        val endTimeMs = gifEndMs(k, s.fps)
+                        if (written > 0 && !writer.due(endTimeMs)) continue
                         val pixels = still(frameTimeMs(scene, s.fps, k), width, height) ?: throw ExportError(txt(R.string.export_error_draw_frame, k.toString()))
-                        val delay = writer.delay((k + 1) * 1000L / s.fps)
+                        val delay = writer.delay(endTimeMs)
                         coding += async(Dispatchers.Default) {
                             val coder = coders.poll() ?: GifFrameCoder(width, height)
                             try { coder.encode(ImageEncode.flatten(pixels, s.background, pixels), delay) } finally { coders.offer(coder) }
                         }
+                        written++
                         while (coding.size >= lanes) writer.write(coding.removeFirst().await())
-                        progress((k + 1f - coding.size) / frames)
-                        if (k % 30 == 0) checkStorage()
+                        progress((written - coding.size).toFloat() / kept)
+                        if ((written - 1) % 30 == 0) checkStorage()
                         pauseMs().takeIf { it > 0 }?.let { kotlinx.coroutines.delay(it) }
                     }
                     while (coding.isNotEmpty()) {
                         writer.write(coding.removeFirst().await())
-                        progress((frames - coding.size).toFloat() / frames)
+                        progress((written - coding.size).toFloat() / kept)
                     }
                 }
                 writer.finish()

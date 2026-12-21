@@ -1334,6 +1334,8 @@
     <string name="menu_fill_the_canvas">Заполнить холст</string>
     <string name="menu_stretch_to_canvas">Растянуть по холсту</string>
     <string name="menu_release_clipping_mask">Отменить обтравочную маску</string>
+    <string name="menu_ignore_camera">Игнорировать камеру</string>
+    <string name="menu_follow_camera">Следовать за камерой</string>
     <string name="menu_create_clipping_mask">Создать обтравочную маску</string>
     <string name="menu_convert_to_outline">Преобразовать в контур</string>
     <string name="menu_extract_audio">Извлечь аудио</string>
@@ -3660,4 +3662,5 @@
     <string name="style_move_transform">Перемещение и трансформация</string>
     <string name="style_options">Параметры вставки стиля</string>
     <string name="style_locked">Целевые слои заблокированы</string>
+    <string name="settings_computer_layout">Компьютерный интерфейс с клавиатурой или мышью</string>
 </resources>

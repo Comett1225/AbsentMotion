@@ -1289,6 +1289,8 @@
     <string name="menu_fill_the_canvas">Isi kanvas</string>
     <string name="menu_stretch_to_canvas">Regang ke kanvas</string>
     <string name="menu_release_clipping_mask">Lepaskan Topeng Keratan</string>
+    <string name="menu_ignore_camera">Abaikan Kamera</string>
+    <string name="menu_follow_camera">Ikut Kamera</string>
     <string name="menu_create_clipping_mask">Cipta Topeng Keratan</string>
     <string name="menu_convert_to_outline">Tukar kepada Garis Luar</string>
     <string name="menu_extract_audio">Ekstrak audio</string>
@@ -3525,4 +3527,5 @@
     <string name="style_move_transform">Alih &amp; Transformasi</string>
     <string name="style_options">Pilihan Tampal Gaya</string>
     <string name="style_locked">Lapisan sasaran dikunci</string>
+    <string name="settings_computer_layout">Susun atur komputer dengan papan kekunci atau tetikus</string>
 </resources>

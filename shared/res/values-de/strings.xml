@@ -1304,6 +1304,8 @@
     <string name="menu_fill_the_canvas">Leinwand füllen</string>
     <string name="menu_stretch_to_canvas">Auf Leinwand strecken</string>
     <string name="menu_release_clipping_mask">Schnittmaske lösen</string>
+    <string name="menu_ignore_camera">Kamera ignorieren</string>
+    <string name="menu_follow_camera">Kamera folgen</string>
     <string name="menu_create_clipping_mask">Schnittmaske erstellen</string>
     <string name="menu_convert_to_outline">In Kontur umwandeln</string>
     <string name="menu_extract_audio">Audio extrahieren</string>
@@ -3570,4 +3572,5 @@
     <string name="style_move_transform">Verschieben und Transformieren</string>
     <string name="style_options">Optionen für Stil einfügen</string>
     <string name="style_locked">Zielebenen sind gesperrt</string>
+    <string name="settings_computer_layout">Computer-Layout mit Tastatur oder Maus</string>
 </resources>

@@ -801,6 +801,7 @@ bool ShutterBlurOf(const Layer& l, double timeMs, ShutterBlur* blur) {
 }
 
 void SetFastShutterBlur(bool fast) { gFastShutter = fast; }
+bool FastShutterBlur() { return gFastShutter; }
 
 void SetShutterAnyTime(bool on) { gShutterAnyTime = on; }
 

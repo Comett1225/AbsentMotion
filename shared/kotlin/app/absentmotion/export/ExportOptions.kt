@@ -212,6 +212,8 @@ fun exportSize(scene: Scene, shortSide: Int, even: Boolean): Pair<Int, Int> {
 fun frameCount(scene: Scene, fps: Int): Int =
     if (fps == scene.fps) scene.lastFrame + 1 else (((scene.totalTime + 1L) * fps + 999) / 1000).toInt().coerceAtLeast(1)
 
+fun gifFrameCount(scene: Scene, fps: Int): Int = gifFrameCount(frameCount(scene, fps), fps)
+
 fun frameTimeMs(scene: Scene, fps: Int, index: Int): Int = if (fps == scene.fps) scene.frameStart(index) else (index * 1000L / fps).toInt()
 
 fun sequenceFrameName(index: Int, ext: String): String = String.format(Locale.ROOT, "frame_%05d.%s", index + 1, ext)
@@ -266,7 +268,7 @@ fun estimateBytes(kind: ExportKind, scene: Scene, s: ExportSettings, hasAudio: B
         ExportKind.Video -> exportSize(scene, s.shortSide, true).let {
             (videoBitrate(it.first, it.second, s, bitrates) / 8.0 * seconds).toLong() + audioTrackBytes(scene, s, hasAudio)
         }
-        ExportKind.Gif -> exportSize(scene, s.shortSide, false).let { it.first.toLong() * it.second * frames * GifBytesPerPixel }.toLong()
+        ExportKind.Gif -> exportSize(scene, s.shortSide, false).let { it.first.toLong() * it.second * gifFrameCount(frames, s.fps) * GifBytesPerPixel }.toLong()
         ExportKind.Sequence -> exportSize(scene, s.shortSide, false).let {
             (it.first.toLong() * it.second * frames * s.image.bytesPerPixel)
         }.toLong()

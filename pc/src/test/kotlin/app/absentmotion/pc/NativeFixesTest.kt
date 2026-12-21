@@ -234,6 +234,30 @@ class NativeFixesTest {
         assertEquals(255, pixels[100 * 200 + 100] shr 16 and 255)
     }
 
+    @Test fun aLayerThatIgnoresTheCameraStaysPutWhileTheCameraMoves() {
+        fun scene(camera: Boolean) = """<scene width="400" height="400" totalTime="999" fps="30" bgcolor="#ff000000">""" +
+            (if (camera) """<camera id="1" startTime="0" endTime="999" type="perspective"><transform><location><kf t="0" v="200,200,-346" /><kf t="1" v="150,170,-346" /></location><rotation><kf t="0" v="0" /><kf t="1" v="8" /></rotation></transform><fov value="60" /></camera>""" else "") +
+            """<shape id="2" startTime="0" endTime="999" fillType="color" s=".rect" ignoreCamera="true"><transform><location value="120,120,0" /></transform><fillColor value="#ffff0000" /><property name="size" type="vec2" value="40,40" /></shape>""" +
+            """<shape id="3" startTime="0" endTime="999" fillType="color" s=".rect"><transform><location value="280,280,0" /></transform><fillColor value="#ff00ff00" /><property name="size" type="vec2" value="40,40" /></shape></scene>"""
+        fun middle(pixels: IntArray, shift: Int): Pair<Float, Float> {
+            var x = 0f; var y = 0f; var n = 0
+            for (i in pixels.indices) if ((pixels[i] shr shift and 255) > 128 && (pixels[i] shr (if (shift == 16) 8 else 16) and 255) < 64) { x += i % 400; y += i / 400; n++ }
+            assertTrue("only $n pixels for shift $shift", n > 100)
+            return x / n to y / n
+        }
+        val flat = middle(shot(scene(false)), 16)
+        val start = shot(scene(true), time = 0)
+        val end = shot(scene(true), time = 990)
+        for (pixels in listOf(start, end)) {
+            val red = middle(pixels, 16)
+            assertEquals("red x $flat $red", flat.first, red.first, 0.5f)
+            assertEquals("red y $flat $red", flat.second, red.second, 0.5f)
+        }
+        val greenStart = middle(start, 8)
+        val greenEnd = middle(end, 8)
+        assertTrue("green $greenStart $greenEnd", kotlin.math.hypot(greenStart.first - greenEnd.first, greenStart.second - greenEnd.second) > 20f)
+    }
+
     @Test fun layerQuadFollowsTheCameraViewSwitchAfterAStill() {
         val handle = DesktopNative.create()
         try {

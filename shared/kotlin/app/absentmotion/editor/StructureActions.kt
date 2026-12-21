@@ -225,6 +225,14 @@ fun EditorState.toggleClippingMask() {
     editSelected { it.copy(node = it.node.with("clippingMask", if (on) null else "true")) }
 }
 
+fun EditorState.toggleIgnoreCamera() {
+    val layer = selected ?: return
+    val on = layer.node["ignoreCamera"] == "true"
+    editSelected { it.copy(node = it.node.with("ignoreCamera", if (on) null else "true")) }
+}
+
+val EditorState.canIgnoreCamera: Boolean get() = selectedId?.let { id -> scene.layers.any { it.kind == "camera" } && scene.layers.any { it.id == id && it.kind != "camera" && it.kind != "light" && it.kind != "audio" } } == true
+
 val EditorState.canClip: Boolean get() = selectedId?.let { id -> scene.layers.indexOfFirst { it.id == id } > 0 } == true
 
 internal data class Place(val x: Float, val y: Float, val px: Float, val py: Float, val sx: Float, val sy: Float, val rot: Float, val z: Float = 0f) {

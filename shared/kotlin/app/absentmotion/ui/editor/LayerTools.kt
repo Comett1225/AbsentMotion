@@ -58,6 +58,7 @@ import app.absentmotion.model.FrameRef
 import app.absentmotion.model.formatFloats
 import app.absentmotion.model.shownFrame
 import app.absentmotion.model.speedable
+import app.absentmotion.model.atVideoTime
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
@@ -513,14 +514,13 @@ fun LayerPanel(state: EditorState, modifier: Modifier = Modifier) {
         SideEffect { movePad = MovePadState(MovePadGroup.Rotation, false, false, true) }
     }
     var menuOpen by remember { mutableStateOf(false) }
-    val named = panel != EditorPanel.EditShape && panel != EditorPanel.Camera && panel != EditorPanel.Model && panel != EditorPanel.Light && panel != EditorPanel.Pose && !(move && shown == ROTATE_TAB && turn != null)
+    val named = panel != EditorPanel.EditShape && panel != EditorPanel.Speed && panel != EditorPanel.Camera && panel != EditorPanel.Model && panel != EditorPanel.Light && panel != EditorPanel.Pose && !(move && shown == ROTATE_TAB && turn != null)
     val known = if (!named) null else when {
         moveXyz && moveTurn != null -> movePadKeyTarget(movePad, moveTurn)
         move -> if (selected.kind == "camera" && shown == SIZE_TAB) KeyTarget(app.absentmotion.model.CameraFov, "60.000000") else TransformTargets[shown]
         panel == EditorPanel.ColorFill && layer.fillType == "color" && !fillMedia -> KeyTarget(PropRef.FillColor, formatColor(layer.fillColor))
         panel == EditorPanel.BorderShadow -> borderShadowTarget(layer)
         panel == EditorPanel.Blending -> KeyTarget(OpacityRef, "1.000000")
-        panel == EditorPanel.Speed && layer.node.child("timeRemap") != null -> KeyTarget(app.absentmotion.model.RemapRef, "0.000000")
         panel == EditorPanel.Frame && layer.picksFrames -> KeyTarget(FrameRef, formatFloats(floatArrayOf(layer.shownFrame(state.sampleMs.toDouble(), state.scene.fps).toFloat())))
         panel == EditorPanel.SpriteController -> KeyTarget(app.absentmotion.model.SpriteStateRef, "0")
         else -> null
@@ -556,7 +556,7 @@ fun LayerPanel(state: EditorState, modifier: Modifier = Modifier) {
             FrameButton(PanelIcons.Keyframe, stringResource(R.string.a11y_add_keyframe), cell.dimmed(), enabled = false)
             FrameButton(PanelIcons.Easing, stringResource(R.string.a11y_easing), cell.dimmed(), enabled = false)
         } else {
-            val onKeyframe = layer.onKeyframe(target.ref)
+            val onKeyframe = (if (target.ref == app.absentmotion.model.SpeedRef) layer.atVideoTime(state.sampleMs, state.scene.fps) else layer).onKeyframe(target.ref)
             RecordingKeyframeButton(state, cell.tutorialGuard().tutorialTarget("keyframe"), onClick = { state.toggleKeyframe() }) {
                 val description = stringResource(if (onKeyframe) R.string.a11y_remove_keyframe else R.string.a11y_add_keyframe)
                 PanelIcon(if (onKeyframe) PanelIcons.KeyframeRemove else PanelIcons.Keyframe, Am.OnDark, description = description)

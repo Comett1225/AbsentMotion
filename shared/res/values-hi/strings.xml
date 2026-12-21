@@ -1304,6 +1304,8 @@
     <string name="menu_fill_the_canvas">कैनवास भरें</string>
     <string name="menu_stretch_to_canvas">कैनवास में स्ट्रेच करें</string>
     <string name="menu_release_clipping_mask">क्लिपिंग मास्क रिलीज़ करें</string>
+    <string name="menu_ignore_camera">कैमरा को अनदेखा करें</string>
+    <string name="menu_follow_camera">कैमरा का अनुसरण करें</string>
     <string name="menu_create_clipping_mask">क्लिपिंग मास्क बनाएं</string>
     <string name="menu_convert_to_outline">आउटलाइन में बदलें</string>
     <string name="menu_extract_audio">ऑडियो निकालें</string>
@@ -3570,4 +3572,5 @@
     <string name="style_move_transform">खिसकाएँ और ट्रांसफ़ॉर्म</string>
     <string name="style_options">स्टाइल पेस्ट करने के विकल्प</string>
     <string name="style_locked">लक्ष्य लेयर लॉक हैं</string>
+    <string name="settings_computer_layout">कीबोर्ड या माउस के साथ कंप्यूटर लेआउट</string>
 </resources>

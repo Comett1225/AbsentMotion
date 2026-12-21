@@ -1319,6 +1319,8 @@
     <string name="menu_fill_the_canvas">Remplir le canevas</string>
     <string name="menu_stretch_to_canvas">Étirer au canevas</string>
     <string name="menu_release_clipping_mask">Libérer le masque d’écrêtage</string>
+    <string name="menu_ignore_camera">Ignorer la caméra</string>
+    <string name="menu_follow_camera">Suivre la caméra</string>
     <string name="menu_create_clipping_mask">Créer un masque d’écrêtage</string>
     <string name="menu_convert_to_outline">Convertir en contour</string>
     <string name="menu_extract_audio">Extraire l’audio</string>
@@ -3615,4 +3617,5 @@
     <string name="style_move_transform">Déplacer et transformer</string>
     <string name="style_options">Options de collage du style</string>
     <string name="style_locked">Les calques cibles sont verrouillés</string>
+    <string name="settings_computer_layout">Disposition ordinateur avec clavier ou souris</string>
 </resources>

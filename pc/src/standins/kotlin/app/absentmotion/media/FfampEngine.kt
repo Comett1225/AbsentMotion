@@ -497,6 +497,7 @@ object FfampEngine : MediaEngine {
     override fun encoders(): Set<String> = listed
 
     override fun trouble(file: File): Int? {
+        if (runCatching { app.absentmotion.desk.DeskProbe.of(file).video?.codec }.getOrNull() != "mpeg4") return null
         val problem = FfampNative.openProblem(file.path) ?: return null
         return when {
             "Advanced Simple Profile" in problem -> R.string.media_error_mpeg4_asp

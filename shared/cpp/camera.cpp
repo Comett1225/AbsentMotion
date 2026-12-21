@@ -170,7 +170,7 @@ void AddCameraEffects(const Layer& camera, double timeMs, float depth, SkPoint b
 }
 
 SkMatrix PlaneMatrix(const std::vector<Layer>& layers, const Layer& layer, int width, int height, double timeMs, bool depthOrder) {
-    const Layer* camera = gCameraView ? ActiveCamera(layers, timeMs) : nullptr;
+    const Layer* camera = gCameraView && !layer.ignoresCamera ? ActiveCamera(layers, timeMs) : nullptr;
     const View v = camera ? LayerView(layers, *camera, width, height, timeMs, depthOrder) : DefaultView(width, height);
     const Placement p = EffectivePlacement(layers, layer, timeMs);
     if (v.tilt != SkM44()) {
@@ -453,6 +453,7 @@ bool SeeLayers(const std::vector<Layer>& layers, int width, int height, bool top
     const View now = camera ? LayerView(layers, *camera, width, height, timeMs, depthOrder) : DefaultView(width, height);
     const View before = camera ? LayerView(layers, *camera, width, height, beforeMs, depthOrder) : now;
     const bool smears = camera && MotionBlurTune(*camera, camera->localTime(timeMs)) > 0;
+    const View flat = DefaultView(width, height);
 
     std::vector<Layer> copies;
     std::vector<float> depth;
@@ -468,8 +469,10 @@ bool SeeLayers(const std::vector<Layer>& layers, int width, int height, bool top
         copy.sight = {&layers, &l, camera, width, height, depthOrder};
         float d = 0;
         bool drop = false;
+        const Layer* eye = l.ignoresCamera ? nullptr : camera;
+        copy.sight.camera = eye;
         if (l.kind != "camera") {
-            const Seen s = Look(now, p);
+            const Seen s = Look(eye ? now : flat, p);
             d = s.depth;
             if (l.kind == "model") {
                 const float sx = std::fabs(p.scale.fX), sy = std::fabs(p.scale.fY), sz = std::sqrt(sx * sy);
@@ -478,8 +481,9 @@ bool SeeLayers(const std::vector<Layer>& layers, int width, int height, bool top
             } else {
                 drop = !s.visible;
             }
-            copy.projected = Solid(l, p) || (camera && now.tilt != SkM44() && Spatial(l, p, timeMs));
-            if (camera) {
+            if (camera && !eye) d = Look(now, p).depth;
+            copy.projected = Solid(l, p) || (eye && now.tilt != SkM44() && Spatial(l, p, timeMs));
+            if (eye) {
                 SkPoint was = s.location;
                 if (smears) {
                     const Seen earlier = Look(before, EffectivePlacement(layers, l, beforeMs));
@@ -567,7 +571,7 @@ bool SeeLayers(const std::vector<Layer>& layers, int width, int height, bool top
 
 Layer Sighted(const std::vector<Layer>& layers, const Layer& l, int width, int height, double timeMs, bool depthOrder) {
     Layer copy = l;
-    const Layer* camera = gCameraView ? ActiveCamera(layers, timeMs) : nullptr;
+    const Layer* camera = gCameraView && !l.ignoresCamera ? ActiveCamera(layers, timeMs) : nullptr;
     const Placement p = EffectivePlacement(layers, l, timeMs);
     const View now = camera ? LayerView(layers, *camera, width, height, timeMs, depthOrder) : DefaultView(width, height);
     copy.parent = 0;

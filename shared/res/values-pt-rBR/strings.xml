@@ -1319,6 +1319,8 @@
     <string name="menu_fill_the_canvas">Preencher a tela</string>
     <string name="menu_stretch_to_canvas">Esticar até a tela</string>
     <string name="menu_release_clipping_mask">Liberar máscara de recorte</string>
+    <string name="menu_ignore_camera">Ignorar câmera</string>
+    <string name="menu_follow_camera">Seguir câmera</string>
     <string name="menu_create_clipping_mask">Criar máscara de recorte</string>
     <string name="menu_convert_to_outline">Converter em contorno</string>
     <string name="menu_extract_audio">Extrair áudio</string>
@@ -3615,4 +3617,5 @@
     <string name="style_move_transform">Mover e transformar</string>
     <string name="style_options">Opções de colar estilo</string>
     <string name="style_locked">As camadas de destino estão bloqueadas</string>
+    <string name="settings_computer_layout">Layout de computador com teclado ou mouse</string>
 </resources>

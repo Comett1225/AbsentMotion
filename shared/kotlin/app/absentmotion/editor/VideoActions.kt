@@ -63,12 +63,15 @@ fun EditorState.stretchEndToPlayhead() {
     edit { it.update(layer.id) { current -> current.timeStretchedTo(end) } }
 }
 
-fun EditorState.setVideoSpeed(value: Float, original: Layer) {
+fun EditorState.setVideoSpeed(value: Float, original: Layer, at: Int = sampleMs) {
     if (selectedId != original.id || value.isNaN() || original.remapped) return
     val speed = value.coerceIn(SLOWEST_SPEED, FASTEST_SPEED)
-    val changed = if (original.mediaTimed) original.withNormalSpeed(speed) else original.withLayerSpeed(speed)
+    val changed = if (original.mediaTimed) original.withSpeedAt(at, scene.fps, speed) else original.withLayerSpeed(speed)
     if (!scene.showsAnyFrame(changed.startTime, changed.endTime)) return
     edit("video-speed") { it.update(original.id) { changed } }
+    val after = scene.layer(original.id) ?: return
+    if (playing || after.node.child("speedMap")?.isKeyframed != true) return
+    frame = scene.frameAt(after.startTime + after.videoTiming.localMs(original.speedKeyMs(at, scene.fps)).roundToInt()).coerceIn(0, maxOf(scene.lastFrame, 0))
 }
 
 fun EditorState.applySpeedCurve(points: List<CurvePoint>?) {

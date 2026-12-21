@@ -44,7 +44,7 @@ class MediaAccess private constructor(private val filesDir: File?, private val o
     }
 
     companion object {
-        private const val BLOCKED = "blocked-"
+        internal const val BLOCKED = "blocked-"
 
         val Unlimited = MediaAccess(null)
 

@@ -8,7 +8,7 @@ Tools are written in **JavaScript**. Heavy maths can go in a **WebAssembly** mod
 JavaScript loads. Everything runs inside the app, in a sandbox, with limits on time and memory and only the permissions the
 tool asks for.
 
-Tools come from **Home › Community › Tools**, or from a signed `.amtool` file with **Home › Tools › Added tools › Add from file**. Every tool is read, scanned and signed by the AbsentMotion
+Tools come from **Home › Community › Tools**. Every tool is read, scanned and signed by the AbsentMotion
 maintainer. The app refuses a tool that is not signed, that was changed after signing, or that was signed with another key:
 "This tool is not signed by AbsentMotion." To try your own tool, use **AbsentMotion Tester**
 (see [Testing your tool](#testing-your-tool)).

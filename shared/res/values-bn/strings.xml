@@ -1304,6 +1304,8 @@
     <string name="menu_fill_the_canvas">ক্যানভাস ফিল করুন</string>
     <string name="menu_stretch_to_canvas">ক্যানভাসে স্ট্রেচ করুন</string>
     <string name="menu_release_clipping_mask">ক্লিপিং মাস্ক রিলিজ করুন</string>
+    <string name="menu_ignore_camera">ক্যামেরা উপেক্ষা করুন</string>
+    <string name="menu_follow_camera">ক্যামেরা অনুসরণ করুন</string>
     <string name="menu_create_clipping_mask">ক্লিপিং মাস্ক তৈরি করুন</string>
     <string name="menu_convert_to_outline">আউটলাইনে রূপান্তর করুন</string>
     <string name="menu_extract_audio">অডিও এক্সট্রাক্ট করুন</string>
@@ -3570,4 +3572,5 @@
     <string name="style_move_transform">সরান ও ট্রান্সফর্ম</string>
     <string name="style_options">স্টাইল পেস্ট করার অপশন</string>
     <string name="style_locked">টার্গেট লেয়ারগুলো লক করা আছে</string>
+    <string name="settings_computer_layout">কীবোর্ড বা মাউস সহ কম্পিউটার লেআউট</string>
 </resources>

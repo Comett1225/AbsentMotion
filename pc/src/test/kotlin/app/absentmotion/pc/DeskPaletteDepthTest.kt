@@ -45,7 +45,7 @@ class DeskPaletteDepthTest {
     private fun ComposeUiTest.open(app: DeskAppState, xml: String): Pair<EditorState, String> {
         val id = app.store.create(Scene.parse(xml))
         runBlocking { app.openNow(id) }
-        waitUntil(timeoutMillis = 30_000) { app.engine.frame != null }
+        waitUntil(timeoutMillis = 30_000) { app.engine.effects.value.definitions.isNotEmpty() && app.engine.frame != null }
         mainClock.advanceTimeBy(1000)
         return app.editor!! to id
     }

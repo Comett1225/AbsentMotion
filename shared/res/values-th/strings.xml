@@ -1289,6 +1289,8 @@
     <string name="menu_fill_the_canvas">เติมเต็มแคนวาส</string>
     <string name="menu_stretch_to_canvas">ยืดให้เต็มแคนวาส</string>
     <string name="menu_release_clipping_mask">ยกเลิกมาสก์แบบคลิป</string>
+    <string name="menu_ignore_camera">ไม่สนใจกล้อง</string>
+    <string name="menu_follow_camera">ตามกล้อง</string>
     <string name="menu_create_clipping_mask">สร้างมาสก์แบบคลิป</string>
     <string name="menu_convert_to_outline">แปลงเป็นโครงร่าง</string>
     <string name="menu_extract_audio">แยกเสียง</string>
@@ -3525,4 +3527,5 @@
     <string name="style_move_transform">ย้ายและแปลง</string>
     <string name="style_options">ตัวเลือกการวางสไตล์</string>
     <string name="style_locked">เลเยอร์เป้าหมายถูกล็อก</string>
+    <string name="settings_computer_layout">เลย์เอาต์คอมพิวเตอร์เมื่อใช้คีย์บอร์ดหรือเมาส์</string>
 </resources>

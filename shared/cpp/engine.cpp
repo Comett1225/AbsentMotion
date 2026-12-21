@@ -654,7 +654,7 @@ EngineImpl::~EngineImpl() {
     fVideoFrames.clear();
     fMosh.clear();
     fTrails.clear();
-    fEffects.forgetHeld();
+    fEffects.forgetHeld(true);
     while (!fImported.empty()) this->forgetImported(fImported.begin()->first);
     this->syncGpu();
     this->syncPipelines();
@@ -1534,7 +1534,7 @@ void EngineImpl::syncPipelines() {
 
 void EngineImpl::trim() {
     fTrails.clear();
-    fEffects.forgetHeld();
+    fEffects.forgetHeld(true);
     ClearBrushImages();
     fUploads.clear();
     for (auto& [key, video] : fVideoFrames) video.flows.clear();
@@ -1959,12 +1959,7 @@ int EngineImpl::glFrame(Target* target, int64_t presentTimeNs, bool sync, const 
     }
     fGanesh->flushAndSubmit(surface.get(), sync ? GrSyncCpu::kYes : GrSyncCpu::kNo);
     surface.reset();
-    if (presentTimeNs > 0 && !fPresentationTime(fDisplay, target->eglSurface, presentTimeNs)) {
-        const EGLint tsError = eglGetError();
-        eglMakeCurrent(fDisplay, fPbuffer, fPbuffer, fContext);
-        LOGE("eglPresentationTimeANDROID failed (0x%x)", tsError);
-        return -2;
-    }
+    if (presentTimeNs > 0) fPresentationTime(fDisplay, target->eglSurface, presentTimeNs);
     const bool swapped = eglSwapBuffers(fDisplay, target->eglSurface);
     const EGLint swapError = swapped ? EGL_SUCCESS : eglGetError();
     eglMakeCurrent(fDisplay, fPbuffer, fPbuffer, fContext);

@@ -516,7 +516,7 @@ internal object TestHooks {
                     Log.i("AMExport", "estimate ms=${app.absentmotion.export.ExportTimes(activity.applicationContext).estimateMs(s.fixedFormat(app.absentmotion.platform.platformSdk), scene, probe)}")
                 }
                 if (kind == ExportKind.Gif) Log.i("AMExport", "estimate ms=" + app.absentmotion.export.gifTimeMs(
-                    app.absentmotion.export.frameCount(scene, s.fps), app.absentmotion.export.measureGif(engine, scene, s),
+                    app.absentmotion.export.gifFrameCount(scene, s.fps), app.absentmotion.export.measureGif(engine, scene, s),
                     app.absentmotion.export.ExportTimes(activity.applicationContext).estimateMs(s, scene)))
                 val started = SystemClock.elapsedRealtime()
                 val mediaStore = intent.getBooleanExtra("mediastore", false)

@@ -1289,6 +1289,8 @@
     <string name="menu_fill_the_canvas">填滿畫布</string>
     <string name="menu_stretch_to_canvas">拉伸至畫布大小</string>
     <string name="menu_release_clipping_mask">釋放剪裁遮罩</string>
+    <string name="menu_ignore_camera">忽略攝影機</string>
+    <string name="menu_follow_camera">跟隨攝影機</string>
     <string name="menu_create_clipping_mask">建立剪裁遮罩</string>
     <string name="menu_convert_to_outline">轉換為外框</string>
     <string name="menu_extract_audio">擷取音訊</string>
@@ -3525,4 +3527,5 @@
     <string name="style_move_transform">移動與變形</string>
     <string name="style_options">貼上樣式選項</string>
     <string name="style_locked">目標圖層已鎖定</string>
+    <string name="settings_computer_layout">使用鍵盤或滑鼠時的電腦版版面</string>
 </resources>

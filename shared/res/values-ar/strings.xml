@@ -1364,6 +1364,8 @@
     <string name="menu_fill_the_canvas">ملء اللوحة</string>
     <string name="menu_stretch_to_canvas">تمديد إلى اللوحة</string>
     <string name="menu_release_clipping_mask">تحرير قناع القص</string>
+    <string name="menu_ignore_camera">تجاهل الكاميرا</string>
+    <string name="menu_follow_camera">اتبع الكاميرا</string>
     <string name="menu_create_clipping_mask">إنشاء قناع قص</string>
     <string name="menu_convert_to_outline">تحويل إلى حدود</string>
     <string name="menu_extract_audio">استخراج الصوت</string>
@@ -3750,4 +3752,5 @@
     <string name="style_move_transform">نقل وتحويل</string>
     <string name="style_options">خيارات لصق النمط</string>
     <string name="style_locked">الطبقات المستهدفة مقفلة</string>
+    <string name="settings_computer_layout">تخطيط الكمبيوتر مع لوحة مفاتيح أو فأرة</string>
 </resources>

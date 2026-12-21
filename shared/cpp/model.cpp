@@ -704,7 +704,7 @@ std::shared_ptr<const Tree> TreeOf(const std::shared_ptr<const Model>& model, co
         if (shape.posed.empty()) slot.tree = Build(*model, model->positions.data(), model->normals.data());
     }
     if (shape.posed.empty() || (slot.posed == shape.posed && slot.turned == shape.turned)) return slot.tree;
-    if (model->triangles.size() / 3 > kPosedFaces && (slot.seen != shape.posed || slot.seenTurned != shape.turned)) {
+    if ((FastShutterBlur() || model->triangles.size() / 3 > kPosedFaces) && (slot.seen != shape.posed || slot.seenTurned != shape.turned)) {
         slot.seen = shape.posed;
         slot.seenTurned = shape.turned;
         return nullptr;

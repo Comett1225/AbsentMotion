@@ -157,4 +157,59 @@ class ImageEncodeTest {
         val ratio = estimateBytes(ExportKind.Gif, scene, ExportSettings(360, 15), false).toDouble() / (frames.toLong() * frameBytes)
         assertTrue("estimate / encoded = $ratio", ratio in 0.6..1.6)
     }
+
+    @Test
+    fun highFrameRateGifsSkipSubTwoCentisecondFramesAndKeepDuration() {
+        fun collect(frames: Int, fps: Int): List<Int> {
+            val writer = GifWriter(java.io.ByteArrayOutputStream(), 2, 2)
+            val delays = ArrayList<Int>()
+            for (k in 0 until frames) {
+                val endMs = gifEndMs(k, fps)
+                val dueBefore = writer.due(endMs)
+                assertEquals(dueBefore, writer.due(endMs))
+                if (delays.isNotEmpty() && !dueBefore) continue
+                delays += writer.delay(endMs)
+            }
+            return delays
+        }
+        val at60 = collect(120, 60)
+        assertEquals(100, at60.size)
+        assertEquals(gifFrameCount(120, 60), at60.size)
+        assertEquals(200, at60.sum())
+        assertTrue(at60.all { it == 2 })
+        val at30 = collect(60, 30)
+        assertEquals(60, at30.size)
+        assertEquals(gifFrameCount(60, 30), at30.size)
+        assertEquals(200, at30.sum())
+        assertEquals(listOf(3, 4, 3, 3, 4, 3), at30.take(6))
+        val at50 = collect(100, 50)
+        assertEquals(100, at50.size)
+        assertEquals(gifFrameCount(100, 50), at50.size)
+        assertEquals(200, at50.sum())
+        assertTrue(at50.all { it == 2 })
+        val at24 = collect(48, 24)
+        assertEquals(48, at24.size)
+        assertEquals(gifFrameCount(48, 24), at24.size)
+        assertEquals(200, at24.sum())
+        val at120 = collect(240, 120)
+        assertEquals(100, at120.size)
+        assertEquals(gifFrameCount(240, 120), at120.size)
+        assertEquals(200, at120.sum())
+        val scene60 = app.absentmotion.model.Scene(app.absentmotion.model.Scene.create("t", 360, 640, 60, 0).node.with("totalTime", "1999"))
+        assertEquals(100, gifFrameCount(scene60, 60))
+        assertEquals((360L * 640 * 100 * GifBytesPerPixel).toLong(), estimateBytes(ExportKind.Gif, scene60, ExportSettings(360, 60), false))
+        val out = java.io.ByteArrayOutputStream()
+        val writer = GifWriter(out, 2, 2)
+        val px = ByteArray(16) { -1 }
+        for (k in 0 until 120) {
+            val endMs = gifEndMs(k, 60)
+            if (k > 0 && !writer.due(endMs)) continue
+            writer.frame(px, endMs)
+        }
+        writer.finish()
+        val facts = gifFacts(java.io.ByteArrayInputStream(out.toByteArray()))!!
+        assertEquals(100, facts.frames)
+        assertEquals(2_000_000L, facts.durationUs)
+        assertTrue(facts.complete)
+    }
 }

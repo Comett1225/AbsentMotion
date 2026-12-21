@@ -115,6 +115,9 @@ data class EffectCatalog(
         return copy(definitions = definitions.map { it.copy(status = status.getValue(it.id)) })
     }
 
+    fun withStatus(status: (EffectDefinition) -> String): EffectCatalog =
+        copy(definitions = definitions.map { it.copy(status = status(it).substringBefore('\n')) })
+
     fun withRuntimeStatusFrom(previous: EffectCatalog): EffectCatalog {
         if (message != null && previous.definitions.isNotEmpty()) return previous
         val status = previous.definitions.associate { it.id to it.status }
@@ -201,4 +204,14 @@ internal fun newestLine(versions: List<String>, within: List<String> = versions)
     fun line(version: String) = version.split('.').let { (it.getOrNull(0)?.toIntOrNull() ?: -1) to (it.getOrNull(1)?.toIntOrNull() ?: 0) }
     val top = within.map(::line).maxWithOrNull(compareBy({ it.first }, { it.second })) ?: return emptySet()
     return versions.filterTo(HashSet()) { line(it) == top }
+}
+
+internal fun usedEffectIds(root: app.absentmotion.model.XmlNode): Set<String> {
+    val out = HashSet<String>()
+    fun walk(node: app.absentmotion.model.XmlNode) {
+        if (node.name == "effect" && node["hidden"] != "true") node["id"]?.let(out::add)
+        for (child in node.children) walk(child)
+    }
+    walk(root)
+    return out
 }

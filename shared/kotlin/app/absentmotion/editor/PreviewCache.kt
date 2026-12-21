@@ -674,7 +674,6 @@ object PreviewCache {
 
     fun trim(level: Int) {
         if (level == RUNNING_LOW || level == RUNNING_CRITICAL) {
-            player?.drop()
             if (phase == Phase.Rendering && building?.onDisk != true) {
                 memoryStopped = true
                 cancel()
@@ -683,6 +682,7 @@ object PreviewCache {
             if (level == RUNNING_CRITICAL && automatic) {
                 generation++
                 store?.removeWhere { true }
+                player?.drop()
                 slowUntilNs = System.nanoTime() + 30_000_000_000L
                 revise(force = true)
             }

@@ -30,7 +30,7 @@ class DeskEffectCardMotionTest {
             setContent { DeskApp(app) }
             val id = app.store.create(Scene.parse("""<scene width="1080" height="1920" fps="30" totalTime="3000" bgcolor="#ff202020"><shape id="7" startTime="0" endTime="3000" fillType="color" s=".rect"><transform><location value="540,960,0"/></transform><property name="size" type="vec2" value="400,400"/><fillColor value="#ffff0000"/></shape></scene>"""))
             runBlocking { app.openNow(id) }
-            waitUntil(timeoutMillis = 30_000) { app.engine.frame != null }
+            waitUntil(timeoutMillis = 30_000) { app.engine.effects.value.definitions.isNotEmpty() && app.engine.frame != null }
             mainClock.advanceTimeBy(1000)
             val editor = app.editor!!
             val names = listOf("absent.chromakey", "absent.tile", "absent.timequant")

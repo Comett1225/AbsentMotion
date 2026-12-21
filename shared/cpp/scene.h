@@ -222,6 +222,7 @@ struct Layer {
     std::string blending;
     bool premulBlend = false;
     bool clippingMask = false;
+    bool ignoresCamera = false;
     int64_t parent = 0;
     int64_t pathLayer = 0;
     std::shared_ptr<std::vector<Layer>> children;
@@ -329,6 +330,7 @@ bool DrawingEffect(const std::string& id);
 const Anim* StrokeRecolor(const Layer& layer);
 bool ShutterBlurOf(const Layer& layer, double timeMs, ShutterBlur* blur);
 void SetFastShutterBlur(bool fast);
+bool FastShutterBlur();
 void SetShutterAnyTime(bool on);
 bool ShutterAnyTime();
 sk_sp<SkImageFilter> SmearFilter(SkVector moved);
@@ -476,7 +478,7 @@ private:
 };
 void SetLayerBreak(const std::function<void()>* each);
 const std::function<void()>* LayerBreak();
-constexpr uint64_t kSmallMemoryBytes = 6ull << 30;
+constexpr uint64_t kSmallMemoryBytes = 5ull << 30;
 void SetMemoryTight(bool tight);
 bool MemoryTight();
 void SetPreviewSettle(const std::function<void()>* settle);

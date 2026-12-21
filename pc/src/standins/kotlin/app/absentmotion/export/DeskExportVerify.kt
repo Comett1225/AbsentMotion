@@ -165,7 +165,7 @@ internal fun pictureExpectationFor(kind: ExportKind, scene: app.absentmotion.mod
     ExportKind.Gif -> {
         val (width, height) = exportSize(scene, s.shortSide, even = false)
         val frames = frameCount(scene, s.fps)
-        PictureExpectation(width, height, frames, frames * 1_000_000L / s.fps, 1_000_000L / s.fps)
+        PictureExpectation(width, height, gifFrameCount(frames, s.fps), frames * 1_000_000L / s.fps, maxOf(20_000L, 1_000_000L / s.fps))
     }
     ExportKind.Frame, ExportKind.FrameAs -> PictureExpectation(scene.width, scene.height)
     else -> null

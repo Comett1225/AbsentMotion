@@ -12,6 +12,12 @@ object Peripherals {
 
     fun landscapeFree(multiWindow: Boolean, tablet: Boolean, allowLandscape: Boolean): Boolean = multiWindow || tablet || allowLandscape
 
+    private fun has(sources: Int, source: Int) = sources and source == source
+
+    fun types(sources: Int, keyboardType: Int): Boolean = !has(sources, InputDevice.SOURCE_STYLUS) && keyboardType == InputDevice.KEYBOARD_TYPE_ALPHABETIC
+
+    fun points(sources: Int): Boolean = !has(sources, InputDevice.SOURCE_STYLUS) && (has(sources, InputDevice.SOURCE_MOUSE) || has(sources, InputDevice.SOURCE_TOUCHPAD))
+
     fun refresh(context: Context) {
         val manager = context.getSystemService(InputManager::class.java) ?: return
         var typing = false
@@ -19,8 +25,8 @@ object Peripherals {
         for (id in manager.inputDeviceIds) {
             val device = manager.getInputDevice(id) ?: continue
             if (device.isVirtual || Build.VERSION.SDK_INT >= 29 && !device.isExternal) continue
-            if (device.keyboardType == InputDevice.KEYBOARD_TYPE_ALPHABETIC) typing = true
-            if (device.supportsSource(InputDevice.SOURCE_MOUSE) || device.supportsSource(InputDevice.SOURCE_TOUCHPAD)) pointing = true
+            if (types(device.sources, device.keyboardType)) typing = true
+            if (points(device.sources)) pointing = true
         }
         if (DeskLayout.keyboard != typing) DeskLayout.keyboard = typing
         if (DeskLayout.mouse != pointing) DeskLayout.mouse = pointing

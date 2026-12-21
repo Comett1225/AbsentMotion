@@ -27,6 +27,7 @@ import app.absentmotion.i18n.AppText
 import app.absentmotion.i18n.txt
 import app.absentmotion.media.Mesh
 import app.absentmotion.media.videoSamples
+import app.absentmotion.effects.usedEffectIds
 import app.absentmotion.media.VideoProxies
 import app.absentmotion.media.mediaVersion
 import app.absentmotion.media.backwardVideoUris
@@ -161,9 +162,15 @@ class EngineThread(private val background: Int, private val context: Context? = 
         effectJob = mediaScope.launch {
             try {
                 val catalog = EffectCatalog.read(app)
-                effectCatalog.value = withContext(dispatcher) {
-                    if (closed) catalog else catalog.loadInto { runCatching { engine().loadEffect(it) }.getOrElse { e -> "shader error: ${e.message}" } }
-                }
+                val used = (synchronized(this@EngineThread) { pendingScene } ?: mediaScene)?.node?.let(::usedEffectIds).orEmpty()
+                val (first, rest) = catalog.definitions.partition { it.id in used }
+                val status = java.util.concurrent.ConcurrentHashMap<String, String>()
+                suspend fun load(effect: EffectDefinition) = withContext(dispatcher) { if (!closed) status[effect.id] = runCatching { engine().loadEffect(effect.runtimeXml()) }.getOrElse { e -> "shader error: ${e.message}" } }
+                first.forEach { load(it) }
+                effectsReady = true
+                withContext(dispatcher) { renderNow() }
+                rest.forEach { load(it) }
+                effectCatalog.value = if (closed) catalog else catalog.withStatus { status[it.id].orEmpty() }
             } finally {
                 effectsReady = true
             }
@@ -359,13 +366,16 @@ class EngineThread(private val background: Int, private val context: Context? = 
             } finally { textures.forEach { it?.recycle() } }
         }
         if (clips.any { it !in clips0 }) app.absentmotion.pc.engine.DesktopNative.ffampFewerFrames(app.absentmotion.library.AppSettings.lighterPreview(context ?: android.content.Desk.context))
-        for (uri in clips) {
+        val at = synchronized(this) { view?.timeMs } ?: 0
+        val shown = runCatching { scene.videoSamples(at, false, false).mapNotNullTo(HashSet()) { it.track.layer.mediaFill?.uri } }.getOrDefault(emptySet())
+        for (uri in clips.sortedBy { it !in shown }) {
             if (uri in clips0) continue
             val f = file(uri) ?: run { missing += uri; null } ?: continue
             val source = runCatching { NativeVideoSource(f) }.getOrNull() ?: runCatching { app.absentmotion.media.MediaEngine.current.videoSource(f) }.getOrNull()
             if (source == null) { android.util.Log.w("AMVideo", "cannot open the video ${f.name}"); missing += uri; continue }
             var handed = false
             try { withContext(dispatcher) { handed = true; if (closed || videos.containsKey(uri)) source.close() else videos[uri] = source } } finally { if (!handed) source.close() }
+            requestRender()
             if (uri in unloaded) changed = true
         }
         context?.let { app ->
@@ -506,10 +516,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
                 }
                 preparedAt = timeMs
                 shownScene = next
-                if (physicsTextActive) {
-                    engine().applyTextPhysics(physicsText, next, timeMs)
-                    physicsAt = timeMs
-                }
+                if (physicsTextActive) physicsAt = timeMs
             } catch (e: IllegalArgumentException) {
                 android.util.Log.e("AMEngine", "scene rejected", e)
             }

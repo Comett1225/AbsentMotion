@@ -62,7 +62,13 @@ class AppSettings(private val context: Context) {
         show(look())
         val scrims = prefs.getBoolean("scrimCloses", true)
         androidx.compose.runtime.snapshots.Snapshot.global { app.absentmotion.ui.theme.Scrims.closes = scrims }
+        val computer = prefs.getBoolean("computerLayout", true)
+        androidx.compose.runtime.snapshots.Snapshot.global { app.absentmotion.ui.adaptive.DeskLayout.allowed = computer }
     }
+
+    var computerLayout: Boolean
+        get() = app.absentmotion.ui.adaptive.DeskLayout.allowed
+        set(value) { app.absentmotion.ui.adaptive.DeskLayout.allowed = value; prefs.edit().putBoolean("computerLayout", value).apply() }
 
     var accent: Int?
         get() = accentState

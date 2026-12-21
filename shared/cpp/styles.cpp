@@ -1708,28 +1708,9 @@ void DrawShuttered(SkCanvas* canvas, const std::vector<Layer>& siblings, const L
     FrozenScope scope(restricted ? &frozen : gFrozen);
     SkPaint composite;
     const double lead = shutter.trailing ? 0 : open / 2;
-    if (shutter.fast && SeesPrevious(siblings, l)) {
-        ShutterBlur few = shutter;
-        few.fast = false;
-        few.adaptive = false;
-        few.samples = std::min(shutter.samples, 6);
-        return DrawShuttered(canvas, siblings, l, timeMs, pictures, ov, few);
-    }
     if (shutter.fast) {
-        const SkRect box = ShapePath(l, l.localTime(timeMs)).getBounds();
-        const SkPoint middle = box.center();
-        const SkMatrix now = SiblingMatrix(siblings, l, timeMs + lead), then = SiblingMatrix(siblings, l, timeMs + lead - open);
-        const SkVector moved = now.mapPoint(middle) - then.mapPoint(middle);
-        float turned = 0;
-        for (const SkPoint corner : {SkPoint{box.fLeft, box.fTop}, SkPoint{box.fRight, box.fTop}, SkPoint{box.fLeft, box.fBottom}, SkPoint{box.fRight, box.fBottom}})
-            turned = std::max(turned, (now.mapPoint(corner) - then.mapPoint(corner) - moved).length());
-        if (turned > 2 && turned > moved.length()) {
-            ShutterBlur few = shutter;
-            few.fast = false;
-            few.adaptive = false;
-            few.samples = std::min(shutter.samples, 6);
-            return DrawShuttered(canvas, siblings, l, timeMs, pictures, ov, few);
-        }
+        const SkPoint middle = ShapePath(l, l.localTime(timeMs)).getBounds().center();
+        const SkVector moved = SiblingMatrix(siblings, l, timeMs + lead).mapPoint(middle) - SiblingMatrix(siblings, l, timeMs + lead - open).mapPoint(middle);
         sk_sp<SkImageFilter> smear = SmearFilter(moved);
         composite.setImageFilter(smear && shutter.trailing ? SkImageFilters::Offset(-moved.fX / 2, -moved.fY / 2, smear) : smear);
         if (!composite.getImageFilter()) return DrawOne(canvas, siblings, l, timeMs, pictures, sample);
@@ -2145,7 +2126,7 @@ void DrawOne(SkCanvas* canvas, const std::vector<Layer>& siblings, const Layer& 
         return;
     }
     ShutterBlur shutter;
-    if (!ov.shuttered && ShutterBlurOf(l, timeMs, &shutter)) {
+    if (!ov.shuttered && ShutterBlurOf(l, timeMs, &shutter) && !(shutter.fast && SeesPrevious(siblings, l))) {
         DrawShuttered(canvas, siblings, l, timeMs, pictures, ov, shutter);
         return;
     }
@@ -2320,6 +2301,7 @@ void ParseStyle(const XmlNode& n, Layer* l) {
     l->blending = AttrOf(n, "blending");
     l->premulBlend = AttrOf(n, "blendSource") == "premul";
     l->clippingMask = AttrOf(n, "clippingMask") == "true";
+    l->ignoresCamera = AttrOf(n, "ignoreCamera") == "true";
     l->parent = strtoll(AttrOf(n, "parent").c_str(), nullptr, 10);
     l->pathLayer = strtoll(AttrOf(n, "pathLayer").c_str(), nullptr, 10);
     for (const auto& c : n.children) {

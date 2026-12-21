@@ -309,6 +309,10 @@ internal fun CustomizationBehaviorRows(settings: AppSettings) {
         Divider(16.dp)
         SwitchRow(stringResource(R.string.settings_allow_landscape), settings.allowLandscape, enabled = true) { settings.allowLandscape = it }
     }
+    if (!DESK && (app.absentmotion.ui.adaptive.DeskLayout.detected || !settings.computerLayout)) {
+        Divider(16.dp)
+        SwitchRow(stringResource(R.string.settings_computer_layout), settings.computerLayout, enabled = true) { settings.computerLayout = it }
+    }
     if (!app.absentmotion.ui.adaptive.deskLayout) {
         Divider(16.dp)
         var quick by remember { mutableStateOf(false) }

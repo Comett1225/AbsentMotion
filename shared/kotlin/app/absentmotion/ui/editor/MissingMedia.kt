@@ -76,7 +76,7 @@ internal suspend fun EditorState.replaceMissing(context: Context, olds: Set<Stri
 }
 
 private fun relinkPermissions(scene: Scene, missing: Set<String>): Array<String> {
-    val kinds = missing.mapNotNull { uri -> scene.media(uri)?.takeIf(MediaRelink::canAutoFind)?.let(MediaRelink::lookupKind) }.toSet()
+    val kinds = missing.flatMap { uri -> scene.media(uri)?.let(MediaRelink::findKinds).orEmpty() }.toSet()
     if (kinds.isEmpty()) return emptyArray()
     if (Build.VERSION.SDK_INT < 33) return arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
     return buildList {
@@ -127,14 +127,7 @@ internal fun MissingMediaCheck(state: EditorState) {
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { result ->
         if (result.values.any { it }) scope.launch {
             val base = state.scene
-            val updates = withContext(Dispatchers.IO) {
-                val found = MediaRelink.relink(context, base)
-                base.media.mapNotNull { old ->
-                    if (found.media(old.uri) != null && !found.isMissing(old.uri)) null
-                    else found.media.firstOrNull { MediaRelink.lookupName(it) == MediaRelink.lookupName(old) && it.size == old.size && !found.isMissing(it.uri) && it.uri != old.uri }
-                        ?.let { old.uri to it }
-                }
-            }
+            val updates = withContext(Dispatchers.IO) { MediaRelink.relinked(context, base) }
             if (updates.isNotEmpty()) state.edit { scene ->
                 updates.fold(scene) { acc, (old, fresh) -> if (acc.media(old) != null) acc.replaceMedia(old, fresh) else acc }
             }

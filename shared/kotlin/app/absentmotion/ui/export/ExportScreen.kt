@@ -106,6 +106,7 @@ import app.absentmotion.ui.home.Outdated
 import app.absentmotion.ui.home.OutdatedHint
 import app.absentmotion.export.GifSample
 import app.absentmotion.export.frameCount
+import app.absentmotion.export.gifFrameCount
 import app.absentmotion.export.gifTimeMs
 import app.absentmotion.export.measureGif
 import app.absentmotion.export.measureSequence
@@ -489,7 +490,7 @@ internal fun ExportScreen(scene: Scene, frame: Int, engine: EngineThread, appSet
         when (kind) {
             ExportKind.Video -> times.estimateMs(current, scene, report?.probe, heat.level, report, drawMs?.takeUnless(Double::isNaN), aiMs)
                 ?: if (drawMs?.isNaN() == true) times.roughMs(current, scene) else null
-            ExportKind.Gif -> gifSample?.let { gifTimeMs(frameCount(scene, current.fps), it, times.estimateMs(current, scene, report?.probe, heat.level)) }
+            ExportKind.Gif -> gifSample?.let { gifTimeMs(gifFrameCount(scene, current.fps), it, times.estimateMs(current, scene, report?.probe, heat.level)) }
             ExportKind.Sequence -> times.estimateMs(current, scene, report?.probe, heat.level, null, sequenceMs?.takeUnless(Double::isNaN))
                 ?: if (sequenceMs?.isNaN() == true) times.roughMs(current, scene) else null
             ExportKind.Package -> estimate.coerceAtLeast(0) / 100_000

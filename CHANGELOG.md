@@ -6,6 +6,37 @@ All notable changes to AbsentMotion are listed here, newest first. The format fo
 Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stands for the feature set as it stood on
 2026-10-12.
 
+## [5.7.1]
+
+### Added
+- Time Remapping, Normal: speed keyframes. Tap the keyframe button, move the playhead and change the speed; the clip ramps between keyframes. On a speed curve the ruler changes the speed at the playhead.
+- Layer menu: Ignore Camera keeps a layer fixed on screen while the camera moves.
+- Android, Settings > Customization: switch to turn the computer layout off.
+
+### Changed
+- Adding a big video no longer waits for its copy into the project: the clip shows at once and switches to the copy when it is ready.
+- Imported XML projects made on the same phone find their gallery media.
+- Android: timeline thumbnails of long videos show faster.
+- Computers: the first project after starting shows sooner, and opening a project loads the clips under the playhead first.
+- Android: crash logs include graphics memory.
+
+### Fixed
+- Playback with Motion Blur on zooming, turning and glowing layers draws the blur once per frame again (5.6.3 speed); paused frames and exports keep the full blur.
+- Playback no longer slows down when the preview is bigger than the project; effects turn sharp on pause.
+- Animated 3D models, 9 or more Text Physics layers and Palette Map, Retro Dither or ASCII edits no longer slow playback or editing; Text Physics plays faster on computers.
+- Tiles with a very high Crop shows smooth tiles instead of a noisy texture.
+- Tiles no longer shows thin dark lines between tiles on a turned or swinging layer.
+- GIF exports play in the export preview on computers, and GIFs above 50 fps play at the right speed.
+- Android: video clips no longer freeze or stutter while playing.
+- Android: reversed clips no longer flash or skip frames, and export faster.
+- Android: exports with Tiles and Motion Blur use much less graphics memory on phones under 6 GB.
+- Android: phones low on memory no longer freeze every 15 seconds; 6 GB phones get their full graphics memory again; OpenGL phones no longer skip preview frames.
+- Android: a pen no longer switches a tablet to the computer layout.
+- Computers: the error box names the problem instead of saying Unknown error.
+
+### Removed
+- Tools: Add from file. Get tools from Community.
+
 ## [5.7.0]
 
 I want to make 6.0 a big update. Because of this, there will be 1 single patch for 5.7, with there being a week delay before it reaches the 6.0 update. There will be no 5.8. I hope everyone enjoys this version and reports back any bugs in the <ins>[Discord](https://discord.gg/absentmotion)</ins>, or on the <ins>[Form](https://forms.gle/6bY8KBPMKc2iUypV6)</ins>.

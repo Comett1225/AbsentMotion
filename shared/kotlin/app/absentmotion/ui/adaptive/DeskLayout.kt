@@ -9,13 +9,15 @@ import app.absentmotion.platform.PlatformFeatures
 object DeskLayout {
     var detected by globalState { mutableStateOf(false) }
 
+    var allowed by globalState { mutableStateOf(true) }
+
     var keyboard by globalState { mutableStateOf(false) }
 
     var mouse by globalState { mutableStateOf(false) }
 
     var escaping = false
 
-    val on: Boolean get() = PlatformFeatures.desktop || detected
+    val on: Boolean get() = PlatformFeatures.desktop || detected && allowed
 
     val keys: Boolean get() = PlatformFeatures.desktop || keyboard
 

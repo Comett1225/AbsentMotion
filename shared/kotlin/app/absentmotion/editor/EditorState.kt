@@ -23,6 +23,7 @@ import app.absentmotion.model.Layer
 import app.absentmotion.model.PropRef
 import app.absentmotion.model.Scene
 import app.absentmotion.model.mediaUris
+import app.absentmotion.model.replaceMedia
 import app.absentmotion.model.nestedHostTime
 import app.absentmotion.model.nestedTime
 import app.absentmotion.model.EDIT_FLAG_FACE
@@ -413,6 +414,13 @@ class EditorState(
 
     private val history = EditHistory({ root }, ::apply)
 
+    internal var copyScope: kotlinx.coroutines.CoroutineScope? = null
+    internal val copying = HashSet<String>()
+
+    fun relinkMedia(old: String, fresh: app.absentmotion.model.MediaDeclaration) {
+        history.relink { scene -> if (scene.media(old) != null) scene.replaceMedia(old, fresh) else scene }
+    }
+
     val selected: Layer? get() = selectedId?.let { scene.layerAt(it, sampleMs, drawn = true) }
 
     val selectedLayer: Layer? get() = selectedId?.let(scene::layer)
@@ -786,6 +794,11 @@ internal class EditHistory(private val current: () -> Scene, private val show: (
 
     fun amend(next: Scene) {
         if (next != current()) show(next, true)
+    }
+
+    fun relink(change: (Scene) -> Scene) {
+        for (stack in listOf(undoStack, redoStack)) for (i in stack.indices) stack[i] = stack[i].copy(scene = change(stack[i].scene))
+        amend(change(current()))
     }
 
     fun forget(after: Scene?): Boolean {

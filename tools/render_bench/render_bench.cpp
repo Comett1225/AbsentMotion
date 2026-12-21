@@ -15,6 +15,9 @@
 #include "include/core/SkImage.h"
 #include "include/core/SkPaint.h"
 #include "include/core/SkSurface.h"
+#include "include/gpu/ganesh/GrDirectContext.h"
+#include "include/gpu/ganesh/SkSurfaceGanesh.h"
+sk_sp<GrDirectContext> BenchMetalContext();
 
 namespace {
 
@@ -126,7 +129,8 @@ int main(int argc, char** argv) {
     }
     const int width = (int)dw, height = (int)dh;
     const SkImageInfo info = SkImageInfo::Make(width, height, kRGBA_8888_SkColorType, kPremul_SkAlphaType, SkColorSpace::MakeSRGB());
-    sk_sp<SkSurface> surface = SkSurfaces::Raster(info);
+    sk_sp<GrDirectContext> gpu = std::getenv("AM_GPU") ? BenchMetalContext() : nullptr;
+    sk_sp<SkSurface> surface = gpu ? SkSurfaces::RenderTarget(gpu.get(), skgpu::Budgeted::kNo, info) : SkSurfaces::Raster(info);
     if (!surface || info.computeMinByteSize() == 0) {
         std::fprintf(stderr, "surface: %dx%d\n", width, height);
         return 1;
@@ -147,7 +151,7 @@ int main(int argc, char** argv) {
     long breaks = 0;
     const std::function<void()> each = [&] { breaks++; };
     am::SetCameraView(true);
-    am::SetFastShutterBlur(false);
+    am::SetFastShutterBlur(std::getenv("AM_FAST") != nullptr);
     std::vector<uint8_t> pixels((size_t)width * height * 4);
     for (int run = 0; run <= runs; run++) {
         std::printf("{\"run\":%d,\"ms\":[", run);
@@ -162,6 +166,7 @@ int main(int argc, char** argv) {
             am::DrawScene(canvas, scene, frames[f], pictures, &fx);
             am::SetLayerBreak(nullptr);
             canvas->restore();
+            if (gpu) gpu->flushAndSubmit(surface.get(), GrSyncCpu::kYes);
             surface->readPixels(info, pixels.data(), (size_t)width * 4, 0, 0);
             const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count();
             std::printf("%s%.3f", f ? "," : "", ms);

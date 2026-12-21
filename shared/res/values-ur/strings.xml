@@ -1304,6 +1304,8 @@
     <string name="menu_fill_the_canvas">کینوس بھریں</string>
     <string name="menu_stretch_to_canvas">کینوس تک اسٹریچ کریں</string>
     <string name="menu_release_clipping_mask">کلپنگ ماسک ہٹائیں</string>
+    <string name="menu_ignore_camera">کیمرہ نظرانداز کریں</string>
+    <string name="menu_follow_camera">کیمرہ فالو کریں</string>
     <string name="menu_create_clipping_mask">کلپنگ ماسک بنائیں</string>
     <string name="menu_convert_to_outline">آؤٹ لائن میں تبدیل کریں</string>
     <string name="menu_extract_audio">آڈیو نکالیں</string>
@@ -3570,4 +3572,5 @@
     <string name="style_move_transform">موو اور ٹرانسفارم</string>
     <string name="style_options">اسٹائل پیسٹ کرنے کے اختیارات</string>
     <string name="style_locked">ہدف لیئرز لاک ہیں</string>
+    <string name="settings_computer_layout">کی بورڈ یا ماؤس کے ساتھ کمپیوٹر لے آؤٹ</string>
 </resources>

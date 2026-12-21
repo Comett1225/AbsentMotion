@@ -1334,6 +1334,8 @@
     <string name="menu_fill_the_canvas">Wypełnij obszar roboczy</string>
     <string name="menu_stretch_to_canvas">Rozciągnij do obszaru roboczego</string>
     <string name="menu_release_clipping_mask">Zwolnij maskę przycinającą</string>
+    <string name="menu_ignore_camera">Ignoruj kamerę</string>
+    <string name="menu_follow_camera">Śledź kamerę</string>
     <string name="menu_create_clipping_mask">Utwórz maskę przycinającą</string>
     <string name="menu_convert_to_outline">Zamień na kontur</string>
     <string name="menu_extract_audio">Wyodrębnij dźwięk</string>
@@ -3660,4 +3662,5 @@
     <string name="style_move_transform">Przesuń i przekształć</string>
     <string name="style_options">Opcje wklejania stylu</string>
     <string name="style_locked">Warstwy docelowe są zablokowane</string>
+    <string name="settings_computer_layout">Układ komputerowy z klawiaturą lub myszą</string>
 </resources>

@@ -257,7 +257,6 @@ On another chip or an older system, build it from source ([`docs/BUILD.md`](docs
 
 [Go here for the full roadmap.](https://absentmotion.com/roadmap.html)
 
-- **5.7.x:** one patch for 5.7, then a week's pause before 6.0. There will be no 5.8.
 - **6.0:** the iPhone and iPad app rewritten natively in Swift on top of the shared C++ engine, a 16-bit or 24-bit choice for FLAC audio export, voiceover recording while the video plays, loudness normalisation on export, more physics effects, proxy files for 4K editing, a pre-render that updates itself after changes, and a documented Tools API.
 
 ## Updates to AbsentMotion

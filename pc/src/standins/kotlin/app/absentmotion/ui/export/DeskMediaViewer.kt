@@ -84,15 +84,16 @@ internal fun DeskMediaViewer(kind: ExportKind, uris: List<Uri>, onClose: () -> U
         DeskModals.open++
         onDispose { DeskModals.open-- }
     }
-    val video = kind == ExportKind.Video || kind == ExportKind.Gif
+    val video = kind == ExportKind.Video
+    val gif = kind == ExportKind.Gif
     var playing by remember { mutableStateOf(video) }
     var index by remember { mutableIntStateOf(0) }
     val toggle = { playing = !playing }
     val keys = rememberUpdatedState<(KeyEvent) -> Boolean> { event ->
         when (event.key) {
             Key.Spacebar -> if (video) { toggle(); true } else false
-            Key.DirectionLeft -> if (index > 0 && !video) { index--; true } else false
-            Key.DirectionRight -> if (index < uris.size - 1 && !video) { index++; true } else false
+            Key.DirectionLeft -> if (index > 0 && !video && !gif) { index--; true } else false
+            Key.DirectionRight -> if (index < uris.size - 1 && !video && !gif) { index++; true } else false
             else -> false
         }
     }
@@ -105,7 +106,11 @@ internal fun DeskMediaViewer(kind: ExportKind, uris: List<Uri>, onClose: () -> U
         Box(Modifier.fillMaxSize().background(Color.Black)) {
             val file = uris.getOrNull(index)?.toFile()
             if (file != null) {
-                if (video) VideoStage(file, playing, { playing = it }, toggle) else PictureStage(file)
+                when {
+                    video -> VideoStage(file, playing, { playing = it }, toggle)
+                    gif -> GifPreview(file, true, ViewerSide, Modifier.fillMaxSize().padding(24.dp))
+                    else -> PictureStage(file)
+                }
             }
             Box(Modifier.align(Alignment.TopEnd).padding(16.dp)) {
                 Hint(stringResource(R.string.action_close) + " (Esc)") {
@@ -115,7 +120,7 @@ internal fun DeskMediaViewer(kind: ExportKind, uris: List<Uri>, onClose: () -> U
                     ) { androidx.compose.material3.Icon(ExportIcons.Close, stringResource(R.string.action_close), Modifier.size(22.dp), tint = Color.White) }
                 }
             }
-            if (!video && uris.size > 1) Text(
+            if (!video && !gif && uris.size > 1) Text(
                 "${index + 1} / ${uris.size}", Modifier.align(Alignment.BottomCenter).padding(bottom = 20.dp), color = Color.White, fontSize = 14.sp,
             )
         }

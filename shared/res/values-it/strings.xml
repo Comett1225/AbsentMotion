@@ -1319,6 +1319,8 @@
     <string name="menu_fill_the_canvas">Riempi la tela</string>
     <string name="menu_stretch_to_canvas">Estendi alla tela</string>
     <string name="menu_release_clipping_mask">Rilascia maschera di ritaglio</string>
+    <string name="menu_ignore_camera">Ignora camera</string>
+    <string name="menu_follow_camera">Segui camera</string>
     <string name="menu_create_clipping_mask">Crea maschera di ritaglio</string>
     <string name="menu_convert_to_outline">Converti in contorno</string>
     <string name="menu_extract_audio">Estrai audio</string>
@@ -3615,4 +3617,5 @@
     <string name="style_move_transform">Sposta e trasforma</string>
     <string name="style_options">Opzioni di incolla stile</string>
     <string name="style_locked">I livelli di destinazione sono bloccati</string>
+    <string name="settings_computer_layout">Layout computer con tastiera o mouse</string>
 </resources>

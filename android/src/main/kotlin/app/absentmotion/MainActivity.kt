@@ -244,6 +244,7 @@ class MainActivity : ComponentActivity() {
         templates = TemplateStore(this)
         recovery = Recovery(File(filesDir, "recovery"))
         CrashLogs.install(this)
+        CrashLogs.graphicsMb = { android.os.Debug.MemoryInfo().also(android.os.Debug::getMemoryInfo).getMemoryStat("summary.graphics")?.toLongOrNull()?.div(1024) ?: -1L }
         app.absentmotion.library.StallWatch.start(this)
         crashSaver = RecoveryHandler.install(recovery) { editor?.let { it.projectId to it.project } }
         val reopen = savedInstanceState?.getString(OPEN_PROJECT)
@@ -1191,7 +1192,7 @@ class MainActivity : ComponentActivity() {
         const val EDITOR_FONT_LIMIT = 1.3f
         const val TRIM_RUNNING_LOW = 10
         const val MEMORY_CHECK_MS = 5_000L
-        const val MEMORY_REST_MS = 15_000L
+        const val MEMORY_REST_MS = 60_000L
     }
 }
 

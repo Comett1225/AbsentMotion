@@ -1289,6 +1289,8 @@
     <string name="menu_fill_the_canvas">캔버스 채우기</string>
     <string name="menu_stretch_to_canvas">캔버스에 맞게 늘리기</string>
     <string name="menu_release_clipping_mask">클리핑 마스크 해제</string>
+    <string name="menu_ignore_camera">카메라 무시</string>
+    <string name="menu_follow_camera">카메라 따라가기</string>
     <string name="menu_create_clipping_mask">클리핑 마스크 만들기</string>
     <string name="menu_convert_to_outline">외곽선으로 변환</string>
     <string name="menu_extract_audio">오디오 추출</string>
@@ -3525,4 +3527,5 @@
     <string name="style_move_transform">이동 및 변형</string>
     <string name="style_options">스타일 붙여넣기 옵션</string>
     <string name="style_locked">대상 레이어가 잠겨 있습니다</string>
+    <string name="settings_computer_layout">키보드 또는 마우스 사용 시 컴퓨터 레이아웃</string>
 </resources>

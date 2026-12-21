@@ -1304,6 +1304,8 @@
     <string name="menu_fill_the_canvas">Canvas vullen</string>
     <string name="menu_stretch_to_canvas">Uitrekken tot canvas</string>
     <string name="menu_release_clipping_mask">Uitknipmasker opheffen</string>
+    <string name="menu_ignore_camera">Camera negeren</string>
+    <string name="menu_follow_camera">Camera volgen</string>
     <string name="menu_create_clipping_mask">Uitknipmasker maken</string>
     <string name="menu_convert_to_outline">Omzetten naar contour</string>
     <string name="menu_extract_audio">Audio extraheren</string>
@@ -3570,4 +3572,5 @@
     <string name="style_move_transform">Verplaatsen en transformeren</string>
     <string name="style_options">Opties voor stijl plakken</string>
     <string name="style_locked">Doellagen zijn vergrendeld</string>
+    <string name="settings_computer_layout">Computerindeling met toetsenbord of muis</string>
 </resources>

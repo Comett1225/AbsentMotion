@@ -1304,6 +1304,8 @@
     <string name="menu_fill_the_canvas">پر کردن بوم</string>
     <string name="menu_stretch_to_canvas">کشش تا بوم</string>
     <string name="menu_release_clipping_mask">آزادسازی ماسک برشی</string>
+    <string name="menu_ignore_camera">نادیده گرفتن دوربین</string>
+    <string name="menu_follow_camera">دنبال کردن دوربین</string>
     <string name="menu_create_clipping_mask">ایجاد ماسک برشی</string>
     <string name="menu_convert_to_outline">تبدیل به خط دور</string>
     <string name="menu_extract_audio">استخراج صدا</string>
@@ -3570,4 +3572,5 @@
     <string name="style_move_transform">جابه‌جایی و ترنسفورم</string>
     <string name="style_options">گزینه‌های چسباندن استایل</string>
     <string name="style_locked">لایه‌های مقصد قفل هستند</string>
+    <string name="settings_computer_layout">چیدمان کامپیوتر با کیبورد یا ماوس</string>
 </resources>

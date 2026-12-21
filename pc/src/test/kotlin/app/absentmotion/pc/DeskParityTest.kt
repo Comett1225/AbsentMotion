@@ -132,6 +132,7 @@ class DeskParityTest {
             onAllNodesWithText("Align left").filter(hasClickAction()).onFirst().performScrollTo().performClick()
             waitForIdle()
             mainClock.advanceTimeBy(500)
+            waitUntil(timeoutMillis = 5_000) { editor.scene.node !== before }
             runOnIdle { assertTrue("align moved the layers", editor.scene.node !== before) }
             onAllNodesWithText("Group").filter(hasClickAction()).onFirst().performClick()
             waitForIdle()

@@ -1289,6 +1289,8 @@
     <string name="menu_fill_the_canvas">キャンバスを埋める</string>
     <string name="menu_stretch_to_canvas">キャンバスに引き伸ばす</string>
     <string name="menu_release_clipping_mask">クリッピングマスクを解除</string>
+    <string name="menu_ignore_camera">カメラを無視</string>
+    <string name="menu_follow_camera">カメラに追従</string>
     <string name="menu_create_clipping_mask">クリッピングマスクを作成</string>
     <string name="menu_convert_to_outline">アウトラインに変換</string>
     <string name="menu_extract_audio">音声を抽出</string>
@@ -3525,4 +3527,5 @@
     <string name="style_move_transform">移動とトランスフォーム</string>
     <string name="style_options">スタイル貼り付けのオプション</string>
     <string name="style_locked">対象のレイヤーはロックされています</string>
+    <string name="settings_computer_layout">キーボードやマウスを使うときのパソコン向けレイアウト</string>
 </resources>

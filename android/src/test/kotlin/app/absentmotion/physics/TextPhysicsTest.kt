@@ -190,6 +190,22 @@ class TextPhysicsTest {
         assertEquals(2, glyphQueries)
     }
 
+    @Test fun moreTextPhysicsLayersThanCacheEntriesAreNotRebuiltEveryFrame() {
+        val layers = (1..9).joinToString("") { i ->
+            """<text id="$i" startTime="0" endTime="2000" wrapWidth="400" align="center" size="24">
+                <transform><location value="${i * 80},150,0"/></transform>
+                <content>HI</content>
+                <effect id="$TEXT_PHYSICS_EFFECT" hidden="false"><property name="startTime" type="float" value="0.0"/></effect>
+            </text>"""
+        }
+        val scene = Scene.parse("""<scene width="800" height="600" fps="30" totalTime="2000">$layers</scene>""")
+        val cache = PhysicsTextCache()
+        var builds = 0
+        val boxes = floatArrayOf(0f, -20f, -20f, 0f, 20f, 1f, 0f, -20f, 20f, 20f)
+        for (ms in listOf(100, 133, 166)) cache.apply(scene, ms, layerMatrix = { _, _ -> null }, textGlyphs = { _, _ -> builds++; boxes }, setTextGlyphs = { _, _ -> true })
+        assertEquals(9, builds)
+    }
+
     @Test fun screenEdgesKeepLettersInsideFrameForDownwardAndSidewaysGravity() {
         val width = 800.0
         val height = 600.0

@@ -82,4 +82,29 @@ class DeskImageConvertTest {
         val (turned, _) = convert(png, PictureFormat.Webp, 90)
         assertEquals(8 to 16, BitmapFactory.decodeFile(turned.path)!!.let { it.width to it.height })
     }
+
+    @Test fun convertingTenMillisecondFramesToGifKeepsTotalDuration() {
+        val webp = folder.newFile("fast.webp")
+        val colors = listOf(red, green, blue)
+        val stills = colors.map { c ->
+            val image = BufferedImage(4, 4, BufferedImage.TYPE_INT_ARGB)
+            for (y in 0 until 4) for (x in 0 until 4) image.setRGB(x, y, c)
+            val png = folder.newFile("frame-${Integer.toHexString(c)}.png").also { ImageIO.write(image, "png", it) }
+            convert(png, PictureFormat.Webp).first.readBytes()
+        }
+        java.io.RandomAccessFile(webp, "rw").use { file ->
+            val writer = AnimatedWebpWriter(file, 4, 4)
+            repeat(20) { i -> writer.frame(stills[i % stills.size], 10) }
+            writer.finish()
+        }
+        val out = folder.newFile("fast.gif")
+        val seenProgress = ArrayList<Float>()
+        val written = convertPictureFile({ webp.inputStream() }, { BitmapFactory.decodeFile(webp.path) }, 0, PictureFormat.Gif, out) { seenProgress += it }
+        assertEquals(10, written)
+        assertEquals(1f, seenProgress.last(), 0f)
+        val summary = summarizeGif { out.inputStream() }
+        assertEquals(10, summary.frames)
+        assertEquals(200L, summary.durationMs)
+        assertTrue(summary.delaysMs.all { it == 20 })
+    }
 }

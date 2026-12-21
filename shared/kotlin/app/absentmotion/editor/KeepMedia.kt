@@ -13,6 +13,8 @@ import app.absentmotion.platform.Uri
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import app.absentmotion.media.VideoProxies
 import kotlinx.coroutines.withContext
 
 suspend fun EditorState.keepCopy(context: Context, media: MediaDeclaration, always: Boolean = false): MediaDeclaration =
@@ -39,6 +41,28 @@ suspend fun keepCopy(context: Context, settings: AppSettings, store: ProjectStor
         media.alsoKeepingAccess(context)
     }
 }
+
+fun EditorState.copyLater(context: Context, media: MediaDeclaration): Boolean {
+    val scope = copyScope ?: return false
+    if (!settings.keepMediaCopies || media.size <= BIG_FILE || inCache(context, media.uri) || store.inMediaFolder(media.uri) || !lasting(context, media.uri)) return false
+    if (!copying.add(media.uri)) return true
+    VideoProxies.copying(media.uri, true)
+    scope.launch {
+        var kept = media
+        try {
+            kept = keepCopy(context, settings, store, projectId, media, scene)
+        } finally {
+            copying -= media.uri
+            VideoProxies.copying(media.uri, false)
+        }
+        if (kept.uri != media.uri) relinkMedia(media.uri, kept)
+        else if (scene.media(media.uri) != null) VideoProxies.request(context, media.uri)
+    }
+    return true
+}
+
+private fun lasting(context: Context, uri: String): Boolean = uri.startsWith("file:") || uri.startsWith("content://media/") ||
+    runCatching { context.contentResolver.takePersistableUriPermission(Uri.parse(uri), android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION) }.isSuccess
 
 private fun MediaDeclaration.alsoKeepingAccess(context: Context): MediaDeclaration = also {
     runCatching { context.contentResolver.takePersistableUriPermission(Uri.parse(uri), android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION) }

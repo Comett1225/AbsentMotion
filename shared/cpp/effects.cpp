@@ -2139,11 +2139,12 @@ bool EffectRuntime::behind(const Layer& layer) const {
     });
 }
 
-void EffectRuntime::forgetHeld() {
+void EffectRuntime::forgetHeld(bool caches) {
     {
         std::lock_guard<std::mutex> lock(fHeldLock);
         fHeld.clear();
     }
+    if (!caches) return;
     {
         std::lock_guard<std::mutex> lock(PaletteLock());
         PaletteCache().clear();
@@ -2587,6 +2588,12 @@ sk_sp<SkImageFilter> EffectRuntime::chain(const Scene& scene, const Layer& layer
                                (e.id == "absent.mosaic" && Value(e, defaults, "average", 0, t, 0) > 0.5f) ||
                                Value(e, defaults, "edgeStyle", 0, t, 0) > 0.5f ? 0.0f : 1.0f;
             std::vector<sk_sp<SkImageFilter>> inputs = {cells ? SkImageFilters::Crop(kept.makeInset(edge, edge), SkTileMode::kMirror, f) : f};
+            if (e.id == "absent.tiles") {
+                const float zoom = std::max(Value(e, defaults, "zoom", 0, t, 1), 0.005f);
+                const float stride = Value(e, defaults, "sizing", 0, t, 0) > 0.5f ? 1 / zoom : zoom;
+                const float sigma = std::min(0.4f * stride / std::max(tPixel, 0.0001f), 96.0f);
+                if (stride > 3) inputs[0] = SkImageFilters::Blur(sigma, sigma, SkTileMode::kMirror, inputs[0]);
+            }
             sk_sp<SkImageFilter> deepLight;
             std::array<sk_sp<SkImageFilter>, 2> glowSources;
             auto glowBlur = [&](float radius) -> sk_sp<SkImageFilter> {
@@ -2783,7 +2790,7 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
                       (e.id == "absent.tunnel" && Value(e, &d->defaults, "style", 0, lt, 0) > 0.5f && Value(e, &d->defaults, "wrapStyle", 0, lt, 0) > 0.5f));
     }
     float z = ds;
-    if (!sharp && even && ds > 1.001f && tZoom == 1 && !InsideGroup() && !layer.projected &&
+    if (!sharp && even && ds > 1.001f && tZoom == 1 && !FastShutterBlur() && !InsideGroup() && !layer.projected &&
         ZoomsSharp(layer, when, [&](const std::string& id) { const Definition* d = find(id); return d ? &d->defaults : nullptr; })) {
         SkRect need = area;
         float reach = 0;
@@ -3081,18 +3088,19 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
     const float around = bent ? margin : reaches(layer) ? std::max(bounds.width(), bounds.height()) / 4 : 0;
     const auto eager = [&](const std::function<void(SkCanvas*)>& draw, SkRect* bounded, const SkRect& cull) -> sk_sp<SkImageFilter> {
         const SkMatrix m = canvas->getTotalMatrix();
-        if (!m.isScaleTranslate() || canvas->recordingContext() == nullptr) return nullptr;
+        const std::function<void()>* outer = LayerBreak();
+        const bool graphite = canvas->recordingContext() == nullptr && canvas->recorder() != nullptr && outer != nullptr && SmallMemory();
+        if (!m.isScaleTranslate() || (canvas->recordingContext() == nullptr && !graphite)) return nullptr;
         SkMatrix full = m;
         full.preTranslate(at.left(), at.top());
         SkMatrix inverse;
         const SkIRect dev = full.mapRect(cull).roundOut();
         if (dev.isEmpty() || !full.invert(&inverse)) return nullptr;
         const SkImageInfo info = canvas->imageInfo().makeWH(dev.width(), dev.height()).makeAlphaType(kPremul_SkAlphaType);
-        sk_sp<SkSurface> surface = SkSurfaces::RenderTarget(canvas->recordingContext(), skgpu::Budgeted::kYes, info);
+        sk_sp<SkSurface> surface = graphite ? canvas->makeSurface(info) : SkSurfaces::RenderTarget(canvas->recordingContext(), skgpu::Budgeted::kYes, info);
         if (!surface) return nullptr;
         SkCanvas* c = surface->getCanvas();
-        GrDirectContext* direct = canvas->recordingContext()->asDirectContext();
-        const std::function<void()>* outer = LayerBreak();
+        GrDirectContext* direct = graphite ? nullptr : canvas->recordingContext()->asDirectContext();
         const std::function<void()> step = [&] {
             if (outer) (*outer)();
             if (direct) direct->flushAndSubmit(surface.get(), SmallMemory() ? GrSyncCpu::kYes : GrSyncCpu::kNo);
@@ -3100,7 +3108,7 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
         SetLayerBreak(&step);
         const bool longSide = dev.width() >= dev.height();
         const int side = longSide ? dev.width() : dev.height();
-        const int strips = SmallMemory() ? std::clamp((int)std::ceil((float)dev.width() * (float)dev.height() / 1.5e6f), 1, 16) : 1;
+        const int strips = SmallMemory() && !graphite ? std::clamp((int)std::ceil((float)dev.width() * (float)dev.height() / 1.5e6f), 1, 16) : 1;
         for (int i = 0; i < strips; i++) {
             const int from = side * i / strips, to = side * (i + 1) / strips;
             c->save();
@@ -3113,8 +3121,8 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
             if (i + 1 < strips) step();
         }
         SetLayerBreak(outer);
-        step();
-        sk_sp<SkImage> image = surface->makeImageSnapshot();
+        if (!graphite) step();
+        sk_sp<SkImage> image = graphite ? surface->makeTemporaryImage() : surface->makeImageSnapshot();
         if (!image) return nullptr;
         const SkRect dst = inverse.mapRect(SkRect::Make(dev));
         SkRect shown = dst;

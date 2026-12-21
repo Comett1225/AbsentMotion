@@ -1289,6 +1289,8 @@
     <string name="menu_fill_the_canvas">Lấp đầy khung vẽ</string>
     <string name="menu_stretch_to_canvas">Kéo giãn vừa khung vẽ</string>
     <string name="menu_release_clipping_mask">Bỏ mặt nạ cắt</string>
+    <string name="menu_ignore_camera">Bỏ qua camera</string>
+    <string name="menu_follow_camera">Theo dõi camera</string>
     <string name="menu_create_clipping_mask">Tạo mặt nạ cắt</string>
     <string name="menu_convert_to_outline">Chuyển thành đường viền</string>
     <string name="menu_extract_audio">Tách âm thanh</string>
@@ -3525,4 +3527,5 @@
     <string name="style_move_transform">Di chuyển &amp; biến đổi</string>
     <string name="style_options">Tùy chọn dán kiểu</string>
     <string name="style_locked">Các lớp đích đã bị khóa</string>
+    <string name="settings_computer_layout">Bố cục máy tính khi dùng bàn phím hoặc chuột</string>
 </resources>

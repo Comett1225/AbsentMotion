@@ -20,7 +20,7 @@ internal class Ring<T : Any>(private val size: Int) {
 
 internal class Crumb(val time: Long, val text: String)
 
-internal class MemorySample(val appMb: Long, val freeMb: Long, val low: Boolean)
+internal class MemorySample(val appMb: Long, val freeMb: Long, val low: Boolean, val graphicsMb: Long = -1)
 
 internal class Snapshot(val pid: Int, val doing: String, val context: String)
 
@@ -36,7 +36,8 @@ internal fun parseSnapshot(text: String): Snapshot? {
 internal fun memoryLine(samples: List<MemorySample>): String? {
     if (samples.isEmpty()) return null
     val low = if (samples.any { it.low }) ", low memory" else ""
-    return "Memory, last minute (MB): app ${samples.joinToString(" ") { "${it.appMb}" }}; free ${samples.joinToString(" ") { "${it.freeMb}" }}$low"
+    val graphics = if (samples.any { it.graphicsMb >= 0 }) "; graphics ${samples.joinToString(" ") { if (it.graphicsMb >= 0) "${it.graphicsMb}" else "?" }}" else ""
+    return "Memory, last minute (MB): app ${samples.joinToString(" ") { "${it.appMb}" }}$graphics; free ${samples.joinToString(" ") { "${it.freeMb}" }}$low"
 }
 
 private fun countText(counts: Map<String, Int>): String =

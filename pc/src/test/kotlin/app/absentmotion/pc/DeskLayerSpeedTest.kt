@@ -5,21 +5,29 @@ import androidx.compose.ui.graphics.toAwtImage
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.filter
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runSkikoComposeUiTest
+import app.absentmotion.R
 import app.absentmotion.desk.DeskApp
 import app.absentmotion.desk.DeskAppState
+import app.absentmotion.desk.Strings
 import app.absentmotion.editor.EditorPanel
 import app.absentmotion.editor.setVideoSpeed
 import app.absentmotion.model.Scene
+import app.absentmotion.model.SpeedRef
+import app.absentmotion.model.keyframes
 import app.absentmotion.pc.engine.DesktopNative
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -66,5 +74,46 @@ class DeskLayerSpeedTest {
         editor.panel = EditorPanel.Tools
         settle()
         assertEquals(0, speedButtons())
+    }
+
+    @OptIn(ExperimentalTestApi::class)
+    @Test fun theNormalTabKeyframesTheSpeedOfAClip() {
+        System.setProperty("am.data", File("build/speed-keys-data").also { it.deleteRecursively(); it.mkdirs() }.absolutePath)
+        runSkikoComposeUiTest(size = Size(1280f, 800f)) {
+            val app = DeskAppState()
+            setContent { DeskApp(app) }
+            val id = app.store.create(Scene.parse("""<scene width="400" height="400" fps="30" totalTime="8000"><audio id="8" src="tone" startTime="0" endTime="4000"/></scene>"""))
+            runBlocking { app.openNow(id) }
+            waitUntil(timeoutMillis = 30_000) { app.engine.frame != null }
+            val editor = app.editor!!
+            fun settle() { mainClock.advanceTimeBy(700); waitForIdle() }
+            fun clip() = editor.scene.layer(8)!!
+            fun keys() = clip().node.child("speedMap")?.keyframes.orEmpty()
+            waitUntil(timeoutMillis = 10_000) { onAllNodes(isDialog()).fetchSemanticsNodes().isNotEmpty() }
+            onNode(hasText(Strings.get(R.string.ok)) and hasClickAction() and hasAnyAncestor(isDialog())).performClick()
+            runOnIdle { editor.selectedId = 8; editor.frame = 15; editor.panel = EditorPanel.Speed }
+            settle()
+            assertEquals(SpeedRef, editor.keyTarget?.ref)
+            onAllNodesWithContentDescription(Strings.get(R.string.a11y_add_keyframe)).filter(hasClickAction()).onFirst().performClick()
+            settle()
+            assertEquals(1, keys().size)
+            assertEquals(4000, clip().endTime)
+            runOnIdle { editor.frame = 60 }
+            settle()
+            runOnIdle { editor.setVideoSpeed(0.5f, editor.selected!!); editor.endGesture() }
+            settle()
+            assertEquals(listOf(1f, 0.5f), keys().map { it.v.toFloat() })
+            assertTrue(clip().endTime > 6000)
+            assertEquals(editor.scene.frameAt(clip().keyframeTimes(editor.keyScope)[1]), editor.frame)
+            assertTrue(onAllNodesWithText("0.50x").fetchSemanticsNodes().isNotEmpty())
+            assertTrue(onAllNodesWithContentDescription(Strings.get(R.string.a11y_remove_keyframe)).fetchSemanticsNodes().isNotEmpty())
+            runOnIdle { editor.undo() }
+            settle()
+            assertEquals(1, keys().size)
+            assertEquals(4000, clip().endTime)
+            onAllNodesWithText(Strings.get(R.string.speed_curve)).filter(hasClickAction()).onFirst().performClick()
+            settle()
+            assertNull(editor.keyTarget)
+        }
     }
 }
