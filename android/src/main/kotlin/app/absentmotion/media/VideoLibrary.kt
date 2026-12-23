@@ -24,6 +24,7 @@ import app.absentmotion.model.exportFrameMs
 import app.absentmotion.model.feedbackStep
 import app.absentmotion.model.feedbackTrail
 import app.absentmotion.model.localMs
+import app.absentmotion.model.mediaName
 import app.absentmotion.model.needs
 import app.absentmotion.model.pairAround
 import app.absentmotion.model.VideoTiming
@@ -55,18 +56,73 @@ object DebugFrameInterpolation {
     internal fun params() = floatArrayOf(divisor.toFloat(), levels.toFloat(), iterations.toFloat(), warps.toFloat(), alpha, fuse.toFloat())
 }
 
+internal fun videoUnavailable(name: String, failure: Exception): ExportError = (failure as? ExportError)?.takeIf { it.text.id == R.string.media_error_video_unavailable }
+    ?: ExportError(txt(R.string.media_error_video_unavailable, listOf("$name:", (failure as? ExportError)?.text ?: txt(R.string.media_error_read_frames))))
+
+internal class VideoHolds {
+    private val holds = java.util.concurrent.atomic.AtomicInteger()
+    private val active = java.util.concurrent.atomic.AtomicInteger()
+    val held: Boolean get() = holds.get() > 0
+    val exporting: Boolean get() = active.get() > 0
+
+    fun hold(export: Boolean): Int {
+        holds.incrementAndGet()
+        return if (export) active.getAndIncrement() else active.get()
+    }
+
+    fun release(export: Boolean) {
+        holds.decrementAndGet()
+        if (export) active.decrementAndGet()
+    }
+
+    fun closes(others: Int): Boolean = held && (if (others >= 0) others else active.get()) <= 0
+
+    fun reset(): Boolean {
+        active.set(0)
+        return holds.getAndSet(0) > 0
+    }
+}
+
 class VideoLibrary(context: Context, private val engine: EngineThread) {
     private val context = context.applicationContext
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val requests = Channel<Request>(Channel.CONFLATED)
     private val lock = Mutex()
-    private val sessions = mutableMapOf<Long, Session>()
+    private val sessions = java.util.concurrent.ConcurrentHashMap<Long, Session>()
+    private val sharedSmooth = HashMap<SmoothLevel, Pair<AiSmooth, Int>>()
+
+    private suspend fun takeSmooth(level: SmoothLevel): AiSmooth {
+        synchronized(sharedSmooth) {
+            sharedSmooth[level]?.let { (model, users) -> sharedSmooth[level] = model to users + 1; return model }
+        }
+        val made = AiSmooth.open(context, level)
+        synchronized(sharedSmooth) {
+            sharedSmooth[level]?.let { (model, users) -> sharedSmooth[level] = model to users + 1; made.close(); return model }
+            sharedSmooth[level] = made to 1
+        }
+        return made
+    }
+
+    private fun giveSmooth(model: AiSmooth) {
+        val last = synchronized(sharedSmooth) {
+            val (held, users) = sharedSmooth[model.level] ?: return@synchronized true
+            when {
+                held !== model -> true
+                users <= 1 -> { sharedSmooth.remove(model.level); true }
+                else -> { sharedSmooth[model.level] = held to users - 1; false }
+            }
+        }
+        if (last) model.close()
+    }
+    private data class PooledDecoder(val uri: String, val version: String?, val generation: Int, val decoder: VideoDecoder)
+    private val spareLock = Any()
+    private val spareDecoders = ArrayDeque<PooledDecoder>()
     private val installed = java.util.concurrent.ConcurrentHashMap<Long, PreviewVideoStamp>()
     @Volatile private var latest: Request? = null
     @Volatile private var paused = false
     @Volatile private var closed = false
     @Volatile private var leadMs = 0.0
-    private val holds = java.util.concurrent.atomic.AtomicInteger()
+    private val holds = VideoHolds()
     private data class Request(
         val scene: Scene, val timeMs: Int, val playing: Boolean,
         val smoothing: Smoothing = Smoothing(), val fps: Int = 0, val warm: Boolean = false,
@@ -75,9 +131,11 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
     init {
         scope.launch {
             for (request in requests) lock.withLock {
-                if (paused || holds.get() > 0 || request !== latest) return@withLock
-                if (proxiesFor !== request.scene.node) {
+                if (paused || holds.held || request !== latest) return@withLock
+                if (proxiesFor !== request.scene.node || proxySettings != VideoProxies.settings.value) {
                     proxiesFor = request.scene.node
+                    proxySettings = VideoProxies.settings.value
+                    request.scene.backwardVideoUris().forEach { VideoProxies.requestBackward(context, it) }
                     request.scene.videoUris().forEach { VideoProxies.request(context, it) }
                 }
                 reconcile(request)
@@ -87,6 +145,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
     }
 
     private var proxiesFor: Any? = null
+    private var proxySettings = -1
 
     fun update(scene: Scene, timeMs: Int, playing: Boolean = false) {
         if (closed) return
@@ -100,12 +159,40 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
 
     private fun visible(request: Request) = shown?.takeIf { it.first === request }?.second ?: request.scene.videoSamples(request.timeMs, request.playing, request.warm).also { shown = request to it }
 
-    private suspend fun reconcile(request: Request) {
+    private fun parkSpareDecoder(source: String?, version: String?, generation: Int, decoder: VideoDecoder?) {
+        if (decoder == null) return
+        if (source == null || closed || generation != engine.generation) {
+            runCatching { decoder.close() }
+            return
+        }
+        var evicted: VideoDecoder? = null
+        synchronized(spareLock) {
+            if (closed) {
+                evicted = decoder
+            } else {
+                spareDecoders.addLast(PooledDecoder(source, version, generation, decoder))
+                if (spareDecoders.size > MAX_SPARE_DECODERS) evicted = spareDecoders.removeFirst().decoder
+            }
+        }
+        evicted?.let { runCatching { it.close() } }
+    }
+
+    private fun takeSpareDecoder(source: String, version: String?, generation: Int): VideoDecoder? = synchronized(spareLock) {
+        val index = spareDecoders.indexOfLast { it.uri == source && it.version == version && it.generation == generation }
+        if (index >= 0) spareDecoders.removeAt(index).decoder else null
+    }
+
+    private fun clearSpareDecoders() {
+        val toClose = synchronized(spareLock) { spareDecoders.toList().also { spareDecoders.clear() } }
+        toClose.forEach { runCatching { it.decoder.close() } }
+    }
+
+    private suspend fun reconcile(request: Request, pool: Boolean = request.playing) {
         val wanted = visible(request).associateBy { it.layer.id }
         for ((id, session) in sessions.toMap()) {
             if (wanted[id]?.layer?.mediaFill?.uri != session.uri) {
                 sessions.remove(id)
-                session.close()
+                session.close(pool = pool)
             }
         }
         for ((id, layer) in wanted) sessions.getOrPut(id) { Session(id, layer.layer.mediaFill!!.uri) }
@@ -117,7 +204,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
         paused = true
         try {
             val request = Request(scene, timeMs, false, smoothing, fps)
-            reconcile(request)
+            reconcile(request, pool = true)
             val wanted = visible(request)
             wanted.forEach { installed.remove(it.layer.id) }
             if (wanted.isNotEmpty()) withContext(Dispatchers.IO) {
@@ -131,10 +218,18 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
     }
 
     fun previewReady(scene: Scene, timeMs: Int, playing: Boolean): Boolean =
-        scene.videoSamples(timeMs, playing, warm = false).all { installed[it.layer.id]?.matches(scene, timeMs, playing) == true }
+        scene.videoSamples(timeMs, playing, warm = false).all { sample ->
+            val uri = sample.layer.mediaFill?.uri
+            uri == null || scene.isMissing(uri) || sessions[sample.layer.id]?.failed == true ||
+                installed[sample.layer.id]?.matches(scene, timeMs, playing) == true
+        }
 
     fun previewShown(scene: Scene, timeMs: Int, playing: Boolean): Boolean =
-        scene.videoSamples(timeMs, playing, warm = false).all { installed[it.layer.id]?.uri == it.layer.mediaFill?.uri }
+        scene.videoSamples(timeMs, playing, warm = false).all { sample ->
+            val uri = sample.layer.mediaFill?.uri
+            uri == null || scene.isMissing(uri) || sessions[sample.layer.id]?.failed == true ||
+                installed[sample.layer.id]?.uri == uri
+        }
 
     fun refresh() { latest?.let { requests.trySend(it) } }
 
@@ -142,32 +237,40 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
 
     fun trim(): Job = scope.launch {
         lock.withLock {
-            if (holds.get() > 0) return@withLock
+            if (holds.held) return@withLock
             val now = latest?.let { request -> request.scene.videoSamples(request.timeMs, request.playing, warm = false).map { it.layer.id }.toSet() }.orEmpty()
             for ((id, session) in sessions.toMap()) if (id !in now) { sessions.remove(id); session.close() }
+            clearSpareDecoders()
         }
     }
 
-    fun hold(): Job {
-        holds.incrementAndGet()
+    fun hold(active: Boolean = false): Job {
+        val others = holds.hold(active)
         VideoProxies.paused = true
+        return settle(others)
+    }
+
+    fun release(active: Boolean = false): Job {
+        holds.release(active)
         return settle()
     }
 
-    fun release(): Job {
-        holds.decrementAndGet()
-        return settle()
-    }
+    fun settle(): Job = settle(-1)
 
-    fun settle(): Job = scope.launch {
+    private fun settle(others: Int): Job = scope.launch {
         lock.withLock {
-            if (holds.get() > 0) {
-                sessions.values.forEach { it.close() }
-                sessions.clear()
+            if (holds.held) {
+                if (holds.closes(others)) {
+                    sessions.values.forEach { it.close() }
+                    sessions.clear()
+                    clearSpareDecoders()
+                }
             } else {
                 VideoProxies.paused = false
                 proxiesFor = null
-                latest?.let { requests.trySend(it) }
+                val now = latest
+                if (now != null) requests.trySend(now)
+                else { sessions.values.forEach { it.close() }; sessions.clear(); clearSpareDecoders() }
             }
         }
     }
@@ -176,7 +279,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
         latest = null
         scope.launch {
             lock.withLock {
-                if (latest == null) { sessions.values.forEach { it.close() }; sessions.clear() }
+                if (latest == null && !holds.exporting) { sessions.values.forEach { it.close() }; sessions.clear(); clearSpareDecoders() }
             }
         }
     }
@@ -190,14 +293,15 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
                 session.close()
             }
         }
+        clearSpareDecoders()
         latest?.let { requests.trySend(it) }
     }
 
     suspend fun close() {
         closed = true; latest = null
-        if (holds.getAndSet(0) > 0) VideoProxies.paused = false
+        if (holds.reset()) VideoProxies.paused = false
         requests.close()
-        lock.withLock { sessions.values.forEach { it.close() }; sessions.clear() }
+        lock.withLock { sessions.values.forEach { it.close() }; sessions.clear(); clearSpareDecoders() }
         scope.cancel()
     }
 
@@ -206,17 +310,21 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
         const val RETRY_NS = 1_000_000_000L
         const val MAX_RETRIES = 3
         const val SHARP_AFTER_MS = 200L
+        const val SHARP_KEEP_MS = 1500L
+        const val MAX_SPARE_DECODERS = 4
     }
 
     private inner class Session(val id: Long, val uri: String) {
         private val decoderLock = Mutex()
         private val queue = Channel<Triple<Request, VideoSample, Boolean>>(Channel.CONFLATED)
         private var sharpJob: Job? = null
+        private var sharpRest: Job? = null
         private var decoder: VideoDecoder? = null
         private var sharp: VideoDecoder? = null
         private var publishedSharp = false
         private var source: String? = null
         private var proxy: String? = null
+        private var exactCopy: String? = null
         private var proxyRevision = -1
         val generation = engine.generation
         val version = fileVersion(context.contentResolver, Uri.parse(uri))
@@ -224,6 +332,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
         @Volatile private var failures = 0
         val failed get() = retryAt != 0L
         @Volatile private var stopped = false
+        @Volatile private var keepDecoder = false
         private var publishedPts: Long? = null
         private var publishedMix: Pair<SmoothFrame, Smoothing>? = null
         private var publishedMosh: Pair<List<Long>, List<Float>>? = null
@@ -232,6 +341,8 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
         private var aiSmooth: AiSmooth? = null
         private var aiReader: Pair<String, FrameReader>? = null
         private val aiFrames = HashMap<Long, Pair<IntArray, Pair<Int, Int>>>()
+        private var aiOut: IntArray? = null
+        private var aiBitmap: Bitmap? = null
         private var aiFailed = false
         private val worker = scope.launch {
             try {
@@ -245,11 +356,16 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
                             Log.w("AMVideo", "Cannot show the full-quality frame of $uri layer $id", e)
                             decoderLock.withLock { sharp?.close(); sharp = null }
                         }
+                        sharpRest?.cancel()
+                        sharpRest = scope.launch {
+                            delay(SHARP_KEEP_MS)
+                            decoderLock.withLock { sharp?.close(); sharp = null }
+                        }
                         continue
                     }
                     try {
                         decode(request, layer, exact = false)
-                        if (!request.playing && proxy != null) {
+                        if (!request.playing && proxy != null && !publishedSharp) {
                             sharpJob?.cancel()
                             sharpJob = scope.launch {
                                 delay(SHARP_AFTER_MS)
@@ -261,6 +377,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
                     catch (e: Exception) {
                         Log.w("AMVideo", "Cannot decode $uri layer $id", e)
                         decoderLock.withLock { decoder?.close(); decoder = null; sharp?.close(); sharp = null; retryAt = System.nanoTime() + RETRY_NS }
+                        engine.videoFrameReady()
                         if (++failures <= MAX_RETRIES) scope.launch {
                             delay(RETRY_NS / 1_000_000 + 10)
                             if (!stopped) latest?.let { requests.trySend(it) }
@@ -268,7 +385,12 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
                     }
                 }
             } finally {
-                withContext(NonCancellable) { decoderLock.withLock { decoder?.close(); decoder = null; sharp?.close(); sharp = null } }
+                withContext(NonCancellable) {
+                    decoderLock.withLock {
+                        if (!keepDecoder) { decoder?.close(); decoder = null }
+                        sharp?.close(); sharp = null
+                    }
+                }
             }
         }
 
@@ -279,7 +401,18 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
             catch (e: Exception) {
                 Log.w("AMVideo", "Cannot decode $uri layer $id at ${request.timeMs} ms", e)
                 decoderLock.withLock { decoder?.close(); decoder = null }
-                throw e
+                val copy = VideoProxies.ready(context, uri, version)?.takeIf { exactCopy == null }
+                if (copy != null) try {
+                    exactCopy = copy
+                    decode(request, sample, exact = true)
+                    Log.w("AMVideo", "Exporting $uri layer $id from its preview copy")
+                    return
+                } catch (again: CancellationException) { throw again }
+                catch (again: Exception) {
+                    Log.w("AMVideo", "Cannot decode the preview copy of $uri either", again)
+                    decoderLock.withLock { decoder?.close(); decoder = null }
+                }
+                throw videoUnavailable(request.scene.mediaName(uri), e)
             }
         }
 
@@ -295,7 +428,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
 
         private suspend fun trail(source: VideoDecoder, request: Request, sample: VideoSample, exact: Boolean) {
             val layer = sample.layer
-            val times = layer.feedbackTrail(sample.timeMs, sample.scene)
+            val times = layer.feedbackTrail(sample.timeMs, sample.scene, exact || request.playing)
             if (times == null) {
                 if (trailing) { trailing = false; engine.videoTrail(uri, id, 0, LongArray(0), 1f, exact) }
                 return
@@ -309,8 +442,13 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
             var added = false
             for (pts in missing.sorted()) {
                 if (obsolete(request, exact)) return
-                val image = source.frame(pts, true) { obsolete(request, exact) } ?: continue
-                if (image.hardwareBuffer!!.use { engine.videoTrailFrame(uri, it, id, pts, exact, source.colorStandard, source.colorRange, image.cropRect) { !obsolete(request, exact) } }) added = true
+                val image = source.frame(pts, true) { obsolete(request, exact) } ?: run {
+                    exportCheck(!exact) { txt(R.string.media_error_decode_frame, source.timestamps.frameNumber(pts)) }
+                    continue
+                }
+                val kept = image.hardwareBuffer!!.use { engine.videoTrailFrame(uri, it, id, pts, exact, source.colorStandard, source.colorRange, image.cropRect) { !obsolete(request, exact) } }
+                if (exact) exportCheck(kept) { txt(R.string.media_error_import_frame, source.timestamps.frameNumber(pts), uri) }
+                if (kept) added = true
             }
             if (added && !exact && !obsolete(request, exact)) engine.videoFrameReady()
         }
@@ -329,7 +467,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
                 proxyRevision = VideoProxies.revision.value
                 proxy = VideoProxies.ready(context, uri, version)
             }
-            val wanted = if (exact) uri else proxy ?: uri
+            val wanted = if (exact) exactCopy ?: uri else proxy ?: uri
             if (full && wanted == uri) return null
             if (request.playing) { sharp?.close(); sharp = null }
             if (!full && this.source != wanted) { decoder?.close(); decoder = null; publishedPts = null; publishedMix = null; publishedMosh = null; publishedSharp = false }
@@ -348,7 +486,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
             }
             if (exact && request.smoothing.active && mixed(source, request, sample)) return source
             val ahead = if (request.playing) leadMs * (sample.track.timeAt(request.timeMs.toDouble(), false)?.rate ?: 1.0) else 0.0
-            val time = layer.videoTimeUs((sample.timeMs + ahead).toInt(), sample.scene)
+            val time = layer.videoTimeUs(minOf(sample.timeMs + ahead, maxOf(sample.timeMs, layer.endTime - 1.0)).toInt(), sample.scene)
             val pts = source.wantedPts(time)
             if (publishedPts == pts && (publishedSharp || !full)) { ready(); return source }
             val seeks = source.seeks
@@ -356,6 +494,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
                 if (full) return null
                 if (!exact && !obsolete()) {
                     retryAt = System.nanoTime() + RETRY_NS
+                    engine.videoFrameReady()
                     if (++failures <= MAX_RETRIES) scope.launch {
                         delay(RETRY_NS / 1_000_000 + 10)
                         if (!stopped) latest?.let { requests.trySend(it) }
@@ -364,7 +503,6 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
                 exportCheck(!exact) { txt(R.string.media_error_decode_frame, source.timestamps.frameNumber(pts)) }
                 return null
             }
-            if (obsolete()) return null
             return image.hardwareBuffer!!.use { buffer ->
                 val accepted = engine.setVideoPicture(uri, buffer, id, exact, source.colorStandard, source.colorRange, image.cropRect) { !obsolete() }
                 if (exact) exportCheck(accepted) { txt(R.string.media_error_import_frame, source.timestamps.frameNumber(pts), uri) }
@@ -383,13 +521,23 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
             }
         }
 
-        private fun open(wanted: String): VideoDecoder = try {
-            VideoDecoder(context, wanted).also { source = wanted }
-        } catch (e: Exception) {
-            if (wanted == uri) throw e
-            Log.w("AMVideo", "Cannot open the preview copy of $uri, using the original", e)
-            proxy = null
-            VideoDecoder(context, uri).also { source = uri }
+        private fun open(wanted: String): VideoDecoder {
+            takeSpareDecoder(wanted, version, generation)?.let {
+                source = wanted
+                return it
+            }
+            return try {
+                VideoDecoder(context, wanted).also { source = wanted }
+            } catch (e: Exception) {
+                if (wanted == uri) throw e
+                Log.w("AMVideo", "Cannot open the preview copy of $uri, using the original", e)
+                proxy = null
+                takeSpareDecoder(uri, version, generation)?.let {
+                    source = uri
+                    return it
+                }
+                VideoDecoder(context, uri).also { source = uri }
+            }
         }
 
         private suspend fun mixed(source: VideoDecoder, request: Request, sample: VideoSample): Boolean {
@@ -414,21 +562,17 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
             for (pts in wanted) {
                 if (pts in held) continue
                 val image = source.frame(pts, true) { false } ?: throw ExportError(txt(R.string.media_error_interp_source, stamps.frameNumber(pts)))
-                exportCheck(image.timestamp / 1000 == pts) { txt(R.string.media_error_interp_wrong_frame, stamps.frameNumber(pts)) }
+                exportCheck(kotlin.math.abs(image.timestamp / 1000 - pts) <= 1000) { txt(R.string.media_error_interp_wrong_frame, stamps.frameNumber(pts)) }
                 exportCheck(image.hardwareBuffer!!.use { engine.setVideoFrame(uri, it, id, pts, source.colorStandard, source.colorRange, image.cropRect) }) { txt(R.string.media_error_interp_import, stamps.frameNumber(pts)) }
                 held += pts
             }
             val ai = smoothing.method == FrameInterpolation.Ai && frame.pair.a != frame.pair.b && frame.pair.t > 0f && !aiFailed
             val made = if (ai) aiFrameOrNull(this.source ?: uri, frame.pair.a, frame.pair.b, frame.pair.t, smoothing.level, stamps) else null
             val method = if (smoothing.method == FrameInterpolation.Ai && made == null) FrameInterpolation.Flow else smoothing.method
-            try {
-                if (!engine.interpolateVideo(uri, id, longArrayOf(frame.before, frame.pair.a, frame.pair.b, frame.after), frame.pair.t,
-                        method.ordinal, frame.soft, frame.blur, smoothing.flowParams(DebugFrameInterpolation.params()), made)) {
-                    held.clear()
-                    throw ExportError(txt(R.string.media_error_interp_render, txt(request.smoothing.label)))
-                }
-            } finally {
-                made?.recycle()
+            if (!engine.interpolateVideo(uri, id, longArrayOf(frame.before, frame.pair.a, frame.pair.b, frame.after), frame.pair.t,
+                    method.ordinal, frame.soft, frame.blur, smoothing.flowParams(DebugFrameInterpolation.params()), made)) {
+                held.clear()
+                throw ExportError(txt(R.string.media_error_interp_render, txt(request.smoothing.label)))
             }
             held.retainAll(wanted)
             publishedMix = key
@@ -480,16 +624,17 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
         private fun aiGaveUp(e: Throwable): Bitmap? {
             Log.w("AMInterp", "AI interpolation failed, using optical flow for the rest of this clip", e)
             aiFailed = true
-            aiSmooth?.close()
+            aiSmooth?.let(::giveSmooth)
             aiSmooth = null
             aiReader?.second?.close()
             aiReader = null
             aiFrames.clear()
+            releaseAiBuffers()
             return null
         }
 
         private suspend fun aiFrame(file: String, a: Long, b: Long, t: Float, level: SmoothLevel, stamps: LongArray): Bitmap {
-            val smooth = aiSmooth?.takeIf { it.level == level } ?: AiSmooth.open(context, level).also { aiSmooth?.close(); aiSmooth = it }
+            val smooth = aiSmooth?.takeIf { it.level == level } ?: takeSmooth(level).also { aiSmooth?.let(::giveSmooth); aiSmooth = it }
             val reader = aiReader?.takeIf { it.first == file }?.second ?: FrameReader(context, file).also {
                 aiReader?.second?.close()
                 aiReader = file to it
@@ -500,51 +645,47 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
             if (missing.isNotEmpty()) reader.read(missing) { pts, yuv -> aiFrames[pts] = yuv.argb(yuv.width, yuv.height, reader.colorStandard, reader.fullRange) to (yuv.width to yuv.height) }
             val (first, size) = aiFrames[a] ?: throw ExportError(txt(R.string.media_error_interp_source, stamps.frameNumber(a)))
             val second = aiFrames[b]?.first ?: throw ExportError(txt(R.string.media_error_interp_source, stamps.frameNumber(b)))
-            val out = smooth.between(first, second, size.first, size.second, t)
-            return Bitmap.createBitmap(out, size.first, size.second, Bitmap.Config.ARGB_8888)
+            val (w, h) = size
+            val out = smooth.between(first, second, w, h, t, aiOut?.takeIf { it.size == w * h } ?: IntArray(w * h).also { aiOut = it })
+            val bitmap = aiBitmap?.takeIf { !it.isRecycled && it.width == w && it.height == h }
+                ?: Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).also { aiBitmap?.recycle(); aiBitmap = it }
+            bitmap.setPixels(out, 0, w, 0, 0, w, h)
+            return bitmap
         }
 
-        suspend fun close() {
+        suspend fun close(pool: Boolean = false) {
+            val reusable = pool && !failed && generation == engine.generation
+            keepDecoder = reusable
             stopped = true
             installed.remove(id)
             sharpJob?.cancel()
             queue.close()
             worker.cancel(); worker.join()
+            val parked = decoderLock.withLock {
+                val d = decoder
+                val src = source
+                decoder = null
+                source = null
+                sharp?.close()
+                sharp = null
+                if (reusable && !failed && d != null) src to d else {
+                    d?.close()
+                    null
+                }
+            }
+            if (parked != null) parkSpareDecoder(parked.first, version, generation, parked.second)
             engine.setPicture(uri, null, id)
-            aiSmooth?.close()
+            aiSmooth?.let(::giveSmooth)
             aiSmooth = null
             aiReader?.second?.close()
             aiReader = null
+            releaseAiBuffers()
+        }
+
+        private fun releaseAiBuffers() {
+            aiBitmap?.recycle()
+            aiBitmap = null
+            aiOut = null
         }
     }
-}
-
-internal data class SmoothFrame(val pair: FramePair, val before: Long, val after: Long, val blur: Float, val soft: Boolean)
-
-internal fun Layer.smoothFrame(timeMs: Double, scene: Scene, stamps: LongArray, fps: Int, rate: Double, smoothing: Smoothing, shown: () -> Long): SmoothFrame? {
-    val fill = mediaFill ?: return null
-    val around = pairAround(timeMs, scene, stamps) ?: return null
-    val method = smoothing.method
-    val interpolating = method != FrameInterpolation.Off && needs(around, timeMs, scene, fps, rate)
-    val chosen = when {
-        interpolating -> around.pair
-        method != FrameInterpolation.Off && !(fps == scene.fps && rate == 1.0) -> FramePair(around.pair.a, around.pair.a, 0f)
-        else -> null
-    }
-    if (chosen == null && smoothing.blur == MotionBlur.Off) return null
-    var pair = chosen ?: shown().let { FramePair(it, it, 0f) }
-    if (method == FrameInterpolation.Blend && smoothing.level == SmoothLevel.Low && pair.t > 0f) pair = pair.copy(t = ((pair.t - 0.25f) * 2).coerceIn(0f, 1f))
-    val first = fill.inTime * 1000L - 500
-    val last = fill.outTime * 1000L - 500
-    fun step(pts: Long, by: Int): Long? {
-        val at = stamps.binarySearch(pts).let { if (it >= 0) it else -it - 2 }
-        return stamps.getOrNull(at + by)?.takeIf { it in first..last }
-    }
-    val soft = interpolating && method == FrameInterpolation.Blend && smoothing.level == SmoothLevel.High
-    if ((soft || smoothing.blur != MotionBlur.Off) && pair.a == pair.b) step(pair.a, 1)?.let { pair = FramePair(pair.a, it, 0f) }
-    val blur = if (smoothing.blur == MotionBlur.Off || pair.a == pair.b) 0f else {
-        val mediaUs = VideoTiming(this).speed(localMs(timeMs, scene)) * rate * 1e6 / fps
-        (smoothing.blur.shutter / 360 * mediaUs / (pair.b - pair.a) * smoothing.blurScale).toFloat()
-    }
-    return SmoothFrame(pair, if (soft) step(pair.a, -1) ?: pair.a else pair.a, if (soft) step(pair.b, 1) ?: pair.b else pair.b, blur, soft && pair.a != pair.b)
 }

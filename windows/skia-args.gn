@@ -1,9 +1,8 @@
 is_official_build = true
 is_debug = false
-target_cpu = "x64"
 skia_use_vulkan = true
 skia_use_direct3d = false
-skia_use_gl = false
+skia_use_gl = true
 skia_use_dawn = false
 skia_enable_ganesh = true
 skia_enable_graphite = false

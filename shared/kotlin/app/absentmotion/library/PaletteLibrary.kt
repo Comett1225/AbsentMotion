@@ -140,14 +140,29 @@ class PaletteLibrary(private val file: File) {
             .put("colors", JSONArray(p.colors.map { String.format(Locale.US, "#%06x", it and 0xFFFFFF) })))
     }).toString(1)
 
-    private fun save() = runCatching { writeAtomically(file, toJson(), sync = false) }
+    private fun save() = runCatching {
+        val text = toJson()
+        synchronized(this) {
+            file.parentFile?.mkdirs()
+            val temp = File(file.parentFile, file.name + ".tmp")
+            try {
+                temp.writeText(text)
+                replaceAtomically(temp, file)
+            } catch (e: Throwable) {
+                temp.delete()
+                throw e
+            }
+        }
+    }
 
     companion object {
         const val FILE = "palettes.json"
         const val DEFAULT = "builtin.default"
         private val opened = HashMap<String, PaletteLibrary>()
 
-        fun at(root: File): PaletteLibrary = synchronized(opened) { opened.getOrPut(root.absolutePath) { PaletteLibrary(File(root, FILE)) } }
+        fun at(root: File): PaletteLibrary = synchronized(opened) {
+            opened.getOrPut(root.absolutePath) { PaletteLibrary(File(root, FILE)) }
+        }
 
         fun parse(text: String): Pair<List<ColourPalette>, String?> {
             val json = JSONObject(text)

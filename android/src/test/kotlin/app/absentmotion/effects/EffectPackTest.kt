@@ -1,11 +1,14 @@
 package app.absentmotion.effects
 
 import org.json.JSONArray
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
+import java.util.Base64
+import javax.imageio.ImageIO
 
 class EffectPackTest {
     private val pack = File("../shared/assets/effects")
@@ -27,7 +30,7 @@ class EffectPackTest {
         val declared = Regex("""(layout\s*\(\s*color\s*\)\s*)?uniform\s+(\w+)\s+(\w+)\s*;""")
         for (effect in catalog.definitions) {
             if (effect.native) {
-                assertTrue("${effect.key} is not a built-in", effect.category in setOf("move", "repeat", "text") || effect.id in setOf("absent.echo", "absent.parenthelper", "absent.timequant", "absent.pulseopacity", "absent.shutterblur", "absent.blur", "absent.boxblur", "absent.gaussianblur", "absent.strokecolor", "absent.glow", "absent.outline", "absent.motionblur", "absent.smear", "absent.backdrop", "absent.drawingprogress", "absent.stroketaper", "absent.puppet", "absent.particles", "absent.scatter3d", "absent.fracture3d"))
+                assertTrue("${effect.key} is not a built-in", effect.category in setOf("move", "repeat", "text") || effect.id in setOf("absent.echo", "absent.parenthelper", "absent.timequant", "absent.pulseopacity", "absent.shutterblur", "absent.blur", "absent.boxblur", "absent.gaussianblur", "absent.strokecolor", "absent.glow", "absent.outline", "absent.motionblur", "absent.smear", "absent.backdrop", "absent.drawingprogress", "absent.stroketaper", "absent.puppet", "absent.particles", "absent.scatter3d", "absent.fracture3d", "absent.spritecontroller", "absent.collider2d", "absent.volumetricclouds", "absent.pixelsort", "absent.timeslice"))
                 assertNull(effect.sksl)
                 continue
             }
@@ -42,10 +45,12 @@ class EffectPackTest {
                 (if ("screen" in uniforms) mapOf("screen" to ("float4" to false)) else emptyMap()) +
                 (if ("visible" in uniforms) mapOf("visible" to ("float4" to false)) else emptyMap()) +
                 (if ("pixel" in uniforms) mapOf("pixel" to ("float" to false)) else emptyMap()) +
+                (if ("cropped" in uniforms) mapOf("cropped" to ("float" to false)) else emptyMap()) +
                 (if (effect.key == "box" || effect.key == "flip") mapOf("sourceInset" to ("float" to false)) else emptyMap()) +
                 (if ("layer" in uniforms) mapOf("layer" to ("float2" to false)) else emptyMap()) +
                 listOf("toLayer", "fromLayer", "orient").filter { it in uniforms }.associateWith { "float3x3" to false } +
                 listOf("palette", "thresholds", "glyphs").filter { it in uniforms }.associateWith { "shader" to false } +
+                effect.images.keys.associateWith { "shader" to false } +
                 listOf("glyphCount", "glyphColumns").filter { it in uniforms }.associateWith { "float" to false } +
                 (if ("glyphCell" in uniforms) mapOf("glyphCell" to ("float2" to false)) else emptyMap()) +
                 listOf("paletteSize", "paletteSpread").filter { it in uniforms }.associateWith { "float" to false } +
@@ -59,6 +64,31 @@ class EffectPackTest {
             assertTrue(effect.key, Regex("""half4\s+main\s*\(\s*float2\s+\w+\s*\)""").containsMatchIn(effect.sksl))
             assertTrue("${effect.key} declares 'pos', the name the GPU backend gives main's argument",
                 !Regex("""\b(float2|half2|float|half)\s+pos\b""").containsMatchIn(effect.sksl))
+        }
+    }
+
+    @Test fun bumpMap2UsesBundledGrayscaleTexturesAndAlightDefaults() {
+        val effect = catalog.find("absent.bumpmap2")!!
+        assertEquals(listOf("None", "Canvas Weave", "Crumpled Leather", "Cracked Earth", "Rough Plaster", "Wood Planks", "Paneled Stucco", "Layer Brightness"),
+            effect.params.single { it.id == "texture" }.options)
+        assertEquals(listOf("Black", "Layer Color", "Texture Color"), effect.params.single { it.id == "coloring" }.options)
+        assertEquals(listOf("1.000000", "1.000000", "1.000000,1.000000", "0.000000", "1.000000", "false", "1.000000",
+            "#ff88ccee", "1.000000", "1.000000", "0.800000", "30.000000", "0.600000", "#ffffffff", "#ffffffff",
+            "75.000000,-75.000000", "600.000000", "0.100000", "1.000000", "false"), effect.params.map { it.default })
+        val images = JSONObject(File(pack, "bumpmap2.json").readText()).getJSONObject("images")
+        val surfaces = setOf("canvasMap", "leatherMap", "earthMap", "plasterMap", "woodMap", "stuccoMap")
+        assertEquals(surfaces + setOf("alightCanvasA", "alightCanvasB"), effect.images.keys)
+        val runtime = effect.runtimeXml()
+        for ((name, encoded) in effect.images) {
+            val bytes = Base64.getDecoder().decode(encoded)
+            assertTrue(bytes.contentEquals(File(pack, images.getString(name)).readBytes()))
+            val png = ImageIO.read(bytes.inputStream())
+            assertEquals(1024, png.height)
+            if (name in surfaces) {
+                assertEquals(1024, png.width)
+                assertEquals(1, png.raster.numBands)
+            } else assertTrue(png.width <= 1024)
+            assertTrue(runtime.contains(encoded))
         }
     }
 
@@ -143,7 +173,7 @@ class EffectPackTest {
             d.since == null || d.since in releases || d.since.split('.').map { it.toInt() }.zip(last).firstOrNull { it.first != it.second }?.let { it.first > it.second } == true
         })
         fun line(v: String) = v.split('.').take(2).map { it.toInt() }
-        val newestLine = (releases + catalog.definitions.mapNotNull { it.since }).map(::line).maxWith(compareBy({ it[0] }, { it[1] }))
+        val newestLine = (catalog.definitions.mapNotNull { it.since } + catalog.definitions.flatMap { it.shortcuts }.mapNotNull { it.since }).map(::line).maxWith(compareBy({ it[0] }, { it[1] }))
         assertTrue(catalog.newest.isNotEmpty() && catalog.newest.all { line(it) == newestLine })
         val fresh = catalog.listed("new").map { it.shortcut ?: it.key }.toSet()
         val tiles = catalog.definitions + catalog.definitions.flatMap { it.shortcutTiles() }

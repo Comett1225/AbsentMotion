@@ -19,7 +19,7 @@ suspend fun runPhoneCheck(context: Context, engine: EngineThread?, progress: (Fl
 private const val RealTime1080p = 1080.0 * 1920 * 30
 
 internal fun phoneCheckResult(report: DeviceReport, performanceClass: Int): PhoneCheckResult {
-    val formats = Codec.entries.map { codec ->
+    val formats = Codec.entries.filter { it != Codec.ProRes }.map { codec ->
         val encoders = report.encodersFor(codec.mime)
         fun fits(side: Int, hardware: Boolean): Boolean {
             val long = (side * 16 / 9 + 1) and 1.inv()

@@ -35,6 +35,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
@@ -76,6 +77,7 @@ import app.absentmotion.model.withShadowEnabled
 import app.absentmotion.model.withStrokeAttr
 import app.absentmotion.model.withStrokeEnabled
 import app.absentmotion.ui.editor.ChromeIcons
+import app.absentmotion.ui.editor.LocalRail
 import app.absentmotion.ui.editor.PanelIcons
 import app.absentmotion.ui.editor.rememberReorder
 import app.absentmotion.ui.editor.reorderGrip
@@ -166,15 +168,44 @@ private val TabNames = listOf(R.string.border_stroke, R.string.border, R.string.
 
 @Composable
 internal fun BorderShadowPanel(state: EditorState, layer: Layer, modifier: Modifier = Modifier) {
+    val rail = LocalRail.current
     Box(modifier) {
         val editing = colourEditing?.takeIf { layer.node.path(it.name.substringBeforeLast('/')) != null }
         if (editing == null && colourEditing != null) SideEffect { colourEditing = null }
         if (editing != null) ColourEditor(state, layer, editing)
-        else Box(Modifier.width(744.px).fillMaxHeight()) {
+        else if (rail) Column(Modifier.fillMaxSize()) {
+            RailBorderShadowTabs()
+            Box(Modifier.weight(1f).fillMaxWidth()) {
+                when {
+                    tab == 0 -> if (endPicker >= 0) EndPicker(state, layer) else StrokeTab(state, layer)
+                    tab == 1 -> BorderTab(state, layer)
+                    else -> ShadowTab(state, layer)
+                }
+            }
+        } else Box(Modifier.width(744.px).fillMaxHeight()) {
             when {
                 tab == 0 -> if (endPicker >= 0) EndPicker(state, layer) else StrokeTab(state, layer)
                 tab == 1 -> BorderTab(state, layer)
                 else -> ShadowTab(state, layer)
+            }
+        }
+    }
+}
+
+@Composable
+private fun RailBorderShadowTabs() {
+    Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp).height(44.dp).clip(PanelShape).background(ButtonBg).padding(3.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        for (i in 0..2) {
+            val active = tab == i
+            val name = stringResource(TabNames[i])
+            Row(
+                Modifier.weight(1f).fillMaxHeight().clip(PanelShape).background(if (active) PanelDark else Color.Transparent)
+                    .clickable { tab = i; endPicker = -1 }.padding(horizontal = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                PanelIcon(TabIcons[i], if (active) Am.Accent else Am.OnDark, size = 18.dp, description = name)
+                Text(name, color = if (active) Am.Accent else Am.OnDark, fontSize = 14.sp, fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1, softWrap = false)
             }
         }
     }
@@ -193,6 +224,19 @@ private fun EditorState.setRow(ref: PropRef, text: String, gesture: Boolean) =
 @Composable
 private fun ColourEditor(state: EditorState, layer: Layer, ref: PropRef) {
     val argb = colourOf(layer, ref, colourDefault)
+    if (LocalRail.current) {
+        Column(Modifier.fillMaxSize().padding(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(Modifier.fillMaxWidth().height(44.dp).clip(PanelShape).background(Am.Field).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(38.dp).clickable { colourEditing = null }, contentAlignment = Alignment.Center) {
+                    PanelIcon(PanelIcons.Check, Am.Accent, description = stringResource(R.string.done))
+                    HoldName(stringResource(R.string.done))
+                }
+                Text(stringResource(R.string.color), color = Am.OnDark, fontSize = 16.sp, fontWeight = FontWeight.Medium, maxLines = 1, softWrap = false)
+            }
+            ColorPicker(state, layer, Modifier.fillMaxWidth().weight(1f), argb) { c, key -> state.setColour(ref, c, key) }
+        }
+        return
+    }
     Box(Modifier.fillMaxSize()) {
         Row(Modifier.offset(28.px, 37.px).size(856.px, 83.px).clip(PanelShape).background(Am.Field), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(83.px).clickable { colourEditing = null }, contentAlignment = Alignment.Center) {
@@ -207,6 +251,14 @@ private fun ColourEditor(state: EditorState, layer: Layer, ref: PropRef) {
 
 @Composable
 private fun TitleRow(title: String, on: Boolean, swatch: Int?, onSwatch: () -> Unit, onSwitch: (Boolean) -> Unit) {
+    if (LocalRail.current) {
+        Row(Modifier.fillMaxWidth().height(52.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (swatch != null) ColourSwatch(swatch, 30.dp, onClick = onSwatch)
+            Text(title, Modifier.weight(1f), color = Am.OnDark, fontSize = 17.sp, fontWeight = FontWeight.Medium, maxLines = 1, softWrap = false)
+            PanelSwitch(on, Modifier, onSwitch)
+        }
+        return
+    }
     Box(Modifier.fillMaxWidth().height(105.px)) {
         if (swatch != null) ColourSwatch(swatch, 69.px, Modifier.offset(36.px, 18.px), onClick = onSwatch)
         Text(title, Modifier.offset((if (swatch != null) 130 else 36).px, 22.px), color = Am.OnDark, fontSize = 16.sp, maxLines = 1, softWrap = false)
@@ -216,12 +268,13 @@ private fun TitleRow(title: String, on: Boolean, swatch: Int?, onSwatch: () -> U
 
 @Composable
 private fun ColourRow(argb: Int, active: Boolean, select: () -> Unit, open: () -> Unit) {
-    Row(Modifier.fillMaxWidth().height(38.dp).padding(3.dp), verticalAlignment = Alignment.CenterVertically) {
-        PropertyLabel(stringResource(R.string.color), active, true, Modifier.width(75.dp).fillMaxHeight(), select)
+    val rail = LocalRail.current
+    Row(Modifier.fillMaxWidth().height(if (rail) 46.dp else 38.dp).padding(horizontal = if (rail) 10.dp else 3.dp, vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
+        PropertyLabel(stringResource(R.string.color), active, true, Modifier.width(if (rail) 96.dp else 75.dp).fillMaxHeight(), select)
         Spacer(Modifier.weight(1f))
         Text("${(argb shr 16) and 255} ${(argb shr 8) and 255} ${argb and 255}", Modifier.clickable { select(); open() },
-            color = Am.Caption, fontSize = deskSp(9f), maxLines = 1, softWrap = false)
-        ColourSwatch(argb, 69.px, Modifier.padding(start = 23.px, end = 29.px)) { select(); open() }
+            color = Am.Caption, fontSize = if (rail) 13.sp else deskSp(9f), maxLines = 1, softWrap = false)
+        ColourSwatch(argb, if (rail) 28.dp else 69.px, Modifier.padding(start = 10.dp, end = if (rail) 2.dp else 29.px)) { select(); open() }
     }
 }
 
@@ -229,13 +282,55 @@ private fun ColourRow(argb: Int, active: Boolean, select: () -> Unit, open: () -
 private fun StrokeTab(state: EditorState, layer: Layer) {
     val s = layer.stroke
     val on = s.present && s.enabled
+    if (LocalRail.current) {
+        Column(Modifier.fillMaxSize().deskVerticalScroll().padding(bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            TitleRow(stringResource(R.string.border_stroke), on, s.color, { strokeField = 1; if (on) editColour(StrokeColour, StyleColors.Black) }) {
+                state.editSelected { l -> l.withStrokeEnabled(it) }
+            }
+            Column(Modifier.fillMaxWidth().padding(horizontal = 10.dp).then(if (on) Modifier else Modifier.dimmed()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(Modifier.fillMaxWidth().clip(PanelShape).background(CardBg).padding(horizontal = 10.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(Modifier.fillMaxWidth().height(34.dp), verticalAlignment = Alignment.CenterVertically) {
+                        PropertyLabel(stringResource(R.string.panel_size), strokeField == 0, on, Modifier.weight(1f).fillMaxHeight()) { strokeField = 0 }
+                        Spacer(Modifier.width(8.dp))
+                        ValueBox(formatFixed(s.width, 1), false, strokeField == 0, Modifier.widthIn(min = 68.dp).height(32.dp), 8f, on, { strokeField = 0 }) {
+                            strokeField = 0
+                            state.askNumber("", s.width, "", 0f, 10000f) { v -> state.setRow(StrokeSize, "${v.coerceAtLeast(0f)}", false) }
+                        }
+                    }
+                    EffectRuler(s.width, 0.1f, 0f, 10000f, on, { strokeField = 0 }, { state.setRow(StrokeSize, "$it", true) }, state::endGesture,
+                        Modifier.fillMaxWidth().height(40.dp), default = 4f, vibrate = state.settings.vibration)
+                }
+                val caps = listOf("butt", "round", "square")
+                val joins = listOf("bevel", "round", "miter")
+                Row(Modifier.fillMaxWidth().height(48.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Choices(CapNames, app.absentmotion.model.strokeCapIndex(s.cap), Modifier.weight(1f).fillMaxHeight(), on, { state.editSelected { l -> l.withStrokeAttr("cap", caps[it]) } }) { i, lit -> capGlyph(i, lit) }
+                    Choices(JoinNames, joins.indexOf(s.join).coerceAtLeast(0), Modifier.weight(1f).fillMaxHeight(), on, { state.editSelected { l -> l.withStrokeAttr("join", joins[it]) } }) { i, lit -> joinGlyph(i, lit) }
+                }
+                Row(Modifier.fillMaxWidth().height(48.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    for (end in 0..1) {
+                        Box(
+                            Modifier.weight(1f).fillMaxHeight().clip(PanelShape).background(ButtonBg)
+                                .then(if (on) Modifier.clickable { endPicker = end } else Modifier),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            val style = if (end == 0) s.start else s.end
+                            val name = stringResource(if (end == 0) R.string.border_stroke_start else R.string.border_stroke_end)
+                            if (style == "none") Text(name, color = Am.OnDark, fontSize = 15.sp, fontWeight = FontWeight.Medium, maxLines = 1, softWrap = false)
+                            else { EndGlyph(style, Am.OnDark, 38.dp); HoldName(name) }
+                        }
+                    }
+                }
+            }
+        }
+        return
+    }
     Box(Modifier.fillMaxSize()) {
         TitleRow(stringResource(R.string.border_stroke), on, s.color, { strokeField = 1; if (on) editColour(StrokeColour, StyleColors.Black) }) {
             state.editSelected { l -> l.withStrokeEnabled(it) }
         }
         Box(Modifier.at(0, 119, 721, 160)) {
             EffectRuler(s.width, 0.1f, 0f, 10000f, on, { strokeField = 0 }, { state.setRow(StrokeSize, "$it", true) }, state::endGesture,
-                Modifier.fillMaxSize().padding(end = 104.px), default = 4f, vibrate = state.settings.vibration)
+                Modifier.fillMaxSize().padding(end = 165.px), default = 4f, vibrate = state.settings.vibration)
             ValueBox(formatFixed(s.width, 1), false, strokeField == 0, Modifier.align(Alignment.CenterEnd).size(155.px, 127.px), 8f, on, { strokeField = 0 }) {
                 strokeField = 0
                 state.askNumber("", s.width, "", 0f, 10000f) { v -> state.setRow(StrokeSize, "${v.coerceAtLeast(0f)}", false) }

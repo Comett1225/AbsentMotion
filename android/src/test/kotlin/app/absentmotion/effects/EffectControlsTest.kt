@@ -48,9 +48,10 @@ class EffectControlsTest {
         assertEquals(0.01f, p("exposure", "stops").rulerStep, 0f)
         assertEquals(0.001f, p("exposure", "gamma").step, 0f)
         assertEquals(0.001f, p("tiles", "offset").step, 0f)
-        assertEquals(1f, p("oscillate", "angle").rulerStep, 0f)
-        assertEquals(0.1f, p("oscillate", "frequency").rulerStep, 0f)
-        assertEquals(0f to 500f, p("oscillate", "magnitude").slider)
+        assertEquals(0.1f, p("oscillate", "angle").rulerStep, 0f)
+        assertEquals(0.01f, p("oscillate", "frequency").rulerStep, 0f)
+        assertEquals(1f, p("oscillate", "magnitude").rulerStep, 0f)
+        assertEquals(null, p("oscillate", "magnitude").slider)
         assertEquals(0f to 4f, p("motionblur", "tune").slider)
     }
 }

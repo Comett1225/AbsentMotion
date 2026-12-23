@@ -4,6 +4,7 @@ import subprocess
 import sys
 from pathlib import Path
 from PIL import Image, ImageChops, ImageStat
+from effect_thumbs import photos
 
 ROOT = Path(__file__).resolve().parents[1]
 SMALL, LARGE, LIMIT, FPS, MOVING = 192, 720, 150 * 1024, 15, 1.0
@@ -50,12 +51,17 @@ def main():
     args.add_argument("out", type=Path, help="where to write the thumbnails, one folder per item")
     args.add_argument("--frames", type=Path, required=True, help="folder for the rendered frames, outside the repository")
     opts = args.parse_args()
-    subprocess.run(["./gradlew", "test", "--tests", "app.absentmotion.pc.CommunityEffectThumbsTest", "-q",
-                    f"-PeffectThumbs={opts.effects.resolve()}", f"-PeffectThumbsOut={opts.frames.resolve()}"], cwd=ROOT / "pc", check=True)
-    for folder in sorted(p for p in opts.frames.glob("*/*") if p.is_dir()):
+    photos(opts.frames / "photos")
+    subprocess.run(["./gradlew", "test", "--tests", "app.absentmotion.pc.CommunityEffectThumbsTest", "-q", f"-PeffectThumbs={opts.effects.resolve()}",
+                    f"-PeffectThumbsOut={opts.frames.resolve()}", f"-PeffectPhotos={(opts.frames / 'photos').resolve()}"], cwd=ROOT / "pc", check=True)
+    write(opts.frames, opts.out)
+
+
+def write(frames_dir, out):
+    for folder in sorted(p for p in frames_dir.glob("*/*") if p.is_dir()):
         frames = [Image.open(f).convert("RGBA").resize((SMALL, SMALL), Image.LANCZOS) for f in sorted(folder.glob("f*.png"))]
         best = int((folder / "best.txt").read_text())
-        target = opts.out / folder.parent.name
+        target = out / folder.parent.name
         target.mkdir(parents=True, exist_ok=True)
         kind = save_small(frames, best, target / f"{folder.name}.webp")
         save_large(Image.open(folder / "hero.png").convert("RGBA"), target / f"{folder.name}.hero.webp")

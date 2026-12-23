@@ -1,6 +1,7 @@
 package app.absentmotion.ui.editor
 
 import android.content.Intent
+import app.absentmotion.globalState
 import android.widget.Toast
 import androidx.compose.runtime.mutableStateListOf
 import app.absentmotion.R
@@ -13,6 +14,7 @@ import app.absentmotion.model.withEffectProperty
 import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.addAudio
 import app.absentmotion.editor.keepCopy
+import app.absentmotion.editor.copyLater
 import app.absentmotion.i18n.AppText
 import app.absentmotion.model.MediaDeclaration
 import app.absentmotion.platform.Context
@@ -53,13 +55,29 @@ internal object MediaPicks {
 
     fun forgetTarget() { target = null }
 
-    private val pictures = mutableStateListOf<Pair<Uri, Long>>()
-    private val sounds = mutableStateListOf<Pair<Uri, Long>>()
-    private val shared = mutableStateListOf<SharedPicks>()
+    private val pictures = globalState { mutableStateListOf<Pair<Uri, Long>>() }
+    private val sounds = globalState { mutableStateListOf<Pair<Uri, Long>>() }
+    private val shared = globalState { mutableStateListOf<SharedPicks>() }
 
     private class SharedPicks(val project: String, val media: List<Pair<Uri, String>>)
 
-    val waiting: Int get() = pictures.size + sounds.size + shared.size
+    private class Drop(val project: String, val incoming: Incoming, val frame: Int?, val layer: Boolean, val slot: Int?, val at: Long = System.currentTimeMillis())
+
+    private val pastes = globalState { mutableStateListOf<Pair<String, Long>>() }
+    private val drops = globalState { mutableStateListOf<Drop>() }
+
+    val waiting: Int get() = pictures.size + sounds.size + shared.size + pastes.size + drops.size
+
+    fun waitingFor(projectId: String): Int {
+        val own = if (target == null || target == projectId) pictures.size + sounds.size else 0
+        return own + shared.count { it.project == projectId } + pastes.count { it.first == projectId } + drops.count { it.project == projectId }
+    }
+
+    fun paste(project: String) { pastes += project to System.currentTimeMillis() }
+
+    fun drop(project: String, incoming: Incoming, frame: Int?, layer: Boolean, slot: Int? = null) { drops += Drop(project, incoming, frame, layer, slot) }
+
+    var slot: Int? = null
 
     fun addPictures(uris: List<Uri>) { pictures += uris.map { it to System.currentTimeMillis() } }
 
@@ -71,19 +89,30 @@ internal object MediaPicks {
 
     suspend fun deliver(state: EditorState, context: Context) {
         val now = System.currentTimeMillis()
-        val pictures = take(pictures, now)
-        val sounds = take(sounds, now)
-        if (target == null || target == state.projectId) {
-            if (pictures.isNotEmpty()) state.addPictures(context, pictures)
-            if (sounds.isNotEmpty()) state.addSounds(context, sounds)
+        val match = target == null || target == state.projectId
+        val pickedPictures = if (match) take(pictures, now) else emptyList()
+        val pickedSounds = if (match) take(sounds, now) else emptyList()
+        val pickedSlot = if (match) slot.also { slot = null } else null
+        if (match) {
+            if (pickedPictures.size + pickedSounds.size > 0) state.landNext(pickedSlot, pickedPictures.size + pickedSounds.size)
+            if (pickedPictures.isNotEmpty()) state.addPictures(context, pickedPictures)
+            if (pickedSounds.isNotEmpty()) state.addSounds(context, pickedSounds)
         }
-        while (shared.isNotEmpty()) {
-            val pick = shared.removeAt(0)
-            if (pick.project != state.projectId) continue
+        val ownShared = shared.filter { it.project == state.projectId }.also { shared.removeAll(it) }
+        for (pick in ownShared) {
             state.addingMedia = true
             try {
                 for ((uri, mime) in pick.media) state.addPicked(context, uri, alwaysCopy = true, mime = mime)
             } finally { state.addingMedia = false }
+        }
+        pastes.removeAll { now - it.second > FRESH_MS }
+        val pasted = pastes.filter { it.first == state.projectId }.also { pastes.removeAll(it) }.size
+        repeat(pasted) { state.pasteClipboard(context) }
+        drops.removeAll { now - it.at > FRESH_MS }
+        val ownDrops = drops.filter { it.project == state.projectId }.also { drops.removeAll(it) }
+        for (drop in ownDrops) {
+            if (drop.layer) state.landNext(drop.slot, drop.incoming.files.size + drop.incoming.links.size + (if (drop.incoming.picture != null) 1 else 0))
+            state.receive(context, drop.incoming, drop.frame, drop.layer)
         }
     }
 
@@ -104,6 +133,7 @@ internal suspend fun EditorState.addSounds(context: Context, uris: List<Uri>) {
         for (uri in uris) {
             val declared = audioDeclaration(context, uri)
             val media = if (declared == null) null else keepCopy(context, declared)
+            if (media != null && app.absentmotion.editor.inCache(context, media.uri)) continue
             if (media == null || media.duration <= 0) Toast.makeText(context, mediaTroubleOf(context, uri) ?: AppText.get(R.string.library_err_unsupported_type), Toast.LENGTH_LONG).show()
             else addAudio(media)
         }
@@ -111,11 +141,12 @@ internal suspend fun EditorState.addSounds(context: Context, uris: List<Uri>) {
 }
 
 internal suspend fun EditorState.keepPickedCopy(context: Context, media: MediaDeclaration, alwaysCopy: Boolean): MediaDeclaration? =
-    keepCopy(context, media, always = alwaysCopy).takeIf { !alwaysCopy || store.inMediaFolder(it.uri) }
+    if (!alwaysCopy && copyLater(context, media)) media else keepCopy(context, media, always = alwaysCopy).takeIf { (!alwaysCopy || store.inMediaFolder(it.uri)) && !app.absentmotion.editor.inCache(context, it.uri) }
 
 internal suspend fun EditorState.pickBlipSound(context: Context, uri: Uri, layerId: Long, effect: Int) {
     keepAccess(context, listOf(uri))
     val media = audioDeclaration(context, uri)?.let { keepCopy(context, it) }?.takeIf { it.duration > 0 }
+    if (media != null && app.absentmotion.editor.inCache(context, media.uri)) return
     if (media == null) {
         Toast.makeText(context, mediaTroubleOf(context, uri) ?: AppText.get(R.string.library_err_unsupported_type), Toast.LENGTH_LONG).show()
         return

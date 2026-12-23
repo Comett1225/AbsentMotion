@@ -85,7 +85,8 @@
    }
   },
   "set": {
-   "style": 1
+   "style": 1,
+   "opacity": 0.75
   }
  },
  "com.alightcreative.effects.exposure": {
@@ -222,7 +223,8 @@
    "opacity": 0.75,
    "softness": 1,
    "falloff": 1,
-   "style": 1
+   "style": 1,
+   "wideBlend": true
   }
  },
  "com.alightcreative.effects.colortune2": {
@@ -377,7 +379,8 @@
    "outside": 0,
    "falloff": 1,
    "brightness": 0.5,
-   "style": 1
+   "style": 1,
+   "highlightRolloff": true
   }
  },
  "com.alightcreative.effects.satvib": {
@@ -824,6 +827,9 @@
    },
    "zshake": {
     "to": "zshake"
+   },
+   "speed": {
+    "ignore": true
    }
   },
   "set": {
@@ -2305,13 +2311,20 @@
    "stretch": {
     "to": "stretch"
    },
-   "intensity": {
-    "to": "intensity",
-    "offset": 0.025,
-    "min": 0.25,
-    "max": 0.75,
-    "absent": "0.5"
-   },
+   "intensity": [
+    {
+     "to": "intensity",
+     "offset": 0.025,
+     "min": 0.25,
+     "max": 0.75,
+     "absent": "0.5",
+     "component": 0
+    },
+    {
+     "to": "gain",
+     "component": 0
+    }
+   ],
    "seed": {
     "to": "seed"
    },
@@ -2329,7 +2342,8 @@
    }
   },
   "set": {
-   "contrast": 1
+   "contrast": 1,
+   "legacy": true
   }
  },
  "com.alightcreative.effects.checker2": {
@@ -2559,7 +2573,8 @@
    }
   },
   "set": {
-   "sizing": 2
+   "sizing": 2,
+   "sampleInset": 0.875
   }
  },
  "com.alightcreative.effects.motionblur4": {
@@ -2728,7 +2743,6 @@
    },
    "angle": {
     "to": "sweep",
-    "scale": 0.94,
     "min": 0,
     "max": 360,
     "absent": "3.5"
@@ -3165,6 +3179,9 @@
    "FIXTURB": {
     "ignore": true
    }
+  },
+  "set": {
+   "legacy": 2
   }
  },
  "com.alightcreative.effects.warpblur": {
@@ -3236,9 +3253,9 @@
    "direction": {
     "to": "direction",
     "values": {
-     "0": 0,
-     "1": 1,
-     "2": 2,
+     "0": 1,
+     "1": 2,
+     "2": 0,
      "3": 3,
      "4": 4
     }
@@ -3249,7 +3266,12 @@
     "max": 50
    },
    "stretch": {
-    "to": "stretch"
+    "to": "stretch",
+    "blank": "1,1",
+    "pad": [
+     null,
+     1
+    ]
    },
    "seed": {
     "to": "seed",
@@ -3275,6 +3297,9 @@
    "FIXTURB": {
     "ignore": true
    }
+  },
+  "set": {
+   "legacy": 1
   }
  },
  "com.alightcreative.effects.pixelate2": {
@@ -3316,21 +3341,32 @@
   "set": {
    "edges": 1,
    "style": 1,
-   "edgeStyle": 1
+   "edgeStyle": 1,
+   "centerCell": true
   }
  },
  "com.alightcreative.effects.mosaic": {
   "to": "mosaic",
   "params": {
-   "size": {
-    "to": "count",
-    "power": -1,
-    "per": "height",
-    "min": 1,
-    "max": 500,
-    "absent": 10,
-    "bake": true
-   },
+   "size": [
+    {
+     "to": "count",
+     "component": 0,
+     "power": -1,
+     "per": "height",
+     "min": 1,
+     "max": 500,
+     "absent": 10,
+     "bake": true
+    },
+    {
+     "to": "cellSize",
+     "component": 0,
+     "min": 0,
+     "max": 2000,
+     "absent": 10
+    }
+   ],
    "phase": {
     "to": "offset"
    }
@@ -3409,8 +3445,7 @@
     "max": 1.5
    },
    "angle": {
-    "to": "angle",
-    "turn": true
+    "to": "angle"
    },
    "feather": {
     "to": "softness",
@@ -3456,7 +3491,8 @@
     "max": 360
    },
    "offset": {
-    "to": "start"
+    "to": "start",
+    "scale": -1
    },
    "centerPoint": {
     "to": "center",
@@ -3483,7 +3519,8 @@
    }
   },
   "set": {
-   "wedges": 1
+   "wedges": 1,
+   "symmetricFeather": true
   }
  },
  "com.alightcreative.effects.kaleidoscope": {
@@ -3542,6 +3579,7 @@
    "tolerance": 0,
    "softness": 0,
    "luma": 0.25,
+   "neutralLuma": 1,
    "style": 1
   }
  },
@@ -3837,11 +3875,21 @@
    "fillColor": {
     "to": "color"
    },
-   "blend": {
-    "to": "blend",
-    "min": 0,
-    "max": 1
-   },
+   "blend": [
+    {
+     "to": "blend",
+     "component": 0,
+     "min": 0,
+     "max": 1
+    },
+    {
+     "to": "hardEdges",
+     "component": 0,
+     "offset": -1,
+     "min": 0,
+     "max": 1
+    }
+   ],
    "invert": {
     "to": "invert"
    },
@@ -3853,7 +3901,7 @@
    "gamma": {
     "to": "gamma",
     "min": 0.1,
-    "max": 5
+    "max": 10
    },
    "brightness": {
     "to": "brightness",
@@ -3868,6 +3916,11 @@
     "min": 0,
     "max": 1
    }
+  },
+  "set": {
+   "threshold": 0.7,
+   "color": "#ff0088ff",
+   "tintColor": "#ff000000"
   }
  },
  "com.alightcreative.effects.lensflare": {
@@ -4440,6 +4493,9 @@
    "angle": {
     "to": "tilt"
    }
+  },
+  "set": {
+   "legacy": true
   }
  },
  "com.alightcreative.effects.rgbsep": {
@@ -4809,6 +4865,10 @@
    }
   },
   "set": {
+   "blur": 18,
+   "color": "#ffff77ff",
+   "glowColor": "#ffddbbaa",
+   "maskColor": "#ffeedd55",
    "strength": 0.42,
    "contourStyle": 1
   }
@@ -5548,7 +5608,9 @@
   "set": {
    "speed": 7,
    "intensity": 0.75,
-   "seed": 0
+   "seed": 0,
+   "style": 1,
+   "wave": 1
   }
  },
  "com.alightcreative.effects.oscillate": {
@@ -5786,13 +5848,20 @@
    "scale": {
     "to": "scale"
    },
-   "intensity": {
-    "to": "intensity",
-    "offset": 0.025,
-    "min": 0.25,
-    "max": 0.75,
-    "absent": "0.5"
-   },
+   "intensity": [
+    {
+     "to": "intensity",
+     "offset": 0.025,
+     "min": 0.25,
+     "max": 0.75,
+     "absent": "0.5",
+     "component": 0
+    },
+    {
+     "to": "gain",
+     "component": 0
+    }
+   ],
    "seed": {
     "to": "seed"
    },
@@ -5813,7 +5882,8 @@
    }
   },
   "set": {
-   "contrast": 1
+   "contrast": 1,
+   "legacy": true
   }
  },
  "com.alightcreative.effects.motionblur3": {
@@ -6204,11 +6274,16 @@
     "to": "screenSpace"
    },
    "stretch": {
-    "neutral": 0
+    "to": "stretch",
+    "slot": 0,
+    "offset": 1
    },
    "FIXTURB": {
     "ignore": true
    }
+  },
+  "set": {
+   "legacy": 1
   }
  },
  "com.alightcreative.effects.tilerotate": {
@@ -6597,15 +6672,25 @@
    "position": {
     "to": "offset"
    },
-   "size": {
-    "to": "count",
-    "power": -1,
-    "scale": 40.404,
-    "min": 0.5,
-    "max": 200,
-    "bake": true,
-    "absent": 10
-   },
+   "size": [
+    {
+     "to": "count",
+     "component": 0,
+     "power": -1,
+     "scale": 40.404,
+     "min": 0.5,
+     "max": 200,
+     "bake": true,
+     "absent": 10
+    },
+    {
+     "to": "cellSize",
+     "component": 0,
+     "min": 0,
+     "max": 1000,
+     "absent": 10
+    }
+   ],
    "angle": {
     "to": "angle"
    },
@@ -6615,7 +6700,7 @@
     "max": 5
    },
    "warpAngle": {
-    "neutral": 0
+    "to": "warpAngle"
    },
    "stretch": {
     "neutral": "1,1"
@@ -6624,7 +6709,9 @@
     "neutral": false
    },
    "twirl": {
-    "neutral": 0
+    "to": "twirl",
+    "min": -10,
+    "max": 10
    },
    "maskToLayer": {
     "neutral": false
@@ -6775,7 +6862,7 @@
    "blur": 42.5,
    "color1": "#fffae965",
    "color2": "#fff16b52",
-   "fill": 0
+   "fill": 1
   }
  },
  "com.alightcreative.effects.streaks": {
@@ -6989,6 +7076,9 @@
  },
  "com.alightcreative.effects.simplestars2": {
   "to": "simplestarfield",
+  "set": {
+   "style": 1
+  },
   "params": {
    "starParallax": [
     {
@@ -7501,7 +7591,8 @@
     "scale": 0.01,
     "per": "height",
     "min": 0,
-    "max": 2000
+    "max": 2000,
+    "absent": "10"
    },
    "stretch": {
     "to": "stretch",
@@ -7571,6 +7662,15 @@
     "min": 0,
     "max": 1
    }
+  },
+  "set": {
+   "colors": 0,
+   "color1": "#ff0000ff",
+   "color2": "#ffff0000",
+   "color3": "#ff00ff00",
+   "opacity": 1,
+   "feather": 0.05,
+   "alight": 1
   }
  },
  "com.alightcreative.effects.grunge": {
@@ -7591,19 +7691,19 @@
     "max": 1
    },
    "t1active": {
-    "ignore": true
+    "to": "t1active"
    },
    "t1region": {
-    "ignore": true
+    "to": "t1region"
    },
    "t1grain": {
-    "ignore": true
+    "to": "t1grain"
    },
    "t1scale": {
-    "ignore": true
+    "to": "t1scale"
    },
    "t1angle": {
-    "ignore": true
+    "to": "t1angle"
    },
    "t1offset": {
     "ignore": true
@@ -7615,13 +7715,13 @@
     "ignore": true
    },
    "t1alpha": {
-    "ignore": true
+    "to": "t1alpha"
    },
    "t1color": {
-    "ignore": true
+    "to": "t1color"
    },
    "t1burn": {
-    "ignore": true
+    "to": "t1burn"
    },
    "t1spread": {
     "ignore": true
@@ -7639,22 +7739,22 @@
     "ignore": true
    },
    "t1blendMode": {
-    "ignore": true
+    "to": "t1blendMode"
    },
    "t2active": {
-    "ignore": true
+    "to": "t2active"
    },
    "t2region": {
-    "ignore": true
+    "to": "t2region"
    },
    "t2grain": {
-    "ignore": true
+    "to": "t2grain"
    },
    "t2scale": {
-    "ignore": true
+    "to": "t2scale"
    },
    "t2angle": {
-    "ignore": true
+    "to": "t2angle"
    },
    "t2offset": {
     "ignore": true
@@ -7666,13 +7766,13 @@
     "ignore": true
    },
    "t2alpha": {
-    "ignore": true
+    "to": "t2alpha"
    },
    "t2color": {
-    "ignore": true
+    "to": "t2color"
    },
    "t2burn": {
-    "ignore": true
+    "to": "t2burn"
    },
    "t2spread": {
     "ignore": true
@@ -7690,7 +7790,7 @@
     "ignore": true
    },
    "t2blendMode": {
-    "ignore": true
+    "to": "t2blendMode"
    },
    "t3active": {
     "ignore": true
@@ -8058,42 +8158,177 @@
    "d2contrast": {
     "ignore": true
    }
+  },
+  "set": {
+   "legacy": true
   }
  },
  "com.alightcreative.effects.bumpmap": {
-  "to": "bumpmap",
+  "to": "bumpmap2",
   "params": {
-   "ambient": {
-    "to": "ambient",
+   "imgNo": {
+    "to": "texture",
+    "values": {
+     "0": 7,
+     "2": 1,
+     "3": 2,
+     "4": 3,
+     "5": 4,
+     "6": 5,
+     "7": 6
+    },
+    "otherwise": 0
+   },
+   "texNo": {
+    "to": "coloring",
     "min": 0,
-    "max": 1
+    "max": 2,
+    "values": {
+     "3": 2
+    }
+   },
+   "texColor": {
+    "to": "textureColor"
+   },
+   "mirror": {
+    "to": "mirror"
+   },
+   "texScale": {
+    "to": "textureScale"
+   },
+   "texStretch": {
+    "to": "textureStretch",
+    "pad": [
+     null,
+     0
+    ],
+    "pre": [
+     1,
+     1
+    ]
+   },
+   "texAngle": {
+    "to": "textureAngle"
+   },
+   "texCrop": {
+    "to": "textureCrop"
+   },
+   "shadingType": {
+    "to": "shadingType"
+   },
+   "lightIntensity": {
+    "to": "lightIntensity"
    },
    "shine": {
-    "to": "shine",
-    "min": 0,
-    "max": 1
+    "to": "shine"
+   },
+   "spec": {
+    "to": "spec"
+   },
+   "ambient": {
+    "to": "ambient"
    },
    "lightColor": {
-    "to": "light"
+    "to": "lightColor"
+   },
+   "shineColor": {
+    "to": "shineColor"
+   },
+   "lightDir": {
+    "to": "lightDirection"
+   },
+   "lightDepth": {
+    "to": "lightDepth"
+   },
+   "height": {
+    "to": "height"
+   },
+   "smoothing": {
+    "to": "smoothing"
    }
+  },
+  "set": {
+   "legacy": true
   }
  },
  "com.alightcreative.effects.bumpmap2": {
-  "to": "bumpmap",
+  "to": "bumpmap2",
   "params": {
-   "ambient": {
-    "to": "ambient",
+   "imgNo": {
+    "to": "texture",
+    "values": {
+     "0": 7,
+     "2": 1,
+     "3": 2,
+     "4": 3,
+     "5": 4,
+     "6": 5,
+     "7": 6
+    },
+    "otherwise": 0
+   },
+   "texNo": {
+    "to": "coloring",
     "min": 0,
-    "max": 1
+    "max": 2,
+    "values": {
+     "3": 2
+    }
+   },
+   "texColor": {
+    "to": "textureColor"
+   },
+   "mirror": {
+    "to": "mirror"
+   },
+   "texScale": {
+    "to": "textureScale"
+   },
+   "texStretch": {
+    "to": "textureStretch"
+   },
+   "texAngle": {
+    "to": "textureAngle"
+   },
+   "texCrop": {
+    "to": "textureCrop"
+   },
+   "shadingType": {
+    "to": "shadingType"
+   },
+   "lightIntensity": {
+    "to": "lightIntensity"
    },
    "shine": {
-    "to": "shine",
-    "min": 0,
-    "max": 1
+    "to": "shine"
+   },
+   "spec": {
+    "to": "spec"
+   },
+   "ambient": {
+    "to": "ambient"
    },
    "lightColor": {
-    "to": "light"
+    "to": "lightColor"
+   },
+   "shineColor": {
+    "to": "shineColor"
+   },
+   "lightDir": {
+    "to": "lightDirection"
+   },
+   "lightDepth": {
+    "to": "lightDepth"
+   },
+   "height": {
+    "to": "height"
+   },
+   "smoothing": {
+    "to": "smoothing"
    }
+  },
+  "set": {
+   "legacy": true
   }
  },
  "com.alightcreative.effects.hextile": {
@@ -8440,7 +8675,9 @@
     "min": 0.0001
    },
    "crop": {
-    "neutral": 1
+    "to": "texCrop",
+    "min": 0.05,
+    "max": 10
    },
    "zdist": {
     "to": "alZ",
@@ -8504,6 +8741,16 @@
    "alElev": 1,
    "texMode": 2,
    "lighting": 2
+  },
+  "orientation": {
+   "quat": "orient",
+   "euler": "rotate",
+   "to": [
+    "rotX",
+    "rotY",
+    "rotZ"
+   ],
+   "inverse": true
   }
  },
  "com.alightcreative.effects.cube2": {
@@ -8525,7 +8772,9 @@
     "max": 100
    },
    "shadingType": {
-    "neutral": 1
+    "to": "alShading",
+    "min": 0,
+    "max": 2
    },
    "lightIntensity": {
     "to": "shading",
@@ -8617,7 +8866,9 @@
    "lightHeight": 3.8654,
    "texMode": 1,
    "alLight": "75,-75",
-   "alElev": 100
+   "alElev": 100,
+   "alHeight": 1,
+   "alDepth": 1
   },
   "orientation": {
    "quat": "orient",
@@ -9937,20 +10188,26 @@
  "com.alightcreative.effects.extrude": {
   "to": "rasterextrude",
   "params": {
-   "position": {
-    "to": "position",
-    "take": 2,
-    "per": "height",
-    "scale": 0.0016666666666666668,
-    "signs": [
-     1,
-     -1
-    ],
-    "pre": [
-     0,
-     100
-    ]
-   },
+   "position": [
+    {
+     "to": "position",
+     "take": 2,
+     "per": "height",
+     "scale": 0.0016666666666666668,
+     "signs": [
+      1,
+      -1
+     ],
+     "pre": [
+      0,
+      100
+     ]
+    },
+    {
+     "to": "alZ",
+     "component": 2
+    }
+   ],
    "scale": {
     "to": "scale",
     "scale": 0.97,
@@ -10054,7 +10311,8 @@
    "lightHeight": 3.8654,
    "style": 1,
    "alLight": "75,-75",
-   "alElev": 100
+   "alElev": 100,
+   "alZ": 500
   },
   "orientation": {
    "quat": "orient",
@@ -11033,7 +11291,7 @@
     }
    ],
    "zdist": {
-    "to": "pivotDepth",
+    "to": "depthTravel",
     "min": -10,
     "max": 10
    },
@@ -11110,12 +11368,12 @@
   "params": {
    "repeatx": {
     "to": "texRepeatX",
-    "min": 0.01,
+    "min": 0,
     "max": 100
    },
    "repeaty": {
     "to": "texRepeatY",
-    "min": 0.01,
+    "min": 0,
     "max": 100
    },
    "enableLight": [
@@ -11130,7 +11388,7 @@
      "to": "shading",
      "values": {
       "false": 0,
-      "true": 0.975
+      "true": 1
      }
     }
    ],
@@ -11168,12 +11426,12 @@
    "projection": 1,
    "perspective": 0,
    "scale": 1,
-   "shading": 0.975,
+   "shading": 1,
    "shine": 0,
    "light": 45,
    "position": "0,0",
    "lighting": 2,
-   "ambient": 0.025,
+   "ambient": 0,
    "glossiness": 15,
    "lightHeight": 1.886,
    "texMode": 1,
@@ -11366,21 +11624,20 @@
   "params": {
    "rotate": [
     {
-     "to": "roll",
-     "scale": -1
-    },
-    {
-     "to": "pitch",
-     "scale": -1
+     "to": "pitch"
     },
     {
      "to": "yaw",
+     "scale": -1,
      "offset": 90
+    },
+    {
+     "to": "roll",
+     "scale": -1
     }
    ],
    "dist": {
     "to": "eyeDistance",
-    "offset": -1,
     "min": 0,
     "max": 10
    },
@@ -11392,21 +11649,21 @@
     }
    },
    "scale": {
-    "to": "fov",
-    "scale": 70,
-    "power": -0.8,
-    "min": 1,
-    "max": 179
+    "to": "scale",
+    "min": 0.01,
+    "max": 100
    }
   },
   "set": {
    "yaw": 90,
    "pitch": 0,
    "roll": 0,
-   "fov": 70,
+   "fov": 120,
    "projection": 0,
-   "eyeDistance": 0,
-   "frame": 1.7778
+   "eyeDistance": 1,
+   "frame": 1.7778,
+   "scale": 1,
+   "alight": 1
   }
  },
  "com.alightcreative.effects.vrcombined": {
@@ -11414,16 +11671,16 @@
   "params": {
    "rotate": [
     {
-     "to": "roll",
-     "scale": -1
-    },
-    {
-     "to": "pitch",
-     "scale": -1
+     "to": "pitch"
     },
     {
      "to": "yaw",
+     "scale": -1,
      "offset": 90
+    },
+    {
+     "to": "roll",
+     "scale": -1
     }
    ],
    "flatten": {
@@ -11435,7 +11692,6 @@
    },
    "dist": {
     "to": "eyeDistance",
-    "offset": -1,
     "min": 0,
     "max": 10
    },
@@ -11451,13 +11707,16 @@
    }
   },
   "set": {
-   "yaw": 0,
+   "yaw": 90,
    "pitch": 0,
    "roll": 0,
-   "fov": 70,
+   "fov": 120,
    "projection": 1,
-   "eyeDistance": 0,
-   "frame": 1.7778
+   "eyeDistance": 1,
+   "frame": 1.7778,
+   "scale": 1,
+   "mirror": true,
+   "alight": 1
   }
  },
  "com.alightcreative.effects.parenthelper": {
@@ -11506,10 +11765,16 @@
     "max": 300
    },
    "angle_d": {
-    "to": "angle_d"
+    "to": "angle_d",
+    "scale": -1,
+    "offset": 180,
+    "absent": 45
    },
    "angle_s": {
-    "to": "angle_s"
+    "to": "angle_s",
+    "scale": -1,
+    "offset": 180,
+    "absent": 45
    },
    "color_d": {
     "to": "color_d"
@@ -12041,7 +12306,8 @@
    }
   },
   "set": {
-   "repeat": 0.5
+   "repeat": 0.5,
+   "useStopAlpha": false
   }
  },
  "com.alightcreative.effects.colortune": {
@@ -12160,13 +12426,20 @@
    "scale": {
     "to": "scale"
    },
-   "intensity": {
-    "to": "intensity",
-    "offset": 0.025,
-    "min": 0.25,
-    "max": 0.75,
-    "absent": "0.5"
-   },
+   "intensity": [
+    {
+     "to": "intensity",
+     "offset": 0.025,
+     "min": 0.25,
+     "max": 0.75,
+     "absent": "0.5",
+     "component": 0
+    },
+    {
+     "to": "gain",
+     "component": 0
+    }
+   ],
    "color1": {
     "to": "color1"
    },
@@ -12178,7 +12451,8 @@
    }
   },
   "set": {
-   "contrast": 1
+   "contrast": 1,
+   "legacy": true
   }
  },
  "com.alightcreative.effect.glass2": {
@@ -12300,7 +12574,8 @@
    "strength": {
     "to": "smoothing",
     "min": 0,
-    "max": 1
+    "max": 1,
+    "absent": 0.12
    },
    "fillColor": {
     "to": "tint"
@@ -12831,13 +13106,23 @@
  "com.alightcreative.effects.outline": {
   "to": "outline",
   "params": {
-   "radius": {
-    "to": "radius",
-    "offset": -2,
-    "min": 0,
-    "max": 400,
-    "absent": "5"
-   }
+   "radius": [
+    {
+     "to": "radius",
+     "component": 0,
+     "offset": -2,
+     "min": 0,
+     "max": 400,
+     "absent": "5"
+    },
+    {
+     "to": "rawRadius",
+     "component": 0,
+     "min": 0,
+     "max": 400,
+     "absent": "5"
+    }
+   ]
   },
   "set": {
    "color": "#ffff0000",
@@ -13162,32 +13447,46 @@
   }
  },
  "com.alightcreative.effects.volumetricclouds": {
-  "to": "clouds",
+  "to": "volumetricclouds",
   "params": {
    "seed": {
     "to": "seed"
    },
    "shadowColor": {
-    "to": "color1"
+    "to": "shadowColor"
    },
    "lightColor": {
-    "to": "color2"
+    "to": "lightColor"
    },
-   "camera": {
-    "neutral": "0,100,-100"
-   },
+   "camera": [
+    {
+     "to": "camera",
+     "take": 2,
+     "pre": [
+      0,
+      -100
+     ]
+    },
+    {
+     "to": "cameraZ",
+     "component": 2,
+     "offset": 100
+    }
+   ],
    "densityParam": {
-    "neutral": 0
+    "to": "density",
+    "min": 0,
+    "max": 4
    },
    "fill": {
-    "neutral": 0
+    "to": "coverage",
+    "min": 0,
+    "max": 1
    }
   },
   "set": {
-   "color1": "#ff000000",
-   "color2": "#ff3366cc",
-   "contrast": 1,
-   "intensity": 0.5
+   "shadowColor": "#ff000000",
+   "lightColor": "#ff3366cc"
   }
  },
  "com.alightcreative.effects.streakstrips": {
@@ -13467,6 +13766,652 @@
   "params": {
    "color": {
     "to": "color"
+   }
+  }
+ },
+ "com.alightcreative.effects.deepglow2": {
+  "to": "deepglow",
+  "params": {
+   "strength": {
+    "to": "blur",
+    "scale": 200,
+    "min": 0,
+    "max": 500
+   },
+   "oalpha": {
+    "to": "intensity",
+    "scale": 1.3333,
+    "min": 0,
+    "max": 10
+   },
+   "lowThreshold": {
+    "to": "threshold",
+    "min": 0,
+    "max": 1
+   },
+   "feather": {
+    "to": "knee",
+    "min": 0,
+    "max": 1
+   },
+   "satvib": [
+    {
+     "to": "saturation",
+     "min": -1,
+     "max": 1
+    },
+    {
+     "to": "vibrance",
+     "offset": -1,
+     "min": -1,
+     "max": 1
+    }
+   ],
+   "hue": {
+    "to": "hue",
+    "wrap": 360
+   },
+   "bmode": {
+    "neutral": "2"
+   },
+   "overd": {
+    "neutral": "false"
+   },
+   "highThreshold": {
+    "to": "high",
+    "min": 0,
+    "max": 1
+   },
+   "calpha": {
+    "to": "opacity",
+    "min": 0,
+    "max": 1
+   },
+   "GCE": {
+    "neutral": "false"
+   },
+   "CHROM": {
+    "neutral": "false"
+   },
+   "strengthhh": {
+    "neutral": "0.15"
+   },
+   "angleee": {
+    "neutral": "0"
+   },
+   "centerChannel": {
+    "neutral": "1"
+   },
+   "cmode": {
+    "neutral": "0"
+   },
+   "alpb": {
+    "to": "tintAmount",
+    "min": 0,
+    "max": 1
+   },
+   "iter": {
+    "neutral": "1"
+   },
+   "colblend": {
+    "to": "tint",
+    "gate": "cblend"
+   }
+  },
+  "set": {
+   "style": 1
+  }
+ },
+ "com.alightcreative.effects.transform2": {
+  "to": "rastertransform",
+  "params": {
+   "posz": {
+    "to": "scale",
+    "power": -1,
+    "min": 0.01,
+    "max": 50
+   },
+   "posx": {
+    "to": "offset",
+    "slot": 0
+   },
+   "posy": {
+    "to": "offset",
+    "slot": 1
+   },
+   "angle": {
+    "to": "angle"
+   },
+   "zinv": {
+    "neutral": "false"
+   },
+   "xinv": {
+    "neutral": "false"
+   },
+   "yinv": {
+    "neutral": "false"
+   },
+   "ainv": {
+    "neutral": "false"
+   }
+  },
+  "set": {
+   "style": 1
+  }
+ },
+ "com.alightcreative.effects.dropshadow": {
+  "to": "dropshadow",
+  "params": {
+   "colorshadow": {
+    "to": "color"
+   },
+   "position": [
+    {
+     "to": "x",
+     "min": -2000,
+     "max": 2000
+    },
+    {
+     "to": "y",
+     "min": -2000,
+     "max": 2000
+    }
+   ],
+   "strength": {
+    "to": "blur",
+    "scale": 40,
+    "min": 0,
+    "max": 300
+   },
+   "alpha": {
+    "to": "opacity",
+    "min": 0,
+    "max": 1
+   },
+   "alphac": {
+    "neutral": "1"
+   }
+  }
+ },
+ "com.alightcreative.internal.smoothbevelnew": {
+  "to": "smoothbevel",
+  "params": {
+   "radius": {
+    "to": "blur",
+    "min": 0,
+    "max": 300
+   },
+   "angle_d": {
+    "to": "angle_d"
+   },
+   "angle_s": {
+    "to": "angle_s"
+   },
+   "color_d": {
+    "to": "color_d"
+   },
+   "color_s": {
+    "to": "color_s"
+   },
+   "spec": {
+    "to": "spec",
+    "min": 1,
+    "max": 50
+   },
+   "intensity": [
+    {
+     "to": "intensity_d",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "to": "intensity_s",
+     "min": 0,
+     "max": 1
+    }
+   ],
+   "elevation": [
+    {
+     "to": "elevation_d",
+     "min": 0,
+     "max": 5
+    },
+    {
+     "to": "elevation_s",
+     "min": 0,
+     "max": 5
+    }
+   ],
+   "iter": {
+    "neutral": "1"
+   }
+  }
+ },
+ "com.alightcreative.effects.extrudepoint": {
+  "to": "rasterextrude",
+  "params": {
+   "position": [
+    {
+     "to": "position",
+     "take": 2,
+     "per": "height",
+     "scale": 0.0016666666666666668,
+     "signs": [
+      1,
+      -1
+     ],
+     "pre": [
+      0,
+      100
+     ]
+    },
+    {
+     "to": "alZ",
+     "component": 2
+    }
+   ],
+   "scale": {
+    "to": "scale",
+    "scale": 0.97,
+    "min": 0.05,
+    "max": 10
+   },
+   "shadingType": {
+    "neutral": 1
+   },
+   "lightIntensity": {
+    "to": "shading",
+    "min": 0
+   },
+   "shine": {
+    "to": "shine",
+    "min": 0,
+    "max": 1
+   },
+   "spec": {
+    "to": "glossiness",
+    "min": 0.0001
+   },
+   "ambient": {
+    "to": "ambient",
+    "min": 0
+   },
+   "lightColor": {
+    "to": "lightColor"
+   },
+   "lightDir": [
+    {
+     "to": "light",
+     "polar": true,
+     "take": 2
+    },
+    {
+     "to": "alLight",
+     "take": 2
+    }
+   ],
+   "lightDepth": [
+    {
+     "to": "lightHeight",
+     "scale": 4.1,
+     "over": "lightDir",
+     "overDefault": "75,-75",
+     "min": 0,
+     "take": 1
+    },
+    {
+     "to": "alElev",
+     "take": 1
+    }
+   ],
+   "depth": {
+    "to": "depth",
+    "scale": 0.3,
+    "min": 0.005,
+    "max": 5
+   },
+   "interiorColor": {
+    "to": "interior"
+   },
+   "widthRatio": {
+    "neutral": 1
+   },
+   "heightRatio": {
+    "neutral": 1
+   },
+   "strength": {
+    "neutral": 0.1
+   },
+   "interiorBlend": {
+    "neutral": 0
+   },
+   "fadeColor": {
+    "neutral": "#ffaa3366"
+   },
+   "fadeBlend": {
+    "neutral": 0
+   },
+   "MAX_ITER": {
+    "neutral": 200
+   }
+  },
+  "set": {
+   "rotX": 0,
+   "rotY": 0,
+   "rotZ": 0,
+   "position": "0,0",
+   "scale": 0.97,
+   "perspective": 1,
+   "shading": 1,
+   "shine": 0.8,
+   "light": 45,
+   "depth": 0.03,
+   "interior": "#ff3366aa",
+   "lighting": 2,
+   "ambient": 0.1,
+   "glossiness": 30,
+   "lightHeight": 3.8654,
+   "style": 1,
+   "alLight": "75,-75",
+   "alElev": 100,
+   "alZ": 500
+  },
+  "orientation": {
+   "quat": "orient",
+   "euler": "rotate",
+   "to": [
+    "rotX",
+    "rotY",
+    "rotZ"
+   ]
+  }
+ },
+ "com.alightcreative.effects.noisefade": {
+  "to": "blockdissolve",
+  "params": {
+   "PROGRESS": {
+    "to": "strength",
+    "min": 0,
+    "max": 1,
+    "absent": "0.5"
+   },
+   "progress": {
+    "to": "strength",
+    "min": 0,
+    "max": 1
+   },
+   "scale": {
+    "to": "blockSize",
+    "scale": 20,
+    "min": 1,
+    "max": 500,
+    "absent": "1"
+   },
+   "stretch": {
+    "to": "stretch",
+    "min": 0.01,
+    "max": 10
+   },
+   "position": {
+    "to": "offset",
+    "min": -5000,
+    "max": 5000
+   },
+   "angle": {
+    "neutral": "0"
+   },
+   "alpha": {
+    "neutral": "1"
+   },
+   "hardness": {
+    "neutral": "1"
+   },
+   "blendMode": {
+    "neutral": "3"
+   },
+   "iter": {
+    "neutral": "1"
+   }
+  },
+  "set": {
+   "fade": 0.1
+  },
+  "prefer": {
+   "to": "toji-motion.fade-noise",
+   "params": {
+    "PROGRESS": {
+     "to": "PROGRESS",
+     "min": 0,
+     "max": 1
+    },
+    "scale": {
+     "to": "scale",
+     "min": 0.1,
+     "max": 50
+    },
+    "angle": {
+     "to": "angle"
+    },
+    "position": {
+     "to": "position"
+    },
+    "stretch": {
+     "to": "stretch",
+     "min": 0.01,
+     "max": 10
+    },
+    "alpha": {
+     "to": "alpha",
+     "min": 0,
+     "max": 1
+    },
+    "hardness": {
+     "to": "hardness",
+     "min": 1,
+     "max": 3
+    },
+    "blendMode": {
+     "to": "blendMode_ix",
+     "values": {
+      "0": 0,
+      "3": 1,
+      "1": 2,
+      "2": 3
+     }
+    },
+    "iter": {
+     "neutral": "1"
+    }
+   }
+  }
+ },
+ "com.alightcreative.effects.vhsdistort": {
+  "to": "vhs",
+  "params": {
+   "progressa": {
+    "to": "seed",
+    "min": 0,
+    "max": 1000
+   },
+   "progress": {
+    "to": "seed",
+    "min": 0,
+    "max": 1000
+   },
+   "evolution": {
+    "to": "seed",
+    "min": 0,
+    "max": 1000
+   },
+   "seed": {
+    "to": "seed",
+    "min": 0,
+    "max": 1000
+   },
+   "AMOUNT": {
+    "to": "chroma",
+    "scale": 0.4,
+    "min": 0,
+    "max": 40
+   },
+   "strength": {
+    "to": "wobble",
+    "scale": 3,
+    "min": 0,
+    "max": 20
+   },
+   "intensity": {
+    "to": "wobble",
+    "scale": 3,
+    "min": 0,
+    "max": 20
+   },
+   "amount": {
+    "to": "wobble",
+    "scale": 3,
+    "min": 0,
+    "max": 20
+   },
+   "chroma": {
+    "to": "chroma",
+    "min": 0,
+    "max": 40
+   },
+   "noise": {
+    "to": "noise",
+    "min": 0,
+    "max": 1
+   },
+   "scanlines": {
+    "to": "scanlines",
+    "min": 0,
+    "max": 1
+   },
+   "tracking": {
+    "to": "tracking",
+    "min": 0,
+    "max": 1
+   },
+   "wobble": {
+    "to": "wobble",
+    "min": 0,
+    "max": 20
+   },
+   "alpha": {
+    "neutral": "1"
+   }
+  },
+  "prefer": {
+   "to": "toji-motion.glitch-vhs",
+   "params": {
+    "progressa": {
+     "to": "progressa",
+     "min": 0,
+     "max": 100
+    },
+    "progress": {
+     "to": "progressa",
+     "min": 0,
+     "max": 100
+    },
+    "evolution": {
+     "to": "progressa",
+     "min": 0,
+     "max": 100
+    },
+    "AMOUNT": {
+     "to": "AMOUNT",
+     "min": 5,
+     "max": 50
+    },
+    "amount": {
+     "to": "AMOUNT",
+     "scale": 20,
+     "min": 5,
+     "max": 50
+    },
+    "strength": {
+     "to": "AMOUNT",
+     "scale": 20,
+     "min": 5,
+     "max": 50
+    },
+    "alpha": {
+     "to": "alpha",
+     "min": 0,
+     "max": 1
+    }
+   }
+  }
+ },
+ "com.alightcreative.effects.lensblurobs": {
+  "to": "gaussianblur",
+  "params": {
+   "progressa": {
+    "to": "strength",
+    "scale": 0.4,
+    "min": 0,
+    "max": 1,
+    "absent": "0"
+   },
+   "strength": {
+    "to": "strength",
+    "scale": 0.4,
+    "min": 0,
+    "max": 1
+   },
+   "ITERATIONS": {
+    "neutral": "100"
+   },
+   "RADIUS": {
+    "neutral": "1"
+   },
+   "bright": {
+    "neutral": "1"
+   },
+   "alpha": {
+    "neutral": "1"
+   },
+   "blendMode": {
+    "neutral": "0"
+   }
+  },
+  "prefer": {
+   "to": "toji-motion.bcc-lensblur",
+   "params": {
+    "ITERATIONS": {
+     "to": "ITERATIONS",
+     "min": 10,
+     "max": 200
+    },
+    "progressa": {
+     "to": "progressa",
+     "min": 0,
+     "max": 5
+    },
+    "RADIUS": {
+     "to": "RADIUS",
+     "min": 1,
+     "max": 30
+    },
+    "bright": {
+     "to": "bright",
+     "min": 1,
+     "max": 3
+    },
+    "alpha": {
+     "to": "alpha",
+     "min": 0,
+     "max": 1
+    },
+    "blendMode": {
+     "to": "blendMode",
+     "values": {
+      "0": 0,
+      "1": 1,
+      "2": 2
+     }
+    }
    }
   }
  }

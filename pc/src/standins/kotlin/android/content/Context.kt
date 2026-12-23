@@ -84,7 +84,14 @@ class DisplayMetrics { var density = 2f; var widthPixels = 2560; var heightPixel
 object ContentResolver {
     fun file(uri: Uri): File? = uri.toFile()
     fun openInputStream(uri: Uri): InputStream? = file(uri)?.takeIf { it.isFile }?.inputStream()
-    fun openOutputStream(uri: Uri, mode: String = "w"): OutputStream? = file(uri)?.let { it.parentFile?.mkdirs(); java.io.FileOutputStream(it, mode.contains("a")) }
+    fun openOutputStream(uri: Uri, mode: String = "w"): OutputStream? = file(uri)?.let {
+        it.parentFile?.mkdirs()
+        when {
+            mode.contains("a") -> java.io.FileOutputStream(it, true)
+            mode.contains("r") && !mode.contains("t") -> java.nio.file.Files.newOutputStream(it.toPath(), java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.WRITE)
+            else -> java.io.FileOutputStream(it, false)
+        }
+    }
     fun getType(uri: Uri): String? = file(uri)?.let { Desk.mime(it.name) ?: java.net.URLConnection.guessContentTypeFromName(it.name) }
     fun delete(uri: Uri, where: String?, args: Array<String>?): Int = if (file(uri)?.delete() == true) 1 else 0
     fun query(uri: Uri, projection: Array<String>?, selection: String?, args: Array<String>?, sort: String?): android.database.Cursor? = app.absentmotion.desk.DeskGallery.query(uri, projection, selection, args) ?: fileQuery(uri, projection)
@@ -124,7 +131,12 @@ object ContentResolver {
         val side = maxOf(size.width, size.height)
         val video = Desk.mime(f.name)?.startsWith("video/") == true
         val img = if (video) app.absentmotion.desk.DeskMedia.frame(f, 0, side)
-            else android.graphics.BitmapFactory.decodeThumb(f, side)?.let { android.graphics.Bitmap.createScaledBitmap(it, side, (side * it.height / it.width.coerceAtLeast(1)).coerceAtLeast(1), true).image }
+            else android.graphics.BitmapFactory.decodeThumb(f, side)?.let {
+                val scale = minOf(size.width.toFloat() / it.width.coerceAtLeast(1), size.height.toFloat() / it.height.coerceAtLeast(1))
+                val tw = (it.width * scale).toInt().coerceAtLeast(1)
+                val th = (it.height * scale).toInt().coerceAtLeast(1)
+                android.graphics.Bitmap.createScaledBitmap(it, tw, th, true).image
+            }
                 ?.let { upright(it, androidx.exifinterface.media.ExifInterface(f).getAttributeInt(androidx.exifinterface.media.ExifInterface.TAG_ORIENTATION, 1)) }
         return android.graphics.Bitmap((img ?: throw java.io.IOException("No thumbnail")).let { src -> java.awt.image.BufferedImage(src.width, src.height, java.awt.image.BufferedImage.TYPE_INT_ARGB).also { it.createGraphics().apply { drawImage(src, 0, 0, null); dispose() } } })
     }
@@ -134,15 +146,21 @@ object ContentResolver {
 
 fun Desk.mime(name: String): String? = when (name.substringAfterLast('.', "").lowercase()) {
     "mp4", "m4v" -> "video/mp4"; "mov" -> "video/quicktime"; "webm" -> "video/webm"; "mkv" -> "video/x-matroska"
-    "avi" -> "video/x-msvideo"; "wmv" -> "video/x-ms-wmv"; "asf" -> "video/x-ms-asf"
+    "avi" -> "video/x-msvideo"; "wmv" -> "video/x-ms-wmv"; "asf" -> "video/x-ms-asf"; "3gp" -> "video/3gpp"; "3g2" -> "video/3gpp2"; "mts", "m2ts" -> "video/mp2t"
     "png" -> "image/png"; "jpg", "jpeg" -> "image/jpeg"; "webp" -> "image/webp"; "gif" -> "image/gif"; "svg" -> "image/svg+xml"
-    "mp3" -> "audio/mpeg"; "wav" -> "audio/wav"; "m4a", "aac" -> "audio/mp4"; "ogg", "opus" -> "audio/ogg"; "flac" -> "audio/flac"; "wma" -> "audio/x-ms-wma"
+    "mp3" -> "audio/mpeg"; "wav" -> "audio/wav"; "m4a", "m4b", "aac" -> "audio/mp4"; "ogg", "oga", "opus" -> "audio/ogg"; "flac" -> "audio/flac"; "wma" -> "audio/x-ms-wma"
+    "aif", "aiff", "aifc" -> "audio/aiff"; "caf" -> "audio/x-caf"; "amr" -> "audio/amr"; "mka" -> "audio/x-matroska"; "weba" -> "audio/webm"
     "xml" -> "text/xml"; "json" -> "application/json"; "zip" -> "application/zip"
     else -> null
 }
 
 class SharedPreferences private constructor(private val file: File) {
-    private val props = Properties().apply { if (file.isFile) runCatching { file.inputStream().use(::load) } }
+    private val backup = File(file.parentFile, file.name + ".bak")
+    private val loaded: Boolean
+    private val props = Properties().apply {
+        val candidates = listOf(file, backup).filter { it.isFile && it.length() > 0 }
+        loaded = candidates.isEmpty() || candidates.any { f -> runCatching { clear(); f.inputStream().use(::load) }.isSuccess }
+    }
 
     fun getString(key: String, default: String?): String? = synchronized(props) { props.getProperty(key) ?: default }
     fun getInt(key: String, default: Int): Int = getString(key, null)?.toIntOrNull() ?: default
@@ -168,13 +186,28 @@ class SharedPreferences private constructor(private val file: File) {
         fun remove(key: String) = apply { puts[key] = null }
         fun clear() = apply { clear = true }
         fun commit(): Boolean = synchronized(props) {
+            if (!loaded && file.isFile && file.length() > 0 && puts.isEmpty()) return@synchronized false
             if (clear) props.clear()
             puts.forEach { (k, v) -> if (v == null) props.remove(k) else props.setProperty(k, v) }
             runCatching {
                 file.parentFile.mkdirs()
                 val temp = File(file.parentFile, file.name + ".tmp")
                 temp.outputStream().use { props.store(it, null) }
-                java.nio.file.Files.move(temp.toPath(), file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE)
+                var moved = false
+                for (attempt in 0..2) {
+                    moved = runCatching {
+                        java.nio.file.Files.move(temp.toPath(), file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE)
+                    }.isSuccess
+                    if (moved) break
+                    Thread.sleep(15)
+                }
+                if (!moved) {
+                    moved = runCatching {
+                        java.nio.file.Files.move(temp.toPath(), file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+                    }.isSuccess
+                }
+                if (!moved) file.outputStream().use { props.store(it, null) }
+                if (loaded) runCatching { file.copyTo(backup, overwrite = true) }
             }.isSuccess
         }
         fun apply() { commit() }

@@ -527,6 +527,45 @@
     }
    }
   },
+  "bitwisecorruption": {
+   "description": "Applique des artefacts de databending avec des opérations binaires sur les octets, des échanges de pixels par XOR de coordonnées, des décalages de lignes de blocs avec rebouclage, une quantification des macroblocs et une corruption de la chrominance YCbCr.",
+   "name": "Corruption binaire",
+   "params": {
+    "amount": {
+     "label": "Quantité"
+    },
+    "bits": {
+     "label": "Bits"
+    },
+    "blockSize": {
+     "label": "Taille des blocs"
+    },
+    "chromaShift": {
+     "label": "Décalage de chrominance"
+    },
+    "coordXor": {
+     "label": "XOR des coordonnées"
+    },
+    "operation": {
+     "label": "Opération",
+     "options": [
+      "XOR",
+      "AND",
+      "OR",
+      "Décalage"
+     ]
+    },
+    "quantize": {
+     "label": "Niveaux de quantification"
+    },
+    "rate": {
+     "label": "Cadence"
+    },
+    "seed": {
+     "label": "Graine"
+    }
+   }
+  },
   "blink": {
    "description": "Affiche et masque le calque plusieurs fois par seconde.",
    "name": "Clignotement",
@@ -638,14 +677,64 @@
    "description": "Enveloppe le calque autour d’une boîte dont vous choisissez la largeur, la hauteur et la profondeur.",
    "name": "Boîte",
    "params": {
+    "alElev": {
+     "label": "Élévation"
+    },
+    "alLight": {
+     "label": "Direction"
+    },
+    "alZ": {
+     "label": "Position Z"
+    },
+    "alight": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
+    "ambient": {
+     "label": "Ambiant"
+    },
     "depth": {
      "label": "Profondeur"
+    },
+    "faceStyle": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
+    "glossiness": {
+     "label": "Netteté du reflet"
     },
     "height": {
      "label": "Hauteur"
     },
     "light": {
      "label": "Angle de la lumière"
+    },
+    "lightColor": {
+     "label": "Couleur de la lumière"
+    },
+    "lightHeight": {
+     "label": "Hauteur de la lumière"
+    },
+    "lightStyle": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
+    "lighting": {
+     "label": "Éclairage",
+     "options": [
+      "Classique",
+      "Doux",
+      "Direct"
+     ]
     },
     "perspective": {
      "label": "Perspective"
@@ -674,28 +763,21 @@
     "smoothing": {
      "label": "Lissage"
     },
-    "width": {
-     "label": "Largeur"
-    },
-    "lighting": {
-     "label": "Éclairage",
+    "texAnchor": {
+     "label": "Ancrage de la texture",
      "options": [
-      "Classique",
-      "Doux",
-      "Direct"
+      "Centre",
+      "Coin"
      ]
     },
-    "ambient": {
-     "label": "Ambiant"
+    "texAngle": {
+     "label": "Angle de la texture"
     },
-    "lightHeight": {
-     "label": "Hauteur de la lumière"
+    "texCrop": {
+     "label": "Recadrage de la texture"
     },
-    "lightColor": {
-     "label": "Couleur de la lumière"
-    },
-    "glossiness": {
-     "label": "Netteté du reflet"
+    "texMirror": {
+     "label": "Miroir"
     },
     "texMode": {
      "label": "Texture",
@@ -705,60 +787,17 @@
       "Étirer"
      ]
     },
+    "texOffset": {
+     "label": "Décalage de la texture"
+    },
     "texRepeatX": {
      "label": "Répétition X"
     },
     "texRepeatY": {
      "label": "Répétition Y"
     },
-    "texMirror": {
-     "label": "Miroir"
-    },
-    "texAngle": {
-     "label": "Angle de la texture"
-    },
-    "texOffset": {
-     "label": "Décalage de la texture"
-    },
-    "texCrop": {
-     "label": "Recadrage de la texture"
-    },
-    "texAnchor": {
-     "label": "Ancrage de la texture",
-     "options": [
-      "Centre",
-      "Coin"
-     ]
-    },
-    "alight": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
-    },
-    "alZ": {
-     "label": "Position Z"
-    },
-    "alLight": {
-     "label": "Direction"
-    },
-    "alElev": {
-     "label": "Élévation"
-    },
-    "faceStyle": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
-    },
-    "lightStyle": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
+    "width": {
+     "label": "Largeur"
     }
    }
   },
@@ -814,6 +853,58 @@
     }
    }
   },
+  "brokenglass": {
+   "description": "Brise l’image comme une vitre frappée au point d’impact : les fissures s’en écartent, puis les éclats se détachent et volent en tous sens, en tournant en 3D et en tombant. Animez Progression de 0 à 100 % pour passer de la vitre intacte aux morceaux en vol. Les projets enregistrés gardent le style Classique.",
+   "name": "Verre brisé",
+   "params": {
+    "crackBright": {
+     "label": "Luminosité des fissures"
+    },
+    "crackWidth": {
+     "label": "Largeur des fissures"
+    },
+    "cracks": {
+     "label": "Lignes de fissure"
+    },
+    "debris": {
+     "label": "Éclats"
+    },
+    "edges": {
+     "label": "Reflet des bords"
+    },
+    "force": {
+     "label": "Force"
+    },
+    "gravity": {
+     "label": "Gravité"
+    },
+    "impact": {
+     "label": "Point d’impact"
+    },
+    "pieces": {
+     "label": "Morceaux"
+    },
+    "progress": {
+     "label": "Progression"
+    },
+    "seed": {
+     "label": "Graine"
+    },
+    "spin": {
+     "label": "Rotation"
+    },
+    "style": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Éclatement"
+     ]
+    },
+    "tilt": {
+     "label": "Inclinaison 3D"
+    }
+   }
+  },
   "bulge": {
    "description": "Bombe le calque comme une lentille (Intensité positive) ou le pince vers le Centre (négative), dans un cercle dont le Rayon est une part de la taille du calque. Avec Mesurer sur Écran, Rayon devient une part de l’écran. Avec Atténuation sur Douce, la lentille se fond plus doucement dans le reste du calque.",
    "name": "Pincement et bombement",
@@ -824,6 +915,13 @@
     "center": {
      "label": "Centre"
     },
+    "curve": {
+     "label": "Atténuation",
+     "options": [
+      "Classique",
+      "Douce"
+     ]
+    },
     "radius": {
      "label": "Rayon"
     },
@@ -832,13 +930,6 @@
      "options": [
       "Calque",
       "Écran"
-     ]
-    },
-    "curve": {
-     "label": "Atténuation",
-     "options": [
-      "Classique",
-      "Douce"
      ]
     }
    }
@@ -864,15 +955,100 @@
     }
    }
   },
+  "bumpmap2": {
+   "description": "Éclaire le calque avec un reflet déplaçable et un choix de six textures de surface.",
+   "name": "Placage de relief 2",
+   "params": {
+    "ambient": {
+     "label": "Ambiant"
+    },
+    "coloring": {
+     "label": "Coloration",
+     "options": [
+      "Noir",
+      "Couleur du calque",
+      "Couleur de la texture"
+     ]
+    },
+    "height": {
+     "label": "Hauteur"
+    },
+    "legacy": {
+     "label": "Anciennes coordonnées"
+    },
+    "lightColor": {
+     "label": "Couleur de la lumière"
+    },
+    "lightDepth": {
+     "label": "Profondeur de la lumière"
+    },
+    "lightDirection": {
+     "label": "Direction de la lumière"
+    },
+    "lightIntensity": {
+     "label": "Intensité de la lumière"
+    },
+    "mirror": {
+     "label": "Miroir"
+    },
+    "shadingType": {
+     "label": "Type d'ombrage",
+     "options": [
+      "Diffus",
+      "Diffus et spéculaire"
+     ]
+    },
+    "shine": {
+     "label": "Brillance"
+    },
+    "shineColor": {
+     "label": "Couleur de la brillance"
+    },
+    "smoothing": {
+     "label": "Lissage"
+    },
+    "spec": {
+     "label": "Spéculaire"
+    },
+    "texture": {
+     "label": "Texture",
+     "options": [
+      "Aucune",
+      "Trame de toile",
+      "Cuir froissé",
+      "Terre craquelée",
+      "Plâtre brut",
+      "Lattes de bois",
+      "Stuc à panneaux",
+      "Luminosité du calque"
+     ]
+    },
+    "textureAngle": {
+     "label": "Angle de la texture"
+    },
+    "textureColor": {
+     "label": "Couleur de la texture"
+    },
+    "textureCrop": {
+     "label": "Recadrage de la texture"
+    },
+    "textureScale": {
+     "label": "Échelle de la texture"
+    },
+    "textureStretch": {
+     "label": "Étirement de la texture"
+    }
+   }
+  },
   "cartoon": {
    "description": "Réduit les couleurs à quelques paliers et trace des contours là où l'image change brusquement. Intensité règle le nombre de bords qui reçoivent un contour.",
    "name": "Dessin animé",
    "params": {
-    "strength": {
-     "label": "Intensité"
-    },
     "color": {
      "label": "Couleur du contour"
+    },
+    "strength": {
+     "label": "Intensité"
     }
    }
   },
@@ -880,26 +1056,26 @@
    "description": "Reconstruit l'image à partir de ses couches rouge, verte et bleue : chaque couche ajoute sa propre couleur, puis Gamma courbe chaque couche et Décalage les monte ou les baisse toutes.",
    "name": "Mélangeur de couches",
    "params": {
-    "red": {
-     "label": "Rouge"
-    },
-    "green": {
-     "label": "Vert"
-    },
     "blue": {
      "label": "Bleu"
-    },
-    "gammaRed": {
-     "label": "Gamma rouge"
-    },
-    "gammaGreen": {
-     "label": "Gamma vert"
     },
     "gammaBlue": {
      "label": "Gamma bleu"
     },
+    "gammaGreen": {
+     "label": "Gamma vert"
+    },
+    "gammaRed": {
+     "label": "Gamma rouge"
+    },
+    "green": {
+     "label": "Vert"
+    },
     "offset": {
      "label": "Décalage"
+    },
+    "red": {
+     "label": "Rouge"
     }
    }
   },
@@ -1018,11 +1194,11 @@
     "angle": {
      "label": "Angle"
     },
-    "color": {
-     "label": "Couleur"
-    },
     "cells": {
      "label": "Nombre"
+    },
+    "color": {
+     "label": "Couleur"
     },
     "offset": {
      "label": "Décalage"
@@ -1051,14 +1227,14 @@
     "key": {
      "label": "Couleur à supprimer"
     },
-    "softness": {
-     "label": "Douceur"
-    },
-    "tolerance": {
-     "label": "Tolérance"
-    },
     "luma": {
      "label": "Poids de la luminance"
+    },
+    "neutralLuma": {
+     "label": "Luminance neutre"
+    },
+    "softness": {
+     "label": "Douceur"
     },
     "style": {
      "label": "Style",
@@ -1066,6 +1242,9 @@
       "Classique",
       "Standard"
      ]
+    },
+    "tolerance": {
+     "label": "Tolérance"
     }
    }
   },
@@ -1114,15 +1293,15 @@
     "radius": {
      "label": "Rayon"
     },
-    "strength": {
-     "label": "Intensité"
-    },
     "reach": {
      "label": "Mesurer sur",
      "options": [
       "Calque",
       "Écran"
      ]
+    },
+    "strength": {
+     "label": "Intensité"
     },
     "style": {
      "label": "Style",
@@ -1146,8 +1325,14 @@
     "contrast": {
      "label": "Contraste"
     },
+    "gain": {
+     "label": "Intensité"
+    },
     "intensity": {
      "label": "Intensité"
+    },
+    "legacy": {
+     "label": "Anciennes coordonnées"
     },
     "octaves": {
      "label": "Octaves"
@@ -1173,6 +1358,13 @@
    "description": "Redessine le calque comme une impression de magazine : des points cyan, magenta, jaunes et noirs sur quatre trames inclinées.",
    "name": "Trame de points CMJN",
    "params": {
+    "alight": {
+     "label": "Disposition",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
     "amount": {
      "label": "Quantité"
     },
@@ -1194,13 +1386,84 @@
       "Classique",
       "Net"
      ]
-    },
-    "alight": {
-     "label": "Disposition",
+    }
+   }
+  },
+  "codedisintegration": {
+   "description": "Fait avancer un front de désintégration sur le calque et décode les pixels en colonnes de code numérique qui tombent, avec des têtes lumineuses et des traînées qui s’estompent.",
+   "name": "Désintégration en code",
+   "params": {
+    "background": {
+     "label": "Arrière-plan",
      "options": [
-      "Classique",
-      "Standard"
+      "Transparent",
+      "Sombre"
      ]
+    },
+    "bandWidth": {
+     "label": "Largeur de bande"
+    },
+    "cellSize": {
+     "label": "Taille des cellules"
+    },
+    "changeRate": {
+     "label": "Cadence des glyphes"
+    },
+    "codeColor": {
+     "label": "Couleur du code"
+    },
+    "direction": {
+     "label": "Direction",
+     "options": [
+      "De haut en bas",
+      "De bas en haut",
+      "De gauche à droite",
+      "Dissolution",
+      "Luminosité"
+     ]
+    },
+    "fallSpeed": {
+     "label": "Vitesse de chute"
+    },
+    "headGlow": {
+     "label": "Lueur des têtes"
+    },
+    "keepColor": {
+     "label": "Conserver la couleur de l’image"
+    },
+    "progress": {
+     "label": "Progression"
+    },
+    "seed": {
+     "label": "Graine"
+    },
+    "trailLength": {
+     "label": "Longueur des traînées"
+    }
+   }
+  },
+  "collider2d": {
+   "aliases": [
+    "Collision",
+    "Mur",
+    "Zone de contact"
+   ],
+   "description": "Un mur invisible pour le contrôleur de sprite et la physique du texte. Ajoutez-le à n'importe quel calque, un calque nul convient bien, et choisissez un carré, un triangle ou un cercle avec sa propre largeur et hauteur ; il se déplace, pivote et change d'échelle avec le calque. Le contour n'apparaît que lorsque le calque est sélectionné ou que le contrôleur est ouvert, et la collision ne change jamais l'aspect ni l'export du calque.",
+   "name": "Collision 2D",
+   "params": {
+    "height": {
+     "label": "Hauteur"
+    },
+    "shape": {
+     "label": "Forme",
+     "options": [
+      "Carré",
+      "Triangle",
+      "Cercle"
+     ]
+    },
+    "width": {
+     "label": "Largeur"
     }
    }
   },
@@ -1235,11 +1498,11 @@
     "midtones": {
      "label": "Tons moyens"
     },
-    "shadows": {
-     "label": "Ombres"
-    },
     "preserve": {
      "label": "Conserver la luminosité"
+    },
+    "shadows": {
+     "label": "Ombres"
     },
     "style": {
      "label": "Style",
@@ -1344,15 +1607,15 @@
     "fill": {
      "label": "Remplissage"
     },
+    "offset": {
+     "label": "Décalage"
+    },
     "spread": {
      "label": "Étendue",
      "options": [
       "Flou",
       "Distance"
      ]
-    },
-    "offset": {
-     "label": "Décalage"
     }
    }
   },
@@ -1375,11 +1638,11 @@
     "fill": {
      "label": "Remplissage"
     },
+    "offset": {
+     "label": "Décalage"
+    },
     "phase": {
      "label": "Phase"
-    },
-    "width": {
-     "label": "Largeur"
     },
     "spread": {
      "label": "Étendue",
@@ -1388,8 +1651,8 @@
       "Distance"
      ]
     },
-    "offset": {
-     "label": "Décalage"
+    "width": {
+     "label": "Largeur"
     }
    }
   },
@@ -1397,6 +1660,13 @@
    "description": "Dessine des bandes de papier superposées dont la hauteur suit la luminosité ou l’opacité du calque, comme un paysage de crêtes.",
    "name": "Bandes de contour",
    "params": {
+    "alight": {
+     "label": "Disposition",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
     "angle": {
      "label": "Angle"
     },
@@ -1437,9 +1707,6 @@
     "phase": {
      "label": "Phase"
     },
-    "thickness": {
-     "label": "Épaisseur"
-    },
     "style": {
      "label": "Style",
      "options": [
@@ -1447,12 +1714,8 @@
       "Empilé"
      ]
     },
-    "alight": {
-     "label": "Disposition",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
+    "thickness": {
+     "label": "Épaisseur"
     }
    }
   },
@@ -1518,8 +1781,47 @@
    "description": "Place le calque sur trois barres qui se croisent au centre.",
    "name": "Croix à trois axes",
    "params": {
+    "alElev": {
+     "label": "Élévation"
+    },
+    "alLight": {
+     "label": "Direction"
+    },
+    "alZ": {
+     "label": "Position Z"
+    },
+    "alight": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
+    "ambient": {
+     "label": "Ambiant"
+    },
+    "glossiness": {
+     "label": "Netteté du reflet"
+    },
+    "keep": {
+     "label": "Conserver le calque"
+    },
     "light": {
      "label": "Angle de la lumière"
+    },
+    "lightColor": {
+     "label": "Couleur de la lumière"
+    },
+    "lightHeight": {
+     "label": "Hauteur de la lumière"
+    },
+    "lighting": {
+     "label": "Éclairage",
+     "options": [
+      "Classique",
+      "Doux",
+      "Direct"
+     ]
     },
     "perspective": {
      "label": "Perspective"
@@ -1551,31 +1853,28 @@
     "smoothing": {
      "label": "Lissage"
     },
-    "thickness": {
-     "label": "Épaisseur"
-    },
-    "keep": {
-     "label": "Conserver le calque"
-    },
-    "lighting": {
-     "label": "Éclairage",
+    "style": {
+     "label": "Style",
      "options": [
       "Classique",
-      "Doux",
-      "Direct"
+      "Standard"
      ]
     },
-    "ambient": {
-     "label": "Ambiant"
+    "texAnchor": {
+     "label": "Ancrage de la texture",
+     "options": [
+      "Centre",
+      "Coin"
+     ]
     },
-    "lightHeight": {
-     "label": "Hauteur de la lumière"
+    "texAngle": {
+     "label": "Angle de la texture"
     },
-    "lightColor": {
-     "label": "Couleur de la lumière"
+    "texCrop": {
+     "label": "Recadrage de la texture"
     },
-    "glossiness": {
-     "label": "Netteté du reflet"
+    "texMirror": {
+     "label": "Miroir"
     },
     "texMode": {
      "label": "Texture",
@@ -1585,37 +1884,46 @@
       "Étirer"
      ]
     },
+    "texOffset": {
+     "label": "Décalage de la texture"
+    },
     "texRepeatX": {
      "label": "Répétition X"
     },
     "texRepeatY": {
      "label": "Répétition Y"
     },
-    "texMirror": {
-     "label": "Miroir"
+    "thickness": {
+     "label": "Épaisseur"
+    }
+   }
+  },
+  "cube": {
+   "description": "Enveloppe le calque sur toutes les faces d’un cube orientable en 3D, avec lumière et profondeur.",
+   "name": "Cube",
+   "params": {
+    "alDepth": {
+     "label": "Profondeur"
     },
-    "texAngle": {
-     "label": "Angle de la texture"
+    "alElev": {
+     "label": "Élévation"
     },
-    "texOffset": {
-     "label": "Décalage de la texture"
+    "alHeight": {
+     "label": "Hauteur"
     },
-    "texCrop": {
-     "label": "Recadrage de la texture"
+    "alLight": {
+     "label": "Direction"
     },
-    "texAnchor": {
-     "label": "Ancrage de la texture",
+    "alShading": {
+     "label": "Ombrage",
      "options": [
-      "Centre",
-      "Coin"
+      "Plat",
+      "Lumière ponctuelle",
+      "Lumière directionnelle"
      ]
     },
-    "style": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
+    "alZ": {
+     "label": "Position Z"
     },
     "alight": {
      "label": "Style",
@@ -1624,26 +1932,40 @@
       "Standard"
      ]
     },
-    "alZ": {
-     "label": "Position Z"
+    "ambient": {
+     "label": "Ambiant"
     },
-    "alLight": {
-     "label": "Direction"
-    },
-    "alElev": {
-     "label": "Élévation"
-    }
-   }
-  },
-  "cube": {
-   "description": "Applique le calque sur chaque face d’un cube tournant aux bords arrondis et éclairés.",
-   "name": "Cube",
-   "params": {
     "edge": {
-     "label": "Taille"
+     "label": "Largeur"
+    },
+    "glossiness": {
+     "label": "Brillance"
     },
     "light": {
      "label": "Angle de la lumière"
+    },
+    "lightColor": {
+     "label": "Couleur"
+    },
+    "lightHeight": {
+     "label": "Hauteur de la lumière"
+    },
+    "lighting": {
+     "label": "Éclairage",
+     "options": [
+      "Classique",
+      "Doux",
+      "Direct"
+     ]
+    },
+    "orientA": {
+     "label": "Orientation α"
+    },
+    "orientB": {
+     "label": "Orientation β"
+    },
+    "orientG": {
+     "label": "Orientation γ"
     },
     "perspective": {
      "label": "Perspective"
@@ -1664,7 +1986,7 @@
      "label": "Échelle"
     },
     "shading": {
-     "label": "Ombrage"
+     "label": "Intensité de la lumière"
     },
     "shine": {
      "label": "Brillance"
@@ -1672,25 +1994,28 @@
     "smoothing": {
      "label": "Lissage"
     },
-    "lighting": {
-     "label": "Éclairage",
+    "style": {
+     "label": "Style",
      "options": [
       "Classique",
-      "Doux",
-      "Direct"
+      "Standard"
      ]
     },
-    "ambient": {
-     "label": "Ambiant"
+    "texAnchor": {
+     "label": "Ancrage de la texture",
+     "options": [
+      "Centre",
+      "Coin"
+     ]
     },
-    "lightHeight": {
-     "label": "Hauteur de la lumière"
+    "texAngle": {
+     "label": "Angle de la texture"
     },
-    "lightColor": {
-     "label": "Couleur de la lumière"
+    "texCrop": {
+     "label": "Rognage"
     },
-    "glossiness": {
-     "label": "Netteté du reflet"
+    "texMirror": {
+     "label": "Miroir"
     },
     "texMode": {
      "label": "Texture",
@@ -1700,59 +2025,14 @@
       "Étirer"
      ]
     },
+    "texOffset": {
+     "label": "Décalage de la texture"
+    },
     "texRepeatX": {
      "label": "Répétition X"
     },
     "texRepeatY": {
      "label": "Répétition Y"
-    },
-    "texMirror": {
-     "label": "Miroir"
-    },
-    "texAngle": {
-     "label": "Angle de la texture"
-    },
-    "texOffset": {
-     "label": "Décalage de la texture"
-    },
-    "texCrop": {
-     "label": "Recadrage de la texture"
-    },
-    "texAnchor": {
-     "label": "Ancrage de la texture",
-     "options": [
-      "Centre",
-      "Coin"
-     ]
-    },
-    "style": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
-    },
-    "alight": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
-    },
-    "alZ": {
-     "label": "Position Z"
-    },
-    "alLight": {
-     "label": "Direction"
-    },
-    "alElev": {
-     "label": "Élévation"
-    },
-    "alHeight": {
-     "label": "Hauteur"
-    },
-    "alDepth": {
-     "label": "Profondeur"
     }
    }
   },
@@ -1774,6 +2054,13 @@
       "Bas"
      ]
     },
+    "edgeStyle": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
     "offset": {
      "label": "Décalage"
     },
@@ -1782,13 +2069,6 @@
     },
     "stretch": {
      "label": "Étirement"
-    },
-    "edgeStyle": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
     }
    }
   },
@@ -1796,11 +2076,47 @@
    "description": "Applique le calque autour d’un cylindre et sur ses extrémités circulaires.",
    "name": "Cylindre",
    "params": {
+    "alElev": {
+     "label": "Élévation"
+    },
+    "alLight": {
+     "label": "Direction"
+    },
+    "alZ": {
+     "label": "Position Z"
+    },
+    "alight": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
+    "ambient": {
+     "label": "Ambiant"
+    },
+    "glossiness": {
+     "label": "Netteté du reflet"
+    },
     "height": {
      "label": "Hauteur"
     },
     "light": {
      "label": "Angle de la lumière"
+    },
+    "lightColor": {
+     "label": "Couleur de la lumière"
+    },
+    "lightHeight": {
+     "label": "Hauteur de la lumière"
+    },
+    "lighting": {
+     "label": "Éclairage",
+     "options": [
+      "Classique",
+      "Doux",
+      "Direct"
+     ]
     },
     "perspective": {
      "label": "Perspective"
@@ -1832,25 +2148,21 @@
     "smoothing": {
      "label": "Lissage"
     },
-    "lighting": {
-     "label": "Éclairage",
+    "texAnchor": {
+     "label": "Ancrage de la texture",
      "options": [
-      "Classique",
-      "Doux",
-      "Direct"
+      "Centre",
+      "Coin"
      ]
     },
-    "ambient": {
-     "label": "Ambiant"
+    "texAngle": {
+     "label": "Angle de la texture"
     },
-    "lightHeight": {
-     "label": "Hauteur de la lumière"
+    "texCrop": {
+     "label": "Recadrage de la texture"
     },
-    "lightColor": {
-     "label": "Couleur de la lumière"
-    },
-    "glossiness": {
-     "label": "Netteté du reflet"
+    "texMirror": {
+     "label": "Miroir"
     },
     "texMode": {
      "label": "Texture",
@@ -1860,46 +2172,14 @@
       "Étirer"
      ]
     },
+    "texOffset": {
+     "label": "Décalage de la texture"
+    },
     "texRepeatX": {
      "label": "Répétition X"
     },
     "texRepeatY": {
      "label": "Répétition Y"
-    },
-    "texMirror": {
-     "label": "Miroir"
-    },
-    "texAngle": {
-     "label": "Angle de la texture"
-    },
-    "texOffset": {
-     "label": "Décalage de la texture"
-    },
-    "texCrop": {
-     "label": "Recadrage de la texture"
-    },
-    "texAnchor": {
-     "label": "Ancrage de la texture",
-     "options": [
-      "Centre",
-      "Coin"
-     ]
-    },
-    "alight": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
-    },
-    "alZ": {
-     "label": "Position Z"
-    },
-    "alLight": {
-     "label": "Direction"
-    },
-    "alElev": {
-     "label": "Élévation"
     }
    }
   },
@@ -1919,15 +2199,15 @@
     "color": {
      "label": "Couleur"
     },
-    "threshold": {
-     "label": "Seuil"
-    },
     "style": {
      "label": "Style",
      "options": [
       "Classique",
       "Standard"
      ]
+    },
+    "threshold": {
+     "label": "Seuil"
     }
    }
   },
@@ -1965,6 +2245,9 @@
     "blur": {
      "label": "Rayon"
     },
+    "exposure": {
+     "label": "Exposition"
+    },
     "falloff": {
      "label": "Atténuation"
     },
@@ -1976,6 +2259,9 @@
     },
     "intensity": {
      "label": "Intensité"
+    },
+    "knee": {
+     "label": "Douceur du seuil"
     },
     "limit": {
      "label": "Seuil"
@@ -1998,6 +2284,16 @@
     "softness": {
      "label": "Douceur du seuil"
     },
+    "style": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
+    "threshold": {
+     "label": "Seuil"
+    },
     "tint": {
      "label": "Couleur de teinte"
     },
@@ -2006,22 +2302,6 @@
     },
     "vibrance": {
      "label": "Vibrance"
-    },
-    "exposure": {
-     "label": "Exposition"
-    },
-    "threshold": {
-     "label": "Seuil"
-    },
-    "knee": {
-     "label": "Douceur du seuil"
-    },
-    "style": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
     }
    }
   },
@@ -2053,11 +2333,11 @@
    "description": "Masque les parties du calque qui ressemblent aux calques situés derrière, pour ne garder que ce qui diffère. Seuil règle à quel point un point doit différer pour rester et Contour progressif adoucit le bord.",
    "name": "Cache de différence",
    "params": {
-    "threshold": {
-     "label": "Seuil"
-    },
     "feather": {
      "label": "Contour progressif"
+    },
+    "threshold": {
+     "label": "Seuil"
     }
    }
   },
@@ -2109,6 +2389,13 @@
     "offset": {
      "label": "Décalage"
     },
+    "style": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
     "xchannel": {
      "label": "X",
      "options": [
@@ -2125,13 +2412,6 @@
       "G",
       "B",
       "Luminance"
-     ]
-    },
-    "style": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
      ]
     }
    }
@@ -2175,6 +2455,9 @@
     "density": {
      "label": "Densité"
     },
+    "dotRadius": {
+     "label": "Rayon"
+    },
     "feather": {
      "label": "Contour progressif"
     },
@@ -2187,17 +2470,14 @@
     "phase": {
      "label": "Phase"
     },
-    "dotRadius": {
-     "label": "Rayon"
-    },
-    "zoom": {
-     "label": "Échelle"
-    },
     "seed": {
      "label": "Graine"
     },
     "slack": {
      "label": "Relâchement"
+    },
+    "zoom": {
+     "label": "Échelle"
     }
    }
   },
@@ -2233,14 +2513,14 @@
     "opacity": {
      "label": "Opacité"
     },
+    "spread": {
+     "label": "Étendue"
+    },
     "x": {
      "label": "Décalage X"
     },
     "y": {
      "label": "Décalage Y"
-    },
-    "spread": {
-     "label": "Étendue"
     }
    }
   },
@@ -2269,15 +2549,15 @@
     "alpha": {
      "label": "Alpha"
     },
+    "count": {
+     "label": "Nombre"
+    },
     "mode": {
      "label": "Composition",
      "options": [
       "Au-dessus",
       "Derrière"
      ]
-    },
-    "count": {
-     "label": "Nombre"
     },
     "seconds": {
      "label": "Secondes"
@@ -2298,6 +2578,12 @@
    "description": "Des lignes claires là où l’image change, sombres ailleurs. Encre trace des lignes sombres sur du blanc ; Couleur garde les couleurs de l'image sur les bords.",
    "name": "Tracé des contours",
    "params": {
+    "invert": {
+     "label": "Inverser"
+    },
+    "spacing": {
+     "label": "Lissage"
+    },
     "strength": {
      "label": "Intensité"
     },
@@ -2309,14 +2595,8 @@
       "Couleur"
      ]
     },
-    "spacing": {
-     "label": "Lissage"
-    },
     "threshold": {
      "label": "Seuil"
-    },
-    "invert": {
-     "label": "Inverser"
     }
    }
   },
@@ -2342,29 +2622,23 @@
     "gamma": {
      "label": "Gamma"
     },
+    "hardEdges": {
+     "label": "Mélange des contours durs"
+    },
     "invert": {
      "label": "Inverser"
-    },
-    "own": {
-     "label": "Couleur de l’image"
-    },
-    "spread": {
-     "label": "Étendue"
-    },
-    "threshold": {
-     "label": "Seuil"
-    },
-    "tint": {
-     "label": "Teinte"
-    },
-    "tintColor": {
-     "label": "Couleur de teinte"
     },
     "mask": {
      "label": "Limiter au calque"
     },
+    "own": {
+     "label": "Couleur de l’image"
+    },
     "smoothing": {
      "label": "Lissage"
+    },
+    "spread": {
+     "label": "Étendue"
     },
     "strength": {
      "label": "Intensité"
@@ -2375,6 +2649,15 @@
       "Classique",
       "Standard"
      ]
+    },
+    "threshold": {
+     "label": "Seuil"
+    },
+    "tint": {
+     "label": "Teinte"
+    },
+    "tintColor": {
+     "label": "Couleur de teinte"
     }
    }
   },
@@ -2393,6 +2676,13 @@
     },
     "contourAngle": {
      "label": "Angle des contours"
+    },
+    "contourStyle": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Traits fins"
+     ]
     },
     "contours": {
      "label": "Afficher les contours"
@@ -2444,13 +2734,6 @@
     },
     "thickness": {
      "label": "Épaisseur"
-    },
-    "contourStyle": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Traits fins"
-     ]
     }
    }
   },
@@ -2458,11 +2741,47 @@
    "description": "Applique le calque autour d’une sphère que vous pouvez comprimer et aplatir.",
    "name": "Ellipsoïde",
    "params": {
+    "alElev": {
+     "label": "Élévation"
+    },
+    "alLight": {
+     "label": "Direction"
+    },
+    "alZ": {
+     "label": "Position Z"
+    },
+    "alight": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
+    "ambient": {
+     "label": "Ambiant"
+    },
     "flattenRatio": {
      "label": "Aplatissement"
     },
+    "glossiness": {
+     "label": "Netteté du reflet"
+    },
     "light": {
      "label": "Angle de la lumière"
+    },
+    "lightColor": {
+     "label": "Couleur de la lumière"
+    },
+    "lightHeight": {
+     "label": "Hauteur de la lumière"
+    },
+    "lighting": {
+     "label": "Éclairage",
+     "options": [
+      "Classique",
+      "Doux",
+      "Direct"
+     ]
     },
     "perspective": {
      "label": "Perspective"
@@ -2494,25 +2813,21 @@
     "squeezeRatio": {
      "label": "Compression"
     },
-    "lighting": {
-     "label": "Éclairage",
+    "texAnchor": {
+     "label": "Ancrage de la texture",
      "options": [
-      "Classique",
-      "Doux",
-      "Direct"
+      "Centre",
+      "Coin"
      ]
     },
-    "ambient": {
-     "label": "Ambiant"
+    "texAngle": {
+     "label": "Angle de la texture"
     },
-    "lightHeight": {
-     "label": "Hauteur de la lumière"
+    "texCrop": {
+     "label": "Recadrage de la texture"
     },
-    "lightColor": {
-     "label": "Couleur de la lumière"
-    },
-    "glossiness": {
-     "label": "Netteté du reflet"
+    "texMirror": {
+     "label": "Miroir"
     },
     "texMode": {
      "label": "Texture",
@@ -2522,46 +2837,14 @@
       "Étirer"
      ]
     },
+    "texOffset": {
+     "label": "Décalage de la texture"
+    },
     "texRepeatX": {
      "label": "Répétition X"
     },
     "texRepeatY": {
      "label": "Répétition Y"
-    },
-    "texMirror": {
-     "label": "Miroir"
-    },
-    "texAngle": {
-     "label": "Angle de la texture"
-    },
-    "texOffset": {
-     "label": "Décalage de la texture"
-    },
-    "texCrop": {
-     "label": "Recadrage de la texture"
-    },
-    "texAnchor": {
-     "label": "Ancrage de la texture",
-     "options": [
-      "Centre",
-      "Coin"
-     ]
-    },
-    "alight": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
-    },
-    "alZ": {
-     "label": "Position Z"
-    },
-    "alLight": {
-     "label": "Direction"
-    },
-    "alElev": {
-     "label": "Élévation"
     }
    }
   },
@@ -2705,8 +2988,8 @@
    "description": "Adoucit les bords alpha du calque en les faisant apparaître depuis le contour. Plus d’Itérations donnent un fondu plus doux et plus profond. Style Classique : Vers l’intérieur crée un fondu à l’intérieur du contour existant ; Flou alpha étend aussi le bord adouci à l’extérieur.",
    "name": "Contour progressif",
    "params": {
-    "strength": {
-     "label": "Intensité"
+    "iter": {
+     "label": "Itérations"
     },
     "mode": {
      "label": "Bords",
@@ -2715,8 +2998,8 @@
       "Flou alpha"
      ]
     },
-    "iter": {
-     "label": "Itérations"
+    "strength": {
+     "label": "Intensité"
     },
     "style": {
      "label": "Style",
@@ -2846,6 +3129,12 @@
    "description": "Fait pivoter le calque comme une carte en 3D, avec un dos transparent, une image ou une couleur.",
    "name": "Retourner le calque",
    "params": {
+    "alZ": {
+     "label": "Position Z"
+    },
+    "ambient": {
+     "label": "Ambiant"
+    },
     "axis": {
      "label": "Axe"
     },
@@ -2860,11 +3149,37 @@
     "backColor": {
      "label": "Couleur du dos"
     },
+    "depthTravel": {
+     "label": "Déplacement en profondeur"
+    },
+    "glossiness": {
+     "label": "Netteté du reflet"
+    },
     "light": {
      "label": "Angle de la lumière"
     },
+    "lightColor": {
+     "label": "Couleur de la lumière"
+    },
+    "lightHeight": {
+     "label": "Hauteur de la lumière"
+    },
+    "lighting": {
+     "label": "Éclairage",
+     "options": [
+      "Classique",
+      "Doux",
+      "Direct"
+     ]
+    },
     "perspective": {
      "label": "Perspective"
+    },
+    "pivot": {
+     "label": "Pivot"
+    },
+    "pivotDepth": {
+     "label": "Profondeur du pivot"
     },
     "position": {
      "label": "Position"
@@ -2887,31 +3202,28 @@
     "shine": {
      "label": "Brillance"
     },
-    "lighting": {
-     "label": "Éclairage",
+    "style": {
+     "label": "Style",
      "options": [
       "Classique",
-      "Doux",
-      "Direct"
+      "Standard"
      ]
     },
-    "ambient": {
-     "label": "Ambiant"
+    "texAnchor": {
+     "label": "Ancrage de la texture",
+     "options": [
+      "Centre",
+      "Coin"
+     ]
     },
-    "lightHeight": {
-     "label": "Hauteur de la lumière"
+    "texAngle": {
+     "label": "Angle de la texture"
     },
-    "lightColor": {
-     "label": "Couleur de la lumière"
+    "texCrop": {
+     "label": "Recadrage de la texture"
     },
-    "glossiness": {
-     "label": "Netteté du reflet"
-    },
-    "pivot": {
-     "label": "Pivot"
-    },
-    "pivotDepth": {
-     "label": "Profondeur du pivot"
+    "texMirror": {
+     "label": "Miroir"
     },
     "texMode": {
      "label": "Texture",
@@ -2921,40 +3233,14 @@
       "Étirer"
      ]
     },
+    "texOffset": {
+     "label": "Décalage de la texture"
+    },
     "texRepeatX": {
      "label": "Répétition X"
     },
     "texRepeatY": {
      "label": "Répétition Y"
-    },
-    "texMirror": {
-     "label": "Miroir"
-    },
-    "texAngle": {
-     "label": "Angle de la texture"
-    },
-    "texOffset": {
-     "label": "Décalage de la texture"
-    },
-    "texCrop": {
-     "label": "Recadrage de la texture"
-    },
-    "texAnchor": {
-     "label": "Ancrage de la texture",
-     "options": [
-      "Centre",
-      "Coin"
-     ]
-    },
-    "style": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
-    },
-    "alZ": {
-     "label": "Position Z"
     }
    }
   },
@@ -3006,6 +3292,13 @@
     "corner": {
      "label": "Décalage des coins"
     },
+    "falloff": {
+     "label": "Atténuation",
+     "options": [
+      "Distance",
+      "Douce"
+     ]
+    },
     "opacity": {
      "label": "Opacité"
     },
@@ -3024,19 +3317,15 @@
     "softness": {
      "label": "Douceur"
     },
-    "falloff": {
-     "label": "Atténuation",
-     "options": [
-      "Distance",
-      "Douce"
-     ]
-    },
     "style": {
      "label": "Style",
      "options": [
       "Classique",
       "Standard"
      ]
+    },
+    "wideBlend": {
+     "label": "Fusion large"
     }
    }
   },
@@ -3108,6 +3397,13 @@
     "scale": {
      "label": "Échelle"
     },
+    "screenSize": {
+     "label": "Taille selon",
+     "options": [
+      "Calque",
+      "Écran"
+     ]
+    },
     "screenSpace": {
      "label": "Espace écran"
     },
@@ -3116,13 +3412,6 @@
     },
     "strength": {
      "label": "Intensité"
-    },
-    "screenSize": {
-     "label": "Taille selon",
-     "options": [
-      "Calque",
-      "Écran"
-     ]
     }
    }
   },
@@ -3193,6 +3482,13 @@
     "feather": {
      "label": "Contour progressif"
     },
+    "style": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
     "threshold1": {
      "label": "Plage 1"
     },
@@ -3201,13 +3497,6 @@
     },
     "threshold3": {
      "label": "Plage 3"
-    },
-    "style": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
     }
    }
   },
@@ -3401,6 +3690,9 @@
     "scaleBrightness": {
      "label": "Moduler la luminosité"
     },
+    "squeeze": {
+     "label": "Pincement"
+    },
     "style": {
      "label": "Style",
      "options": [
@@ -3408,8 +3700,8 @@
       "Spectre"
      ]
     },
-    "squeeze": {
-     "label": "Pincement"
+    "useStopAlpha": {
+     "label": "Utiliser l’alpha des arrêts"
     }
    }
   },
@@ -3443,6 +3735,13 @@
     "color2": {
      "label": "Couleur 2"
     },
+    "look": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
     "offset": {
      "label": "Décalage"
     },
@@ -3466,13 +3765,6 @@
      "options": [
       "Rectangle",
       "Ovale"
-     ]
-    },
-    "look": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
      ]
     }
    }
@@ -3504,17 +3796,14 @@
     "punch": {
      "label": "Découper"
     },
-    "stretch": {
-     "label": "Étirement"
-    },
-    "width": {
-     "label": "Largeur"
+    "smoothing": {
+     "label": "Lissage"
     },
     "spacing": {
      "label": "Espacement"
     },
-    "smoothing": {
-     "label": "Lissage"
+    "stretch": {
+     "label": "Étirement"
     },
     "style": {
      "label": "Style",
@@ -3522,6 +3811,9 @@
       "Classique",
       "Standard"
      ]
+    },
+    "width": {
+     "label": "Largeur"
     }
    }
   },
@@ -3529,6 +3821,13 @@
    "description": "Génère dynamiquement plusieurs copies du calque disposées en grille.",
    "name": "Répétition en grille",
    "params": {
+    "alight": {
+     "label": "Disposition",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
     "copyDelay": {
      "label": "Délai par copie"
     },
@@ -3601,13 +3900,6 @@
       "Classique",
       "Standard"
      ]
-    },
-    "alight": {
-     "label": "Disposition",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
     }
    }
   },
@@ -3627,6 +3919,9 @@
     "grain": {
      "label": "Grain"
     },
+    "legacy": {
+     "label": "Anciennes coordonnées"
+    },
     "scale": {
      "label": "Taille des salissures"
     },
@@ -3635,6 +3930,60 @@
     },
     "strength": {
      "label": "Intensité"
+    },
+    "t1active": {
+     "label": "Texture"
+    },
+    "t1alpha": {
+     "label": "Opacité"
+    },
+    "t1angle": {
+     "label": "Angle de la texture"
+    },
+    "t1blendMode": {
+     "label": "Mode de fusion"
+    },
+    "t1burn": {
+     "label": "Bords brûlés"
+    },
+    "t1color": {
+     "label": "Couleur de la texture"
+    },
+    "t1grain": {
+     "label": "Grain"
+    },
+    "t1region": {
+     "label": "Bords"
+    },
+    "t1scale": {
+     "label": "Échelle de la texture"
+    },
+    "t2active": {
+     "label": "Texture"
+    },
+    "t2alpha": {
+     "label": "Opacité"
+    },
+    "t2angle": {
+     "label": "Angle de la texture"
+    },
+    "t2blendMode": {
+     "label": "Mode de fusion"
+    },
+    "t2burn": {
+     "label": "Bords brûlés"
+    },
+    "t2color": {
+     "label": "Couleur de la texture"
+    },
+    "t2grain": {
+     "label": "Grain"
+    },
+    "t2region": {
+     "label": "Bords"
+    },
+    "t2scale": {
+     "label": "Échelle de la texture"
     },
     "tint": {
      "label": "Teinte"
@@ -3702,6 +4051,13 @@
     "color2": {
      "label": "Couleur 2"
     },
+    "edgeStyle": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
     "phase": {
      "label": "Phase"
     },
@@ -3714,13 +4070,6 @@
       "Classique",
       "Standard"
      ]
-    },
-    "edgeStyle": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
     }
    }
   },
@@ -3728,14 +4077,50 @@
    "description": "Découpe le calque en forme de cœur bombé.",
    "name": "Cœur",
    "params": {
+    "alElev": {
+     "label": "Élévation"
+    },
+    "alLight": {
+     "label": "Direction"
+    },
+    "alZ": {
+     "label": "Position Z"
+    },
+    "alight": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
+    "ambient": {
+     "label": "Ambiant"
+    },
     "depth": {
      "label": "Profondeur"
+    },
+    "glossiness": {
+     "label": "Netteté du reflet"
     },
     "heartSize": {
      "label": "Taille"
     },
     "light": {
      "label": "Angle de la lumière"
+    },
+    "lightColor": {
+     "label": "Couleur de la lumière"
+    },
+    "lightHeight": {
+     "label": "Hauteur de la lumière"
+    },
+    "lighting": {
+     "label": "Éclairage",
+     "options": [
+      "Classique",
+      "Doux",
+      "Direct"
+     ]
     },
     "perspective": {
      "label": "Perspective"
@@ -3764,25 +4149,28 @@
     "smoothing": {
      "label": "Lissage"
     },
-    "lighting": {
-     "label": "Éclairage",
+    "style": {
+     "label": "Style",
      "options": [
       "Classique",
-      "Doux",
-      "Direct"
+      "Standard"
      ]
     },
-    "ambient": {
-     "label": "Ambiant"
+    "texAnchor": {
+     "label": "Ancrage de la texture",
+     "options": [
+      "Centre",
+      "Coin"
+     ]
     },
-    "lightHeight": {
-     "label": "Hauteur de la lumière"
+    "texAngle": {
+     "label": "Angle de la texture"
     },
-    "lightColor": {
-     "label": "Couleur de la lumière"
+    "texCrop": {
+     "label": "Recadrage de la texture"
     },
-    "glossiness": {
-     "label": "Netteté du reflet"
+    "texMirror": {
+     "label": "Miroir"
     },
     "texMode": {
      "label": "Texture",
@@ -3792,53 +4180,14 @@
       "Étirer"
      ]
     },
+    "texOffset": {
+     "label": "Décalage de la texture"
+    },
     "texRepeatX": {
      "label": "Répétition X"
     },
     "texRepeatY": {
      "label": "Répétition Y"
-    },
-    "texMirror": {
-     "label": "Miroir"
-    },
-    "texAngle": {
-     "label": "Angle de la texture"
-    },
-    "texOffset": {
-     "label": "Décalage de la texture"
-    },
-    "texCrop": {
-     "label": "Recadrage de la texture"
-    },
-    "texAnchor": {
-     "label": "Ancrage de la texture",
-     "options": [
-      "Centre",
-      "Coin"
-     ]
-    },
-    "style": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
-    },
-    "alight": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
-    },
-    "alZ": {
-     "label": "Position Z"
-    },
-    "alLight": {
-     "label": "Direction"
-    },
-    "alElev": {
-     "label": "Élévation"
     }
    }
   },
@@ -3849,8 +4198,18 @@
     "angle": {
      "label": "Angle"
     },
+    "cellSize": {
+     "label": "Taille des cellules"
+    },
     "count": {
      "label": "Nombre"
+    },
+    "edgeStyle": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
     },
     "offset": {
      "label": "Décalage"
@@ -3864,12 +4223,11 @@
     "seed": {
      "label": "Graine"
     },
-    "edgeStyle": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
+    "twirl": {
+     "label": "Tourbillon"
+    },
+    "warpAngle": {
+     "label": "Angle de déformation"
     }
    }
   },
@@ -3904,12 +4262,25 @@
     "crop": {
      "label": "Recadrage"
     },
+    "edgeStyle": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
+    "feather": {
+     "label": "Contour progressif"
+    },
     "fit": {
      "label": "Image",
      "options": [
       "Taille réelle",
       "Dans chaque tuile"
      ]
+    },
+    "lineWidth": {
+     "label": "Épaisseur du trait"
     },
     "mask": {
      "label": "Limiter au calque"
@@ -3928,19 +4299,6 @@
     },
     "stretch": {
      "label": "Étirement"
-    },
-    "lineWidth": {
-     "label": "Épaisseur du trait"
-    },
-    "feather": {
-     "label": "Contour progressif"
-    },
-    "edgeStyle": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
     }
    }
   },
@@ -3948,6 +4306,14 @@
    "description": "Recouvre le calque d’un réseau d’hexagones aux bords adoucis, espacés et remplis d’une à trois couleurs.",
    "name": "Réseau hexagonal",
    "params": {
+    "alight": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard",
+      "Image"
+     ]
+    },
     "angle": {
      "label": "Angle"
     },
@@ -4002,14 +4368,6 @@
     },
     "stretch": {
      "label": "Étirement"
-    },
-    "alight": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard",
-      "Image"
-     ]
     }
    }
   },
@@ -4017,11 +4375,47 @@
    "description": "Place le calque sur les faces avant et arrière d’un prisme à six côtés.",
    "name": "Prisme hexagonal",
    "params": {
+    "alElev": {
+     "label": "Élévation"
+    },
+    "alLight": {
+     "label": "Direction"
+    },
+    "alZ": {
+     "label": "Position Z"
+    },
+    "alight": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
+    "ambient": {
+     "label": "Ambiant"
+    },
     "depth": {
      "label": "Profondeur"
     },
+    "glossiness": {
+     "label": "Netteté du reflet"
+    },
     "light": {
      "label": "Angle de la lumière"
+    },
+    "lightColor": {
+     "label": "Couleur de la lumière"
+    },
+    "lightHeight": {
+     "label": "Hauteur de la lumière"
+    },
+    "lighting": {
+     "label": "Éclairage",
+     "options": [
+      "Classique",
+      "Doux",
+      "Direct"
+     ]
     },
     "perspective": {
      "label": "Perspective"
@@ -4053,25 +4447,21 @@
     "smoothing": {
      "label": "Lissage"
     },
-    "lighting": {
-     "label": "Éclairage",
+    "texAnchor": {
+     "label": "Ancrage de la texture",
      "options": [
-      "Classique",
-      "Doux",
-      "Direct"
+      "Centre",
+      "Coin"
      ]
     },
-    "ambient": {
-     "label": "Ambiant"
+    "texAngle": {
+     "label": "Angle de la texture"
     },
-    "lightHeight": {
-     "label": "Hauteur de la lumière"
+    "texCrop": {
+     "label": "Recadrage de la texture"
     },
-    "lightColor": {
-     "label": "Couleur de la lumière"
-    },
-    "glossiness": {
-     "label": "Netteté du reflet"
+    "texMirror": {
+     "label": "Miroir"
     },
     "texMode": {
      "label": "Texture",
@@ -4081,46 +4471,14 @@
       "Étirer"
      ]
     },
+    "texOffset": {
+     "label": "Décalage de la texture"
+    },
     "texRepeatX": {
      "label": "Répétition X"
     },
     "texRepeatY": {
      "label": "Répétition Y"
-    },
-    "texMirror": {
-     "label": "Miroir"
-    },
-    "texAngle": {
-     "label": "Angle de la texture"
-    },
-    "texOffset": {
-     "label": "Décalage de la texture"
-    },
-    "texCrop": {
-     "label": "Recadrage de la texture"
-    },
-    "texAnchor": {
-     "label": "Ancrage de la texture",
-     "options": [
-      "Centre",
-      "Coin"
-     ]
-    },
-    "alight": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
-    },
-    "alZ": {
-     "label": "Position Z"
-    },
-    "alLight": {
-     "label": "Direction"
-    },
-    "alElev": {
-     "label": "Élévation"
     }
    }
   },
@@ -4150,8 +4508,30 @@
    "description": "Une boîte ouverte en haut et en bas : le calque recouvre l’extérieur et l’intérieur prend la couleur choisie.",
    "name": "Boîte creuse",
    "params": {
+    "alElev": {
+     "label": "Élévation"
+    },
+    "alLight": {
+     "label": "Direction"
+    },
+    "alZ": {
+     "label": "Position Z"
+    },
+    "alight": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
+    "ambient": {
+     "label": "Ambiant"
+    },
     "depth": {
      "label": "Profondeur"
+    },
+    "glossiness": {
+     "label": "Netteté du reflet"
     },
     "height": {
      "label": "Hauteur"
@@ -4161,6 +4541,20 @@
     },
     "light": {
      "label": "Angle de la lumière"
+    },
+    "lightColor": {
+     "label": "Couleur de la lumière"
+    },
+    "lightHeight": {
+     "label": "Hauteur de la lumière"
+    },
+    "lighting": {
+     "label": "Éclairage",
+     "options": [
+      "Classique",
+      "Doux",
+      "Direct"
+     ]
     },
     "perspective": {
      "label": "Perspective"
@@ -4189,31 +4583,28 @@
     "smoothing": {
      "label": "Lissage"
     },
-    "thickness": {
-     "label": "Épaisseur"
-    },
-    "width": {
-     "label": "Largeur"
-    },
-    "lighting": {
-     "label": "Éclairage",
+    "style": {
+     "label": "Style",
      "options": [
       "Classique",
-      "Doux",
-      "Direct"
+      "Standard"
      ]
     },
-    "ambient": {
-     "label": "Ambiant"
+    "texAnchor": {
+     "label": "Ancrage de la texture",
+     "options": [
+      "Centre",
+      "Coin"
+     ]
     },
-    "lightHeight": {
-     "label": "Hauteur de la lumière"
+    "texAngle": {
+     "label": "Angle de la texture"
     },
-    "lightColor": {
-     "label": "Couleur de la lumière"
+    "texCrop": {
+     "label": "Recadrage de la texture"
     },
-    "glossiness": {
-     "label": "Netteté du reflet"
+    "texMirror": {
+     "label": "Miroir"
     },
     "texMode": {
      "label": "Texture",
@@ -4223,53 +4614,20 @@
       "Étirer"
      ]
     },
+    "texOffset": {
+     "label": "Décalage de la texture"
+    },
     "texRepeatX": {
      "label": "Répétition X"
     },
     "texRepeatY": {
      "label": "Répétition Y"
     },
-    "texMirror": {
-     "label": "Miroir"
+    "thickness": {
+     "label": "Épaisseur"
     },
-    "texAngle": {
-     "label": "Angle de la texture"
-    },
-    "texOffset": {
-     "label": "Décalage de la texture"
-    },
-    "texCrop": {
-     "label": "Recadrage de la texture"
-    },
-    "texAnchor": {
-     "label": "Ancrage de la texture",
-     "options": [
-      "Centre",
-      "Coin"
-     ]
-    },
-    "style": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
-    },
-    "alight": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
-    },
-    "alZ": {
-     "label": "Position Z"
-    },
-    "alLight": {
-     "label": "Direction"
-    },
-    "alElev": {
-     "label": "Élévation"
+    "width": {
+     "label": "Largeur"
     }
    }
   },
@@ -4436,20 +4794,20 @@
    "description": "Renfle ou pince le calque dans un cercle de Rayon autour de Centre, sans déplacer ses bords. Contour progressif indique à quelle distance des bords le calque commence à bouger ; Gaussien garde le milieu agrandi de façon uniforme avec une atténuation plus courte.",
    "name": "Pincement et renflement intérieurs",
    "params": {
-    "strength": {
-     "label": "Intensité"
-    },
     "center": {
      "label": "Centre"
-    },
-    "radius": {
-     "label": "Rayon"
     },
     "feather": {
      "label": "Contour progressif"
     },
     "gaussian": {
      "label": "Gaussien"
+    },
+    "radius": {
+     "label": "Rayon"
+    },
+    "strength": {
+     "label": "Intensité"
     },
     "style": {
      "label": "Style",
@@ -4464,15 +4822,6 @@
    "description": "Ajoute une lueur sur les bords intérieurs des parties opaques du calque.",
    "name": "Lueur interne",
    "params": {
-    "blur": {
-     "label": "Taille"
-    },
-    "color": {
-     "label": "Couleur"
-    },
-    "intensity": {
-     "label": "Intensité"
-    },
     "blend": {
      "label": "Fusion",
      "options": [
@@ -4480,8 +4829,11 @@
       "Normal"
      ]
     },
-    "opacity": {
-     "label": "Opacité"
+    "blur": {
+     "label": "Taille"
+    },
+    "color": {
+     "label": "Couleur"
     },
     "corners": {
      "label": "Coins",
@@ -4489,6 +4841,12 @@
       "Arrondis",
       "Carrés"
      ]
+    },
+    "intensity": {
+     "label": "Intensité"
+    },
+    "opacity": {
+     "label": "Opacité"
     },
     "style": {
      "label": "Style",
@@ -4506,17 +4864,17 @@
     "amount": {
      "label": "Quantité"
     },
+    "blue": {
+     "label": "Bleu"
+    },
+    "green": {
+     "label": "Vert"
+    },
     "invert_alpha": {
      "label": "Inverser alpha"
     },
     "red": {
      "label": "Rouge"
-    },
-    "green": {
-     "label": "Vert"
-    },
-    "blue": {
-     "label": "Bleu"
     }
    }
   },
@@ -4578,18 +4936,18 @@
       "Sens antihoraire"
      ]
     },
-    "mirror": {
-     "label": "Miroir"
-    },
-    "segments": {
-     "label": "Segments"
-    },
     "edgeStyle": {
      "label": "Style",
      "options": [
       "Classique",
       "Standard"
      ]
+    },
+    "mirror": {
+     "label": "Miroir"
+    },
+    "segments": {
+     "label": "Segments"
     }
    }
   },
@@ -4613,15 +4971,15 @@
     "radius": {
      "label": "Rayon"
     },
-    "sweep": {
-     "label": "Angle"
-    },
     "style": {
      "label": "Style",
      "options": [
       "Classique",
       "Standard"
      ]
+    },
+    "sweep": {
+     "label": "Angle"
     }
    }
   },
@@ -4652,6 +5010,9 @@
     "color": {
      "label": "Couleur"
     },
+    "importProfile": {
+     "label": "Profil d’importation"
+    },
     "points": {
      "label": "Branches"
     },
@@ -4667,9 +5028,6 @@
       "Classique",
       "Standard"
      ]
-    },
-    "importProfile": {
-     "label": "Profil d’importation"
     }
    }
   },
@@ -4710,17 +5068,14 @@
     "intensity": {
      "label": "Intensité"
     },
+    "mask": {
+     "label": "Limiter au calque"
+    },
     "opacity": {
      "label": "Opacité"
     },
-    "threshold": {
-     "label": "Seuil"
-    },
     "soften": {
      "label": "Adoucissement"
-    },
-    "mask": {
-     "label": "Limiter au calque"
     },
     "style": {
      "label": "Style",
@@ -4728,6 +5083,9 @@
       "Classique",
       "Standard"
      ]
+    },
+    "threshold": {
+     "label": "Seuil"
     }
    }
   },
@@ -4761,10 +5119,41 @@
     }
    }
   },
+  "lightsweep": {
+   "description": "Sweeps a soft band of light across the layer.",
+   "name": "Light Sweep",
+   "params": {
+    "angle": {
+     "label": "Angle"
+    },
+    "intensity": {
+     "label": "Intensity"
+    },
+    "position": {
+     "label": "Position"
+    },
+    "softness": {
+     "label": "Softness"
+    },
+    "speed": {
+     "label": "Speed"
+    },
+    "width": {
+     "label": "Width"
+    }
+   }
+  },
   "linearrepeat": {
    "description": "Génère dynamiquement plusieurs copies du calque disposées sur une ligne.",
    "name": "Répétition linéaire",
    "params": {
+    "alight": {
+     "label": "Disposition",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
     "copyDelay": {
      "label": "Délai par copie"
     },
@@ -4834,13 +5223,6 @@
       "Classique",
       "Standard"
      ]
-    },
-    "alight": {
-     "label": "Disposition",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
     }
    }
   },
@@ -4857,6 +5239,13 @@
     "bias": {
      "label": "Biais"
     },
+    "copies": {
+     "label": "Copies",
+     "options": [
+      "Espacées",
+      "Chaque pixel"
+     ]
+    },
     "mode": {
      "label": "Fusion",
      "options": [
@@ -4868,13 +5257,6 @@
     },
     "reach": {
      "label": "Longueur"
-    },
-    "copies": {
-     "label": "Copies",
-     "options": [
-      "Espacées",
-      "Chaque pixel"
-     ]
     }
    }
   },
@@ -4924,17 +5306,17 @@
     "fade": {
      "label": "Fondu"
     },
-    "reach": {
-     "label": "Longueur"
-    },
-    "solidity": {
-     "label": "Densité"
-    },
     "fill": {
      "label": "Remplissage"
     },
+    "reach": {
+     "label": "Longueur"
+    },
     "samples": {
      "label": "Échantillons"
+    },
+    "solidity": {
+     "label": "Densité"
     }
    }
   },
@@ -4942,17 +5324,14 @@
    "description": "Supprime les parties sombres du calque ou les parties claires.",
    "name": "Incrustation par luminance",
    "params": {
+    "high": {
+     "label": "Seuil haut"
+    },
     "invert": {
      "label": "Inverser"
     },
     "softness": {
      "label": "Adoucissement"
-    },
-    "threshold": {
-     "label": "Seuil"
-    },
-    "high": {
-     "label": "Seuil haut"
     },
     "style": {
      "label": "Style",
@@ -4960,6 +5339,9 @@
       "Classique",
       "Standard"
      ]
+    },
+    "threshold": {
+     "label": "Seuil"
     },
     "weighting": {
      "label": "Mode",
@@ -4978,6 +5360,13 @@
     "color": {
      "label": "Couleur"
     },
+    "compositing": {
+     "label": "Composition",
+     "options": [
+      "Tampon",
+      "Teinte"
+     ]
+    },
     "gamma": {
      "label": "Gamma"
     },
@@ -4989,13 +5378,6 @@
     },
     "low": {
      "label": "Point noir"
-    },
-    "compositing": {
-     "label": "Composition",
-     "options": [
-      "Tampon",
-      "Teinte"
-     ]
     }
    }
   },
@@ -5043,15 +5425,15 @@
     "invert": {
      "label": "Inverser"
     },
-    "softness": {
-     "label": "Adoucissement"
-    },
     "method": {
      "label": "Méthode",
      "options": [
       "Seuil",
       "Éroder"
      ]
+    },
+    "softness": {
+     "label": "Adoucissement"
     }
    }
   },
@@ -5065,25 +5447,25 @@
     "angle": {
      "label": "Angle"
     },
-    "center": {
-     "label": "Centre"
-    },
-    "style": {
-     "label": "Style",
-     "options": [
-      "Plier",
-      "Retourner"
-     ]
-    },
-    "offset": {
-     "label": "Décalage"
-    },
     "blend": {
      "label": "Fusion",
      "options": [
       "Normal",
       "Produit",
       "Superposition"
+     ]
+    },
+    "center": {
+     "label": "Centre"
+    },
+    "offset": {
+     "label": "Décalage"
+    },
+    "style": {
+     "label": "Style",
+     "options": [
+      "Plier",
+      "Retourner"
      ]
     }
    }
@@ -5098,6 +5480,9 @@
       "Cellule",
       "Coin"
      ]
+    },
+    "cellSize": {
+     "label": "Taille"
     },
     "count": {
      "label": "Nombre"
@@ -5198,12 +5583,69 @@
     }
    }
   },
+  "objecttrack": {
+   "aliases": [
+    "Mouvement de l’objet"
+   ],
+   "description": "Mouvement de l’objet pour les calques vidéo : la vidéo se déplace et zoome pour que l’objet choisi reste au même endroit de l’image. Il fonctionne sur les personnes, les animaux, les voitures, les logos et les personnages de dessin animé ou d’anime. Touchez Choisir un objet, puis tracez un cadre autour de l’objet dans l’aperçu. L’objet est suivi une seule fois dans tout le clip et le résultat est conservé : l’aperçu et l’export l’utilisent tout de suite. Zoom règle la taille de l’objet (100 % correspond à sa taille au moment du choix), Position indique où il reste dans l’image et Lissage rend le mouvement plus stable.",
+   "name": "Suivi de l’objet",
+   "params": {
+    "position": {
+     "label": "Position"
+    },
+    "smoothing": {
+     "label": "Lissage"
+    },
+    "zoom": {
+     "label": "Zoom"
+    }
+   }
+  },
   "octahedron": {
    "description": "Place le calque sur les huit faces d’un octaèdre.",
    "name": "Octaèdre",
    "params": {
+    "alElev": {
+     "label": "Élévation"
+    },
+    "alHeight": {
+     "label": "Hauteur"
+    },
+    "alLight": {
+     "label": "Direction"
+    },
+    "alZ": {
+     "label": "Position Z"
+    },
+    "alight": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
+    "ambient": {
+     "label": "Ambiant"
+    },
+    "glossiness": {
+     "label": "Netteté du reflet"
+    },
     "light": {
      "label": "Angle de la lumière"
+    },
+    "lightColor": {
+     "label": "Couleur de la lumière"
+    },
+    "lightHeight": {
+     "label": "Hauteur de la lumière"
+    },
+    "lighting": {
+     "label": "Éclairage",
+     "options": [
+      "Classique",
+      "Doux",
+      "Direct"
+     ]
     },
     "perspective": {
      "label": "Perspective"
@@ -5232,25 +5674,21 @@
     "shine": {
      "label": "Brillance"
     },
-    "lighting": {
-     "label": "Éclairage",
+    "texAnchor": {
+     "label": "Ancrage de la texture",
      "options": [
-      "Classique",
-      "Doux",
-      "Direct"
+      "Centre",
+      "Coin"
      ]
     },
-    "ambient": {
-     "label": "Ambiant"
+    "texAngle": {
+     "label": "Angle de la texture"
     },
-    "lightHeight": {
-     "label": "Hauteur de la lumière"
+    "texCrop": {
+     "label": "Recadrage de la texture"
     },
-    "lightColor": {
-     "label": "Couleur de la lumière"
-    },
-    "glossiness": {
-     "label": "Netteté du reflet"
+    "texMirror": {
+     "label": "Miroir"
     },
     "texMode": {
      "label": "Texture",
@@ -5260,49 +5698,14 @@
       "Étirer"
      ]
     },
+    "texOffset": {
+     "label": "Décalage de la texture"
+    },
     "texRepeatX": {
      "label": "Répétition X"
     },
     "texRepeatY": {
      "label": "Répétition Y"
-    },
-    "texMirror": {
-     "label": "Miroir"
-    },
-    "texAngle": {
-     "label": "Angle de la texture"
-    },
-    "texOffset": {
-     "label": "Décalage de la texture"
-    },
-    "texCrop": {
-     "label": "Recadrage de la texture"
-    },
-    "texAnchor": {
-     "label": "Ancrage de la texture",
-     "options": [
-      "Centre",
-      "Coin"
-     ]
-    },
-    "alight": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
-    },
-    "alZ": {
-     "label": "Position Z"
-    },
-    "alLight": {
-     "label": "Direction"
-    },
-    "alElev": {
-     "label": "Élévation"
-    },
-    "alHeight": {
-     "label": "Hauteur"
     }
    }
   },
@@ -5310,14 +5713,14 @@
    "description": "Décale l’image du calque en la faisant réapparaître sur les bords opposés de son cadre.",
    "name": "Décalage",
    "params": {
-    "seamFeather": {
-     "label": "Contour progressif"
-    },
     "mask": {
      "label": "Limiter au calque"
     },
     "offset": {
      "label": "Décalage"
+    },
+    "seamFeather": {
+     "label": "Contour progressif"
     },
     "style": {
      "label": "Style",
@@ -5411,11 +5814,11 @@
     "amount": {
      "label": "Quantité"
     },
-    "blend": {
-     "label": "Fusion"
-    },
     "bevel": {
      "label": "Biseau"
+    },
+    "blend": {
+     "label": "Fusion"
     },
     "color": {
      "label": "Couleur"
@@ -5513,11 +5916,14 @@
    "description": "Trace un contour plein autour de l'extérieur de la forme du calque : Couleur règle sa couleur et Largeur son épaisseur en pixels.",
    "name": "Contour",
    "params": {
+    "color": {
+     "label": "Couleur"
+    },
     "radius": {
      "label": "Largeur"
     },
-    "color": {
-     "label": "Couleur"
+    "rawRadius": {
+     "label": "Rayon brut"
     },
     "style": {
      "label": "Style",
@@ -5545,33 +5951,16 @@
     "follow": {
      "label": "Suivre la forme"
     },
+    "frontShadow": {
+     "label": "Ombre avant"
+    },
     "progress": {
      "label": "Progression"
     },
     "radius": {
      "label": "Rayon"
     },
-    "shadow": {
-     "label": "Ombre"
-    },
-    "shine": {
-     "label": "Brillance"
-    },
-    "style": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
-    },
     "roll": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
-    },
-    "space": {
      "label": "Style",
      "options": [
       "Classique",
@@ -5581,8 +5970,25 @@
     "rollAlpha": {
      "label": "Alpha"
     },
-    "frontShadow": {
-     "label": "Ombre avant"
+    "shadow": {
+     "label": "Ombre"
+    },
+    "shine": {
+     "label": "Brillance"
+    },
+    "space": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
+    "style": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
     }
    }
   },
@@ -5914,6 +6320,16 @@
     "blockSize": {
      "label": "Taille"
     },
+    "centerCell": {
+     "label": "Cellule centrale"
+    },
+    "edgeStyle": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
     "edges": {
      "label": "Bords",
      "options": [
@@ -5924,17 +6340,14 @@
     "offset": {
      "label": "Décalage"
     },
+    "saturation": {
+     "label": "Saturation"
+    },
     "screenSpace": {
      "label": "Espace écran"
     },
     "stretch": {
      "label": "Étirement"
-    },
-    "threshold": {
-     "label": "Seuil"
-    },
-    "vignette": {
-     "label": "Vignettage"
     },
     "style": {
      "label": "Style",
@@ -5943,15 +6356,74 @@
       "Standard"
      ]
     },
-    "edgeStyle": {
-     "label": "Style",
+    "threshold": {
+     "label": "Seuil"
+    },
+    "vignette": {
+     "label": "Vignettage"
+    }
+   }
+  },
+  "pixelsort": {
+   "description": "Repère les séries de pixels qui correspondent à un masque de seuil le long des lignes, des colonnes ou d’un angle, puis trie chaque segment sur place par luminosité, teinte, saturation ou canal RVB.",
+   "name": "Tri de pixels",
+   "params": {
+    "amount": {
+     "label": "Quantité"
+    },
+    "angle": {
+     "label": "Angle"
+    },
+    "direction": {
+     "label": "Direction",
      "options": [
-      "Classique",
-      "Standard"
+      "Horizontale",
+      "Verticale",
+      "Angle"
      ]
     },
-    "saturation": {
-     "label": "Saturation"
+    "jitter": {
+     "label": "Gigue des lignes"
+    },
+    "lower": {
+     "label": "Seuil inférieur"
+    },
+    "maskMode": {
+     "label": "Mode du masque",
+     "options": [
+      "Intérieur",
+      "Extérieur"
+     ]
+    },
+    "maxSpan": {
+     "label": "Longueur max. des segments"
+    },
+    "order": {
+     "label": "Ordre",
+     "options": [
+      "Croissant",
+      "Décroissant"
+     ]
+    },
+    "seed": {
+     "label": "Graine"
+    },
+    "showMask": {
+     "label": "Afficher le masque"
+    },
+    "sortBy": {
+     "label": "Trier par",
+     "options": [
+      "Luminosité",
+      "Teinte",
+      "Saturation",
+      "Rouge",
+      "Vert",
+      "Bleu"
+     ]
+    },
+    "upper": {
+     "label": "Seuil supérieur"
     }
    }
   },
@@ -6047,6 +6519,9 @@
     "amount": {
      "label": "Interpolation"
     },
+    "angle": {
+     "label": "Angle"
+    },
     "direction": {
      "label": "Type",
      "options": [
@@ -6061,8 +6536,17 @@
       "Bas au centre"
      ]
     },
+    "mirror": {
+     "label": "Miroir"
+    },
     "radius": {
      "label": "Rayon"
+    },
+    "repeat": {
+     "label": "Répétition"
+    },
+    "scale": {
+     "label": "Échelle"
     },
     "style": {
      "label": "Style",
@@ -6070,18 +6554,6 @@
       "Classique",
       "Standard"
      ]
-    },
-    "angle": {
-     "label": "Angle"
-    },
-    "scale": {
-     "label": "Échelle"
-    },
-    "repeat": {
-     "label": "Répétition"
-    },
-    "mirror": {
-     "label": "Miroir"
     }
    }
   },
@@ -6092,28 +6564,8 @@
     "angle": {
      "label": "Angle"
     },
-    "phi": {
-     "label": "φ",
-     "options": [
-      "Lum",
-      "R",
-      "G",
-      "B",
-      "Alpha"
-     ]
-    },
     "center": {
      "label": "Centre"
-    },
-    "rho": {
-     "label": "ρ",
-     "options": [
-      "Lum",
-      "R",
-      "G",
-      "B",
-      "Alpha"
-     ]
     },
     "edges": {
      "label": "Bords",
@@ -6130,8 +6582,28 @@
     "invert": {
      "label": "Inverser"
     },
+    "phi": {
+     "label": "φ",
+     "options": [
+      "Lum",
+      "R",
+      "G",
+      "B",
+      "Alpha"
+     ]
+    },
     "reach": {
      "label": "Retrait/extension"
+    },
+    "rho": {
+     "label": "ρ",
+     "options": [
+      "Lum",
+      "R",
+      "G",
+      "B",
+      "Alpha"
+     ]
     }
    }
   },
@@ -6192,19 +6664,19 @@
     "shrink": {
      "label": "Réduire"
     },
-    "wave": {
-     "label": "Onde",
-     "options": [
-      "Sinusoïde",
-      "Triangle"
-     ]
-    },
     "style": {
      "label": "Style",
      "options": [
       "Classique",
       "Standard",
       "Standard"
+     ]
+    },
+    "wave": {
+     "label": "Onde",
+     "options": [
+      "Sinusoïde",
+      "Triangle"
      ]
     }
    }
@@ -6257,14 +6729,50 @@
    "description": "Place le calque sur les faces d’une pyramide à base carrée.",
    "name": "Pyramide",
    "params": {
+    "alElev": {
+     "label": "Élévation"
+    },
+    "alLight": {
+     "label": "Direction"
+    },
+    "alZ": {
+     "label": "Position Z"
+    },
+    "alight": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
+    "ambient": {
+     "label": "Ambiant"
+    },
     "base": {
      "label": "Base"
+    },
+    "glossiness": {
+     "label": "Netteté du reflet"
     },
     "height": {
      "label": "Hauteur"
     },
     "light": {
      "label": "Angle de la lumière"
+    },
+    "lightColor": {
+     "label": "Couleur de la lumière"
+    },
+    "lightHeight": {
+     "label": "Hauteur de la lumière"
+    },
+    "lighting": {
+     "label": "Éclairage",
+     "options": [
+      "Classique",
+      "Doux",
+      "Direct"
+     ]
     },
     "perspective": {
      "label": "Perspective"
@@ -6290,25 +6798,21 @@
     "shine": {
      "label": "Brillance"
     },
-    "lighting": {
-     "label": "Éclairage",
+    "texAnchor": {
+     "label": "Ancrage de la texture",
      "options": [
-      "Classique",
-      "Doux",
-      "Direct"
+      "Centre",
+      "Coin"
      ]
     },
-    "ambient": {
-     "label": "Ambiant"
+    "texAngle": {
+     "label": "Angle de la texture"
     },
-    "lightHeight": {
-     "label": "Hauteur de la lumière"
+    "texCrop": {
+     "label": "Recadrage de la texture"
     },
-    "lightColor": {
-     "label": "Couleur de la lumière"
-    },
-    "glossiness": {
-     "label": "Netteté du reflet"
+    "texMirror": {
+     "label": "Miroir"
     },
     "texMode": {
      "label": "Texture",
@@ -6318,50 +6822,21 @@
       "Étirer"
      ]
     },
+    "texOffset": {
+     "label": "Décalage de la texture"
+    },
     "texRepeatX": {
      "label": "Répétition X"
     },
     "texRepeatY": {
      "label": "Répétition Y"
-    },
-    "texMirror": {
-     "label": "Miroir"
-    },
-    "texAngle": {
-     "label": "Angle de la texture"
-    },
-    "texOffset": {
-     "label": "Décalage de la texture"
-    },
-    "texCrop": {
-     "label": "Recadrage de la texture"
-    },
-    "texAnchor": {
-     "label": "Ancrage de la texture",
-     "options": [
-      "Centre",
-      "Coin"
-     ]
-    },
-    "alight": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
-    },
-    "alZ": {
-     "label": "Position Z"
-    },
-    "alLight": {
-     "label": "Direction"
-    },
-    "alElev": {
-     "label": "Élévation"
     }
    }
   },
   "radialblur": {
+   "aliases": [
+    "Flou radial"
+   ],
    "description": "Applique un flou de zoom radial en faisant la moyenne d’échantillons le long de rayons partant d’un point central, avec une intensité réglable. Avec Adaptatif, les traînées s’allongent avec la distance au centre ; désactivé, toutes les traînées ont la même longueur.",
    "name": "Flou de zoom",
    "params": {
@@ -6371,15 +6846,15 @@
     "center": {
      "label": "Centre"
     },
-    "zoom": {
-     "label": "Intensité"
-    },
     "style": {
      "label": "Style",
      "options": [
       "Classique",
       "Standard"
      ]
+    },
+    "zoom": {
+     "label": "Intensité"
     }
    }
   },
@@ -6387,6 +6862,13 @@
    "description": "Dessine des rayons pleins depuis un point sur les parties opaques du calque.",
    "name": "Rayons radiaux",
    "params": {
+    "alight": {
+     "label": "Disposition",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
     "alpha": {
      "label": "Alpha"
     },
@@ -6404,13 +6886,6 @@
     },
     "width": {
      "label": "Largeur"
-    },
-    "alight": {
-     "label": "Disposition",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
     }
    }
   },
@@ -6418,6 +6893,13 @@
    "description": "Génère dynamiquement plusieurs copies du calque disposées en cercle.",
    "name": "Répétition radiale",
    "params": {
+    "alight": {
+     "label": "Disposition",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
     "angle": {
      "label": "Angle"
     },
@@ -6499,13 +6981,6 @@
     },
     "sweep": {
      "label": "Balayage"
-    },
-    "alight": {
-     "label": "Disposition",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
     }
    }
   },
@@ -6522,14 +6997,14 @@
     "fade": {
      "label": "Fondu"
     },
+    "fill": {
+     "label": "Remplissage"
+    },
     "light": {
      "label": "Lumière"
     },
     "reach": {
      "label": "Taille"
-    },
-    "fill": {
-     "label": "Remplissage"
     },
     "style": {
      "label": "Style",
@@ -6566,6 +7041,9 @@
     },
     "start": {
      "label": "Angle de départ"
+    },
+    "symmetricFeather": {
+     "label": "Contour progressif symétrique"
     },
     "wedges": {
      "label": "Secteurs",
@@ -6632,14 +7110,43 @@
    "description": "Extrude l’image du calque en un bloc solide dont les côtés prennent la couleur intérieure.",
    "name": "Extrusion matricielle",
    "params": {
+    "alElev": {
+     "label": "Élévation"
+    },
+    "alLight": {
+     "label": "Direction"
+    },
+    "alZ": {
+     "label": "Position Z"
+    },
+    "ambient": {
+     "label": "Ambiant"
+    },
     "depth": {
      "label": "Profondeur"
+    },
+    "glossiness": {
+     "label": "Netteté du reflet"
     },
     "interior": {
      "label": "Couleur intérieure"
     },
     "light": {
      "label": "Angle de la lumière"
+    },
+    "lightColor": {
+     "label": "Couleur de la lumière"
+    },
+    "lightHeight": {
+     "label": "Hauteur de la lumière"
+    },
+    "lighting": {
+     "label": "Éclairage",
+     "options": [
+      "Classique",
+      "Doux",
+      "Direct"
+     ]
     },
     "perspective": {
      "label": "Perspective"
@@ -6665,38 +7172,12 @@
     "shine": {
      "label": "Brillance"
     },
-    "lighting": {
-     "label": "Éclairage",
-     "options": [
-      "Classique",
-      "Doux",
-      "Direct"
-     ]
-    },
-    "ambient": {
-     "label": "Ambiant"
-    },
-    "lightHeight": {
-     "label": "Hauteur de la lumière"
-    },
-    "lightColor": {
-     "label": "Couleur de la lumière"
-    },
-    "glossiness": {
-     "label": "Netteté du reflet"
-    },
     "style": {
      "label": "Style",
      "options": [
       "Classique",
       "Standard"
      ]
-    },
-    "alLight": {
-     "label": "Direction"
-    },
-    "alElev": {
-     "label": "Élévation"
     }
    },
    "shortcuts": {
@@ -6760,6 +7241,13 @@
     "intensity": {
      "label": "Intensité"
     },
+    "look": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
     "reach": {
      "label": "Longueur"
     },
@@ -6775,13 +7263,6 @@
     },
     "thresholdAdd": {
      "label": "Ajout au seuil"
-    },
-    "look": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
     }
    }
   },
@@ -6829,15 +7310,15 @@
     "scale": {
      "label": "Échelle"
     },
-    "time": {
-     "label": "Temps"
-    },
     "style": {
      "label": "Style",
      "options": [
       "Classique",
       "Standard"
      ]
+    },
+    "time": {
+     "label": "Temps"
     }
    }
   },
@@ -6936,11 +7417,18 @@
     "choke": {
      "label": "Contraction"
     },
-    "softness": {
-     "label": "Contour progressif"
-    },
     "lockLuminance": {
      "label": "Verrouiller la luminance"
+    },
+    "match": {
+     "label": "Correspondance",
+     "options": [
+      "RGB",
+      "Chrominance"
+     ]
+    },
+    "softness": {
+     "label": "Contour progressif"
     },
     "source": {
      "label": "Remplacement de couleur"
@@ -6950,13 +7438,6 @@
     },
     "tolerance": {
      "label": "Seuil"
-    },
-    "match": {
-     "label": "Correspondance",
-     "options": [
-      "RGB",
-      "Chrominance"
-     ]
     }
    }
   },
@@ -7047,20 +7528,14 @@
    "description": "Dessine un ruban torsadé de largeur variable sur les parties opaques du calque ; animez la phase pour le faire défiler ou découpez-le dans le calque.",
    "name": "Ruban",
    "params": {
-    "tilt": {
-     "label": "Angle"
+    "amplitude": {
+     "label": "Amplitude"
     },
     "color": {
      "label": "Couleur"
     },
-    "waves": {
-     "label": "Fréquence"
-    },
-    "amplitude": {
-     "label": "Amplitude"
-    },
-    "shift": {
-     "label": "Décalage"
+    "legacy": {
+     "label": "Anciennes coordonnées"
     },
     "phase": {
      "label": "Phase"
@@ -7068,8 +7543,14 @@
     "punch": {
      "label": "Découper"
     },
+    "shift": {
+     "label": "Décalage"
+    },
     "soften": {
      "label": "Lissage"
+    },
+    "tilt": {
+     "label": "Angle"
     },
     "tint": {
      "label": "Teinte"
@@ -7077,7 +7558,91 @@
     "tintAmount": {
      "label": "Couleur de teinte"
     },
+    "waves": {
+     "label": "Fréquence"
+    },
     "width": {
+     "label": "Largeur"
+    }
+   }
+  },
+  "ring": {
+   "description": "Enroule le calque autour d'un anneau à faces plates, comme un tube court, avec lumière et profondeur.",
+   "name": "Anneau",
+   "params": {
+    "alZ": {
+     "label": "Position Z"
+    },
+    "ambient": {
+     "label": "Ambiant"
+    },
+    "height": {
+     "label": "Longueur"
+    },
+    "intensity": {
+     "label": "Intensité lumineuse"
+    },
+    "lightColor": {
+     "label": "Couleur"
+    },
+    "lightDepth": {
+     "label": "Élévation"
+    },
+    "lightDir": {
+     "label": "Direction"
+    },
+    "orientA": {
+     "label": "Orientation α"
+    },
+    "orientB": {
+     "label": "Orientation β"
+    },
+    "orientG": {
+     "label": "Orientation γ"
+    },
+    "position": {
+     "label": "Position"
+    },
+    "radius": {
+     "label": "Rayon"
+    },
+    "rotX": {
+     "label": "Rotation X"
+    },
+    "rotY": {
+     "label": "Rotation Y"
+    },
+    "rotZ": {
+     "label": "Rotation Z"
+    },
+    "scale": {
+     "label": "Échelle"
+    },
+    "shine": {
+     "label": "Brillance"
+    },
+    "smoothing": {
+     "label": "Lissage"
+    },
+    "spec": {
+     "label": "Spécularité"
+    },
+    "texAngle": {
+     "label": "Angle de la texture"
+    },
+    "texCrop": {
+     "label": "Recadrage"
+    },
+    "texMirror": {
+     "label": "Miroir"
+    },
+    "texRepeatX": {
+     "label": "Répétition X"
+    },
+    "texRepeatY": {
+     "label": "Répétition Y"
+    },
+    "thickness": {
      "label": "Largeur"
     }
    }
@@ -7107,20 +7672,23 @@
     "blur": {
      "label": "Bordure"
     },
+    "detail": {
+     "label": "Détail"
+    },
     "evolution": {
      "label": "Évolution"
+    },
+    "inside": {
+     "label": "Garder l'intérieur"
     },
     "octaves": {
      "label": "Octaves"
     },
-    "strength": {
-     "label": "Intensité"
-    },
-    "detail": {
-     "label": "Détail"
-    },
     "seed": {
      "label": "Graine"
+    },
+    "strength": {
+     "label": "Intensité"
     }
    }
   },
@@ -7418,11 +7986,11 @@
    "description": "Applique un masque de netteté sur un voisinage de 3x3 pixels pour accentuer les détails fins.",
    "name": "Netteté",
    "params": {
-    "sharpness": {
-     "label": "Intensité"
-    },
     "radius": {
      "label": "Rayon"
+    },
+    "sharpness": {
+     "label": "Intensité"
     },
     "style": {
      "label": "Style",
@@ -7484,6 +8052,13 @@
     },
     "starSize": {
      "label": "Taille"
+    },
+    "style": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Blocs"
+     ]
     }
    }
   },
@@ -7576,9 +8151,6 @@
     "blend": {
      "label": "Fusion"
     },
-    "diffusion": {
-     "label": "Diffusion"
-    },
     "brightness": {
      "label": "Luminosité"
     },
@@ -7588,6 +8160,19 @@
     "contrast": {
      "label": "Contraste"
     },
+    "diffusion": {
+     "label": "Diffusion"
+    },
+    "falloff": {
+     "label": "Atténuation",
+     "options": [
+      "Uniforme",
+      "Calque"
+     ]
+    },
+    "highlightRolloff": {
+     "label": "Atténuation des hautes lumières"
+    },
     "highlights": {
      "label": "Hautes lumières"
     },
@@ -7596,13 +8181,6 @@
     },
     "outside": {
      "label": "Lueur externe"
-    },
-    "falloff": {
-     "label": "Atténuation",
-     "options": [
-      "Uniforme",
-      "Calque"
-     ]
     },
     "style": {
      "label": "Style",
@@ -7700,11 +8278,47 @@
    "description": "Projette le calque sur une sphère à l’aide d’une projection frontale ou d’une texture équirectangulaire.",
    "name": "Sphérisation",
    "params": {
+    "alElev": {
+     "label": "Élévation"
+    },
+    "alLight": {
+     "label": "Direction"
+    },
+    "alZ": {
+     "label": "Position Z"
+    },
+    "alight": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
+    "ambient": {
+     "label": "Ambiant"
+    },
     "coverage": {
      "label": "Couverture"
     },
+    "glossiness": {
+     "label": "Netteté du reflet"
+    },
     "light": {
      "label": "Angle de la lumière"
+    },
+    "lightColor": {
+     "label": "Couleur de la lumière"
+    },
+    "lightHeight": {
+     "label": "Hauteur de la lumière"
+    },
+    "lighting": {
+     "label": "Éclairage",
+     "options": [
+      "Classique",
+      "Doux",
+      "Direct"
+     ]
     },
     "perspective": {
      "label": "Perspective"
@@ -7740,25 +8354,21 @@
     "shine": {
      "label": "Brillance"
     },
-    "lighting": {
-     "label": "Éclairage",
+    "texAnchor": {
+     "label": "Ancrage de la texture",
      "options": [
-      "Classique",
-      "Doux",
-      "Direct"
+      "Centre",
+      "Coin"
      ]
     },
-    "ambient": {
-     "label": "Ambiant"
+    "texAngle": {
+     "label": "Angle de la texture"
     },
-    "lightHeight": {
-     "label": "Hauteur de la lumière"
+    "texCrop": {
+     "label": "Recadrage de la texture"
     },
-    "lightColor": {
-     "label": "Couleur de la lumière"
-    },
-    "glossiness": {
-     "label": "Netteté du reflet"
+    "texMirror": {
+     "label": "Miroir"
     },
     "texMode": {
      "label": "Texture",
@@ -7768,46 +8378,14 @@
       "Étirer"
      ]
     },
+    "texOffset": {
+     "label": "Décalage de la texture"
+    },
     "texRepeatX": {
      "label": "Répétition X"
     },
     "texRepeatY": {
      "label": "Répétition Y"
-    },
-    "texMirror": {
-     "label": "Miroir"
-    },
-    "texAngle": {
-     "label": "Angle de la texture"
-    },
-    "texOffset": {
-     "label": "Décalage de la texture"
-    },
-    "texCrop": {
-     "label": "Recadrage de la texture"
-    },
-    "texAnchor": {
-     "label": "Ancrage de la texture",
-     "options": [
-      "Centre",
-      "Coin"
-     ]
-    },
-    "alight": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
-    },
-    "alZ": {
-     "label": "Position Z"
-    },
-    "alLight": {
-     "label": "Direction"
-    },
-    "alElev": {
-     "label": "Élévation"
     }
    }
   },
@@ -7854,15 +8432,15 @@
     "center": {
      "label": "Centre"
     },
-    "sweep": {
-     "label": "Angle"
-    },
     "style": {
      "label": "Style",
      "options": [
       "Classique",
       "Standard"
      ]
+    },
+    "sweep": {
+     "label": "Angle"
     }
    }
   },
@@ -7967,18 +8545,110 @@
     "feather": {
      "label": "Contour progressif"
     },
-    "sat": {
-     "label": "Saturation"
-    },
-    "threshold": {
-     "label": "Seuil"
-    },
     "grey": {
      "label": "Gris",
      "options": [
       "HD",
       "SD"
      ]
+    },
+    "sat": {
+     "label": "Saturation"
+    },
+    "threshold": {
+     "label": "Seuil"
+    }
+   }
+  },
+  "spritecontroller": {
+   "aliases": [
+    "Contrôleur de sprite",
+    "Joystick",
+    "Personnage de jeu"
+   ],
+   "description": "Transforme un calque image en personnage de jeu 2D. Touchez Ouvrir le contrôleur pour lui donner des sprites à l'arrêt et en marche vers le haut, le bas, la gauche et la droite, puis appuyez sur Enregistrer et dirigez-le avec le joystick (flèches ou WASD sur ordinateur, Maj pour courir). Le personnage marche à sa propre vitesse en pixels par seconde et le trajet est conservé sous forme d'images clés de position, il se lit et s'exporte donc comme n'importe quel autre mouvement. Le bon sprite s'anime tout seul pendant le déplacement. Course et Sprint ajoutent des vitesses plus rapides, et les murs Collision 2D l'arrêtent.",
+   "name": "Contrôleur de sprite 2D",
+   "params": {
+    "directions": {
+     "label": "Directions",
+     "options": [
+      "Haut, bas, gauche, droite",
+      "Gauche et droite",
+      "Images clés uniquement"
+     ]
+    },
+    "hitSize": {
+     "label": "Taille de contact"
+    },
+    "moveFrom": {
+     "label": "Déplacement depuis"
+    },
+    "pixelArt": {
+     "label": "Pixels nets"
+    },
+    "run": {
+     "label": "Course"
+    },
+    "runSpeed": {
+     "label": "Vitesse de course"
+    },
+    "sprint": {
+     "label": "Sprint"
+    },
+    "sprintSpeed": {
+     "label": "Vitesse de sprint"
+    },
+    "stopped": {
+     "label": "À l'arrêt",
+     "options": [
+      "Garder la dernière direction",
+      "Repos"
+     ]
+    },
+    "walkSpeed": {
+     "label": "Vitesse de marche"
+    }
+   }
+  },
+  "spritecorruption": {
+   "description": "Déchire un personnage ou un calque en tranches horizontales scintillantes avec séparation des canaux RVB, blocs échangés ou inversés, bandes en miroir et bruit statique par rafales brusques.",
+   "name": "Corruption de sprite",
+   "params": {
+    "blockSize": {
+     "label": "Taille des blocs"
+    },
+    "blocks": {
+     "label": "Blocs"
+    },
+    "burst": {
+     "label": "Rafale"
+    },
+    "channelSplit": {
+     "label": "Séparation des canaux"
+    },
+    "density": {
+     "label": "Densité"
+    },
+    "offsetMax": {
+     "label": "Décalage max."
+    },
+    "offsetMin": {
+     "label": "Décalage min."
+    },
+    "pixelSnap": {
+     "label": "Alignement pixel"
+    },
+    "rate": {
+     "label": "Cadence"
+    },
+    "seed": {
+     "label": "Graine"
+    },
+    "slices": {
+     "label": "Tranches"
+    },
+    "staticAmount": {
+     "label": "Parasites"
     }
    }
   },
@@ -7995,6 +8665,21 @@
       "Pincement/Bombement",
       "Ancien",
       "Sablier"
+     ]
+    }
+   }
+  },
+  "stabilizer": {
+   "description": "Stabilise un calque vidéo tremblant. Choisissez Faible, Moyen ou Élevé : le mouvement de la caméra du clip est mesuré une seule fois et conservé avec le projet ; l'image est ensuite déplacée et tournée à l'inverse des secousses, avec juste assez de zoom pour cacher les bords. Les niveaux élevés stabilisent davantage l'image.",
+   "name": "Stabilisateur",
+   "params": {
+    "stabilization": {
+     "label": "Stabilisation",
+     "options": [
+      "Désactivé",
+      "Faible",
+      "Moyen",
+      "Élevé"
      ]
     }
    }
@@ -8029,6 +8714,13 @@
     "color": {
      "label": "Couleur"
     },
+    "edgeStyle": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
     "points": {
      "label": "Branches"
     },
@@ -8040,13 +8732,6 @@
     },
     "shine": {
      "label": "Brillance"
-    },
-    "edgeStyle": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
     }
    }
   },
@@ -8072,6 +8757,71 @@
    "description": "Place le calque sur une étoile dont les branches s'élèvent vers une arête devant et derrière, avec lumière et profondeur.",
    "name": "Polyèdre étoilé",
    "params": {
+    "alAmbient": {
+     "label": "Ambiant"
+    },
+    "alColor": {
+     "label": "Couleur"
+    },
+    "alCrop": {
+     "label": "Recadrage"
+    },
+    "alMirror": {
+     "label": "Miroir"
+    },
+    "alPos": {
+     "label": "Position"
+    },
+    "alRepeatX": {
+     "label": "Répétition X"
+    },
+    "alRepeatY": {
+     "label": "Répétition Y"
+    },
+    "alScale": {
+     "label": "Échelle"
+    },
+    "alShine": {
+     "label": "Brillance"
+    },
+    "alTexAngle": {
+     "label": "Angle de la texture"
+    },
+    "alZ": {
+     "label": "Position Z"
+    },
+    "ambient": {
+     "label": "Ambiant"
+    },
+    "glossiness": {
+     "label": "Netteté du reflet"
+    },
+    "intensity": {
+     "label": "Intensité lumineuse"
+    },
+    "light": {
+     "label": "Angle de la lumière"
+    },
+    "lightColor": {
+     "label": "Couleur de la lumière"
+    },
+    "lightDepth": {
+     "label": "Élévation"
+    },
+    "lightDir": {
+     "label": "Direction"
+    },
+    "lightHeight": {
+     "label": "Hauteur de la lumière"
+    },
+    "lighting": {
+     "label": "Éclairage",
+     "options": [
+      "Classique",
+      "Doux",
+      "Direct"
+     ]
+    },
     "orientA": {
      "label": "Orientation α"
     },
@@ -8080,6 +8830,21 @@
     },
     "orientG": {
      "label": "Orientation γ"
+    },
+    "perspective": {
+     "label": "Perspective"
+    },
+    "pointLength": {
+     "label": "Longueur des branches"
+    },
+    "points": {
+     "label": "Branches"
+    },
+    "position": {
+     "label": "Position"
+    },
+    "radius": {
+     "label": "Rayon"
     },
     "rotX": {
      "label": "Rotation X"
@@ -8090,106 +8855,49 @@
     "rotZ": {
      "label": "Rotation Z"
     },
-    "starSize": {
-     "label": "Taille"
-    },
-    "starDepth": {
-     "label": "Profondeur"
-    },
-    "pointLength": {
-     "label": "Longueur des branches"
-    },
-    "smoothing": {
-     "label": "Lissage"
-    },
-    "points": {
-     "label": "Branches"
-    },
-    "alPos": {
-     "label": "Position"
-    },
-    "alZ": {
-     "label": "Position Z"
-    },
-    "alScale": {
-     "label": "Échelle"
-    },
-    "intensity": {
-     "label": "Intensité lumineuse"
-    },
-    "alShine": {
-     "label": "Brillance"
-    },
-    "spec": {
-     "label": "Spécularité"
-    },
-    "alAmbient": {
-     "label": "Ambiant"
-    },
-    "alColor": {
-     "label": "Couleur"
-    },
-    "lightDir": {
-     "label": "Direction"
-    },
-    "lightDepth": {
-     "label": "Élévation"
-    },
-    "alMirror": {
-     "label": "Miroir"
-    },
-    "alRepeatX": {
-     "label": "Répétition X"
-    },
-    "alRepeatY": {
-     "label": "Répétition Y"
-    },
-    "alTexAngle": {
-     "label": "Angle de la texture"
-    },
-    "alCrop": {
-     "label": "Recadrage"
-    },
-    "radius": {
-     "label": "Rayon"
-    },
-    "position": {
-     "label": "Position"
-    },
     "scale": {
      "label": "Échelle"
-    },
-    "perspective": {
-     "label": "Perspective"
     },
     "shading": {
      "label": "Ombrage"
     },
-    "light": {
-     "label": "Angle de la lumière"
-    },
     "shine": {
      "label": "Brillance"
     },
-    "lighting": {
-     "label": "Éclairage",
+    "smoothing": {
+     "label": "Lissage"
+    },
+    "spec": {
+     "label": "Spécularité"
+    },
+    "starDepth": {
+     "label": "Profondeur"
+    },
+    "starSize": {
+     "label": "Taille"
+    },
+    "style": {
+     "label": "Style",
      "options": [
       "Classique",
-      "Doux",
-      "Direct"
+      "Standard"
      ]
     },
-    "ambient": {
-     "label": "Ambiant"
+    "texAnchor": {
+     "label": "Ancrage de la texture",
+     "options": [
+      "Centre",
+      "Coin"
+     ]
     },
-    "lightHeight": {
-     "label": "Hauteur de la lumière"
+    "texAngle": {
+     "label": "Angle de la texture"
     },
-    "lightColor": {
-     "label": "Couleur de la lumière"
+    "texCrop": {
+     "label": "Recadrage de la texture"
     },
-    "glossiness": {
-     "label": "Netteté du reflet"
+    "texMirror": {
+     "label": "Miroir"
     },
     "texMode": {
      "label": "Texture",
@@ -8199,37 +8907,14 @@
       "Étirer"
      ]
     },
+    "texOffset": {
+     "label": "Décalage de la texture"
+    },
     "texRepeatX": {
      "label": "Répétition X"
     },
     "texRepeatY": {
      "label": "Répétition Y"
-    },
-    "texMirror": {
-     "label": "Miroir"
-    },
-    "texAngle": {
-     "label": "Angle de la texture"
-    },
-    "texOffset": {
-     "label": "Décalage de la texture"
-    },
-    "texCrop": {
-     "label": "Recadrage de la texture"
-    },
-    "texAnchor": {
-     "label": "Ancrage de la texture",
-     "options": [
-      "Centre",
-      "Coin"
-     ]
-    },
-    "style": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
     }
    }
   },
@@ -8237,14 +8922,50 @@
    "description": "Découpe le calque en étoile et lui donne de la profondeur.",
    "name": "Prisme étoilé",
    "params": {
+    "alElev": {
+     "label": "Élévation"
+    },
+    "alLight": {
+     "label": "Direction"
+    },
+    "alZ": {
+     "label": "Position Z"
+    },
+    "alight": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
+    "ambient": {
+     "label": "Ambiant"
+    },
     "depth": {
      "label": "Profondeur"
+    },
+    "glossiness": {
+     "label": "Netteté du reflet"
     },
     "inner": {
      "label": "Rayon intérieur"
     },
     "light": {
      "label": "Angle de la lumière"
+    },
+    "lightColor": {
+     "label": "Couleur de la lumière"
+    },
+    "lightHeight": {
+     "label": "Hauteur de la lumière"
+    },
+    "lighting": {
+     "label": "Éclairage",
+     "options": [
+      "Classique",
+      "Doux",
+      "Direct"
+     ]
     },
     "perspective": {
      "label": "Perspective"
@@ -8286,25 +9007,28 @@
       "Pointu"
      ]
     },
-    "lighting": {
-     "label": "Éclairage",
+    "style": {
+     "label": "Style",
      "options": [
       "Classique",
-      "Doux",
-      "Direct"
+      "Standard"
      ]
     },
-    "ambient": {
-     "label": "Ambiant"
+    "texAnchor": {
+     "label": "Ancrage de la texture",
+     "options": [
+      "Centre",
+      "Coin"
+     ]
     },
-    "lightHeight": {
-     "label": "Hauteur de la lumière"
+    "texAngle": {
+     "label": "Angle de la texture"
     },
-    "lightColor": {
-     "label": "Couleur de la lumière"
+    "texCrop": {
+     "label": "Recadrage de la texture"
     },
-    "glossiness": {
-     "label": "Netteté du reflet"
+    "texMirror": {
+     "label": "Miroir"
     },
     "texMode": {
      "label": "Texture",
@@ -8314,53 +9038,14 @@
       "Étirer"
      ]
     },
+    "texOffset": {
+     "label": "Décalage de la texture"
+    },
     "texRepeatX": {
      "label": "Répétition X"
     },
     "texRepeatY": {
      "label": "Répétition Y"
-    },
-    "texMirror": {
-     "label": "Miroir"
-    },
-    "texAngle": {
-     "label": "Angle de la texture"
-    },
-    "texOffset": {
-     "label": "Décalage de la texture"
-    },
-    "texCrop": {
-     "label": "Recadrage de la texture"
-    },
-    "texAnchor": {
-     "label": "Ancrage de la texture",
-     "options": [
-      "Centre",
-      "Coin"
-     ]
-    },
-    "style": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
-    },
-    "alight": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
-    },
-    "alZ": {
-     "label": "Position Z"
-    },
-    "alLight": {
-     "label": "Direction"
-    },
-    "alElev": {
-     "label": "Élévation"
     }
    }
   },
@@ -8404,17 +9089,17 @@
     "cutAngle": {
      "label": "Angle"
     },
-    "shift": {
-     "label": "Décalage"
-    },
     "relative": {
      "label": "Mesurer selon la taille du calque"
     },
-    "spread": {
-     "label": "Dispersion"
+    "shift": {
+     "label": "Décalage"
     },
     "span": {
      "label": "Étirement"
+    },
+    "spread": {
+     "label": "Dispersion"
     },
     "style": {
      "label": "Style",
@@ -8531,18 +9216,18 @@
     "phase": {
      "label": "Phase"
     },
-    "wave": {
-     "label": "Onde",
-     "options": [
-      "Sinusoïde",
-      "Triangle"
-     ]
-    },
     "style": {
      "label": "Style",
      "options": [
       "Classique",
       "Standard"
+     ]
+    },
+    "wave": {
+     "label": "Onde",
+     "options": [
+      "Sinusoïde",
+      "Triangle"
      ]
     }
    }
@@ -8666,6 +9351,62 @@
     }
    }
   },
+  "textphysics": {
+   "description": "Fait tomber les lettres sous l’effet de la gravité et les brise lorsqu’elles touchent les bords de l’écran, un sol ou un autre calque. Utilise les bords de l’écran par défaut ; choisissez Sol pour régler la hauteur du sol, ou Calque pour entrer en collision avec un autre calque du projet.",
+   "name": "Physique du texte",
+   "params": {
+    "bounce": {
+     "label": "Rebond"
+    },
+    "colliderLayer": {
+     "label": "Calque"
+    },
+    "colliderMode": {
+     "label": "Collision",
+     "options": [
+      "Sol",
+      "Calque",
+      "Bords de l’écran"
+     ]
+    },
+    "fadeAfterImpact": {
+     "label": "Fondu sortant"
+    },
+    "fadeDelay": {
+     "label": "Délai du fondu"
+    },
+    "fadeDuration": {
+     "label": "Durée du fondu"
+    },
+    "floorY": {
+     "label": "Hauteur du sol"
+    },
+    "friction": {
+     "label": "Frottement"
+    },
+    "gravity": {
+     "label": "Gravité"
+    },
+    "gravityAngle": {
+     "label": "Direction"
+    },
+    "seed": {
+     "label": "Graine"
+    },
+    "shatterForce": {
+     "label": "Force de dispersion"
+    },
+    "solidUntilImpact": {
+     "label": "Solide jusqu’à l’impact"
+    },
+    "spin": {
+     "label": "Rotation"
+    },
+    "startTime": {
+     "label": "Heure de début"
+    }
+   }
+  },
   "textprogress": {
    "description": "Affiche le texte entre Début et Fin, par caractère, mot ou ligne, avec des fondus, glissements, changements d’échelle ou flous facultatifs.",
    "name": "Progression du texte",
@@ -8708,19 +9449,19 @@
     "start": {
      "label": "Début"
     },
+    "style": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
     "unit": {
      "label": "Basé sur",
      "options": [
       "Caractère",
       "Mot",
       "Ligne"
-     ]
-    },
-    "style": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
      ]
     }
    },
@@ -8870,11 +9611,25 @@
    "description": "Déplace, redimensionne, fait pivoter, estompe et teinte les lettres, mots ou lignes dans une plage. L'ancrage définit si la mise à l'échelle et la rotation se font autour de chaque composant ou du centre du calque. Déplacez la plage avec Phase pour faire parcourir le texte par la modification.",
    "name": "Transformation de texte",
    "params": {
+    "alpha": {
+     "label": "Opacité"
+    },
     "anchorTo": {
      "label": "Ancrage",
      "options": [
       "Calque",
       "Composant"
+     ]
+    },
+    "curve": {
+     "label": "Forme",
+     "options": [
+      "Carré",
+      "Lissé",
+      "Triangle",
+      "Rampe montante",
+      "Rampe descendante",
+      "Arrondi"
      ]
     },
     "easeIn": {
@@ -8888,9 +9643,6 @@
     },
     "offset": {
      "label": "Phase"
-    },
-    "alpha": {
-     "label": "Opacité"
     },
     "overlap": {
      "label": "Chevauchement"
@@ -8910,17 +9662,6 @@
     "seed": {
      "label": "Graine"
     },
-    "curve": {
-     "label": "Forme",
-     "options": [
-      "Carré",
-      "Lissé",
-      "Triangle",
-      "Rampe montante",
-      "Rampe descendante",
-      "Arrondi"
-     ]
-    },
     "smoothness": {
      "label": "Douceur"
     },
@@ -8929,6 +9670,13 @@
     },
     "stretch": {
      "label": "Étirement"
+    },
+    "style": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
     },
     "tint": {
      "label": "Teinte"
@@ -8946,13 +9694,6 @@
      "label": "Plage",
      "options": [
       "Ancien",
-      "Standard"
-     ]
-    },
-    "style": {
-     "label": "Style",
-     "options": [
-      "Classique",
       "Standard"
      ]
     }
@@ -8983,14 +9724,14 @@
       "Densité couleur +"
      ]
     },
+    "feather": {
+     "label": "Adoucissement"
+    },
     "invert": {
      "label": "Inverser"
     },
     "level": {
      "label": "Seuil"
-    },
-    "feather": {
-     "label": "Adoucissement"
     }
    }
   },
@@ -9018,6 +9759,13 @@
     },
     "count": {
      "label": "Nombre"
+    },
+    "edgeStyle": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
     },
     "edges": {
      "label": "Bords",
@@ -9050,13 +9798,6 @@
       "Classique",
       "Standard"
      ]
-    },
-    "edgeStyle": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
     }
    }
   },
@@ -9072,6 +9813,9 @@
     },
     "offset": {
      "label": "Décalage"
+    },
+    "sampleInset": {
+     "label": "Retrait d’échantillonnage"
     },
     "sizing": {
      "label": "Dimensionnement",
@@ -9099,6 +9843,13 @@
     "count": {
      "label": "Nombre"
     },
+    "edgeStyle": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
     "edges": {
      "label": "Bords",
      "options": [
@@ -9122,13 +9873,6 @@
      "label": "Étirement"
     },
     "style": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
-    },
-    "edgeStyle": {
      "label": "Style",
      "options": [
       "Classique",
@@ -9187,6 +9931,33 @@
     }
    }
   },
+  "timeslice": {
+   "aliases": [
+    "Slit-scan",
+    "Décalage temporel"
+   ],
+   "description": "Découpe l’image en bandes ou en anneaux et affiche le calque à un moment différent dans chacun, de sorte que le mouvement se décale et se traîne d’une tranche à l’autre. Fonctionne avec les vidéos, les images, le texte et les formes.",
+   "name": "Tranches temporelles",
+   "params": {
+    "direction": {
+     "label": "Direction",
+     "options": [
+      "De gauche à droite",
+      "De droite à gauche",
+      "De haut en bas",
+      "De bas en haut",
+      "Du centre vers l’extérieur",
+      "Des bords vers le centre"
+     ]
+    },
+    "frames": {
+     "label": "Images par tranche"
+    },
+    "slices": {
+     "label": "Tranches"
+    }
+   }
+  },
   "tint": {
    "description": "Répartit la luminance de l'image entre une couleur d'ombre et une couleur de hautes lumières, avec un taux de fusion.",
    "name": "Teinte",
@@ -9206,8 +9977,44 @@
    "description": "Enroule le calque autour d'un anneau.",
    "name": "Tore",
    "params": {
+    "alElev": {
+     "label": "Élévation"
+    },
+    "alLight": {
+     "label": "Direction"
+    },
+    "alZ": {
+     "label": "Position Z"
+    },
+    "alight": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
+    "ambient": {
+     "label": "Ambiant"
+    },
+    "glossiness": {
+     "label": "Netteté du reflet"
+    },
     "light": {
      "label": "Angle de la lumière"
+    },
+    "lightColor": {
+     "label": "Couleur de la lumière"
+    },
+    "lightHeight": {
+     "label": "Hauteur de la lumière"
+    },
+    "lighting": {
+     "label": "Éclairage",
+     "options": [
+      "Classique",
+      "Doux",
+      "Direct"
+     ]
     },
     "perspective": {
      "label": "Perspective"
@@ -9236,28 +10043,21 @@
     "shine": {
      "label": "Brillance"
     },
-    "thickness": {
-     "label": "Épaisseur"
-    },
-    "lighting": {
-     "label": "Éclairage",
+    "texAnchor": {
+     "label": "Ancrage de la texture",
      "options": [
-      "Classique",
-      "Doux",
-      "Direct"
+      "Centre",
+      "Coin"
      ]
     },
-    "ambient": {
-     "label": "Ambiant"
+    "texAngle": {
+     "label": "Angle de la texture"
     },
-    "lightHeight": {
-     "label": "Hauteur de la lumière"
+    "texCrop": {
+     "label": "Recadrage de la texture"
     },
-    "lightColor": {
-     "label": "Couleur de la lumière"
-    },
-    "glossiness": {
-     "label": "Netteté du reflet"
+    "texMirror": {
+     "label": "Miroir"
     },
     "texMode": {
      "label": "Texture",
@@ -9267,46 +10067,17 @@
       "Étirer"
      ]
     },
+    "texOffset": {
+     "label": "Décalage de la texture"
+    },
     "texRepeatX": {
      "label": "Répétition X"
     },
     "texRepeatY": {
      "label": "Répétition Y"
     },
-    "texMirror": {
-     "label": "Miroir"
-    },
-    "texAngle": {
-     "label": "Angle de la texture"
-    },
-    "texOffset": {
-     "label": "Décalage de la texture"
-    },
-    "texCrop": {
-     "label": "Recadrage de la texture"
-    },
-    "texAnchor": {
-     "label": "Ancrage de la texture",
-     "options": [
-      "Centre",
-      "Coin"
-     ]
-    },
-    "alight": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
-    },
-    "alZ": {
-     "label": "Position Z"
-    },
-    "alLight": {
-     "label": "Direction"
-    },
-    "alElev": {
-     "label": "Élévation"
+    "thickness": {
+     "label": "Épaisseur"
     }
    }
   },
@@ -9314,6 +10085,9 @@
    "description": "Tapisse un tunnel sans fin avec le calque et le parcourt en vol. La phase décale la texture sur sa longueur.",
    "name": "Tunnel",
    "params": {
+    "depth": {
+     "label": "Profondeur"
+    },
     "fog": {
      "label": "Brouillard"
     },
@@ -9344,9 +10118,6 @@
     "speed": {
      "label": "Vitesse"
     },
-    "twist": {
-     "label": "Torsion"
-    },
     "style": {
      "label": "Style",
      "options": [
@@ -9354,15 +10125,15 @@
       "Standard"
      ]
     },
+    "twist": {
+     "label": "Torsion"
+    },
     "wrapStyle": {
      "label": "Style",
      "options": [
       "Classique",
       "Standard"
      ]
-    },
-    "depth": {
-     "label": "Profondeur"
     }
    }
   },
@@ -9459,6 +10230,9 @@
     "evolution": {
      "label": "Évolution"
     },
+    "legacy": {
+     "label": "Anciennes coordonnées"
+    },
     "octaves": {
      "label": "Octaves"
     },
@@ -9471,8 +10245,14 @@
     "scale": {
      "label": "Échelle"
     },
+    "screenSpace": {
+     "label": "Espace écran"
+    },
     "seed": {
      "label": "Graine"
+    },
+    "singleAxis": {
+     "label": "Un seul axe"
     },
     "strength": {
      "label": "Force"
@@ -9480,18 +10260,12 @@
     "stretch": {
      "label": "Étirement"
     },
-    "screenSpace": {
-     "label": "Espace écran"
-    },
     "style": {
      "label": "Style",
      "options": [
       "Classique",
       "Standard"
      ]
-    },
-    "singleAxis": {
-     "label": "Un seul axe"
     }
    }
   },
@@ -9502,11 +10276,15 @@
     "center": {
      "label": "Centre"
     },
+    "edgeStyle": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
     "radius": {
      "label": "Rayon"
-    },
-    "strength": {
-     "label": "Force"
     },
     "reach": {
      "label": "Mesurer sur",
@@ -9515,12 +10293,8 @@
       "Écran"
      ]
     },
-    "edgeStyle": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
+    "strength": {
+     "label": "Force"
     }
    }
   },
@@ -9534,12 +10308,6 @@
     "blurRadius": {
      "label": "Force"
     },
-    "showMask": {
-     "label": "Afficher le masque"
-    },
-    "threshold": {
-     "label": "Seuil"
-    },
     "maskColor": {
      "label": "Couleur du masque",
      "options": [
@@ -9547,11 +10315,70 @@
       "Rouge"
      ]
     },
+    "showMask": {
+     "label": "Afficher le masque"
+    },
     "style": {
      "label": "Style",
      "options": [
       "Classique",
       "Standard"
+     ]
+    },
+    "threshold": {
+     "label": "Seuil"
+    }
+   }
+  },
+  "vaporize": {
+   "description": "Efface le calque de haut en bas par lignes distinctes et transforme la silhouette effacée en particules de pixels en dérive ou en traînées horizontales dispersées qui flottent au-delà des limites du calque et s’estompent.",
+   "name": "Vaporisation",
+   "params": {
+    "colorMode": {
+     "label": "Mode de couleur",
+     "options": [
+      "Couleur de poussière",
+      "Couleur du sprite"
+     ]
+    },
+    "density": {
+     "label": "Densité"
+    },
+    "driftAngle": {
+     "label": "Direction de la dérive"
+    },
+    "driftDistance": {
+     "label": "Distance de dérive"
+    },
+    "dustColor": {
+     "label": "Couleur de poussière"
+    },
+    "edgeSoftness": {
+     "label": "Douceur des bords"
+    },
+    "linesPerStep": {
+     "label": "Lignes par pas"
+    },
+    "pixelSize": {
+     "label": "Taille des pixels"
+    },
+    "progress": {
+     "label": "Progression"
+    },
+    "seed": {
+     "label": "Graine"
+    },
+    "speckLife": {
+     "label": "Durée de vie des particules"
+    },
+    "speckSize": {
+     "label": "Taille des particules"
+    },
+    "style": {
+     "label": "Style",
+     "options": [
+      "Poussière",
+      "Lignes"
      ]
     }
    }
@@ -9640,17 +10467,27 @@
    "description": "Affiche un calque panoramique 360° à travers une caméra virtuelle que vous pouvez faire pivoter et zoomer.",
    "name": "Visionneuse 360º",
    "params": {
+    "alight": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
+    },
+    "eyeDistance": {
+     "label": "Distance"
+    },
     "fov": {
      "label": "Champ de vision"
     },
+    "frame": {
+     "label": "Format du cadre"
+    },
+    "mirror": {
+     "label": "Miroir"
+    },
     "pitch": {
      "label": "Tangage"
-    },
-    "roll": {
-     "label": "Roulis"
-    },
-    "yaw": {
-     "label": "Lacet"
     },
     "projection": {
      "label": "Sortie",
@@ -9659,11 +10496,14 @@
       "Panorama"
      ]
     },
-    "eyeDistance": {
-     "label": "Distance"
+    "roll": {
+     "label": "Roulis"
     },
-    "frame": {
-     "label": "Format du cadre"
+    "scale": {
+     "label": "Échelle"
+    },
+    "yaw": {
+     "label": "Lacet"
     }
    }
   },
@@ -9701,10 +10541,96 @@
     }
    }
   },
+  "volumetricclouds": {
+   "description": "Génère des nuages volumétriques 3D par raymarching avec lumière directionnelle du soleil, diffusion du ciel, mouvement du vent, qualité et résolution réglables pour une lecture fluide en temps réel.",
+   "name": "Nuages volumétriques",
+   "params": {
+    "camera": {
+     "label": "Caméra XY"
+    },
+    "cameraTilt": {
+     "label": "Inclinaison de la caméra"
+    },
+    "cameraYaw": {
+     "label": "Lacet de la caméra"
+    },
+    "cameraZ": {
+     "label": "Profondeur de la caméra"
+    },
+    "coverage": {
+     "label": "Couverture"
+    },
+    "density": {
+     "label": "Densité"
+    },
+    "evolution": {
+     "label": "Évolution"
+    },
+    "height": {
+     "label": "Hauteur des nuages"
+    },
+    "lightColor": {
+     "label": "Couleur de la lumière"
+    },
+    "quality": {
+     "label": "Qualité",
+     "options": [
+      "Faible",
+      "Moyenne",
+      "Élevée",
+      "Ultra"
+     ]
+    },
+    "resolution": {
+     "label": "Résolution",
+     "options": [
+      "Pleine",
+      "Moitié",
+      "Quart"
+     ]
+    },
+    "scale": {
+     "label": "Échelle"
+    },
+    "seed": {
+     "label": "Graine"
+    },
+    "shadowColor": {
+     "label": "Couleur des ombres"
+    },
+    "sky": {
+     "label": "Afficher le ciel"
+    },
+    "skyHorizon": {
+     "label": "Horizon"
+    },
+    "skyTop": {
+     "label": "Haut du ciel"
+    },
+    "sunAngle": {
+     "label": "Angle du soleil"
+    },
+    "sunColor": {
+     "label": "Couleur du soleil"
+    },
+    "sunElevation": {
+     "label": "Hauteur du soleil"
+    },
+    "thickness": {
+     "label": "Épaisseur"
+    },
+    "wind": {
+     "label": "Vent"
+    }
+   }
+  },
   "voronoicells": {
    "description": "Remplit les parties opaques du calque avec un motif de cellules autour de points placés au hasard.",
    "name": "Cellules de Voronoï",
    "params": {
+    "cellScale": {
+     "label": "Échelle"
+    },
     "color1": {
      "label": "Couleur 1"
     },
@@ -9720,9 +10646,6 @@
     "phase": {
      "label": "Phase"
     },
-    "cellScale": {
-     "label": "Échelle"
-    },
     "seed": {
      "label": "Graine"
     }
@@ -9732,17 +10655,11 @@
    "description": "Floute le calque en tourbillon autour de Centre, plus fort au milieu et s'estompant jusqu'à Rayon (une part de l'écran). Aberration chromatique écarte les couches rouge, verte et bleue autour de Couche centrale.",
    "name": "Flou vortex",
    "params": {
-    "center": {
-     "label": "Centre"
-    },
-    "strength": {
-     "label": "Intensité"
-    },
-    "radius": {
-     "label": "Rayon"
-    },
     "aberration": {
      "label": "Aberration chromatique"
+    },
+    "center": {
+     "label": "Centre"
     },
     "centerChannel": {
      "label": "Couche centrale",
@@ -9751,6 +10668,45 @@
       "Vert",
       "Bleu"
      ]
+    },
+    "radius": {
+     "label": "Rayon"
+    },
+    "strength": {
+     "label": "Intensité"
+    }
+   }
+  },
+  "warmglow": {
+   "description": "Floute le calque et garde, dans chaque couleur, la plus sombre des valeurs entre le flou et l'image, si bien que les ombres se répandent doucement dans les parties claires. Masque limite l'effet à un rectangle, une ellipse ou un polygone.",
+   "name": "Lueur chaude",
+   "params": {
+    "blur": {
+     "label": "Niveau"
+    },
+    "feather": {
+     "label": "Contour progressif"
+    },
+    "mask": {
+     "label": "Masque",
+     "options": [
+      "Aucun",
+      "Rectangle",
+      "Ellipse",
+      "Polygone"
+     ]
+    },
+    "maskCenter": {
+     "label": "Position du masque"
+    },
+    "maskHeight": {
+     "label": "Hauteur du masque"
+    },
+    "maskWidth": {
+     "label": "Largeur du masque"
+    },
+    "sides": {
+     "label": "Côtés"
     }
    }
   },
@@ -9758,17 +10714,8 @@
    "description": "Étale le calque le long d’un bruit fractal doux, si bien que chaque point laisse une traînée de longueur et de direction différentes. Direction choisit le sens des traînées, Un seul axe les limite à ce sens et Biais pousse toutes les traînées du même côté.",
    "name": "Flou de déformation",
    "params": {
-    "parallax": {
-     "label": "Parallaxe"
-    },
-    "offset": {
-     "label": "Décalage"
-    },
-    "strength": {
-     "label": "Force"
-    },
-    "evolution": {
-     "label": "Évolution"
+    "bias": {
+     "label": "Biais"
     },
     "direction": {
      "label": "Direction",
@@ -9781,11 +10728,23 @@
       "Torsion"
      ]
     },
+    "evolution": {
+     "label": "Évolution"
+    },
+    "octaves": {
+     "label": "Octaves"
+    },
+    "offset": {
+     "label": "Décalage"
+    },
+    "parallax": {
+     "label": "Parallaxe"
+    },
     "scale": {
      "label": "Échelle"
     },
-    "stretch": {
-     "label": "Étirement"
+    "screenSpace": {
+     "label": "Espace écran"
     },
     "seed": {
      "label": "Graine"
@@ -9793,14 +10752,11 @@
     "singleAxis": {
      "label": "Un seul axe"
     },
-    "screenSpace": {
-     "label": "Espace écran"
+    "strength": {
+     "label": "Force"
     },
-    "octaves": {
-     "label": "Octaves"
-    },
-    "bias": {
-     "label": "Biais"
+    "stretch": {
+     "label": "Étirement"
     }
    }
   },
@@ -9811,29 +10767,30 @@
     "angle": {
      "label": "Angle"
     },
-    "magnitude": {
-     "label": "Amplitude"
+    "axes": {
+     "label": "Style",
+     "options": [
+      "Classique",
+      "Standard"
+     ]
     },
-    "phase": {
-     "label": "Phase"
-    },
-    "spacing": {
-     "label": "Espacement"
-    },
-    "speed": {
-     "label": "Vitesse"
-    },
-    "warp": {
-     "label": "Angle de déformation"
-    },
-    "screenSpace": {
-     "label": "Espace écran"
+    "crossMagnitude": {
+     "label": "Amplitude croisée"
     },
     "crossSpacing": {
      "label": "Espacement croisé"
     },
-    "crossMagnitude": {
-     "label": "Amplitude croisée"
+    "damping": {
+     "label": "Amortissement"
+    },
+    "dampingOrigin": {
+     "label": "Ancrage d’amortissement"
+    },
+    "dampingSpace": {
+     "label": "Espacement d’amortissement"
+    },
+    "magnitude": {
+     "label": "Amplitude"
     },
     "origin": {
      "label": "Origine",
@@ -9842,14 +10799,17 @@
       "Coin bas gauche de l’écran"
      ]
     },
-    "damping": {
-     "label": "Amortissement"
+    "phase": {
+     "label": "Phase"
     },
-    "dampingSpace": {
-     "label": "Espacement d’amortissement"
+    "screenSpace": {
+     "label": "Espace écran"
     },
-    "dampingOrigin": {
-     "label": "Ancrage d’amortissement"
+    "spacing": {
+     "label": "Espacement"
+    },
+    "speed": {
+     "label": "Vitesse"
     },
     "style": {
      "label": "Style",
@@ -9858,12 +10818,8 @@
       "Standard"
      ]
     },
-    "axes": {
-     "label": "Style",
-     "options": [
-      "Classique",
-      "Standard"
-     ]
+    "warp": {
+     "label": "Angle de déformation"
     }
    }
   },
@@ -9908,6 +10864,15 @@
       "Désactivé"
      ]
     },
+    "alight": {
+     "label": "Disposition",
+     "options": [
+      "Classique",
+      "Standard",
+      "Standard",
+      "Standard"
+     ]
+    },
     "alpha": {
      "label": "Alpha"
     },
@@ -9946,153 +10911,6 @@
     },
     "zoom": {
      "label": "Force"
-    },
-    "alight": {
-     "label": "Disposition",
-     "options": [
-      "Classique",
-      "Standard",
-      "Standard",
-      "Standard"
-     ]
-    }
-   }
-  },
-  "ring": {
-   "description": "Enroule le calque autour d'un anneau à faces plates, comme un tube court, avec lumière et profondeur.",
-   "name": "Anneau",
-   "params": {
-    "orientA": {
-     "label": "Orientation α"
-    },
-    "orientB": {
-     "label": "Orientation β"
-    },
-    "orientG": {
-     "label": "Orientation γ"
-    },
-    "rotX": {
-     "label": "Rotation X"
-    },
-    "rotY": {
-     "label": "Rotation Y"
-    },
-    "rotZ": {
-     "label": "Rotation Z"
-    },
-    "radius": {
-     "label": "Rayon"
-    },
-    "thickness": {
-     "label": "Largeur"
-    },
-    "height": {
-     "label": "Longueur"
-    },
-    "smoothing": {
-     "label": "Lissage"
-    },
-    "position": {
-     "label": "Position"
-    },
-    "alZ": {
-     "label": "Position Z"
-    },
-    "scale": {
-     "label": "Échelle"
-    },
-    "intensity": {
-     "label": "Intensité lumineuse"
-    },
-    "shine": {
-     "label": "Brillance"
-    },
-    "spec": {
-     "label": "Spécularité"
-    },
-    "ambient": {
-     "label": "Ambiant"
-    },
-    "lightColor": {
-     "label": "Couleur"
-    },
-    "lightDir": {
-     "label": "Direction"
-    },
-    "lightDepth": {
-     "label": "Élévation"
-    },
-    "texMirror": {
-     "label": "Miroir"
-    },
-    "texRepeatX": {
-     "label": "Répétition X"
-    },
-    "texRepeatY": {
-     "label": "Répétition Y"
-    },
-    "texAngle": {
-     "label": "Angle de la texture"
-    },
-    "texCrop": {
-     "label": "Recadrage"
-    }
-   }
-  },
-  "warmglow": {
-   "description": "Floute le calque et garde, dans chaque couleur, la plus sombre des valeurs entre le flou et l'image, si bien que les ombres se répandent doucement dans les parties claires. Masque limite l'effet à un rectangle, une ellipse ou un polygone.",
-   "name": "Lueur chaude",
-   "params": {
-    "blur": {
-     "label": "Niveau"
-    },
-    "mask": {
-     "label": "Masque",
-     "options": [
-      "Aucun",
-      "Rectangle",
-      "Ellipse",
-      "Polygone"
-     ]
-    },
-    "maskCenter": {
-     "label": "Position du masque"
-    },
-    "maskWidth": {
-     "label": "Largeur du masque"
-    },
-    "maskHeight": {
-     "label": "Hauteur du masque"
-    },
-    "sides": {
-     "label": "Côtés"
-    },
-    "feather": {
-     "label": "Contour progressif"
-    }
-   }
-  },
-  "brokenglass": {
-   "description": "Brise l'image comme une vitre frappée près du centre : des fissures partent du point d'impact et chaque éclat est un peu décalé et tourné. Éclats règle en combien de morceaux elle se brise et jusqu'où ils bougent.",
-   "name": "Verre brisé",
-   "params": {
-    "debris": {
-     "label": "Éclats"
-    }
-   }
-  },
-  "stabilizer": {
-   "description": "Stabilise un calque vidéo tremblant. Choisissez Faible, Moyen ou Élevé : le mouvement de la caméra du clip est mesuré une seule fois et conservé avec le projet ; l'image est ensuite déplacée et tournée à l'inverse des secousses, avec juste assez de zoom pour cacher les bords. Les niveaux élevés stabilisent davantage l'image.",
-   "name": "Stabilisateur",
-   "params": {
-    "stabilization": {
-     "label": "Stabilisation",
-     "options": [
-      "Désactivé",
-      "Faible",
-      "Moyen",
-      "Élevé"
-     ]
     }
    }
   }

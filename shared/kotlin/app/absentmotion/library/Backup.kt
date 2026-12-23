@@ -3,6 +3,10 @@ package app.absentmotion.library
 import app.absentmotion.platform.drain
 import app.absentmotion.platform.readAtMost
 import app.absentmotion.R
+import app.absentmotion.fonts.FontImportError
+import app.absentmotion.fonts.MAX_FONT_BYTES
+import app.absentmotion.fonts.checkedFont
+import app.absentmotion.fonts.FontName
 import app.absentmotion.i18n.txt
 import app.absentmotion.model.Scene
 import app.absentmotion.model.XmlNode
@@ -44,6 +48,24 @@ object Backup {
     fun write(root: File, out: OutputStream, includeMedia: Boolean, ai: File? = null, progress: (done: Long, total: Long) -> Unit = { _, _ -> }) =
         writeFiles(root, files(root, includeMedia, ai), out, progress, ai.takeIf { includeMedia })
 
+    private fun isPresetEntry(name: String) = name.startsWith("presets/") || name.startsWith("media/preset-")
+
+    fun presetFiles(root: File): List<Pair<String, File>> =
+        (listOf(File(root, "presets")) + File(root, "media").listFiles { f -> f.isDirectory && f.name.startsWith("preset-") }.orEmpty())
+            .flatMap { base -> base.walkTopDown().filter { it.isFile && it.extension != "tmp" && it.extension != "part" }.toList() }
+            .map { it.relativeTo(root).invariantSeparatorsPath to it }
+
+    fun writePresets(root: File, out: OutputStream) = writeFiles(root, presetFiles(root), out)
+
+    fun isBackup(file: File): Boolean = runCatching { java.util.zip.ZipFile(file).use { it.getEntry(MARKER) != null } }.getOrDefault(false)
+
+    fun restorePresets(store: ProjectStore, root: File, backup: File, access: MediaAccess = MediaAccess.forPhone(root)): Int {
+        fun count() = File(root, "presets").listFiles { f -> f.extension == "xml" }.orEmpty().size
+        val before = count()
+        backup.inputStream().use { restoreFiltered(store, root, it, access, ai = null, onlyPresets = true, progress = {}) }
+        return count() - before
+    }
+
     internal fun writeFiles(root: File, files: List<Pair<String, File>>, out: OutputStream, progress: (done: Long, total: Long) -> Unit = { _, _ -> }, ai: File? = null) {
         val total = files.sumOf { it.second.length() }.coerceAtLeast(1)
         var done = 0L
@@ -71,7 +93,10 @@ object Backup {
         }
     }
 
-    fun restore(store: ProjectStore, root: File, input: InputStream, access: MediaAccess = MediaAccess.forPhone(root), ai: File? = null, progress: (read: Long) -> Unit = {}): Restored {
+    fun restore(store: ProjectStore, root: File, input: InputStream, access: MediaAccess = MediaAccess.forPhone(root), ai: File? = null, progress: (read: Long) -> Unit = {}): Restored =
+        restoreFiltered(store, root, input, access, ai, onlyPresets = false, progress = progress)
+
+    private fun restoreFiltered(store: ProjectStore, root: File, input: InputStream, access: MediaAccess, ai: File?, onlyPresets: Boolean, progress: (read: Long) -> Unit): Restored {
         val projects = File(root, "projects").apply { mkdirs() }
         val renamed = HashMap<String, String>()
         val skipped = HashSet<String>()
@@ -108,7 +133,8 @@ object Backup {
             val moved = moved(text)
             val node = runCatching { Scene.parse(moved).node }.getOrNull() ?: return moved
             val links = renamed.entries.associate { (old, new) -> store.linkOf(old) to store.linkOf(new) }
-            val defused = (if (defuse) node.mapMediaUris(access::defused) else node).mapLinks { links[it] ?: it }.mapFonts(fonts)
+            val userLinks = app.absentmotion.platform.PlatformFeatures.userFiles && oldRoot == rootUri(root)
+            val defused = (if (defuse) node.mapMediaUris { access.defused(it, userLinks) } else node).mapLinks { links[it] ?: it }.mapFonts(fonts)
             return if (defused == node) moved else Scene(defused).toXml()
         }
         fun freshId(id: String): String =
@@ -142,13 +168,13 @@ object Backup {
                     changed = true
                 }
             } while (changed)
-            val nodes = unsure.mapValues { (_, text) -> runCatching { Scene.parse(text.readText()).node }.getOrNull() }
-            val open = if (final) HashSet() else nodes.filterValues { node ->
-                node?.values("font")?.any { font -> font.removePrefix("imported?name=").let { it != font && safeSegment(it) && File(root, "fonts/imported/$it").exists() } } == true
+            val refs = unsure.mapValues { (_, text) -> runCatching { text.bufferedReader().use { Scene.parse(it) }.node.let { it.values("font").toSet() to it.values("link").toSet() } }.getOrNull() }
+            val open = if (final) HashSet() else refs.filterValues { ref ->
+                ref?.first?.any { font -> FontName.parse(font).takeIf { it.source == "imported" }?.family?.let { safeSegment(it) && File(root, "fonts/imported/$it").exists() } == true } == true
             }.keys.toHashSet()
             do {
                 val links = open.map(store::linkOf).toSet()
-                val more = nodes.filter { (id, node) -> id !in open && node?.values("link")?.any(links::contains) == true }.keys
+                val more = refs.filter { (id, ref) -> id !in open && ref?.second?.any(links::contains) == true }.keys
                 open += more
             } while (more.isNotEmpty())
             skipped += unsure.keys - open
@@ -235,9 +261,13 @@ object Backup {
                         texts += place
                         writeAtomically(place, content)
                     } else {
+                        val checked = if (font) {
+                            val bytes = input.readAtMost(MAX_FONT_BYTES + 1).takeIf { it.size <= MAX_FONT_BYTES } ?: return
+                            try { checkedFont(bytes).first } catch (e: FontImportError) { return }
+                        } else null
                         val part = File(target.parentFile, target.name + ".part")
                         try {
-                            part.outputStream().use { input.copyTo(it); it.fd.sync() }
+                            part.outputStream().use { if (checked != null) it.write(checked) else input.copyTo(it); it.fd.sync() }
                             var place = target
                             if (font && target.exists()) {
                                 if (target.length() == part.length() && target.readBytes().contentEquals(part.readBytes())) {
@@ -246,6 +276,7 @@ object Backup {
                                 }
                                 place = generateSequence(1) { it + 1 }.map { File(target.parentFile, "${target.nameWithoutExtension}-$it.${target.extension}") }.first { !it.exists() }
                                 fonts["imported?name=${target.name}"] = "imported?name=${place.name}"
+                                fonts[FontName("imported", target.name).xml] = FontName("imported", place.name).xml
                             }
                             if (!part.renameTo(place)) throw java.io.IOException("Cannot restore ${place.name}")
                             created += place
@@ -261,12 +292,13 @@ object Backup {
                     if (++entries > MAX_ENTRIES) throw ImportFailed(txt(R.string.library_err_too_many_files, MAX_ENTRIES.toString()))
                     val parts = entry.name.replace('\\', '/').split('/')
                     if (entry.isDirectory || !parts.all(::safeSegment)) continue
+                    if (onlyPresets && !isPresetEntry(parts.joinToString("/"))) continue
                     val isScene = parts.size == 2 && parts[0] == "projects" && parts[1].endsWith(".xml")
                     if (isScene) {
                         val id = parts[1].removeSuffix(".xml")
                         if (!scenes.add(id)) throw ImportFailed(txt(R.string.library_err_backup_changed))
                         val text = readText(body)
-                        if (!ProjectId.matches(id) || runCatching { XmlNode.parse(text.removePrefix("\uFEFF"), XmlNode.IMPORT_NODES) }.getOrNull().let { it == null || Importer.checkScene(it) != null }) rejected += id
+                        if (!ProjectId.matches(id) || runCatching { XmlNode.parse(text.removePrefix("\uFEFF"), XmlNode.PROJECT_NODES) }.getOrNull().let { it == null || Importer.checkScene(it) != null }) rejected += id
                         else {
                             val file = File.createTempFile("restore-", ".part", projects).also { staged += it }
                             file.writeText(text)

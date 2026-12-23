@@ -1,6 +1,8 @@
 package app.absentmotion.ui.home
 
 import androidx.compose.foundation.Canvas
+import app.absentmotion.ui.AppDialog
+import app.absentmotion.globalState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -26,7 +28,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -63,6 +64,7 @@ import app.absentmotion.R
 import app.absentmotion.effects.AddedEffectStore
 import app.absentmotion.export.ExportError
 import app.absentmotion.export.formatBytes
+import app.absentmotion.export.packageBytes
 import app.absentmotion.export.writeProjectPackage
 import app.absentmotion.i18n.AppText
 import app.absentmotion.library.Arrival
@@ -84,6 +86,7 @@ import app.absentmotion.library.SentProjects
 import app.absentmotion.library.SentRecord
 import app.absentmotion.library.arrivalPlan
 import app.absentmotion.library.arrive
+import app.absentmotion.library.checkRoom
 import app.absentmotion.library.contentHash
 import app.absentmotion.library.greet
 import app.absentmotion.library.lanHosts
@@ -138,6 +141,8 @@ internal class Listener {
     }
 }
 
+private const val SpareRoom = 64L shl 20
+
 internal object DeviceSend {
     var importer: (suspend (File) -> List<ImportReport>)? = null
     var opener: ((String) -> Unit)? = null
@@ -145,32 +150,32 @@ internal object DeviceSend {
     var serverAddress: java.net.InetAddress? = null
     var serverHosts: (() -> List<String>)? = null
 
-    var view by mutableStateOf<SendView?>(null)
+    var view by globalState { mutableStateOf<SendView?>(null) }
         private set
-    var inline by mutableStateOf(false)
+    var inline by globalState { mutableStateOf(false) }
         private set
-    var help by mutableStateOf(false)
-    var project by mutableStateOf<ProjectInfo?>(null)
+    var help by globalState { mutableStateOf(false) }
+    var project by globalState { mutableStateOf<ProjectInfo?>(null) }
         private set
-    var code by mutableStateOf<LinkCode?>(null)
+    var code by globalState { mutableStateOf<LinkCode?>(null) }
         private set
-    var peer by mutableStateOf("")
+    var peer by globalState { mutableStateOf("") }
         private set
-    var sending by mutableStateOf(false)
+    var sending by globalState { mutableStateOf(false) }
         private set
-    var title by mutableStateOf("")
+    var title by globalState { mutableStateOf("") }
         private set
-    var size by mutableLongStateOf(0L)
+    var size by globalState { mutableLongStateOf(0L) }
         private set
-    var pictures by mutableIntStateOf(0)
+    var pictures by globalState { mutableIntStateOf(0) }
         private set
-    var moved by mutableLongStateOf(0L)
+    var moved by globalState { mutableLongStateOf(0L) }
         private set
-    var line by mutableStateOf<String?>(null)
+    var line by globalState { mutableStateOf<String?>(null) }
         private set
-    var result by mutableStateOf<String?>(null)
+    var result by globalState { mutableStateOf<String?>(null) }
         private set
-    var problem by mutableStateOf<SendProblem?>(null)
+    var problem by globalState { mutableStateOf<SendProblem?>(null) }
         private set
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -242,17 +247,17 @@ internal object DeviceSend {
         listener.job = scope.launch {
             val me = withContext(Dispatchers.IO) { me(app) }
             val server = try {
-                withContext(Dispatchers.IO) { LinkServer(me.name, me.computer, me.sends, sendWifiName(app), serverHosts ?: ::lanHosts, bind = serverAddress) }
+                withContext(Dispatchers.IO) { LinkServer(me.name, me.computer, me.sends, sendWifiName(app), serverHosts ?: ::lanHosts, bind = serverAddress).also { listener.server = it; if (listener.stopped) it.close() } }
             } catch (e: IOException) {
                 fail(problemFor(LinkFailure(LinkProblem.Unreachable), ""))
                 return@launch
             }
-            listener.server = server
             if (listener.stopped) { server.close(); return@launch }
             val refresh = launch { while (true) { code = withContext(Dispatchers.IO) { server.issue() }; delay(CodeRefreshMs) } }
             val link = try {
                 withContext(Dispatchers.IO) { server.accept() }
             } catch (e: IOException) {
+                if (!listener.stopped && view == SendView.Code) fail(problemFor(LinkFailure(LinkProblem.Unreachable), ""))
                 return@launch
             } finally {
                 refresh.cancel()
@@ -386,6 +391,7 @@ internal object DeviceSend {
         val store = ProjectStore(app)
         val records = SentProjects(sentFile(app))
         val id = receiveProject(link, File(app.cacheDir, "send"), { offer ->
+            checkRoom(app.filesDir, 2 * offer.size + SpareRoom)
             title = offer.title
             size = offer.size
             pictures = offer.pictures
@@ -418,20 +424,22 @@ internal object DeviceSend {
 
     private suspend fun packProject(app: Context, id: String): Packed {
         val store = ProjectStore(app)
-        val text = store.text(id) ?: throw LinkFailure(LinkProblem.Failed)
+        val hash = contentHash(store.text(id) ?: throw LinkFailure(LinkProblem.Failed))
         val scene = store.load(id) ?: throw LinkFailure(LinkProblem.Failed)
         val effects = AddedEffectStore(app.filesDir).bundled(scene)
-        val file = File(File(app.cacheDir, "send").apply { mkdirs() }, "send-${UUID.randomUUID()}.absproj")
+        val folder = File(app.cacheDir, "send").apply { mkdirs() }
+        checkRoom(folder, scene.packageBytes() + SpareRoom)
+        val file = File(folder, "send-${UUID.randomUUID()}.absproj")
         try {
             file.outputStream().use { out ->
-                writeProjectPackage(scene, scene.toXml(), out, MediaAccess.forApp(app), { uri -> runCatching { app.contentResolver.openInputStream(Uri.parse(uri)) }.getOrNull() }, null, effects) {}
+                writeProjectPackage(scene, out, MediaAccess.forApp(app), { uri -> runCatching { app.contentResolver.openInputStream(Uri.parse(uri)) }.getOrNull() }, null, effects) {}
             }
             currentCoroutineContext().ensureActive()
         } catch (e: Throwable) {
             file.delete()
             throw e
         }
-        return Packed(file, scene.title, pictureCount(scene), contentHash(text))
+        return Packed(file, scene.title, pictureCount(scene), hash)
     }
 
     private fun problemFor(e: Throwable, name: String): SendProblem {
@@ -594,7 +602,7 @@ private fun CodeScreen() {
         SendPermitted(DeviceSend::cancel) {
             CodeServer()
             val info = DeviceSend.project
-            AlertDialog(
+            AppDialog(
                 onDismissRequest = DeviceSend::cancel,
                 title = {
                     Column {
@@ -671,7 +679,7 @@ private fun MovingDialog() {
     }
     val total = DeviceSend.size
     val fraction = if (total > 0) (DeviceSend.moved.toFloat() / total).coerceIn(0f, 1f) else 0f
-    AlertDialog(
+    AppDialog(
         onDismissRequest = {},
         title = {
             Text(
@@ -708,7 +716,7 @@ private fun DoneDialog() {
     val context = LocalContext.current
     val received = DeviceSend.result
     val thumb = remember(received) { received?.let { ProjectStore(context).thumbnailFile(it) } ?: DeviceSend.project?.thumbnail }
-    AlertDialog(
+    AppDialog(
         onDismissRequest = DeviceSend::close,
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -743,14 +751,14 @@ private fun ProblemDialog() {
     val context = LocalContext.current
     val problem = DeviceSend.problem ?: return
     val settings = if (problem.wifi) wifiSettings(context) else null
-    AlertDialog(
+    AppDialog(
         onDismissRequest = DeviceSend::close,
         title = { Text(problem.title, color = Am.Navy, fontSize = 20.sp, fontWeight = FontWeight.SemiBold) },
         text = problem.body?.let { body -> { Text(body, color = Am.HomeInk, fontSize = 15.sp, lineHeight = 21.sp) } },
-        dismissButton = {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        dismissButton = if (settings == null && !problem.again) null else {
+            {
                 if (settings != null) DialogPill(stringResource(R.string.send_wifi_settings), primary = false, onClick = settings)
-                else if (problem.again) DialogPill(stringResource(R.string.cancel), primary = false, onClick = DeviceSend::close)
+                else DialogPill(stringResource(R.string.cancel), primary = false, onClick = DeviceSend::close)
             }
         },
         confirmButton = {
@@ -764,7 +772,7 @@ private fun ProblemDialog() {
 @Composable
 private fun HelpDialog() {
     val (body, action) = sendHelp()
-    AlertDialog(
+    AppDialog(
         onDismissRequest = { DeviceSend.help = false },
         title = { Text(stringResource(R.string.send_help), color = Am.Navy, fontSize = 20.sp, fontWeight = FontWeight.SemiBold) },
         text = { Text(stringResource(body), color = Am.HomeInk, fontSize = 15.sp, lineHeight = 21.sp) },

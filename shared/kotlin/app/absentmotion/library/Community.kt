@@ -193,7 +193,15 @@ enum class CommunityKind(
 ) {
     Bundle("bundle", "bundles", 20L shl 20),
     Preset("preset", "presets", 1L shl 20),
-    Effect("effect", "effects", AddedEffectMaxBytes.toLong())
+    Effect("effect", "effects", AddedEffectMaxBytes.toLong()),
+    Brush("brush", "brushes", app.absentmotion.brushes.BrushFileMaxBytes.toLong()),
+    Tool("tool", "tools", app.absentmotion.tools.custom.MAX_SIGNED_PACKAGE_BYTES),
+    Theme("theme", "themes", app.absentmotion.ui.theme.Themes.MAX_BYTES.toLong())
+}
+
+internal fun communityThemeText(file: File): String {
+    if (file.length() !in 1L..CommunityKind.Theme.maxBytes) throw CommunityDamagedException("Theme file exceeds size limit")
+    return file.readText().also { app.absentmotion.ui.theme.ThemeFile.parse(it) }
 }
 
 internal const val OfficialPackMaxBytes = 8L shl 20
@@ -249,6 +257,7 @@ data class CommunityIndex(
     val items: List<CommunityItem>,
     val tooNew: Boolean = false,
     val unavailableEffects: List<CommunityItem> = emptyList(),
+    val revokedTools: Set<String> = emptySet(),
 )
 
 class CommunityDamagedException(message: String) : IOException(message)
@@ -269,7 +278,7 @@ internal fun CommunityIndex.effectPacks(missing: List<AddedEffectUse>): Map<Comm
             { it.value.size }, { (item, uses) -> uses.count { it.pack == item.name } },
         )) ?: break
         if (best.value.isEmpty()) break
-        chosen[best.key] = candidates.getValue(best.key)
+        chosen[best.key] = best.value
         remaining.removeAll(best.value.toSet())
         candidates.remove(best.key)
     }
@@ -288,6 +297,8 @@ fun safeCommunityPath(path: String, folder: String): Boolean {
     return true
 }
 
+private val BuiltInCommunityTools = setOf("frame-grab")
+
 fun parseCommunityIndex(text: String, versionCode: Int): CommunityIndex {
     val root = JSONObject(text)
     val format = root.optString("format", "")
@@ -305,15 +316,18 @@ fun parseCommunityIndex(text: String, versionCode: Int): CommunityIndex {
             CommunityKind.Bundle.id -> CommunityKind.Bundle
             CommunityKind.Preset.id -> CommunityKind.Preset
             CommunityKind.Effect.id -> CommunityKind.Effect
+            CommunityKind.Brush.id -> CommunityKind.Brush
+            CommunityKind.Tool.id -> CommunityKind.Tool
+            CommunityKind.Theme.id -> CommunityKind.Theme
             else -> continue
         }
         val minVersion = obj.optInt("minVersion", 0)
         if (minVersion > versionCode && kind != CommunityKind.Effect) continue
         val name = obj.optString("name", "")
-        if (!NAME_REGEX.matches(name)) continue
+        if (!NAME_REGEX.matches(name) || (kind == CommunityKind.Tool && name in BuiltInCommunityTools)) continue
         val folder = "${kind.folder}/$name/"
         val file = obj.optString("file", "")
-        if (!safeCommunityPath(file, folder) || (kind == CommunityKind.Effect && !isAddedEffectFile(file))) continue
+        if (!safeCommunityPath(file, folder) || (kind == CommunityKind.Effect && !isAddedEffectFile(file)) || (kind == CommunityKind.Brush && !file.endsWith(".ambrush")) || (kind == CommunityKind.Tool && !file.endsWith(".amtool")) || (kind == CommunityKind.Theme && !file.endsWith(".json"))) continue
         val rawThumb = if (kind != CommunityKind.Bundle || obj.isNull("thumbnail")) "" else obj.optString("thumbnail", "")
         if (rawThumb.isNotEmpty() && !safeCommunityPath(rawThumb, folder)) continue
         val bytes = obj.optLong("bytes", -1L)
@@ -362,7 +376,8 @@ fun parseCommunityIndex(text: String, versionCode: Int): CommunityIndex {
                 file = file,
                 bytes = bytes,
                 sha256 = sha256,
-                thumbnail = rawThumb.ifEmpty { null } ?: (obj.opt("thumbnail") as? String)?.takeIf { kind == CommunityKind.Effect && it.endsWith(".webp") && safeCommunityPath(it, folder) },
+                thumbnail = rawThumb.ifEmpty { null } ?: (obj.opt("thumbnail") as? String)?.takeIf { kind == CommunityKind.Effect && it.endsWith(".webp") && safeCommunityPath(it, folder) }
+                    ?: (obj.opt("logo") as? String)?.takeIf { kind == CommunityKind.Tool && it.endsWith(".svg") && safeCommunityPath(it, folder) },
                 width = width,
                 height = height,
                 lengthMs = lengthMs,
@@ -376,7 +391,8 @@ fun parseCommunityIndex(text: String, versionCode: Int): CommunityIndex {
             )
         )
     }
-    return CommunityIndex(items, unavailableEffects = unavailableEffects)
+    val revoked = root.optJSONArray("revokedTools")?.let { list -> (0 until minOf(list.length(), 10_000)).mapNotNull { (list.opt(it) as? String)?.takeIf(::isSha256) }.toSet() }.orEmpty()
+    return CommunityIndex(items, unavailableEffects = unavailableEffects, revokedTools = revoked)
 }
 
 internal class CommunityClient(
@@ -401,7 +417,20 @@ internal class CommunityClient(
     }
 
     fun thumbnail(item: CommunityItem): ByteArray? =
-        item.thumbnail?.let { pictureBytes(item, it, THUMB_MAX_BYTES) { bytes -> bytes.isNotEmpty() } }
+        item.thumbnail?.let { rel -> pictureBytes(item, rel, THUMB_MAX_BYTES) { bytes -> validThumbnailBytes(rel, bytes) } }
+
+    fun invalidateThumbnail(item: CommunityItem) {
+        item.thumbnail?.let { rel ->
+            if (safeCommunityPath(rel, "${item.kind.folder}/${item.name}/")) {
+                File(cacheDir, "community/thumbs/" + sha256String(rel + item.sha256)).delete()
+            }
+        }
+        if (item.kind == CommunityKind.Preset && isSha256(item.sha256)) {
+            File(cacheDir, "community/thumbs/${item.sha256}.png").delete()
+        } else if (item.kind == CommunityKind.Effect && isSha256(item.sha256)) {
+            File(cacheDir, "community/thumbs/${item.sha256}").deleteRecursively()
+        }
+    }
 
     fun effectPicture(item: CommunityItem, rel: String?, hero: Boolean): File? =
         rel?.let { picture(item, it, EFFECT_PICTURE_MAX_BYTES) { bytes -> communityEffectPicture(bytes, hero) } }
@@ -409,39 +438,63 @@ internal class CommunityClient(
     fun effectPictures(item: CommunityItem, done: (Int) -> Unit = {}): Map<String, Pair<ByteArray?, ByteArray?>> {
         fun read(rel: String?, hero: Boolean) = rel?.let { runCatching { pictureBytes(item, it, EFFECT_PICTURE_MAX_BYTES) { bytes -> communityEffectPicture(bytes, hero) } }.getOrNull() }
         val count = java.util.concurrent.atomic.AtomicInteger()
-        return inParallel(item.contents.size, PICTURE_DOWNLOADS) { i ->
-            val content = item.contents[i]
-            (content.id to (read(content.thumbnail, false) to read(content.hero, true))).also { done(count.incrementAndGet()) }
-        }.toMap()
+        var open = true
+        try {
+            return inParallel(item.contents.size, PICTURE_DOWNLOADS) { i ->
+                val content = item.contents[i]
+                (content.id to (read(content.thumbnail, false) to read(content.hero, true))).also { synchronized(count) { if (open) done(count.incrementAndGet()) } }
+            }.toMap()
+        } finally {
+            synchronized(count) { open = false }
+        }
     }
 
     private fun picture(item: CommunityItem, rel: String, limit: Long, valid: (ByteArray) -> Boolean): File? = fetchPicture(item, rel, limit, valid)?.first
 
     private fun pictureBytes(item: CommunityItem, rel: String, limit: Long, valid: (ByteArray) -> Boolean): ByteArray? =
-        fetchPicture(item, rel, limit, valid)?.let { (file, bytes) -> file?.let { runCatching { it.readBytes() }.getOrNull() } ?: bytes }
+        fetchPicture(item, rel, limit, valid)?.let { (file, bytes) -> bytes ?: file?.let { runCatching { it.readBytes() }.getOrNull() } }
 
     private fun fetchPicture(item: CommunityItem, rel: String, limit: Long, valid: (ByteArray) -> Boolean): Pair<File?, ByteArray?>? {
         if (!safeCommunityPath(rel, "${item.kind.folder}/${item.name}/")) return null
-        val cached = File(cacheDir, "community/thumbs/" + sha256String(rel + item.sha256))
-        if (cached.isFile && cached.length() in 1L..limit) return cached to null
-        val source = CommunityFeed.source
-        val bytes = http(source).get(source.asset("", rel)) { conn ->
-            if (conn.responseCode !in 200..299) return@get null
-            val length = conn.contentLengthLong
-            if (length > limit) return@get null
-            conn.inputStream.use { readBounded(it, limit) }
-        } ?: return null
-        if (!valid(bytes)) return null
-        keepCached(cached, bytes)
-        return cached.takeIf { it.isFile } to bytes
+        val thumbsDir = File(cacheDir, "community/thumbs")
+        val cached = File(thumbsDir, sha256String(rel + item.sha256))
+        return synchronized(pictureLocks.getOrPut(cached.absolutePath) { Any() }) {
+            if (cached.isFile && cached.length() in 1L..limit) {
+                val existing = runCatching { cached.readBytes() }.getOrNull()
+                if (existing != null && valid(existing)) {
+                    val now = System.currentTimeMillis()
+                    if (now - cached.lastModified() > 60_000L) cached.setLastModified(now)
+                    return@synchronized cached to existing
+                }
+                cached.delete()
+            }
+            val source = CommunityFeed.source
+            val bytes = http(source).get(source.asset("", rel)) { conn ->
+                if (conn.responseCode !in 200..299) return@get null
+                val length = conn.contentLengthLong
+                if (length > limit) return@get null
+                conn.inputStream.use { readBounded(it, limit) }
+            } ?: return@synchronized null
+            if (!valid(bytes)) return@synchronized null
+            keepCached(cached, bytes)
+            trimCommunityCache(thumbsDir, COMMUNITY_THUMBS_CACHE_BYTES, protect = cached)
+            cached.takeIf { it.isFile } to bytes
+        }
     }
 
     suspend fun presetPicture(item: CommunityItem, engine: EngineThread): ByteArray? {
         if (item.kind != CommunityKind.Preset || !isSha256(item.sha256)) return null
-        val cached = File(cacheDir, "community/thumbs/${item.sha256}.png")
+        val thumbsDir = File(cacheDir, "community/thumbs")
+        val cached = File(thumbsDir, "${item.sha256}.png")
         if (cached.isFile && cached.length() in 1L..THUMB_MAX_BYTES) {
             try {
-                return cached.readBytes()
+                val existing = cached.readBytes()
+                if (validPictureBytes(existing)) {
+                    val now = System.currentTimeMillis()
+                    if (now - cached.lastModified() > 60_000L) cached.setLastModified(now)
+                    return existing
+                }
+                cached.delete()
             } catch (_: IOException) {
             }
         }
@@ -454,23 +507,45 @@ internal class CommunityClient(
             unpacked.deleteRecursively()
         }) ?: return null
         keepCached(cached, picture)
+        trimCommunityCache(thumbsDir, COMMUNITY_THUMBS_CACHE_BYTES, protect = cached)
         return picture
     }
 
     suspend fun renderedEffectPictures(item: CommunityItem, engine: EngineThread, context: Context): Map<String, ByteArray> {
         if (item.kind != CommunityKind.Effect || !isSha256(item.sha256)) return emptyMap()
-        val dir = File(cacheDir, "community/thumbs/${item.sha256}")
-        if (dir.isDirectory) {
-            return dir.listFiles().orEmpty().filter { it.extension == "webp" && it.length() in 1L..THUMB_MAX_BYTES }
-                .mapNotNull { file -> runCatching { file.nameWithoutExtension to file.readBytes() }.getOrNull() }.toMap()
+        val thumbsDir = File(cacheDir, "community/thumbs")
+        val dir = File(thumbsDir, item.sha256)
+        val complete = File(dir, ".complete")
+        if (dir.isDirectory && complete.isFile) {
+            val valid = dir.listFiles().orEmpty().filter { it.extension == "webp" && it.length() in 1L..THUMB_MAX_BYTES }
+                .mapNotNull { file ->
+                    val bytes = runCatching { file.readBytes() }.getOrNull()
+                    if (bytes != null && validPictureBytes(bytes)) file.nameWithoutExtension to bytes else { file.delete(); null }
+                }.toMap()
+            if (valid.isNotEmpty()) {
+                val now = System.currentTimeMillis()
+                if (now - dir.lastModified() > 60_000L) dir.setLastModified(now)
+                return valid
+            }
+            complete.delete()
         }
         val file = download(item, preview = true)
         val effects = file.inputStream().use { readAddedEffectEntries(file.name, it, cacheDir, item.official) }.mapNotNull { it.second.getOrNull() }
-        return engine.previewAddedEffects(context, effects).mapNotNull { preview -> preview.picture?.let { preview.effect.definition.key to it } }.toMap()
-            .onEach { (key, bytes) -> keepCached(File(dir, "$key.webp"), bytes) }
+        val rendered = engine.previewAddedEffects(context, effects).mapNotNull { preview -> preview.picture?.let { preview.effect.definition.key to it } }.toMap()
+        var keptAll = rendered.isNotEmpty()
+        for ((key, bytes) in rendered) if (!keepCached(File(dir, "$key.webp"), bytes)) keptAll = false
+        if (keptAll) keepCached(complete, byteArrayOf(1))
+        if (dir.isDirectory) {
+            dir.setLastModified(System.currentTimeMillis())
+            trimCommunityCache(thumbsDir, COMMUNITY_THUMBS_CACHE_BYTES, protect = dir)
+        }
+        return rendered
     }
 
     fun download(item: CommunityItem): File = download(item, preview = false)
+
+    fun themePreview(item: CommunityItem): app.absentmotion.ui.theme.Theme =
+        app.absentmotion.ui.theme.ThemeFile.parse(communityThemeText(download(item, preview = true)))
 
     private fun download(item: CommunityItem, preview: Boolean): File {
         if (item.minVersion > BuildConfig.VERSION_CODE) throw CommunityItemUnavailable()
@@ -478,6 +553,9 @@ internal class CommunityClient(
         if (!NAME_REGEX.matches(item.name) ||
             !safeCommunityPath(item.file, folder) ||
             (item.kind == CommunityKind.Effect && !isAddedEffectFile(item.file)) ||
+            (item.kind == CommunityKind.Brush && !item.file.endsWith(".ambrush")) ||
+            (item.kind == CommunityKind.Tool && !item.file.endsWith(".amtool")) ||
+            (item.kind == CommunityKind.Theme && !item.file.endsWith(".json")) ||
             item.bytes <= 0L ||
             item.bytes > communityLimit(item.kind, item.file, item.official) ||
             !isSha256(item.sha256)
@@ -487,7 +565,7 @@ internal class CommunityClient(
         val source = if (preview) CommunityFeed.source else communityDownloadSource(item)
         val dir = File(cacheDir, if (source == CommunityReleaseSource) "community/release-files" else "community/files")
         cacheWrite { if (!dir.isDirectory && !dir.mkdirs()) throw IOException() }
-        val target = if (item.kind == CommunityKind.Effect) File(dir, "effect-${item.sha256}.${item.file.substringAfterLast('.')}")
+        val target = if (item.kind == CommunityKind.Effect || item.kind == CommunityKind.Brush || item.kind == CommunityKind.Tool || item.kind == CommunityKind.Theme) File(dir, "${item.kind.id}-${item.sha256}.${item.file.substringAfterLast('.')}")
             else File(dir, "${item.name}.${if (item.file.endsWith(".absproj")) "absproj" else "xml"}")
         return synchronized(downloads.getOrPut(target.absolutePath) { Any() }) { fetch(item, target, source) }
     }
@@ -495,6 +573,8 @@ internal class CommunityClient(
     private fun fetch(item: CommunityItem, target: File, source: UpdateSource): File {
         if (target.isFile) {
             if (target.length() == item.bytes && sha256Of(target) == item.sha256) {
+                val now = System.currentTimeMillis()
+                if (now - target.lastModified() > 60_000L) target.setLastModified(now)
                 return target
             }
             target.delete()
@@ -542,6 +622,7 @@ internal class CommunityClient(
                 cacheWrite { part.copyTo(target, overwrite = true) }
                 part.delete()
             }
+            target.parentFile?.let { trimCommunityCache(it, COMMUNITY_FILES_CACHE_BYTES, protect = target) }
             return target
         } catch (t: Throwable) {
             part.delete()
@@ -560,20 +641,84 @@ internal class CommunityClient(
 
     private companion object {
         val downloads = java.util.concurrent.ConcurrentHashMap<String, Any>()
+        val pictureLocks = java.util.concurrent.ConcurrentHashMap<String, Any>()
         val countCaches = java.util.concurrent.ConcurrentHashMap<String, CommunityCountsCache>()
     }
 }
 
-internal fun keepCached(cached: File, bytes: ByteArray) {
-    cached.parentFile?.mkdirs()
-    val part = File(cached.parentFile, "${cached.name}.part")
-    try {
-        part.writeBytes(bytes)
-        if (!part.renameTo(cached)) {
-            part.copyTo(cached, overwrite = true)
-            part.delete()
+internal const val COMMUNITY_THUMBS_CACHE_BYTES = 32L shl 20
+internal const val COMMUNITY_FILES_CACHE_BYTES = 128L shl 20
+
+internal fun validThumbnailBytes(rel: String, bytes: ByteArray): Boolean {
+    if (!rel.endsWith(".svg", ignoreCase = true)) return validPictureBytes(bytes)
+    if (bytes.size !in 16..THUMB_MAX_BYTES.toInt()) return false
+    val head = String(bytes, 0, minOf(bytes.size, 512), Charsets.UTF_8).trimStart('\uFEFF', ' ', '\t', '\r', '\n')
+    val lower = head.lowercase(Locale.ROOT)
+    if (!lower.startsWith("<svg") && !(lower.startsWith("<?xml") && lower.contains("<svg"))) return false
+    val tail = String(bytes, maxOf(0, bytes.size - 256), minOf(bytes.size, 256), Charsets.UTF_8).lowercase(Locale.ROOT)
+    return tail.contains("</svg>")
+}
+
+internal fun validPictureBytes(bytes: ByteArray): Boolean {
+    if (bytes.size < 12) return false
+    fun ascii(at: Int, value: String) = at + value.length <= bytes.size && value.indices.all { bytes[at + it] == value[it].code.toByte() }
+    if (ascii(0, "RIFF") && ascii(8, "WEBP") && bytes.size >= 20) {
+        val riffSize = (bytes[4].toLong() and 0xFF) or ((bytes[5].toLong() and 0xFF) shl 8) or ((bytes[6].toLong() and 0xFF) shl 16) or ((bytes[7].toLong() and 0xFF) shl 24)
+        return riffSize >= 12L && riffSize + 8L <= bytes.size
+    }
+    if (bytes.size >= 24 && bytes[0] == 0x89.toByte() && ascii(1, "PNG\r\n") && bytes[6] == 0x1A.toByte() && bytes[7] == 0x0A.toByte()) {
+        val from = maxOf(8, bytes.size - 16)
+        return (from..bytes.size - 4).any { ascii(it, "IEND") }
+    }
+    if (bytes[0] == 0xFF.toByte() && bytes[1] == 0xD8.toByte() && bytes[2] == 0xFF.toByte()) {
+        val from = maxOf(3, bytes.size - 16)
+        return (from..bytes.size - 2).any { bytes[it] == 0xFF.toByte() && bytes[it + 1] == 0xD9.toByte() }
+    }
+    if (bytes.size >= 14 && (ascii(0, "GIF87a") || ascii(0, "GIF89a"))) {
+        val from = maxOf(13, bytes.size - 16)
+        return (from until bytes.size).any { bytes[it] == 0x3B.toByte() }
+    }
+    return false
+}
+
+internal fun trimCommunityCache(dir: File, budget: Long, protect: File? = null, now: Long = System.currentTimeMillis()) {
+    val entries = dir.listFiles() ?: return
+    val kept = ArrayList<Triple<File, Long, Long>>(entries.size)
+    for (entry in entries) {
+        if (entry.extension == "part") {
+            if (entry.isFile && now - entry.lastModified() > 3_600_000L) entry.delete()
+            continue
         }
+        val size = if (entry.isDirectory) entry.walkTopDown().filter { it.isFile }.sumOf { it.length() } else entry.length()
+        kept += Triple(entry, size, entry.lastModified())
+    }
+    kept.sortByDescending { (entry, _, mtime) -> if (entry == protect) Long.MAX_VALUE else mtime }
+    var total = 0L
+    for ((entry, size, _) in kept) {
+        if (total + size > budget && entry != protect) {
+            if (entry.isDirectory) entry.deleteRecursively() else entry.delete()
+        } else {
+            total += size
+        }
+    }
+}
+
+internal fun keepCached(cached: File, bytes: ByteArray): Boolean {
+    val dir = cached.parentFile ?: return false
+    dir.mkdirs()
+    val prefix = "part-${cached.name}.".take(24)
+    val part = try {
+        File.createTempFile(prefix, ".part", dir)
     } catch (_: IOException) {
+        return false
+    }
+    return try {
+        part.writeBytes(bytes)
+        replaceAtomically(part, cached)
+        true
+    } catch (_: IOException) {
+        false
+    } finally {
         part.delete()
     }
 }
@@ -586,13 +731,14 @@ private fun bundleScene(file: File, root: File): Scene? {
     return Importer(store, access = MediaAccess.forPhone(root)).import { file.inputStream() }.singleOrNull()?.let { store.load(it.id) }
 }
 
-fun addCommunityPreset(file: File, store: PresetStore, access: MediaAccess): String {
+fun addCommunityPreset(file: File, store: PresetStore, access: MediaAccess, migration: app.absentmotion.compat.EffectMigration? = null): String {
     if (!file.isFile) throw IllegalArgumentException("Preset file does not exist")
     val size = file.length()
     if (size <= 0L || size > CommunityKind.Preset.maxBytes) {
         throw IllegalArgumentException("Preset file exceeds size limit")
     }
-    val scene = communityScene(file, access)
+    val parsed = communityScene(file, access)
+    val scene = migration?.migrate(parsed)?.scene ?: parsed
     if (scene.node.name != "scene" || scene.layers.isEmpty()) {
         throw IllegalArgumentException("Preset does not contain any layers")
     }
@@ -600,7 +746,6 @@ fun addCommunityPreset(file: File, store: PresetStore, access: MediaAccess): Str
 }
 
 internal suspend fun renderPresetPicture(engine: EngineThread, scene: Scene): ByteArray? {
-    val xml = scene.toXml()
     val layers = scene.layers.takeIf { it.isNotEmpty() } ?: return null
     val start = layers.minOf { it.startTime }.coerceAtLeast(0)
     val span = (layers.maxOf { it.endTime } - start).coerceAtLeast(0)
@@ -609,7 +754,7 @@ internal suspend fun renderPresetPicture(engine: EngineThread, scene: Scene): By
     fun size(edge: Int) = (edge * scene.width / long).coerceAtLeast(1) to (edge * scene.height / long).coerceAtLeast(1)
     val (probeWidth, probeHeight) = size(PRESET_PROBE_SIDE)
     val (width, height) = size(PRESET_PICTURE_SIDE)
-    val pixels = engine.exportSession(xml) {
+    val pixels = engine.exportSession(scene) {
         val sums = times.map { still(it, probeWidth, probeHeight)?.let(::opacitySum) ?: -1L }
         val best = sums.indices.maxBy { sums[it] }
         if (sums[best] > 0) still(times[best], width, height) else null
@@ -654,7 +799,7 @@ fun communityMatches(
             item.tags.containsAll(include) && item.tags.none { it in exclude }
     }
     return when (sort) {
-        CommunitySort.Newest -> matches.sortedByDescending { communityAdded(it.added) }
+        CommunitySort.Newest -> matches.map { it to communityAdded(it.added) }.sortedByDescending { it.second }.map { it.first }
         CommunitySort.Title -> {
             val collator = Collator.getInstance(locale)
             matches.sortedWith { a, b -> collator.compare(a.title.ifEmpty { a.name }, b.title.ifEmpty { b.name }) }

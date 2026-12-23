@@ -24,6 +24,7 @@ import java.io.File
 import javax.imageio.ImageIO
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -253,6 +254,9 @@ class DeskWorkspaceTest {
         runOnIdle { app.editor!!.let { it.selectedId = it.scene.layers.first { layer -> layer.kind == "audio" }.id; it.volumeOpen = true } }
         mainClock.advanceTimeBy(400)
         shot(shots, "1280x800-volume")
+        onAllNodesWithContentDescription("Back").onFirst().performClick()
+        mainClock.advanceTimeBy(300)
+        runOnIdle { assertFalse(app.editor!!.volumeOpen); assertNotNull(app.editor!!.selectedId) }
         runOnIdle { app.editor!!.volumeOpen = false; app.editor!!.selectedId = null }
         onAllNodesWithText("test-image", substring = true).filter(hasClickAction()).onFirst().performMouseInput { rightClick() }
         mainClock.advanceTimeBy(300)

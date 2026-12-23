@@ -1,0 +1,7 @@
+Crop tool: a second page crops the picture itself, not as an effect.
+Quick settings save with Save and ask before leaving unsaved changes.
+Alight presets Noise Fade, VHS Distort and Lens Blur now import.
+Fix: exports stopping after 60 seconds on a very heavy frame.
+Fix: computers showing a light theme when Dark was chosen.
+Fix: frozen preview on some Windows computers.
+Fix: iPhone and iPad switches, and Alight QR codes opening as templates.

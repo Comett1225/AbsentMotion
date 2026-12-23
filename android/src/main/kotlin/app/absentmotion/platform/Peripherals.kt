@@ -4,15 +4,19 @@ import android.content.Context
 import android.hardware.input.InputManager
 import android.os.Build
 import android.view.InputDevice
+import app.absentmotion.ui.adaptive.DeskLayout
 
 object Peripherals {
-    @Volatile var keyboard = false
-        private set
-    @Volatile var mouse = false
-        private set
+    val keyboard: Boolean get() = DeskLayout.keyboard
+    val mouse: Boolean get() = DeskLayout.mouse
 
-    fun landscapeFree(multiWindow: Boolean, tablet: Boolean, keyboard: Boolean, mouse: Boolean): Boolean =
-        multiWindow || tablet || keyboard && mouse
+    fun landscapeFree(multiWindow: Boolean, tablet: Boolean, allowLandscape: Boolean): Boolean = multiWindow || tablet || allowLandscape
+
+    private fun has(sources: Int, source: Int) = sources and source == source
+
+    fun types(sources: Int, keyboardType: Int): Boolean = !has(sources, InputDevice.SOURCE_STYLUS) && keyboardType == InputDevice.KEYBOARD_TYPE_ALPHABETIC
+
+    fun points(sources: Int): Boolean = !has(sources, InputDevice.SOURCE_STYLUS) && (has(sources, InputDevice.SOURCE_MOUSE) || has(sources, InputDevice.SOURCE_TOUCHPAD))
 
     fun refresh(context: Context) {
         val manager = context.getSystemService(InputManager::class.java) ?: return
@@ -21,10 +25,10 @@ object Peripherals {
         for (id in manager.inputDeviceIds) {
             val device = manager.getInputDevice(id) ?: continue
             if (device.isVirtual || Build.VERSION.SDK_INT >= 29 && !device.isExternal) continue
-            if (device.keyboardType == InputDevice.KEYBOARD_TYPE_ALPHABETIC) typing = true
-            if (device.supportsSource(InputDevice.SOURCE_MOUSE) || device.supportsSource(InputDevice.SOURCE_TOUCHPAD)) pointing = true
+            if (types(device.sources, device.keyboardType)) typing = true
+            if (points(device.sources)) pointing = true
         }
-        keyboard = typing
-        mouse = pointing
+        if (DeskLayout.keyboard != typing) DeskLayout.keyboard = typing
+        if (DeskLayout.mouse != pointing) DeskLayout.mouse = pointing
     }
 }

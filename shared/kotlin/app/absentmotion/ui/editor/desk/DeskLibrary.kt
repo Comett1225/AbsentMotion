@@ -3,7 +3,9 @@ package app.absentmotion.ui.editor
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitLongPressOrCancellation
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
@@ -19,15 +21,19 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.PointerIcon
+import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.input.pointer.isCtrlPressed
+import androidx.compose.ui.input.pointer.isPrimaryPressed
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.input.pointer.isSecondaryPressed
 import androidx.compose.ui.input.pointer.pointerInput
@@ -126,9 +132,11 @@ internal fun DeskLibrary(state: EditorState, library: AddLibrary, tab: Int, modi
                 5 -> DeskTemplates(state)
                 7 -> Column(Modifier.fillMaxSize().deskVerticalScroll().padding(horizontal = 12.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     val importLink = app.absentmotion.ui.home.LocalImportLink.current
-                    app.absentmotion.ui.home.projectTools(state.settings, importLink != null).forEach { id ->
-                        val tool = app.absentmotion.ui.home.toolInfo(id)
-                        androidx.compose.runtime.key(id) { DeskToolRow(tool.icon, stringResource(tool.title), stringResource(tool.about)) { state.openTool(id, importLink) } }
+                    DeskProjectTools(state, importLink)
+                    app.absentmotion.ui.home.rememberUserTools().filter { "editor" in it.manifest.where && it.usable }.forEach { tool ->
+                        androidx.compose.runtime.key(app.absentmotion.ui.home.UserToolPrefix + tool.key) {
+                            DeskToolRow(app.absentmotion.ui.home.HomeIcons.ToolsTab, tool.manifest.name, tool.manifest.description) { state.openUserTool(tool.key, tool.manifest.panel) }
+                        }
                     }
                 }
                 else -> Column(Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -150,7 +158,7 @@ internal fun DeskGrid(modifier: Modifier, top: Any? = null, content: LazyGridSco
 }
 
 @Composable
-internal fun DeskTile(state: EditorState, label: String, picture: @Composable () -> Unit, reveal: (() -> Unit)? = null, direct: Boolean = true, detail: String? = null, remove: DeskRemove? = null, target: String? = null, add: () -> Unit) {
+internal fun DeskTile(state: EditorState, label: String, picture: @Composable () -> Unit, reveal: (() -> Unit)? = null, direct: Boolean = true, detail: String? = null, remove: DeskRemove? = null, target: String? = null, enabled: Boolean = true, add: () -> Unit) {
     val source = remember { MutableInteractionSource() }
     val hovered by source.collectIsHoveredAsState()
     if (remove != null && app.absentmotion.platform.PlatformFeatures.desktop) {
@@ -162,8 +170,8 @@ internal fun DeskTile(state: EditorState, label: String, picture: @Composable ()
     }
     val body: @Composable () -> Unit = {
         Column(
-            Modifier.fillMaxWidth().tutorialTarget(target).tutorialGuard().clip(RoundedCornerShape(8.dp)).background(if (hovered) Am.Button else Am.Field).hoverable(source).pointerHoverIcon(PointerIcon.Hand)
-                .then(if (direct) Modifier.deskDrag(state, label, add, picture) else Modifier).clickable(onClick = add).padding(6.dp),
+            Modifier.fillMaxWidth().tutorialTarget(target).tutorialGuard().alpha(if (enabled) 1f else 0.4f).clip(RoundedCornerShape(8.dp)).background(if (hovered && enabled) Am.Button else Am.Field).hoverable(source)
+                .then(if (enabled) Modifier.pointerHoverIcon(PointerIcon.Hand) else Modifier).then(if (direct && enabled) Modifier.deskDrag(state, label, add, picture) else Modifier).clickable(enabled = enabled, onClick = add).padding(6.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Box(Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(4.dp)), Alignment.Center) { picture() }
@@ -173,7 +181,15 @@ internal fun DeskTile(state: EditorState, label: String, picture: @Composable ()
             }
         }
     }
-    DeskTip(if (detail != null) "$label · $detail" else label) { if (direct) DeskContext(add, reveal, remove) { body() } else body() }
+    DeskTip(if (detail != null) "$label · $detail" else label) { if (direct && enabled) DeskContext(add, reveal, remove) { body() } else body() }
+}
+
+@Composable
+internal fun DeskProjectTools(state: EditorState, importLink: (() -> Unit)?) {
+    app.absentmotion.ui.home.projectTools(state.settings, importLink != null).forEach { id ->
+        val tool = app.absentmotion.ui.home.toolInfo(id)
+        androidx.compose.runtime.key(id) { Box(Modifier.testTag("project-tool-$id")) { DeskToolRow(tool.icon, stringResource(tool.title), stringResource(tool.about)) { state.openTool(id, importLink) } } }
+    }
 }
 
 @Composable
@@ -193,8 +209,8 @@ internal fun DeskToolRow(icon: ImageVector, title: String, description: String, 
 }
 
 @Composable
-internal fun DeskIconTile(state: EditorState, label: String, icon: ImageVector, direct: Boolean = true, target: String? = null, add: () -> Unit) {
-    DeskTile(state, label, { Icon(icon, null, Modifier.size(36.dp), tint = Am.OnDark) }, direct = direct, target = target, add = add)
+internal fun DeskIconTile(state: EditorState, label: String, icon: ImageVector, direct: Boolean = true, target: String? = null, enabled: Boolean = true, add: () -> Unit) {
+    DeskTile(state, label, { Icon(icon, null, Modifier.size(36.dp), tint = Am.OnDark) }, direct = direct, target = target, enabled = enabled, add = add)
 }
 
 @Composable
@@ -205,10 +221,62 @@ internal fun Modifier.deskDrag(state: EditorState, label: String, add: () -> Uni
     val live = remember { BooleanArray(1) }
     DisposableEffect(Unit) { onDispose { if (live[0]) DeskDrop.clear() } }
     return onGloballyPositioned { origin = it.positionInWindow() }.pointerInput(state, label) {
-        detectDragGestures(onDragStart = { live[0] = true; DeskDrop.item = DropItem(label) { latest() }; DeskGhost.picture = latestPicture; DeskDrop.at = origin + it },
-            onDragCancel = { live[0] = false; DeskDrop.clear() }, onDragEnd = {
-                try { finishDeskDrop(state, DeskDrop.at) { latest() } } finally { live[0] = false; DeskDrop.clear() }
-            }) { change, _ -> DeskDrop.at = origin + change.position; change.consume() }
+        fun beginDrag(at: Offset) {
+            live[0] = true
+            DeskDrop.item = DropItem(label) { latest() }
+            DeskGhost.picture = latestPicture
+            DeskDrop.at = origin + at
+        }
+        awaitEachGesture {
+            val down = awaitFirstDown(requireUnconsumed = false)
+            if (down.type == PointerType.Mouse && !currentEvent.buttons.isPrimaryPressed) return@awaitEachGesture
+            if (down.type != PointerType.Mouse) {
+                val longPress = awaitLongPressOrCancellation(down.id) ?: return@awaitEachGesture
+                beginDrag(longPress.position)
+                try {
+                    while (true) {
+                        val event = awaitPointerEvent()
+                        val change = event.changes.firstOrNull { it.id == longPress.id } ?: break
+                        if (!change.pressed) {
+                            val hadConsumed = change.isConsumed
+                            change.consume()
+                            if (!hadConsumed) finishDeskDrop(state, DeskDrop.at) { latest() }
+                            break
+                        }
+                        DeskDrop.at = origin + change.position
+                        change.consume()
+                    }
+                } finally {
+                    live[0] = false
+                    DeskDrop.clear()
+                }
+            } else {
+                val gate = maxOf(viewConfiguration.touchSlop * 2f, 20.dp.toPx())
+                var started = false
+                try {
+                    while (true) {
+                        val event = awaitPointerEvent()
+                        val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                        if (!change.pressed) {
+                            if (started && !change.isConsumed) finishDeskDrop(state, DeskDrop.at) { latest() }
+                            break
+                        }
+                        if (!started) {
+                            if ((change.position - down.position).getDistance() < gate) continue
+                            started = true
+                            beginDrag(change.position)
+                            change.consume()
+                        } else {
+                            DeskDrop.at = origin + change.position
+                            change.consume()
+                        }
+                    }
+                } finally {
+                    live[0] = false
+                    DeskDrop.clear()
+                }
+            }
+        }
     }
 }
 
@@ -266,7 +334,7 @@ internal fun DeskObjects(state: EditorState) {
         }
         DeskElementPicker(state)
     } else DeskGrid(Modifier.fillMaxSize()) {
-        item { DeskIconTile(state, stringResource(R.string.camera), PanelIcons.Camera) { state.addCamera() } }
+        item { DeskIconTile(state, stringResource(R.string.camera), PanelIcons.Camera, enabled = !state.inGroup) { state.addCamera() } }
         item { DeskIconTile(state, stringResource(R.string.light_layer), PanelIcons.Brightness) { state.addLight() } }
         item { DeskIconTile(state, stringResource(R.string.structure_null), ChromeIcons.NullObject) { state.addNull() } }
         item { DeskIconTile(state, stringResource(R.string.structure_empty_group), SelectionIcons.Group) { state.addEmptyGroup() } }

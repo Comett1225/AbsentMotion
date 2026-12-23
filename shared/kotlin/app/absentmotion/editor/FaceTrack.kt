@@ -12,6 +12,9 @@ import app.absentmotion.i18n.AppText
 import app.absentmotion.media.FaceDetector
 import app.absentmotion.media.FaceSpot
 import app.absentmotion.media.FrameReader
+import app.absentmotion.media.ObjectTracker
+import app.absentmotion.media.objectFactor
+import app.absentmotion.media.rgb
 import app.absentmotion.model.Layer
 import app.absentmotion.model.Scene
 import app.absentmotion.model.VideoTiming
@@ -34,11 +37,13 @@ import kotlin.math.ceil
 import kotlin.math.exp
 import kotlin.math.hypot
 import kotlin.math.ln
+import kotlin.math.sqrt
 
 internal const val FACE_EFFECT = "absent.facetrack"
 private const val SMOOTH_SECONDS = 1f
 private const val DEFAULT_SMOOTHING = 0.3f
 private const val PATH_TOLERANCE = 0.0005f
+private val TrackEffects = setOf(FACE_EFFECT, OBJECT_EFFECT)
 
 internal class FacePick(val pts: Long, val spot: FaceSpot)
 
@@ -182,7 +187,7 @@ internal fun Scene.faceState(layer: Layer, effect: XmlNode): FaceState {
 }
 
 private fun Scene.followed(layer: Layer, effect: XmlNode): XmlNode {
-    if (effect["id"] != FACE_EFFECT) return effect
+    if (effect["id"] !in TrackEffects) return effect
     val path = effect.child("facepath") ?: return effect
     if (path["uri"] != layer.mediaFill?.takeIf { it.video }?.uri && !layer.followsFaceOf) return effect.withChild("facepath", null)
     val key = faceKey(layer, effect)
@@ -195,7 +200,7 @@ internal fun Scene.withFacePathsFollowing(): Scene {
     var next = this
     for (layer in layers) {
         val effects = layer.effects
-        if (effects.none { it["id"] == FACE_EFFECT && it.child("facepath") != null }) continue
+        if (effects.none { it["id"] in TrackEffects && it.child("facepath") != null }) continue
         val changed = effects.map { followed(layer, it) }
         if (changed.indices.all { changed[it] === effects[it] }) continue
         next = next.update(layer.id) { l -> changed.indices.fold(l) { acc, i -> acc.withEffect(i) { changed[i] } } }
@@ -205,12 +210,12 @@ internal fun Scene.withFacePathsFollowing(): Scene {
 
 internal fun Scene.withFaceSource(layerId: Long, index: Int, source: FaceSource): Scene = update(layerId) { layer ->
     layer.withEffect(index) { effect ->
-        if (effect["id"] != FACE_EFFECT) effect
+        if (effect["id"] !in TrackEffects) effect
         else effect.withChild("facepath", source.node().with("key", faceKey(layer, effect)).with("path", facePath(layer, effect, source)))
     }
 }
 
-class FaceMode(layerId: Long, val effectIndex: Int) : DrawingMode(layerId, created = false) {
+class FaceMode(layerId: Long, val effectIndex: Int, val objects: Boolean = false) : DrawingMode(layerId, created = false) {
     internal var faces by mutableStateOf<List<FaceSpot>?>(null)
     var facesFrame by mutableIntStateOf(-1)
     internal var facesPts = 0L
@@ -226,10 +231,13 @@ class FaceMode(layerId: Long, val effectIndex: Int) : DrawingMode(layerId, creat
 
 fun EditorState.pickFace(effectIndex: Int, again: Boolean = false) {
     val layer = selected?.takeIf { it.mediaFill?.video == true } ?: return
-    if (layer.effects.getOrNull(effectIndex)?.get("id") != FACE_EFFECT) return
+    val id = layer.effects.getOrNull(effectIndex)?.get("id")?.takeIf { it in TrackEffects } ?: return
     if (sampleMs !in layer.startTime..layer.endTime) frame = scene.firstShownFrame(layer.startTime)
     playing = false
-    val mode = FaceMode(layer.id, effectIndex).apply { if (again) this.again = layer.effects[effectIndex].faceSource()?.pick }
+    val mode = FaceMode(layer.id, effectIndex, id == OBJECT_EFFECT).apply {
+        if (objects) message = AppText.get(R.string.object_tracking_drag)
+        else if (again) this.again = layer.effects[effectIndex].faceSource()?.pick
+    }
     drawing = mode
     previewChange = { s -> s.update(layer.id) { l -> l.withEffect(effectIndex) { it.with("hidden", "true") } } }
 }
@@ -272,7 +280,11 @@ internal suspend fun EditorState.lookForFaces(context: Context, mode: FaceMode, 
     }
 }
 
-internal fun EditorState.runFaceTracking(context: Context, mode: FaceMode, pick: FacePick, scope: CoroutineScope) {
+internal fun EditorState.runFaceTracking(context: Context, mode: FaceMode, pick: FacePick, scope: CoroutineScope) = followInClip(context, mode, pick, null, scope)
+
+internal fun EditorState.runObjectTracking(context: Context, mode: FaceMode, box: ObjectPick, scope: CoroutineScope) = followInClip(context, mode, null, box, scope)
+
+private fun EditorState.followInClip(context: Context, mode: FaceMode, face: FacePick?, box: ObjectPick?, scope: CoroutineScope) {
     if (mode.running) return
     val document = scene
     val video = document.layer(mode.layerId) ?: return
@@ -285,28 +297,38 @@ internal fun EditorState.runFaceTracking(context: Context, mode: FaceMode, pick:
     mode.message = ""
     mode.job = scope.launch {
         try {
-            val (wanted, samples) = withContext(Dispatchers.IO) {
+            val (pick, wanted, follow) = withContext(Dispatchers.IO) {
                 FrameReader(context, uri).use { reader ->
-                    FaceDetector.open(context).use { detector ->
-                        val wanted = (document.framePts(video, frames, reader.timestamps) + pick.pts).distinct().sorted()
+                    val pick = box?.let { FacePick(document.framePts(video, listOf(it.frame), reader.timestamps).single(), FaceSpot(it.x, it.y, sqrt(it.width * it.height))) } ?: face!!
+                    val wanted = (document.framePts(video, frames, reader.timestamps) + pick.pts).distinct().sorted()
+                    val shown: suspend (Float) -> Unit = { fraction -> withContext(Dispatchers.Main) { mode.progress = fraction } }
+                    Triple(pick, wanted, if (box != null) ObjectTracker.open(context).use { tracker ->
+                        val lostAfter = maxOf(5, (document.fps * LOST_SECONDS).toInt())
+                        followObject(pick, box.width, box.height, wanted, lostAfter, media.width, media.height, tracker, { batch, deliver ->
+                            reader.read(batch) { p, yuv -> deliver(p, yuv.rgb(objectFactor(yuv.width, yuv.height))) }
+                        }, shown)
+                    } else FaceDetector.open(context).use { detector ->
                         val turn = displayTurn(media.orientation)
-                        wanted to followFace(pick, wanted, { batch, deliver ->
+                        ObjectFollow(followFace(pick, wanted, { batch, deliver ->
                             reader.read(batch) { p, yuv -> deliver(p, detector.faces(yuv, turn, media.width, media.height)) }
-                        }) { fraction -> withContext(Dispatchers.Main) { mode.progress = fraction } }
-                    }
+                        }, shown), Long.MIN_VALUE, Long.MAX_VALUE)
+                    })
                 }
             }
-            if (samples.isEmpty()) {
-                mode.message = AppText.get(R.string.face_tracking_lost)
+            val samples = follow.samples
+            if (samples.isEmpty() || box != null && samples.size < 2) {
+                mode.message = AppText.get(if (box != null) R.string.object_tracking_lost else R.string.face_tracking_lost)
                 return@launch
             }
             val timing = VideoTiming(video)
             val times = frames.map { video.videoTimeUs(document.frameStart(it), document, timing) }
-            val source = FaceSource(uri, media.width, media.height, pick, minOf(wanted.first(), times.min()), maxOf(wanted.last(), times.max()), samples)
+            val from = maxOf(follow.from, minOf(wanted.first(), times.min()))
+            val to = minOf(follow.to, maxOf(wanted.last(), times.max()))
+            val source = FaceSource(uri, media.width, media.height, pick, from, to, samples)
             edit { s -> if (s.layer(video.id)?.mediaFill?.uri != uri) s else s.withFaceSource(video.id, mode.effectIndex, source) }
             if (drawing === mode) leaveDrawing()
         } catch (_: CancellationException) {
-            mode.message = AppText.get(R.string.face_tracking_cancelled)
+            mode.message = AppText.get(if (mode.objects) R.string.object_tracking_cancelled else R.string.face_tracking_cancelled)
         } catch (_: LinkageError) {
             mode.message = AppText.get(R.string.track_motion_unavailable)
         } catch (e: Exception) {

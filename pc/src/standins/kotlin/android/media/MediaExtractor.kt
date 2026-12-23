@@ -74,7 +74,7 @@ open class MediaExtractor {
             val stream = streams[track]
             MediaEngine.current.packets(source, stream.index).forEach { list += Sample(track, Math.round(it.seconds * 1_000_000) - stream.startUs, it.size, it.sync) }
         }
-        if (selected.size > 1) list.sortBy { it.timeUs }
+        list.sortBy { it.timeUs }
         at = 0
         return list.also { samples = it }
     }
@@ -100,6 +100,7 @@ open class MediaExtractor {
                 setInteger(MediaFormat.KEY_WIDTH, s.width)
                 setInteger(MediaFormat.KEY_HEIGHT, s.height)
                 if (s.profile.isNotEmpty()) setString("am-profile", s.profile)
+                if (s.pixels.isNotEmpty()) setString("am-pixels", s.pixels)
                 if (s.fps > 0) { if (s.fps == Math.rint(s.fps)) setInteger(MediaFormat.KEY_FRAME_RATE, s.fps.toInt()) else setFloat(MediaFormat.KEY_FRAME_RATE, s.fps.toFloat()) }
                 if (s.rotation != 0) setInteger(MediaFormat.KEY_ROTATION, s.rotation)
                 when (s.transfer) {

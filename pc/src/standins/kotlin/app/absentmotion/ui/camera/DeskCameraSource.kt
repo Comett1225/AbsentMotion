@@ -20,5 +20,6 @@ object DeskCameraSource {
 interface CameraFeed {
     val stopping: Boolean
     fun finish(timeoutMs: Long = 8000): Boolean
+    fun photo(): ByteArray?
     fun stop()
 }

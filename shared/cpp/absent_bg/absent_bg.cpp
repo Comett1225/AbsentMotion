@@ -61,7 +61,7 @@ Model::Model(const std::string& path):impl(new Impl) {
             n.bias.resize(n.co);for(auto& v:n.bias)v=read_float(f);
             n.weights.resize(cnt);
             if(dt==0)for(auto& v:n.weights)v=read_float(f);
-            if(dt==1)for(auto& v:n.weights){uint8_t b[2];f.read(reinterpret_cast<char*>(b),2);v=half_to_float(uint16_t(b[0])|(uint16_t(b[1])<<8));if(!std::isfinite(v))throw std::runtime_error("Nonfinite half weight");}
+            if(dt==1)for(auto& v:n.weights){uint8_t b[2]={};if(!f.read(reinterpret_cast<char*>(b),2))throw std::runtime_error("Truncated weights");v=half_to_float(uint16_t(b[0])|(uint16_t(b[1])<<8));if(!std::isfinite(v))throw std::runtime_error("Nonfinite half weight");}
             if(dt==2) {
                 std::vector<float> scales(n.co);for(auto& v:scales){v=read_float(f);if(v<=0)throw std::runtime_error("Invalid quantization scale");}
                 for(uint32_t j=0;j<cnt;++j){int8_t v=0;f.read(reinterpret_cast<char*>(&v),1);n.weights[j]=float(v)*scales[j/(cnt/n.co)];}
@@ -162,6 +162,39 @@ static std::vector<float> boxmean(const std::vector<float>& a,int h,int w) {
     for(int x=0;x<w;++x){double sum=0;for(int j=-4;j<=4;++j)sum+=tmp[std::clamp(j,0,h-1)*w+x];for(int y=0;y<h;++y){out[y*w+x]=float(sum/9);sum+=tmp[std::min(y+5,h-1)*w+x]-tmp[std::max(y-4,0)*w+x];}}
     return out;
 }
+static void cleanMatte(std::vector<float>& alpha,int h,int w) {
+    const size_t n=alpha.size();
+    const int reach=std::max(2,int(std::lround(8.0*std::max(w,h)/1024.0)));
+    const int inner=std::max(1,reach/2);
+    const size_t small=std::max<size_t>(16,size_t(n*.0003));
+    constexpr float Ceil=.12f,Core=.6f,Faint=.3f;
+    std::vector<int> label(n,-1),queue(n);
+    std::vector<uint8_t> alive(n,0),dist(n),grown(n);
+    int found=0;
+    for(size_t seed=0;seed<n;++seed){
+        if(alpha[seed]<Ceil||label[seed]>=0)continue;
+        size_t head=0,tail=0,area=0,core=0;float peak=0;
+        queue[tail++]=int(seed);label[seed]=0;
+        while(head<tail){
+            int at=queue[head++];++area;if(alpha[at]>=Core)++core;peak=std::max(peak,alpha[at]);
+            int x=at%w,y=at/w;
+            int next[4]={x>0?at-1:-1,x+1<w?at+1:-1,y>0?at-w:-1,y+1<h?at+w:-1};
+            for(int to:next)if(to>=0&&label[to]<0&&alpha[to]>=Ceil){label[to]=0;queue[tail++]=to;}
+        }
+        bool keep=core>=small||(peak>=Faint&&area>=small*8);
+        if(keep)++found;
+        for(size_t i=0;i<tail;++i)alive[queue[i]]=keep?1:2;
+    }
+    if(found==0)return;
+    const uint8_t far=uint8_t(std::min(255,reach+1));
+    for(size_t i=0;i<n;++i)dist[i]=alive[i]==1?0:far;
+    for(int y=0;y<h;++y){size_t row=size_t(y)*w;for(int x=0;x<w;++x){uint8_t best=far;int lo=std::max(0,x-reach),hi=std::min(w-1,x+reach);for(int k=lo;k<=hi;++k)if(dist[row+k]==0)best=std::min(best,uint8_t(std::abs(k-x)));grown[row+x]=best;}}
+    for(int x=0;x<w;++x)for(int y=0;y<h;++y){uint8_t best=far;int lo=std::max(0,y-reach),hi=std::min(h-1,y+reach);for(int k=lo;k<=hi;++k){uint8_t d=grown[size_t(k)*w+x];if(d<far)best=std::min(best,std::max(d,uint8_t(std::abs(k-y))));}dist[size_t(y)*w+x]=best;}
+    for(size_t i=0;i<n;++i){
+        if(alive[i]==2)alpha[i]=0;
+        else if(alpha[i]<Ceil){if(dist[i]>=reach)alpha[i]=0;else if(dist[i]>inner){float t=float(reach-dist[i])/float(reach-inner);alpha[i]*=t*t*(3-2*t);}}
+    }
+}
 std::vector<uint8_t> Model::matte(const uint8_t* rgb,int width,int height) const {
     if(!rgb||width<1||height<1||int64_t(width)*height>100000000)throw std::runtime_error("Invalid RGB image dimensions");
     int size=impl->size;float scale=std::min(float(size)/width,float(size)/height);
@@ -188,12 +221,14 @@ std::vector<uint8_t> Model::matte(const uint8_t* rgb,int width,int height) const
     if(alpha.c!=1)throw std::runtime_error("Expected one alpha channel");
     for(auto& v:alpha.data)v=1.f/(1.f+std::exp(-v));
     std::vector<float> low(gray.size()),ip(gray.size()),ii(gray.size());
-    for(int y=0;y<nh;++y)for(int x=0;x<nw;++x){int j=y*nw+x;low[j]=sample(alpha.data.data(),alpha.h,alpha.w,(top+y+.5f)*alpha.h/size-.5f,(left+x+.5f)*alpha.w/size-.5f);ip[j]=gray[j]*low[j];ii[j]=gray[j]*gray[j];}
+    for(int y=0;y<nh;++y)for(int x=0;x<nw;++x){int j=y*nw+x;low[j]=sample(alpha.data.data(),alpha.h,alpha.w,(top+y+.5f)*alpha.h/size-.5f,(left+x+.5f)*alpha.w/size-.5f);}
+    cleanMatte(low,nh,nw);
+    for(size_t j=0;j<gray.size();++j){ip[j]=gray[j]*low[j];ii[j]=gray[j]*gray[j];}
     auto mi=boxmean(gray,nh,nw),mp=boxmean(low,nh,nw),mip=boxmean(ip,nh,nw),mii=boxmean(ii,nh,nw);
     for(size_t j=0;j<gray.size();++j){ip[j]=(mip[j]-mi[j]*mp[j])/(mii[j]-mi[j]*mi[j]+.001f);ii[j]=mp[j]-ip[j]*mi[j];}
     auto a=boxmean(ip,nh,nw),b=boxmean(ii,nh,nw);
     std::vector<uint8_t> out(size_t(width)*height);
-    for(int y=0;y<height;++y)for(int x=0;x<width;++x){size_t j=size_t(y)*width+x;float g=(rgb[j*3]*.299f+rgb[j*3+1]*.587f+rgb[j*3+2]*.114f)/255;float sy=(y+.5f)*nh/height-.5f,sx=(x+.5f)*nw/width-.5f;float v=sample(a.data(),nh,nw,sy,sx)*g+sample(b.data(),nh,nw,sy,sx);out[j]=uint8_t(std::floor(std::clamp(v,0.f,1.f)*255+.5f));}
+    for(int y=0;y<height;++y)for(int x=0;x<width;++x){size_t j=size_t(y)*width+x;float g=(rgb[j*3]*.299f+rgb[j*3+1]*.587f+rgb[j*3+2]*.114f)/255;float sy=(y+.5f)*nh/height-.5f,sx=(x+.5f)*nw/width-.5f;float v=std::clamp(sample(a.data(),nh,nw,sy,sx)*g+sample(b.data(),nh,nw,sy,sx),0.f,1.f);if(v<=.03f)v=0.f;else if(v<.08f){float t=(v-.03f)/.05f;v*=t*t*(3.f-2.f*t);}out[j]=uint8_t(std::floor(v*255+.5f));}
     return out;
 }
 }

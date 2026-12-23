@@ -10,6 +10,8 @@ import app.absentmotion.media.decodePicture
 import app.absentmotion.model.MediaDeclaration
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import java.io.File
 import kotlin.coroutines.coroutineContext
 
@@ -24,6 +26,8 @@ internal fun modelIntact(file: File): Boolean = file.length() == MODEL_BYTES && 
 internal object BackgroundRemoval {
     val AVAILABLE: Boolean by lazy { runCatching { System.loadLibrary("amengine") }.isSuccess }
     private var handle = 0L
+    private val users = java.util.concurrent.atomic.AtomicInteger()
+    private val modelLock = Mutex()
     @Volatile private var checked = false
 
     private external fun nativeLoad(path: String): Long
@@ -35,6 +39,7 @@ internal object BackgroundRemoval {
         var bitmap: Bitmap? = null
         var file: File? = null
         var success = false
+        users.incrementAndGet()
         try {
             file = aiFile(context, "png")
             progress(0f, AppText.get(R.string.ai_loading_model))
@@ -72,6 +77,7 @@ internal object BackgroundRemoval {
             return aiMedia(context, file, "image/png", mapOf("width" to "$width", "height" to "$height",
                 "orientation" to "${original?.orientation ?: 0}")).also { success = true }
         } finally {
+            users.decrementAndGet()
             bitmap?.recycle()
             if (!success) file?.delete()
         }
@@ -80,13 +86,18 @@ internal object BackgroundRemoval {
     suspend fun <T> withFrameMatte(context: Context, block: suspend (suspend (IntArray, Int, Int) -> ByteArray) -> T): T {
         if (!AVAILABLE) throw ModelNotReady()
         ensureModel(context) {}
-        val handle = model(context)
-        return block { argb, width, height ->
-            val rgb = ByteArray(width * height * 3)
-            for (i in 0 until width * height) {
-                rgb[3 * i] = (argb[i] shr 16).toByte(); rgb[3 * i + 1] = (argb[i] shr 8).toByte(); rgb[3 * i + 2] = argb[i].toByte()
+        users.incrementAndGet()
+        try {
+            val handle = model(context)
+            return block { argb, width, height ->
+                val rgb = ByteArray(width * height * 3)
+                for (i in 0 until width * height) {
+                    rgb[3 * i] = (argb[i] shr 16).toByte(); rgb[3 * i + 1] = (argb[i] shr 8).toByte(); rgb[3 * i + 2] = argb[i].toByte()
+                }
+                synchronized(this) { nativeMatte(handle, rgb, width, height) }
             }
-            synchronized(this) { nativeMatte(handle, rgb, width, height) }
+        } finally {
+            users.decrementAndGet()
         }
     }
 
@@ -105,10 +116,15 @@ internal object BackgroundRemoval {
         return synchronized(this) { nativeMatte(model(context), rgb, width, height) }
     }
 
-    @Synchronized
+    fun missingBytes(context: Context): Long = if (modelFile(context).length() == MODEL_BYTES) 0L else MODEL_BYTES
+
     fun release() {
-        if (handle != 0L) nativeRelease(handle)
-        handle = 0L
+        if (users.get() > 0) return
+        synchronized(this) {
+            if (users.get() > 0) return
+            if (handle != 0L) nativeRelease(handle)
+            handle = 0L
+        }
     }
 
     @Synchronized
@@ -120,17 +136,19 @@ internal object BackgroundRemoval {
     private fun modelFile(context: Context) = File(context.filesDir, MODEL_ASSET)
 
     private suspend fun ensureModel(context: Context, progress: (Float) -> Unit) = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-        val target = modelFile(context)
-        File(context.filesDir, "$MODEL_ASSET.stamp").delete()
-        if (checked && target.length() == MODEL_BYTES) return@withContext
-        if (target.isFile && modelIntact(target)) { checked = true; return@withContext }
-        target.delete()
-        try {
-            fetch(addon(MODEL_ASSET, MODEL_BYTES, MODEL_SHA256), target, { ensureActive() }, progress)
-        } catch (_: java.io.IOException) {
-            error(AppText.get(R.string.ai_model_download_failed))
+        modelLock.withLock {
+            val target = modelFile(context)
+            File(context.filesDir, "$MODEL_ASSET.stamp").delete()
+            if (checked && target.length() == MODEL_BYTES) return@withLock
+            if (target.isFile && modelIntact(target)) { checked = true; return@withLock }
+            target.delete()
+            try {
+                fetch(addon(MODEL_ASSET, MODEL_BYTES, MODEL_SHA256), target, { ensureActive() }, progress)
+            } catch (_: java.io.IOException) {
+                error(AppText.get(R.string.ai_model_download_failed))
+            }
+            checked = true
         }
-        checked = true
     }
 
     private fun decode(context: Context, uri: Uri, limit: Int): Bitmap {

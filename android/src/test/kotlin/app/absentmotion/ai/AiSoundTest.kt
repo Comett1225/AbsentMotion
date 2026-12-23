@@ -16,6 +16,7 @@ class AiSoundTest {
     private class Source(private val frames: List<Int>, private val rate: Int) : PcmSource {
         private var index = 0
         private var value = 1
+        private var done = 0L
         private val chunk = PcmChunk()
         override val durationUs = -1L
         override fun seek(us: Long) = Unit
@@ -32,7 +33,8 @@ class AiSoundTest {
             }
             chunk.frames = count
             chunk.rate = rate
-            chunk.ptsUs = 0
+            chunk.ptsUs = done * 1_000_000 / rate
+            done += count
             return chunk
         }
     }

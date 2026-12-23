@@ -70,12 +70,10 @@ if (-not (Test-Path (Join-Path $venv 'Scripts/python3.exe'))) { Copy-Item $py (J
 
 $nasm = Tool 'https://www.nasm.us/pub/nasm/releasebuilds/3.02/win64/nasm-3.02-win64.zip' '161d0bfaff53c2f9e9f3e69fd0672323ebabafd1268976a5cec11be92a19aee7' 'nasm-3.02-win64.zip' 1
 $ninja = Tool 'https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-win.zip' '07fc8261b42b20e71d1720b39068c2e14ffcee6396b76fb7a795fb460b78dc65' 'ninja-1.13.2-win.zip' 0
-$wix = Tool 'https://github.com/wixtoolset/wix3/releases/download/wix3112rtm/wix311-binaries.zip' '2c1888d5d1dba377fc7fa14444cf556963747ff9a0a289a3599cf09da03b9e2e' 'wix311-binaries.zip' 0
 $llvm = Tool 'https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.4/clang+llvm-23.1.4-x86_64-pc-windows-msvc.tar.xz' '854bffcfc84528e0ee92490ff5c178920abd358a79c3e98f053e41e3e8e4c6d2' 'clang+llvm-23.1.4-x86_64-pc-windows-msvc.tar.xz' 1 @('*/bin/*', '*/lib/clang/*')
 $jbr = Tool 'https://cache-redirector.jetbrains.com/intellij-jbr/jbrsdk-21.0.11-windows-x64-b1163.125.tar.gz' '70cba75c4675881437670f639d49d8a63f363970b9c3eef45f3f4fad7726a290' 'jbrsdk-21.0.11-windows-x64-b1163.125.tar.gz' 1
 $env:PATH = "$(Join-Path $venv 'Scripts');$nasm;$ninja;$(Join-Path $llvm 'bin');$env:PATH"
 $env:JAVA_HOME = $jbr
-$env:WIX_PATH = $wix
 $env:AM_LLVM = $llvm
 Say ("$(& (Join-Path $llvm 'bin/clang-cl.exe') --version | Select-Object -First 1), MSVC $env:VCToolsVersion, $(& $py --version)")
 $env:GIT_CONFIG_COUNT = '2'
@@ -127,7 +125,7 @@ function Skia {
     }
 
     New-Item -ItemType Directory -Force $out | Out-Null
-    $toolchain = "clang_win = `"$($llvm -replace '\\', '/')`"`nwin_vc = `"$((Join-Path $vs 'VC') -replace '\\', '/')`"`n"
+    $toolchain = "target_cpu = `"x64`"`nclang_win = `"$($llvm -replace '\\', '/')`"`nwin_vc = `"$((Join-Path $vs 'VC') -replace '\\', '/')`"`n"
     Set-Content -Encoding ascii (Join-Path $out 'args.gn') ($toolchain + (Get-Content -Raw $argsFile))
     Push-Location $skia
     try {
@@ -189,26 +187,20 @@ function AppFolder {
     Say 'Gradle createDistributable'
     Push-Location (Join-Path $root 'pc')
     try { Run (Join-Path $root 'pc/gradlew.bat') --no-daemon createDistributable } finally { Pop-Location }
-    Say "App folder: $App"
+    $toSign = 'AbsentMotion.exe', 'AbsentMotionSetup.exe', 'app\resources\amdesktop.dll', 'app\skiko-windows-x64.dll'
+    $at = (Resolve-Path $App).Path.Length + 1
+    $unsigned = @(Get-ChildItem -Recurse -File $App -Include *.exe, *.dll | Where-Object { (Get-AuthenticodeSignature $_.FullName).Status -eq 'NotSigned' } | ForEach-Object { $_.FullName.Substring($at) })
+    $other = @($unsigned | Where-Object { $toSign -notcontains $_ })
+    if ($other) { throw "unsigned files in the app folder besides ours and Skiko's: $($other -join ', ') (the Java runtime's DLLs must be the signed ones from JAVA_HOME's JetBrains Runtime)" }
+    $missing = @($toSign | Where-Object { $unsigned -notcontains $_ })
+    if ($missing) { throw "missing or already signed in the app folder: $($missing -join ', ')" }
+    Say "App folder: $App ($($unsigned.Count) unsigned: $($unsigned -join ', '))"
 }
 
 function Installers {
     if (-not (Test-Path (Join-Path $App 'AbsentMotion.exe'))) { throw "No app folder in $App" }
     if (Test-Path $Out) { Remove-Item -Recurse -Force $Out }
     New-Item -ItemType Directory -Force $Out | Out-Null
-    $associations = foreach ($extension in 'absproj', 'amproj') {
-        $file = Join-Path $Work "$extension.properties"
-        Set-Content -Encoding ascii $file "mime-type=application/x-absentmotion-project`nextension=$extension`ndescription=AbsentMotion project"
-        '--file-associations'
-        $file
-    }
-    Say 'MSI'
-    $env:PATH = "$wix;$env:PATH"
-    Run (Join-Path $jbr 'bin/jpackage.exe') --type msi --app-image $App --dest $Out --name AbsentMotion --app-version $version --vendor AbsentMotion @associations `
-        --win-dir-chooser --win-per-user-install --win-shortcut --win-menu --win-menu-group AbsentMotion --win-upgrade-uuid 5b0e7a52-3c1f-4d8e-9a6b-2f4c8d1e7a30
-    $msi = Join-Path $Out "AbsentMotion-$version-windows-x64.msi"
-    Move-Item (Join-Path $Out "AbsentMotion-$version.msi") $msi
-    Run powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'msi.ps1') -Msi $msi
     Say 'Setup and update package'
     & (Join-Path $PSScriptRoot 'setup/build.ps1') -App $App -Version $version -Out $Out -SetupFromApp
     if ($LASTEXITCODE -ne 0) { throw "setup/build.ps1 failed with exit code $LASTEXITCODE" }

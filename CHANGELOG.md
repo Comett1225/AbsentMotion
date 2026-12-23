@@ -6,6 +6,660 @@ All notable changes to AbsentMotion are listed here, newest first. The format fo
 Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stands for the feature set as it stood on
 2026-10-12.
 
+## [5.7.1]
+
+### Added
+- Time Remapping, Normal: speed keyframes. Tap the keyframe button, move the playhead and change the speed; the clip ramps between keyframes. On a speed curve the ruler changes the speed at the playhead.
+- Layer menu: Ignore Camera keeps a layer fixed on screen while the camera moves.
+- Android, Settings > Customization: switch to turn the computer layout off.
+
+### Changed
+- Adding a big video no longer waits for its copy into the project: the clip shows at once and switches to the copy when it is ready.
+- Imported XML projects made on the same phone find their gallery media.
+- Android: timeline thumbnails of long videos show faster.
+- Computers: the first project after starting shows sooner, and opening a project loads the clips under the playhead first.
+- Android: crash logs include graphics memory.
+
+### Fixed
+- Playback with Motion Blur on zooming, turning and glowing layers draws the blur once per frame again (5.6.3 speed); paused frames and exports keep the full blur.
+- Playback no longer slows down when the preview is bigger than the project; effects turn sharp on pause.
+- Animated 3D models, 9 or more Text Physics layers and Palette Map, Retro Dither or ASCII edits no longer slow playback or editing; Text Physics plays faster on computers.
+- Tiles with a very high Crop shows smooth tiles instead of a noisy texture.
+- Tiles no longer shows thin dark lines between tiles on a turned or swinging layer.
+- GIF exports play in the export preview on computers, and GIFs above 50 fps play at the right speed.
+- Android: video clips no longer freeze or stutter while playing.
+- Android: reversed clips no longer flash or skip frames, and export faster.
+- Android: exports with Tiles and Motion Blur use much less graphics memory on phones under 6 GB.
+- Android: phones low on memory no longer freeze every 15 seconds; 6 GB phones get their full graphics memory again; OpenGL phones no longer skip preview frames.
+- Android: a pen no longer switches a tablet to the computer layout.
+- Computers: the error box names the problem instead of saying Unknown error.
+
+### Removed
+- Tools: Add from file. Get tools from Community.
+
+## [5.7.0]
+
+I want to make 6.0 a big update. Because of this, there will be 1 single patch for 5.7, with there being a week delay before it reaches the 6.0 update. There will be no 5.8. I hope everyone enjoys this version and reports back any bugs in the <ins>[Discord](https://discord.gg/absentmotion)</ins>, or on the <ins>[Form](https://forms.gle/6bY8KBPMKc2iUypV6)</ins>.
+
+Join the Discord here if you have any recommendations for the 6.0 update or bugs you've found! [discord.gg/absentmotion](https://discord.gg/absentmotion)
+
+### Added
+- Text Physics effect: letters fall onto the screen edges (default), a floor or a chosen layer and break apart, with gravity, direction, bounce, rotation, scatter force, friction and fade out. Built on physics code by [skybord32222](https://github.com/skybord32222/AbsentMotion) (dyn4j 5.0.2).
+- 2D Collider now also works as a wall for Text Physics.
+- Recording: pause and resume, redo, and after finishing a Play button with a seek bar to hear the take.
+- Paste Style options like Alight: tap Paste Style to paste with the current choices, or open the seven toggles (Color & Fill, Border & Shadow, Blending & Opacity, Move & Transform, Edit Text, Effects, Speed); turned-off toggles stay off until a new copy. Based on the selective Paste Style work by [dexkaua](https://github.com/dexkaua).
+- Hot Color colour wheel like Alight's.
+- Emoji Style: Custom, using your own emoji font file.
+- Android: computer layout and shortcuts with a hardware keyboard or mouse.
+- Downloads and imports continue in the background with a progress notification.
+- Editor settings, Advanced: Timeline auto-scroll on or off.
+- Looping previews for the newest effects.
+
+### Changed
+- Colour wheels move relative to the drag, slower, instead of jumping to the finger.
+- Oscillate sliders drag like Alight's.
+- Effect packs (.abmfx) can hold up to 200 effects instead of 20.
+- Effect rows keep the effect name still while opening and closing.
+- The New effects category label is animated.
+- Shortcuts accept the mouse wheel with any modifier, and Ctrl on Mac.
+- Time Remap played backwards uses a preview copy so every frame shows.
+- Faster export with AI effects.
+- Signed tools can be added from a file again.
+- Timeline previous/next keyframe buttons removed.
+- iOS release builds no longer include sample projects.
+
+### Fixed
+- Keyframes on the first frame of a split or trimmed clip hold their value.
+- Trim start and Trim end icons point the right way.
+- Moving a keyframe no longer deletes neighbouring keyframes.
+- Pivot on a still layer no longer adds Position keyframes.
+- The Presets tab lines up with the Projects and Assets tabs.
+- Size values stay right when jumping between keyframes.
+- Optical flow exports keep their bitrate per frame.
+- Android export check catches black video.
+- Volume changes ramp instead of clicking; Underwater preset without the resonant peak.
+- Desktop video decoders retire off the render thread.
+- Preview quality drops sooner on 15-24 fps projects.
+- Less memory on big SVG/XML projects; Android frees caches on project close and low memory.
+- XML import relinks media by title and file type; Missing media Find on device; Collect media reports missing files.
+- Displacement Map (Layer Below) inside groups with other effects.
+- Bend no longer wraps at 180 degrees.
+- Tile scale up to 20.
+- 3D model depth sort no longer corrupts split planes.
+- Effects reorder by drag in the desktop side rail.
+- Keyframes dragged onto a frame land on its start, not half a frame late.
+- Windows: a lone Alt press no longer enters menu mode and blocks Ctrl/Shift wheel.
+- Speed curve Reset no longer erases a custom curve.
+- A failed export no longer deletes an existing file with the same name.
+- 6 GB phones use the low-memory export path.
+- Computers no longer keep a broken export as finished.
+- Compress no longer overwrites earlier results with the same name.
+- Volume dips between keyframes go silent.
+- No empty frame between Alight-imported clips.
+- Reversed clips no longer repeat an old frame where a frame is missing.
+- Clearer message for a video without a picture track.
+- Version restore stops if the project could not be saved first.
+- Opening a project link on a computer no longer skips unsaved changes.
+- Tiles edge lines on large layers.
+- Stabilize results no longer land on the wrong effect.
+- Cancelled freehand strokes are no longer drawn.
+- Flattening a group keeps its tilt.
+- Brush import skips a broken brush instead of failing.
+- Frame preview crash after the editor closes.
+- Smooth Slowmo: Back while applying no longer deletes the file in use.
+- Computer home keeps Settings visible in narrow windows.
+- Windows: uninstall no longer deletes user files when the install list cannot be read.
+- Many smaller fixes from a full code review.
+
+## [5.6.5]
+
+### Added
+- Home: Presets tab next to Assets, listing every preset, with a picture or video picker at the top that previews all presets on it, Back up presets (one .absbackup file with only presets) and Load presets (a presets backup, a full backup or one preset file).
+- Try a Preset: theme-coloured Apply button and Load presets beside Save preset.
+- Editor settings: Advanced section with Preview Quality, including Auto, which lowers the preview while frames take too long and returns to full when it keeps up or the view is still.
+- Inside a group, Export becomes Export Group and exports only that group (group name as file name, unused media left out).
+- Time Slice effect (slit-scan) for video, pictures, text and shapes.
+- Timeline: previous/next keyframe buttons, keyframe position readout, filled active keyframe; phone clip end arrows and J/K on computers jump between keyframes.
+- Media Missing: Don't show again for each project.
+- Computers: drag effects into a new order with the mouse.
+
+### Changed
+- Searching Radial Blur finds Zoom Blur.
+- Paste Style works with several layers selected.
+
+### Fixed
+- Smooth Slowmo, Remove Background (video), Enhance and Remove Object process only the trimmed part of a cut clip; Smooth Slowmo's Before preview plays only that part.
+- Android playback holds a decoded video frame until the playhead reaches it, so the next shot of a cut clip no longer flashes at its end.
+- Motion blur shows during playback on rotating and scaling layers and on layers with Glow and other effects that read what is behind them.
+- Groups: inner layers extend when a group is trimmed longer, and the main project preview syncs when leaving a group. Contributed by [Mandrusian](https://github.com/Mandrusian) (#150).
+- Windows: exports no longer fail with error 5 when the finished file cannot be renamed; it is copied instead.
+- Custom effects using the old sample() call run again.
+- Linux: hardware video encoders are probed in a child process, so a crashing driver no longer freezes the app. Contributed by [sanzydev](https://github.com/sanzydev) (#146, #143).
+
+### Removed
+- Settings > Advanced (computers: Settings > Updates): the Allow unsigned tools switch. To try a tool you made, use AbsentMotion Tester, a separate app with unsigned tools allowed, from [AbsentMotion-Testing](https://github.com/Comett1225/AbsentMotion-Testing/releases).
+
+## [5.6.4]
+
+### Added
+- DaFont search in the font browser: preview cards with author and licence, Add downloads and imports the zip, Added picks the font, a Top list when the search is empty, and Open on dafont.com as a fallback.
+- Speed > Remap: Time Remapping graph (source time over the clip; drag points in time and value; add or delete points; Normal, Reverse and Scrub presets).
+- Missing media dialog lists each missing file once by name with how many layers use it; Replace fixes every layer whose missing file has that name in one undo step, and Swap media file on a missing layer does the same.
+- Settings > Advanced (computers: Settings > Updates): Allow unsigned tools, which asks first; Tools then shows Add from file and unsigned tools run.
+- Rotation dial shows full turns, fills the ring past 360 degrees and snaps to 45 degrees with a haptic tick; Legacy rotation dial setting. Contributed by [Mandrusian](https://github.com/Mandrusian) (#139).
+
+### Changed
+- Effects render at the real zoom when the canvas is scaled up (preview past 100%, exports larger than the project): 172 of 251 effects, with pixel-size settings scaled so the look matches 100%; noise, grain, 1-pixel-step and history effects, layers in groups and layers on a 3D camera plane keep the stretched path.
+- Unsigned tools use the same package limits as signed ones (no 2 MB cap); unsigned tools with the switch off say they are not signed instead of changed.
+- Copy Background after Flip records the layer with tight bounds instead of a canvas-sized margin (heavy Alight arrow packs export about 1.4x faster on computers, same look).
+- Computers: the sound buffer grows when playback runs dry, from 39 ms up to 8192 samples, keeping the playback position.
+
+### Fixed
+- Computer exports with Flow smoothing no longer fail with "Required value was null" when a frame can't be read.
+- Computers: preview sound tries other sound devices when the default line won't open.
+- Fast volume keyframes (Bounce) inside one export block keep their shape.
+- Android export: after an encoder failure the retry also copies frames through buffers; the codec error no longer blames other apps (#142).
+- Text Spacing with keyframed letter spacing is no longer rounded to whole pixels in pixel layout.
+- Layers whose only effects are Crop without Feather are drawn directly, so they stay sharp when zoomed.
+- Shadow on masked Copy Background text follows the letters.
+- Tiles and Tile have no seam lines at Half and Quarter preview.
+- 3D models are depth-sorted so tilted models keep the right parts in front (#141).
+- iPad with a hardware keyboard: typing in search and text fields no longer triggers editor shortcuts.
+
+## [5.6.3]
+
+### Added
+- Six effects: Volumetric Clouds (3D raymarch at reduced resolution with Quality and Resolution choices; Alight's Volumetric Clouds now imports to it with camera, density and fill), Sprite Corruption, Code Disintegration, Pixel Sort (conditional sorting of real pixels by brightness, hue or saturation, native), Bitwise Corruption and Vaporize (Dust and Lines).
+- Move pad: optional XYZ rotation mode (position X/Y/Z and rotation X/Y/Z on one pad, keypad entry, keyframe target per axis), switched on from the pad's menu. Contributed by [Hada45](https://github.com/Hada45) (#134).
+- Path points of pen-tool shapes take per-keyframe easing (the existing e= attribute) with the graph on phones, tablets and computers.
+
+### Changed
+- Desktop memory: closing a project frees the GPU cache, preview surface and the engine's frame, mask, trail and datamosh lists; the Java heap has a soft limit of one eighth of RAM; Macs with 8 GB or less keep a 256 MB GPU cache and 192 MB of motion-trail frames.
+- Selection outline and handles shrink on objects under 120 reference pixels (down to 45%; touch areas unchanged); graph control points are drawn smaller.
+- Side handles of rounded rectangles change the size property instead of scale, so corners stay round; corner handles still scale.
+- Playback lowers preview resolution only downwards while playing (fresh frames only, reset on stop); on Android with Vulkan, frames drawn before a surface resize finishes are placed at the right scale.
+
+### Fixed
+- Windows: FFamp retries the finished-file rename for up to 10 s when antivirus, OneDrive or Explorer holds the file, and the app's own final move does the same; output write errors name the failed step and the system error.
+- Desktop export: a failed direct read is redrawn (then drawn on the processor) instead of failing with "Frame 0 could not be drawn"; a result that does not look like the drawn frames is exported again with direct reads before other encoders are tried.
+- iOS export: the stall check sees native work, the screen stays awake during export, a late continued-processing task completes at once, and the task registers only when Info.plist permits the bundle's identifier (re-signed copies).
+- iOS: .absbackup is a declared type and */* pickers allow public.data, so Recover from backup can select the file.
+- Copy Background layers with Mask To Layer, Effects Reach Outside and a blend mode clear the whole blended layer before drawing, so Add or Screen no longer adds the whole picture again (stacked Alight CC presets went white).
+- Imported Alight effects (locallyApplied="true") are no longer dimmed in the effects list; Hexagon Array uses the effect scale for its cell size; Electric Edges and Hexagon Array imports get Alight's defaults for omitted properties.
+- Community XML presets and stored presets are migrated, so foreign text-transform effects apply; multi-layer presets pick the matching layer with effects; "Preset applied" is not shown when the edit was refused.
+- Background removal: far, faint haze goes to zero in the cut-out clean step, and the Absent BG matte gets the same cleanup and a low-alpha floor, on every platform.
+- 3D models: triangles crossing the near plane are clipped instead of dropped, bounds include the crossing points, layers are culled only when fully behind the camera, mirroring counts negative size and a flipped canvas, and skinned glTF winding is decided per vertex.
+- Bone Dynamics: single-key bones are no longer treated as driven, Live follows layer motion, Bake works a second time, the sheet uses saved Live settings and any keyed axis and shows the bone's name.
+- Wide layout: the rail's keyframe and graph buttons use the layer at the playhead, so the graph button no longer jumps back to the first segment.
+- Swap media: a video whose old trim starts after the new clip's end drops the trim, so the new video plays.
+- Android pre-render no longer frees and cancels itself through the export setup.
+- Android: AI frame interpolation rejects NaN or infinite model output and falls back to optical flow (black blocks in Smooth Slowmo).
+
+## [5.6.2]
+
+### Added
+- 2D Sprite Controller effect: sprite states for standing and walking in four or two directions, a controller page with a joystick, Record writes position keyframes for the recorded range at walk, run or sprint speed with a short ramp; arrow keys, WASD and Shift on computers; the state follows the movement. Recorded keyframes carry gen="sprite"; recording again replaces the controller and other keyframes in the recorded range, and an older controller take that ran past the stop point is moved to continue from the new end. The controller page has a time bar with a scrubber that marks recorded parts, a drag handle that resizes the joystick area or hides it completely (tap to toggle), and a pixel-style thumbstick. Four-direction walking picks the side walk on diagonals and up/down only when vertical speed is over 1.25 times the sideways speed.
+- 2D Collider effect: square, triangle or circle walls on any layer (nulls included) that a steered character slides along; the outline shows only in the editor.
+- Transparent background export: WebM with VP9 alpha (alpha stream in BlockAdditions) and MOV with ProRes 4444, using FFamp's new ProRes 4444 encoder; software encoders first; ProRes on 64-bit Android phones.
+
+### Changed
+- Community: the section bar wraps to two rows of three when one row would shrink the names (phones); computers keep one row up to 640 dp wide.
+- Desktop: media dropped onto a timeline row is placed at that row in the layer stack (one undo step), with a line showing where it will land.
+- Pack effects in categories: a pack's page has a three-dots menu that shows the whole pack, or one of its categories, inside the built-in effect categories, each pack in its own titled section after the built-in effects; an added effect's Show in places just that effect in its pack's section; the built-in effects no longer sit under a Default heading.
+- Community has a Themes tab: theme cards drawn from the theme's colours, Apply installs it as the custom theme; theme files are checked with the same parser as Import theme and limited to 64 KB. The submission form takes themes.
+- Reduce Noise: a Quality / Fast choice (Fast splits the clip across up to 8 cores with a 2 s warm-up per piece, Quality keeps the single-pass result), and only the clip's used range plus 1 s on each side is decoded and cleaned.
+
+### Fixed
+- Bend stopped bending at a curvature of 2 / the layer's short side (about 115 to 145° depending on the picture shape) and at ±180°; it now bends up to ±360° and the curled end wraps past the start, matching Alight on pictures (Tune Head and Tune Tail have no effect on pictures in Alight either).
+- Pasting effects onto null and camera layers did nothing.
+- Raster Extrude in its Alight-matched style (used by imported Alight Extrude) drew no side walls for shapes, text and cut-outs; it now marches through transparent pixels to find the outline.
+- ProRes 4444 alpha was dropped on Android import.
+- Swap media file kept a picture fill when the new file was a video (it showed one still frame), and a video fill when the new file was a picture.
+
+## [5.6.1]
+
+### Changed
+- More Effects gets one AE pack tile that installs AE Studio, AE Compositor and AE Classic together and places their effects inside a single AE folder; added official packs get a folder named after the pack.
+- Rebuilt Beat Markers on SuperFlux onset detection and librosa-style dynamic programming beat tracking for much better accuracy across genres, drops, tempo changes and long audio.
+- Beat Markers sheet redesigned: a scrolling waveform with Play, Add beat / Delete beat at the playhead and Auto-generate with a Light to Intense slider; Frequencies, Mode, Sensitivity and Clear are removed from it (Beat Link keeps the first three).
+- Beat Markers sheet: markers stay on the beat instead of slipping onto the offbeat, each step from Light to Intense keeps the markers of the step below, new ½×, 2× and Shift buttons halve, double or move the beats by half a beat, markers you add or delete stay when the slider moves, and noise or speech no longer gets a tempo.
+- Computers: Beat Markers and Beat Link are in the Edit menu and the clip right-click menu.
+- Settings > Editor > Show More Effects in categories: downloaded pack effects also appear in their effect category, under a heading per pack, with the built-in effects under Default.
+- The Page Curl effect picture curls up and back down instead of jumping back to the start.
+- The Object Tracking effect picture is a real clip (public domain) followed by the app's own tracker, replacing the drawn cartoon.
+- Drag past the screen edge (Settings > Editor) is available on Linux X11 sessions; it stays hidden on Wayland, where apps cannot move the pointer.
+
+### Fixed
+- Computers: a canvas click no longer clears focus while the text panel is open, so typing in a text layer after clicking or dragging it on the canvas stays in the text box instead of running single-key shortcuts (#128).
+- Linux: a reused audio line that returns 0 from write after Pause is started and the write retried, so playback no longer goes silent on every other Play (#126, #127). Contributed by [sanzydev](https://github.com/sanzydev).
+- Music no longer ducks under an overlapping sound effect: the master limiter that lowered the whole mix above -1 dBFS is removed, clips add at their own volume and only peaks past full scale are clipped (preview and export).
+- Phones with less memory no longer default to a Half/Quarter preview (the lighter preview defaults stay on computers); weak-phone preview copies, cache and audio settings are kept.
+- Beat Link keeps Cancel and Apply pinned below its scrolling settings.
+- Remove Background (video) processes at least one frame, so freeze frames work on computers and iPhone.
+- Captions sheet loads its preview font in the background.
+- Computer exports: a blank decoded frame against a drawn frame now fails the after-export check (next encoder, then software), and a blank GPU readback restarts the export reading frames directly.
+- Computers and iPhone: Reverse checks free space first; Smooth Slowmo shows why Apply to clip failed.
+- Computers: the Export button in the video export dialog stays visible at narrow window widths and long translations instead of being clipped off to the right.
+- Beat Markers and Beat Link: clearing beat markers keeps manual bookmarks, unlinking removes beat keys across split targets without erasing pre-existing markers, duplicating a Beat Link source together with its target links the copies, the sheets no longer re-read the audio after an edit that does not change the sound, and Beat Link markers land on the same frames as Beat Markers.
+- iPhone & iPad: enabled synchronization locks across synced desktop standins to prevent export-cancel native handle crashes, eliminated full-resolution intermediate copies in photo and thumbnail decoding, wired thermal state monitoring, fixed audio interruption teardown races, paused Metal rendering cleanly when backgrounded during export or playback, fixed low-memory headroom detection, and hid unsupported export-folder picker rows.
+- Tablets: sliding between categories on the Add panel's side rail no longer vibrates when Vibration is off.
+- Tablets and phones: mouse wheel scrubbing on the timeline settles in the right place.
+- iPhone & iPad: big photos, QR scans from pictures and pasted pictures are decoded at a smaller size so they no longer close the app; a memory warning frees the preview cache; picking many HEIC photos at once uses much less memory; Smooth Slowmo keeps fewer full-size frames.
+- Memory: the large picture on a Community item page is capped at 1600 px; the Higher precision captions model is only offered on devices with 5 GB of memory or more; 3D models too big for the free memory are refused before loading; restoring a backup no longer holds projects already on the device in memory; Split into layers caps its undo history at 64 MB; deleting a project with many saved versions uses much less memory.
+- iPhone & iPad: the Media tab no longer crashes when a folder and one of its subfolders are both linked; a project whose last save failed stays open with Try Again; unsaved changes are offered back after an unexpected close; a project that cannot be opened shows a message; emoji are saved correctly; backups with files over 4 GB are written correctly and restored projects keep their dates; pictures that fail to copy are no longer added and lost a day later.
+- iPhone & iPad: playback stops for calls, Siri and alarms and when the app goes to the background; the screen stays on during playback and long tool jobs; Help opens in the right language for Portuguese (Brazil), Spanish (Spain) and Chinese; Copy in Crash logs works and crash logs are written; an export is no longer cancelled when iOS ends the background time and carries on when the app returns; iCloud photos that stop downloading no longer stall the preview; Text to Speech can no longer wait forever and says when there are no offline voices; iPad uses one window; files opened from other apps no longer pile up in Documents; sharing an export whose file was moved shows a message; sharing more than 500 pictures says where they are saved; missing media is no longer relinked to an unrelated photo; the sample projects retry next start if they cannot be copied; startup no longer waits on linked folders; downloads are read as they arrive; the Graphics setting and Send to another device, which iOS cannot use, are hidden.
+- Exports: an export is no longer stopped as stalled after the device sleeps or while it waits in the background; on computers and iPhone an export that hangs no longer leaves its unfinished file behind; the GIF and Image Sequence size estimates no longer try sizes too big for memory.
+- Beat Link: unlinking or re-applying one target keeps other targets' beat keys, split or duplicated sources no longer keep stray links, the target row shows every layer and keeps your choice, and picking beats no longer slows the sliders; Beat Markers in a clip's first partial frame can be cleared.
+- Editing: Extract Audio keeps Keep pitch; Text Blips no longer rebuild endlessly after a failed sound; splitting a base layer keeps its clipping masks in time; clip speeds stay in the range playback supports; Loop on very large animations no longer freezes the editor; recorded pivot moves only change the recorded span; the Easing pause slider reaches 85%; hold-then-drag fine mode works in the Move and Pivot pads on computers.
+- Tools and files: a failed custom tool install or Theme Maker save shows a message instead of closing the app; custom tools can no longer save runnable files; Theme Maker keeps per-device colours; FLA imports with fractional frame rates stay in sync with their sound; font zips that fail partway list the fonts that were added; the AE pack page's effect count is translated.
+- Computers: Windows setup never deletes your own files when the install folder links to another drive, puts the Apps entry and shortcut back if it fails while replacing an older MSI install, and no longer takes a double click as a choice on the next screen; files with non-English names open from Explorer on drives without short file names; settings fall back to their backup copy; Swap media file opens the right picker; closing the camera while it starts stops it; the effect ruler stops at its limits; Help links open at the right heading; Show in Explorer works with commas in the path on Windows.
+- Android: Add Media, Files and Add Sound keep working after text is shared into the app; an old Alight link no longer opens its dialog again when the screen is recreated.
+- Video files: 1080i H.264 videos in MP4 and MOV open much faster; MPEG-2, AC-3 and H.264 film grain decoding fixes; VP9 and AV1 no longer close the app on older iOS versions; iPhone exports recover after the app comes back from the background; NVIDIA hardware encoding uses the NVIDIA card on laptops with two graphics chips and needs driver 12.2 or newer; Windows AAC audio that changes format at the start plays correctly.
+
+## [5.6.0]
+
+### Added
+- Smooth Slowmo - smooth AI slow motion from any clip: 0.5x to 0.1x, at 30, 60 or 120 fps, with a Standard or Pro model. Pick part of the clip and compare before and after. It replaces the old Smooth clip switch.
+- Split into layers - AI finds the parts of a picture and puts each on its own layer. Hold a part to touch it up with an Add and Erase brush.
+- Remove Background - a new Standard model cuts out people, anime and cars much more cleanly. It downloads 17 MB once.
+- Reduce Noise - a new AI model (DPDFNet) gives clearer speech with less noise left behind.
+- Captions - choose the spoken language from 31 languages.
+- Dozens of new animations - In, Out and Loop animations with blur, glow, glitch and shake, sorted into categories including the new Aggressive, Glitch and 3D, with twitch shakes and a photo for each kind.
+- Transitions - new transitions and a picker with categories: Basic, Slide, Wipe, Zoom & Spin, Blur, Light & Colour, Shake and Glitch.
+- Beat Markers - rebuilt with a live waveform, BPM, Beats or Hits, bass, mid or high, and a sensitivity slider. Works on videos too.
+- Beat Link - rebuilt: link beats to Size, Shake, Rotate or Flash, several at once, with Unlink all.
+- Loop controls for cyclic easing - Repeat, Ping-pong, Alternate and a Pause, in one row that folds away.
+- Quick Effects - on computers, Shift+Space opens a search to add any effect or AI tool.
+- Volume up to 500% - 100% sits in the middle of the slider.
+- Cube - works and looks like Alight Motion's Cube, with its light and shading settings.
+- Assets - take a picture or gradient fill, and Edit Group opens them to change what is inside.
+- Frame Grab is built into a project's Tools: copy or save the frame at the playhead at full size.
+- Customize tools - choose and order the tools in a project, in Settings › Customization.
+- Snapping in the timeline - turn snapping off in Settings › Editor.
+- The preview shows a spinner while a paused frame is still drawing. Contributed by [krutkrutaya](https://github.com/krutkrutaya).
+- Paste in the Media tab of the add menu adds a copied picture, GIF, video or link as a layer.
+- Computers: mouse side buttons slide the timeline, Ctrl+Shift+D splits (Ctrl+B still works), T, R, S, L, G and P open the Transform tabs, plus about 30 more shortcuts you can assign.
+- Object Tracking - drag a box around a cartoon or anime character, a car or anything else, and the video keeps it in frame, like Face Tracking.
+- Bass Boost audio effect, with Amount and Frequency.
+- Light Sweep gets Speed and Position: set Speed to 0 to place the light anywhere.
+- Hold the frame arrows in Object Tracking, Face Tracking and Track Motion to play at normal speed; tap to step one frame.
+- Three new official effect packs in More Effects: AE Studio (247 effects), AE Compositor (147) and AE Classic (69), built from an effect list by [krutkrutaya](https://github.com/krutkrutaya).
+- Tutorials - new Keyframes and Shakes tutorials in Settings › Tutorials.
+- Import from link or QR code - paste a link, scan QR codes from up to 10 pictures in Photos, Files or the camera, or paste a picture with QR codes, then watch the import and Open it. Only Alight links paste on their own.
+- Custom tools can bring sounds, open as a small window in the editor, read video frames and make videos.
+- Check for Update in the computer's Help menu.
+
+### Changed
+- Smoother editing on weak phones - phones with little memory or an older graphics chip get a lighter preview and use less memory.
+- Playback no longer freezes on heavy projects, and Tiles shake projects play up to 3x faster.
+- Faster exports - heavy projects with groups and glows export up to 2x faster, and now finish on phones with little memory.
+- Faster effects - colour correction, glows, blurs, Lens Blur, Spin Blur, Zoom Blur, Long Shadow, Unsharp Mask and Fractal Warp.
+- Big projects open faster and use less memory. Contributed by [krutkrutaya](https://github.com/krutkrutaya).
+- Many speed-ups in the timeline, preview, audio and project list. Contributed by [krutkrutaya](https://github.com/krutkrutaya).
+- Exports pause less for heat on phones and computers.
+- Smooth Slowmo uses the graphics chip on iPhone, iPad and Mac, so it is much faster there.
+- 210 Alight effects now look the same, including Grunge, Clouds, Bump Map, Ribbon, 360º Viewer, Spherize, Mosaic, Halftone and Hexagon Array. Turbulent Displace is very close.
+- Roughen Edges tears only the edges, like Alight Motion (Keep the inside is under Advanced).
+- The export page shows only the settings that matter, gives a size at once, and offers XML from the editor.
+- Computers try the graphics card's encoder again before falling back to the slow one.
+- Updates: big downloads resume after a dropped connection.
+- New dialogs everywhere, and tapping outside a window closes it (you can switch this off).
+- What's new shows after each update, followed by a short setup screen.
+- Settings are grouped into cards.
+- Effects library: pull down to go back a page; an official pack is one tile.
+- Graph editor: the loop panel folds into one row, so the curve keeps its space.
+- Object Remove and Remove Background have a simpler model choice and show download progress.
+- Palette from a picture keeps up to 256 exact colours.
+- Phones stay in portrait unless Allow landscape is on.
+- Drag past the screen edge is off by default, so slider drags keep the mouse where it is.
+- Community stays signed in for 24 hours.
+- Left rail buttons for Keyframe, Easing and More, a timeline you can resize, and the easing editor as a floating bubble.
+- Effects rows can be swiped away or dragged to reorder, and settings rows are bigger.
+- Border & Shadow has Stroke, Border and Shadow tabs.
+- In the Add panel, hold a category and slide to jump between them.
+- 4K and 10-bit HDR clips import, play and export on iPhone.
+
+### Fixed
+- Video clips no longer freeze while playing busy or 120 fps projects.
+- Glow, Edge Glow and other multi-pass effects no longer vanish on some graphics chips.
+- Effects on groups no longer cut off parts of the group.
+- No freeze when leaving the preview.
+- The preview no longer dims with a spinner while it catches up.
+- Closing a project no longer crashes on some Samsung phones.
+- AI tools no longer crash on new phones like the Galaxy S26.
+- Exports no longer crash on TECNO and other PowerVR phones.
+- Fewer out-of-memory crashes on big projects.
+- iPhone, iPad and Mac: exports no longer run out of memory when the video encoder falls behind, and heavy projects slow down instead of closing.
+- iPhone, iPad and Mac: heavy projects use far less graphics memory, so long exports stay fast, and Motion Blur on layers with effects renders faster.
+- A media file that cannot be read shows unsupported instead of crashing.
+- Computers: no crash from the More menu after removing a layer, when stopping an export, or when a video cannot be decoded.
+- Linux: the AppImage, .deb and .tar.gz builds no longer switch the graphics card off at every start. Contributed by [sanzydev](https://github.com/sanzydev) (#123).
+- Exports no longer fail with "Failed to build unique file".
+- Exports and sound exports no longer hang on a stuck encoder or on Cancel.
+- Very heavy phone exports are no longer stopped as "made no progress".
+- Long exports with the screen off keep going.
+- Cancel in the export notification stops the export.
+- iPhone and iPad: exports finish in place.
+- Edits inside an asset stay after you open the project again.
+- Stabilized projects no longer report a missing file, and a replaced clip no longer gets the old clip's stabilizing.
+- Trimming or splitting a looped layer keeps its loop pause.
+- Changing a value while playing no longer adds a first keyframe to a setting without keys.
+- Paste Effects pastes onto every chosen clip, and never clears effects. Contributed by [krutkrutaya](https://github.com/krutkrutaya).
+- Particles after Copy Background no longer vanish, several Copy Backgrounds on one layer work, and Tiles after them cover the right area.
+- Elastic Bounce and Swing really bounce and keep their easing after reopening.
+- Mark beats keeps the bookmarks you placed.
+- Color Dodge, Linear Dodge, Color Burn and Linear Burn no longer wash out see-through layers.
+- Ellipses and imported shapes keep their outline, and arrows draw at full width.
+- Tiles in a group with a warp no longer leave gaps.
+- Wipe and Radial Wipe follow the layer when it moves, scales or turns.
+- Camera mode turns off when the project's camera is removed.
+- Elements made from a layer keep their length and see-through background.
+- Text animations count letters correctly in every alphabet.
+- Effect rows keep their state when reordered.
+- Pinch then drag, the point editor arrows and drawing near the screen edges work again.
+- Frame Grab and Smooth Slowmo show a message instead of failing when copying or applying goes wrong.
+- Keyframed spins keep turning instead of running backwards.
+- Imported layers no longer show one extra frame at the end.
+- Arrow packs draw correctly.
+- Wipe angle, Chroma Key, Deep Glow, Extrude, Flicker and Turbulent Displace settings come across better.
+- Electric Edges glow, Mosaic edges and Hexagon Tiling at scale 0 are fixed.
+- Waveforms update when the sound file changes, and broken waveforms are rebuilt.
+- Unplugging headphones and other apps' sound are handled safely on Android.
+- iPhone and iPad: sound comes back after a call or other interruption.
+- Big font zips import every font.
+- A QR code with several texts opens the project link.
+- One bad keyboard shortcut no longer wipes the others.
+- Old temporary files are cleared.
+- The safety copies list no longer loads huge versions to draw thumbnails.
+- Sending a big project to another device uses less memory.
+- The camera screen opens again after you close it.
+- Shortcuts no longer fire behind open dialogs, and Space can be typed in text boxes while a viewer is open.
+- Side panels no longer break in narrow windows, and the smallest window size follows the UI scale.
+- Settings are saved with a backup.
+- Windows: files with #, [ ] or non-English letters in their names or folders open.
+- Closing a project no longer waits forever for its thumbnail.
+- The Linux title bar works again.
+- In right-to-left languages, menus open on the right side and arrows point the right way.
+- iPhone and iPad: switches and menus no longer show through dialogs, Tools no longer lists Send between devices, and Tutorials and Smooth Slowmo open.
+- Very big projects no longer run out of memory after a long editing session.
+- Exports no longer keep closing the app on some tablets like the Xiaomi Pad 5.
+- Windows: a project can always be closed, even after a long session.
+- Computers: see-through videos stay see-through while playing after you reopen a project.
+
+## [5.5.4] - 2026-12-07
+
+### Added
+- Beat Link: select an audio clip and link its beats (All, Bass, Mids or Treble) to another layer's Size, Rotation or Position, with optional bookmarks on the beats; the link is kept with the project, Unlink removes only its keyframes and bookmarks and brings the old value back, and Unmark beats removes every link of the clip. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#66).
+- Loop: a layer's keyframed property repeats its animation 2 to 8 times as Repeat or Ping-Pong, with an optional pause between cycles and an elastic settle; one Undo brings the original keys back. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#67).
+- Shapes: Star 4, 6, 8 and 12, Pentagon, Octagon, Decagon, a polygon triangle and Multifoil 3, 6 and 12 in the shape library. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#70).
+- Windows: Hardware interpolation on NVIDIA RTX cards (20 series or newer) with NVIDIA's NvOFFRUC library installed: the GPU adds a frame between each pair, so a 30 fps project becomes a 60 fps file without rendering twice as many frames. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#77, FFamp #1).
+- Light Sweep effect (Drawing): a soft band of light sweeps across the layer over and over, with Angle, Width, Softness and Intensity. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#78).
+- Bone Dynamics for rigged models in the Pose panel: Bake writes a damped spring (stiffness, damping, delay) on a bone axis, and Live makes unkeyed bones such as hair and tails trail their parents, giving the same pose for the same time whether the project is played, scrubbed or exported. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#71).
+- Live loop: a keyframed property can repeat or ping-pong while it plays (Live and Off in the Loop sheet), without copying keyframes; Motion Blur and the shown value follow the loop. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#80).
+- The Loop sheet also loops keyframed effect settings (mesh, physics, 3D and others). Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#75).
+- Cyclic easing has Repeat and Ping-Pong buttons on the graph. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#74).
+- Backup to WebDAV: Settings > Backup can upload the full backup to a WebDAV folder (Nextcloud, ownCloud, Box and others); the password is never stored. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#76).
+- Bump Map 2: six built-in surfaces (canvas, crumpled leather, cracked earth, rough plaster, wood planks, stucco wall), colouring (black, the layer's colour or a chosen colour), texture scale, stretch, angle, crop and mirror, and full lighting (direction, depth, intensity, shine, specular, ambient, light and shine colours). It can also take its bumps from the layer's own brightness. Alight Motion's Bump Map imports with every setting. The textures are AbsentMotion's own.
+
+### Fixed
+- Computers: the timeline's bottom scrollbar can be dragged with the mouse. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (from #73).
+- Big projects with hundreds of layers, pictures and SVGs open again (they could close the app since 5.5.1).
+- iPhone and iPad: the app no longer freezes when the + menu opens or when the photo library changes, frees memory when iOS warns that it is low, and no longer closes on phones set to languages that write decimals with a comma.
+- Ease opens when the playhead is outside the keyframes, and says which tab holds them when they are on another one.
+- Export page: measuring the file size no longer makes the page stutter.
+- Motion Blur blurs only the layer's own movement (position, scale, rotation, parents and moving effects such as Auto Shake), like Alight Motion: movement inside a group, a moving Transform effect and other animated settings are no longer blurred. Groups and layers that do not move are drawn once instead of once per blur sample, so heavy projects render much faster (an imported Alight project with many blurred groups exports about 2.7 times faster).
+- Alight import: Radial Wipe with an offset of 90 or 270 degrees showed the opposite part of the layer.
+- Big projects with many effects inside groups (for example Edge Glow on shapes in large Alight groups) no longer run out of memory while playing or exporting: the engine sends its GPU work in smaller parts and waits for the GPU now and then, also inside groups, and effects in a group work only on the part of the group you can see. Edge Glow is also faster.
+- Export page: on very heavy projects it no longer encodes a long sample in the background to guess the file size (which made scrolling lag and could run out of memory); it estimates the size from the settings instead when sampling would take too long.
+- Alight import: a font the creator imported in Alight (such as cinzel_bold.ttf) is taken from Google Fonts when it has the same name, instead of being reported as not installed.
+- Alight import looks closer to Alight Motion for many effect settings (measured against Alight's own exports, average match up from 34.2 to 36.7 dB over 109 settings): Edge Glow with Blend above 1 draws clean thick outlines, Glow Scan keeps its white outline, Soft Glow's boosted highlights wash out instead of turning saturated, Pixelate in screen space lines its cells up with the frame, Gradient Overlay without a saved opacity uses Alight's 75%, two-way Radial Wipe feathers both edges, Four Color Gradient blends like Alight at high Blend, Chroma Key on black keeps the right parts, Tiles with Mirror, Flip moving in depth, Gradient Map with see-through colour stops and Smooth Bevel's light direction. Simple Starfield from Alight draws Alight's sparse, blocky stars of mixed size and brightness (new Blocky style) instead of a dense field of round dots. The settings these need sit under Advanced and keep AbsentMotion's own look by default.
+- Edge Glow imported with Blend above 1 skips a glow pass it does not use, so such projects play and export faster.
+- Export page: the export time is measured on frames that are already set up, so the first visit no longer shows minutes for a project that exports in well under a minute, and the file size of short projects is measured again in that case.
+
+### Changed
+- Windows: Media Foundation video encoders count as hardware encoders (FFamp lists them only when the computer has a GPU encoder). Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#72).
+- Phones can turn to landscape without a keyboard and mouse. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#69).
+- The easing graph handles and the text insertion dot are smaller, so they cover less of small content. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#68).
+
+## [5.5.3] - 2026-12-06
+
+### Added
+- Speed panel: Shrink end to playhead and Stretch end to playhead buttons under the speed ruler change the layer's length to the playhead and speed its content up or down to fit, keeping keyframes, speed ramps, time remap and group timing in step (one Undo step). Contributed by [krutkrutaya](https://github.com/krutkrutaya).
+- Building from source: `-PamTest=true` builds a test copy (`app.absentmotion.test`, AbsentMotion Test) that installs next to the normal app with its own data.
+
+### Changed
+- Opacity & Blend: blend categories open and close smoothly, and the arrow turns instead of jumping.
+- Computers: picking another layer in the Layers list keeps the open panel (Transform, Opacity & Blend, Effects, Frame & Shadow, or any panel when both layers are the same kind), the same as picking it on the timeline or the canvas. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#51).
+
+### Fixed
+- Projects with thousands of layers: the editor no longer stops responding while scrolling the timeline or duplicating many groups; layer icons are made off the UI thread, timeline icons compare cheaply, the scene is scanned once per change when it goes to the engine, and copied layers get their ids from one set. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#58).
+- Chroma Key and the other key effects: picking the colour of a second key with the eyedropper no longer picks the background left by the first key (which removed most of the layer); the preview shows the layer without the earlier keys while you pick.
+- Chroma Key and Advanced Chroma Key: a black, white or grey key colour now compares brightness as well, so a grey object stays visible next to a black key (two keys on one layer, such as green and black, no longer remove the whole layer). Green and other coloured keys work as before.
+- Editor speed and memory: keyframes, effects, media and easings are read from caches, easing curves are worked out without a trip to the engine, the engine scans a scene once per change, snapping remembers its targets, long sessions no longer grow font, waveform, video and project caches without limit, and big projects autosave less often. Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#64).
+
+## [5.5.2] - 2026-12-06
+
+### Added
+- Crop tool: a second page (swipe the bottom area) crops the picture itself instead of adding a crop effect; the layer becomes the cropped part, keeps its place, and Reset or Undo bring the whole picture back.
+
+### Changed
+- Customize quick settings saves only with Save and asks before leaving with unsaved changes; reorder handles move after a hold (a mouse still drags at once); Customize tools > In a project shows the editor's Tools box.
+- Alight import: Noise Fade (noisefade), VHS Distort (vhsdistort) and Lens Blur (lensblurobs) from preset packs import as the Toji Motion effect when installed, otherwise as the closest built-in effect; Contour Gradient keeps Fill 100.
+
+### Fixed
+- Phones: an export with a very heavy frame was stopped after 60 seconds while the frame was still being drawn.
+- Computers: the preview could freeze on one frame while playing a clip the computer cannot decode in real time (for example a 144 fps video in an 18 fps project).
+- Computers: a saved theme (Dark, a custom theme or any other) showed light when the app started.
+- iPhone and iPad: on/off switches were cut off, drawn on a black square, or placed off the screen in effect settings.
+- iPhone and iPad: Alight QR codes and links imported as templates that could not be opened; they import as projects and templates open in the template editor.
+
+## [5.5.1] - 2026-12-05
+
+### Changed
+- iPad: the editor is laid out like Alight Motion on iPad, with the left rail in the theme's bar colour, the project name next to Settings and Export, a 320 dp side panel, and two projects per row on the Home screen in landscape.
+- iPhone and iPad: the app's own bars and buttons as on Android; only on/off switches use the iOS look. Check for updates says when a new version is out and opens absentmotion.com.
+- Themes: a theme file can have phone, tablet and computer sections that change only the colours they list; Light Green has a darker side panel on tablets.
+- Tools, Community and custom tool pages open without the window animation.
+- Add > Templates fills left to right, top to bottom.
+- Timeline: dragging one of several chosen layers up or down moves all of them as one block.
+- Alight presets: DeepGlow Enhanced (deepglow2), Transform Offset (transform2), Drop Shadow+ (dropshadow), Smooth Bevel+ (smoothbevelnew) and 3D Extrude PointLight (extrudepoint) are converted to Deep Glow, Transform, Drop Shadow, Smooth Bevel and Extrude instead of staying faded.
+- Preview: the flat-scene check stops at the first 3D layer, effect drawing finds the layer below directly, a scene keeps its video and sound tracks between frames, and Windows and Linux convert 1440p video frames on each clip's own reading thread.
+
+### Fixed
+- Exports on computers could stay at one percentage forever when the video encoder stopped taking frames; a frame write that takes over 60 s now stops that try, and a stalled hardware encoder is replaced by the software encoder.
+- A start-up crash when the update check ran ("Reading a state that was created after the snapshot was taken").
+- Projects with thousands of layers froze or stopped responding: a scene keeps its layer list and id lookup.
+- Tiles on a group whose layers are linked to a scaling Null turned everything outside one corner black.
+- Group & Mask and Group & Exclude could put the blend on a Null, camera, light or sound; such blends are removed when a project opens.
+- Crash reports: a watchdog saves where the screen was stuck when the app stops responding, and the report names a likely cause when the project is very heavy or the device is low on memory.
+
+## [5.5.0] - 2026-12-05
+
+### Added
+- iPhone and iPad: AbsentMotion for iOS 17 and later, the same app as on Android and computers, with iOS's own glass bars, Photos and Files, the camera, the Music library and export notifications; shipped as an .ipa file to sideload.
+- Custom tools: tools from Home > Community > Tools, each checked and signed by AbsentMotion (unsigned or changed tools are refused); tools can add buttons next to Crop and AI, forms, an editor label, a Home background gradient, vibrations, keyframes and AI upscaling; Home > Tools lists added tools to turn on or off, set up or remove; first tools Text Physics, Background Gradient, Build Timer and Frame Grab.
+- Drawing: a top row above the brush size with Undo, Redo, Eyedropper, Layers (move layers up and down, tap one to draw on it), Mask Brush and Cut Selection to New Layer.
+- Brush library: Brush type > More brushes… with built-in, installed and Community brushes and a sample stroke each; imports Photoshop .abr, Procreate .brush and .brushset, Krita .kpp and .bundle, GIMP .gbr, .gih and .vbr, MyPaint .myb and PNG, JPEG or WebP pictures as tips.
+- Editor: the open panel stays open when you switch to another layer that can use it (#51).
+- Preview: a project with a camera shows the view through the camera while editing; Camera view can still be turned off.
+- Audio effects can have keyframes.
+- Home: Import link or QR code is a button next to Import project on every device; iPhone and iPad read QR codes from photos and files.
+- Timeline: while a clip is trimmed or moved, the top of the timeline shows its Start, End and Duration, its In and Out points in the source, and the Change in length.
+
+### Changed
+- Licence: 5.5 and later are released under the Apache License 2.0, with a NOTICE whose credit ("Based on AbsentMotion by the AbsentMotion authors") must be kept and shown by anyone who builds on AbsentMotion. 5.0 to 5.4.6 stay under GPL-3.0. FFamp's own code is Apache-2.0 too; its FFmpeg-based decoders, LAME, mpg123 and libde265 stay under the LGPL.
+
+- Export: FFamp's own H.264 encoder replaces x264 where a device has no encoder of its own; the graphics card's encoder is used first everywhere; Linux exports H.264 on the graphics card (VA-API); H.265 / HEVC uses only the device's own encoder and the app says when there is none; FFamp's own MPEG-4 Part 2 (DivX, Xvid) and MPEG-1/2 decoders replace Xvid and libmpeg2.
+- The Edit Drawing panel opens taller and slides up and down.
+- Turbulent Displace and Warp Blur: Stretch works like Alight Motion, so a small Stretch gives fine streaks.
+- Imported Alight projects keep the Difference, Add and Luminosity blend modes.
+- Add > Tools fills left to right, top to bottom; pasted layers that would land off the preview move to its centre.
+- Colour picker on computers and tablets: compact tabs, and Done no longer sits under the window's buttons.
+
+### Fixed
+- Fast back-and-forth drawing strokes no longer break apart.
+- Projects with hundreds of SVG or imported XML layers no longer run out of memory or close on Export (#52, #54).
+- Exports with projects inside projects no longer stop with "no progress for 60 seconds" (#45).
+- Fonts import again from network folders on Windows (#39).
+- Engine crashes when reading some projects (#37).
+
+## [5.4.6] - 2026-12-03
+
+Optimisations and features contributed by platinumcm. Join their Discord: [discord.gg/devizon](https://discord.gg/devizon)
+
+### Added
+- Windows setup: a language step first, set to Windows' display language, with 27 languages in their own names (right to left for Arabic, Persian, Urdu and Hebrew) and the choice carried over to the app; the folder step shows how much AbsentMotion needs and how much is free, with the reason when a folder cannot be used; running the setup over an MSI install takes it over and removes the MSI; the MSI is no longer built.
+- Draw on Layer: the freehand tools paint straight onto an image, video, shape or text layer (a Draw on Layer tile after the layer's other tools); the strokes move, scale and fade with the layer, stay inside its box, and the eraser removes the layer's own pixels.
+- Brush types for the freehand Brush: Classic, Digital Pen, Hard, Soft, Airbrush, Dip Pen, Felt Tip, Pencil and Chalk, with Spacing, Flow and Grain under Advanced; soft, airbrush, pencil and chalk strokes build up, pencil and chalk have a paper grain, pens follow pressure or speed; drawings made before draw exactly as they did.
+- Mask Brush: paint to hide part of any layer and Restore to bring it back, with soft edges, the brush types and an On/Off switch (at the end of Opacity & Blend, and inside the Draw tool); Cut Selection to New Layer puts the painted part in its own copy of the layer at the same place; hidden parts are not picked when tapping.
+- Mask Brush: a Smart Edge brush type that follows the edges in the picture while you paint, also for Restore (platinumcm).
+- Media tab: long-press a photo or video to pick several (each shows its number, across albums and searches), then Add (n) adds them in that order; a plain tap still adds one at once.
+- Null layers can be scaled: X and Y percentages in the Size tab (ruler, typing and keyframes) and a frame with handles in the preview; children follow.
+- Fonts: WOFF2 import (font browser, .zip files and project packages); a Weight row under Show All Fonts (any weight of a variable font, with keyframes, or the installed weights of a family); other variable font axes such as Width, Slant, Italic and Optical Size under Advanced.
+- Broken Glass: a Shatter style that cracks from a draggable impact point and then flies apart (Pieces, Force, Spin, 3D Tilt and Gravity; crack settings under Advanced); new Broken Glass effects use it, saved ones keep the Classic look unchanged.
+- Added effects can have colour wheel settings (hue, amount and brightness on a small wheel with a draggable dot) that keyframe like a point.
+- Computers: Q trims the start and W trims the end of the chosen clips to the playhead, also in the Edit menu, changeable in Settings and listed on the keyboard shortcuts help page.
+- Settings: Proxy storage limit (1, 2, 5, 10 or 20 GB; 2 GB as before) (platinumcm).
+
+### Changed
+- Computers: the preview shows the proxy while playing or scrubbing and the original a moment after it stops, so a paused frame is sharp; the Proxy/Original switch still works (platinumcm).
+- Proxies an open project uses are never deleted to make room for others (platinumcm).
+- Faster editing: the pre-rendered preview keeps its frames when picture or video layers are added or removed and is redone only when a file really changed (phones and computers); each font is looked up once per text pass; video speed ramps are worked out once per clip instead of every frame; computers remember video probes and small thumbnails. Optimisations contributed by platinumcm.
+- Computers: holding the playhead at the timeline's edge scrolls faster the longer it is held (up to 32 times), so going back through a zoomed-in project no longer crawls.
+- More Effects: Ultra Motion has a square tile with its logo next to Toji Motion.
+- Preview copies (proxies): changing Proxy size makes them again at the new size; Create proxy goes before waiting automatic copies; copies wait while the preview plays instead of competing with it; Android 13 and later make automatic copies of HDR clips when the decoder gives SDR; on computers copies seek faster (a key frame every quarter second, no B-frames, one encoding pass) and the original video rests while its copy is shown; the phone closes the full-quality decoder 1.5 s after its paused frame.
+- Computer camera: the preview shows the camera's frames directly, photos are full size, and the project shape, a grid, a timer and the camera's reason for a failure show like on the phone.
+- 3D camera: Add Camera is greyed out inside a group; in Camera View a drag moves the picture with the finger (also for a turned camera) and pinching out zooms in; Orbit circles the point a turned or tilted camera looks at; Zoom works for orthographic cameras.
+- The new settings and help texts are translated into every language.
+
+### Fixed
+- Video frames turned solid green on some Android phones and tablets: on OpenGL after a zoomed-out picture layer (also on Adreno 610) or when the driver refused a frame, and on Vulkan with reused decoder buffers.
+- Tiles on a layer tilted in 3D left black wedges; a layer zoomed past the 4096 px capture limit lost the edge of its picture, so a shake or a high Crop showed black bars.
+- Camera: X or Esc while recording on a computer threw the take away without asking; the computer shutter worked while the camera reopened and the recording time started early; Discard after Close left the phone camera open; a parented 3D camera moved the wrong way when dragged; a streak on the frame where a layer comes out from behind the lens; the focus plane number of a parented camera; Create proxy did nothing on HDR clips on computers (now greyed out).
+- A pinch or drag that started on a layer shrunk to a point grabbed a handle that did nothing.
+
+## [5.4.5] - 2026-12-03
+
+### Added
+- Remove All Bookmarks in the clip's ••• menu and the timeline's right-click menu.
+- Computers: drag a value past the screen edge and keep going (macOS and Windows; Settings > Editor), type any number with one click (project size, value boxes, effect values, Freeze Frame, numbers beside sliders), mute button after zoom in on the play bar.
+
+### Changed
+- More Effects: the Toji Motion pack is a square tile with its logo and name instead of a row.
+- The New effects (Broken Glass, Stabilizer, Warm Glow) have thumbnails and effect pictures made from free-licence art: Pepper&Carrot by David Revoy (CC BY 4.0) and Big Buck Bunny by the Blender Foundation (CC BY 3.0).
+- While Move, Rotate, Scale or another property is open, the layer's other keyframes show as dim diamonds (before, only with an effect open).
+- The logo has smooth rounded corners everywhere like the logo inside the app: Windows icon (app, taskbar, title bar, setup file), computer notifications, site icons, store icon and README.
+- Tiles fill the whole frame on cropped clips and groups (also turned, cropped or fixed-size groups); the Crop tool keeps the tiles; Offset and Offset Vertically shift every other row or column like Alight Motion; tiles inside scaled and turned groups line up with Alight Motion; Tiles, a warp and Tiles again leaves no holes.
+- Closer to Alight Motion: Zoom Blur and Zoom Streaks blur length, Electric Edges light over the clip, Copy Background without a see-through hole, Motion Blur past the first and last keyframe and on clips with Glow or Copy Background, old Wave Warp sizes and Screen Space, Auto-Shake Speed ignored on import.
+
+### Fixed
+- Effects: Copy Background raised the alpha of see-through footage; a Crop after Tiles on a group changed the tile pattern; Tiles on a tilted layer bigger than the frame were cut at the frame; Electric Edges on see-through layers came out too bright; motion blur with Glow left dotted trails and redrew the whole frame for every sample (4K CPU export 1.6 s -> 0.65 s a frame).
+- Ungroup kept clips linked to a null inside the group and the size of Parenting Helper clips in scaled groups; old projects with repeated layer numbers open the same way every time and keep their randomness; clicking away from Freeze Frame froze the clip; the Frame tool of a group did not show that a frame was picked; ungrouping a group stretched one way moved layers linked to a turned null; layers pasted from a project of another size landed outside the frame; dragging several animated layers added a move keyframe to each instead of moving their whole animation; confirming an unchanged colour number changed the colour.
+- Export: MOV with PCM checks free space, shows progress and cancels; MKV and WebM seek from the start; a renamed export is saved again; computers never overwrite another file while writing and keep normal file permissions; the phone export check counted an empty sound track as sound; GIF size and frame rate; sound timing of short exports.
+- Computers: arrow keys and Enter on Home after closing a project; export preview of turned videos; non-Latin file names cleaned up on Windows; motion blur with frame smoothing matches the phone; HEVC on Windows falls back to x265 when no software HEVC encoder is listed.
+
+## [5.4.4] - 2026-12-02
+
+### Added
+- Remove Object (AI): tap or paint over a person or thing and fill it with background; Light (MI-GAN) and Strong (LaMa) models, video uses background from other frames, macOS subject finder for tapping.
+- Discord status on computers (Rich Presence with the AbsentMotion logo), switch in Settings > Editor.
+- Computers: double-click a value box to type the number in place; the number pad only for touch input.
+- Windows: one setup .exe download, AbsentMotion's own launcher (starts from any folder name, also with Arabic letters and on Windows 10 before 1903 through the folder's short name), JetBrains-signed runtime files.
+- Settings > Editor > Playhead sticks to bookmarks (phones scrub freely again by default).
+- Customize quick settings shows a pretend drawer; the AbsentMotion card stays first and a cog at the bottom opens Settings.
+- Presets screen: a Save Preset pill at the top saves the selected layer as a new preset (same as ••• > Save Preset).
+- Paste (Ctrl/Cmd+V) a copied picture, GIF, video or https link, and drop pictures and videos from a browser or folder onto the Media panel (list only), the timeline (at the drop time) or the preview; Android: keyboard paste and drops from other apps.
+- Timeline: Shift+drag draws a selection box also when it starts on a clip, Cmd/Ctrl+drag adds to the selection.
+- Computers: the engine draws with OpenGL when Vulkan does not start (Windows, Linux), before falling back to the processor.
+- Playing at 0.5x or 0.25x (hold Play > Speed) plays the sound slowed in real time, the same as the export of a slowed clip (Keep pitch respected); the speed can change while playing without a gap.
+- MOV exports hold uncompressed 16-bit PCM sound (sowt) and start with it when MOV is picked; AAC stays a choice; MP4 stays AAC (32-bit Compatible build: AAC only).
+- Settings > Playback > Lighter preview for this computer (on for 2 cores, 8 GB or less, or no graphics card).
+
+### Changed
+- Paste Style also pastes the transform with its keyframes, like Alight Motion.
+- Auto Beats place beats along the music's local tempo (no gaps in quiet parts or after tempo changes).
+- Effect previews of downloaded and Community effects use real CC0 photos; moving effects are animated.
+- Windows setup: repair, antivirus and free-space messages, file-by-file update when a file is held; the first screen shows the install folder with Change… (default unchanged), checks a chosen folder and moves an existing install there; an old MSI that cannot be removed no longer stops the update.
+- Faster: keyed Swing/Spin/Pulse Size on long clips, Windows AI tools, effect search, preview, 4K exports, project open and delete.
+- Fonts: engine check on import, Symbol and Mac Roman fonts get a Unicode map, colour fonts per glyph, uppercase previews, safer font names.
+- Import from link follows redirects (Dropbox, Google Drive, GitHub) with every hop checked; bigger own projects import back.
+- Low-end computers: background preview pacing on computers, CPU drawing in place, one reader per timeline strip with key-frame tiles, drags drawn at most every 16 ms, fewer decoded frames kept, preview copies of 1080p clips with the lighter preview.
+
+### Fixed
+- Copy Background cleared the canvas outside the layer; Ungroup breaking the look of groups with 3D content (now greyed out for them); transition removal re-trimming clips; masks left outside groups.
+- Computers: the Done screen's looping preview and the media viewer made a new picture every frame (memory grew ~45 MB/s until the computer slowed down); cancelling an export waited for a stuck encoder; Media Foundation encoders and decoders are shut down when closed and a stalled hardware encoder times out; graphics memory freed around exports; Java heap capped at 35% and returned after 30 s; exports run below normal priority and software encoders leave one core free.
+- "Frame N could not be drawn" on computers; background exports not saved after the app was closed; 540p H.264 hardware encoder; exports needing twice the space.
+- Windows: the JVM could crash at start on a damaged start-up archive (app-*.jsa); the archive's checksums are now checked, only the first AbsentMotion process for a folder writes it, an empty one is removed, and after a start that died before the app ran the launcher removes it and starts without archives (off for that version after a second time).
+- Crash reading unreadable gallery videos on Windows; 5.1 sound too loud on computers; Linux camera drift; memory kept after exports and closed projects.
+- Phones: MOV exports were relabelled MP4 files whose AAC sound Apple's players refused (silent in QuickTime, Safari, iPhone); FFamp now writes real MOV files (64-bit builds). AAC packet times wandered up to 23 ms (drift and clicks in some players); they now follow the sample count.
+- An export (video, GIF, picture) that finished while the app was out of sight was lost when the app was swiped away afterwards although the notification said Export finished; it is saved at once now.
+- Cloud backup stopping after big exports; linked folders losing access; voice-over silence when the screen times out.
+- Pose panel bones missing when the model loaded after the panel opened.
+- Bounce easing: the last arc that does not fit before the end keyframe is drawn cut off, like Alight Motion, when a third of it fits and it is at least a tenth of the transition (GitHub #47).
+- No Back button in the Audio (volume) panel on computers.
+- Computers: background (white) flash between clips while playing when a clip's first frame took over a second; with the lighter preview, several layers of one video showing none.
+- Computers: exports with a clip FFamp cannot read came out black with only the sound (KB-sized); the background export now uses the clip's ready preview copy, otherwise stops with the clip's name and reason; first and middle frames of the written video are compared with the drawn ones (next encoder on a mismatch); an MP4/MOV whose video track got no pictures fails instead of being written sound-only.
+
+## [5.4.3] - 2026-12-01
+
+### Added
+
+#### Effects
+- **Alight Motion's categories** - effects are grouped like in Alight Motion: **Color & Light**, **Drawing & Edge**, **Blur**, **Distortion/Warp**, **Procedural**, **3D**, **Move/Transform**, **Repeat**, **Matte/Mask/Key**, **Opacity/Visibility**, **Text** and **Other**. Downloaded and Community effects move to their new category on their own.
+- **Effect packs** - **Add** opens right away with a progress bar, each pack shows a **cover picture**, and packs say **Add this effect pack**.
+
+#### Editor
+- **Paste Transform** - in **Paste Style**, paste a clip's position, scale, rotation, pivot, skew and tilt, **keyframes included**, onto other clips.
+- **Mute** - a button next to **+** in the play bar silences the sound while you edit; exports keep their sound.
+- **Level meter** - the number shows the **highest peak** of what you hear and stays after you stop, and the meter no longer jumps.
+
+#### Phone
+- **Quick settings** - **Theme** is back in the slide-out quick settings, and **Settings › Customization › Customize quick settings** shows, hides and reorders its options.
+
+#### Computer
+- **Pivot** - **double-click** the Move pad, or use **••• › Pivot**, to move the pivot, like on phones.
+- **Keyboard shortcuts** - **Help › Keyboard shortcuts** opens a page with every shortcut for **macOS**, **Windows** and **Linux**.
+- **Skip buttons** - **↑** and **↓** skip to the selected clip's **start**, **end**, **keyframes** and **beats**.
+- **FFamp everywhere** - AbsentMotion's own media engine now reads, exports, merges, shows music covers and records from the **camera** on every computer, and **FFmpeg is gone**: the Windows download is about **30% smaller**.
+- **Linux** - AbsentMotion for **Linux** (x86_64) is back.
+- **Background picture** - choose a picture behind the main pages in **Customization**.
+
+### Changed
+
+#### Export
+- **Exact sizes on Windows** - H.264 exports and **Compress** keep to the chosen bitrate or size.
+- **Compress** fits the asked size on very noisy videos on Mac too.
+- **Export folder** - when the Windows Videos folder can't be used (for example inside OneDrive), exports go to a folder that works and the done screen shows where.
+
+#### Media
+- **Media fill** - the **Media** tab in **Color & Fill** waits for you to press **Select media**.
+- **FFamp** is the default media engine on phones that never chose one.
+
+### Fixed
+
+#### Preview
+- **Pre-render** - playback no longer freezes and flashes frames of other clips.
+
+#### Export
+- **Exports stopping after 60 seconds** with several layers of the same video.
+- **Black video** in exports of clips that use a proxy.
+- **Frame could not be drawn** - the frame is drawn again instead of stopping the export.
+
+#### Effects
+- **Cube** - imported Alight Motion cubes keep their **Height** and **Depth**, and 3D shapes on a rotated layer no longer fall apart.
+- **Particles** - with **Depth** on, keyframed 3D rotation turns the whole cloud.
+- **Motion Blur** - groups blur smoothly and show whole on their first and last frames.
+- **Tiles** - effects after Tiles no longer show black past the screen edge.
+- **Move Along Path** - move effects after it move the layer around its place on the path.
+- **Tilt** - pictures and videos on tilted layers no longer vanish at some angles.
+
+#### Computer
+- **Coloured specks** with Motion Blur on AMD graphics.
+- **Slow mode** - a slow first start no longer keeps the app drawing on the processor, and **Settings** has **Use the graphics card** to switch back.
+- **Files with emoji** in their names read back after export, and very **long folder paths** work on Windows.
+- **Graphics card resets** - when the graphics card stops responding again and again, the preview switches to the processor instead of resetting it over and over.
+- **Effect packs** - **Cancel** while a big pack loads closes for good.
+
 ## [5.4.2] - 2026-11-30
 
 ### Added

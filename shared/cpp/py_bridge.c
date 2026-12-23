@@ -61,6 +61,7 @@ char* am_call(const char* request) {
 void am_free(char* text) { free(text); }
 
 static jstring fail(JNIEnv* env, const char* what, const char* detail) {
+    (*env)->ExceptionClear(env);
     char message[512];
     snprintf(message, sizeof message, "%s: %s", what, detail ? detail : "unknown");
     __android_log_print(ANDROID_LOG_WARN, "AMPython", "%s", message);
@@ -70,11 +71,12 @@ static jstring fail(JNIEnv* env, const char* what, const char* detail) {
 JNIEXPORT jstring JNICALL Java_app_absentmotion_tools_PyEngine_nativeStart(JNIEnv* env, jclass cls, jobjectArray libs, jstring home) {
     if (started) return NULL;
     if (!vm) {
-        (*env)->GetJavaVM(env, &vm);
+        jmethodID found = (*env)->GetStaticMethodID(env, cls, "call", "([B)[B");
+        if (!found) return fail(env, "callback", "missing");
+        if (pthread_key_create(&attached, detach) != 0) return fail(env, "thread key", "unavailable");
+        callback = found;
         engine = (jclass)(*env)->NewGlobalRef(env, cls);
-        callback = (*env)->GetStaticMethodID(env, cls, "call", "([B)[B");
-        if (!callback) return fail(env, "callback", "missing");
-        pthread_key_create(&attached, detach);
+        (*env)->GetJavaVM(env, &vm);
     }
     void* python = NULL;
     jsize count = (*env)->GetArrayLength(env, libs);

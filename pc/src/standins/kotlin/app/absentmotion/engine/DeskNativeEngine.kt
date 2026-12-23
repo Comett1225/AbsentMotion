@@ -3,10 +3,10 @@ package app.absentmotion.engine
 import android.graphics.Bitmap
 import app.absentmotion.pc.engine.DesktopNative
 
-class NativeEngine(backend: Backend = Backend.GANESH) : AutoCloseable {
+class NativeEngine(backend: Backend = Backend.GANESH, processor: Boolean = false) : AutoCloseable {
     enum class Backend { GRAPHITE, GANESH, GL }
 
-    private var handle = GpuGuard.create().also { app.absentmotion.library.CrashLogs.gpu = runCatching { if (DesktopNative.gpuState() == 1) DesktopNative.gpuName() else "none, drawing on the CPU" }.getOrDefault("") }
+    private var handle = GpuGuard.create(processor).also { app.absentmotion.library.CrashLogs.gpu = runCatching { if (DesktopNative.gpuState() == 1) DesktopNative.gpuName() else "none, drawing on the CPU" }.getOrDefault("") }
     val failed: Boolean get() = false
     val info: String get() = "{\"backend\":\"desktop\"}"
     val displayTiming: Boolean get() = false
@@ -16,6 +16,15 @@ class NativeEngine(backend: Backend = Backend.GANESH) : AutoCloseable {
     fun setScene(xml: String, keepHeld: Boolean = false) {
         val error = DesktopNative.setScene(handle, xml, keepHeld)
         require(error == null) { error ?: "Invalid scene" }
+    }
+
+    private val sceneParts = SceneParts()
+
+    internal fun setScene(node: app.absentmotion.model.XmlNode, cache: java.io.File?, keepHeld: Boolean = false) {
+        node.smallSceneBytes(parts = sceneParts)?.let { bytes -> DesktopNative.setScene(handle, String(bytes, Charsets.UTF_8), keepHeld)?.let { throw IllegalArgumentException(it) }; return }
+        node.withSceneFile(cache) { file ->
+            DesktopNative.setSceneFile(handle, file.absolutePath, keepHeld)?.let { throw IllegalArgumentException(it) }
+        }
     }
 
     fun loadEffect(xml: String): String = DesktopNative.loadEffect(handle, xml)
@@ -54,14 +63,20 @@ class NativeEngine(backend: Backend = Backend.GANESH) : AutoCloseable {
 
     fun setCameraView(on: Boolean) = DesktopNative.setCameraView(handle, on)
     fun setAccurateBlur(on: Boolean) = DesktopNative.setAccurateBlur(handle, on)
-    fun trim() {}
-    fun releaseBuffers() {}
+    fun trim() { if (handle != 0L) DesktopNative.trim(handle) }
+    fun release() { if (handle != 0L) DesktopNative.release(handle) }
+    fun releaseBuffers() = trim()
+    fun gpuBytes(): Long = if (handle == 0L) 0 else DesktopNative.gpuBytes(handle)
 
     fun renderPreview(target: org.jetbrains.skia.Bitmap, timeMs: Double, scale: Float, dx: Float, dy: Float, background: Int, selectedId: Long, handles: Int, view: PreviewView): Boolean {
         val pixels = target.peekPixels() ?: return false
-        val ok = DesktopNative.renderPreview(handle, timeMs, target.width, target.height, pixels.addr, pixels.rowBytes.toLong(), scale, dx, dy, background, selectedId, handles,
-            view.pixels, view.divisor, view.gridSpacing, view.solo, view.soloIds.takeIf { it.isNotEmpty() }?.toLongArray(),
-            view.guides.flatMap { listOf(if (it.vertical) 1f else 0f, it.at, if (it.wide) 1f else 0f) }.toFloatArray(), view.refPx)
+        val ok = try {
+            DesktopNative.renderPreview(handle, timeMs, target.width, target.height, pixels.addr, pixels.rowBytes.toLong(), scale, dx, dy, background, selectedId, handles,
+                view.pixels, view.divisor, view.gridSpacing, view.solo, view.soloIds.takeIf { it.isNotEmpty() }?.toLongArray(),
+                view.guides.flatMap { listOf(if (it.vertical) 1f else 0f, it.at, if (it.wide) 1f else 0f) }.toFloatArray(), view.refPx)
+        } finally {
+            pixels.close()
+        }
         if (ok) target.notifyPixelsChanged()
         return ok
     }
@@ -72,6 +87,18 @@ class NativeEngine(backend: Backend = Backend.GANESH) : AutoCloseable {
     fun layerBounds(layerId: Long, timeMs: Double): FloatArray? = DesktopNative.layerBounds(handle, layerId, timeMs)
     fun modelJoints(layerId: Long, timeMs: Double): FloatArray? = DesktopNative.modelJoints(handle, layerId, timeMs)
     fun layerOutline(layerId: Long, timeMs: Double): String? = DesktopNative.layerOutline(handle, layerId, timeMs)
+    fun textGlyphs(layerId: Long, timeMs: Double): FloatArray? = DesktopNative.textGlyphs(handle, layerId, timeMs)
+    fun setTextGlyphs(layerId: Long, values: FloatArray?): Boolean = DesktopNative.setTextGlyphs(handle, layerId, values)
+    internal fun applyTextPhysics(cache: app.absentmotion.editor.PhysicsTextCache, scene: app.absentmotion.model.Scene, timeMs: Int) {
+        cache.apply(
+            scene,
+            timeMs,
+            layerMatrix = ::layerMatrix,
+            textGlyphs = ::textGlyphs,
+            setTextGlyphs = ::setTextGlyphs,
+            layerOutline = ::layerOutline,
+        )
+    }
     fun hitTest(x: Float, y: Float, timeMs: Double): Long = DesktopNative.hitTest(handle, x, y, timeMs)
     fun still(timeMs: Double, width: Int, height: Int): ByteArray? = DesktopNative.still(handle, timeMs, width, height, true)
     fun stillInto(timeMs: Double, width: Int, height: Int, out: ByteArray): Boolean = DesktopNative.stillInto(handle, timeMs, width, height, out)

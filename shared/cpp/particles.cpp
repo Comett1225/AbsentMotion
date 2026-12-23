@@ -192,8 +192,7 @@ void Simulate(const Field& f, double t, std::vector<Particle>* out) {
         if (now.depth) {
             const double z = (std::isfinite(s.zSpread) ? s.zSpread : 0) * f.unit * (2 * Unit(key, 21) - 1) +
                              (std::isfinite(s.zSpeed) ? s.zSpeed : 0) * f.unit * f1;
-            float m[9] = {1, 0, 0, 0, 1, 0, 0, 0, 1};
-            if (f.orient) f.orient(b, m);
+            const float* m = f.orient;
             const double ox = x - ex, oy = y - ey;
             const double rx = m[0] * ox + m[1] * oy + m[2] * z;
             const double ry = m[3] * ox + m[4] * oy + m[5] * z;

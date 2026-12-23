@@ -62,6 +62,7 @@ import app.absentmotion.Tier
 import app.absentmotion.ui.HoldName
 
 internal const val HOME_PAGE ="https://github.com/Comett1225/AbsentMotion"
+internal val UPDATE_HOME = if (app.absentmotion.BuildConfig.TESTER) "$HOME_PAGE-Testing" else HOME_PAGE
 internal const val WEBSITE = "https://absentmotion.com/"
 
 internal const val LICENCES_ASSET = "licenses.txt"
@@ -98,7 +99,7 @@ private fun AboutPage(onClose: () -> Unit, onLicences: () -> Unit, onWhatsNew: (
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.widthIn(max = room * 0.66f)) {
                     Text("AbsentMotion", color = Am.Navy, fontSize = 26.sp, fontWeight = FontWeight.Bold)
-                    if (version.isNotEmpty()) Text(stringResource(if (Tier.compatible) R.string.about_version_compatible else R.string.about_version, version),
+                    if (version.isNotEmpty()) Text(stringResource(if (Tier.compatible) R.string.about_version_compatible else R.string.about_version, version.keptLeftToRight()),
                         Modifier.padding(top = 2.dp), color = Am.HomeMid, fontSize = 14.sp)
                     if (notes != null) Box(
                         Modifier.padding(top = 14.dp).heightIn(min = 44.dp).clip(RoundedCornerShape(50)).background(Am.Navy)

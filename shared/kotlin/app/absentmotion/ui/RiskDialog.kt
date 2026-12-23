@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,7 +27,7 @@ internal val LocalRiskAsk = staticCompositionLocalOf<(UiText, () -> Unit) -> Uni
 @Composable
 internal fun RiskDialog(ask: RiskAsk?, text: Color, warning: Color, container: Color, onClose: (RiskAsk?) -> Unit) {
     ask ?: return
-    AlertDialog(
+    AppDialog(
         onDismissRequest = { onClose(null) },
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {

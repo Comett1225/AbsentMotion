@@ -1,6 +1,7 @@
 package app.absentmotion.engine
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -8,7 +9,7 @@ import kotlin.concurrent.thread
 
 class PendingSceneTest {
     @Test fun aFontChangeRedrawsTheSceneOnScreenNotAnOlderOne() {
-        val pending = PendingScene()
+        val pending = PendingScene<String>()
         pending.set("A")
         assertEquals("A", pending.take(null))
         assertNull(pending.take("A"))
@@ -21,7 +22,7 @@ class PendingSceneTest {
     }
 
     @Test fun editsAndFontChangesFromOtherThreadsNeverBringBackAnOlderScene() {
-        val pending = PendingScene()
+        val pending = PendingScene<String>()
         val last = 20_000
         val editor = thread { for (n in 1..last) pending.set("$n") }
         val fonts = thread { repeat(20_000) { pending.fontsChanged() } }
@@ -36,5 +37,18 @@ class PendingSceneTest {
         editor.join(); fonts.join()
         pending.take(shown)?.let { shown = it }
         assertEquals("$last", shown)
+    }
+
+    @Test fun hasPendingReflectsWaitingScenesAndFontRefreshes() {
+        val pending = PendingScene<String>()
+        assertFalse(pending.hasPending())
+        pending.set("SceneA")
+        assertTrue(pending.hasPending())
+        assertEquals("SceneA", pending.take(null))
+        assertFalse(pending.hasPending())
+        pending.fontsChanged()
+        assertTrue(pending.hasPending())
+        assertEquals("SceneA", pending.take("SceneA"))
+        assertFalse(pending.hasPending())
     }
 }

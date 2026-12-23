@@ -108,7 +108,7 @@ class DoubleTapTypingTest {
         assertEquals(3, selects)
     }
 
-    @Test fun aNumberFieldStartsTypingOnlyOnADoubleTap() = runSkikoComposeUiTest(size = Size(400f, 300f)) {
+    @Test fun aNumberFieldStartsTypingOnAMouseClickAndOnATouchDoubleTapAndEscapePutsItBack() = runSkikoComposeUiTest(size = Size(400f, 300f)) {
         setContent {
             var text by remember { mutableStateOf("12") }
             Column {
@@ -119,11 +119,8 @@ class DoubleTapTypingTest {
         val field = onNode(hasSetTextAction())
         onNodeWithTag("field").performMouseInput { click() }
         waitForIdle()
-        field.assertIsNotFocused()
-        mainClock.advanceTimeBy(1000)
-        onNodeWithTag("field").performMouseInput { doubleClick() }
-        waitForIdle()
         field.assertIsFocused()
+        assertEquals(TextRange(0, 2), field.fetchSemanticsNode().config[SemanticsProperties.TextSelectionRange])
         field.performTextReplacement("34")
         field.assertTextEquals("34")
         onNodeWithTag("elsewhere").performSemanticsAction(SemanticsActions.RequestFocus)
@@ -137,6 +134,11 @@ class DoubleTapTypingTest {
         onNodeWithTag("field").performTouchInput { doubleClick() }
         waitForIdle()
         field.assertIsFocused()
+        field.performTextReplacement("56")
+        field.performKeyInput { pressKey(Key.Escape) }
+        waitForIdle()
+        field.assertIsNotFocused()
+        field.assertTextEquals("34")
     }
 
     @Test fun aDoubleTapSelectsTheWholeValueSoTheFirstDigitReplacesItAndALaterTapPlacesTheCaret() = runSkikoComposeUiTest(size = Size(400f, 300f)) {
@@ -199,7 +201,7 @@ class DoubleTapTypingTest {
         field.assertTextEquals("10")
     }
 
-    @Test fun theNewProjectCustomSizeFieldsSelectTheirValueOnADoubleTap() {
+    @Test fun theNewProjectCustomSizeFieldsSelectTheirValueOnAClickOrATouchDoubleTap() {
         System.setProperty("am.data", File("build/double-tap-size-data").also { it.deleteRecursively(); it.mkdirs() }.absolutePath)
         runSkikoComposeUiTest(size = Size(1280f, 800f)) {
             setContent { DeskApp(DeskAppState()) }
@@ -214,7 +216,7 @@ class DoubleTapTypingTest {
                 val node = field.fetchSemanticsNode().config
                 assertTrue(node[SemanticsProperties.EditableText].text.all(Char::isDigit))
                 mainClock.advanceTimeBy(1000)
-                if (mouse) field.performMouseInput { doubleClick() } else field.performTouchInput { doubleClick() }
+                if (mouse) field.performMouseInput { click() } else field.performTouchInput { doubleClick() }
                 waitForIdle()
                 field.assertIsFocused()
                 assertEquals(TextRange(0, node[SemanticsProperties.EditableText].length), field.fetchSemanticsNode().config[SemanticsProperties.TextSelectionRange])

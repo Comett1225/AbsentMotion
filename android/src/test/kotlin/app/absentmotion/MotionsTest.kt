@@ -19,7 +19,9 @@ import app.absentmotion.model.withAnimation
 import app.absentmotion.model.withKeyframes
 import app.absentmotion.model.withTransition
 import app.absentmotion.model.withSplit
+import app.absentmotion.model.trimmedTo
 import org.json.JSONArray
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
@@ -28,6 +30,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import javax.xml.parsers.DocumentBuilderFactory
 import app.absentmotion.i18n.txt
+import kotlin.math.abs
 
 class MotionsTest {
     private fun f(vararg v: Float) = formatFloats(v)
@@ -78,7 +81,7 @@ class MotionsTest {
             assertEquals(2, keys.size)
             assertEquals(from, layer.ms(keys[0].t), 1.5f)
             assertEquals(to, layer.ms(keys[1].t), 1.5f)
-            assertEquals(property["name"], if (property["name"] == "blockSize") 1f else 0f, (if (inSide) keys[1] else keys[0]).v.toFloat(), 0f)
+            assertEquals(property["name"], if (property["name"] in setOf("blockSize", "gamma")) 1f else 0f, (if (inSide) keys[1] else keys[0]).v.toFloat(), 0f)
             assertEquals(curve, keys[1].e)
         }
     }
@@ -218,6 +221,21 @@ class MotionsTest {
         assertEquals(gapped.node, across.scene.withTransition(1, 2, null, 0).scene.node)
     }
 
+    @Test fun removingATransitionAfterTrimmingTheClipsDoesNotTrimThemAgain() {
+        val start = scene(shape(1, 0, 2000), shape(2, 2000, 4000))
+        val joined = start.withTransition(1, 2, TransitionKind.CrossDissolve, 500).scene
+        val trimmed = joined.update(2) { it.trimmedTo(it.startTime + 1000, it.endTime) }
+        val removed = trimmed.withTransition(1, 2, null, 500).scene
+        assertEquals(2750, removed.layer(2)!!.startTime)
+        assertEquals(2250, removed.layer(1)!!.endTime)
+        assertNull(removed.layer(2)!!.motion(MotionSlot.In))
+        assertNull(removed.layer(1)!!.motion(MotionSlot.Out))
+        assertEquals(2750, trimmed.withAnimation(2, MotionSlot.In, null, 500).layer(2)!!.startTime)
+        val moved = joined.update(1) { it.movedTo(it.startTime + 1000) }.update(2) { it.movedTo(it.startTime + 1000) }.withTransition(1, 2, null, 500).scene
+        assertEquals(1000 to 3000, moved.layer(1)!!.let { it.startTime to it.endTime })
+        assertEquals(3000 to 5000, moved.layer(2)!!.let { it.startTime to it.endTime })
+    }
+
     @Test fun aTransitionLongerThanAClipIsShortened() {
         val done = scene(image(1, 0, 800), image(2, 800, 3000)).withTransition(1, 2, TransitionKind.CrossDissolve, 2000)
         assertEquals(1200, done.scene.layer(1)!!.endTime)
@@ -332,13 +350,23 @@ class MotionsTest {
 
     @Test fun loopsUseMoveEffectsTimedByTheDuration() {
         val start = scene(image(1, 0, 4000))
-        val expected = mapOf("pulse" to "absent.pulsesize", "wobble" to "absent.swing", "float" to "absent.oscillate", "rotate" to "absent.spin")
+        val expected = mapOf(
+            "pulse" to "absent.pulsesize",
+            "wobble" to "absent.swing",
+            "float" to "absent.oscillate",
+            "rotate" to "absent.spin",
+            "camera-shake" to "absent.autoshake",
+            "heartbeat" to "absent.pulsesize",
+            "flicker" to "absent.flicker",
+            "jitter" to "absent.randomjitter",
+            "sway" to "absent.oscillate",
+        )
         for ((id, _) in Animations.Loops) {
             val s = start.withAnimation(1, MotionSlot.Loop, id, 500)
             val effect = s.layer(1)!!.made(MotionSlot.Loop).single()
             assertEquals(expected[id], effect["id"])
-            val timing = effect.children.first { it["name"] == when (id) { "rotate" -> "rpm"; "wobble" -> "freq"; else -> "frequency" } }["value"]
-            assertEquals(when (id) { "rotate" -> f(120f); "wobble" -> f(4f); else -> f(2f) }, timing)
+            val timing = effect.children.first { it["name"] == when (id) { "rotate" -> "rpm"; "wobble" -> "freq"; "flicker" -> "speed"; else -> "frequency" } }["value"]
+            assertEquals(when (id) { "rotate" -> f(120f); "wobble", "flicker" -> f(4f); "jitter" -> f(24f); else -> f(2f) }, timing)
             val other = s.withAnimation(1, MotionSlot.Loop, if (id == "pulse") "wobble" else "pulse", 1000)
             assertEquals(1, other.layer(1)!!.made(MotionSlot.Loop).size)
             assertEquals(start.node, s.withAnimation(1, MotionSlot.Loop, null, 0).node)
@@ -374,5 +402,94 @@ class MotionsTest {
         val known = JSONArray(TestData.project.resolve("shared/assets/effects/index.json").readText()).let { a -> List(a.length()) { "absent." + a.getString(it) } }.toSet()
         val used = Scene(old).layers.flatMap { l -> l.effects.map { it["id"] } }.toSet()
         assertTrue(used.toString(), used.isNotEmpty() && used.all { it in known })
+    }
+
+    private fun effectParams(effectId: String): Map<String, JSONObject> {
+        assertTrue(effectId, effectId.startsWith("absent."))
+        val file = TestData.project.resolve("shared/assets/effects/${effectId.removePrefix("absent.")}.json")
+        assertTrue("missing effect json for $effectId", file.isFile)
+        val params = JSONObject(file.readText()).getJSONArray("params")
+        return buildMap {
+            for (i in 0 until params.length()) {
+                val param = params.getJSONObject(i)
+                put(param.getString("id"), param)
+            }
+        }
+    }
+
+    @Test fun everyCategoryHasAnimationsAndTheAggressiveTwitchUsesTheAlightShake() {
+        for (category in app.absentmotion.model.MotionCategory.entries) assertTrue("$category", Animations.InOut.count { it.category == category } >= 3)
+        val twitch = Animations.find("aggressive-twitch")!!
+        val shake = twitch.fx.first { it.id == "absent.autoshake" }
+        assertEquals(0f to 184f, shake.keyed["magnitude"])
+        assertEquals(0f to 0.73f, shake.keyed["evolution"])
+        assertEquals(app.absentmotion.model.MotionCategory.Aggressive, twitch.category)
+    }
+
+    @Test fun everyAnimationAndLoopEffectAndParamExistsInJson() {
+        for (motion in Animations.InOut) for (fx in motion.fx) {
+            val params = effectParams(fx.id)
+            for (name in fx.keyed.keys + fx.fixed.keys) {
+                assertTrue("${motion.id}: ${fx.id} missing param $name", name in params)
+            }
+        }
+        for ((id, _) in Animations.Loops) {
+            val fx = Animations.loop(id, 1000, 1080f)
+            assertNotNull("loop $id returned null", fx)
+            val params = effectParams(fx!!.id)
+            for (name in fx.keyed.keys + fx.fixed.keys) {
+                assertTrue("loop $id: ${fx.id} missing param $name", name in params)
+            }
+        }
+    }
+
+    @Test fun everyKeyedRestValueIsNeutral() {
+        val unitNoOp = setOf("gamma", "scale", "vibrance", "blockSize")
+        for (motion in Animations.InOut) for (fx in motion.fx) {
+            val params = effectParams(fx.id)
+            for ((name, range) in fx.keyed) {
+                val rest = range.first
+                val defaultVal = (params.getValue(name).opt("default") as? Number)?.toFloat()
+                val noOp = if (name in unitNoOp) 1f else 0f
+                val neutral = (defaultVal != null && abs(rest - defaultVal) <= 1e-5f) || abs(rest - noOp) <= 1e-5f
+                assertTrue("${motion.id}: ${fx.id}.$name rest value $rest is not neutral", neutral)
+            }
+            if (fx.id == "absent.exposure") assertTrue("${motion.id} must set exposure.stops", "stops" in fx.keyed || "stops" in fx.fixed)
+            if (fx.id == "absent.bulge") assertTrue("${motion.id} must set bulge.amount", "amount" in fx.keyed || "amount" in fx.fixed)
+        }
+    }
+
+    @Test fun animationIdsAreUniqueAndFindableAndNewLoopsReturnFx() {
+        val ids = Animations.InOut.map { it.id }
+        assertEquals(ids.size, ids.toSet().size)
+        for (motion in Animations.InOut) assertEquals(motion.id, Animations.find(motion.id)?.id)
+        val added = listOf(
+            "impact-flash", "gamma-punch", "blur-zoom", "focus", "blur-slide-left", "blur-slide-right",
+            "chroma-zoom", "bulge-punch", "spin-blur", "glow-burst", "dark-flash", "rgb-shake",
+            "jitter", "wave", "swing", "color-pop",
+        )
+        for (id in added) assertNotNull("missing animation $id", Animations.find(id))
+        val loopIds = Animations.Loops.map { it.first }
+        assertEquals(loopIds.size, loopIds.toSet().size)
+        for (id in listOf("flicker", "jitter", "sway")) {
+            assertTrue("missing loop $id", id in loopIds)
+            assertNotNull("loop $id returned null", Animations.loop(id, 1000, 1080f))
+        }
+    }
+
+    @Test
+    fun everyMotionEasingSurvivesSaveAndLoad() {
+        for (motion in Animations.InOut) assertEquals("easing of ${motion.id}", motion.ease, Easing.parse(motion.ease.toString()))
+    }
+
+    @Test
+    fun transitionWithReversedIdsAndSelfPartnerPreservesLayerIdentity() {
+        val start = scene(image(1, 0, 2000), image(2, 2000, 4000))
+        val reversed = start.withTransition(2, 1, TransitionKind.CrossDissolve, 500).scene
+        assertEquals(listOf(1L, 2L), reversed.layers.map { it.id })
+        assertEquals(2L, reversed.layer(1)!!.motion(MotionSlot.Out)?.partner)
+        assertEquals(1L, reversed.layer(2)!!.motion(MotionSlot.In)?.partner)
+        assertEquals(start.node, reversed.withTransition(2, 1, null, 0).scene.node)
+        assertEquals(start.node, start.withTransition(1, 1, TransitionKind.CrossDissolve, 500).scene.node)
     }
 }

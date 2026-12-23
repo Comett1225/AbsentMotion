@@ -223,6 +223,24 @@ class CommunityTest {
         assertTrue(index.effectPacks(listOf(colour.copy(version = 3))).isEmpty())
     }
 
+    @Test fun overlappingEffectPacksAssignEachUseOnce() {
+        fun entry(id: String) = """{"id":"$id","name":"$id","version":1}"""
+        fun pack(name: String, vararg entries: String) =
+            """{"kind":"effect","name":"$name","file":"effects/$name/pack.abmfx","bytes":20,"sha256":"$shaA","contents":[${entries.joinToString()}]}"""
+        val packs = listOf(
+            pack("a", entry("p.u1"), entry("p.u2")),
+            pack("b", entry("p.u2"), entry("p.u3")),
+        )
+        val index = parseCommunityIndex("""{"format":"absentmotion-community","version":2,"items":[${packs.joinToString()}]}""", 52)
+        val u1 = AddedEffectUse("user.p.u1", "U1", 1, null)
+        val u2 = AddedEffectUse("user.p.u2", "U2", 1, null)
+        val u3 = AddedEffectUse("user.p.u3", "U3", 1, null)
+        val picked = index.effectPacks(listOf(u1, u2, u3))
+        val assigned = picked.values.flatten()
+        assertEquals(3, assigned.size)
+        assertEquals(setOf(u1, u2, u3), assigned.toSet())
+    }
+
     @Test fun packEffectsThatNeedANewerAppAreLeftOutOfTheListAndTheInstall() {
         val index = parseCommunityIndex("""{"format":"absentmotion-community","version":2,"items":[{"kind":"effect","name":"toji-motion","official":true,""" +
             """"file":"effects/toji-motion/toji-motion.abmfx","bytes":20,"sha256":"$shaA","minVersion":61,"contents":[""" +
@@ -256,6 +274,50 @@ class CommunityTest {
         val ms = (System.nanoTime() - started) / 1_000_000
         assertEquals((0 until 24).toList(), order)
         assertTrue("24 pictures of 100 ms took $ms ms", ms < 1200)
+    }
+
+    @Test fun cancelledPackPicturesReportNoProgressAfterwards() {
+        val slow = java.util.concurrent.CountDownLatch(1)
+        val asked = java.util.concurrent.CountDownLatch(1)
+        val server = com.sun.net.httpserver.HttpServer.create(java.net.InetSocketAddress("127.0.0.1", 0), 0)
+        server.createContext("/") { exchange ->
+            if (exchange.requestURI.path.endsWith("slow.webp")) { asked.countDown(); slow.await() }
+            exchange.sendResponseHeaders(404, -1)
+            exchange.close()
+        }
+        val threads = java.util.concurrent.Executors.newCachedThreadPool()
+        server.executor = threads
+        server.start()
+        val base = "http://127.0.0.1:${server.address.port}/"
+        val old = CommunityFeed.source
+        CommunityFeed.source = object : app.absentmotion.ui.home.UpdateSource {
+            override val releases = base
+            override val https = false
+            override fun asset(tag: String, name: String) = base + name
+            override fun allows(url: URI, first: Boolean) = url.host == "127.0.0.1" && url.port == server.address.port
+        }
+        try {
+            val contents = listOf("fast", "slow").map { org.json.JSONObject().put("id", "maker.$it").put("name", it).put("version", 1).put("thumbnail", "effects/pack/$it.webp") }
+            val item = parseCommunityIndex(org.json.JSONObject().put("format", "absentmotion-community").put("version", 2).put("items", org.json.JSONArray(listOf(
+                org.json.JSONObject().put("kind", "effect").put("name", "pack").put("file", "effects/pack/pack.abmfx").put("bytes", 20).put("sha256", shaA)
+                    .put("contents", org.json.JSONArray(contents))))).toString(), 60).items.single()
+            val calls = java.util.concurrent.atomic.AtomicInteger()
+            val worker = Thread { runCatching { CommunityClient(tmp.newFolder()).effectPictures(item) { calls.incrementAndGet() } } }
+            worker.start()
+            assertTrue(asked.await(5, java.util.concurrent.TimeUnit.SECONDS))
+            worker.interrupt()
+            worker.join(5000)
+            assertFalse(worker.isAlive)
+            val before = calls.get()
+            slow.countDown()
+            Thread.sleep(500)
+            assertEquals(before, calls.get())
+        } finally {
+            slow.countDown()
+            CommunityFeed.source = old
+            server.stop(0)
+            threads.shutdownNow()
+        }
     }
 
     @Test fun effectThumbnailsMustSitInTheItemFolderWithTheRightKindAndSize() {
@@ -580,6 +642,27 @@ class CommunityTest {
         val accent = item("Ängel")
         assertEquals(listOf(accent, a, z), communityMatches(listOf(z, a, accent), sort = CommunitySort.Title, locale = java.util.Locale.ENGLISH))
         assertEquals(listOf(a, z, accent), communityMatches(listOf(z, a, accent), sort = CommunitySort.Title, locale = java.util.Locale.forLanguageTag("sv")))
+    }
+
+    @Test fun corruptPicturesAreRejectedAndCommunityCacheEvictsOldestOverBudget() {
+        assertFalse(validPictureBytes("corrupt".toByteArray()))
+        val truncatedPng = byteArrayOf(0x89.toByte(), 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A) + ByteArray(24)
+        assertFalse(validPictureBytes(truncatedPng))
+        val validPng = truncatedPng + "IEND".toByteArray() + ByteArray(4)
+        assertTrue(validPictureBytes(validPng))
+
+        assertFalse(validThumbnailBytes("tools/demo/logo.svg", "corrupt".toByteArray()))
+        assertFalse(validThumbnailBytes("tools/demo/logo.svg", "<svg><path".toByteArray()))
+        assertTrue(validThumbnailBytes("tools/demo/logo.svg", "<svg xmlns=\"http://www.w3.org/2000/svg\"></svg>".toByteArray()))
+
+        val dir = tmp.newFolder()
+        val oldest = File(dir, "old.png").apply { writeBytes(ByteArray(60)); setLastModified(1_000L) }
+        val middle = File(dir, "mid.png").apply { writeBytes(ByteArray(60)); setLastModified(2_000L) }
+        val newest = File(dir, "new.png").apply { writeBytes(ByteArray(60)); setLastModified(3_000L) }
+        trimCommunityCache(dir, budget = 130L, protect = newest, now = 5_000L)
+        assertFalse(oldest.exists())
+        assertTrue(middle.exists())
+        assertTrue(newest.exists())
     }
 
 }

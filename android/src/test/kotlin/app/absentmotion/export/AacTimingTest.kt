@@ -18,14 +18,19 @@ class AacTimingTest {
     }
     @Test fun roundedPacketBoundariesKeepTheFirstRealSamples() {
         val time = AacTimestamps(2048)
-        assertEquals(-46439L, time.map(0))
+        assertEquals(-46440L, time.map(0))
         assertEquals(-23220L, time.map(23219))
         assertEquals(0L, time.map(46438))
-        assertEquals(23219L, time.map(69658))
+        assertEquals(23220L, time.map(69658))
         val aligned = AacTimestamps(1024)
-        assertEquals(-23219L, aligned.map(-23219))
+        assertEquals(-23220L, aligned.map(-23219))
         assertEquals(0L, aligned.map(0))
-        assertEquals(23219L, aligned.map(23219))
+        assertEquals(23220L, aligned.map(23219))
+    }
+
+    @Test fun encoderTimesThatWanderStayOnTheFrameGrid() {
+        val time = AacTimestamps(2048)
+        assertEquals(listOf(-46440L, -23220L, 0L, 23220L, 46440L, 69660L), listOf(0L, 23219L, 46438L, 81000L, 82000L, 140000L).map { time.map(it) })
     }
 
     @Test fun aMuxerThatRefusesNegativeTimesGetsNoPrimingPacketsAndEverythingElseOnTime() {
@@ -33,12 +38,12 @@ class AacTimingTest {
         assertNull(time.map(0))
         assertNull(time.map(23219))
         assertEquals(0L, time.map(46438))
-        assertEquals(23219L, time.map(69658))
-        assertEquals(46439L, time.map(92878))
+        assertEquals(23220L, time.map(69658))
+        assertEquals(46440L, time.map(92878))
         val aligned = AacTimestamps(1024, negative = false)
         assertNull(aligned.map(-23219))
         assertEquals(0L, aligned.map(0))
-        assertEquals(23219L, aligned.map(23219))
+        assertEquals(23220L, aligned.map(23219))
     }
 
     @Test fun onlyAndroid9And10MuxersRefuseNegativeTimes() {

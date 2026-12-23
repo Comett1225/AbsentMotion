@@ -21,6 +21,12 @@ class ExportFolderTest {
     private val default = Folder("default")
     private fun write(chosen: Folder?) = savedIn(chosen, default) { (it as Folder).write() }
 
+    @Test fun aTakenNameGetsAStampBeforeItsExtension() {
+        assertEquals("Project 42.png", stampedName("Project.png", 42))
+        assertEquals("My.clip 42.mp4", stampedName("My.clip.mp4", 42))
+        assertEquals("Project 42", stampedName("Project", 42))
+    }
+
     @Test fun exportsGoToTheChosenFolderOrTheDefaultOne() {
         val chosen = Folder("chosen")
         assertEquals("chosen", write(chosen).first)

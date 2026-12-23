@@ -1,6 +1,8 @@
 package app.absentmotion.ui.home
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import app.absentmotion.ui.AppDialog
+import app.absentmotion.globalState
 import app.absentmotion.ui.theme.pressShape
 import app.absentmotion.model.finiteDouble
 import app.absentmotion.i18n.Ltr
@@ -14,6 +16,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
+import androidx.compose.foundation.gestures.horizontalDrag
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -35,7 +39,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -105,7 +108,7 @@ private const val ReplaceHint = 1
 private const val ScaleHint = 2
 
 object EmbedRequest {
-    var templateId by mutableStateOf<String?>(null)
+    var templateId by globalState { mutableStateOf<String?>(null) }
 }
 
 private fun layersOf(scene: XmlNode, offset: Int = 0): Sequence<Pair<XmlNode, Int>> = scene.children.asSequence().filter { it.name in Scene.LAYER_TAGS }
@@ -145,15 +148,22 @@ internal fun slotsOf(scene: Scene): List<Slot> =
         }
 
 internal fun applied(template: Scene, slots: List<Slot>, choices: Map<String, Choice>): Scene {
-    var node = template.node
-    for (slot in slots) {
-        val choice = choices[slot.uri] ?: continue
-        val old = template.media(slot.uri)
-        val minIn = layersOf(template.node).map { it.first }.filter { (it["fillImage"] ?: it["fillVideo"]) == slot.uri }.minOf { it.sourceStart() }
-        node = node.mapLayers { l -> if ((l["fillImage"] ?: l["fillVideo"]) == slot.uri) swap(l, slot, choice, old, minIn) else l }
-        choice.media?.let { new ->
-            node = Scene(node.copy(children = node.children.filterNot { it.name == "media" && it["uri"] == slot.uri })).withMedia(new).node
-        }
+    val byUri = slots.associateBy { it.uri }
+    val minIns = slots.filter { it.uri in choices }.associate { slot ->
+        slot.uri to layersOf(template.node).map { it.first }.filter { (it["fillImage"] ?: it["fillVideo"]) == slot.uri }.minOf { it.sourceStart() }
+    }
+    var node = template.node.mapLayers { l ->
+        val uri = l["fillImage"] ?: l["fillVideo"]
+        val slot = uri?.let(byUri::get)
+        val choice = uri?.let(choices::get)
+        if (slot != null && choice != null) swap(l, slot, choice, template.media(uri), minIns.getValue(uri)) else l
+    }
+    val replaced = choices.filterValues { it.media != null }.keys
+    if (replaced.isNotEmpty()) {
+        node = node.copy(children = node.children.filterNot { it.name == "media" && it["uri"] in replaced })
+        var scene = Scene(node)
+        for (slot in slots) choices[slot.uri]?.media?.let { scene = scene.withMedia(it) }
+        return scene
     }
     return Scene(node)
 }
@@ -236,7 +246,7 @@ fun TemplateEditor(templateId: String, engine: EngineThread, settings: AppSettin
     val time = if (trimming != null) trimStart else pos
     val current by rememberUpdatedState(selected)
 
-    fun choose(slot: Slot, media: MediaDeclaration, trim: Int) { choices = choices + (slot.uri to Choice(media, trim, MediaFillMode.Fill)) }
+    fun choose(slot: Slot, media: MediaDeclaration, trim: Int) { choices = choices + (slot.uri to Choice(media, trim, choices[slot.uri]?.mode ?: slot.mode)) }
     val picker = app.absentmotion.platform.rememberMediaPicker { uri ->
         val slot = current
         if (uri == null || slot == null) return@rememberMediaPicker
@@ -390,7 +400,7 @@ fun TemplateEditor(templateId: String, engine: EngineThread, settings: AppSettin
         stringResource(R.string.template_finish_title), stringResource(R.string.template_finish_body),
         stringResource(R.string.template_keep_editing_template), { asking = 0 }, stringResource(R.string.template_go_to_timeline), { asking = 0; playing = false; onContinue(working) },
     )
-    if (frozen) AlertDialog(
+    if (frozen) AppDialog(
         onDismissRequest = { frozen = false }, title = { Text(stringResource(R.string.video_frozen)) },
         text = { Text(stringResource(R.string.your_video_ended_early_so_its)) },
         confirmButton = { DialogPill(stringResource(R.string.ok)) { frozen = false } },
@@ -425,11 +435,21 @@ private fun Track(progress: Float, lit: Pair<Float, Float>?, modifier: Modifier,
         modifier.fillMaxWidth().height(32.dp).pointerInput(Unit) {
             awaitEachGesture {
                 val down = awaitFirstDown()
-                onSeek((down.position.x / size.width).coerceIn(0f, 1f))
-                do {
-                    val event = awaitPointerEvent()
-                    event.changes.first().let { onSeek((it.position.x / size.width).coerceIn(0f, 1f)); it.consume() }
-                } while (event.changes.any { it.pressed })
+                if (size.width <= 0) return@awaitEachGesture
+                val drag = awaitHorizontalTouchSlopOrCancellation(down.id) { change, _ -> change.consume() }
+                if (drag != null) {
+                    onSeek((drag.position.x / size.width).coerceIn(0f, 1f))
+                    horizontalDrag(drag.id) { change ->
+                        onSeek((change.position.x / size.width).coerceIn(0f, 1f))
+                        change.consume()
+                    }
+                } else {
+                    val up = currentEvent.changes.firstOrNull { it.id == down.id }
+                    if (up != null && !up.pressed && !up.isConsumed && (up.position - down.position).getDistance() <= viewConfiguration.touchSlop) {
+                        up.consume()
+                        onSeek((up.position.x / size.width).coerceIn(0f, 1f))
+                    }
+                }
             }
         },
     ) {
@@ -463,7 +483,7 @@ private fun SlotCell(picture: ImageBitmap?, selected: Boolean, mode: MediaFillMo
 
 @Composable
 private fun Ask(title: String, body: String, stay: String, onStay: () -> Unit, go: String, onGo: () -> Unit) {
-    AlertDialog(
+    AppDialog(
         onDismissRequest = onStay, title = { Text(title) }, text = { Text(body) },
         confirmButton = { DialogPill(go, onClick = onGo) },
         dismissButton = { DialogPill(stay, primary = false, editor = true, onClick = onStay) },

@@ -78,6 +78,11 @@ import kotlin.math.ln
 import kotlin.math.pow
 import androidx.compose.ui.res.stringResource
 import app.absentmotion.R
+import app.absentmotion.editor.KeyTarget
+import app.absentmotion.editor.toggleKeyframe
+import app.absentmotion.audio.at
+import app.absentmotion.audio.keyed
+import app.absentmotion.ui.editor.panels.PanelIcon
 import androidx.compose.ui.semantics.contentDescription
 import app.absentmotion.ui.editor.panels.sliderSemantics
 import androidx.compose.ui.semantics.semantics
@@ -201,13 +206,25 @@ private fun EffectDetail(state: EditorState, index: Int, fx: AudioFx, cards: Car
             ParamSlider(state, stringResource(R.string.audiofx_mix), fx.mix, 0f, 1f, false, percent(fx.mix), { it * 100 }, { it / 100 }, "%") { v ->
                 state.editSelected("audiofx-$index-mix") { it.updateAudioEffect(index) { e -> e.withMix(v) } }
             }
+            val now = state.selected
             for (param in kind.params) {
-                val set = { v: Float, key: Any? -> state.editSelected(key) { it.updateAudioEffect(index) { e -> e.with(param, v) } } }
-                if (param.choices.isNotEmpty()) ChoiceRow(param, fx[param]) { set(it, null) }
+                val ref = app.absentmotion.audio.audioFxRef(index, param)
+                val shown = fx.at(param, now?.t ?: 0f)
+                val set = { v: Float, key: Any? ->
+                    state.editSelected(key) { l ->
+                        if (l.audioEffects.getOrNull(index)?.keyed(param) != null) l.withValue(ref, app.absentmotion.audio.audioFxNumber(v.coerceIn(param.min, param.max)))
+                        else l.updateAudioEffect(index) { e -> e.with(param, v) }
+                    }
+                }
+                if (param.choices.isNotEmpty()) ChoiceRow(param, shown) { set(it, null) }
                 else {
                     val scale = if (param.unit == "%") 100f else 1f
-                    ParamSlider(state, stringResource(param.label), fx[param], param.min, param.max, param.log, display(param, fx[param]),
-                        { it * scale }, { it / scale }, param.unit) { set(it, "audiofx-$index-${param.key}") }
+                    val keyOn = fx.keyed(param)?.let { now?.onKeyframe(ref) == true }
+                    ParamSlider(state, stringResource(param.label), shown, param.min, param.max, param.log, display(param, shown),
+                        { it * scale }, { it / scale }, param.unit, keyOn, {
+                            state.keyTarget = KeyTarget(ref, app.absentmotion.audio.audioFxNumber(shown))
+                            state.toggleKeyframe()
+                        }) { set(it, "audiofx-$index-${param.key}") }
                 }
             }
         }
@@ -217,13 +234,17 @@ private fun EffectDetail(state: EditorState, index: Int, fx: AudioFx, cards: Car
 @Composable
 private fun ParamSlider(
     state: EditorState, label: String, value: Float, min: Float, max: Float, log: Boolean, text: String,
-    toTyped: (Float) -> Float, fromTyped: (Float) -> Float, unit: String = "", set: (Float) -> Unit,
+    toTyped: (Float) -> Float, fromTyped: (Float) -> Float, unit: String = "", keyOn: Boolean? = null, onKey: (() -> Unit)? = null, set: (Float) -> Unit,
 ) {
     val update by rememberUpdatedState(set)
     fun at(fraction: Float) = if (log) min * (max / min).pow(fraction) else min + (max - min) * fraction
     val fraction = (if (log) ln(value / min) / ln(max / min) else (value - min) / (max - min)).coerceIn(0f, 1f)
-    Row(Modifier.fillMaxWidth().height(SliderHeight).padding(start = 12.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, Modifier.width(78.dp), color = Am.OnDark, fontSize = 12.sp, maxLines = 1)
+    Row(Modifier.fillMaxWidth().height(SliderHeight).padding(start = if (onKey != null) 2.dp else 12.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (onKey != null) Box(Modifier.size(32.dp).clickable(onClick = onKey), Alignment.Center) {
+            val keyLabel = stringResource(R.string.a11y_add_keyframe)
+            PanelIcon(if (keyOn == true) PanelIcons.KeyframeRemove else PanelIcons.Keyframe, if (keyOn != null) Am.AccentLit else Am.OnDarkDim, size = 16.dp, description = keyLabel)
+        }
+        Text(label, Modifier.width(if (onKey != null) 66.dp else 78.dp), color = Am.OnDark, fontSize = 12.sp, maxLines = 1)
         Canvas(Modifier.weight(1f).fillMaxHeight().semantics { contentDescription = label }.sliderSemantics(value, min..max) { update(it); state.endGesture() }.pointerInput(min, max, log) {
             awaitEachGesture {
                 val down = awaitFirstDown()

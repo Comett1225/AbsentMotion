@@ -14,6 +14,10 @@ printf '== Tracker: host tests\n'
 "$cxx" -std=c++17 -O2 -Wall -Wextra -Werror -I "$source" "$source/tracker.cpp" tools/tracker_test.cpp -o "$out/tracker_test"
 "$out/tracker_test"
 
+printf '== Object tracker: host test with a moving cartoon\n'
+"$cxx" -std=c++17 -O2 -Wall -Wextra -Werror -I shared/cpp shared/cpp/faces/nanotrack.cpp tools/object_tracker_test.cpp -o "$out/object_tracker_test"
+"$out/object_tracker_test"
+
 printf '== Tracker: host JNI library and the Kotlin end-to-end test\n'
 "$cxx" -std=c++17 -O2 -Wall -Werror -shared -fPIC -I "$JAVA_HOME/include" -I "$JAVA_HOME/include/darwin" -I "$JAVA_HOME/include/linux" \
     -I shared/cpp "$source/tracker.cpp" shared/cpp/tracker_jni.cpp -o "$out/libtracker_host.so"

@@ -29,6 +29,7 @@ open class MediaPlayer {
     @Volatile private var runner: Runner? = null
     @Volatile private var positionMs = 0L
     @Volatile private var warm: Playback? = null
+    @Volatile private var generation = 0
 
     var isLooping = false
 
@@ -50,11 +51,12 @@ open class MediaPlayer {
 
     fun prepareAsync() {
         val source = file ?: throw IllegalStateException("No data source")
+        val mine = ++generation
         Thread({
             val found = runCatching { DeskProbe.of(source) }.getOrNull()?.takeIf { it.streams.isNotEmpty() }
             val ready = if (DeskOs.windows && found?.audio != null) runCatching { Playback.open(source, 0) }.getOrNull() else null
             main.post {
-                if (released) { ready?.close(); return@post }
+                if (released || generation != mine) { ready?.close(); return@post }
                 if (found == null) { if (failed?.onError(this, MEDIA_ERROR_UNKNOWN, 0) != true) completed?.onCompletion(this) }
                 else { probe = found; warm?.close(); warm = ready; prepared?.onPrepared(this) }
             }
@@ -81,7 +83,7 @@ open class MediaPlayer {
         if (playing) start()
     }
 
-    fun reset() { halt(); warm?.close(); warm = null; positionMs = 0; probe = null; file = null }
+    fun reset() { generation++; halt(); warm?.close(); warm = null; positionMs = 0; probe = null; file = null }
 
     fun release() {
         released = true
@@ -96,9 +98,13 @@ open class MediaPlayer {
         return r.finish()
     }
 
-    private fun finished(r: Runner) = main.post {
+    private fun finished(r: Runner, error: Exception? = null) = main.post {
         if (runner !== r || released) return@post
         runner = null
+        if (error != null) {
+            if (failed?.onError(this, MEDIA_ERROR_UNKNOWN, 0) != true) completed?.onCompletion(this)
+            return@post
+        }
         positionMs = 0
         if (isLooping) start() else completed?.onCompletion(this)
     }
@@ -134,12 +140,14 @@ open class MediaPlayer {
         fun finish(): Long {
             val at = positionMs()
             done = true
+            line?.let { runCatching { it.stop(); it.flush() } }
             stream?.close()
             interrupt()
             return at
         }
 
         override fun run() {
+            var error: Exception? = null
             try {
                 began = System.nanoTime()
                 if (probe.audio == null) {
@@ -147,11 +155,12 @@ open class MediaPlayer {
                     while (!done && positionMs() < probe.durationUs / 1000) sleep(10)
                 } else play()
             } catch (_: InterruptedException) {
-            } catch (_: Exception) {
+            } catch (e: Exception) {
+                error = e
             } finally {
                 runCatching { line?.close() }
                 stream?.close()
-                if (!done) { done = true; finished(this) }
+                if (!done) { done = true; finished(this, error) }
             }
         }
 

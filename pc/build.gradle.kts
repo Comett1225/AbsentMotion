@@ -46,25 +46,36 @@ val generateStrings = tasks.register("generateStrings") {
 }
 tasks.matching { it.name == "compileKotlin" }.configureEach { dependsOn(generateStrings) }
 
+val toolVerificationOff = findProperty("toolVerificationOff")?.toString() == "true"
+val testerBuild = findProperty("testerBuild")?.toString() == "true"
+val macAppName = if (testerBuild) "AbsentMotion Tester" else "AbsentMotion"
+if (toolVerificationOff && gradle.startParameter.taskNames.any { name -> listOf("createDistributable", "package", "installMac", "Ampack", "setupStub", "createRelease").any { name.contains(it, ignoreCase = true) } }) {
+    throw GradleException("toolVerificationOff is for ./gradlew run only: packaged builds always check tool signatures")
+}
+
 val generateBuildConfig = tasks.register("generateBuildConfig") {
     val out = layout.buildDirectory.file("generated/strings/app/absentmotion/BuildConfig.kt")
     val version = rootDir.resolve("../version.properties").takeIf { it.isFile }?.readLines()?.associate { it.substringBefore('=').trim() to it.substringAfter('=', "").trim() }.orEmpty()
     inputs.property("version", version.toString())
     inputs.property("versionName", findProperty("amVersionName")?.toString() ?: version["versionName"].orEmpty())
+    inputs.property("toolVerificationOff", toolVerificationOff)
+    inputs.property("testerBuild", testerBuild)
     outputs.file(out)
     doLast {
-        out.get().asFile.apply { parentFile.mkdirs(); writeText("package app.absentmotion\n\nobject BuildConfig {\n    const val APPLICATION_ID = \"app.absentmotion\"\n    const val FLAVOR = \"desktop\"\n    const val DEBUG = false\n    const val COMPATIBLE = false\n    const val VERSION_NAME = \"${findProperty("amVersionName") ?: version["versionName"]}\"\n    const val VERSION_CODE = ${version["versionCode"] ?: "500"}\n}\n") }
+        out.get().asFile.apply { parentFile.mkdirs(); writeText("package app.absentmotion\n\nobject BuildConfig {\n    const val APPLICATION_ID = \"app.absentmotion\"\n    const val FLAVOR = \"desktop\"\n    const val DEBUG = false\n    const val COMPATIBLE = false\n    const val TOOL_VERIFY_OFF = ${toolVerificationOff || testerBuild}\n    const val TESTER = $testerBuild\n    const val VERSION_NAME = \"${findProperty("amVersionName") ?: version["versionName"]}\"\n    const val VERSION_CODE = ${version["versionCode"] ?: "500"}\n}\n") }
     }
 }
 tasks.matching { it.name == "compileKotlin" }.configureEach { dependsOn(generateBuildConfig) }
 
 dependencies {
+    implementation("org.dyn4j:dyn4j:5.0.2")
     implementation(compose.desktop.currentOs)
     implementation(compose.material3)
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-swing:1.9.0")
     implementation("org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose:2.9.6")
     implementation("org.json:json:20250517")
     implementation("com.google.zxing:core:3.5.4")
+    implementation("org.brotli:dec:0.1.2")
     implementation("net.sf.kxml:kxml2:2.3.0")
     implementation("org.jetbrains.runtime:jbr-api:1.5.0")
     if (androidJar != null || System.getenv("AM_ANDROID_API") != null) compileOnly(androidApi)
@@ -84,7 +95,7 @@ val jdkArch = mapOf("x64" to "x86_64", "arm64" to "aarch64")
 if (target != null && !(isMac && macArch in jdkArch)) throw GradleException("-Ptarget=$target cannot be built on this system")
 if (macArch != null && System.getProperty("os.arch") != jdkArch[macArch]) throw GradleException("-Ptarget=$target needs Gradle on a ${jdkArch[macArch]} JDK 21 (JAVA_HOME; for x64 also arch -x86_64)")
 val nativeDir = macArch?.let { "native-$it" } ?: "native"
-val gcFlags = listOf("-XX:+UseZGC", "-XX:+ZGenerational", "-XX:MaxRAMPercentage=60")
+val gcFlags = listOf("-XX:+UseZGC", "-XX:+ZGenerational", "-XX:MaxRAMPercentage=35", "-XX:ZUncommitDelay=30")
 val appArchive = "\$APPDIR/app-${(System.currentTimeMillis() / 1000).toString(16)}.jsa"
 val judgeTools = if (isMac) listOf("ffmpeg", "ffprobe").mapNotNull { name ->
     (System.getenv("PATH").orEmpty().split(File.pathSeparatorChar) + listOf("/opt/homebrew/bin", "/usr/local/bin")).map { File(it, name) }.firstOrNull { it.isFile && it.canExecute() }?.let { "am.$name" to it.absolutePath }
@@ -105,8 +116,8 @@ tasks.withType<JavaExec>().matching { it.name == "run" }.configureEach {
     systemProperty("am.native", file("build/$nativeDir/$nativeName").absolutePath)
     systemProperty("am.repo", file("..").absolutePath)
     systemProperty("skiko.data.path", file("build/skiko").absolutePath)
-    systemProperty("apple.awt.application.name", "AbsentMotion")
-    jvmArgs("-XX:+UseZGC", "-XX:+ZGenerational", "-XX:MaxRAMPercentage=60")
+    systemProperty("apple.awt.application.name", macAppName)
+    jvmArgs(gcFlags)
     System.getenv("AM_DATA")?.let { systemProperty("am.data", it) }
     System.getenv("AM_LOG")?.let { systemProperty("am.log", it) }
 }
@@ -115,19 +126,15 @@ compose.desktop {
     application {
         mainClass = "app.absentmotion.pc.MainKt"
         nativeDistributions {
-            targetFormats(when {
-                isWindows -> org.jetbrains.compose.desktop.application.dsl.TargetFormat.Msi
-                isMac -> org.jetbrains.compose.desktop.application.dsl.TargetFormat.Dmg
-                else -> org.jetbrains.compose.desktop.application.dsl.TargetFormat.Deb
-            })
-            packageName = "AbsentMotion"
+            if (!isWindows) targetFormats(if (isMac) org.jetbrains.compose.desktop.application.dsl.TargetFormat.Dmg else org.jetbrains.compose.desktop.application.dsl.TargetFormat.Deb)
+            packageName = if (isMac) macAppName else "AbsentMotion"
             packageVersion = rootDir.resolve("../version.properties").readLines().first { it.startsWith("versionName=") }.substringAfter('=').trim()
-            jvmArgs += gcFlags + "-Dapple.awt.application.name=AbsentMotion"
+            jvmArgs += gcFlags + "-Dapple.awt.application.name=$macAppName"
             if (isMac && macArch == null) jvmArgs += "-XX:SharedArchiveFile=\$APPDIR/app.jsa"
-            if (isWindows) jvmArgs += listOf("-XX:SharedArchiveFile=$appArchive", "-XX:+AutoCreateSharedArchive", "-Dam.cdsArchive=$appArchive")
+            if (isWindows) jvmArgs += listOf("-XX:SharedArchiveFile=$appArchive", "-XX:+AutoCreateSharedArchive", "-XX:+VerifySharedSpaces", "-Dam.cdsArchive=$appArchive")
             modules("jdk.localedata", "jdk.management")
             macOS {
-                bundleID = "app.absentmotion.desktop"
+                bundleID = if (testerBuild) "app.absentmotion.tester" else "app.absentmotion.desktop"
                 minimumSystemVersion = "11.0"
                 iconFile.set(file("../macos/AbsentMotion.icns"))
                 infoPlist {
@@ -140,14 +147,6 @@ compose.desktop {
             if (!isMac) vendor = "AbsentMotion"
             windows {
                 iconFile.set(file("../windows/AbsentMotion.ico"))
-                perUserInstall = true
-                dirChooser = true
-                menu = true
-                shortcut = true
-                menuGroup = "AbsentMotion"
-                upgradeUuid = "5b0e7a52-3c1f-4d8e-9a6b-2f4c8d1e7a30"
-                fileAssociation("application/x-absentmotion-project", "absproj", "AbsentMotion project")
-                fileAssociation("application/x-absentmotion-project", "amproj", "AbsentMotion project")
             }
             linux {
                 packageName = "absentmotion"
@@ -177,26 +176,25 @@ val prepareResources = tasks.register<Sync>("prepareResources") {
 tasks.matching { it.name == "createDistributable" || it.name.startsWith("prepareAppResources") }.configureEach { dependsOn(prepareResources) }
 tasks.matching { Regex("create(Release)?Distributable|package(Release)?(Dmg|Msi|Deb|Exe|Pkg|Rpm)").matches(it.name) }.configureEach { outputs.upToDateWhen { false } }
 val setupDir = layout.buildDirectory.dir("setup-stub")
+val setupNameArgs = if (testerBuild) arrayOf("-DefaultName", "AbsentMotion Tester", "-UpgradeCode", "{8E1D4C27-6B3A-4F95-A0C8-7D2E9B5F1A64}") else emptyArray()
 val appVersion = rootDir.resolve("../version.properties").readLines().first { it.startsWith("versionName=") }.substringAfter('=').trim()
 val setupStub = tasks.register<Exec>("setupStub") {
     onlyIf { isWindows }
     outputs.upToDateWhen { false }
-    commandLine("powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "../windows/setup/build.ps1", "-StubOnly", "-Version", appVersion, "-Out", setupDir.get().asFile.path)
+    commandLine("powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "../windows/setup/build.ps1", "-StubOnly", "-Version", appVersion, "-Out", setupDir.get().asFile.path, *setupNameArgs)
 }
 if (isWindows) tasks.withType<org.jetbrains.compose.desktop.application.tasks.AbstractJPackageTask>().configureEach {
     dependsOn(setupStub)
-    freeArgs.addAll("--app-content", setupDir.get().file("AbsentMotionSetup.exe").asFile.path)
-    if (targetFormat == org.jetbrains.compose.desktop.application.dsl.TargetFormat.Msi) doLast {
-        destinationDir.get().asFile.listFiles { f -> f.extension == "msi" }.orEmpty().forEach { msi ->
-            check(ProcessBuilder("powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", file("../windows/msi.ps1").path, msi.path).inheritIO().start().waitFor() == 0) { "windows/msi.ps1 failed for $msi" }
-        }
+    if (targetFormat == org.jetbrains.compose.desktop.application.dsl.TargetFormat.AppImage) {
+        freeArgs.addAll("--app-content", setupDir.get().file("AbsentMotionSetup.exe").asFile.path)
+        doLast { setupDir.get().file("AbsentMotion.exe").asFile.copyTo(destinationDir.get().file("AbsentMotion/AbsentMotion.exe").asFile, overwrite = true) }
     }
 }
 tasks.register<Exec>("packageAmpack") {
     onlyIf { isWindows }
     dependsOn("createDistributable")
     commandLine("powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "../windows/setup/build.ps1", "-Version", appVersion,
-        "-App", layout.buildDirectory.dir("compose/binaries/main/app/AbsentMotion").get().asFile.path, "-Out", layout.buildDirectory.dir("compose/binaries/main/ampack").get().asFile.path)
+        "-App", layout.buildDirectory.dir("compose/binaries/main/app/AbsentMotion").get().asFile.path, "-Out", layout.buildDirectory.dir("compose/binaries/main/ampack").get().asFile.path, *setupNameArgs)
 }
 tasks.matching { it.name == "createRuntimeImage" }.configureEach {
     inputs.property("javaHome", System.getProperty("java.home"))
@@ -204,6 +202,35 @@ tasks.matching { it.name == "createRuntimeImage" }.configureEach {
         val runtime = layout.buildDirectory.dir("compose/tmp/main/runtime").get().asFile
         fun archives() = runtime.walk().filter { it.name.startsWith("classes") && it.extension == "jsa" }.toList()
         archives().forEach { it.setWritable(true); it.delete() }
+        if (isWindows) {
+            fun unsigned(file: File): Pair<ByteArray, Boolean> {
+                val bytes = file.readBytes()
+                fun int(at: Int, count: Int = 4) = (0 until count).sumOf { (bytes[at + it].toInt() and 0xff) shl (8 * it) }
+                val optional = int(0x3C) + 24
+                val security = optional + if (int(optional, 2) == 0x20b) 144 else 128
+                val size = int(security + 4)
+                val body = bytes.copyOf(if (size > 0) int(security) else bytes.size)
+                (0 until 4).forEach { body[optional + 64 + it] = 0 }
+                (0 until 8).forEach { body[security + it] = 0 }
+                return body to (size > 0)
+            }
+            val bin = runtime.resolve("bin")
+            val jdkBin = File(System.getProperty("java.home"), "bin")
+            val replaced = bin.walk().filter { it.isFile && it.extension.equals("dll", ignoreCase = true) }.filter { dll ->
+                val source = jdkBin.resolve(dll.relativeTo(bin).path)
+                val (body, signed) = unsigned(dll)
+                if (signed || !source.isFile) return@filter false
+                val (signedBody, hasSignature) = unsigned(source)
+                if (!hasSignature) return@filter false
+                check(signedBody.size - body.size in 0..7 && signedBody.copyOf(body.size).contentEquals(body) && signedBody.drop(body.size).all { it == 0.toByte() }) {
+                    "$source differs from $dll by more than its signature: the runtime image does not come from this JDK"
+                }
+                dll.setWritable(true)
+                source.copyTo(dll, overwrite = true)
+                true
+            }.toList()
+            logger.lifecycle("signed runtime DLLs: ${replaced.size} taken from $jdkBin")
+        }
         val name = if (isWindows) "java.exe" else "java"
         val java = File(System.getProperty("java.home"), "bin/$name").copyTo(runtime.resolve("bin/$name"), overwrite = true)
         java.setExecutable(true)
@@ -216,7 +243,7 @@ tasks.matching { it.name == "createRuntimeImage" }.configureEach {
 }
 if (macArch != null) tasks.matching { it.name == "createDistributable" }.configureEach {
     doLast {
-        val app = layout.buildDirectory.dir("compose/binaries/main/app/AbsentMotion.app").get().asFile
+        val app = layout.buildDirectory.dir("compose/binaries/main/app/$macAppName.app").get().asFile
         check(ProcessBuilder("codesign", "--force", "--deep", "-s", "-", app.path).inheritIO().start().waitFor() == 0)
     }
 }
@@ -249,6 +276,7 @@ val sceneCheck = tasks.register<JavaExec>("sceneCheck") {
 
 tasks.test {
     forkEvery = 25
+    maxHeapSize = "2g"
     testLogging.quiet.events(org.gradle.api.tasks.testing.logging.TestLogEvent.FAILED)
     systemProperty("user.home", layout.buildDirectory.dir("test-home").get().asFile.absolutePath)
     systemProperty("am.onboarding", "done")
@@ -275,7 +303,7 @@ tasks.test {
     outputs.doNotCacheIf("Alight render writes to the requested output directory") { alightRender.isPresent }
     systemProperty("am.native", layout.buildDirectory.file("$nativeDir/$nativeName").get().asFile.absolutePath)
     systemProperties(judgeTools)
-    listOf("fixtureItems", "fixtureFeed", "effectThumbs", "effectThumbsOut", "modderPack", "modderPackOut").forEach { name -> providers.gradleProperty(name).orNull?.let { systemProperty("am.$name", it) } }
+    listOf("fixtureItems", "fixtureFeed", "effectThumbs", "effectThumbsOut", "effectPhotos", "modderPack", "modderPackOut").forEach { name -> providers.gradleProperty(name).orNull?.let { systemProperty("am.$name", it) } }
     val modderPack = providers.gradleProperty("modderPack")
     outputs.upToDateWhen { !modderPack.isPresent }
     systemProperty("am.assets", file("../shared/assets").absolutePath)
@@ -284,6 +312,7 @@ tasks.test {
     systemProperty("skiko.data.path", layout.buildDirectory.dir("skiko").get().asFile.absolutePath)
     systemProperty("java.awt.headless", "true")
     systemProperty("skiko.renderApi", "SOFTWARE")
+    providers.systemProperty("am.videos").orNull?.let { systemProperty("am.videos", it); systemProperty("java.awt.headless", "false") }
 }
 
 tasks.named<Jar>("jar") { from(runtimeStandins.output) }
@@ -293,13 +322,13 @@ tasks.register("installMac") {
     onlyIf { isMac }
     dependsOn("createDistributable")
     doLast {
-        val built = layout.buildDirectory.dir("compose/binaries/main/app/AbsentMotion.app").get().asFile
-        val app = File(providers.gradleProperty("installDir").getOrElse("/Applications"), "AbsentMotion.app")
-        if (ProcessHandle.allProcesses().anyMatch { it.info().command().orElse("").startsWith(app.path + "/") }) throw GradleException("Quit AbsentMotion first: ${app.path} is running")
+        val built = layout.buildDirectory.dir("compose/binaries/main/app/$macAppName.app").get().asFile
+        val app = File(providers.gradleProperty("installDir").getOrElse("/Applications"), "$macAppName.app")
+        if (ProcessHandle.allProcesses().anyMatch { it.info().command().orElse("").startsWith(app.path + "/") }) throw GradleException("Quit $macAppName first: ${app.path} is running")
         fun run(vararg command: String) = check(ProcessBuilder(*command).inheritIO().start().waitFor() == 0) { command.joinToString(" ") }
         run("rm", "-rf", app.path)
         run("ditto", built.path, app.path)
-        val launcher = app.resolve("Contents/MacOS/AbsentMotion")
+        val launcher = app.resolve("Contents/MacOS/$macAppName")
         val archive = app.resolve("Contents/app/app.jsa")
         val list = layout.buildDirectory.file("cds/classes.lst").get().asFile.apply { parentFile.mkdirs(); delete() }
         fun launch(options: String) = ProcessBuilder(launcher.path, "--warmup").apply { environment()["JAVA_TOOL_OPTIONS"] = options }

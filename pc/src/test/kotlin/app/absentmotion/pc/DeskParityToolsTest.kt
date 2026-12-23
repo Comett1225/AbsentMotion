@@ -11,6 +11,7 @@ import app.absentmotion.desk.DeskBack
 import app.absentmotion.desk.DeskAppState
 import app.absentmotion.desk.DeskMedia
 import app.absentmotion.desk.DeskOs
+import app.absentmotion.export.MediaStoreExport
 import app.absentmotion.desk.Strings
 import app.absentmotion.model.Scene
 import app.absentmotion.ui.camera.CameraPhase
@@ -144,10 +145,15 @@ class DeskParityToolsTest {
             val camera = DeskCameraController(folder, scope)
             camera.open()
             waitFor("the live preview") { camera.phase == CameraPhase.Live }
-            val photo = camera.photo()!!
+            val photo = runBlocking { camera.photo() }!!
             val image = ImageIO.read(photo)
-            assertTrue("${image.width}x${image.height}", image.width >= 640 && image.height >= 360)
+            assertEquals(1280 to 720, image.width to image.height)
             camera.startRecording()
+            assertTrue(camera.starting && !camera.recording)
+            assertNull(runBlocking { camera.stopRecording() })
+            waitFor("the recording") { camera.recording }
+            assertFalse(camera.starting)
+            assertTrue(System.currentTimeMillis() - camera.startedAt < 1000)
             Thread.sleep(2500)
             val video = runBlocking { camera.stopRecording() }!!
             assertTrue(video.length() > 10_000)
@@ -196,6 +202,9 @@ class DeskParityToolsTest {
                 onNodeWithContentDescription(Strings.get(R.string.camera_take_photo)).performClick()
                 waitUntil(timeoutMillis = 30_000) { editor.scene.layers.size > layers }
                 assertTrue(!editor.cameraOpen)
+                val pictures = MediaStoreExport(android.content.Desk.context).folder("image/jpeg")
+                assertTrue("the photo is kept in the pictures folder", pictures.listFiles().orEmpty().any { it.name.startsWith("photo-") })
+                assertFalse("nothing is left in the hidden cache", File(android.content.Desk.context.cacheDir, "camera").exists())
                 runBlocking { app.closeEditor() }
             }
         } finally { System.clearProperty("am.fakeCamera") }

@@ -10,6 +10,8 @@ internal interface AudioTake : AutoCloseable {
     val file: File
     val mime: String
     val peak: Float
+    fun pause() {}
+    fun resume() {}
     fun stop()
 }
 

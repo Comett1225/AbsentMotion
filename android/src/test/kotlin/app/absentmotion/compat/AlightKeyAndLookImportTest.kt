@@ -79,7 +79,7 @@ class AlightKeyAndLookImportTest {
         assertTrue(dropped.isEmpty())
     }
 
-    @Test fun grungeKeepsStrengthAndTintAndSilentlyDropsTheTextureLayers() {
+    @Test fun grungeKeepsStrengthTintAndTheFirstTwoTextureLayers() {
         fun grunge(active: Boolean) = migrate("""<effect id="com.alightcreative.effects.grunge"><property name="strength" type="float" value="0.75" /><property name="c1active" type="bool" value="$active" />
             <property name="fillColor" type="color" value="#FF3366CC" /><property name="fillColorBlend" type="float" value="0.25" /><property name="t1active" type="bool" value="true" />
             <property name="t3grain" type="float" value="4.75" /><property name="d2angle" type="float" value="900" /></effect>""")
@@ -87,6 +87,7 @@ class AlightKeyAndLookImportTest {
         assertEquals("absent.grunge", on["id"])
         assertEquals(listOf(0.75f, 0.25f), listOf("strength", "tint").map { on.floats(it)[0] })
         assertEquals("#FF3366CC", on.value("color"))
+        assertEquals(listOf("true", "true"), listOf("legacy", "t1active").map { on.value(it) })
         assertTrue(dropped.isEmpty())
         assertEquals("#00000000", grunge(false).first.value("color"))
     }

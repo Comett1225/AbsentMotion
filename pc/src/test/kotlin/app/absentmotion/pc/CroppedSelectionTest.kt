@@ -16,9 +16,15 @@ import app.absentmotion.desk.DeskApp
 import app.absentmotion.desk.DeskAppState
 import app.absentmotion.editor.EditorPanel
 import app.absentmotion.editor.EditorState
+import app.absentmotion.editor.applyRealCrop
 import app.absentmotion.editor.openCrop
+import app.absentmotion.editor.resetRealCrop
 import app.absentmotion.effects.EffectDefinition
+import app.absentmotion.model.CropBox
 import app.absentmotion.model.Scene
+import app.absentmotion.model.cropIndex
+import app.absentmotion.model.effects
+import app.absentmotion.model.mediaCrop
 import app.absentmotion.pc.engine.DesktopNative
 import app.absentmotion.ui.editor.DeskPreviewBounds
 import app.absentmotion.ui.editor.previewFrame
@@ -27,6 +33,8 @@ import org.json.JSONObject
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -120,6 +128,32 @@ class CroppedSelectionTest {
         }
     }
 
+    @Test fun aCroppedPictureDrawnNineTimesLargerIsAsSharpAsTheWholePicture() {
+        val w = 1800
+        val h = 1350
+        fun shot(effect: String) = engine(
+            """<scene width="200" height="150" totalTime="999" fps="30" bgcolor="#ff000000"><shape id="1" startTime="0" endTime="999" fillType="media" fillImage="pic" s=".rect"><transform><location value="100,75,0" /></transform><property name="size" type="vec2" value="100,75" />$effect</shape></scene>""",
+        ) { DesktopNative.still(it, 0.0, w, h, true)!! }
+        val whole = shot("")
+        val cut = shot(crop(0.35f, 0.3f, 0.35f, 0.3f))
+        val x0 = 648
+        val y0 = 423
+        val side = 504
+        val out = File("build/ui-shots/crop-sharpness").also { it.mkdirs() }
+        var diff = 0L
+        for ((name, rgba) in listOf("whole" to whole, "cropped" to cut)) {
+            val image = java.awt.image.BufferedImage(side, side, java.awt.image.BufferedImage.TYPE_INT_RGB)
+            for (y in 0 until side) for (x in 0 until side) {
+                val i = ((y0 + y) * w + x0 + x) * 4
+                image.setRGB(x, y, (rgba[i].toInt() and 255 shl 16) or (rgba[i + 1].toInt() and 255 shl 8) or (rgba[i + 2].toInt() and 255))
+                if (name == "cropped") diff += (0..2).sumOf { kotlin.math.abs((whole[i + it].toInt() and 255) - (rgba[i + it].toInt() and 255)) }
+            }
+            ImageIO.write(image, "png", out.resolve("$name.png"))
+        }
+        val mean = diff.toDouble() / (side * side * 3)
+        assertTrue("mean difference $mean", mean < 1.0)
+    }
+
     private fun picture(effect: String) =
         """<scene title="Crop" width="1080" height="1080" totalTime="2999" fps="30" bgcolor="#ff202020"><shape id="7" label="Picture" startTime="0" endTime="2999" fillType="media" fillImage="${File("../testdata/media/test-image.jpg").canonicalFile.toURI()}" mediaFillMode="fill" s=".rect"><transform><location value="540,540,0" /></transform><property name="size" type="vec2" value="400,300" />$effect</shape></scene>"""
 
@@ -130,7 +164,7 @@ class CroppedSelectionTest {
             val app = DeskAppState()
             setContent { DeskApp(app) }
             runBlocking { app.openNow(app.store.create(Scene.parse(xml))) }
-            waitUntil(timeoutMillis = 30_000) { app.engine.frame != null }
+            waitUntil(timeoutMillis = 30_000) { app.engine.effects.value.definitions.isNotEmpty() && app.engine.frame != null }
             mainClock.advanceTimeBy(1000)
             val editor = app.editor!!
             if (select) runOnIdle { editor.selectedId = 7; editor.panel = EditorPanel.Tools }
@@ -199,5 +233,90 @@ class CroppedSelectionTest {
         val handles = corners + corners.indices.map { i -> (corners[i].first + corners[(i + 1) % 4].first) / 2f to (corners[i].second + corners[(i + 1) % 4].second) / 2f }
         assertTrue("no frame handle at ${handles.filterNot { (x, y) -> marked(shown, x, y) }}", handles.all { (x, y) -> marked(shown, x, y) })
         for ((x, y) in listOf(140f to 240f, 940f to 240f, 940f to 840f, 140f to 840f)) assertFalse("a handle at the uncropped corner $x,$y", marked(shown, x, y))
+    }
+
+    private val tiles = """<effect id="absent.tiles"><property name="zoom" type="float" value="1" /><property name="mirror" type="bool" value="true" /></effect>"""
+
+    @Test fun theCropToolPutsANewCropBeforeTilesAndUndoTakesItAwayAgain() = desk("tiles", picture(tiles)) { editor, _ ->
+        fun ids() = runOnIdle { editor.selected!!.effects.map { it["id"] } }
+        runOnIdle { editor.openCrop() }
+        assertEquals(listOf("absent.crop", "absent.tiles"), ids())
+        runOnIdle { editor.undo() }
+        assertEquals(listOf("absent.tiles"), ids())
+        runOnIdle { editor.redo() }
+        assertEquals(listOf("absent.crop", "absent.tiles"), ids())
+    }
+
+    @Test fun aSavedCropAfterTilesStaysWhereItWasWhenTheCropToolOpens() = desk("saved", picture(tiles + crop(0.2f, 0f, 0f, 0f, hidden = true))) { editor, _ ->
+        runOnIdle { editor.openCrop() }
+        val effects = runOnIdle { editor.selected!!.effects }
+        assertEquals(listOf("absent.tiles", "absent.crop"), effects.map { it["id"] })
+        assertEquals(null, effects[1]["hidden"])
+    }
+
+    @Test fun realCropDrawsOnlyTheKeptSourceAndSupportsResetAndUndo() {
+        val quadrantFile = File("build/real-crop-quadrant.png").also { f ->
+            f.parentFile.mkdirs()
+            val img = java.awt.image.BufferedImage(40, 40, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+            for (y in 0 until 40) for (x in 0 until 40) {
+                val c = when {
+                    x < 20 && y < 20 -> 0xFFFF0000.toInt()
+                    x >= 20 && y < 20 -> 0xFF00FF00.toInt()
+                    x < 20 && y >= 20 -> 0xFF0000FF.toInt()
+                    else -> 0xFFFFFFFF.toInt()
+                }
+                img.setRGB(x, y, c)
+            }
+            ImageIO.write(img, "png", f)
+        }
+        val handle = DesktopNative.create()
+        try {
+            DesktopNative.setPicture(handle, "quad", quadrantFile.absolutePath, false)
+            val xml = """<scene width="400" height="400" totalTime="999" fps="30" bgcolor="#ff000000"><shape id="1" startTime="0" endTime="999" fillType="media" fillImage="quad" mediaFillMode="fill" mediaCrop="0.5,0,1,0.5" s=".rect"><transform><location value="250,150,0" /></transform><property name="size" type="vec2" value="50,50" /></shape></scene>"""
+            assertEquals(null, DesktopNative.setScene(handle, xml))
+            assertArrayEquals(floatArrayOf(200f, 100f, 300f, 200f), DesktopNative.layerBounds(handle, 1, 0.0), 0.01f)
+            val rgba = DesktopNative.still(handle, 0.0, 400, 400, true)!!
+            val center = (150 * 400 + 250) * 4
+            assertTrue((rgba[center].toInt() and 255) < 20)
+            assertTrue((rgba[center + 1].toInt() and 255) > 235)
+            assertTrue((rgba[center + 2].toInt() and 255) < 20)
+        } finally {
+            DesktopNative.destroy(handle)
+        }
+        desk("real-crop", picture("")) { editor, _ ->
+            runOnIdle {
+                editor.openCrop()
+                editor.cropPage = 1
+                editor.applyRealCrop(CropBox(0.25f, 0.25f, 0.25f, 0.25f))
+                editor.panel = EditorPanel.Tools
+            }
+            waitForIdle()
+            val after = runOnIdle { editor.selected!! }
+            assertEquals(-1, after.cropIndex)
+            assertNotNull(after.mediaCrop)
+            assertEquals(200f, after.prop("size")!![0], 1e-2f)
+            assertEquals(150f, after.prop("size")!![1], 1e-2f)
+            assertArrayEquals(floatArrayOf(340f, 390f, 740f, 690f), runBlocking { editor.engine.layerBounds(7, editor.timeMs) }, 0.5f)
+            runOnIdle {
+                editor.openCrop()
+                editor.cropPage = 1
+                editor.resetRealCrop()
+                editor.panel = EditorPanel.Tools
+            }
+            waitForIdle()
+            val reset = runOnIdle { editor.selected!! }
+            assertNull(reset.mediaCrop)
+            assertEquals(400f, reset.prop("size")!![0], 1e-2f)
+            assertEquals(300f, reset.prop("size")!![1], 1e-2f)
+            runOnIdle { editor.undo() }
+            waitForIdle()
+            assertNotNull(runOnIdle { editor.selected!!.mediaCrop })
+            runOnIdle { editor.undo() }
+            waitForIdle()
+            val original = runOnIdle { editor.selected!! }
+            assertEquals(-1, original.cropIndex)
+            assertNull(original.mediaCrop)
+            assertEquals(400f, original.prop("size")!![0], 1e-2f)
+        }
     }
 }

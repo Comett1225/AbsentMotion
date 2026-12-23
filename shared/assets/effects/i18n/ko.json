@@ -527,6 +527,45 @@
     }
    }
   },
+  "bitwisecorruption": {
+   "description": "비트 연산 바이트 처리, 좌표 XOR 픽셀 교환, 순환하는 블록 행 이동, 매크로블록 양자화, YCbCr 크로마 손상으로 데이터 벤딩 아티팩트를 만듭니다.",
+   "name": "비트 연산 손상",
+   "params": {
+    "amount": {
+     "label": "양"
+    },
+    "bits": {
+     "label": "비트"
+    },
+    "blockSize": {
+     "label": "블록 크기"
+    },
+    "chromaShift": {
+     "label": "크로마 이동"
+    },
+    "coordXor": {
+     "label": "좌표 XOR"
+    },
+    "operation": {
+     "label": "연산",
+     "options": [
+      "XOR",
+      "AND",
+      "OR",
+      "시프트"
+     ]
+    },
+    "quantize": {
+     "label": "양자화 단계"
+    },
+    "rate": {
+     "label": "비율"
+    },
+    "seed": {
+     "label": "시드"
+    }
+   }
+  },
   "blink": {
    "description": "레이어를 초당 여러 번 켜고 끕니다.",
    "name": "깜박임",
@@ -638,14 +677,64 @@
    "description": "너비, 높이, 깊이를 지정한 상자에 레이어를 감쌉니다.",
    "name": "상자",
    "params": {
+    "alElev": {
+     "label": "고도"
+    },
+    "alLight": {
+     "label": "방향"
+    },
+    "alZ": {
+     "label": "위치 Z"
+    },
+    "alight": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
+    "ambient": {
+     "label": "주변광"
+    },
     "depth": {
      "label": "깊이"
+    },
+    "faceStyle": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
+    "glossiness": {
+     "label": "하이라이트 선명도"
     },
     "height": {
      "label": "높이"
     },
     "light": {
      "label": "조명 각도"
+    },
+    "lightColor": {
+     "label": "조명 색상"
+    },
+    "lightHeight": {
+     "label": "조명 높이"
+    },
+    "lightStyle": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
+    "lighting": {
+     "label": "조명",
+     "options": [
+      "클래식",
+      "부드러움",
+      "직접광"
+     ]
     },
     "perspective": {
      "label": "원근"
@@ -674,28 +763,21 @@
     "smoothing": {
      "label": "부드럽게"
     },
-    "width": {
-     "label": "너비"
-    },
-    "lighting": {
-     "label": "조명",
+    "texAnchor": {
+     "label": "텍스처 기준점",
      "options": [
-      "클래식",
-      "부드러움",
-      "직접광"
+      "중심",
+      "모서리"
      ]
     },
-    "ambient": {
-     "label": "주변광"
+    "texAngle": {
+     "label": "텍스처 각도"
     },
-    "lightHeight": {
-     "label": "조명 높이"
+    "texCrop": {
+     "label": "텍스처 자르기"
     },
-    "lightColor": {
-     "label": "조명 색상"
-    },
-    "glossiness": {
-     "label": "하이라이트 선명도"
+    "texMirror": {
+     "label": "미러"
     },
     "texMode": {
      "label": "텍스처",
@@ -705,60 +787,17 @@
       "늘이기"
      ]
     },
+    "texOffset": {
+     "label": "텍스처 오프셋"
+    },
     "texRepeatX": {
      "label": "X 반복"
     },
     "texRepeatY": {
      "label": "Y 반복"
     },
-    "texMirror": {
-     "label": "미러"
-    },
-    "texAngle": {
-     "label": "텍스처 각도"
-    },
-    "texOffset": {
-     "label": "텍스처 오프셋"
-    },
-    "texCrop": {
-     "label": "텍스처 자르기"
-    },
-    "texAnchor": {
-     "label": "텍스처 기준점",
-     "options": [
-      "중심",
-      "모서리"
-     ]
-    },
-    "alight": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
-    },
-    "alZ": {
-     "label": "위치 Z"
-    },
-    "alLight": {
-     "label": "방향"
-    },
-    "alElev": {
-     "label": "고도"
-    },
-    "faceStyle": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
-    },
-    "lightStyle": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
+    "width": {
+     "label": "너비"
     }
    }
   },
@@ -814,6 +853,58 @@
     }
    }
   },
+  "brokenglass": {
+   "description": "충격 지점에 맞은 유리창처럼 화면을 깨뜨립니다. 그곳에서 금이 퍼져 나가고, 이어서 파편이 떨어져 나와 3D로 회전하며 흩어지고 떨어집니다. 진행도를 0에서 100%까지 애니메이션하면 멀쩡한 유리에서 날아가는 조각까지 이어집니다. 저장된 프로젝트는 클래식 스타일을 유지합니다.",
+   "name": "깨진 유리",
+   "params": {
+    "crackBright": {
+     "label": "금 밝기"
+    },
+    "crackWidth": {
+     "label": "금 두께"
+    },
+    "cracks": {
+     "label": "금 선"
+    },
+    "debris": {
+     "label": "파편"
+    },
+    "edges": {
+     "label": "가장자리 하이라이트"
+    },
+    "force": {
+     "label": "힘"
+    },
+    "gravity": {
+     "label": "중력"
+    },
+    "impact": {
+     "label": "충격 지점"
+    },
+    "pieces": {
+     "label": "조각 수"
+    },
+    "progress": {
+     "label": "진행도"
+    },
+    "seed": {
+     "label": "시드"
+    },
+    "spin": {
+     "label": "회전"
+    },
+    "style": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "산산조각"
+     ]
+    },
+    "tilt": {
+     "label": "3D 기울기"
+    }
+   }
+  },
   "bulge": {
    "description": "반경(레이어 크기에 대한 비율) 크기의 원 안에서 레이어를 렌즈처럼 볼록하게 하거나(강도가 양수) 중심 쪽으로 오목하게 만듭니다(음수). 측정 기준을 화면으로 하면 반경을 화면 크기에 대한 비율로 잡습니다. 감쇠를 부드럽게로 하면 렌즈가 레이어의 나머지 부분과 더 부드럽게 이어집니다.",
    "name": "오목/볼록",
@@ -824,6 +915,13 @@
     "center": {
      "label": "중심"
     },
+    "curve": {
+     "label": "감쇠",
+     "options": [
+      "클래식",
+      "부드럽게"
+     ]
+    },
     "radius": {
      "label": "반경"
     },
@@ -832,13 +930,6 @@
      "options": [
       "레이어",
       "화면"
-     ]
-    },
-    "curve": {
-     "label": "감쇠",
-     "options": [
-      "클래식",
-      "부드럽게"
      ]
     }
    }
@@ -864,15 +955,100 @@
     }
    }
   },
+  "bumpmap2": {
+   "description": "움직일 수 있는 하이라이트와 여섯 가지 표면 질감 중 하나로 레이어에 빛을 비춥니다.",
+   "name": "범프 맵 2",
+   "params": {
+    "ambient": {
+     "label": "주변광"
+    },
+    "coloring": {
+     "label": "색상",
+     "options": [
+      "검정",
+      "레이어 색상",
+      "질감 색상"
+     ]
+    },
+    "height": {
+     "label": "높이"
+    },
+    "legacy": {
+     "label": "이전 좌표"
+    },
+    "lightColor": {
+     "label": "조명 색상"
+    },
+    "lightDepth": {
+     "label": "조명 깊이"
+    },
+    "lightDirection": {
+     "label": "조명 방향"
+    },
+    "lightIntensity": {
+     "label": "조명 세기"
+    },
+    "mirror": {
+     "label": "미러"
+    },
+    "shadingType": {
+     "label": "음영 유형",
+     "options": [
+      "확산",
+      "확산 및 반사"
+     ]
+    },
+    "shine": {
+     "label": "광택"
+    },
+    "shineColor": {
+     "label": "광택 색상"
+    },
+    "smoothing": {
+     "label": "부드럽게"
+    },
+    "spec": {
+     "label": "반사광"
+    },
+    "texture": {
+     "label": "질감",
+     "options": [
+      "없음",
+      "캔버스 짜임",
+      "구겨진 가죽",
+      "갈라진 땅",
+      "거친 회반죽",
+      "나무 판자",
+      "패널 스투코",
+      "레이어 밝기"
+     ]
+    },
+    "textureAngle": {
+     "label": "질감 각도"
+    },
+    "textureColor": {
+     "label": "질감 색상"
+    },
+    "textureCrop": {
+     "label": "질감 자르기"
+    },
+    "textureScale": {
+     "label": "질감 배율"
+    },
+    "textureStretch": {
+     "label": "질감 늘이기"
+    }
+   }
+  },
   "cartoon": {
    "description": "색을 몇 단계로 단순화하고 그림이 급격히 바뀌는 곳에 윤곽선을 그립니다. 강도는 윤곽선이 생기는 가장자리 수를 정합니다.",
    "name": "카툰",
    "params": {
-    "strength": {
-     "label": "강도"
-    },
     "color": {
      "label": "윤곽선 색상"
+    },
+    "strength": {
+     "label": "강도"
     }
    }
   },
@@ -880,26 +1056,26 @@
    "description": "빨강, 초록, 파랑 채널로 그림을 다시 만듭니다. 각 채널이 자기 색을 더한 뒤, 감마가 각 채널을 휘게 하고 오프셋이 전체를 올리거나 내립니다.",
    "name": "채널 믹서",
    "params": {
-    "red": {
-     "label": "빨강"
-    },
-    "green": {
-     "label": "초록"
-    },
     "blue": {
      "label": "파랑"
-    },
-    "gammaRed": {
-     "label": "빨강 감마"
-    },
-    "gammaGreen": {
-     "label": "초록 감마"
     },
     "gammaBlue": {
      "label": "파랑 감마"
     },
+    "gammaGreen": {
+     "label": "초록 감마"
+    },
+    "gammaRed": {
+     "label": "빨강 감마"
+    },
+    "green": {
+     "label": "초록"
+    },
     "offset": {
      "label": "오프셋"
+    },
+    "red": {
+     "label": "빨강"
     }
    }
   },
@@ -1018,11 +1194,11 @@
     "angle": {
      "label": "각도"
     },
-    "color": {
-     "label": "색상"
-    },
     "cells": {
      "label": "개수"
+    },
+    "color": {
+     "label": "색상"
     },
     "offset": {
      "label": "오프셋"
@@ -1051,14 +1227,14 @@
     "key": {
      "label": "키 색상"
     },
-    "softness": {
-     "label": "부드러움"
-    },
-    "tolerance": {
-     "label": "허용 범위"
-    },
     "luma": {
      "label": "휘도 가중치"
+    },
+    "neutralLuma": {
+     "label": "중립 휘도"
+    },
+    "softness": {
+     "label": "부드러움"
     },
     "style": {
      "label": "스타일",
@@ -1066,6 +1242,9 @@
       "클래식",
       "표준"
      ]
+    },
+    "tolerance": {
+     "label": "허용 범위"
     }
    }
   },
@@ -1114,15 +1293,15 @@
     "radius": {
      "label": "반경"
     },
-    "strength": {
-     "label": "강도"
-    },
     "reach": {
      "label": "측정 기준",
      "options": [
       "레이어",
       "화면"
      ]
+    },
+    "strength": {
+     "label": "강도"
     },
     "style": {
      "label": "스타일",
@@ -1146,8 +1325,14 @@
     "contrast": {
      "label": "대비"
     },
+    "gain": {
+     "label": "강도"
+    },
     "intensity": {
      "label": "강도"
+    },
+    "legacy": {
+     "label": "이전 좌표"
     },
     "octaves": {
      "label": "옥타브"
@@ -1173,6 +1358,13 @@
    "description": "회전한 네 망점판에 청록, 자홍, 노랑, 검정 점을 찍어 잡지 인쇄처럼 레이어를 표현합니다.",
    "name": "CMYK 하프톤 도트",
    "params": {
+    "alight": {
+     "label": "배치",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
     "amount": {
      "label": "양"
     },
@@ -1194,13 +1386,84 @@
       "클래식",
       "선명하게"
      ]
-    },
-    "alight": {
-     "label": "배치",
+    }
+   }
+  },
+  "codedisintegration": {
+   "description": "레이어 위로 분해 전선을 훑으며 픽셀을 빛나는 머리와 희미해지는 꼬리를 가진 떨어지는 디지털 코드 열로 바꿉니다.",
+   "name": "코드 분해",
+   "params": {
+    "background": {
+     "label": "배경",
      "options": [
-      "클래식",
-      "표준"
+      "투명",
+      "어둡게"
      ]
+    },
+    "bandWidth": {
+     "label": "띠 너비"
+    },
+    "cellSize": {
+     "label": "셀 크기"
+    },
+    "changeRate": {
+     "label": "문자 변경 비율"
+    },
+    "codeColor": {
+     "label": "코드 색상"
+    },
+    "direction": {
+     "label": "방향",
+     "options": [
+      "위에서 아래로",
+      "아래에서 위로",
+      "왼쪽에서 오른쪽으로",
+      "디졸브",
+      "밝기"
+     ]
+    },
+    "fallSpeed": {
+     "label": "낙하 속도"
+    },
+    "headGlow": {
+     "label": "머리 발광"
+    },
+    "keepColor": {
+     "label": "이미지 색상 유지"
+    },
+    "progress": {
+     "label": "진행도"
+    },
+    "seed": {
+     "label": "시드"
+    },
+    "trailLength": {
+     "label": "꼬리 길이"
+    }
+   }
+  },
+  "collider2d": {
+   "aliases": [
+    "콜라이더",
+    "벽",
+    "히트박스"
+   ],
+   "description": "Sprite Controller 및 텍스트 피직스를 막는 보이지 않는 벽입니다. 아무 레이어에나 추가하고(널 레이어가 편합니다), 사각형, 삼각형, 원 중에서 고른 뒤 너비와 높이를 정하세요. 레이어와 함께 이동, 회전, 크기 조절도 됩니다. 윤곽선은 레이어를 선택했거나 컨트롤러가 열려 있을 때만 보이며, 콜라이더는 레이어의 모습이나 내보내기 결과를 바꾸지 않습니다.",
+   "name": "2D 콜라이더",
+   "params": {
+    "height": {
+     "label": "높이"
+    },
+    "shape": {
+     "label": "모양",
+     "options": [
+      "사각형",
+      "삼각형",
+      "원"
+     ]
+    },
+    "width": {
+     "label": "너비"
     }
    }
   },
@@ -1235,11 +1498,11 @@
     "midtones": {
      "label": "중간 영역"
     },
-    "shadows": {
-     "label": "어두운 영역"
-    },
     "preserve": {
      "label": "밝기 유지"
+    },
+    "shadows": {
+     "label": "어두운 영역"
     },
     "style": {
      "label": "스타일",
@@ -1344,15 +1607,15 @@
     "fill": {
      "label": "채우기"
     },
+    "offset": {
+     "label": "오프셋"
+    },
     "spread": {
      "label": "퍼짐",
      "options": [
       "블러",
       "거리"
      ]
-    },
-    "offset": {
-     "label": "오프셋"
     }
    }
   },
@@ -1375,11 +1638,11 @@
     "fill": {
      "label": "채우기"
     },
+    "offset": {
+     "label": "오프셋"
+    },
     "phase": {
      "label": "위상"
-    },
-    "width": {
-     "label": "너비"
     },
     "spread": {
      "label": "퍼짐",
@@ -1388,8 +1651,8 @@
       "거리"
      ]
     },
-    "offset": {
-     "label": "오프셋"
+    "width": {
+     "label": "너비"
     }
    }
   },
@@ -1397,6 +1660,13 @@
    "description": "레이어의 밝기나 불투명도에 따라 높이가 달라지는 종이 띠를 쌓아 산등성이처럼 그립니다.",
    "name": "윤곽 스트립",
    "params": {
+    "alight": {
+     "label": "배치",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
     "angle": {
      "label": "각도"
     },
@@ -1437,9 +1707,6 @@
     "phase": {
      "label": "위상"
     },
-    "thickness": {
-     "label": "두께"
-    },
     "style": {
      "label": "스타일",
      "options": [
@@ -1447,12 +1714,8 @@
       "겹침"
      ]
     },
-    "alight": {
-     "label": "배치",
-     "options": [
-      "클래식",
-      "표준"
-     ]
+    "thickness": {
+     "label": "두께"
     }
    }
   },
@@ -1518,8 +1781,47 @@
    "description": "중앙에서 교차하는 세 막대에 레이어를 배치합니다.",
    "name": "3축 십자",
    "params": {
+    "alElev": {
+     "label": "고도"
+    },
+    "alLight": {
+     "label": "방향"
+    },
+    "alZ": {
+     "label": "위치 Z"
+    },
+    "alight": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
+    "ambient": {
+     "label": "주변광"
+    },
+    "glossiness": {
+     "label": "하이라이트 선명도"
+    },
+    "keep": {
+     "label": "레이어 유지"
+    },
     "light": {
      "label": "조명 각도"
+    },
+    "lightColor": {
+     "label": "조명 색상"
+    },
+    "lightHeight": {
+     "label": "조명 높이"
+    },
+    "lighting": {
+     "label": "조명",
+     "options": [
+      "클래식",
+      "부드러움",
+      "직접광"
+     ]
     },
     "perspective": {
      "label": "원근"
@@ -1551,31 +1853,28 @@
     "smoothing": {
      "label": "매끄럽게"
     },
-    "thickness": {
-     "label": "두께"
-    },
-    "keep": {
-     "label": "레이어 유지"
-    },
-    "lighting": {
-     "label": "조명",
+    "style": {
+     "label": "스타일",
      "options": [
       "클래식",
-      "부드러움",
-      "직접광"
+      "표준"
      ]
     },
-    "ambient": {
-     "label": "주변광"
+    "texAnchor": {
+     "label": "텍스처 기준점",
+     "options": [
+      "중심",
+      "모서리"
+     ]
     },
-    "lightHeight": {
-     "label": "조명 높이"
+    "texAngle": {
+     "label": "텍스처 각도"
     },
-    "lightColor": {
-     "label": "조명 색상"
+    "texCrop": {
+     "label": "텍스처 자르기"
     },
-    "glossiness": {
-     "label": "하이라이트 선명도"
+    "texMirror": {
+     "label": "미러"
     },
     "texMode": {
      "label": "텍스처",
@@ -1585,37 +1884,46 @@
       "늘이기"
      ]
     },
+    "texOffset": {
+     "label": "텍스처 오프셋"
+    },
     "texRepeatX": {
      "label": "X 반복"
     },
     "texRepeatY": {
      "label": "Y 반복"
     },
-    "texMirror": {
-     "label": "미러"
+    "thickness": {
+     "label": "두께"
+    }
+   }
+  },
+  "cube": {
+   "description": "레이어를 3D로 돌릴 수 있는 상자의 모든 면에 입히고, 빛과 깊이를 더합니다.",
+   "name": "큐브",
+   "params": {
+    "alDepth": {
+     "label": "깊이"
     },
-    "texAngle": {
-     "label": "텍스처 각도"
+    "alElev": {
+     "label": "고도"
     },
-    "texOffset": {
-     "label": "텍스처 오프셋"
+    "alHeight": {
+     "label": "높이"
     },
-    "texCrop": {
-     "label": "텍스처 자르기"
+    "alLight": {
+     "label": "방향"
     },
-    "texAnchor": {
-     "label": "텍스처 기준점",
+    "alShading": {
+     "label": "음영",
      "options": [
-      "중심",
-      "모서리"
+      "평평하게",
+      "점 조명",
+      "방향 조명"
      ]
     },
-    "style": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
+    "alZ": {
+     "label": "위치 Z"
     },
     "alight": {
      "label": "스타일",
@@ -1624,26 +1932,40 @@
       "표준"
      ]
     },
-    "alZ": {
-     "label": "위치 Z"
+    "ambient": {
+     "label": "주변광"
     },
-    "alLight": {
-     "label": "방향"
-    },
-    "alElev": {
-     "label": "고도"
-    }
-   }
-  },
-  "cube": {
-   "description": "모서리가 둥글고 조명이 적용된 회전 큐브의 모든 면에 레이어를 입힙니다.",
-   "name": "큐브",
-   "params": {
     "edge": {
-     "label": "크기"
+     "label": "너비"
+    },
+    "glossiness": {
+     "label": "반사광"
     },
     "light": {
      "label": "조명 각도"
+    },
+    "lightColor": {
+     "label": "색상"
+    },
+    "lightHeight": {
+     "label": "조명 높이"
+    },
+    "lighting": {
+     "label": "조명",
+     "options": [
+      "클래식",
+      "부드러움",
+      "직접광"
+     ]
+    },
+    "orientA": {
+     "label": "방향 α"
+    },
+    "orientB": {
+     "label": "방향 β"
+    },
+    "orientG": {
+     "label": "방향 γ"
     },
     "perspective": {
      "label": "원근"
@@ -1664,7 +1986,7 @@
      "label": "크기"
     },
     "shading": {
-     "label": "음영"
+     "label": "빛의 세기"
     },
     "shine": {
      "label": "광택"
@@ -1672,25 +1994,28 @@
     "smoothing": {
      "label": "매끄럽게"
     },
-    "lighting": {
-     "label": "조명",
+    "style": {
+     "label": "스타일",
      "options": [
       "클래식",
-      "부드러움",
-      "직접광"
+      "표준"
      ]
     },
-    "ambient": {
-     "label": "주변광"
+    "texAnchor": {
+     "label": "텍스처 기준점",
+     "options": [
+      "중심",
+      "모서리"
+     ]
     },
-    "lightHeight": {
-     "label": "조명 높이"
+    "texAngle": {
+     "label": "텍스처 각도"
     },
-    "lightColor": {
-     "label": "조명 색상"
+    "texCrop": {
+     "label": "자르기"
     },
-    "glossiness": {
-     "label": "하이라이트 선명도"
+    "texMirror": {
+     "label": "미러"
     },
     "texMode": {
      "label": "텍스처",
@@ -1700,59 +2025,14 @@
       "늘이기"
      ]
     },
+    "texOffset": {
+     "label": "텍스처 오프셋"
+    },
     "texRepeatX": {
      "label": "X 반복"
     },
     "texRepeatY": {
      "label": "Y 반복"
-    },
-    "texMirror": {
-     "label": "미러"
-    },
-    "texAngle": {
-     "label": "텍스처 각도"
-    },
-    "texOffset": {
-     "label": "텍스처 오프셋"
-    },
-    "texCrop": {
-     "label": "텍스처 자르기"
-    },
-    "texAnchor": {
-     "label": "텍스처 기준점",
-     "options": [
-      "중심",
-      "모서리"
-     ]
-    },
-    "style": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
-    },
-    "alight": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
-    },
-    "alZ": {
-     "label": "위치 Z"
-    },
-    "alLight": {
-     "label": "방향"
-    },
-    "alElev": {
-     "label": "고도"
-    },
-    "alHeight": {
-     "label": "높이"
-    },
-    "alDepth": {
-     "label": "깊이"
     }
    }
   },
@@ -1774,6 +2054,13 @@
       "아래"
      ]
     },
+    "edgeStyle": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
     "offset": {
      "label": "오프셋"
     },
@@ -1782,13 +2069,6 @@
     },
     "stretch": {
      "label": "늘이기"
-    },
-    "edgeStyle": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
     }
    }
   },
@@ -1796,11 +2076,47 @@
    "description": "레이어를 원기둥의 옆면과 둥근 양 끝에 입힙니다.",
    "name": "원기둥",
    "params": {
+    "alElev": {
+     "label": "고도"
+    },
+    "alLight": {
+     "label": "방향"
+    },
+    "alZ": {
+     "label": "위치 Z"
+    },
+    "alight": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
+    "ambient": {
+     "label": "주변광"
+    },
+    "glossiness": {
+     "label": "하이라이트 선명도"
+    },
     "height": {
      "label": "높이"
     },
     "light": {
      "label": "조명 각도"
+    },
+    "lightColor": {
+     "label": "조명 색상"
+    },
+    "lightHeight": {
+     "label": "조명 높이"
+    },
+    "lighting": {
+     "label": "조명",
+     "options": [
+      "클래식",
+      "부드러움",
+      "직접광"
+     ]
     },
     "perspective": {
      "label": "원근"
@@ -1832,25 +2148,21 @@
     "smoothing": {
      "label": "매끄럽게"
     },
-    "lighting": {
-     "label": "조명",
+    "texAnchor": {
+     "label": "텍스처 기준점",
      "options": [
-      "클래식",
-      "부드러움",
-      "직접광"
+      "중심",
+      "모서리"
      ]
     },
-    "ambient": {
-     "label": "주변광"
+    "texAngle": {
+     "label": "텍스처 각도"
     },
-    "lightHeight": {
-     "label": "조명 높이"
+    "texCrop": {
+     "label": "텍스처 자르기"
     },
-    "lightColor": {
-     "label": "조명 색상"
-    },
-    "glossiness": {
-     "label": "하이라이트 선명도"
+    "texMirror": {
+     "label": "미러"
     },
     "texMode": {
      "label": "텍스처",
@@ -1860,46 +2172,14 @@
       "늘이기"
      ]
     },
+    "texOffset": {
+     "label": "텍스처 오프셋"
+    },
     "texRepeatX": {
      "label": "X 반복"
     },
     "texRepeatY": {
      "label": "Y 반복"
-    },
-    "texMirror": {
-     "label": "미러"
-    },
-    "texAngle": {
-     "label": "텍스처 각도"
-    },
-    "texOffset": {
-     "label": "텍스처 오프셋"
-    },
-    "texCrop": {
-     "label": "텍스처 자르기"
-    },
-    "texAnchor": {
-     "label": "텍스처 기준점",
-     "options": [
-      "중심",
-      "모서리"
-     ]
-    },
-    "alight": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
-    },
-    "alZ": {
-     "label": "위치 Z"
-    },
-    "alLight": {
-     "label": "방향"
-    },
-    "alElev": {
-     "label": "고도"
     }
    }
   },
@@ -1919,15 +2199,15 @@
     "color": {
      "label": "색상"
     },
-    "threshold": {
-     "label": "임계값"
-    },
     "style": {
      "label": "스타일",
      "options": [
       "클래식",
       "표준"
      ]
+    },
+    "threshold": {
+     "label": "임계값"
     }
    }
   },
@@ -1965,6 +2245,9 @@
     "blur": {
      "label": "반경"
     },
+    "exposure": {
+     "label": "노출"
+    },
     "falloff": {
      "label": "감쇠"
     },
@@ -1976,6 +2259,9 @@
     },
     "intensity": {
      "label": "강도"
+    },
+    "knee": {
+     "label": "임계값 부드러움"
     },
     "limit": {
      "label": "임계값"
@@ -1998,6 +2284,16 @@
     "softness": {
      "label": "임계값 부드러움"
     },
+    "style": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
+    "threshold": {
+     "label": "임계값"
+    },
     "tint": {
      "label": "색조 색상"
     },
@@ -2006,22 +2302,6 @@
     },
     "vibrance": {
      "label": "생동감"
-    },
-    "exposure": {
-     "label": "노출"
-    },
-    "threshold": {
-     "label": "임계값"
-    },
-    "knee": {
-     "label": "임계값 부드러움"
-    },
-    "style": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
     }
    }
   },
@@ -2053,11 +2333,11 @@
    "description": "뒤에 있는 레이어와 비슷해 보이는 부분을 숨겨 다른 부분만 남깁니다. 임계값은 남기 위해 얼마나 달라야 하는지 정하고, 페더는 가장자리를 부드럽게 합니다.",
    "name": "차이 매트",
    "params": {
-    "threshold": {
-     "label": "임계값"
-    },
     "feather": {
      "label": "페더"
+    },
+    "threshold": {
+     "label": "임계값"
     }
    }
   },
@@ -2109,6 +2389,13 @@
     "offset": {
      "label": "오프셋"
     },
+    "style": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
     "xchannel": {
      "label": "X",
      "options": [
@@ -2125,13 +2412,6 @@
       "G",
       "B",
       "휘도"
-     ]
-    },
-    "style": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
      ]
     }
    }
@@ -2175,6 +2455,9 @@
     "density": {
      "label": "밀도"
     },
+    "dotRadius": {
+     "label": "반경"
+    },
     "feather": {
      "label": "페더"
     },
@@ -2187,17 +2470,14 @@
     "phase": {
      "label": "위상"
     },
-    "dotRadius": {
-     "label": "반경"
-    },
-    "zoom": {
-     "label": "크기"
-    },
     "seed": {
      "label": "시드"
     },
     "slack": {
      "label": "여유"
+    },
+    "zoom": {
+     "label": "크기"
     }
    }
   },
@@ -2233,14 +2513,14 @@
     "opacity": {
      "label": "불투명도"
     },
+    "spread": {
+     "label": "퍼짐"
+    },
     "x": {
      "label": "오프셋 X"
     },
     "y": {
      "label": "오프셋 Y"
-    },
-    "spread": {
-     "label": "퍼짐"
     }
    }
   },
@@ -2269,15 +2549,15 @@
     "alpha": {
      "label": "알파"
     },
+    "count": {
+     "label": "개수"
+    },
     "mode": {
      "label": "합성",
      "options": [
       "위",
       "뒤"
      ]
-    },
-    "count": {
-     "label": "개수"
     },
     "seconds": {
      "label": "초"
@@ -2298,6 +2578,12 @@
    "description": "이미지가 변하는 곳은 밝은 선으로, 나머지는 어둡게 표시합니다. 잉크는 흰 바탕에 어두운 선을 그리고, 색상은 가장자리에 그림 자체의 색을 남깁니다.",
    "name": "가장자리 찾기",
    "params": {
+    "invert": {
+     "label": "반전"
+    },
+    "spacing": {
+     "label": "매끄럽게"
+    },
     "strength": {
      "label": "강도"
     },
@@ -2309,14 +2595,8 @@
       "색상"
      ]
     },
-    "spacing": {
-     "label": "매끄럽게"
-    },
     "threshold": {
      "label": "임계값"
-    },
-    "invert": {
-     "label": "반전"
     }
    }
   },
@@ -2342,29 +2622,23 @@
     "gamma": {
      "label": "감마"
     },
+    "hardEdges": {
+     "label": "하드 가장자리 혼합"
+    },
     "invert": {
      "label": "반전"
-    },
-    "own": {
-     "label": "이미지 색상"
-    },
-    "spread": {
-     "label": "확산"
-    },
-    "threshold": {
-     "label": "임계값"
-    },
-    "tint": {
-     "label": "색조"
-    },
-    "tintColor": {
-     "label": "색조 색상"
     },
     "mask": {
      "label": "레이어에 마스크"
     },
+    "own": {
+     "label": "이미지 색상"
+    },
     "smoothing": {
      "label": "매끄럽게"
+    },
+    "spread": {
+     "label": "확산"
     },
     "strength": {
      "label": "강도"
@@ -2375,6 +2649,15 @@
       "클래식",
       "표준"
      ]
+    },
+    "threshold": {
+     "label": "임계값"
+    },
+    "tint": {
+     "label": "색조"
+    },
+    "tintColor": {
+     "label": "색조 색상"
     }
    }
   },
@@ -2393,6 +2676,13 @@
     },
     "contourAngle": {
      "label": "윤곽선 각도"
+    },
+    "contourStyle": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "가는 선"
+     ]
     },
     "contours": {
      "label": "윤곽선 렌더링"
@@ -2444,13 +2734,6 @@
     },
     "thickness": {
      "label": "두께"
-    },
-    "contourStyle": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "가는 선"
-     ]
     }
    }
   },
@@ -2458,11 +2741,47 @@
    "description": "레이어를 늘이거나 납작하게 만들 수 있는 구에 입힙니다.",
    "name": "타원체",
    "params": {
+    "alElev": {
+     "label": "고도"
+    },
+    "alLight": {
+     "label": "방향"
+    },
+    "alZ": {
+     "label": "위치 Z"
+    },
+    "alight": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
+    "ambient": {
+     "label": "주변광"
+    },
     "flattenRatio": {
      "label": "납작하게"
     },
+    "glossiness": {
+     "label": "하이라이트 선명도"
+    },
     "light": {
      "label": "조명 각도"
+    },
+    "lightColor": {
+     "label": "조명 색상"
+    },
+    "lightHeight": {
+     "label": "조명 높이"
+    },
+    "lighting": {
+     "label": "조명",
+     "options": [
+      "클래식",
+      "부드러움",
+      "직접광"
+     ]
     },
     "perspective": {
      "label": "원근"
@@ -2494,25 +2813,21 @@
     "squeezeRatio": {
      "label": "늘이기"
     },
-    "lighting": {
-     "label": "조명",
+    "texAnchor": {
+     "label": "텍스처 기준점",
      "options": [
-      "클래식",
-      "부드러움",
-      "직접광"
+      "중심",
+      "모서리"
      ]
     },
-    "ambient": {
-     "label": "주변광"
+    "texAngle": {
+     "label": "텍스처 각도"
     },
-    "lightHeight": {
-     "label": "조명 높이"
+    "texCrop": {
+     "label": "텍스처 자르기"
     },
-    "lightColor": {
-     "label": "조명 색상"
-    },
-    "glossiness": {
-     "label": "하이라이트 선명도"
+    "texMirror": {
+     "label": "미러"
     },
     "texMode": {
      "label": "텍스처",
@@ -2522,46 +2837,14 @@
       "늘이기"
      ]
     },
+    "texOffset": {
+     "label": "텍스처 오프셋"
+    },
     "texRepeatX": {
      "label": "X 반복"
     },
     "texRepeatY": {
      "label": "Y 반복"
-    },
-    "texMirror": {
-     "label": "미러"
-    },
-    "texAngle": {
-     "label": "텍스처 각도"
-    },
-    "texOffset": {
-     "label": "텍스처 오프셋"
-    },
-    "texCrop": {
-     "label": "텍스처 자르기"
-    },
-    "texAnchor": {
-     "label": "텍스처 기준점",
-     "options": [
-      "중심",
-      "모서리"
-     ]
-    },
-    "alight": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
-    },
-    "alZ": {
-     "label": "위치 Z"
-    },
-    "alLight": {
-     "label": "방향"
-    },
-    "alElev": {
-     "label": "고도"
     }
    }
   },
@@ -2705,8 +2988,8 @@
    "description": "레이어의 알파 가장자리를 부드럽게 하여 윤곽선에서부터 서서히 나타나게 합니다. 반복 횟수를 늘리면 더 부드럽고 깊게 페이드됩니다. 클래식 스타일: 안쪽은 기존 윤곽선 안으로 페이드하고, 알파 블러는 부드러워진 가장자리를 윤곽선 밖으로도 퍼뜨립니다.",
    "name": "페더",
    "params": {
-    "strength": {
-     "label": "강도"
+    "iter": {
+     "label": "반복 횟수"
     },
     "mode": {
      "label": "가장자리",
@@ -2715,8 +2998,8 @@
       "알파 블러"
      ]
     },
-    "iter": {
-     "label": "반복 횟수"
+    "strength": {
+     "label": "강도"
     },
     "style": {
      "label": "스타일",
@@ -2846,6 +3129,12 @@
    "description": "카드처럼 레이어를 3D로 돌립니다. 뒷면을 투명하게 하거나 이미지 또는 색상으로 채울 수 있습니다.",
    "name": "레이어 뒤집기",
    "params": {
+    "alZ": {
+     "label": "위치 Z"
+    },
+    "ambient": {
+     "label": "주변광"
+    },
     "axis": {
      "label": "축"
     },
@@ -2860,11 +3149,37 @@
     "backColor": {
      "label": "뒷면 색상"
     },
+    "depthTravel": {
+     "label": "깊이 이동"
+    },
+    "glossiness": {
+     "label": "하이라이트 선명도"
+    },
     "light": {
      "label": "조명 각도"
     },
+    "lightColor": {
+     "label": "조명 색상"
+    },
+    "lightHeight": {
+     "label": "조명 높이"
+    },
+    "lighting": {
+     "label": "조명",
+     "options": [
+      "클래식",
+      "부드러움",
+      "직접광"
+     ]
+    },
     "perspective": {
      "label": "원근"
+    },
+    "pivot": {
+     "label": "기준점"
+    },
+    "pivotDepth": {
+     "label": "기준점 깊이"
     },
     "position": {
      "label": "위치"
@@ -2887,31 +3202,28 @@
     "shine": {
      "label": "광택"
     },
-    "lighting": {
-     "label": "조명",
+    "style": {
+     "label": "스타일",
      "options": [
       "클래식",
-      "부드러움",
-      "직접광"
+      "표준"
      ]
     },
-    "ambient": {
-     "label": "주변광"
+    "texAnchor": {
+     "label": "텍스처 기준점",
+     "options": [
+      "중심",
+      "모서리"
+     ]
     },
-    "lightHeight": {
-     "label": "조명 높이"
+    "texAngle": {
+     "label": "텍스처 각도"
     },
-    "lightColor": {
-     "label": "조명 색상"
+    "texCrop": {
+     "label": "텍스처 자르기"
     },
-    "glossiness": {
-     "label": "하이라이트 선명도"
-    },
-    "pivot": {
-     "label": "기준점"
-    },
-    "pivotDepth": {
-     "label": "기준점 깊이"
+    "texMirror": {
+     "label": "미러"
     },
     "texMode": {
      "label": "텍스처",
@@ -2921,40 +3233,14 @@
       "늘이기"
      ]
     },
+    "texOffset": {
+     "label": "텍스처 오프셋"
+    },
     "texRepeatX": {
      "label": "X 반복"
     },
     "texRepeatY": {
      "label": "Y 반복"
-    },
-    "texMirror": {
-     "label": "미러"
-    },
-    "texAngle": {
-     "label": "텍스처 각도"
-    },
-    "texOffset": {
-     "label": "텍스처 오프셋"
-    },
-    "texCrop": {
-     "label": "텍스처 자르기"
-    },
-    "texAnchor": {
-     "label": "텍스처 기준점",
-     "options": [
-      "중심",
-      "모서리"
-     ]
-    },
-    "style": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
-    },
-    "alZ": {
-     "label": "위치 Z"
     }
    }
   },
@@ -3006,6 +3292,13 @@
     "corner": {
      "label": "모서리 오프셋"
     },
+    "falloff": {
+     "label": "감쇠",
+     "options": [
+      "거리",
+      "부드럽게"
+     ]
+    },
     "opacity": {
      "label": "불투명도"
     },
@@ -3024,19 +3317,15 @@
     "softness": {
      "label": "부드러움"
     },
-    "falloff": {
-     "label": "감쇠",
-     "options": [
-      "거리",
-      "부드럽게"
-     ]
-    },
     "style": {
      "label": "스타일",
      "options": [
       "클래식",
       "표준"
      ]
+    },
+    "wideBlend": {
+     "label": "와이드 블렌딩"
     }
    }
   },
@@ -3108,6 +3397,13 @@
     "scale": {
      "label": "크기"
     },
+    "screenSize": {
+     "label": "크기 기준",
+     "options": [
+      "레이어",
+      "화면"
+     ]
+    },
     "screenSpace": {
      "label": "화면 공간"
     },
@@ -3116,13 +3412,6 @@
     },
     "strength": {
      "label": "강도"
-    },
-    "screenSize": {
-     "label": "크기 기준",
-     "options": [
-      "레이어",
-      "화면"
-     ]
     }
    }
   },
@@ -3193,6 +3482,13 @@
     "feather": {
      "label": "페더"
     },
+    "style": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
     "threshold1": {
      "label": "범위 1"
     },
@@ -3201,13 +3497,6 @@
     },
     "threshold3": {
      "label": "범위 3"
-    },
-    "style": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
     }
    }
   },
@@ -3401,6 +3690,9 @@
     "scaleBrightness": {
      "label": "밝기 배율"
     },
+    "squeeze": {
+     "label": "조임"
+    },
     "style": {
      "label": "스타일",
      "options": [
@@ -3408,8 +3700,8 @@
       "스펙트럼"
      ]
     },
-    "squeeze": {
-     "label": "조임"
+    "useStopAlpha": {
+     "label": "스톱 알파 사용"
     }
    }
   },
@@ -3443,6 +3735,13 @@
     "color2": {
      "label": "색상 2"
     },
+    "look": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
     "offset": {
      "label": "오프셋"
     },
@@ -3466,13 +3765,6 @@
      "options": [
       "상자",
       "타원"
-     ]
-    },
-    "look": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
      ]
     }
    }
@@ -3504,17 +3796,14 @@
     "punch": {
      "label": "잘라내기"
     },
-    "stretch": {
-     "label": "늘이기"
-    },
-    "width": {
-     "label": "너비"
+    "smoothing": {
+     "label": "부드럽게"
     },
     "spacing": {
      "label": "간격"
     },
-    "smoothing": {
-     "label": "부드럽게"
+    "stretch": {
+     "label": "늘이기"
     },
     "style": {
      "label": "스타일",
@@ -3522,6 +3811,9 @@
       "클래식",
       "표준"
      ]
+    },
+    "width": {
+     "label": "너비"
     }
    }
   },
@@ -3529,6 +3821,13 @@
    "description": "레이어 복사본을 동적으로 생성하여 격자로 배열합니다.",
    "name": "격자 반복",
    "params": {
+    "alight": {
+     "label": "배치",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
     "copyDelay": {
      "label": "복사본별 지연"
     },
@@ -3601,13 +3900,6 @@
       "클래식",
       "표준"
      ]
-    },
-    "alight": {
-     "label": "배치",
-     "options": [
-      "클래식",
-      "표준"
-     ]
     }
    }
   },
@@ -3627,6 +3919,9 @@
     "grain": {
      "label": "입자"
     },
+    "legacy": {
+     "label": "이전 좌표"
+    },
     "scale": {
      "label": "먼지 크기"
     },
@@ -3635,6 +3930,60 @@
     },
     "strength": {
      "label": "강도"
+    },
+    "t1active": {
+     "label": "텍스처"
+    },
+    "t1alpha": {
+     "label": "불투명도"
+    },
+    "t1angle": {
+     "label": "텍스처 각도"
+    },
+    "t1blendMode": {
+     "label": "블렌딩 모드"
+    },
+    "t1burn": {
+     "label": "그을린 가장자리"
+    },
+    "t1color": {
+     "label": "질감 색상"
+    },
+    "t1grain": {
+     "label": "입자"
+    },
+    "t1region": {
+     "label": "가장자리"
+    },
+    "t1scale": {
+     "label": "질감 배율"
+    },
+    "t2active": {
+     "label": "텍스처"
+    },
+    "t2alpha": {
+     "label": "불투명도"
+    },
+    "t2angle": {
+     "label": "텍스처 각도"
+    },
+    "t2blendMode": {
+     "label": "블렌딩 모드"
+    },
+    "t2burn": {
+     "label": "그을린 가장자리"
+    },
+    "t2color": {
+     "label": "질감 색상"
+    },
+    "t2grain": {
+     "label": "입자"
+    },
+    "t2region": {
+     "label": "가장자리"
+    },
+    "t2scale": {
+     "label": "질감 배율"
     },
     "tint": {
      "label": "색조"
@@ -3702,6 +4051,13 @@
     "color2": {
      "label": "색상 2"
     },
+    "edgeStyle": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
     "phase": {
      "label": "위상"
     },
@@ -3714,13 +4070,6 @@
       "클래식",
       "표준"
      ]
-    },
-    "edgeStyle": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
     }
    }
   },
@@ -3728,14 +4077,50 @@
    "description": "레이어를 볼록한 하트 모양으로 자릅니다.",
    "name": "하트",
    "params": {
+    "alElev": {
+     "label": "고도"
+    },
+    "alLight": {
+     "label": "방향"
+    },
+    "alZ": {
+     "label": "위치 Z"
+    },
+    "alight": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
+    "ambient": {
+     "label": "주변광"
+    },
     "depth": {
      "label": "깊이"
+    },
+    "glossiness": {
+     "label": "하이라이트 선명도"
     },
     "heartSize": {
      "label": "크기"
     },
     "light": {
      "label": "빛 각도"
+    },
+    "lightColor": {
+     "label": "조명 색상"
+    },
+    "lightHeight": {
+     "label": "조명 높이"
+    },
+    "lighting": {
+     "label": "조명",
+     "options": [
+      "클래식",
+      "부드러움",
+      "직접광"
+     ]
     },
     "perspective": {
      "label": "원근"
@@ -3764,25 +4149,28 @@
     "smoothing": {
      "label": "매끄럽게"
     },
-    "lighting": {
-     "label": "조명",
+    "style": {
+     "label": "스타일",
      "options": [
       "클래식",
-      "부드러움",
-      "직접광"
+      "표준"
      ]
     },
-    "ambient": {
-     "label": "주변광"
+    "texAnchor": {
+     "label": "텍스처 기준점",
+     "options": [
+      "중심",
+      "모서리"
+     ]
     },
-    "lightHeight": {
-     "label": "조명 높이"
+    "texAngle": {
+     "label": "텍스처 각도"
     },
-    "lightColor": {
-     "label": "조명 색상"
+    "texCrop": {
+     "label": "텍스처 자르기"
     },
-    "glossiness": {
-     "label": "하이라이트 선명도"
+    "texMirror": {
+     "label": "미러"
     },
     "texMode": {
      "label": "텍스처",
@@ -3792,53 +4180,14 @@
       "늘이기"
      ]
     },
+    "texOffset": {
+     "label": "텍스처 오프셋"
+    },
     "texRepeatX": {
      "label": "X 반복"
     },
     "texRepeatY": {
      "label": "Y 반복"
-    },
-    "texMirror": {
-     "label": "미러"
-    },
-    "texAngle": {
-     "label": "텍스처 각도"
-    },
-    "texOffset": {
-     "label": "텍스처 오프셋"
-    },
-    "texCrop": {
-     "label": "텍스처 자르기"
-    },
-    "texAnchor": {
-     "label": "텍스처 기준점",
-     "options": [
-      "중심",
-      "모서리"
-     ]
-    },
-    "style": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
-    },
-    "alight": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
-    },
-    "alZ": {
-     "label": "위치 Z"
-    },
-    "alLight": {
-     "label": "방향"
-    },
-    "alElev": {
-     "label": "고도"
     }
    }
   },
@@ -3849,8 +4198,18 @@
     "angle": {
      "label": "각도"
     },
+    "cellSize": {
+     "label": "셀 크기"
+    },
     "count": {
      "label": "개수"
+    },
+    "edgeStyle": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
     },
     "offset": {
      "label": "오프셋"
@@ -3864,12 +4223,11 @@
     "seed": {
      "label": "시드"
     },
-    "edgeStyle": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
+    "twirl": {
+     "label": "소용돌이"
+    },
+    "warpAngle": {
+     "label": "워프 각도"
     }
    }
   },
@@ -3904,12 +4262,25 @@
     "crop": {
      "label": "자르기"
     },
+    "edgeStyle": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
+    "feather": {
+     "label": "페더"
+    },
     "fit": {
      "label": "이미지",
      "options": [
       "원래 크기",
       "타일마다"
      ]
+    },
+    "lineWidth": {
+     "label": "선 굵기"
     },
     "mask": {
      "label": "레이어에 마스크"
@@ -3928,19 +4299,6 @@
     },
     "stretch": {
      "label": "늘이기"
-    },
-    "lineWidth": {
-     "label": "선 굵기"
-    },
-    "feather": {
-     "label": "페더"
-    },
-    "edgeStyle": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
     }
    }
   },
@@ -3948,6 +4306,14 @@
    "description": "레이어를 1~3가지 색상으로 채운 육각형 격자로 덮습니다. 육각형 사이에 간격이 있고 가장자리는 부드럽습니다.",
    "name": "육각 배열",
    "params": {
+    "alight": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준",
+      "이미지"
+     ]
+    },
     "angle": {
      "label": "각도"
     },
@@ -4002,14 +4368,6 @@
     },
     "stretch": {
      "label": "늘이기"
-    },
-    "alight": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준",
-      "이미지"
-     ]
     }
    }
   },
@@ -4017,11 +4375,47 @@
    "description": "육각 기둥의 앞면과 뒷면에 레이어를 배치합니다.",
    "name": "육각 기둥",
    "params": {
+    "alElev": {
+     "label": "고도"
+    },
+    "alLight": {
+     "label": "방향"
+    },
+    "alZ": {
+     "label": "위치 Z"
+    },
+    "alight": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
+    "ambient": {
+     "label": "주변광"
+    },
     "depth": {
      "label": "깊이"
     },
+    "glossiness": {
+     "label": "하이라이트 선명도"
+    },
     "light": {
      "label": "빛 각도"
+    },
+    "lightColor": {
+     "label": "조명 색상"
+    },
+    "lightHeight": {
+     "label": "조명 높이"
+    },
+    "lighting": {
+     "label": "조명",
+     "options": [
+      "클래식",
+      "부드러움",
+      "직접광"
+     ]
     },
     "perspective": {
      "label": "원근"
@@ -4053,25 +4447,21 @@
     "smoothing": {
      "label": "매끄럽게"
     },
-    "lighting": {
-     "label": "조명",
+    "texAnchor": {
+     "label": "텍스처 기준점",
      "options": [
-      "클래식",
-      "부드러움",
-      "직접광"
+      "중심",
+      "모서리"
      ]
     },
-    "ambient": {
-     "label": "주변광"
+    "texAngle": {
+     "label": "텍스처 각도"
     },
-    "lightHeight": {
-     "label": "조명 높이"
+    "texCrop": {
+     "label": "텍스처 자르기"
     },
-    "lightColor": {
-     "label": "조명 색상"
-    },
-    "glossiness": {
-     "label": "하이라이트 선명도"
+    "texMirror": {
+     "label": "미러"
     },
     "texMode": {
      "label": "텍스처",
@@ -4081,46 +4471,14 @@
       "늘이기"
      ]
     },
+    "texOffset": {
+     "label": "텍스처 오프셋"
+    },
     "texRepeatX": {
      "label": "X 반복"
     },
     "texRepeatY": {
      "label": "Y 반복"
-    },
-    "texMirror": {
-     "label": "미러"
-    },
-    "texAngle": {
-     "label": "텍스처 각도"
-    },
-    "texOffset": {
-     "label": "텍스처 오프셋"
-    },
-    "texCrop": {
-     "label": "텍스처 자르기"
-    },
-    "texAnchor": {
-     "label": "텍스처 기준점",
-     "options": [
-      "중심",
-      "모서리"
-     ]
-    },
-    "alight": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
-    },
-    "alZ": {
-     "label": "위치 Z"
-    },
-    "alLight": {
-     "label": "방향"
-    },
-    "alElev": {
-     "label": "고도"
     }
    }
   },
@@ -4150,8 +4508,30 @@
    "description": "위아래가 열린 상자입니다. 바깥쪽에는 레이어가, 안쪽에는 내부 색상이 적용됩니다.",
    "name": "속이 빈 상자",
    "params": {
+    "alElev": {
+     "label": "고도"
+    },
+    "alLight": {
+     "label": "방향"
+    },
+    "alZ": {
+     "label": "위치 Z"
+    },
+    "alight": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
+    "ambient": {
+     "label": "주변광"
+    },
     "depth": {
      "label": "깊이"
+    },
+    "glossiness": {
+     "label": "하이라이트 선명도"
     },
     "height": {
      "label": "높이"
@@ -4161,6 +4541,20 @@
     },
     "light": {
      "label": "빛 각도"
+    },
+    "lightColor": {
+     "label": "조명 색상"
+    },
+    "lightHeight": {
+     "label": "조명 높이"
+    },
+    "lighting": {
+     "label": "조명",
+     "options": [
+      "클래식",
+      "부드러움",
+      "직접광"
+     ]
     },
     "perspective": {
      "label": "원근"
@@ -4189,31 +4583,28 @@
     "smoothing": {
      "label": "매끄럽게"
     },
-    "thickness": {
-     "label": "두께"
-    },
-    "width": {
-     "label": "너비"
-    },
-    "lighting": {
-     "label": "조명",
+    "style": {
+     "label": "스타일",
      "options": [
       "클래식",
-      "부드러움",
-      "직접광"
+      "표준"
      ]
     },
-    "ambient": {
-     "label": "주변광"
+    "texAnchor": {
+     "label": "텍스처 기준점",
+     "options": [
+      "중심",
+      "모서리"
+     ]
     },
-    "lightHeight": {
-     "label": "조명 높이"
+    "texAngle": {
+     "label": "텍스처 각도"
     },
-    "lightColor": {
-     "label": "조명 색상"
+    "texCrop": {
+     "label": "텍스처 자르기"
     },
-    "glossiness": {
-     "label": "하이라이트 선명도"
+    "texMirror": {
+     "label": "미러"
     },
     "texMode": {
      "label": "텍스처",
@@ -4223,53 +4614,20 @@
       "늘이기"
      ]
     },
+    "texOffset": {
+     "label": "텍스처 오프셋"
+    },
     "texRepeatX": {
      "label": "X 반복"
     },
     "texRepeatY": {
      "label": "Y 반복"
     },
-    "texMirror": {
-     "label": "미러"
+    "thickness": {
+     "label": "두께"
     },
-    "texAngle": {
-     "label": "텍스처 각도"
-    },
-    "texOffset": {
-     "label": "텍스처 오프셋"
-    },
-    "texCrop": {
-     "label": "텍스처 자르기"
-    },
-    "texAnchor": {
-     "label": "텍스처 기준점",
-     "options": [
-      "중심",
-      "모서리"
-     ]
-    },
-    "style": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
-    },
-    "alight": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
-    },
-    "alZ": {
-     "label": "위치 Z"
-    },
-    "alLight": {
-     "label": "방향"
-    },
-    "alElev": {
-     "label": "고도"
+    "width": {
+     "label": "너비"
     }
    }
   },
@@ -4436,20 +4794,20 @@
    "description": "중심 주위의 반경 원 안에서 레이어를 볼록하게 하거나 오목하게 만들며, 레이어의 가장자리는 그대로 유지합니다. 페더는 가장자리에서 얼마나 안쪽부터 레이어가 움직이기 시작할지 정하고, 가우시안은 가운데를 고르게 확대한 채 감쇠를 더 짧게 합니다.",
    "name": "내부 오목/볼록",
    "params": {
-    "strength": {
-     "label": "강도"
-    },
     "center": {
      "label": "중심"
-    },
-    "radius": {
-     "label": "반경"
     },
     "feather": {
      "label": "페더"
     },
     "gaussian": {
      "label": "가우시안"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "strength": {
+     "label": "강도"
     },
     "style": {
      "label": "스타일",
@@ -4464,15 +4822,6 @@
    "description": "레이어의 불투명한 부분 안쪽 가장자리에 발광을 추가합니다.",
    "name": "내부 발광",
    "params": {
-    "blur": {
-     "label": "크기"
-    },
-    "color": {
-     "label": "색상"
-    },
-    "intensity": {
-     "label": "강도"
-    },
     "blend": {
      "label": "블렌딩",
      "options": [
@@ -4480,8 +4829,11 @@
       "일반"
      ]
     },
-    "opacity": {
-     "label": "불투명도"
+    "blur": {
+     "label": "크기"
+    },
+    "color": {
+     "label": "색상"
     },
     "corners": {
      "label": "모서리",
@@ -4489,6 +4841,12 @@
       "둥글게",
       "각지게"
      ]
+    },
+    "intensity": {
+     "label": "강도"
+    },
+    "opacity": {
+     "label": "불투명도"
     },
     "style": {
      "label": "스타일",
@@ -4506,17 +4864,17 @@
     "amount": {
      "label": "양"
     },
+    "blue": {
+     "label": "파랑"
+    },
+    "green": {
+     "label": "초록"
+    },
     "invert_alpha": {
      "label": "알파 반전"
     },
     "red": {
      "label": "빨강"
-    },
-    "green": {
-     "label": "초록"
-    },
-    "blue": {
-     "label": "파랑"
     }
    }
   },
@@ -4578,18 +4936,18 @@
       "시계 반대 방향"
      ]
     },
-    "mirror": {
-     "label": "거울"
-    },
-    "segments": {
-     "label": "분할 수"
-    },
     "edgeStyle": {
      "label": "스타일",
      "options": [
       "클래식",
       "표준"
      ]
+    },
+    "mirror": {
+     "label": "거울"
+    },
+    "segments": {
+     "label": "분할 수"
     }
    }
   },
@@ -4613,15 +4971,15 @@
     "radius": {
      "label": "반경"
     },
-    "sweep": {
-     "label": "각도"
-    },
     "style": {
      "label": "스타일",
      "options": [
       "클래식",
       "표준"
      ]
+    },
+    "sweep": {
+     "label": "각도"
     }
    }
   },
@@ -4652,6 +5010,9 @@
     "color": {
      "label": "색상"
     },
+    "importProfile": {
+     "label": "가져오기 프로필"
+    },
     "points": {
      "label": "꼭짓점"
     },
@@ -4667,9 +5028,6 @@
       "클래식",
       "표준"
      ]
-    },
-    "importProfile": {
-     "label": "가져오기 프로필"
     }
    }
   },
@@ -4710,17 +5068,14 @@
     "intensity": {
      "label": "강도"
     },
+    "mask": {
+     "label": "레이어에 마스크"
+    },
     "opacity": {
      "label": "불투명도"
     },
-    "threshold": {
-     "label": "기준값"
-    },
     "soften": {
      "label": "부드럽게"
-    },
-    "mask": {
-     "label": "레이어에 마스크"
     },
     "style": {
      "label": "스타일",
@@ -4728,6 +5083,9 @@
       "클래식",
       "표준"
      ]
+    },
+    "threshold": {
+     "label": "기준값"
     }
    }
   },
@@ -4761,10 +5119,41 @@
     }
    }
   },
+  "lightsweep": {
+   "description": "Sweeps a soft band of light across the layer.",
+   "name": "Light Sweep",
+   "params": {
+    "angle": {
+     "label": "Angle"
+    },
+    "intensity": {
+     "label": "Intensity"
+    },
+    "position": {
+     "label": "Position"
+    },
+    "softness": {
+     "label": "Softness"
+    },
+    "speed": {
+     "label": "Speed"
+    },
+    "width": {
+     "label": "Width"
+    }
+   }
+  },
   "linearrepeat": {
    "description": "레이어 복사본을 동적으로 생성하여 선을 따라 배열합니다.",
    "name": "선형 반복",
    "params": {
+    "alight": {
+     "label": "배치",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
     "copyDelay": {
      "label": "복사본별 지연"
     },
@@ -4834,13 +5223,6 @@
       "클래식",
       "표준"
      ]
-    },
-    "alight": {
-     "label": "배치",
-     "options": [
-      "클래식",
-      "표준"
-     ]
     }
    }
   },
@@ -4857,6 +5239,13 @@
     "bias": {
      "label": "편향"
     },
+    "copies": {
+     "label": "복사본",
+     "options": [
+      "간격 두기",
+      "모든 픽셀"
+     ]
+    },
     "mode": {
      "label": "블렌딩",
      "options": [
@@ -4868,13 +5257,6 @@
     },
     "reach": {
      "label": "길이"
-    },
-    "copies": {
-     "label": "복사본",
-     "options": [
-      "간격 두기",
-      "모든 픽셀"
-     ]
     }
    }
   },
@@ -4924,17 +5306,17 @@
     "fade": {
      "label": "페이드"
     },
-    "reach": {
-     "label": "길이"
-    },
-    "solidity": {
-     "label": "선명도"
-    },
     "fill": {
      "label": "채우기"
     },
+    "reach": {
+     "label": "길이"
+    },
     "samples": {
      "label": "샘플"
+    },
+    "solidity": {
+     "label": "선명도"
     }
    }
   },
@@ -4942,17 +5324,14 @@
    "description": "레이어의 어두운 부분이나 밝은 부분을 제거합니다.",
    "name": "루마 키",
    "params": {
+    "high": {
+     "label": "상한 기준값"
+    },
     "invert": {
      "label": "반전"
     },
     "softness": {
      "label": "부드러움"
-    },
-    "threshold": {
-     "label": "기준값"
-    },
-    "high": {
-     "label": "상한 기준값"
     },
     "style": {
      "label": "스타일",
@@ -4960,6 +5339,9 @@
       "클래식",
       "표준"
      ]
+    },
+    "threshold": {
+     "label": "기준값"
     },
     "weighting": {
      "label": "모드",
@@ -4978,6 +5360,13 @@
     "color": {
      "label": "색상"
     },
+    "compositing": {
+     "label": "합성",
+     "options": [
+      "스탬프",
+      "색조"
+     ]
+    },
     "gamma": {
      "label": "감마"
     },
@@ -4989,13 +5378,6 @@
     },
     "low": {
      "label": "검정점"
-    },
-    "compositing": {
-     "label": "합성",
-     "options": [
-      "스탬프",
-      "색조"
-     ]
     }
    }
   },
@@ -5043,15 +5425,15 @@
     "invert": {
      "label": "반전"
     },
-    "softness": {
-     "label": "부드러움"
-    },
     "method": {
      "label": "방식",
      "options": [
       "임계값",
       "침식"
      ]
+    },
+    "softness": {
+     "label": "부드러움"
     }
    }
   },
@@ -5065,25 +5447,25 @@
     "angle": {
      "label": "각도"
     },
-    "center": {
-     "label": "중심"
-    },
-    "style": {
-     "label": "스타일",
-     "options": [
-      "접기",
-      "뒤집기"
-     ]
-    },
-    "offset": {
-     "label": "오프셋"
-    },
     "blend": {
      "label": "블렌딩",
      "options": [
       "일반",
       "곱하기",
       "스크린"
+     ]
+    },
+    "center": {
+     "label": "중심"
+    },
+    "offset": {
+     "label": "오프셋"
+    },
+    "style": {
+     "label": "스타일",
+     "options": [
+      "접기",
+      "뒤집기"
      ]
     }
    }
@@ -5098,6 +5480,9 @@
       "셀",
       "모서리"
      ]
+    },
+    "cellSize": {
+     "label": "크기"
     },
     "count": {
      "label": "개수"
@@ -5198,12 +5583,69 @@
     }
    }
   },
+  "objecttrack": {
+   "aliases": [
+    "객체 모션"
+   ],
+   "description": "동영상 레이어용 객체 모션입니다. 선택한 객체가 화면의 같은 자리에 머물도록 동영상이 이동하고 확대됩니다. 사람, 동물, 자동차, 로고, 만화나 애니메이션 캐릭터에 사용할 수 있습니다. 객체 선택을 탭한 다음 미리보기에서 객체 주위로 상자를 드래그하세요. 객체는 클립 전체에서 한 번만 추적되고 결과가 저장되므로 미리보기와 내보내기에서 바로 사용됩니다. 확대는 객체를 유지할 크기(100%는 선택했을 때의 크기), 위치는 화면에서 머물 자리를 정하고, 매끄럽게는 움직임을 더 안정적으로 만듭니다.",
+   "name": "객체 트래킹",
+   "params": {
+    "position": {
+     "label": "위치"
+    },
+    "smoothing": {
+     "label": "매끄럽게"
+    },
+    "zoom": {
+     "label": "확대"
+    }
+   }
+  },
   "octahedron": {
    "description": "레이어를 정팔면체의 여덟 면에 배치합니다.",
    "name": "팔면체",
    "params": {
+    "alElev": {
+     "label": "고도"
+    },
+    "alHeight": {
+     "label": "높이"
+    },
+    "alLight": {
+     "label": "방향"
+    },
+    "alZ": {
+     "label": "위치 Z"
+    },
+    "alight": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
+    "ambient": {
+     "label": "주변광"
+    },
+    "glossiness": {
+     "label": "하이라이트 선명도"
+    },
     "light": {
      "label": "조명 각도"
+    },
+    "lightColor": {
+     "label": "조명 색상"
+    },
+    "lightHeight": {
+     "label": "조명 높이"
+    },
+    "lighting": {
+     "label": "조명",
+     "options": [
+      "클래식",
+      "부드러움",
+      "직접광"
+     ]
     },
     "perspective": {
      "label": "원근감"
@@ -5232,25 +5674,21 @@
     "shine": {
      "label": "광택"
     },
-    "lighting": {
-     "label": "조명",
+    "texAnchor": {
+     "label": "텍스처 기준점",
      "options": [
-      "클래식",
-      "부드러움",
-      "직접광"
+      "중심",
+      "모서리"
      ]
     },
-    "ambient": {
-     "label": "주변광"
+    "texAngle": {
+     "label": "텍스처 각도"
     },
-    "lightHeight": {
-     "label": "조명 높이"
+    "texCrop": {
+     "label": "텍스처 자르기"
     },
-    "lightColor": {
-     "label": "조명 색상"
-    },
-    "glossiness": {
-     "label": "하이라이트 선명도"
+    "texMirror": {
+     "label": "미러"
     },
     "texMode": {
      "label": "텍스처",
@@ -5260,49 +5698,14 @@
       "늘이기"
      ]
     },
+    "texOffset": {
+     "label": "텍스처 오프셋"
+    },
     "texRepeatX": {
      "label": "X 반복"
     },
     "texRepeatY": {
      "label": "Y 반복"
-    },
-    "texMirror": {
-     "label": "미러"
-    },
-    "texAngle": {
-     "label": "텍스처 각도"
-    },
-    "texOffset": {
-     "label": "텍스처 오프셋"
-    },
-    "texCrop": {
-     "label": "텍스처 자르기"
-    },
-    "texAnchor": {
-     "label": "텍스처 기준점",
-     "options": [
-      "중심",
-      "모서리"
-     ]
-    },
-    "alight": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
-    },
-    "alZ": {
-     "label": "위치 Z"
-    },
-    "alLight": {
-     "label": "방향"
-    },
-    "alElev": {
-     "label": "고도"
-    },
-    "alHeight": {
-     "label": "높이"
     }
    }
   },
@@ -5310,14 +5713,14 @@
    "description": "레이어 이미지를 이동하고 레이어 경계에서 반대편으로 이어 붙입니다.",
    "name": "오프셋",
    "params": {
-    "seamFeather": {
-     "label": "페더"
-    },
     "mask": {
      "label": "레이어에 마스크"
     },
     "offset": {
      "label": "오프셋"
+    },
+    "seamFeather": {
+     "label": "페더"
     },
     "style": {
      "label": "스타일",
@@ -5411,11 +5814,11 @@
     "amount": {
      "label": "양"
     },
-    "blend": {
-     "label": "혼합"
-    },
     "bevel": {
      "label": "베벨"
+    },
+    "blend": {
+     "label": "혼합"
     },
     "color": {
      "label": "색상"
@@ -5513,11 +5916,14 @@
    "description": "레이어 모양의 바깥쪽에 채워진 윤곽선을 그립니다. 색상은 윤곽선의 색을, 너비는 두께(픽셀)를 정합니다.",
    "name": "윤곽선",
    "params": {
+    "color": {
+     "label": "색상"
+    },
     "radius": {
      "label": "너비"
     },
-    "color": {
-     "label": "색상"
+    "rawRadius": {
+     "label": "원본 반경"
     },
     "style": {
      "label": "스타일",
@@ -5545,33 +5951,16 @@
     "follow": {
      "label": "모양 따르기"
     },
+    "frontShadow": {
+     "label": "앞면 그림자"
+    },
     "progress": {
      "label": "진행률"
     },
     "radius": {
      "label": "반경"
     },
-    "shadow": {
-     "label": "그림자"
-    },
-    "shine": {
-     "label": "광택"
-    },
-    "style": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
-    },
     "roll": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
-    },
-    "space": {
      "label": "스타일",
      "options": [
       "클래식",
@@ -5581,8 +5970,25 @@
     "rollAlpha": {
      "label": "알파"
     },
-    "frontShadow": {
-     "label": "앞면 그림자"
+    "shadow": {
+     "label": "그림자"
+    },
+    "shine": {
+     "label": "광택"
+    },
+    "space": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
+    "style": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
     }
    }
   },
@@ -5914,6 +6320,16 @@
     "blockSize": {
      "label": "크기"
     },
+    "centerCell": {
+     "label": "중앙 셀"
+    },
+    "edgeStyle": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
     "edges": {
      "label": "가장자리",
      "options": [
@@ -5924,17 +6340,14 @@
     "offset": {
      "label": "오프셋"
     },
+    "saturation": {
+     "label": "채도"
+    },
     "screenSpace": {
      "label": "화면 공간"
     },
     "stretch": {
      "label": "늘이기"
-    },
-    "threshold": {
-     "label": "기준값"
-    },
-    "vignette": {
-     "label": "비네트"
     },
     "style": {
      "label": "스타일",
@@ -5943,15 +6356,74 @@
       "표준"
      ]
     },
-    "edgeStyle": {
-     "label": "스타일",
+    "threshold": {
+     "label": "기준값"
+    },
+    "vignette": {
+     "label": "비네트"
+    }
+   }
+  },
+  "pixelsort": {
+   "description": "행, 열 또는 각도를 따라 임계값 마스크에 맞는 픽셀 구간을 찾아 각 구간을 밝기, 색조, 채도 또는 RGB 채널 기준으로 그 자리에서 정렬합니다.",
+   "name": "픽셀 정렬",
+   "params": {
+    "amount": {
+     "label": "양"
+    },
+    "angle": {
+     "label": "각도"
+    },
+    "direction": {
+     "label": "방향",
      "options": [
-      "클래식",
-      "표준"
+      "가로",
+      "세로",
+      "각도"
      ]
     },
-    "saturation": {
-     "label": "채도"
+    "jitter": {
+     "label": "행 지터"
+    },
+    "lower": {
+     "label": "하한 임계값"
+    },
+    "maskMode": {
+     "label": "마스크 모드",
+     "options": [
+      "안쪽",
+      "바깥쪽"
+     ]
+    },
+    "maxSpan": {
+     "label": "최대 구간"
+    },
+    "order": {
+     "label": "순서",
+     "options": [
+      "오름차순",
+      "내림차순"
+     ]
+    },
+    "seed": {
+     "label": "시드"
+    },
+    "showMask": {
+     "label": "마스크 표시"
+    },
+    "sortBy": {
+     "label": "정렬 기준",
+     "options": [
+      "밝기",
+      "색조",
+      "채도",
+      "빨강",
+      "초록",
+      "파랑"
+     ]
+    },
+    "upper": {
+     "label": "상한 임계값"
     }
    }
   },
@@ -6047,6 +6519,9 @@
     "amount": {
      "label": "보간"
     },
+    "angle": {
+     "label": "각도"
+    },
     "direction": {
      "label": "유형",
      "options": [
@@ -6061,8 +6536,17 @@
       "아래쪽을 가운데로"
      ]
     },
+    "mirror": {
+     "label": "미러"
+    },
     "radius": {
      "label": "반경"
+    },
+    "repeat": {
+     "label": "반복"
+    },
+    "scale": {
+     "label": "크기"
     },
     "style": {
      "label": "스타일",
@@ -6070,18 +6554,6 @@
       "클래식",
       "표준"
      ]
-    },
-    "angle": {
-     "label": "각도"
-    },
-    "scale": {
-     "label": "크기"
-    },
-    "repeat": {
-     "label": "반복"
-    },
-    "mirror": {
-     "label": "미러"
     }
    }
   },
@@ -6092,28 +6564,8 @@
     "angle": {
      "label": "각도"
     },
-    "phi": {
-     "label": "φ",
-     "options": [
-      "Lum",
-      "R",
-      "G",
-      "B",
-      "알파"
-     ]
-    },
     "center": {
      "label": "중심"
-    },
-    "rho": {
-     "label": "ρ",
-     "options": [
-      "Lum",
-      "R",
-      "G",
-      "B",
-      "알파"
-     ]
     },
     "edges": {
      "label": "가장자리",
@@ -6130,8 +6582,28 @@
     "invert": {
      "label": "반전"
     },
+    "phi": {
+     "label": "φ",
+     "options": [
+      "Lum",
+      "R",
+      "G",
+      "B",
+      "알파"
+     ]
+    },
     "reach": {
      "label": "안쪽/바깥쪽"
+    },
+    "rho": {
+     "label": "ρ",
+     "options": [
+      "Lum",
+      "R",
+      "G",
+      "B",
+      "알파"
+     ]
     }
    }
   },
@@ -6192,19 +6664,19 @@
     "shrink": {
      "label": "축소"
     },
-    "wave": {
-     "label": "파형",
-     "options": [
-      "사인파",
-      "삼각파"
-     ]
-    },
     "style": {
      "label": "스타일",
      "options": [
       "클래식",
       "표준",
       "표준"
+     ]
+    },
+    "wave": {
+     "label": "파형",
+     "options": [
+      "사인파",
+      "삼각파"
      ]
     }
    }
@@ -6257,14 +6729,50 @@
    "description": "레이어를 사각뿔의 각 면에 배치합니다.",
    "name": "피라미드",
    "params": {
+    "alElev": {
+     "label": "고도"
+    },
+    "alLight": {
+     "label": "방향"
+    },
+    "alZ": {
+     "label": "위치 Z"
+    },
+    "alight": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
+    "ambient": {
+     "label": "주변광"
+    },
     "base": {
      "label": "밑면"
+    },
+    "glossiness": {
+     "label": "하이라이트 선명도"
     },
     "height": {
      "label": "높이"
     },
     "light": {
      "label": "조명 각도"
+    },
+    "lightColor": {
+     "label": "조명 색상"
+    },
+    "lightHeight": {
+     "label": "조명 높이"
+    },
+    "lighting": {
+     "label": "조명",
+     "options": [
+      "클래식",
+      "부드러움",
+      "직접광"
+     ]
     },
     "perspective": {
      "label": "원근감"
@@ -6290,25 +6798,21 @@
     "shine": {
      "label": "광택"
     },
-    "lighting": {
-     "label": "조명",
+    "texAnchor": {
+     "label": "텍스처 기준점",
      "options": [
-      "클래식",
-      "부드러움",
-      "직접광"
+      "중심",
+      "모서리"
      ]
     },
-    "ambient": {
-     "label": "주변광"
+    "texAngle": {
+     "label": "텍스처 각도"
     },
-    "lightHeight": {
-     "label": "조명 높이"
+    "texCrop": {
+     "label": "텍스처 자르기"
     },
-    "lightColor": {
-     "label": "조명 색상"
-    },
-    "glossiness": {
-     "label": "하이라이트 선명도"
+    "texMirror": {
+     "label": "미러"
     },
     "texMode": {
      "label": "텍스처",
@@ -6318,50 +6822,21 @@
       "늘이기"
      ]
     },
+    "texOffset": {
+     "label": "텍스처 오프셋"
+    },
     "texRepeatX": {
      "label": "X 반복"
     },
     "texRepeatY": {
      "label": "Y 반복"
-    },
-    "texMirror": {
-     "label": "미러"
-    },
-    "texAngle": {
-     "label": "텍스처 각도"
-    },
-    "texOffset": {
-     "label": "텍스처 오프셋"
-    },
-    "texCrop": {
-     "label": "텍스처 자르기"
-    },
-    "texAnchor": {
-     "label": "텍스처 기준점",
-     "options": [
-      "중심",
-      "모서리"
-     ]
-    },
-    "alight": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
-    },
-    "alZ": {
-     "label": "위치 Z"
-    },
-    "alLight": {
-     "label": "방향"
-    },
-    "alElev": {
-     "label": "고도"
     }
    }
   },
   "radialblur": {
+   "aliases": [
+    "방사형 블러"
+   ],
    "description": "중심에서 뻗어 나가는 선을 따라 샘플을 평균해 방사형 줌 블러를 적용하며, 강도를 조절할 수 있습니다. 적응형을 켜면 번짐이 중심에서 멀어질수록 길어지고, 끄면 모든 번짐이 같은 길이가 됩니다.",
    "name": "줌 블러",
    "params": {
@@ -6371,15 +6846,15 @@
     "center": {
      "label": "중심"
     },
-    "zoom": {
-     "label": "강도"
-    },
     "style": {
      "label": "스타일",
      "options": [
       "클래식",
       "표준"
      ]
+    },
+    "zoom": {
+     "label": "강도"
     }
    }
   },
@@ -6387,6 +6862,13 @@
    "description": "레이어의 불투명한 부분 위에 한 점에서 뻗는 단색 광선을 그립니다.",
    "name": "방사형 광선",
    "params": {
+    "alight": {
+     "label": "배치",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
     "alpha": {
      "label": "알파"
     },
@@ -6404,13 +6886,6 @@
     },
     "width": {
      "label": "너비"
-    },
-    "alight": {
-     "label": "배치",
-     "options": [
-      "클래식",
-      "표준"
-     ]
     }
    }
   },
@@ -6418,6 +6893,13 @@
    "description": "레이어의 복제본 여러 개를 원형으로 동적으로 배치합니다.",
    "name": "방사형 반복",
    "params": {
+    "alight": {
+     "label": "배치",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
     "angle": {
      "label": "각도"
     },
@@ -6499,13 +6981,6 @@
     },
     "sweep": {
      "label": "회전 범위"
-    },
-    "alight": {
-     "label": "배치",
-     "options": [
-      "클래식",
-      "표준"
-     ]
     }
    }
   },
@@ -6522,14 +6997,14 @@
     "fade": {
      "label": "페이드"
     },
+    "fill": {
+     "label": "채우기"
+    },
     "light": {
      "label": "조명"
     },
     "reach": {
      "label": "크기"
-    },
-    "fill": {
-     "label": "채우기"
     },
     "style": {
      "label": "스타일",
@@ -6566,6 +7041,9 @@
     },
     "start": {
      "label": "시작 각도"
+    },
+    "symmetricFeather": {
+     "label": "대칭 페더"
     },
     "wedges": {
      "label": "부채꼴",
@@ -6632,14 +7110,43 @@
    "description": "레이어 이미지를 입체 블록으로 돌출시키고 옆면에 내부 색상을 적용합니다.",
    "name": "래스터 돌출",
    "params": {
+    "alElev": {
+     "label": "고도"
+    },
+    "alLight": {
+     "label": "방향"
+    },
+    "alZ": {
+     "label": "위치 Z"
+    },
+    "ambient": {
+     "label": "주변광"
+    },
     "depth": {
      "label": "깊이"
+    },
+    "glossiness": {
+     "label": "하이라이트 선명도"
     },
     "interior": {
      "label": "내부 색상"
     },
     "light": {
      "label": "조명 각도"
+    },
+    "lightColor": {
+     "label": "조명 색상"
+    },
+    "lightHeight": {
+     "label": "조명 높이"
+    },
+    "lighting": {
+     "label": "조명",
+     "options": [
+      "클래식",
+      "부드러움",
+      "직접광"
+     ]
     },
     "perspective": {
      "label": "원근감"
@@ -6665,38 +7172,12 @@
     "shine": {
      "label": "광택"
     },
-    "lighting": {
-     "label": "조명",
-     "options": [
-      "클래식",
-      "부드러움",
-      "직접광"
-     ]
-    },
-    "ambient": {
-     "label": "주변광"
-    },
-    "lightHeight": {
-     "label": "조명 높이"
-    },
-    "lightColor": {
-     "label": "조명 색상"
-    },
-    "glossiness": {
-     "label": "하이라이트 선명도"
-    },
     "style": {
      "label": "스타일",
      "options": [
       "클래식",
       "표준"
      ]
-    },
-    "alLight": {
-     "label": "방향"
-    },
-    "alElev": {
-     "label": "고도"
     }
    },
    "shortcuts": {
@@ -6760,6 +7241,13 @@
     "intensity": {
      "label": "강도"
     },
+    "look": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
     "reach": {
      "label": "길이"
     },
@@ -6775,13 +7263,6 @@
     },
     "thresholdAdd": {
      "label": "임계값 추가"
-    },
-    "look": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
     }
    }
   },
@@ -6829,15 +7310,15 @@
     "scale": {
      "label": "크기"
     },
-    "time": {
-     "label": "시간"
-    },
     "style": {
      "label": "스타일",
      "options": [
       "클래식",
       "표준"
      ]
+    },
+    "time": {
+     "label": "시간"
     }
    }
   },
@@ -6936,11 +7417,18 @@
     "choke": {
      "label": "초크"
     },
-    "softness": {
-     "label": "페더"
-    },
     "lockLuminance": {
      "label": "휘도 잠금"
+    },
+    "match": {
+     "label": "일치 기준",
+     "options": [
+      "RGB",
+      "크로마"
+     ]
+    },
+    "softness": {
+     "label": "페더"
     },
     "source": {
      "label": "색상 교체"
@@ -6950,13 +7438,6 @@
     },
     "tolerance": {
      "label": "임계값"
-    },
-    "match": {
-     "label": "일치 기준",
-     "options": [
-      "RGB",
-      "크로마"
-     ]
     }
    }
   },
@@ -7047,20 +7528,14 @@
    "description": "레이어의 불투명한 부분 위에 폭이 변하며 꼬이는 리본을 그립니다. 위상을 애니메이션하면 흐르듯 움직이고, 레이어에서 리본 모양을 오려낼 수도 있습니다.",
    "name": "리본",
    "params": {
-    "tilt": {
-     "label": "각도"
+    "amplitude": {
+     "label": "크기"
     },
     "color": {
      "label": "색상"
     },
-    "waves": {
-     "label": "주파수"
-    },
-    "amplitude": {
-     "label": "크기"
-    },
-    "shift": {
-     "label": "오프셋"
+    "legacy": {
+     "label": "이전 좌표"
     },
     "phase": {
      "label": "위상"
@@ -7068,8 +7543,14 @@
     "punch": {
      "label": "오려내기"
     },
+    "shift": {
+     "label": "오프셋"
+    },
     "soften": {
      "label": "부드럽게"
+    },
+    "tilt": {
+     "label": "각도"
     },
     "tint": {
      "label": "색조"
@@ -7077,8 +7558,92 @@
     "tintAmount": {
      "label": "틴트 색상"
     },
+    "waves": {
+     "label": "주파수"
+    },
     "width": {
      "label": "폭"
+    }
+   }
+  },
+  "ring": {
+   "description": "레이어를 평평한 면의 링에 감쌉니다. 짧은 파이프처럼 빛과 깊이가 있습니다.",
+   "name": "링",
+   "params": {
+    "alZ": {
+     "label": "위치 Z"
+    },
+    "ambient": {
+     "label": "주변광"
+    },
+    "height": {
+     "label": "길이"
+    },
+    "intensity": {
+     "label": "빛 강도"
+    },
+    "lightColor": {
+     "label": "색상"
+    },
+    "lightDepth": {
+     "label": "고도"
+    },
+    "lightDir": {
+     "label": "방향"
+    },
+    "orientA": {
+     "label": "방향 α"
+    },
+    "orientB": {
+     "label": "방향 β"
+    },
+    "orientG": {
+     "label": "방향 γ"
+    },
+    "position": {
+     "label": "위치"
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "rotX": {
+     "label": "X 회전"
+    },
+    "rotY": {
+     "label": "Y 회전"
+    },
+    "rotZ": {
+     "label": "Z 회전"
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "shine": {
+     "label": "광택"
+    },
+    "smoothing": {
+     "label": "매끄럽게"
+    },
+    "spec": {
+     "label": "반사광"
+    },
+    "texAngle": {
+     "label": "텍스처 각도"
+    },
+    "texCrop": {
+     "label": "자르기"
+    },
+    "texMirror": {
+     "label": "미러"
+    },
+    "texRepeatX": {
+     "label": "X 반복"
+    },
+    "texRepeatY": {
+     "label": "Y 반복"
+    },
+    "thickness": {
+     "label": "너비"
     }
    }
   },
@@ -7107,20 +7672,23 @@
     "blur": {
      "label": "테두리"
     },
+    "detail": {
+     "label": "디테일"
+    },
     "evolution": {
      "label": "변화"
+    },
+    "inside": {
+     "label": "안쪽 유지"
     },
     "octaves": {
      "label": "옥타브"
     },
-    "strength": {
-     "label": "강도"
-    },
-    "detail": {
-     "label": "디테일"
-    },
     "seed": {
      "label": "시드"
+    },
+    "strength": {
+     "label": "강도"
     }
    }
   },
@@ -7418,11 +7986,11 @@
    "description": "3x3 주변 픽셀로 언샤프 마스크를 적용해 세부 묘사를 또렷하게 합니다.",
    "name": "선명하게",
    "params": {
-    "sharpness": {
-     "label": "강도"
-    },
     "radius": {
      "label": "반경"
+    },
+    "sharpness": {
+     "label": "강도"
     },
     "style": {
      "label": "스타일",
@@ -7484,6 +8052,13 @@
     },
     "starSize": {
      "label": "별 크기"
+    },
+    "style": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "블록"
+     ]
     }
    }
   },
@@ -7576,9 +8151,6 @@
     "blend": {
      "label": "혼합"
     },
-    "diffusion": {
-     "label": "확산"
-    },
     "brightness": {
      "label": "밝기"
     },
@@ -7588,6 +8160,19 @@
     "contrast": {
      "label": "대비"
     },
+    "diffusion": {
+     "label": "확산"
+    },
+    "falloff": {
+     "label": "감쇠",
+     "options": [
+      "균일",
+      "레이어"
+     ]
+    },
+    "highlightRolloff": {
+     "label": "하이라이트 롤오프"
+    },
     "highlights": {
      "label": "하이라이트"
     },
@@ -7596,13 +8181,6 @@
     },
     "outside": {
      "label": "바깥 글로우"
-    },
-    "falloff": {
-     "label": "감쇠",
-     "options": [
-      "균일",
-      "레이어"
-     ]
     },
     "style": {
      "label": "스타일",
@@ -7700,11 +8278,47 @@
    "description": "정면 투영 또는 정방형 텍스처를 사용해 레이어를 구에 씌웁니다.",
    "name": "구체화",
    "params": {
+    "alElev": {
+     "label": "고도"
+    },
+    "alLight": {
+     "label": "방향"
+    },
+    "alZ": {
+     "label": "위치 Z"
+    },
+    "alight": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
+    "ambient": {
+     "label": "주변광"
+    },
     "coverage": {
      "label": "적용 범위"
     },
+    "glossiness": {
+     "label": "하이라이트 선명도"
+    },
     "light": {
      "label": "조명 각도"
+    },
+    "lightColor": {
+     "label": "조명 색상"
+    },
+    "lightHeight": {
+     "label": "조명 높이"
+    },
+    "lighting": {
+     "label": "조명",
+     "options": [
+      "클래식",
+      "부드러움",
+      "직접광"
+     ]
     },
     "perspective": {
      "label": "원근"
@@ -7740,25 +8354,21 @@
     "shine": {
      "label": "광택"
     },
-    "lighting": {
-     "label": "조명",
+    "texAnchor": {
+     "label": "텍스처 기준점",
      "options": [
-      "클래식",
-      "부드러움",
-      "직접광"
+      "중심",
+      "모서리"
      ]
     },
-    "ambient": {
-     "label": "주변광"
+    "texAngle": {
+     "label": "텍스처 각도"
     },
-    "lightHeight": {
-     "label": "조명 높이"
+    "texCrop": {
+     "label": "텍스처 자르기"
     },
-    "lightColor": {
-     "label": "조명 색상"
-    },
-    "glossiness": {
-     "label": "하이라이트 선명도"
+    "texMirror": {
+     "label": "미러"
     },
     "texMode": {
      "label": "텍스처",
@@ -7768,46 +8378,14 @@
       "늘이기"
      ]
     },
+    "texOffset": {
+     "label": "텍스처 오프셋"
+    },
     "texRepeatX": {
      "label": "X 반복"
     },
     "texRepeatY": {
      "label": "Y 반복"
-    },
-    "texMirror": {
-     "label": "미러"
-    },
-    "texAngle": {
-     "label": "텍스처 각도"
-    },
-    "texOffset": {
-     "label": "텍스처 오프셋"
-    },
-    "texCrop": {
-     "label": "텍스처 자르기"
-    },
-    "texAnchor": {
-     "label": "텍스처 기준점",
-     "options": [
-      "중심",
-      "모서리"
-     ]
-    },
-    "alight": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
-    },
-    "alZ": {
-     "label": "위치 Z"
-    },
-    "alLight": {
-     "label": "방향"
-    },
-    "alElev": {
-     "label": "고도"
     }
    }
   },
@@ -7854,15 +8432,15 @@
     "center": {
      "label": "중심"
     },
-    "sweep": {
-     "label": "각도"
-    },
     "style": {
      "label": "스타일",
      "options": [
       "클래식",
       "표준"
      ]
+    },
+    "sweep": {
+     "label": "각도"
     }
    }
   },
@@ -7967,18 +8545,110 @@
     "feather": {
      "label": "페더"
     },
-    "sat": {
-     "label": "채도"
-    },
-    "threshold": {
-     "label": "임계값"
-    },
     "grey": {
      "label": "회색 변환",
      "options": [
       "HD",
       "SD"
      ]
+    },
+    "sat": {
+     "label": "채도"
+    },
+    "threshold": {
+     "label": "임계값"
+    }
+   }
+  },
+  "spritecontroller": {
+   "aliases": [
+    "스프라이트 컨트롤러",
+    "조이스틱",
+    "게임 캐릭터"
+   ],
+   "description": "사진 레이어를 2D 게임 캐릭터로 바꿉니다. 컨트롤러 열기를 탭해 가만히 서 있을 때와 위, 아래, 왼쪽, 오른쪽으로 걸을 때의 스프라이트를 지정한 다음, 기록을 누르고 조이스틱으로 조종하세요(컴퓨터에서는 방향키 또는 WASD, 달리려면 Shift). 캐릭터는 초당 픽셀 단위의 자체 속도로 걷고, 이동 경로는 위치 키프레임으로 저장되어 다른 움직임처럼 재생하고 내보낼 수 있습니다. 움직이는 동안 알맞은 스프라이트가 자동으로 재생됩니다. 달리기와 스프린트는 더 빠른 속도를 더하고, 2D 콜라이더 벽은 캐릭터를 막습니다.",
+   "name": "2D Sprite Controller",
+   "params": {
+    "directions": {
+     "label": "방향",
+     "options": [
+      "위, 아래, 왼쪽, 오른쪽",
+      "왼쪽과 오른쪽",
+      "키프레임만"
+     ]
+    },
+    "hitSize": {
+     "label": "히트 크기"
+    },
+    "moveFrom": {
+     "label": "이동 기준"
+    },
+    "pixelArt": {
+     "label": "선명한 픽셀"
+    },
+    "run": {
+     "label": "달리기"
+    },
+    "runSpeed": {
+     "label": "달리는 속도"
+    },
+    "sprint": {
+     "label": "스프린트"
+    },
+    "sprintSpeed": {
+     "label": "스프린트 속도"
+    },
+    "stopped": {
+     "label": "멈췄을 때",
+     "options": [
+      "마지막 방향 유지",
+      "대기"
+     ]
+    },
+    "walkSpeed": {
+     "label": "걷는 속도"
+    }
+   }
+  },
+  "spritecorruption": {
+   "description": "캐릭터나 레이어를 깜박이는 가로 조각으로 찢습니다. RGB 채널 분리, 서로 바뀌거나 반전된 블록, 미러링된 띠, 갑작스러운 버스트의 정적 노이즈가 더해집니다.",
+   "name": "스프라이트 손상",
+   "params": {
+    "blockSize": {
+     "label": "블록 크기"
+    },
+    "blocks": {
+     "label": "블록"
+    },
+    "burst": {
+     "label": "버스트"
+    },
+    "channelSplit": {
+     "label": "채널 분리"
+    },
+    "density": {
+     "label": "밀도"
+    },
+    "offsetMax": {
+     "label": "오프셋 최대"
+    },
+    "offsetMin": {
+     "label": "오프셋 최소"
+    },
+    "pixelSnap": {
+     "label": "픽셀 스냅"
+    },
+    "rate": {
+     "label": "비율"
+    },
+    "seed": {
+     "label": "시드"
+    },
+    "slices": {
+     "label": "조각 수"
+    },
+    "staticAmount": {
+     "label": "정적 노이즈"
     }
    }
   },
@@ -7995,6 +8665,21 @@
       "오므리기/부풀리기",
       "레거시",
       "모래시계"
+     ]
+    }
+   }
+  },
+  "stabilizer": {
+   "description": "흔들리는 비디오 레이어를 안정시킵니다. 낮음, 보통, 높음 중에서 고르면 클립의 카메라 움직임을 한 번 측정해 프로젝트와 함께 저장하고, 흔들림을 거스르도록 화면을 이동하고 회전시키며 가장자리가 보이지 않을 만큼만 확대합니다. 높은 단계일수록 화면이 더 안정됩니다.",
+   "name": "스태빌라이저",
+   "params": {
+    "stabilization": {
+     "label": "안정화",
+     "options": [
+      "끄기",
+      "낮음",
+      "보통",
+      "높음"
      ]
     }
    }
@@ -8029,6 +8714,13 @@
     "color": {
      "label": "색상"
     },
+    "edgeStyle": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
     "points": {
      "label": "꼭짓점"
     },
@@ -8040,13 +8732,6 @@
     },
     "shine": {
      "label": "광택"
-    },
-    "edgeStyle": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
     }
    }
   },
@@ -8072,6 +8757,71 @@
    "description": "레이어를 끝이 앞뒤로 능선까지 솟은 별 위에 놓습니다. 빛과 깊이가 있습니다.",
    "name": "별 다면체",
    "params": {
+    "alAmbient": {
+     "label": "주변광"
+    },
+    "alColor": {
+     "label": "색상"
+    },
+    "alCrop": {
+     "label": "자르기"
+    },
+    "alMirror": {
+     "label": "미러"
+    },
+    "alPos": {
+     "label": "위치"
+    },
+    "alRepeatX": {
+     "label": "X 반복"
+    },
+    "alRepeatY": {
+     "label": "Y 반복"
+    },
+    "alScale": {
+     "label": "크기"
+    },
+    "alShine": {
+     "label": "광택"
+    },
+    "alTexAngle": {
+     "label": "텍스처 각도"
+    },
+    "alZ": {
+     "label": "위치 Z"
+    },
+    "ambient": {
+     "label": "주변광"
+    },
+    "glossiness": {
+     "label": "하이라이트 선명도"
+    },
+    "intensity": {
+     "label": "빛 강도"
+    },
+    "light": {
+     "label": "조명 각도"
+    },
+    "lightColor": {
+     "label": "조명 색상"
+    },
+    "lightDepth": {
+     "label": "고도"
+    },
+    "lightDir": {
+     "label": "방향"
+    },
+    "lightHeight": {
+     "label": "조명 높이"
+    },
+    "lighting": {
+     "label": "조명",
+     "options": [
+      "클래식",
+      "부드러움",
+      "직접광"
+     ]
+    },
     "orientA": {
      "label": "방향 α"
     },
@@ -8080,6 +8830,21 @@
     },
     "orientG": {
      "label": "방향 γ"
+    },
+    "perspective": {
+     "label": "원근"
+    },
+    "pointLength": {
+     "label": "꼭짓점 길이"
+    },
+    "points": {
+     "label": "꼭짓점"
+    },
+    "position": {
+     "label": "위치"
+    },
+    "radius": {
+     "label": "반경"
     },
     "rotX": {
      "label": "X 회전"
@@ -8090,106 +8855,49 @@
     "rotZ": {
      "label": "Z 회전"
     },
-    "starSize": {
-     "label": "크기"
-    },
-    "starDepth": {
-     "label": "깊이"
-    },
-    "pointLength": {
-     "label": "꼭짓점 길이"
-    },
-    "smoothing": {
-     "label": "매끄럽게"
-    },
-    "points": {
-     "label": "꼭짓점"
-    },
-    "alPos": {
-     "label": "위치"
-    },
-    "alZ": {
-     "label": "위치 Z"
-    },
-    "alScale": {
-     "label": "크기"
-    },
-    "intensity": {
-     "label": "빛 강도"
-    },
-    "alShine": {
-     "label": "광택"
-    },
-    "spec": {
-     "label": "반사광"
-    },
-    "alAmbient": {
-     "label": "주변광"
-    },
-    "alColor": {
-     "label": "색상"
-    },
-    "lightDir": {
-     "label": "방향"
-    },
-    "lightDepth": {
-     "label": "고도"
-    },
-    "alMirror": {
-     "label": "미러"
-    },
-    "alRepeatX": {
-     "label": "X 반복"
-    },
-    "alRepeatY": {
-     "label": "Y 반복"
-    },
-    "alTexAngle": {
-     "label": "텍스처 각도"
-    },
-    "alCrop": {
-     "label": "자르기"
-    },
-    "radius": {
-     "label": "반경"
-    },
-    "position": {
-     "label": "위치"
-    },
     "scale": {
      "label": "크기"
-    },
-    "perspective": {
-     "label": "원근"
     },
     "shading": {
      "label": "셰이딩"
     },
-    "light": {
-     "label": "조명 각도"
-    },
     "shine": {
      "label": "광택"
     },
-    "lighting": {
-     "label": "조명",
+    "smoothing": {
+     "label": "매끄럽게"
+    },
+    "spec": {
+     "label": "반사광"
+    },
+    "starDepth": {
+     "label": "깊이"
+    },
+    "starSize": {
+     "label": "크기"
+    },
+    "style": {
+     "label": "스타일",
      "options": [
       "클래식",
-      "부드러움",
-      "직접광"
+      "표준"
      ]
     },
-    "ambient": {
-     "label": "주변광"
+    "texAnchor": {
+     "label": "텍스처 기준점",
+     "options": [
+      "중심",
+      "모서리"
+     ]
     },
-    "lightHeight": {
-     "label": "조명 높이"
+    "texAngle": {
+     "label": "텍스처 각도"
     },
-    "lightColor": {
-     "label": "조명 색상"
+    "texCrop": {
+     "label": "텍스처 자르기"
     },
-    "glossiness": {
-     "label": "하이라이트 선명도"
+    "texMirror": {
+     "label": "미러"
     },
     "texMode": {
      "label": "텍스처",
@@ -8199,37 +8907,14 @@
       "늘이기"
      ]
     },
+    "texOffset": {
+     "label": "텍스처 오프셋"
+    },
     "texRepeatX": {
      "label": "X 반복"
     },
     "texRepeatY": {
      "label": "Y 반복"
-    },
-    "texMirror": {
-     "label": "미러"
-    },
-    "texAngle": {
-     "label": "텍스처 각도"
-    },
-    "texOffset": {
-     "label": "텍스처 오프셋"
-    },
-    "texCrop": {
-     "label": "텍스처 자르기"
-    },
-    "texAnchor": {
-     "label": "텍스처 기준점",
-     "options": [
-      "중심",
-      "모서리"
-     ]
-    },
-    "style": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
     }
    }
   },
@@ -8237,14 +8922,50 @@
    "description": "레이어를 별 모양으로 오려 깊이를 줍니다.",
    "name": "별 프리즘",
    "params": {
+    "alElev": {
+     "label": "고도"
+    },
+    "alLight": {
+     "label": "방향"
+    },
+    "alZ": {
+     "label": "위치 Z"
+    },
+    "alight": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
+    "ambient": {
+     "label": "주변광"
+    },
     "depth": {
      "label": "깊이"
+    },
+    "glossiness": {
+     "label": "하이라이트 선명도"
     },
     "inner": {
      "label": "안쪽 반경"
     },
     "light": {
      "label": "조명 각도"
+    },
+    "lightColor": {
+     "label": "조명 색상"
+    },
+    "lightHeight": {
+     "label": "조명 높이"
+    },
+    "lighting": {
+     "label": "조명",
+     "options": [
+      "클래식",
+      "부드러움",
+      "직접광"
+     ]
     },
     "perspective": {
      "label": "원근"
@@ -8286,25 +9007,28 @@
       "뾰족하게"
      ]
     },
-    "lighting": {
-     "label": "조명",
+    "style": {
+     "label": "스타일",
      "options": [
       "클래식",
-      "부드러움",
-      "직접광"
+      "표준"
      ]
     },
-    "ambient": {
-     "label": "주변광"
+    "texAnchor": {
+     "label": "텍스처 기준점",
+     "options": [
+      "중심",
+      "모서리"
+     ]
     },
-    "lightHeight": {
-     "label": "조명 높이"
+    "texAngle": {
+     "label": "텍스처 각도"
     },
-    "lightColor": {
-     "label": "조명 색상"
+    "texCrop": {
+     "label": "텍스처 자르기"
     },
-    "glossiness": {
-     "label": "하이라이트 선명도"
+    "texMirror": {
+     "label": "미러"
     },
     "texMode": {
      "label": "텍스처",
@@ -8314,53 +9038,14 @@
       "늘이기"
      ]
     },
+    "texOffset": {
+     "label": "텍스처 오프셋"
+    },
     "texRepeatX": {
      "label": "X 반복"
     },
     "texRepeatY": {
      "label": "Y 반복"
-    },
-    "texMirror": {
-     "label": "미러"
-    },
-    "texAngle": {
-     "label": "텍스처 각도"
-    },
-    "texOffset": {
-     "label": "텍스처 오프셋"
-    },
-    "texCrop": {
-     "label": "텍스처 자르기"
-    },
-    "texAnchor": {
-     "label": "텍스처 기준점",
-     "options": [
-      "중심",
-      "모서리"
-     ]
-    },
-    "style": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
-    },
-    "alight": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
-    },
-    "alZ": {
-     "label": "위치 Z"
-    },
-    "alLight": {
-     "label": "방향"
-    },
-    "alElev": {
-     "label": "고도"
     }
    }
   },
@@ -8404,17 +9089,17 @@
     "cutAngle": {
      "label": "각도"
     },
-    "shift": {
-     "label": "오프셋"
-    },
     "relative": {
      "label": "레이어 크기 기준"
     },
-    "spread": {
-     "label": "퍼짐"
+    "shift": {
+     "label": "오프셋"
     },
     "span": {
      "label": "늘리기"
+    },
+    "spread": {
+     "label": "퍼짐"
     },
     "style": {
      "label": "스타일",
@@ -8531,18 +9216,18 @@
     "phase": {
      "label": "위상"
     },
-    "wave": {
-     "label": "파형",
-     "options": [
-      "사인",
-      "삼각"
-     ]
-    },
     "style": {
      "label": "스타일",
      "options": [
       "클래식",
       "표준"
+     ]
+    },
+    "wave": {
+     "label": "파형",
+     "options": [
+      "사인",
+      "삼각"
      ]
     }
    }
@@ -8666,6 +9351,62 @@
     }
    }
   },
+  "textphysics": {
+   "description": "글자를 중력으로 떨어뜨리고 화면 가장자리, 바닥, 다른 레이어에 부딪히면 산산조각 냅니다. 기본값은 화면 가장자리이며, 바닥 높이를 조정하려면 바닥을, 프로젝트의 다른 레이어와 충돌시키려면 레이어를 선택하세요.",
+   "name": "텍스트 피직스",
+   "params": {
+    "bounce": {
+     "label": "바운스"
+    },
+    "colliderLayer": {
+     "label": "레이어"
+    },
+    "colliderMode": {
+     "label": "충돌체",
+     "options": [
+      "바닥",
+      "레이어",
+      "화면 가장자리"
+     ]
+    },
+    "fadeAfterImpact": {
+     "label": "페이드 아웃"
+    },
+    "fadeDelay": {
+     "label": "페이드 지연"
+    },
+    "fadeDuration": {
+     "label": "페이드 길이"
+    },
+    "floorY": {
+     "label": "바닥 높이"
+    },
+    "friction": {
+     "label": "마찰"
+    },
+    "gravity": {
+     "label": "중력"
+    },
+    "gravityAngle": {
+     "label": "방향"
+    },
+    "seed": {
+     "label": "시드"
+    },
+    "shatterForce": {
+     "label": "흩어짐 세기"
+    },
+    "solidUntilImpact": {
+     "label": "충돌 전까지 고체"
+    },
+    "spin": {
+     "label": "회전"
+    },
+    "startTime": {
+     "label": "시작 시간"
+    }
+   }
+  },
   "textprogress": {
    "description": "시작과 끝 사이의 텍스트를 글자, 단어 또는 줄 단위로 보여줍니다. 페이드, 슬라이드, 크기 변화, 블러를 선택할 수 있습니다.",
    "name": "텍스트 진행",
@@ -8708,19 +9449,19 @@
     "start": {
      "label": "시작"
     },
+    "style": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
     "unit": {
      "label": "기준",
      "options": [
       "글자",
       "단어",
       "줄"
-     ]
-    },
-    "style": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
      ]
     }
    },
@@ -8870,11 +9611,25 @@
    "description": "범위 안의 글자, 단어 또는 줄을 이동하고, 크기를 바꾸고, 회전하고, 페이드하고, 색을 입힙니다. 기준점은 크기와 회전을 각 구성 요소 기준으로 할지 레이어 중심 기준으로 할지 정합니다. 위상으로 범위를 움직이면 변화가 텍스트를 따라 이어집니다.",
    "name": "텍스트 변형",
    "params": {
+    "alpha": {
+     "label": "불투명도"
+    },
     "anchorTo": {
      "label": "기준점",
      "options": [
       "레이어",
       "구성 요소"
+     ]
+    },
+    "curve": {
+     "label": "도형",
+     "options": [
+      "사각형",
+      "부드럽게",
+      "삼각형",
+      "상승 경사",
+      "하강 경사",
+      "둥글게"
      ]
     },
     "easeIn": {
@@ -8888,9 +9643,6 @@
     },
     "offset": {
      "label": "위상"
-    },
-    "alpha": {
-     "label": "불투명도"
     },
     "overlap": {
      "label": "겹침"
@@ -8910,17 +9662,6 @@
     "seed": {
      "label": "시드"
     },
-    "curve": {
-     "label": "도형",
-     "options": [
-      "사각형",
-      "부드럽게",
-      "삼각형",
-      "상승 경사",
-      "하강 경사",
-      "둥글게"
-     ]
-    },
     "smoothness": {
      "label": "부드러움"
     },
@@ -8929,6 +9670,13 @@
     },
     "stretch": {
      "label": "늘이기"
+    },
+    "style": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
     },
     "tint": {
      "label": "색조"
@@ -8946,13 +9694,6 @@
      "label": "범위",
      "options": [
       "이전 방식",
-      "표준"
-     ]
-    },
-    "style": {
-     "label": "스타일",
-     "options": [
-      "클래식",
       "표준"
      ]
     }
@@ -8983,14 +9724,14 @@
       "컬러 번"
      ]
     },
+    "feather": {
+     "label": "페더"
+    },
     "invert": {
      "label": "반전"
     },
     "level": {
      "label": "임계값"
-    },
-    "feather": {
-     "label": "페더"
     }
    }
   },
@@ -9018,6 +9759,13 @@
     },
     "count": {
      "label": "개수"
+    },
+    "edgeStyle": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
     },
     "edges": {
      "label": "가장자리",
@@ -9050,13 +9798,6 @@
       "클래식",
       "표준"
      ]
-    },
-    "edgeStyle": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
     }
    }
   },
@@ -9072,6 +9813,9 @@
     },
     "offset": {
      "label": "오프셋"
+    },
+    "sampleInset": {
+     "label": "샘플링 인셋"
     },
     "sizing": {
      "label": "크기 조정",
@@ -9099,6 +9843,13 @@
     "count": {
      "label": "개수"
     },
+    "edgeStyle": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
     "edges": {
      "label": "가장자리",
      "options": [
@@ -9122,13 +9873,6 @@
      "label": "늘리기"
     },
     "style": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
-    },
-    "edgeStyle": {
      "label": "스타일",
      "options": [
       "클래식",
@@ -9187,6 +9931,33 @@
     }
    }
   },
+  "timeslice": {
+   "aliases": [
+    "슬릿 스캔",
+    "시간 변위"
+   ],
+   "description": "프레임을 띠나 링으로 나누고 각 조각마다 레이어의 다른 시점을 보여 주어, 움직임이 조각마다 어긋나며 번집니다. 동영상, 사진, 텍스트, 도형에 사용할 수 있습니다.",
+   "name": "타임 슬라이스",
+   "params": {
+    "direction": {
+     "label": "방향",
+     "options": [
+      "왼쪽에서 오른쪽",
+      "오른쪽에서 왼쪽",
+      "위에서 아래",
+      "아래에서 위",
+      "중앙에서 바깥쪽",
+      "가장자리에서 안쪽"
+     ]
+    },
+    "frames": {
+     "label": "슬라이스당 프레임"
+    },
+    "slices": {
+     "label": "슬라이스"
+    }
+   }
+  },
   "tint": {
    "description": "화면의 휘도를 그림자 색상과 하이라이트 색상 사이에 매핑하고 혼합량을 조절합니다.",
    "name": "색조",
@@ -9206,8 +9977,44 @@
    "description": "레이어를 고리에 감쌉니다.",
    "name": "토러스",
    "params": {
+    "alElev": {
+     "label": "고도"
+    },
+    "alLight": {
+     "label": "방향"
+    },
+    "alZ": {
+     "label": "위치 Z"
+    },
+    "alight": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
+    "ambient": {
+     "label": "주변광"
+    },
+    "glossiness": {
+     "label": "하이라이트 선명도"
+    },
     "light": {
      "label": "조명 각도"
+    },
+    "lightColor": {
+     "label": "조명 색상"
+    },
+    "lightHeight": {
+     "label": "조명 높이"
+    },
+    "lighting": {
+     "label": "조명",
+     "options": [
+      "클래식",
+      "부드러움",
+      "직접광"
+     ]
     },
     "perspective": {
      "label": "원근"
@@ -9236,28 +10043,21 @@
     "shine": {
      "label": "광택"
     },
-    "thickness": {
-     "label": "두께"
-    },
-    "lighting": {
-     "label": "조명",
+    "texAnchor": {
+     "label": "텍스처 기준점",
      "options": [
-      "클래식",
-      "부드러움",
-      "직접광"
+      "중심",
+      "모서리"
      ]
     },
-    "ambient": {
-     "label": "주변광"
+    "texAngle": {
+     "label": "텍스처 각도"
     },
-    "lightHeight": {
-     "label": "조명 높이"
+    "texCrop": {
+     "label": "텍스처 자르기"
     },
-    "lightColor": {
-     "label": "조명 색상"
-    },
-    "glossiness": {
-     "label": "하이라이트 선명도"
+    "texMirror": {
+     "label": "미러"
     },
     "texMode": {
      "label": "텍스처",
@@ -9267,46 +10067,17 @@
       "늘이기"
      ]
     },
+    "texOffset": {
+     "label": "텍스처 오프셋"
+    },
     "texRepeatX": {
      "label": "X 반복"
     },
     "texRepeatY": {
      "label": "Y 반복"
     },
-    "texMirror": {
-     "label": "미러"
-    },
-    "texAngle": {
-     "label": "텍스처 각도"
-    },
-    "texOffset": {
-     "label": "텍스처 오프셋"
-    },
-    "texCrop": {
-     "label": "텍스처 자르기"
-    },
-    "texAnchor": {
-     "label": "텍스처 기준점",
-     "options": [
-      "중심",
-      "모서리"
-     ]
-    },
-    "alight": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
-    },
-    "alZ": {
-     "label": "위치 Z"
-    },
-    "alLight": {
-     "label": "방향"
-    },
-    "alElev": {
-     "label": "고도"
+    "thickness": {
+     "label": "두께"
     }
    }
   },
@@ -9314,6 +10085,9 @@
    "description": "끝없는 터널 안쪽을 레이어로 채우고 그 안을 날아갑니다. 위상은 텍스처를 길이 방향으로 이동시킵니다.",
    "name": "터널",
    "params": {
+    "depth": {
+     "label": "깊이"
+    },
     "fog": {
      "label": "안개"
     },
@@ -9344,9 +10118,6 @@
     "speed": {
      "label": "속도"
     },
-    "twist": {
-     "label": "비틀기"
-    },
     "style": {
      "label": "스타일",
      "options": [
@@ -9354,15 +10125,15 @@
       "표준"
      ]
     },
+    "twist": {
+     "label": "비틀기"
+    },
     "wrapStyle": {
      "label": "스타일",
      "options": [
       "클래식",
       "표준"
      ]
-    },
-    "depth": {
-     "label": "깊이"
     }
    }
   },
@@ -9459,6 +10230,9 @@
     "evolution": {
      "label": "변화"
     },
+    "legacy": {
+     "label": "이전 좌표"
+    },
     "octaves": {
      "label": "옥타브"
     },
@@ -9471,8 +10245,14 @@
     "scale": {
      "label": "크기"
     },
+    "screenSpace": {
+     "label": "화면 공간"
+    },
     "seed": {
      "label": "시드"
+    },
+    "singleAxis": {
+     "label": "단일 축"
     },
     "strength": {
      "label": "강도"
@@ -9480,18 +10260,12 @@
     "stretch": {
      "label": "늘리기"
     },
-    "screenSpace": {
-     "label": "화면 공간"
-    },
     "style": {
      "label": "스타일",
      "options": [
       "클래식",
       "표준"
      ]
-    },
-    "singleAxis": {
-     "label": "단일 축"
     }
    }
   },
@@ -9502,11 +10276,15 @@
     "center": {
      "label": "중심"
     },
+    "edgeStyle": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
     "radius": {
      "label": "반경"
-    },
-    "strength": {
-     "label": "강도"
     },
     "reach": {
      "label": "측정 기준",
@@ -9515,12 +10293,8 @@
       "화면"
      ]
     },
-    "edgeStyle": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
+    "strength": {
+     "label": "강도"
     }
    }
   },
@@ -9534,12 +10308,6 @@
     "blurRadius": {
      "label": "강도"
     },
-    "showMask": {
-     "label": "마스크 표시"
-    },
-    "threshold": {
-     "label": "임계값"
-    },
     "maskColor": {
      "label": "마스크 색상",
      "options": [
@@ -9547,11 +10315,70 @@
       "빨강"
      ]
     },
+    "showMask": {
+     "label": "마스크 표시"
+    },
     "style": {
      "label": "스타일",
      "options": [
       "클래식",
       "표준"
+     ]
+    },
+    "threshold": {
+     "label": "임계값"
+    }
+   }
+  },
+  "vaporize": {
+   "description": "레이어를 위에서 아래로 행 단위로 지우고, 지워진 실루엣을 떠다니는 픽셀 입자나 흩어지는 가로 줄무늬로 바꿉니다. 이들은 레이어 경계 밖으로 떠가며 사라집니다.",
+   "name": "증발",
+   "params": {
+    "colorMode": {
+     "label": "색상 모드",
+     "options": [
+      "먼지 색상",
+      "스프라이트 색상"
+     ]
+    },
+    "density": {
+     "label": "밀도"
+    },
+    "driftAngle": {
+     "label": "이동 방향"
+    },
+    "driftDistance": {
+     "label": "이동 거리"
+    },
+    "dustColor": {
+     "label": "먼지 색상"
+    },
+    "edgeSoftness": {
+     "label": "가장자리 부드러움"
+    },
+    "linesPerStep": {
+     "label": "단계당 줄 수"
+    },
+    "pixelSize": {
+     "label": "픽셀 크기"
+    },
+    "progress": {
+     "label": "진행도"
+    },
+    "seed": {
+     "label": "시드"
+    },
+    "speckLife": {
+     "label": "입자 수명"
+    },
+    "speckSize": {
+     "label": "입자 크기"
+    },
+    "style": {
+     "label": "스타일",
+     "options": [
+      "먼지",
+      "선"
      ]
     }
    }
@@ -9640,17 +10467,27 @@
    "description": "회전과 확대가 가능한 가상 카메라로 360° 파노라마 레이어를 보여줍니다.",
    "name": "360º 뷰어",
    "params": {
+    "alight": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
+    },
+    "eyeDistance": {
+     "label": "거리"
+    },
     "fov": {
      "label": "시야각"
     },
+    "frame": {
+     "label": "프레임 비율"
+    },
+    "mirror": {
+     "label": "미러"
+    },
     "pitch": {
      "label": "피치"
-    },
-    "roll": {
-     "label": "롤"
-    },
-    "yaw": {
-     "label": "요"
     },
     "projection": {
      "label": "출력",
@@ -9659,11 +10496,14 @@
       "파노라마"
      ]
     },
-    "eyeDistance": {
-     "label": "거리"
+    "roll": {
+     "label": "롤"
     },
-    "frame": {
-     "label": "프레임 비율"
+    "scale": {
+     "label": "크기"
+    },
+    "yaw": {
+     "label": "요"
     }
    }
   },
@@ -9701,10 +10541,96 @@
     }
    }
   },
+  "volumetricclouds": {
+   "description": "레이마칭 방식의 3D 볼류메트릭 구름을 렌더링합니다. 방향성 햇빛, 하늘 산란, 바람의 움직임을 지원하며, 품질과 해상도를 조절해 부드러운 실시간 재생이 가능합니다.",
+   "name": "볼류메트릭 구름",
+   "params": {
+    "camera": {
+     "label": "카메라 XY"
+    },
+    "cameraTilt": {
+     "label": "카메라 기울기"
+    },
+    "cameraYaw": {
+     "label": "카메라 요"
+    },
+    "cameraZ": {
+     "label": "카메라 깊이"
+    },
+    "coverage": {
+     "label": "범위"
+    },
+    "density": {
+     "label": "밀도"
+    },
+    "evolution": {
+     "label": "변화"
+    },
+    "height": {
+     "label": "구름 높이"
+    },
+    "lightColor": {
+     "label": "빛 색상"
+    },
+    "quality": {
+     "label": "품질",
+     "options": [
+      "낮음",
+      "중간",
+      "높음",
+      "울트라"
+     ]
+    },
+    "resolution": {
+     "label": "해상도",
+     "options": [
+      "전체",
+      "절반",
+      "4분의 1"
+     ]
+    },
+    "scale": {
+     "label": "크기"
+    },
+    "seed": {
+     "label": "시드"
+    },
+    "shadowColor": {
+     "label": "그림자 색상"
+    },
+    "sky": {
+     "label": "하늘 표시"
+    },
+    "skyHorizon": {
+     "label": "하늘 수평선"
+    },
+    "skyTop": {
+     "label": "하늘 위쪽"
+    },
+    "sunAngle": {
+     "label": "태양 각도"
+    },
+    "sunColor": {
+     "label": "태양 색상"
+    },
+    "sunElevation": {
+     "label": "태양 고도"
+    },
+    "thickness": {
+     "label": "두께"
+    },
+    "wind": {
+     "label": "바람"
+    }
+   }
+  },
   "voronoicells": {
    "description": "무작위로 놓인 점을 중심으로 한 셀 패턴으로 레이어의 불투명한 부분을 채웁니다.",
    "name": "보로노이 셀",
    "params": {
+    "cellScale": {
+     "label": "크기"
+    },
     "color1": {
      "label": "색상 1"
     },
@@ -9720,9 +10646,6 @@
     "phase": {
      "label": "위상"
     },
-    "cellScale": {
-     "label": "크기"
-    },
     "seed": {
      "label": "시드"
     }
@@ -9732,17 +10655,11 @@
    "description": "중심 주위로 소용돌이치듯 레이어를 흐리게 합니다. 가운데가 가장 강하고 반경(화면의 비율)에서 사라집니다. 색수차는 중앙 채널을 기준으로 빨강, 초록, 파랑 채널을 벌립니다.",
    "name": "소용돌이 블러",
    "params": {
-    "center": {
-     "label": "중심"
-    },
-    "strength": {
-     "label": "강도"
-    },
-    "radius": {
-     "label": "반경"
-    },
     "aberration": {
      "label": "색수차"
+    },
+    "center": {
+     "label": "중심"
     },
     "centerChannel": {
      "label": "중앙 채널",
@@ -9751,6 +10668,45 @@
       "초록",
       "파랑"
      ]
+    },
+    "radius": {
+     "label": "반경"
+    },
+    "strength": {
+     "label": "강도"
+    }
+   }
+  },
+  "warmglow": {
+   "description": "레이어를 흐리게 하고 각 색에서 블러와 원본 중 더 어두운 쪽을 남겨, 그림자가 밝은 부분으로 부드럽게 번집니다. 마스크로 효과를 사각형, 타원, 다각형 안으로 제한할 수 있습니다.",
+   "name": "웜 글로우",
+   "params": {
+    "blur": {
+     "label": "레벨"
+    },
+    "feather": {
+     "label": "페더"
+    },
+    "mask": {
+     "label": "마스크",
+     "options": [
+      "없음",
+      "사각형",
+      "타원",
+      "다각형"
+     ]
+    },
+    "maskCenter": {
+     "label": "마스크 위치"
+    },
+    "maskHeight": {
+     "label": "마스크 높이"
+    },
+    "maskWidth": {
+     "label": "마스크 너비"
+    },
+    "sides": {
+     "label": "변"
     }
    }
   },
@@ -9758,17 +10714,8 @@
    "description": "부드러운 프랙탈 노이즈를 따라 레이어를 번지게 해서, 지점마다 길이와 방향이 다른 줄무늬를 만듭니다. 방향은 줄무늬가 흐르는 쪽을 고르고, 단일 축은 줄무늬를 그 방향으로만 제한하며, 편향은 모든 줄무늬를 같은 쪽으로 밉니다.",
    "name": "워프 블러",
    "params": {
-    "parallax": {
-     "label": "시차"
-    },
-    "offset": {
-     "label": "오프셋"
-    },
-    "strength": {
-     "label": "강도"
-    },
-    "evolution": {
-     "label": "변화"
+    "bias": {
+     "label": "편향"
     },
     "direction": {
      "label": "방향",
@@ -9781,11 +10728,23 @@
       "비틀기"
      ]
     },
+    "evolution": {
+     "label": "변화"
+    },
+    "octaves": {
+     "label": "옥타브"
+    },
+    "offset": {
+     "label": "오프셋"
+    },
+    "parallax": {
+     "label": "시차"
+    },
     "scale": {
      "label": "크기"
     },
-    "stretch": {
-     "label": "늘리기"
+    "screenSpace": {
+     "label": "화면 공간"
     },
     "seed": {
      "label": "시드"
@@ -9793,14 +10752,11 @@
     "singleAxis": {
      "label": "단일 축"
     },
-    "screenSpace": {
-     "label": "화면 공간"
+    "strength": {
+     "label": "강도"
     },
-    "octaves": {
-     "label": "옥타브"
-    },
-    "bias": {
-     "label": "편향"
+    "stretch": {
+     "label": "늘리기"
     }
    }
   },
@@ -9811,29 +10767,30 @@
     "angle": {
      "label": "각도"
     },
-    "magnitude": {
-     "label": "크기"
+    "axes": {
+     "label": "스타일",
+     "options": [
+      "클래식",
+      "표준"
+     ]
     },
-    "phase": {
-     "label": "위상"
-    },
-    "spacing": {
-     "label": "간격"
-    },
-    "speed": {
-     "label": "속도"
-    },
-    "warp": {
-     "label": "워프 각도"
-    },
-    "screenSpace": {
-     "label": "화면 공간"
+    "crossMagnitude": {
+     "label": "교차 크기"
     },
     "crossSpacing": {
      "label": "교차 간격"
     },
-    "crossMagnitude": {
-     "label": "교차 크기"
+    "damping": {
+     "label": "감쇠"
+    },
+    "dampingOrigin": {
+     "label": "감쇠 기준점"
+    },
+    "dampingSpace": {
+     "label": "감쇠 간격"
+    },
+    "magnitude": {
+     "label": "크기"
     },
     "origin": {
      "label": "기준점",
@@ -9842,14 +10799,17 @@
       "화면 왼쪽 아래"
      ]
     },
-    "damping": {
-     "label": "감쇠"
+    "phase": {
+     "label": "위상"
     },
-    "dampingSpace": {
-     "label": "감쇠 간격"
+    "screenSpace": {
+     "label": "화면 공간"
     },
-    "dampingOrigin": {
-     "label": "감쇠 기준점"
+    "spacing": {
+     "label": "간격"
+    },
+    "speed": {
+     "label": "속도"
     },
     "style": {
      "label": "스타일",
@@ -9858,12 +10818,8 @@
       "표준"
      ]
     },
-    "axes": {
-     "label": "스타일",
-     "options": [
-      "클래식",
-      "표준"
-     ]
+    "warp": {
+     "label": "워프 각도"
     }
    }
   },
@@ -9908,6 +10864,15 @@
       "끔"
      ]
     },
+    "alight": {
+     "label": "배치",
+     "options": [
+      "클래식",
+      "표준",
+      "표준",
+      "표준"
+     ]
+    },
     "alpha": {
      "label": "알파"
     },
@@ -9946,153 +10911,6 @@
     },
     "zoom": {
      "label": "강도"
-    },
-    "alight": {
-     "label": "배치",
-     "options": [
-      "클래식",
-      "표준",
-      "표준",
-      "표준"
-     ]
-    }
-   }
-  },
-  "ring": {
-   "description": "레이어를 평평한 면의 링에 감쌉니다. 짧은 파이프처럼 빛과 깊이가 있습니다.",
-   "name": "링",
-   "params": {
-    "orientA": {
-     "label": "방향 α"
-    },
-    "orientB": {
-     "label": "방향 β"
-    },
-    "orientG": {
-     "label": "방향 γ"
-    },
-    "rotX": {
-     "label": "X 회전"
-    },
-    "rotY": {
-     "label": "Y 회전"
-    },
-    "rotZ": {
-     "label": "Z 회전"
-    },
-    "radius": {
-     "label": "반경"
-    },
-    "thickness": {
-     "label": "너비"
-    },
-    "height": {
-     "label": "길이"
-    },
-    "smoothing": {
-     "label": "매끄럽게"
-    },
-    "position": {
-     "label": "위치"
-    },
-    "alZ": {
-     "label": "위치 Z"
-    },
-    "scale": {
-     "label": "크기"
-    },
-    "intensity": {
-     "label": "빛 강도"
-    },
-    "shine": {
-     "label": "광택"
-    },
-    "spec": {
-     "label": "반사광"
-    },
-    "ambient": {
-     "label": "주변광"
-    },
-    "lightColor": {
-     "label": "색상"
-    },
-    "lightDir": {
-     "label": "방향"
-    },
-    "lightDepth": {
-     "label": "고도"
-    },
-    "texMirror": {
-     "label": "미러"
-    },
-    "texRepeatX": {
-     "label": "X 반복"
-    },
-    "texRepeatY": {
-     "label": "Y 반복"
-    },
-    "texAngle": {
-     "label": "텍스처 각도"
-    },
-    "texCrop": {
-     "label": "자르기"
-    }
-   }
-  },
-  "warmglow": {
-   "description": "레이어를 흐리게 하고 각 색에서 블러와 원본 중 더 어두운 쪽을 남겨, 그림자가 밝은 부분으로 부드럽게 번집니다. 마스크로 효과를 사각형, 타원, 다각형 안으로 제한할 수 있습니다.",
-   "name": "웜 글로우",
-   "params": {
-    "blur": {
-     "label": "레벨"
-    },
-    "mask": {
-     "label": "마스크",
-     "options": [
-      "없음",
-      "사각형",
-      "타원",
-      "다각형"
-     ]
-    },
-    "maskCenter": {
-     "label": "마스크 위치"
-    },
-    "maskWidth": {
-     "label": "마스크 너비"
-    },
-    "maskHeight": {
-     "label": "마스크 높이"
-    },
-    "sides": {
-     "label": "변"
-    },
-    "feather": {
-     "label": "페더"
-    }
-   }
-  },
-  "brokenglass": {
-   "description": "가운데 근처를 맞은 유리창처럼 화면을 깨뜨립니다. 충격 지점에서 금이 뻗어 나가고 조각마다 조금씩 밀리고 돌아갑니다. 파편는 몇 조각으로 깨지고 얼마나 멀리 움직일지 정합니다.",
-   "name": "깨진 유리",
-   "params": {
-    "debris": {
-     "label": "파편"
-    }
-   }
-  },
-  "stabilizer": {
-   "description": "흔들리는 비디오 레이어를 안정시킵니다. 낮음, 보통, 높음 중에서 고르면 클립의 카메라 움직임을 한 번 측정해 프로젝트와 함께 저장하고, 흔들림을 거스르도록 화면을 이동하고 회전시키며 가장자리가 보이지 않을 만큼만 확대합니다. 높은 단계일수록 화면이 더 안정됩니다.",
-   "name": "스태빌라이저",
-   "params": {
-    "stabilization": {
-     "label": "안정화",
-     "options": [
-      "끄기",
-      "낮음",
-      "보통",
-      "높음"
-     ]
     }
    }
   }

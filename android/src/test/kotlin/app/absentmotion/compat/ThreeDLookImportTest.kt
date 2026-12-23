@@ -10,7 +10,6 @@ import java.io.File
 import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.hypot
-import kotlin.math.pow
 
 class ThreeDLookImportTest {
     private val pack = File("../shared/assets/effects")
@@ -143,24 +142,26 @@ class ThreeDLookImportTest {
         assertEquals(1f, migrate(alight("box", p("texStretch", "bool", "false"))).floats("texMode")[0])
     }
 
-    @Test fun untouchedCombinedViewerLeavesThePanoramaAndFlattenedOneLooksThroughIt() {
+    @Test fun untouchedCombinedViewerLeavesThePanoramaAndFlattenedOneLooksThroughAMirroredCamera() {
         val panorama = migrate(alight("vrcombined"))
         assertEquals("absent.viewer360", panorama["id"])
         assertEquals(1f, panorama.floats("projection")[0])
-        assertEquals(listOf(0f, 0f, 0f), listOf("yaw", "pitch", "roll").map { panorama.floats(it)[0] })
+        assertEquals(listOf(90f, 0f, 0f), listOf("yaw", "pitch", "roll").map { panorama.floats(it)[0] })
+        assertEquals(listOf(1f, 120f), listOf("alight", "fov").map { panorama.floats(it)[0] })
+        assertEquals("true", panorama.text("mirror"))
         val view = migrate(alight("vrcombined", p("flatten", "bool", "true") + p("dist", "float", "1.25") + p("w", "float", "20") + p("h", "float", "14.75")))
         assertEquals(0f, view.floats("projection")[0])
-        assertEquals(0.25f, view.floats("eyeDistance")[0], 1e-6f)
+        assertEquals(1.25f, view.floats("eyeDistance")[0], 1e-6f)
         assertEquals(20f / 14.75f, view.floats("frame")[0], 1e-4f)
     }
 
-    @Test fun playerLooksFromTheCentreOfTheSphereThroughA16By9Frame() {
+    @Test fun playerUsesAlightsWideCameraThroughA16By9Frame() {
         val e = migrate(alight("vrplayer"))
         assertEquals(listOf(90f, 0f, 0f), listOf("yaw", "pitch", "roll").map { e.floats(it)[0] })
-        assertEquals(listOf(0f, 0f, 1.7778f, 70f), listOf("projection", "eyeDistance", "frame", "fov").map { e.floats(it)[0] })
+        assertEquals(listOf(0f, 1f, 1.7778f, 120f, 1f, 1f), listOf("projection", "eyeDistance", "frame", "fov", "scale", "alight").map { e.floats(it)[0] })
         val zoomed = migrate(alight("vrplayer", p("scale", "float", "1.25") + p("aspectRatio", "int", "1") + p("dist", "float", "1.5")))
-        assertEquals(70f * 1.25f.pow(-0.8f), zoomed.floats("fov")[0], 1e-3f)
-        assertEquals(0.5f, zoomed.floats("eyeDistance")[0], 1e-6f)
+        assertEquals(1.25f, zoomed.floats("scale")[0], 1e-6f)
+        assertEquals(1.5f, zoomed.floats("eyeDistance")[0], 1e-6f)
         assertEquals(1.3333f, zoomed.floats("frame")[0], 1e-4f)
     }
 
@@ -194,7 +195,7 @@ class ThreeDLookImportTest {
 
     @Test fun oldSpherizeSwitchesItsDirectLightWithAlightsLightSwitch() {
         val lit = migrate(alight("spherize"))
-        near(listOf(2f, 0.975f, 0.025f, 1.886f, 45f, 0f), listOf("lighting", "shading", "ambient", "lightHeight", "light", "shine").map { lit.floats(it)[0] })
+        near(listOf(2f, 1f, 0f, 1.886f, 45f, 0f), listOf("lighting", "shading", "ambient", "lightHeight", "light", "shine").map { lit.floats(it)[0] })
         val flat = migrate(alight("spherize", p("enableLight", "bool", "false")))
         near(listOf(0f, 0f), listOf("lighting", "shading").map { flat.floats(it)[0] })
         val aimed = migrate(alight("spherize", p("lightDir", "vec2", "115,-100") + p("lightDepth", "float", "225") + p("lightColor", "color", "#FF3366CC")))
@@ -229,10 +230,11 @@ class ThreeDLookImportTest {
         assertEquals(inverted, listOf("rotX", "rotY", "rotZ").map { real.floats(it)[0] })
     }
 
-    @Test fun flipShowsItsMirroredBackFarBehindItsPivot() {
+    @Test fun flipShowsItsMirroredBackWithDepthTravel() {
         val r = result(alight("flip3", p("angle", "float", "900") + p("crop", "float", "1.25") + p("zdist", "float", "2.5") + p("pivot", "vec2", "40,-25") + p("solid", "bool", "true")))
         val e = r.scene.node.children.single { it.name == "shape" }.children.single { it.name == "effect" }
-        near(listOf(-900f, 0f, 2f, 1.25f, 1.25f, 2.5f, 0.633f), listOf("rotY", "back", "texMode", "texRepeatX", "texRepeatY", "pivotDepth", "perspective").map { e.floats(it)[0] })
+        near(listOf(-900f, 0f, 2f, 1.25f, 1.25f, 2.5f, 0.633f), listOf("rotY", "back", "texMode", "texRepeatX", "texRepeatY", "depthTravel", "perspective").map { e.floats(it)[0] })
+        assertTrue(e.children.none { it["name"] == "pivotDepth" })
         near(listOf(40f, 25f), e.floats("pivot"))
         assertTrue(r.dropped.toString(), r.dropped.any { it.endsWith("solid") })
         val plain = migrate(alight("flip"))

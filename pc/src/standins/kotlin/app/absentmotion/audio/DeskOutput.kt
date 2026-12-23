@@ -5,10 +5,15 @@ import javax.sound.sampled.AudioSystem
 import javax.sound.sampled.DataLine
 import javax.sound.sampled.SourceDataLine
 
-internal class DeskOutput {
+internal class DeskOutput(
+    private val openLine: (AudioFormat, Int) -> SourceDataLine = ::openAnyLine,
+) {
     @Volatile private var line: SourceDataLine? = null
     @Volatile private var accepting = false
     private var bytes = ByteArray(0)
+    private var base = 0L
+    private var fed = 0L
+    private var capped = false
     var written = 0L
         private set
 
@@ -16,18 +21,16 @@ internal class DeskOutput {
         val opened = line ?: run {
             val r = nativeRate
             val format = AudioFormat(r.toFloat(), 16, 2, true, false)
-            AudioSystem.getSourceDataLine(format).also {
-                it.open(format, r * BUFFER_MS / 1000 * 4)
-                line = it
-            }
+            openLine(format, maxOf(wanted, r * BUFFER_MS / 1000 * 4)).also { line = it }
         }
         opened.flush()
-        written = opened.longFramePosition
+        written = base + opened.longFramePosition
+        fed = 0
         accepting = true
     }
 
     fun write(block: FloatArray, frames: Int): Boolean {
-        val l = line?.takeIf { accepting } ?: return false
+        var l = line?.takeIf { accepting } ?: return false
         if (bytes.size < frames * 4) bytes = ByteArray(frames * 4)
         val sink = capture
         sink?.invoke(block, frames)
@@ -37,22 +40,49 @@ internal class DeskOutput {
             bytes[2 * i] = v.toByte()
             bytes[2 * i + 1] = (v shr 8).toByte()
         }
+        if (fed * 4 > l.bufferSize && !capped && l.bufferSize < MAX_FRAMES * 4 && l.isRunning && l.available() >= l.bufferSize - frames * 4) {
+            l = grow(l) ?: return false
+        }
         var off = 0
+        var restarted = false
         while (off < frames * 4 && accepting) {
             val n = l.write(bytes, off, frames * 4 - off)
             if (!accepting) return false
+            if (n == 0 && !restarted && !l.isRunning) {
+                restarted = true
+                synchronized(this) {
+                    if (!accepting || line !== l) return false
+                    if (!l.isRunning) l.start()
+                }
+                continue
+            }
             check(n > 0) { "Audio output closed" }
             off += n
         }
         return synchronized(this) {
             if (!accepting || line !== l) return false
             written += frames
+            fed += frames
             if (!l.isRunning) l.start()
             true
         }
     }
 
-    fun position(): Long = line?.longFramePosition ?: 0L
+    fun position(): Long = line?.let { base + it.longFramePosition } ?: 0L
+
+    @Synchronized private fun grow(old: SourceDataLine): SourceDataLine? {
+        if (!accepting || line !== old) return null
+        val format = old.format
+        val size = minOf(old.bufferSize * 2, MAX_FRAMES * 4)
+        runCatching { old.stop(); old.close() }
+        base = written
+        fed = 0
+        val fresh = runCatching { openLine(format, size) }.getOrElse { openLine(format, old.bufferSize) }
+        if (fresh.bufferSize <= old.bufferSize) capped = true
+        wanted = maxOf(wanted, fresh.bufferSize)
+        line = fresh
+        return fresh
+    }
 
     @Synchronized fun stop() {
         accepting = false
@@ -67,6 +97,8 @@ internal class DeskOutput {
 
     companion object {
         const val BUFFER_MS = 39
+        const val MAX_FRAMES = 8192
+        @Volatile internal var wanted = 0
 
         @Volatile var capture: ((FloatArray, Int) -> Unit)? = null
 
@@ -83,6 +115,21 @@ internal class DeskOutput {
         }
 
         fun warm() { Thread({ nativeRate }, "am-audio-warm").apply { isDaemon = true; start() } }
+
+        private val PreferredMixers = listOf("default", "pipewire", "pulse")
+
+        internal fun openAnyLine(format: AudioFormat, size: Int): SourceDataLine {
+            val first = runCatching { AudioSystem.getSourceDataLine(format).also { it.open(format, size) } }
+            first.getOrNull()?.let { return it }
+            val info = DataLine.Info(SourceDataLine::class.java, format)
+            val mixers = runCatching { AudioSystem.getMixerInfo().toList() }.getOrDefault(emptyList())
+                .sortedBy { m -> PreferredMixers.indexOfFirst { m.name.lowercase().contains(it) }.let { if (it < 0) PreferredMixers.size else it } }
+            for (m in mixers) {
+                val line = runCatching { AudioSystem.getMixer(m).takeIf { it.isLineSupported(info) }?.getLine(info) as? SourceDataLine }.getOrNull() ?: continue
+                if (runCatching { line.open(format, size) }.isSuccess) return line
+            }
+            throw first.exceptionOrNull() ?: IllegalStateException("No audio output")
+        }
     }
 }
 

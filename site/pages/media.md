@@ -8,6 +8,8 @@ summary: Add photos and videos, change their speed with a ruler or a curve, reve
 
 Open the **Media** tab of the [Add menu](@add-menu) and tap a picture or video. It is added at the playhead and sized to fit the canvas, with the file's rotation respected. A video lasts as long as the file. You can also use **Camera** in the same tab to shoot something new.
 
+With a keyboard, {{keys:cmd V}} adds a picture, GIF, video or https link that you copied, for example with **Copy image** in a browser, at the playhead. A layer you copied in AbsentMotion is pasted instead, until you copy something else. You can also drag pictures and videos in from a browser or a folder: on a computer, drop them on the **Media** panel to add them to the media list only, on the timeline to add them at that time, or anywhere else to add them at the playhead. On a tablet, drag them from another app in split screen. A GIF stays animated.
+
 Photos and videos are rectangles with a picture fill, so all shape tools work on them: **Transform**, **Frame & Shadow**, **Opacity**, effects and so on.
 
 By default the app keeps a copy of added media inside the project (the setting **Keep a copy of imported media in the project**). Files over 32 MB show "Copying ... into the project..." while the copy is made. If there is not enough free space the project keeps using the original file instead.
@@ -22,18 +24,18 @@ To fit a picture to the canvas, use the layer menu: **Fit to Canvas** shows the 
 
 ## Speed
 
-Select a video or sound clip and tap **Speed** (the first small button of the tool grid). The **Time Remapping** panel opens. It has tabs at the top: **Normal**, **Curve** and, for videos, **Remap**. It opens on **Curve** when the clip already has a speed curve, and on **Remap** when Time Remap is on.
+Select a video or sound clip and tap **Speed** (the first small button of the tool grid). The **Time Remapping** panel opens. It has tabs at the top: **Normal**, **Curve** and, for videos, **Remap**. It opens on **Remap** when Time Remap is on, and on **Normal** otherwise.
 
 ### Normal
 
 - The buttons at the top set the start or the end of the clip to the playhead **without** trimming the video: the speed changes so that the same part of the video fits the new length. Only the buttons that fit where the playhead is are shown: **Extend the start to the playhead** before the clip, **Trim start** and **Trim end** inside it, **Extend the end to the playhead** after it.
-- The ruler sets one speed for the whole clip, from 0.05x to 100x. Drag it sideways; it clicks at 1x.
+- The ruler sets one speed for the whole clip, from 0.05x to 100x. Drag it sideways; it clicks at 1x. To change the speed over time, tap the **keyframe** button on the left, then move the playhead and change the speed again: the clip speeds up or slows down between the keyframes.
 - The box next to the ruler shows the speed and a small picture that changes with it: a snail, a turtle, a walking person, a rabbit, a horse and, at the top, a cheetah. Double-tap the box to type an exact value.
 - Under the ruler are the chips **Smooth**, **Reverse**, **Freeze Frame** and **Keep Pitch**. They are described below.
 
 ![The Time Remapping panel, Normal tab: the tabs (1), the buttons that set the start or the end (2), the ruler with the speed (3) and Smooth, Reverse and Freeze Frame (4).](img/media-speed.webp)
 
-When the clip has a curve, the ruler shows its average speed. Changing it makes the whole curve faster or slower and keeps its shape.
+A speed curve is made of speed keyframes too, so with a curve the ruler changes the speed at the playhead.
 
 The sound of a clip follows its speed, so its pitch changes with it. Turn on **Keep Pitch** to keep its pitch instead: the sound is stretched to the new length.
 

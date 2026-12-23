@@ -21,7 +21,10 @@ cmake --build $Build --parallel 6
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 New-Item -ItemType Directory -Force $Out | Out-Null
 Copy-Item (Join-Path $Build 'AbsentMotionSetup.exe') (Join-Path $Out 'AbsentMotionSetup.exe') -Force
-if ($StubOnly) { exit 0 }
+if ($StubOnly) {
+    Copy-Item (Join-Path $Build 'AbsentMotion.exe') (Join-Path $Out 'AbsentMotion.exe') -Force
+    exit 0
+}
 $exe = Join-Path $Out "AbsentMotion-$Version-windows-x64-setup.exe"
 $extra = @()
 if ($Xpress) { $extra += '--xpress' }

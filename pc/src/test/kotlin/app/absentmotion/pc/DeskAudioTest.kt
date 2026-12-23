@@ -94,9 +94,10 @@ class DeskAudioTest {
         assertEquals(0, lag)
         val (down, _) = decodeAll(surround)
         val stereo = floats("-i", surround.path, "-ac", "2")
+        val peak = (1 + 2 * kotlin.math.sqrt(0.5)).toFloat()
         for (f in 0 until stereo.size / 2 step 97) {
-            assertEquals((stereo[2 * f] * 32767f).toInt().toDouble(), down[2 * f].toDouble(), 1.0)
-            assertEquals((stereo[2 * f + 1] * 32767f).toInt().toDouble(), down[2 * f + 1].toDouble(), 1.0)
+            assertEquals((stereo[2 * f] / peak * 32767f).toInt().toDouble(), down[2 * f].toDouble(), 1.0)
+            assertEquals((stereo[2 * f + 1] / peak * 32767f).toInt().toDouble(), down[2 * f + 1].toDouble(), 1.0)
         }
     }
 
@@ -353,5 +354,149 @@ class DeskAudioTest {
         clock.submittedFrames = 4800
         for (i in 1L..6L) clock.observe(i * 480, i * 10_000_000)
         assertEquals(1100.0, clock.positionMs(3_000_000_000L)!!, 1e-6)
+    }
+
+    @Test fun desktopOutputRestartsStoppedLineWhenWriteReturnsZero() {
+        var running = false
+        var doIo = true
+        var dead = false
+        var starts = 0
+        var framesWritten = 0L
+        lateinit var output: DeskOutput
+        var stopOnWrite = false
+        val fake = java.lang.reflect.Proxy.newProxyInstance(
+            javax.sound.sampled.SourceDataLine::class.java.classLoader,
+            arrayOf(javax.sound.sampled.SourceDataLine::class.java),
+        ) { _, method, args ->
+            when (method.name) {
+                "start" -> { starts++; running = true; doIo = true; null }
+                "stop" -> { running = false; doIo = false; null }
+                "flush", "close", "open" -> null
+                "isRunning" -> running
+                "getLongFramePosition" -> framesWritten
+                "getBufferSize" -> 7488
+                "available" -> 0
+                "write" -> {
+                    val len = args[2] as Int
+                    if (stopOnWrite) { stopOnWrite = false; output.stop(); 0 }
+                    else if (dead || !doIo) 0
+                    else { framesWritten += len / 4; len }
+                }
+                else -> error("Unexpected call: ${method.name}")
+            }
+        } as javax.sound.sampled.SourceDataLine
+        output = DeskOutput { _, _ -> fake }
+        val block = FloatArray(512 * 2)
+
+        output.open()
+        assertTrue(output.write(block, 512))
+        assertEquals(1, starts)
+        assertEquals(512L, output.written)
+        output.stop()
+
+        output.open()
+        assertTrue(output.write(block, 512))
+        assertEquals(2, starts)
+        assertEquals(1024L, output.written)
+
+        stopOnWrite = true
+        assertTrue(!output.write(block, 512))
+        assertEquals(2, starts)
+
+        output.open()
+        dead = true
+        val failed = runCatching { output.write(block, 512) }
+        assertTrue(failed.exceptionOrNull() is IllegalStateException)
+        assertEquals(3, starts)
+        output.close()
+    }
+
+    @Test fun desktopOutputGrowsItsBufferWhenItRunsDry() {
+        val sizes = mutableListOf<Int>()
+        val played = mutableListOf<Long>()
+        var dry = false
+        fun line(size: Int): javax.sound.sampled.SourceDataLine {
+            var running = false
+            var frames = 0L
+            return java.lang.reflect.Proxy.newProxyInstance(
+                javax.sound.sampled.SourceDataLine::class.java.classLoader,
+                arrayOf(javax.sound.sampled.SourceDataLine::class.java),
+            ) { _, method, args ->
+                when (method.name) {
+                    "start" -> { running = true; null }
+                    "stop" -> { running = false; null }
+                    "flush", "close" -> null
+                    "isRunning" -> running
+                    "getLongFramePosition" -> frames
+                    "getBufferSize" -> size
+                    "getFormat" -> javax.sound.sampled.AudioFormat(48_000f, 16, 2, true, false)
+                    "available" -> if (dry) size else 0
+                    "write" -> { val len = args[2] as Int; frames += len / 4; len }
+                    else -> error("Unexpected call: ${method.name}")
+                }
+            } as javax.sound.sampled.SourceDataLine
+        }
+        DeskOutput.wanted = 0
+        val output = DeskOutput { _, size -> sizes += size; line(size) }
+        val block = FloatArray(512 * 2)
+        output.open()
+        repeat(8) { assertTrue(output.write(block, 512)) }
+        assertEquals(1, sizes.size)
+        dry = true
+        repeat(40) { assertTrue(output.write(block, 512)); played += output.position() }
+        dry = false
+        assertEquals(DeskOutput.MAX_FRAMES * 4, sizes.last())
+        assertTrue("buffer only grows", sizes.zipWithNext().all { (a, b) -> b > a })
+        assertTrue("position never goes back", played.zipWithNext().all { (a, b) -> b >= a })
+        assertEquals(48L * 512, output.written)
+        assertEquals(output.written, output.position())
+        val opens = sizes.size
+        repeat(8) { assertTrue(output.write(block, 512)) }
+        assertEquals(opens, sizes.size)
+        output.close()
+    }
+
+    @Test fun desktopOutputSurvivesRepeatedPauseAndResume() {
+        val probe = runCatching {
+            val rate = DeskOutput.nativeRate
+            val format = javax.sound.sampled.AudioFormat(rate.toFloat(), 16, 2, true, false)
+            javax.sound.sampled.AudioSystem.getSourceDataLine(format).apply { open(format, rate * DeskOutput.BUFFER_MS / 1000 * 4); close() }
+            true
+        }.getOrDefault(false)
+        org.junit.Assume.assumeTrue("requires an audio output device", probe)
+        DeskOutput.capture = { _, _ -> }
+        val output = DeskOutput()
+        val block = FloatArray(512 * 2)
+        try {
+            repeat(8) { round ->
+                val stop = java.util.concurrent.atomic.AtomicBoolean(false)
+                val wrote = java.util.concurrent.atomic.AtomicInteger(0)
+                val failure = java.util.concurrent.atomic.AtomicReference<Throwable?>()
+                val writer = Thread({
+                    try {
+                        output.open()
+                        while (!stop.get()) {
+                            if (!output.write(block, 512)) break
+                            wrote.incrementAndGet()
+                        }
+                    } catch (e: Throwable) {
+                        if (!stop.get()) failure.set(e)
+                    }
+                }, "am-output-test")
+                writer.start()
+                Thread.sleep(160)
+                stop.set(true)
+                output.stop()
+                writer.join(3000)
+                assertTrue("writer hung on round $round", !writer.isAlive)
+                val error = failure.get()
+                assertTrue("round $round failed: $error", error == null)
+                assertTrue("round $round wrote no blocks", wrote.get() > 0)
+                Thread.sleep(40)
+            }
+        } finally {
+            DeskOutput.capture = null
+            output.close()
+        }
     }
 }

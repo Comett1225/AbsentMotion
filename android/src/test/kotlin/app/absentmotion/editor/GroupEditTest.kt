@@ -1,5 +1,6 @@
 package app.absentmotion.editor
 
+import app.absentmotion.R
 import app.absentmotion.model.Layer
 import app.absentmotion.model.NumberRef
 import app.absentmotion.model.PropRef
@@ -50,6 +51,13 @@ class GroupEditTest {
         assertEquals(1, back.media.count { it.uri == "file:///a.png" })
     }
 
+    @Test fun deletingTheLastUserOfAPictureInsideAGroupDropsThePicture() {
+        val grouped = start.grouped(setOf(1, 2), null, 100, "G")
+        val inside = grouped.focused(listOf(100))!!
+        assertTrue(grouped.withFocused(listOf(100), inside.update(2) { it.withLabel("Kept") }).media.any { it.uri == "file:///a.png" })
+        assertTrue(grouped.withFocused(listOf(100), inside.remove(1)).media.none { it.uri == "file:///a.png" })
+    }
+
     @Test fun nestedGroupsOpenAndWriteBack() {
         val inner = start.grouped(setOf(1, 2), null, 100, "G1")
         val outer = inner.grouped(setOf(100, 3), null, 200, "G2")
@@ -91,7 +99,7 @@ class GroupEditTest {
         val grouped = start.grouped(setOf(1, 2), null, 100, "G")
         val group = grouped.layer(100)!!
         val moved = grouped.update(100) { Layer(it.node.withChild("transform", at(540f + 40f, 960f - 20f))) }
-        assertTrue(!moved.layer(100)!!.ungroupLosesStyle())
+        assertTrue(!moved.ungroupLosesStyle(100))
         val back = moved.ungrouped(100)!!
         assertEquals(start.layer(1)!!.location[0] + 40f, back.layer(1)!!.location[0], 0.5f)
         assertEquals(start.layer(1)!!.location[1] - 20f, back.layer(1)!!.location[1], 0.5f)
@@ -118,11 +126,91 @@ class GroupEditTest {
         assertNull(back.layer(5)!!.node.child("transform")!!.child("opacity")!!.child("valueLink"))
     }
 
+    @Test fun ungroupKeepsLayersFollowingANullInsideTheGroup() {
+        val swinging = XmlNode("transform", children = listOf(XmlNode("location", children = listOf(
+            XmlNode("kf", linkedMapOf("t" to "0", "v" to "300,400,0")), XmlNode("kf", linkedMapOf("t" to "1", "v" to "500,400,0"))))))
+        val before = Scene(sceneOf(shapeNode("nullobj", id = 6, end = 3000, children = listOf(swinging)),
+            shapeNode(id = 7, end = 3000, parent = 6, children = listOf(at(10f, 0f))), width = 1080, height = 1920).node.with("totalTime", "3000"))
+        val moved = before.grouped(setOf(6, 7), null, 100, "G").update(100) { Layer(it.node.withChild("transform", at(540f + 40f, 960f - 20f))) }
+        val back = moved.ungrouped(100)!!
+        assertEquals("6", back.layer(7)!!.node["parent"])
+        for (ms in listOf(0, 1500, 3000)) {
+            val was = before.place(before.layer(7)!!, ms)
+            val now = back.place(back.layer(7)!!, ms)
+            assertEquals("x at $ms", was.x + 40f, now.x, 0.5f)
+            assertEquals("y at $ms", was.y - 20f, now.y, 0.5f)
+        }
+    }
+
+    @Test fun ungroupOfAScaledGroupKeepsTheSizeOfALayerThatLocksItsParentsScale() {
+        val helper = XmlNode("effect", linkedMapOf("id" to "absent.parenthelper"), listOf(XmlNode("property", linkedMapOf("name" to "scaleMode", "type" to "int", "value" to "1"))))
+        val before = Scene(sceneOf(shapeNode("nullobj", id = 6, end = 3000, children = listOf(at(300f, 400f))),
+            shapeNode(id = 7, end = 3000, parent = 6, children = listOf(at(10f, 0f), helper)), width = 1080, height = 1920).node.with("totalTime", "3000"))
+        val big = before.grouped(setOf(6, 7), null, 100, "G").update(100) { g ->
+            Layer(g.node.withChild("transform", XmlNode("transform", children = listOf(XmlNode("location", mapOf("value" to "540,960,0")), XmlNode("scale", mapOf("value" to "2,2"))))))
+        }
+        val back = big.ungrouped(100)!!
+        assertEquals(2f, back.place(back.layer(7)!!, 0).sx, 0.01f)
+        assertEquals(2f, back.place(back.layer(6)!!, 0).sx, 0.01f)
+    }
+
+    @Test fun ungroupOfAGroupStretchedOneWayKeepsAChildOfATurnedNullInPlace() {
+        val turned = XmlNode("transform", children = listOf(XmlNode("location", mapOf("value" to "300,400,0")), XmlNode("rotation", mapOf("value" to "90"))))
+        val before = Scene(sceneOf(shapeNode("nullobj", id = 6, end = 3000, children = listOf(turned)),
+            shapeNode(id = 7, end = 3000, parent = 6, children = listOf(at(20f, 0f))), width = 1080, height = 1920).node.with("totalTime", "3000"))
+        val wide = before.grouped(setOf(6, 7), null, 100, "G").update(100) { g ->
+            Layer(g.node.withChild("transform", XmlNode("transform", children = listOf(XmlNode("location", mapOf("value" to "540,960,0")), XmlNode("scale", mapOf("value" to "2,1"))))))
+        }
+        val back = wide.ungrouped(100)!!
+        val was = before.place(before.layer(7)!!, 0)
+        val now = back.place(back.layer(7)!!, 0)
+        assertEquals(540f + 2f * (was.x - 540f), now.x, 0.5f)
+        assertEquals(was.y, now.y, 0.5f)
+    }
+
+    @Test fun aRenumberedGroupWithItsOwnNoiseSeedIsStillPlain() {
+        val grouped = start.grouped(setOf(1, 2), null, 100, "G").update(100) { Layer(it.node.with("noiseId", "5")) }
+        assertTrue(!grouped.ungroupLosesStyle(100))
+    }
+
     @Test fun ungroupOfAStyledGroupAsksFirstAndStillWorks() {
         val grouped = start.grouped(setOf(1, 2), null, 100, "G").update(100) { Layer(it.node.with("opacity", "0.5")) }
-        assertTrue(grouped.layer(100)!!.ungroupLosesStyle())
+        assertTrue(grouped.ungroupLosesStyle(100))
         val back = grouped.ungrouped(100)!!
         assertEquals(listOf(1L, 2L, 3L), back.layers.map { it.id })
+    }
+
+    @Test fun aGroupWithThreeDLayersIsNotUngroupedAndKeepsItsLook() {
+        val tilted = start.update(2) { it.withTilt(10f, 0f) }.grouped(setOf(1, 2), null, 100, "G").update(100) { Layer(it.node.with("opacity", "0.5")) }
+        assertTrue(!tilted.layer(100)!!.canUngroup)
+        assertNull(tilted.ungrouped(100))
+        val camera = start.grouped(setOf(1, 2), null, 100, "G").update(100) { g ->
+            Layer(g.node.withChild("scene", g.nested!!.add(Layer(shapeNode("camera", id = 7, end = 1000))).node))
+        }
+        assertTrue(!camera.layer(100)!!.canUngroup)
+        assertNull(camera.ungrouped(100))
+        val deep = start.grouped(setOf(1, 2), null, 100, "G").update(100) { Layer(it.node.withChild("transform", XmlNode("transform", children = listOf(XmlNode("location", mapOf("value" to "540,960,-200")))))) }
+        assertTrue(!deep.layer(100)!!.canUngroup)
+        assertNull(deep.ungrouped(100))
+        assertTrue(start.grouped(setOf(1, 2), null, 100, "G").layer(100)!!.canUngroup)
+    }
+
+    @Test fun ungroupAsksWhenAMaskClipsTheGroup() {
+        val grouped = start.grouped(setOf(1, 2), null, 100, "G")
+        assertTrue(!grouped.ungroupLosesStyle(100))
+        val masked = grouped.update(3) { Layer(it.node.with("clippingMask", "true")) }
+        assertTrue(masked.ungroupLosesStyle(100))
+        assertEquals(R.string.ungroup_mask_above, masked.ungroupQuestion(100))
+        assertEquals(R.string.ungroup_loses_style, masked.update(100) { it.withTilt(5f, 0f) }.ungroupQuestion(100))
+    }
+
+    @Test fun ungroupDoesNotAskForATrimmedSplitOrFastGroup() {
+        val grouped = start.grouped(setOf(1, 2), null, 100, "G")
+        val split = grouped.update(100) { Layer(it.node.with("startTime", "1500").with("inTime", "1500").with("retimeLength", "3000")) }
+        assertTrue(!split.ungroupLosesStyle(100))
+        assertTrue(!grouped.update(100) { Layer(it.node.with("speed", "2").with("endTime", "1500")) }.ungroupLosesStyle(100))
+        assertTrue(grouped.update(100) { Layer(it.node.with("speed", "2").withChild("speedMap", XmlNode.parse("""<speedMap><kf t="0" v="1"/><kf t="1" v="2"/></speedMap>"""))) }.ungroupLosesStyle(100))
+        assertTrue(grouped.update(100) { it.withTilt(5f, 0f) }.ungroupLosesStyle(100))
     }
 
     @Test fun ungroupOfAFastGroupKeepsEveryLayerAndShortensIt() {

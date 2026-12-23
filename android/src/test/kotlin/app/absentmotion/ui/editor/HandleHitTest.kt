@@ -33,4 +33,10 @@ class HandleHitTest {
     @Test fun reachScalesWithScreenDensity() {
         assertEquals(90f, HandleHit.reach(square(900f), 3f), 0f)
     }
+
+    @Test fun aLayerShrunkToAPointHasNoHandleSoATouchOnItMovesOrPinchesIt() {
+        val point = List(8) { Offset(50f, 50f) }
+        assertEquals(-1, HandleHit.at(point, Offset(50f, 50f), HandleHit.reach(point.take(4), 1f)))
+        assertEquals(-1, HandleHit.at(emptyList(), Offset(50f, 50f), 20f))
+    }
 }

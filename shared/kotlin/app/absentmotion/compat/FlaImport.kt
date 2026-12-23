@@ -135,7 +135,7 @@ fun flaSound(data: ByteArray): Pair<ByteArray, String>? {
 
 private const val MaxPixels = 40_000_000L
 
-private fun png(width: Int, height: Int, rgba: ByteArray): ByteArray {
+internal fun png(width: Int, height: Int, rgba: ByteArray): ByteArray {
     val out = ByteArrayOutputStream()
     fun chunk(type: String, body: ByteArray) {
         val head = type.toByteArray(Charsets.US_ASCII)
@@ -276,11 +276,12 @@ private class FlaReader(private val files: Map<String, String>, private val maxL
     private val building = HashSet<String>()
     private val audio = ArrayList<XmlNode>()
     private var fps = 24
+    private var frameRate = 24.0
     private var layers = 0
 
     private fun count(part: FlaPart, n: Int = 1) { if (n > 0) counts[part] = (counts[part] ?: 0) + n }
 
-    private fun ms(frame: Int): Int = floor(frame * 1000.0 / fps).toInt()
+    private fun ms(frame: Int): Int = floor(frame * 1000.0 / frameRate).toInt()
 
     private fun endMs(frame: Int): Int = ms(frame) - 1
 
@@ -290,7 +291,8 @@ private class FlaReader(private val files: Map<String, String>, private val maxL
         val doc = parse("DOMDocument.xml") ?: throw IllegalArgumentException("DOMDocument.xml")
         val width = (doc["width"]?.toDoubleOrNull() ?: 550.0).roundToInt().coerceIn(1, 16384)
         val height = (doc["height"]?.toDoubleOrNull() ?: 400.0).roundToInt().coerceIn(1, 16384)
-        fps = (doc["frameRate"]?.toDoubleOrNull() ?: 24.0).roundToInt().coerceIn(1, 240)
+        frameRate = (doc["frameRate"]?.toDoubleOrNull()?.takeIf { it.isFinite() } ?: 24.0).coerceIn(1.0, 240.0)
+        fps = frameRate.roundToInt()
         val background = color(doc["backgroundColor"] ?: "#FFFFFF", 1.0)
         doc.child("media")?.children?.forEach { item -> item["name"]?.let { items[it] = item } }
         for (path in files.keys.filter { it.startsWith("LIBRARY/") }.sorted()) {
@@ -558,12 +560,21 @@ private class FlaReader(private val files: Map<String, String>, private val maxL
         ))
     }
 
+    private fun bitmapBounds(item: XmlNode): DoubleArray {
+        val left = (item["frameLeft"]?.toDoubleOrNull() ?: 0.0) / 20
+        val top = (item["frameTop"]?.toDoubleOrNull() ?: 0.0) / 20
+        val right = (item["frameRight"]?.toDoubleOrNull() ?: 0.0) / 20
+        val bottom = (item["frameBottom"]?.toDoubleOrNull() ?: 0.0) / 20
+        return doubleArrayOf(left, top, right - left, bottom - top)
+    }
+
     private fun bitmapItem(name: String?): Pair<String, XmlNode>? {
         val item = items[name ?: return null]?.takeIf { it.name == "DOMBitmapItem" } ?: return null
         val href = item["bitmapDataHRef"] ?: return null
         val uri = FLA_MEDIA + href
-        val w = (item["frameRight"]?.toDoubleOrNull() ?: 0.0) / 20
-        val h = (item["frameBottom"]?.toDoubleOrNull() ?: 0.0) / 20
+        val b = bitmapBounds(item)
+        val w = b[2]
+        val h = b[3]
         if (w <= 0 || h <= 0) return null
         media[uri] = "bin/$href"
         records.getOrPut(uri) {
@@ -599,17 +610,18 @@ private class FlaReader(private val files: Map<String, String>, private val maxL
     private fun bitmap(name: String?, placed: List<Pair<Int, Mat>>, to: Int): Item? {
         val (uri, item) = bitmapItem(name) ?: return null
         count(FlaPart.Pictures)
-        val w = (item["frameRight"]?.toDoubleOrNull() ?: 0.0) / 20
-        val h = (item["frameBottom"]?.toDoubleOrNull() ?: 0.0) / 20
-        return picture(uri, leafName(item["name"] ?: ""), w, h, placed, to, null)
+        val b = bitmapBounds(item)
+        val shifted = if (b[0] == 0.0 && b[1] == 0.0) placed else placed.map { (at, m) -> at to (m * Mat(1.0, 0.0, 0.0, 1.0, b[0], b[1])) }
+        return picture(uri, leafName(item["name"] ?: ""), b[2], b[3], shifted, to, null)
     }
 
     private fun bitmapFill(path: PathData, fill: XmlNode, m: Mat, from: Int, to: Int): Item? {
         val (uri, item) = bitmapItem(fill["bitmapPath"]) ?: return null
-        val w = (item["frameRight"]?.toDoubleOrNull() ?: 0.0) / 20
-        val h = (item["frameBottom"]?.toDoubleOrNull() ?: 0.0) / 20
+        val b = bitmapBounds(item)
+        val w = b[2]
+        val h = b[3]
         val f = matrix(fill)
-        val placed = m * Mat(f.a / 20, f.b / 20, f.c / 20, f.d / 20, f.tx, f.ty)
+        val placed = m * Mat(f.a / 20, f.b / 20, f.c / 20, f.d / 20, f.tx, f.ty) * Mat(1.0, 0.0, 0.0, 1.0, b[0], b[1])
         val box = path.box() ?: return null
         val rect = Box.of(sequenceOf(0.0 to 0.0, w to 0.0, 0.0 to h, w to h).map { (x, y) -> placed.x(x, y) to placed.y(x, y) }) ?: return null
         val straight = abs(placed.b) < 1e-6 && abs(placed.c) < 1e-6 && placed.a > 0 && placed.d > 0

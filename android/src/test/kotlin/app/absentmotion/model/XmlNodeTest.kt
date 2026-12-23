@@ -56,6 +56,18 @@ class XmlNodeTest {
         assertEquals(document, XmlNode.parse(document).toXml())
     }
 
+    @Test fun indentationOnlyTextIsNotStored() {
+        val xml = "<?xml version='1.0' encoding='UTF-8' ?>\n<scene>\n  <shape id=\"1\">\n    <transform>\n      <location value=\"1,2\"/>\n    </transform>\n  </shape>\n  <text id=\"2\">  words  </text>\n  <content>\n  </content>\n</scene>\n"
+        val node = XmlNode.parse(xml)
+        assertEquals("", node.text)
+        val shape = node.child("shape")!!
+        assertEquals("", shape.text)
+        assertEquals("", shape.child("transform")!!.text)
+        assertEquals("", shape.child("transform")!!.child("location")!!.text)
+        assertEquals("  words  ", node.child("text")!!.text)
+        assertEquals("\n  ", node.child("content")!!.text)
+    }
+
     @Test fun everyTruncationOfADocumentIsAnError() {
         val whole = document.trimEnd()
         for (cut in 0 until whole.length) {

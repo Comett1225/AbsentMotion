@@ -41,11 +41,16 @@ private class ImageFrame(private val image: Image) : DecodedFrame {
 private class ImageFrames(width: Int, height: Int, count: Int) : DecodedFrames {
     private val thread = HandlerThread("am-video-images").apply { start() }
     private val images = LinkedBlockingQueue<Image>()
-    private val reader = (if (Build.VERSION.SDK_INT >= 29) ImageReader.newInstance(width, height, ImageFormat.PRIVATE, count, HardwareBuffer.USAGE_GPU_SAMPLED_IMAGE)
-        else ImageReader.newInstance(width, height, ImageFormat.PRIVATE, count)).apply {
-        setOnImageAvailableListener({ source ->
-            while (true) images.offer((try { source.acquireNextImage() } catch (_: IllegalStateException) { null }) ?: break)
-        }, Handler(thread.looper))
+    private val reader = try {
+        (if (Build.VERSION.SDK_INT >= 29) ImageReader.newInstance(width, height, ImageFormat.PRIVATE, count, HardwareBuffer.USAGE_GPU_SAMPLED_IMAGE)
+            else ImageReader.newInstance(width, height, ImageFormat.PRIVATE, count)).apply {
+            setOnImageAvailableListener({ source ->
+                while (true) images.offer((try { source.acquireNextImage() } catch (_: IllegalStateException) { null }) ?: break)
+            }, Handler(thread.looper))
+        }
+    } catch (t: Throwable) {
+        thread.quitSafely()
+        throw t
     }
 
     override val surface: Surface get() = reader.surface

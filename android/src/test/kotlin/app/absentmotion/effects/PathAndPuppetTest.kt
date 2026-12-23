@@ -93,6 +93,14 @@ class PathAndPuppetTest {
         assertEquals("1", scene.move(2, 1).layer(2)!!.node["pathLayer"])
     }
 
+    @Test fun draggingOneOfSeveralChosenLayersMovesThemAllAsABlock() {
+        val scene = sceneOf(shapeNode(id = 1), shapeNode(id = 2), shapeNode(id = 3), shapeNode(id = 4), shapeNode(id = 5))
+        assertEquals(listOf(1L, 3L, 5L, 2L, 4L), scene.reorderBlock(setOf(2, 4), 4, 4).layers.map { it.id })
+        assertEquals(listOf(2L, 4L, 1L, 3L, 5L), scene.reorderBlock(setOf(2, 4), 2, 0).layers.map { it.id })
+        assertEquals(listOf(1L, 3L, 2L, 4L, 5L), scene.reorderBlock(setOf(2, 4), 4, 3).layers.map { it.id })
+        assertEquals(scene.reorder(3, 0).layers.map { it.id }, scene.reorderBlock(setOf(3), 3, 0).layers.map { it.id })
+    }
+
     @Test fun theEffectSaysWhenNothingLiesBeneathToFollow() {
         val text = below("text", 2)
         val effect = text.effects.single()

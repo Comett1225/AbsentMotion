@@ -52,7 +52,29 @@ internal suspend fun runBench(activity: Activity, state: EditorState, seconds: I
             Log.i("AMBench", "preview copies ready after ${(System.nanoTime() - started) / 1_000_000} ms, ${VideoProxies.bytes(activity)} bytes")
             delay(1500)
         }
+        if (activity.intent.getBooleanExtra("benchstills", false)) {
+            val scene = state.scene
+            val frames = (0..9).map { it * scene.lastFrame / 9 }
+            for (accurate in listOf(false, true)) {
+                val times = frames.map { frame ->
+                    var spent = -1.0
+                    for (attempt in 0 until 100) {
+                        val started = System.nanoTime()
+                        val pixels = state.engine.capturePreviewFrame(state.scene, state.scene.frameStart(frame), scene.width, scene.height, accurate) { true }
+                        if (pixels != null) {
+                            spent = (System.nanoTime() - started) / 1e6
+                            java.io.File(activity.getExternalFilesDir(null), "still-$accurate-$frame.rgba").writeBytes(pixels)
+                            break
+                        }
+                        delay(100)
+                    }
+                    spent
+                }
+                Log.i("AMBench", "stills accurate=$accurate total=${"%.0f".format(java.util.Locale.US, times.sum())} " + frames.zip(times).joinToString(" ") { (f, t) -> "$f:${"%.0f".format(java.util.Locale.US, t)}" })
+            }
+        }
         if (activity.intent.getBooleanExtra("benchselect", false)) state.selectedId = state.scene.layers.lastOrNull { it.kind != "audio" }?.id
+        state.engine.awaitMedia()
         phase("play") {
             val start = state.frame
             state.playing = true

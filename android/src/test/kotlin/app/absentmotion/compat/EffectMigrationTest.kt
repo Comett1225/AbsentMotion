@@ -312,6 +312,13 @@ class EffectMigrationTest {
         assertEquals(listOf(listOf(0f, 2f), listOf(5f, 2f), listOf(10f, 6f)), both.keyframes.map { k -> k.v.split(',').map { it.toFloat() } })
     }
 
+    @Test fun aKeyframedFullTurnStillTurnsAfterImport() {
+        val spin = effects(migration.migrate(Scene.parse("""<scene width="100" height="100" fps="30" totalTime="1000" am="com.alightcreative.motion/5.0.273">
+            <shape id="1" startTime="0" endTime="1000" fillType="color" s=".rect"><effect id="com.alightcreative.effects.halftonedots">
+            <property name="angle" type="float"><kf t="0" v="0" /><kf t="1" v="360" /></property></effect></shape></scene>""")).scene.node).single().prop("angle")
+        assertEquals(listOf(0f, 360f), spin.keyframes.map { it.v.toFloat() })
+    }
+
     @Test fun currentAbsentEffectsWithAnUnknownSettingAreLeftAlone() {
         val xml = """<scene width="100" height="100" fps="30" totalTime="1000"><shape id="1" startTime="0" endTime="1000" s=".rect">
             <effect id="absent.swing"><property name="freq" type="float" value="2" /><property name="phase" type="float" value="0.8" /><property name="future" type="float" value="1" /></effect></shape></scene>"""

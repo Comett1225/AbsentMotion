@@ -10,6 +10,8 @@ HEAD = -30.0
 DASHES = [130.0, 60.0, 24.0, 0.0]
 GAP = 26.0
 CORE = 7.0
+RADIUS = 0.22
+SUPER = 8
 
 def polar(a, r=R):
     return C + r * math.cos(math.radians(a)), C + r * math.sin(math.radians(a))
@@ -80,9 +82,66 @@ def write_android(root):
                  '    <path android:fillColor="%s" android:pathData="M0,0h108v108h-108z" />\n'
                  '</vector>\n' % ("#FF" + BG[1:]))
 
+def rgba(hex_color):
+    return tuple(int(hex_color[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
+
+def raster(size, rounded=True):
+    from PIL import Image, ImageDraw
+    n = size * SUPER
+    k = n / 108.0
+    im = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    if rounded:
+        d.rounded_rectangle((0, 0, n - 1, n - 1), radius=RADIUS * n, fill=rgba(BG))
+    else:
+        d.rectangle((0, 0, n - 1, n - 1), fill=rgba(BG))
+    white = rgba(FG)
+    def disc(x, y, r):
+        d.ellipse(((x - r) * k, (y - r) * k, (x + r) * k, (y + r) * k), fill=white)
+    for a0, a1 in dashes():
+        if a1 - a0 >= 0.01:
+            outer = (R + SW / 2) * k
+            d.arc((C * k - outer, C * k - outer, C * k + outer, C * k + outer), a0, a1, fill=white, width=round(SW * k))
+            disc(*polar(a1), SW / 2)
+        disc(*polar(a0), SW / 2)
+    disc(C, C, CORE)
+    return im.convert("RGBa").resize((size, size), Image.BOX).convert("RGBA")
+
+def png_bytes(im):
+    import io
+    out = io.BytesIO()
+    im.save(out, "PNG", optimize=True)
+    return out.getvalue()
+
+def write_ico(path, sizes):
+    import struct
+    blobs = [png_bytes(raster(s)) for s in sizes]
+    head = struct.pack("<HHH", 0, 1, len(sizes))
+    offset = 6 + 16 * len(sizes)
+    entries = b""
+    for s, blob in zip(sizes, blobs):
+        entries += struct.pack("<BBBBHHII", s % 256, s % 256, 0, 0, 1, 32, len(blob), offset)
+        offset += len(blob)
+    with open(path, "wb") as fh:
+        fh.write(head + entries + b"".join(blobs))
+
+def write_png(path, size, rounded=True):
+    with open(path, "wb") as fh:
+        fh.write(png_bytes(raster(size, rounded)))
+
+def write_rasters(root):
+    write_ico(os.path.join(root, "windows/AbsentMotion.ico"), [16, 20, 24, 32, 40, 48, 64, 128, 256])
+    write_ico(os.path.join(root, "site/assets/favicon.ico"), [16, 32, 48])
+    write_png(os.path.join(root, "docs/logo.png"), 512)
+    write_png(os.path.join(root, "fastlane/metadata/android/en-US/images/icon.png"), 512)
+    write_png(os.path.join(root, "site/assets/logo.png"), 192)
+    write_png(os.path.join(root, "site/assets/icon-192.png"), 192)
+    write_png(os.path.join(root, "site/assets/apple-touch-icon.png"), 180, rounded=False)
+
 if __name__ == "__main__":
     root = os.getcwd()
     here = os.path.join(root, "tools/icon")
     write_svg(os.path.join(here, "mark.svg"))
     write_android(root)
+    write_rasters(root)
     print("ok")

@@ -22,6 +22,7 @@ import app.absentmotion.ai.MatteEdge
 import app.absentmotion.ai.cutoutEdge
 import app.absentmotion.ai.withCutoutEdge
 import app.absentmotion.editor.EditorState
+import app.absentmotion.editor.KeypadField
 import app.absentmotion.model.Layer
 import app.absentmotion.ui.editor.DimAlpha
 import app.absentmotion.ui.theme.Am
@@ -36,7 +37,10 @@ internal fun EdgeSlider(label: String, value: Int, range: IntRange, onDone: () -
         Text(label, Modifier.width(96.dp), color = Am.OnDark, fontSize = 14.sp, lineHeight = 16.sp, maxLines = 2)
         ThinSlider(value.toFloat(), { v -> v.roundToInt().coerceIn(range).let { if (it != sent[0]) { sent[0] = it; onChange(it) } } }, Modifier.weight(1f),
             valueRange = range.first.toFloat()..range.last.toFloat(), onValueChangeFinished = onDone)
-        Text(if (value > 0 && range.first < 0) "+$value" else "$value", Modifier.width(36.dp), color = Am.OnDark, fontSize = 14.sp, textAlign = TextAlign.End, maxLines = 1)
+        TypedValue(KeypadField(label, value.toFloat(), "", range.first.toFloat(), range.last.toFloat()), Modifier.width(36.dp), onDone = { v ->
+            v.roundToInt().coerceIn(range).let { if (it != sent[0]) { sent[0] = it; onChange(it) } }
+            onDone()
+        }) { Text(if (value > 0 && range.first < 0) "+$value" else "$value", Modifier.fillMaxWidth(), color = Am.OnDark, fontSize = 14.sp, textAlign = TextAlign.End, maxLines = 1) }
     }
 }
 

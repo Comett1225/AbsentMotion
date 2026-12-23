@@ -81,7 +81,47 @@
      0
     ]
    }
+  },
+  {
+   "id": "scale",
+   "label": "Scale",
+   "type": "float",
+   "default": 1,
+   "min": 0.01,
+   "max": 100,
+   "step": 0.01,
+   "when": {
+    "alight": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "mirror",
+   "label": "Mirror",
+   "type": "switch",
+   "default": false,
+   "when": {
+    "alight": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "alight",
+   "label": "Style",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Classic",
+    "Standard"
+   ],
+   "when": {
+    "alight": [
+     1
+    ]
+   }
   }
  ],
- "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float yaw;\nuniform float pitch;\nuniform float roll;\nuniform float fov;\nuniform float projection;\nuniform float eyeDistance;\nuniform float frame;\nfloat3 turn(float3 d) {\n    float y = radians(yaw);\n    float p = radians(pitch);\n    float r = radians(roll);\n    d = float3(cos(r) * d.x - sin(r) * d.y, sin(r) * d.x + cos(r) * d.y, d.z);\n    d = float3(d.x, cos(p) * d.y - sin(p) * d.z, sin(p) * d.y + cos(p) * d.z);\n    return float3(cos(y) * d.x + sin(y) * d.z, d.y, -sin(y) * d.x + cos(y) * d.z);\n}\nhalf4 panorama(float3 d) {\n    float lon = atan(d.x, d.z);\n    float lat = asin(clamp(d.y, -1.0, 1.0));\n    float2 uv = float2(lon / 6.2831853 + 0.5, 0.5 - lat / 3.1415927);\n    float2 at = float2(mod(uv.x * size.x, size.x), clamp(uv.y * size.y, 0.5, size.y - 0.5));\n    return image.eval(clamp(at, float2(0.5), size - 0.5));\n}\nhalf4 main(float2 coord) {\n    if (coord.x < 0.0 || coord.y < 0.0 || coord.x > size.x || coord.y > size.y) return half4(0.0);\n    if (projection > 0.5) {\n        float2 uv = coord / size;\n        float lon = (uv.x - 0.5) * 6.2831853;\n        float lat = (0.5 - uv.y) * 3.1415927;\n        return panorama(turn(float3(cos(lat) * sin(lon), sin(lat), cos(lat) * cos(lon))));\n    }\n    float2 ndc = (coord - size * 0.5) / (0.5 * size.y);\n    if (frame > 0.0) {\n        float2 box = size.x > size.y * frame ? float2(size.y * frame, size.y) : float2(size.x, size.x / frame);\n        if (abs(ndc.x) * size.y > box.x || abs(ndc.y) * size.y > box.y) return half4(0.0);\n        ndc *= size.y / box.x;\n    }\n    float k = tan(radians(clamp(fov, 1.0, 179.0)) * 0.5);\n    float3 d = normalize(float3(ndc.x * k, -ndc.y * k, 1.0));\n    if (eyeDistance > 0.0) {\n        float b = -eyeDistance * d.z;\n        float t = -b + sqrt(max(b * b - eyeDistance * eyeDistance + 1.0, 0.0));\n        d = normalize(float3(0.0, 0.0, -eyeDistance) + d * t);\n    }\n    return panorama(turn(d));\n}\n"
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float yaw;\nuniform float pitch;\nuniform float roll;\nuniform float fov;\nuniform float projection;\nuniform float eyeDistance;\nuniform float frame;\nuniform float alight;\nuniform float scale;\nuniform float mirror;\nfloat3 turn(float3 d) {\n    float y = radians(yaw);\n    float p = radians(pitch);\n    float r = radians(roll);\n    d = float3(cos(r) * d.x - sin(r) * d.y, sin(r) * d.x + cos(r) * d.y, d.z);\n    d = float3(d.x, cos(p) * d.y - sin(p) * d.z, sin(p) * d.y + cos(p) * d.z);\n    return float3(cos(y) * d.x + sin(y) * d.z, d.y, -sin(y) * d.x + cos(y) * d.z);\n}\nhalf4 panorama(float3 d) {\n    float lon = atan(d.x, d.z);\n    float lat = asin(clamp(d.y, -1.0, 1.0));\n    float2 uv = float2(lon / 6.2831853 + 0.5, 0.5 - lat / 3.1415927);\n    float2 at = float2(mod(uv.x * size.x, size.x), clamp(uv.y * size.y, 0.5, size.y - 0.5));\n    return image.eval(clamp(at, float2(0.5), size - 0.5));\n}\nhalf4 main(float2 coord) {\n    if (alight > 0.5 && projection < 0.5) {\n        float aspect = frame > 0.0 ? frame : 16.0 / 9.0;\n        float2 box = mirror > 0.5 ? float2(size.x, size.y / aspect) : size.x > size.y * aspect ? float2(size.y * aspect, size.y) : float2(size.x, size.x / aspect);\n        float2 q = (coord - size * 0.5) / (0.5 * box.x * max(scale, 0.001));\n        if (abs(q.x) > 1.0 || abs(q.y) > box.y / box.x) return half4(0.0);\n        float kx = tan(radians(clamp(fov, 1.0, 179.0)) * 0.5) * eyeDistance;\n        return panorama(turn(normalize(float3((mirror > 0.5 ? -q.x : q.x) * kx, -q.y * kx * 4.0 / 9.0, 1.0))));\n    }\n    if (coord.x < 0.0 || coord.y < 0.0 || coord.x > size.x || coord.y > size.y) return half4(0.0);\n    if (projection > 0.5) {\n        float2 uv = coord / size;\n        float lon = (uv.x - 0.5) * 6.2831853;\n        if (alight > 0.5) {\n            float h = clamp(1.0 - 2.0 * uv.y, -1.0, 1.0);\n            float c = sqrt(1.0 - h * h);\n            float3 e = float3(c * sin(lon), h, c * cos(lon));\n            float a = radians(-roll);\n            e = float3(cos(a) * e.x + sin(a) * e.z, e.y, -sin(a) * e.x + cos(a) * e.z);\n            a = radians(-pitch);\n            e = float3(cos(a) * e.x - sin(a) * e.y, sin(a) * e.x + cos(a) * e.y, e.z);\n            a = radians(yaw - 90.0);\n            e = float3(e.x, cos(a) * e.y - sin(a) * e.z, sin(a) * e.y + cos(a) * e.z);\n            float2 at = float2(mod((atan(e.x, e.z) / 6.2831853 + 0.5) * size.x, size.x), (1.0 - clamp(e.y, -1.0, 1.0)) * 0.5 * size.y);\n            return image.eval(clamp(at, float2(0.5), size - 0.5));\n        }\n        float lat = (0.5 - uv.y) * 3.1415927;\n        return panorama(turn(float3(cos(lat) * sin(lon), sin(lat), cos(lat) * cos(lon))));\n    }\n    float2 ndc = (coord - size * 0.5) / (0.5 * size.y);\n    if (frame > 0.0) {\n        float2 box = size.x > size.y * frame ? float2(size.y * frame, size.y) : float2(size.x, size.x / frame);\n        if (abs(ndc.x) * size.y > box.x || abs(ndc.y) * size.y > box.y) return half4(0.0);\n        ndc *= size.y / box.x;\n    }\n    float k = tan(radians(clamp(fov, 1.0, 179.0)) * 0.5);\n    float3 d = normalize(float3(ndc.x * k, -ndc.y * k, 1.0));\n    if (eyeDistance > 0.0) {\n        float b = -eyeDistance * d.z;\n        float t = -b + sqrt(max(b * b - eyeDistance * eyeDistance + 1.0, 0.0));\n        d = normalize(float3(0.0, 0.0, -eyeDistance) + d * t);\n    }\n    return panorama(turn(d));\n}\n"
 }

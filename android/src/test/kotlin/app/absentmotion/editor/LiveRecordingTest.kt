@@ -58,7 +58,7 @@ class LiveRecordingTest {
         <transform><scale><kf t="0" v="1,1" /><kf t="1" v="2,2" /></scale></transform>
         <effect id="absent.bulge"><property name="center" type="vec2"><kf t="0" v="0.5,0.5" /><kf t="1" v="0.5,0.5" /></property></effect></shape></scene>""")
 
-    private fun Scene.edited(frame: Int, element: String, change: (XmlNode, Layer) -> XmlNode): Scene = update(1, frameTime(frame)) { l ->
+    private fun Scene.edited(frame: Int, element: String, change: (XmlNode, Layer) -> XmlNode): Scene = update(1, frameTime(frame), drawn = true) { l ->
         fun walk(n: XmlNode): XmlNode = if (n.name == element) change(n, l) else n.copy(children = n.children.map(::walk))
         Layer(walk(l.node))
     }
@@ -71,6 +71,13 @@ class LiveRecordingTest {
         val onKey = keyed.edited(15, "scale") { n, l -> n.withValueAt(l.t, "3,3", l.snap) }
         val removed = onKey.edited(15, "scale") { n, l -> n.withKeyframeToggled(l.t, l.snap) }
         assertFalse(LiveRecording(onKey, null, true).capture(onKey, removed, 15))
+    }
+
+    @Test fun aPropertyWithoutKeyframesGetsNoneWhilePlaying() {
+        val plain = Scene.parse("""<scene width="100" height="100" fps="30" totalTime="1000"><shape id="1" startTime="0" endTime="1000" s=".rect">
+            <transform><scale value="1,1" /></transform></shape></scene>""")
+        val moved = plain.edited(15, "scale") { n, l -> n.withValueAt(l.t, "3,3", l.snap) }
+        assertFalse(LiveRecording(plain, "drag", true).capture(plain, moved, 15))
     }
 
     private fun circle(normalized: Boolean): Int {
@@ -96,7 +103,7 @@ class LiveRecordingTest {
         val lap = recording.nextLap(recording.render(held, true), 0)
         assertTrue(lap.active)
         val next = lap.hold(recording.render(held, true), 2)
-        val layer = next.layer(1)!!.at(next.frameTime(2), 30)
+        val layer = next.layer(1)!!.at(next.frameTime(2), 30, drawn = true)
         assertEquals(listOf(3f, 3f), layer.node.child("transform")!!.child("scale")!!.valueAt(layer.t)!!.split(',').map { it.trim().toFloat() })
     }
 

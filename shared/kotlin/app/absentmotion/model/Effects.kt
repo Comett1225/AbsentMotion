@@ -1,6 +1,6 @@
 package app.absentmotion.model
 
-val Layer.effects: List<XmlNode> get() = node.children.filter { it.name == "effect" }
+val Layer.effects: List<XmlNode> get() = node.effectCache ?: node.children.filter { it.name == "effect" }.also { node.effectCache = it }
 
 fun Layer.withEffect(index: Int, change: (XmlNode) -> XmlNode): Layer {
     var current = -1
@@ -9,9 +9,11 @@ fun Layer.withEffect(index: Int, change: (XmlNode) -> XmlNode): Layer {
     }))
 }
 
-fun Layer.addEffect(effect: XmlNode) = copy(node = node.copy(children = node.children + effect.copy()))
+fun Layer.addEffect(effect: XmlNode) = copy(node = node.copy(children = node.children + effect.with("gen", null)))
 
-fun Scene.effectTargets(ids: Set<Long>): List<Layer> = layers.filter { it.id in ids && it.canAnimate }
+val Layer.takesEffects: Boolean get() = kind != "audio" && kind != "light"
+
+fun Scene.effectTargets(ids: Set<Long>): List<Layer> = layers.filter { it.id in ids && it.takesEffects }
 
 fun Scene.withEffectsPasted(ids: Set<Long>, effects: List<XmlNode>): Scene =
     effectTargets(ids).fold(this) { scene, target ->
@@ -26,7 +28,7 @@ fun Layer.removeEffect(index: Int): Layer {
 
 fun Layer.duplicateEffect(index: Int): Layer {
     var current = -1
-    return copy(node = node.copy(children = node.children.flatMap { if (it.name == "effect" && ++current == index) listOf(it, it.copy()) else listOf(it) }))
+    return copy(node = node.copy(children = node.children.flatMap { if (it.name == "effect" && ++current == index) listOf(it, it.with("gen", null)) else listOf(it) }))
 }
 
 fun Layer.moveEffect(from: Int, to: Int): Layer {

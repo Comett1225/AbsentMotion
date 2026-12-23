@@ -59,6 +59,18 @@ internal object LinkedTreeStore {
 
     fun withoutTree(current: List<String>, uri: String): List<String> = current.filter { it != uri }
 
+    data class Meta(val stamp: String, val durationMs: Long, val title: String = "", val album: String = "", val artist: String = "")
+
+    fun encodeMeta(entries: Map<String, Meta>): String = entries.filterValues { it.durationMs > 0 }.entries.joinToString("\n") { (key, m) ->
+        listOf(key, m.stamp, m.durationMs.toString(), m.title, m.album, m.artist).joinToString("\t") { it.replace(Regex("[\t\r\n]"), " ") }
+    }
+
+    fun decodeMeta(text: String): Map<String, Meta> = text.lineSequence().mapNotNull { line ->
+        val p = line.split('\t')
+        val duration = p.getOrNull(2)?.toLongOrNull()
+        if (p.size == 6 && duration != null) p[0] to Meta(p[1], duration, p[3], p[4], p[5]) else null
+    }.toMap()
+
     fun isHidden(name: String): Boolean = name.startsWith(".")
 
     fun isDirectory(mime: String?): Boolean = mime == DIRECTORY_MIME
@@ -112,7 +124,7 @@ internal object LinkedTreeStore {
 }
 
 internal object LinkedMediaTrees {
-    private const val MAX_CACHE_ENTRIES = 4096
+    private const val MAX_CACHE_ENTRIES = 8192
 
     private val CHILD_PROJECTION = arrayOf(
         DocumentsContract.Document.COLUMN_DOCUMENT_ID,
@@ -122,16 +134,15 @@ internal object LinkedMediaTrees {
         DocumentsContract.Document.COLUMN_SIZE,
     )
 
-    private data class VideoMeta(val stamp: String, val durationMs: Long)
-    private data class AudioMeta(val stamp: String, val durationMs: Long, val title: String, val album: String, val artist: String)
-
     @Volatile private var owner: Any? = null
     @Volatile private var appContext: Context? = null
     @Volatile private var launchPicker: () -> Unit = {}
 
+    private val grantLock = Any()
     private val treeNames = ConcurrentHashMap<String, String>()
-    private val videoMetaCache = ConcurrentHashMap<String, VideoMeta>()
-    private val audioMetaCache = ConcurrentHashMap<String, AudioMeta>()
+    private val metaCache = ConcurrentHashMap<String, LinkedTreeStore.Meta>()
+    @Volatile private var metaLoaded = false
+    @Volatile private var metaDirty = false
 
     fun install(owner: Any, context: Context, launch: () -> Unit) {
         this.owner = owner
@@ -154,9 +165,11 @@ internal object LinkedMediaTrees {
     fun picked(context: Context, uri: Uri) {
         val app = context.applicationContext
         appContext = app
-        if (runCatching { app.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }.isFailure) return
         val key = uri.toString()
-        save(app, LinkedTreeStore.withTree(saved(app), key))
+        synchronized(grantLock) {
+            if (runCatching { app.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }.isFailure) return
+            save(app, LinkedTreeStore.withTree(saved(app), key))
+        }
         treeNames.remove(key)
         MediaLibrarySource.revision.value++
     }
@@ -181,11 +194,23 @@ internal object LinkedMediaTrees {
         val tree = matchingTree(context, uri) ?: return
         val auth = tree.authority
         val treeId = runCatching { DocumentsContract.getTreeDocumentId(tree) }.getOrNull()
-        val remaining = saved(context).filterNot { raw ->
-            val candidate = raw.toUri()
-            raw == tree.toString() || (candidate.authority == auth && runCatching { DocumentsContract.getTreeDocumentId(candidate) }.getOrNull() == treeId)
+        val gone = synchronized(grantLock) {
+            val (removed, remaining) = saved(context).partition { raw ->
+                val candidate = raw.toUri()
+                raw == tree.toString() || (candidate.authority == auth && runCatching { DocumentsContract.getTreeDocumentId(candidate) }.getOrNull() == treeId)
+            }
+            save(context, remaining)
+            removed
         }
-        save(context, remaining)
+        val folders = context.getSharedPreferences("settings", Context.MODE_PRIVATE).run { listOf("bundlesFolder", "videoFolder", "soundFolder").map { getString(it, null) } }
+        kotlin.concurrent.thread {
+            val projects = app.absentmotion.library.ProjectStore(context)
+            val unused = gone.filter { it !in folders && !projects.mentions("$it/document/") }
+            synchronized(grantLock) {
+                val active = saved(context).toSet()
+                unused.filter { it !in active }.forEach { runCatching { context.contentResolver.releasePersistableUriPermission(it.toUri(), Intent.FLAG_GRANT_READ_URI_PERMISSION) } }
+            }
+        }
         treeNames.remove(tree.toString())
         MediaLibrarySource.revision.value++
     }
@@ -213,6 +238,7 @@ internal object LinkedMediaTrees {
                 found += DeviceMedia(docUri, item.name, albumId, folder, video, durationMs, date, date, svg)
             }
         }
+        saveMeta(app)
         return found
     }
 
@@ -238,6 +264,7 @@ internal object LinkedMediaTrees {
                 found += DeviceAudio(key, title, meta.durationMs, date, item.name, meta.album, meta.artist, folder)
             }
         }
+        saveMeta(app)
         return found
     }
 
@@ -317,8 +344,35 @@ internal object LinkedMediaTrees {
         }
     }
 
+    private fun metaFile(context: Context) = java.io.File(context.noBackupFilesDir, "linked-media-meta.txt")
+
+    private fun cachedMeta(context: Context, key: String, stamp: String): LinkedTreeStore.Meta? {
+        if (!metaLoaded) synchronized(metaCache) {
+            if (!metaLoaded) runCatching { metaCache.putAll(LinkedTreeStore.decodeMeta(metaFile(context).readText())) }
+            metaLoaded = true
+        }
+        return metaCache[key]?.takeIf { it.stamp == stamp }
+    }
+
+    private fun keepMeta(key: String, meta: LinkedTreeStore.Meta): LinkedTreeStore.Meta {
+        if (metaCache.size >= MAX_CACHE_ENTRIES) metaCache.clear()
+        metaCache[key] = meta
+        metaDirty = true
+        return meta
+    }
+
+    private fun saveMeta(context: Context) {
+        if (!metaDirty) return
+        synchronized(metaCache) {
+            metaDirty = false
+            val file = metaFile(context)
+            val temp = java.io.File(file.path + ".part")
+            runCatching { temp.writeText(LinkedTreeStore.encodeMeta(metaCache)); temp.renameTo(file) }
+        }
+    }
+
     private fun videoDuration(context: Context, uri: Uri, key: String, stamp: String): Long {
-        videoMetaCache[key]?.takeIf { it.stamp == stamp }?.let { return it.durationMs }
+        cachedMeta(context, key, stamp)?.let { return it.durationMs }
         val retriever = MediaMetadataRetriever()
         val durationMs = try {
             retriever.setDataSource(context, uri)
@@ -328,13 +382,11 @@ internal object LinkedMediaTrees {
         } finally {
             runCatching { retriever.release() }
         }
-        if (videoMetaCache.size >= MAX_CACHE_ENTRIES) videoMetaCache.clear()
-        videoMetaCache[key] = VideoMeta(stamp, durationMs)
-        return durationMs
+        return keepMeta(key, LinkedTreeStore.Meta(stamp, durationMs)).durationMs
     }
 
-    private fun audioMeta(context: Context, uri: Uri, key: String, stamp: String): AudioMeta {
-        audioMetaCache[key]?.takeIf { it.stamp == stamp }?.let { return it }
+    private fun audioMeta(context: Context, uri: Uri, key: String, stamp: String): LinkedTreeStore.Meta {
+        cachedMeta(context, key, stamp)?.let { return it }
         val retriever = MediaMetadataRetriever()
         var duration = 0L
         var title = ""
@@ -363,7 +415,6 @@ internal object LinkedMediaTrees {
                 }
             }.getOrDefault(0L)
         }
-        if (audioMetaCache.size >= MAX_CACHE_ENTRIES) audioMetaCache.clear()
-        return AudioMeta(stamp, duration, title, album, artist).also { audioMetaCache[key] = it }
+        return keepMeta(key, LinkedTreeStore.Meta(stamp, duration, title, album, artist))
     }
 }

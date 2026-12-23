@@ -7,6 +7,8 @@ import app.absentmotion.model.formatFloats
 import app.absentmotion.model.valueAt
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.InputStream
+import java.util.Base64
 import java.util.Locale
 
 data class EffectParam(
@@ -24,7 +26,7 @@ data class EffectParam(
     val layerTime: Boolean = false,
     val after: String? = null,
     val legacyDefault: String? = null,
-    val showWhen: Pair<String, Set<Int>>? = null,
+    val showWhen: Map<String, Set<Int>>? = null,
     val palette: Boolean = false,
     val slow: Int = 1,
     val section: String? = null,
@@ -32,7 +34,7 @@ data class EffectParam(
     val slider: Pair<Float, Float>? = null,
     val drag: Float = 0f,
 ) {
-    val type: String get() = when (kind) { "point" -> "vec2"; "color" -> "color"; "switch" -> "bool"; "text" -> "string"; else -> "float" }
+    val type: String get() = when (kind) { "point" -> "vec2"; "wheel" -> "vec3"; "color" -> "color"; "switch" -> "bool"; "text" -> "string"; else -> "float" }
     val missingDefault: String get() = legacyDefault ?: default
     val rulerStep: Float get() = when {
         drag > 0f -> drag
@@ -43,10 +45,11 @@ data class EffectParam(
     fun format(value: Any?): String = format(id, kind, value)
 
     companion object {
-        val Kinds = setOf("float", "angle", "point", "color", "switch", "choice", "text")
+        val Kinds = setOf("float", "angle", "point", "wheel", "color", "switch", "choice", "text")
 
         fun format(id: String, kind: String, d: Any?): String = when (kind) {
             "point" -> (d as JSONArray).let { formatFloats(floatArrayOf(it.getDouble(0).toFloat(), it.getDouble(1).toFloat())) }
+            "wheel" -> (d as JSONArray).let { a -> formatFloats(floatArrayOf(a.getDouble(0).toFloat().mod(360f), a.getDouble(1).toFloat().coerceIn(0f, 1f), a.getDouble(2).toFloat().coerceIn(-1f, 1f))) }
             "color" -> (d as String).lowercase(Locale.US).let { if (it.length == 7) "#ff" + it.drop(1) else it }
                 .also { require(Regex("#[0-9a-f]{8}").matches(it)) { "$id: colour $d" } }
             "switch" -> (d == true || (d as? Number)?.toInt() == 1).toString()
@@ -64,7 +67,7 @@ data class EffectParam(
             val default = format(id, kind, d)
             val legacyDefault = if (json.has("legacyDefault")) format(id, kind, json.get("legacyDefault")) else null
             val showWhen = json.optJSONObject("when")?.let { o ->
-                o.keys().asSequence().firstOrNull()?.let { key -> key to o.getJSONArray(key).let { a -> List(a.length()) { a.getInt(it) }.toSet() } }
+                o.keys().asSequence().associateWith { key -> o.getJSONArray(key).let { a -> List(a.length()) { a.getInt(it) }.toSet() } }.takeIf { it.isNotEmpty() }
             }
             val section = json.optString("section").takeIf { it.isNotBlank() }
             val header = json.optBoolean("header") && kind == "switch" && section != null
@@ -120,6 +123,7 @@ data class EffectDefinition(
     internal val addedVersion: Long = 1L,
     internal val addedPack: String? = null,
     internal val addedModified: Long = 0L,
+    internal val addedMoves: Boolean = false,
     val passes: List<EffectPass> = emptyList(),
     val images: Map<String, String> = emptyMap(),
     val repeat: String? = null,
@@ -177,10 +181,11 @@ data class EffectDefinition(
     }
 
     fun shown(param: EffectParam, instance: XmlNode, t: Float): Boolean {
-        val (id, values) = param.showWhen ?: return true
-        val raw = instance.children.firstOrNull { it.name == "property" && it["name"] == id }?.valueAt(t) ?: params.firstOrNull { it.id == id }?.missingDefault
-        val number = when (raw) { "true" -> 1f; "false" -> 0f; else -> raw?.toFloatOrNull() }
-        return number?.let { kotlin.math.round(it).toInt() } in values
+        return (param.showWhen ?: return true).all { (id, values) ->
+            val raw = instance.children.firstOrNull { it.name == "property" && it["name"] == id }?.valueAt(t) ?: params.firstOrNull { it.id == id }?.missingDefault
+            val number = when (raw) { "true" -> 1f; "false" -> 0f; else -> raw?.toFloatOrNull() }
+            number?.let { kotlin.math.round(it).toInt() } in values
+        }
     }
 
     fun runtimeXml(): String = XmlNode("effect", listOfNotNull("id" to id, sksl?.let { "sksl" to it }, repeat?.let { "repeat" to it },
@@ -193,13 +198,17 @@ data class EffectDefinition(
             images.map { (name, png) -> XmlNode("image", mapOf("name" to name, "png" to png)) }).toXml()
 
     companion object {
-        fun parse(json: JSONObject): EffectDefinition {
+        fun parse(json: JSONObject): EffectDefinition = parse(json, openImage = null)
+
+        fun parse(json: JSONObject, openImage: ((String) -> InputStream)?): EffectDefinition {
             val category = json.getString("category")
             require(category in EffectCatalog.Categories) { "${json.getString("id")}: unknown category $category" }
-            return parse(json, category)
+            return parse(json, category, openImage)
         }
 
-        internal fun parse(json: JSONObject, category: String?): EffectDefinition {
+        internal fun parse(json: JSONObject, category: String?): EffectDefinition = parse(json, category, null)
+
+        private fun parse(json: JSONObject, category: String?, openImage: ((String) -> InputStream)?): EffectDefinition {
             val key = json.getString("id")
             val params = json.optJSONArray("params") ?: JSONArray()
             val native = json.optBoolean("native")
@@ -207,7 +216,7 @@ data class EffectDefinition(
             require(native || sksl != null) { "$key: no shader" }
             val parsed = List(params.length()) { EffectParam.parse(params.getJSONObject(it)) }
             parsed.forEachIndexed { i, p -> require(p.after == null || parsed.take(i).any { it.id == p.after }) { "$key.${p.id}: after ${p.after} is not an earlier parameter" } }
-            val stages = stages(key, json, parsed)
+            val stages = stages(key, json, parsed, openImage)
             val presets = json.optJSONArray("presets") ?: JSONArray()
             val shortcuts = json.optJSONArray("shortcuts") ?: JSONArray()
             val aliases = json.optJSONArray("aliases") ?: JSONArray()
@@ -229,8 +238,9 @@ data class EffectDefinition(
 
         private class Stages(val passes: List<EffectPass>, val images: Map<String, String>, val repeat: String?, val condition: Pair<String, Float>?)
 
-        private fun stages(key: String, json: JSONObject, params: List<EffectParam>): Stages {
+        private fun stages(key: String, json: JSONObject, params: List<EffectParam>, openImage: ((String) -> InputStream)?): Stages {
             val name = Regex("[A-Za-z][A-Za-z0-9_]{0,31}")
+            val pngFile = Regex("[a-z0-9_-]+\\.png")
             val numbers = params.filter { it.kind == "float" || it.kind == "angle" || it.kind == "choice" || it.kind == "switch" }.map { it.id }.toSet()
             fun number(id: String) = id.also { require(it in numbers) { "$key: $it is not a number setting" } }
             fun condition(o: JSONObject?) = o?.let { number(it.getString("param")) to it.getDouble("above").toFloat() }
@@ -238,7 +248,10 @@ data class EffectDefinition(
             val pictures = json.optJSONObject("images")?.let { o ->
                 o.keys().asSequence().toList().associateWith { n ->
                     require(name.matches(n) && taken.add(n)) { "$key: image name $n" }
-                    o.getString(n).also { require(java.util.Base64.getDecoder().decode(it).isNotEmpty()) }
+                    val source = o.getString(n)
+                    if (openImage != null && pngFile.matches(source)) {
+                        openImage(source).use { Base64.getEncoder().encodeToString(it.readBytes()) }.also { require(it.isNotEmpty()) }
+                    } else source.also { require(Base64.getDecoder().decode(it).isNotEmpty()) }
                 }
             }.orEmpty()
             require(pictures.size <= 8) { "$key: too many images" }

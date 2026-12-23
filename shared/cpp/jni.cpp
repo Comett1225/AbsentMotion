@@ -9,12 +9,15 @@
 #include <vulkan/vulkan.h>
 
 #include <algorithm>
+#include <fstream>
 #include <string>
 #include <vector>
 
 #include "easing.h"
 #include "engine.h"
+#include "gl_yuv.h"
 #include "scene.h"
+#include "text.h"
 #include "textanim.h"
 
 #define JNI_FN(name) Java_app_absentmotion_engine_NativeEngine_##name
@@ -64,6 +67,10 @@ JNIEXPORT jstring JNICALL JNI_FN(nativeVulkanDevice)(JNIEnv* env, jclass) {
     return line.empty() ? nullptr : env->NewStringUTF(line.c_str());
 }
 
+JNIEXPORT jlong JNICALL JNI_FN(nativeWorked)(JNIEnv*, jclass) {
+    return (jlong)am::LayerWork();
+}
+
 JNIEXPORT void JNICALL JNI_FN(nativeDestroy)(JNIEnv*, jclass, jlong engine) {
     delete engineOf(engine);
 }
@@ -98,6 +105,15 @@ JNIEXPORT jstring JNICALL JNI_FN(nativeSetScene)(JNIEnv* env, jclass, jlong engi
     env->GetByteArrayRegion(xml, 0, (jsize)text.size(), reinterpret_cast<jbyte*>(text.data()));
     std::string error;
     return engineOf(engine)->setScene(text, &error, keepHeld) ? nullptr : env->NewStringUTF(error.c_str());
+}
+
+JNIEXPORT jstring JNICALL JNI_FN(nativeSetSceneFile)(JNIEnv* env, jclass, jlong engine, jbyteArray path, jboolean keepHeld) {
+    std::string filename((size_t)env->GetArrayLength(path), '\0');
+    env->GetByteArrayRegion(path, 0, (jsize)filename.size(), reinterpret_cast<jbyte*>(filename.data()));
+    if (env->ExceptionCheck()) return nullptr;
+    std::ifstream source(filename, std::ios::binary);
+    std::string error;
+    return engineOf(engine)->setScene(source, &error, keepHeld) ? nullptr : env->NewStringUTF(error.c_str());
 }
 
 JNIEXPORT jstring JNICALL JNI_FN(nativeLoadEffect)(JNIEnv* env, jclass, jlong engine, jbyteArray xml) {
@@ -254,6 +270,8 @@ JNIEXPORT void JNICALL JNI_FN(nativeSetCameraView)(JNIEnv*, jclass, jlong engine
     engineOf(engine)->setCameraView(on);
 }
 
+JNIEXPORT void JNICALL JNI_FN(nativeStopPreview)(JNIEnv*, jclass) { am::StopPreview(); }
+
 JNIEXPORT void JNICALL JNI_FN(nativeSetAccurateBlur)(JNIEnv*, jclass, jlong engine, jboolean on) {
     engineOf(engine)->setAccurateBlur(on);
 }
@@ -270,8 +288,18 @@ JNIEXPORT jint JNICALL JNI_FN(nativeCaptionCpuLevel)(JNIEnv*, jclass) {
 #endif
 }
 
+JNIEXPORT jintArray JNICALL JNI_FN(nativeFrameDebug)(JNIEnv* env, jclass, jint poison) {
+    const jint seen[] = {gFrameDebug.sampler, gFrameDebug.divisor, gFrameDebug.hits, gFrameDebug.layout, gFrameDebug.queue};
+    gFrameDebug = {poison};
+    jintArray out = env->NewIntArray(5);
+    if (out) env->SetIntArrayRegion(out, 0, 5, seen);
+    return out;
+}
+
 JNIEXPORT jfloatArray JNICALL JNI_FN(nativeEase)(JNIEnv* env, jclass, jstring easing, jfloatArray us) {
+    if (!easing) return nullptr;
     const char* text = env->GetStringUTFChars(easing, nullptr);
+    if (!text) return nullptr;
     const am::Easing e = am::ParseEasing(text);
     env->ReleaseStringUTFChars(easing, text);
     const jsize n = env->GetArrayLength(us);
@@ -290,6 +318,12 @@ JNIEXPORT jstring JNICALL JNI_FN(nativeShapeOutline)(JNIEnv* env, jclass, jbyteA
     std::string svg;
     if (!am::ShapeOutlineSvg(xml, t, rounded, &svg)) return nullptr;
     return env->NewStringUTF(svg.c_str());
+}
+
+JNIEXPORT jboolean JNICALL JNI_FN(nativeFontOpens)(JNIEnv* env, jclass, jbyteArray data, jint faces) {
+    std::vector<jbyte> bytes((size_t)env->GetArrayLength(data));
+    env->GetByteArrayRegion(data, 0, (jsize)bytes.size(), bytes.data());
+    return am::FontOpens(bytes.data(), bytes.size(), faces);
 }
 
 JNIEXPORT jfloatArray JNICALL JNI_FN(nativeBlipTimes)(JNIEnv* env, jclass, jbyteArray text, jfloat speed, jfloat pause, jint every) {
@@ -370,6 +404,30 @@ JNIEXPORT jstring JNICALL JNI_FN(nativeLayerOutline)(JNIEnv* env, jclass, jlong 
     return env->NewStringUTF(svg.c_str());
 }
 
+JNIEXPORT jfloatArray JNICALL JNI_FN(nativeTextGlyphs)(JNIEnv* env, jclass, jlong engine, jlong layerId, jdouble timeMs) {
+    const std::vector<float> boxes = engineOf(engine)->textGlyphs(layerId, timeMs);
+    if (boxes.empty()) return nullptr;
+    jfloatArray out = env->NewFloatArray((jsize)boxes.size());
+    if (!out) {
+        env->ExceptionClear();
+        return nullptr;
+    }
+    env->SetFloatArrayRegion(out, 0, (jsize)boxes.size(), boxes.data());
+    return out;
+}
+
+JNIEXPORT jboolean JNICALL JNI_FN(nativeSetTextGlyphs)(JNIEnv* env, jclass, jlong engine, jlong layerId, jfloatArray values) {
+    std::vector<float> data;
+    if (values) {
+        const jsize n = env->GetArrayLength(values);
+        if (n > 0) {
+            data.resize((size_t)n);
+            env->GetFloatArrayRegion(values, 0, n, data.data());
+        }
+    }
+    return engineOf(engine)->setTextGlyphs(layerId, data) ? JNI_TRUE : JNI_FALSE;
+}
+
 JNIEXPORT jlong JNICALL JNI_FN(nativeHitTest)(JNIEnv*, jclass, jlong engine, jfloat x, jfloat y, jdouble timeMs) {
     return engineOf(engine)->hitTest(x, y, timeMs);
 }
@@ -377,7 +435,7 @@ JNIEXPORT jlong JNICALL JNI_FN(nativeHitTest)(JNIEnv*, jclass, jlong engine, jfl
 JNIEXPORT jbyteArray JNICALL JNI_FN(nativeStill)(JNIEnv* env, jclass, jlong engine, jdouble timeMs, jint width,
                                                  jint height) {
     std::vector<uint8_t> rgba;
-    if (!engineOf(engine)->still(timeMs, width, height, &rgba)) return nullptr;
+    if (!engine || !engineOf(engine)->still(timeMs, width, height, &rgba)) return nullptr;
     jbyteArray out = env->NewByteArray((jsize)rgba.size());
     if (!out) {
         env->ExceptionClear();

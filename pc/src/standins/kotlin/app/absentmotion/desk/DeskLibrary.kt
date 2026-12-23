@@ -1,6 +1,7 @@
 package app.absentmotion.desk
 
 import app.absentmotion.R
+import app.absentmotion.globalState
 import android.content.SharedPreferences
 import androidx.compose.runtime.mutableIntStateOf
 import java.io.File
@@ -11,7 +12,7 @@ object DeskLibrary {
     private const val DEPTH = 8
     private val PACKAGES = setOf("app", "band", "logicx", "photoslibrary", "musiclibrary", "tvlibrary", "bundle", "framework", "plugin", "component")
     private val prefs: SharedPreferences get() = SharedPreferences.named("desk_library").also { if (it.getInt("version", 0) < 2) migrate(it) }
-    val revision = mutableIntStateOf(0)
+    val revision = globalState { mutableIntStateOf(0) }
 
     @Volatile private var project = ""
     @Volatile private var used = emptySet<File>()
@@ -45,6 +46,14 @@ object DeskLibrary {
     fun close() {
         project = ""
         used = emptySet()
+    }
+
+    @Synchronized fun forgetProjects(kept: Set<String>) {
+        val gone = prefs.all.keys.filter { key -> listOf("recent:", "folders:").any { key.startsWith(it) && key.length > it.length } && key.substringAfter(':') !in kept }
+        if (gone.isEmpty()) return
+        val edit = prefs.edit()
+        gone.forEach { edit.remove(it) }
+        edit.commit()
     }
 
     val pinned: List<File> get() = read("pinned")

@@ -57,7 +57,7 @@ def build():
         "",
         "- **%d** Alight effects look the same and **%d** are very close." % (counts["same"], counts["close"]),
         "- **%d** are converted to a similar effect that does not look identical." % counts["similar"],
-        "- **%d** are converted but have not been compared side by side yet." % counts["unmeasured"],
+        "- **%d** %s converted but %s not been compared side by side yet." % (counts["unmeasured"], "is" if counts["unmeasured"] == 1 else "are", "has" if counts["unmeasured"] == 1 else "have"),
         "- Not converted yet: **%d**." % counts["none"],
         "- **Blending modes:** all of Alight's blending modes come across. Multiply, Subtract, Screen, Lighten and Darken get their opacity converted so they look the same.",
         "",

@@ -10,8 +10,10 @@ import com.google.zxing.common.HybridBinarizer
 import com.google.zxing.multi.GenericMultipleBarcodeReader
 import com.google.zxing.multi.qrcode.QRCodeMultiReader
 import com.google.zxing.qrcode.QRCodeReader
+import java.net.URI
 
 internal const val ProjectQrMaxSide = 2000
+internal const val ProjectQrMaxPictures = 10
 private const val ProjectQrSmallSide = 320
 private val qrHints = mapOf(DecodeHintType.TRY_HARDER to true)
 
@@ -35,7 +37,16 @@ internal fun projectQrLinks(pixels: IntArray, width: Int, height: Int): List<Str
     if (longest <= ProjectQrSmallSide) {
         scanImage(scalePixels(scan, scanWidth, scanHeight, scanWidth * 2, scanHeight * 2), scanWidth * 2, scanHeight * 2)
     }
-    return texts.toList()
+    val links = texts.associateWith { projectFileLink(it)!! }
+    if (links.values.none(::isAlightShare)) return texts.toList()
+    return texts.filter { val link = links.getValue(it); isAlightShare(link) || '.' in link.path.orEmpty().substringAfterLast('/') }
+}
+
+internal class ProjectQrBatch(val links: List<URI>, val missed: List<Int>)
+
+internal fun projectQrBatch(found: List<List<String>>): ProjectQrBatch {
+    val links = found.map { texts -> texts.mapNotNull(::projectFileLink) }
+    return ProjectQrBatch(links.flatten().distinct(), links.indices.filter { links[it].isEmpty() })
 }
 
 private fun readQrCodes(source: LuminanceSource): Array<Result> {

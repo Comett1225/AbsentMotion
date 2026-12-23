@@ -43,4 +43,14 @@ class AlightBlendTest {
         val plain = pixel("hard-light", "c06040", "4080c0", 0.5f, false)
         assertTrue(plain.toList().toString(), near(intArrayOf(144, 96, 112), plain, 3))
     }
+
+    @Test fun semiTransparentWhiteDodgeModesGlowInsteadOfWashingOut() {
+        val normal = pixel("normal", "c04020", "ffffff", 0.5f, false)
+        val linear = pixel("linear-dodge", "c04020", "ffffff", 0.5f, false)
+        val dodge = pixel("color-dodge", "c04020", "ffffff", 0.5f, false)
+        assertTrue("linear-dodge=${linear.toList()} normal=${normal.toList()}", !near(normal, linear, 10))
+        assertTrue("linear-dodge=${linear.toList()}", near(intArrayOf(255, 192, 160), linear, 4))
+        assertTrue("color-dodge=${dodge.toList()} normal=${normal.toList()}", !near(normal, dodge, 10))
+        assertTrue("color-dodge=${dodge.toList()}", dodge[0] > 240 && dodge[1] < 200 && dodge[2] < 100)
+    }
 }

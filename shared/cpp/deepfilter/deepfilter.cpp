@@ -355,8 +355,9 @@ std::unique_ptr<Denoiser> Denoiser::Load(const std::uint8_t* data, std::size_t s
     auto m = std::make_unique<Model>();
     const std::vector<float> widths = b.Get("erb", {kErb});
     for (int b = 0; b < kErb; ++b) {
+        if (!(widths[b] >= 1.0f && widths[b] <= float(kBins))) return nullptr;
         const int n = int(widths[b]);
-        if (n < 1 || int(m->band.size()) + n > kBins) return nullptr;
+        if (n > kBins - int(m->band.size())) return nullptr;
         m->width.push_back(n);
         m->band.insert(m->band.end(), n, b);
     }

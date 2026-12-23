@@ -58,6 +58,8 @@ import java.awt.event.InputEvent
 import java.awt.event.KeyEvent.VK_B
 import java.awt.event.KeyEvent.VK_C
 import java.awt.event.KeyEvent.VK_D
+import java.awt.event.KeyEvent.VK_Q
+import java.awt.event.KeyEvent.VK_W
 import java.awt.event.KeyEvent.VK_J
 import java.awt.event.KeyEvent.VK_K
 import java.awt.event.KeyEvent.VK_V
@@ -121,6 +123,10 @@ class DeskShortcutsTest {
             assertEquals(listOf(cmdK), DeskShortcuts.keys(Shortcut.Split))
             assertEquals(Shortcut.Duplicate.defaults, DeskShortcuts.keys(Shortcut.Duplicate))
             assertEquals(emptyMap<Shortcut, List<MenuKey>>(), DeskShortcuts.decode("{not json"))
+            val partial = DeskShortcuts.decode("""{"Split":["${cmdK.key.keyCode}:c"],"Duplicate":"bad","PlayPause":[{"bad":1},"${Key.Spacebar.keyCode}:"]}""")
+            assertEquals(listOf(cmdK), partial[Shortcut.Split])
+            assertEquals(listOf(MenuKey(Key.Spacebar, command = false)), partial[Shortcut.PlayPause])
+            assertNull(partial[Shortcut.Duplicate])
             assertEquals(if (DeskOs.mac) "⌘K" else "Ctrl+K", DeskShortcuts.text(Shortcut.Split))
             DeskShortcuts.resetAll()
             assertEquals(emptyMap<Shortcut, List<MenuKey>>(), DeskShortcuts.custom)
@@ -151,9 +157,23 @@ class DeskShortcutsTest {
         } finally { DeskShortcuts.resetAll() }
     }
 
+    @Test fun aSavedBindingKeepsAKeyThatLaterBecameADefault() {
+        data("newdefault")
+        try {
+            val up = MenuKey(Key.DirectionUp, command = false)
+            android.content.SharedPreferences.named("desk").edit().putString("shortcuts", DeskShortcuts.encode(mapOf(Shortcut.PreviousKeyframe to listOf(up)))).apply()
+            DeskShortcuts.reload()
+            assertEquals(Shortcut.PreviousKeyframe, DeskShortcuts.find(up))
+            assertEquals(emptyList<MenuKey>(), DeskShortcuts.keys(Shortcut.SkipBack))
+            assertEquals(Shortcut.SkipForward.defaults, DeskShortcuts.keys(Shortcut.SkipForward))
+            DeskShortcuts.reset(Shortcut.SkipBack)
+            assertEquals(Shortcut.SkipBack, DeskShortcuts.find(up))
+        } finally { DeskShortcuts.resetAll() }
+    }
+
     @Test fun onlyKeysThatCanFireAreCaptured() {
         assertTrue(DeskKeys.bindable(mac = true, windows = false, ctrl = false, meta = true, alt = true))
-        assertFalse(DeskKeys.bindable(mac = true, windows = false, ctrl = true, meta = false, alt = false))
+        assertTrue(DeskKeys.bindable(mac = true, windows = false, ctrl = true, meta = false, alt = false))
         assertTrue(DeskKeys.bindable(mac = false, windows = true, ctrl = true, meta = false, alt = false))
         assertFalse(DeskKeys.bindable(mac = false, windows = true, ctrl = true, meta = false, alt = true))
         assertFalse(DeskKeys.bindable(mac = false, windows = true, ctrl = false, meta = true, alt = false))
@@ -250,6 +270,10 @@ class DeskShortcutsTest {
             s.state.frame = 30
             assertTrue(s.press(VK_B, command))
             assertEquals(scene.layers.size + 1, s.state.scene.layers.size)
+            s.state.selectedId = split.id
+            s.state.frame = 20
+            assertTrue(s.press(VK_D, command or shift))
+            assertEquals(scene.layers.size + 2, s.state.scene.layers.size)
 
             val target = s.state.scene.layers.first().id
             s.state.selectedId = target
@@ -284,6 +308,28 @@ class DeskShortcutsTest {
             assertEquals(before, s.state.scene.layers.size)
             assertTrue(s.press(VK_K, command))
             assertEquals(before + 1, s.state.scene.layers.size)
+        } finally { s.close() }
+    }
+
+    @Test fun qAndWTrimTheClipToThePlayheadAndExtendItFromOutside() {
+        val s = session("trim")
+        try {
+            val id = s.state.scene.layers.last().id
+            s.state.selectedId = id
+            val layer = s.state.scene.layer(id)!!
+            val start = s.state.scene.frameAt(layer.startTime)
+            val end = s.state.scene.frameAt(layer.endTime)
+            s.state.frame = start + 10
+            assertTrue(s.press(VK_Q))
+            assertEquals(start + 10, s.state.scene.frameAt(s.state.scene.layer(id)!!.startTime))
+            s.state.frame = end - 10
+            assertTrue(s.press(VK_W))
+            assertEquals(end - 10, s.state.scene.frameAt(s.state.scene.layer(id)!!.endTime))
+            s.state.frame = end + 5
+            assertTrue(s.press(VK_W))
+            assertTrue(s.state.scene.frameAt(s.state.scene.layer(id)!!.endTime) >= end + 5)
+            s.state.selectedId = null
+            assertFalse(s.press(VK_Q))
         } finally { s.close() }
     }
 
@@ -342,11 +388,12 @@ class DeskShortcutsTest {
                 onNodeWithText(shortcutText(MenuKey(Key.B), DeskOs.mac)).performClick()
                 waitForIdle()
                 onNodeWithText("Press keys…").assertExists()
-                val foreign = if (DeskOs.mac) InputEvent.CTRL_DOWN_MASK else InputEvent.META_DOWN_MASK
-                runOnIdle { assertTrue(DeskKeys.viewer!!.invoke(event(java.awt.event.KeyEvent.VK_S, true, foreign))) }
-                waitForIdle()
-                onNodeWithText("Press keys…").assertExists()
-                assertEquals(Shortcut.Split.defaults, DeskShortcuts.keys(Shortcut.Split))
+                if (!DeskOs.mac) {
+                    runOnIdle { assertTrue(DeskKeys.viewer!!.invoke(event(java.awt.event.KeyEvent.VK_S, true, InputEvent.META_DOWN_MASK))) }
+                    waitForIdle()
+                    onNodeWithText("Press keys…").assertExists()
+                    assertEquals(Shortcut.Split.defaults, DeskShortcuts.keys(Shortcut.Split))
+                }
                 runOnIdle { assertTrue(DeskKeys.viewer!!.invoke(event(VK_D, true, command))) }
                 waitForIdle()
                 onNodeWithText("Already used by “Duplicate”.").assertExists()
@@ -430,5 +477,56 @@ class DeskShortcutsTest {
                 assertEquals(Shortcut.Undo.defaults, DeskShortcuts.keys(Shortcut.Undo))
             }
         } finally { DeskShortcuts.resetAll() }
+    }
+
+    @Test fun transformQuickEffectsAndOptionalUnboundShortcutsWork() {
+        val s = session("new-keys")
+        try {
+            val target = s.state.scene.layers.last().id
+            s.state.selectedId = target
+            assertTrue(s.press(java.awt.event.KeyEvent.VK_T))
+            assertEquals(app.absentmotion.editor.EditorPanel.MoveTransform, s.state.panel)
+            assertEquals(0, s.state.transformTab)
+            assertTrue(s.press(java.awt.event.KeyEvent.VK_R))
+            assertEquals(1, s.state.transformTab)
+            assertTrue(s.press(java.awt.event.KeyEvent.VK_S))
+            assertEquals(2, s.state.transformTab)
+            assertTrue(s.press(java.awt.event.KeyEvent.VK_L))
+            assertEquals(3, s.state.transformTab)
+            assertTrue(s.press(java.awt.event.KeyEvent.VK_G))
+            assertEquals(4, s.state.transformTab)
+            assertTrue(s.press(java.awt.event.KeyEvent.VK_P))
+            assertEquals(5, s.state.transformTab)
+
+            assertFalse(s.state.quickEffectsOpen)
+            assertTrue(s.press(java.awt.event.KeyEvent.VK_SPACE, shift))
+            assertTrue(s.state.quickEffectsOpen)
+            assertFalse(s.state.playing)
+            s.state.quickEffectsOpen = false
+
+            assertEquals(emptyList<MenuKey>(), DeskShortcuts.keys(Shortcut.ToggleGrid))
+            assertEquals(emptyList<MenuKey>(), DeskShortcuts.keys(Shortcut.ToggleHide))
+            assertEquals(emptyList<MenuKey>(), DeskShortcuts.keys(Shortcut.EffectsPanel))
+            assertEquals("", DeskShortcuts.text(Shortcut.ToggleGrid))
+
+            DeskShortcuts.bind(Shortcut.ToggleGrid, MenuKey(Key.F8, command = false))
+            DeskShortcuts.bind(Shortcut.ToggleHide, MenuKey(Key.F9, command = false))
+            assertFalse(s.state.gridMode)
+            assertTrue(s.press(java.awt.event.KeyEvent.VK_F8))
+            assertTrue(s.state.gridMode)
+            assertTrue(s.press(java.awt.event.KeyEvent.VK_F9))
+            assertTrue(s.state.scene.layer(target)!!.hidden)
+            DeskShortcuts.reset(Shortcut.ToggleGrid)
+            assertEquals(emptyList<MenuKey>(), DeskShortcuts.keys(Shortcut.ToggleGrid))
+            assertFalse(s.press(java.awt.event.KeyEvent.VK_F8))
+        } finally { s.close() }
+    }
+
+    @Test fun anOldSavedPlayPauseHandsShiftSpaceToQuickEffects() {
+        val space = MenuKey(Key.Spacebar, command = false, alt = false, shift = false)
+        val shiftSpace = MenuKey(Key.Spacebar, command = false, alt = false, shift = true)
+        val loaded = DeskShortcuts.decode(DeskShortcuts.encode(mapOf(Shortcut.PlayPause to listOf(space, shiftSpace))))
+        assertEquals(listOf(space), loaded[Shortcut.PlayPause])
+        assertEquals(listOf(shiftSpace), loaded[Shortcut.QuickEffects] ?: Shortcut.QuickEffects.defaults)
     }
 }

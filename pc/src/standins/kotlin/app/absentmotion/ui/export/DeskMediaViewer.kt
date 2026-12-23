@@ -66,10 +66,8 @@ import app.absentmotion.ui.theme.Am
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.withContext
-import org.jetbrains.skia.ColorAlphaType
-import org.jetbrains.skia.ColorType
-import org.jetbrains.skia.ImageInfo
 import java.io.File
 import java.util.Locale
 
@@ -86,15 +84,16 @@ internal fun DeskMediaViewer(kind: ExportKind, uris: List<Uri>, onClose: () -> U
         DeskModals.open++
         onDispose { DeskModals.open-- }
     }
-    val video = kind == ExportKind.Video || kind == ExportKind.Gif
+    val video = kind == ExportKind.Video
+    val gif = kind == ExportKind.Gif
     var playing by remember { mutableStateOf(video) }
     var index by remember { mutableIntStateOf(0) }
     val toggle = { playing = !playing }
     val keys = rememberUpdatedState<(KeyEvent) -> Boolean> { event ->
         when (event.key) {
             Key.Spacebar -> if (video) { toggle(); true } else false
-            Key.DirectionLeft -> if (index > 0 && !video) { index--; true } else false
-            Key.DirectionRight -> if (index < uris.size - 1 && !video) { index++; true } else false
+            Key.DirectionLeft -> if (index > 0 && !video && !gif) { index--; true } else false
+            Key.DirectionRight -> if (index < uris.size - 1 && !video && !gif) { index++; true } else false
             else -> false
         }
     }
@@ -107,7 +106,11 @@ internal fun DeskMediaViewer(kind: ExportKind, uris: List<Uri>, onClose: () -> U
         Box(Modifier.fillMaxSize().background(Color.Black)) {
             val file = uris.getOrNull(index)?.toFile()
             if (file != null) {
-                if (video) VideoStage(file, playing, { playing = it }, toggle) else PictureStage(file)
+                when {
+                    video -> VideoStage(file, playing, { playing = it }, toggle)
+                    gif -> GifPreview(file, true, ViewerSide, Modifier.fillMaxSize().padding(24.dp))
+                    else -> PictureStage(file)
+                }
             }
             Box(Modifier.align(Alignment.TopEnd).padding(16.dp)) {
                 Hint(stringResource(R.string.action_close) + " (Esc)") {
@@ -117,7 +120,7 @@ internal fun DeskMediaViewer(kind: ExportKind, uris: List<Uri>, onClose: () -> U
                     ) { androidx.compose.material3.Icon(ExportIcons.Close, stringResource(R.string.action_close), Modifier.size(22.dp), tint = Color.White) }
                 }
             }
-            if (!video && uris.size > 1) Text(
+            if (!video && !gif && uris.size > 1) Text(
                 "${index + 1} / ${uris.size}", Modifier.align(Alignment.BottomCenter).padding(bottom = 20.dp), color = Color.White, fontSize = 14.sp,
             )
         }
@@ -146,12 +149,17 @@ private fun VideoStage(file: File, facts: Map<String, String>, playing: Boolean,
     var restart by remember { mutableIntStateOf(0) }
     var scrubbing by remember { mutableStateOf(false) }
     val currentPlaying by rememberUpdatedState(playing)
+    val sound = remember(file) { android.media.MediaPlayer().apply { runCatching { setDataSource(file.path); prepare() } } }
+    DisposableEffect(sound) { onDispose { sound.release() } }
     LaunchedEffect(file, playing, restart, scrubbing) {
         if (!playing || scrubbing) return@LaunchedEffect
         val from = if (position >= duration - 80) 0L else position
-        withContext(Dispatchers.IO) {
-            streamFrames(file, facts, from) { image, ms -> if (isActive) { frame = image; position = ms }; isActive }
-        }
+        try {
+            runCatching { sound.seekTo(from, android.media.MediaPlayer.SEEK_CLOSEST); sound.start() }
+            runInterruptible(Dispatchers.IO) {
+                streamFrames(file, facts, from) { image, ms -> if (isActive) { frame = image; position = ms }; isActive }
+            }
+        } finally { runCatching { sound.pause() } }
         if (isActive && currentPlaying) { position = duration; setPlaying(false) }
     }
     LaunchedEffect(file, playing, scrubbing, restart) {
@@ -210,26 +218,22 @@ private fun clock(ms: Long): String {
     return String.format(Locale.ROOT, "%d:%02d", seconds / 60, seconds % 60)
 }
 
-private fun streamFrames(file: File, facts: Map<String, String>, fromMs: Long, show: (ImageBitmap, Long) -> Boolean) {
-    val w0 = facts["width"]?.toIntOrNull() ?: return
-    val h0 = facts["height"]?.toIntOrNull() ?: return
+internal fun playSize(facts: Map<String, String>, side: Int): Pair<Int, Int>? {
+    val w0 = facts["width"]?.toIntOrNull() ?: return null
+    val h0 = facts["height"]?.toIntOrNull() ?: return null
     val turned = facts["rotation"]?.toIntOrNull()?.let { it % 180 != 0 } == true
     val sw = if (turned) h0 else w0
     val sh = if (turned) w0 else h0
-    val scale = minOf(1.0, ViewerSide.toDouble() / maxOf(sw, sh))
-    val w = maxOf(2, (sw * scale).toInt() and 1.inv())
-    val h = maxOf(2, (sh * scale).toInt() and 1.inv())
+    val scale = minOf(1.0, side.toDouble() / maxOf(sw, sh))
+    return maxOf(2, (sw * scale).toInt() and 1.inv()) to maxOf(2, (sh * scale).toInt() and 1.inv())
+}
+
+private fun streamFrames(file: File, facts: Map<String, String>, fromMs: Long, show: (ImageBitmap, Long) -> Boolean) {
+    val (w, h) = playSize(facts, ViewerSide) ?: return
     val stream = app.absentmotion.media.MediaEngine.current.play(file, fromMs, w, h, false)
     try {
-        val info = ImageInfo(w, h, ColorType.RGBA_8888, ColorAlphaType.UNPREMUL)
-        val input = stream.input
         val started = System.nanoTime()
-        while (true) {
-            val bytes = input.readNBytes(w * h * 4)
-            if (bytes.size < w * h * 4) return
-            val at = fromMs + (System.nanoTime() - started) / 1_000_000
-            if (!show(org.jetbrains.skia.Image.makeRaster(info, bytes, w * 4).toComposeImageBitmap(), at)) return
-        }
+        app.absentmotion.platform.playFrames(stream.input, w, h) { show(it, fromMs + (System.nanoTime() - started) / 1_000_000) }
     } finally {
         stream.close()
     }

@@ -45,6 +45,25 @@ Load it with **Settings > Select your theme > Import theme file…**. The app lo
 - Colors you leave out keep the AbsentMotion look. If you set `Gold` and leave out `Favorite`, the favorite star takes the `Gold` color. `SelectionBorder` and `SelectionHandle` follow `Accent` and `OnDark` the same way.
 - A name that is not in the tables is ignored. The file needs at least one color, and if a color is written the wrong way, the app refuses the file and names the color.
 
+## Phones, tablets and computers
+
+A theme can look different on each kind of device. Add a `"phone"`, `"tablet"` or `"computer"` section with only the colors that should change there:
+
+```json
+{
+  "name": "Mint",
+  "Accent": "#5BD6A4",
+  "Panel": "#333750",
+  "tablet": {
+    "Panel": "#1E2130"
+  }
+}
+```
+
+- The colors at the top are used everywhere. A device section only changes the colors it lists; everything else comes from the top.
+- A theme without device sections looks the same on every device, so every theme made before keeps working as it is.
+- Tablets are devices whose shorter side is at least 600 dp (iPads and most Android tablets). Computers are the Mac, Windows and Linux apps.
+
 ## Tips
 
 - The editor and the home screen are separate. The editor colors are dark in the AbsentMotion look and the home screen colors are light; you can make either one light or dark.

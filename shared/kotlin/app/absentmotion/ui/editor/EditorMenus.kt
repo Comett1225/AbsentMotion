@@ -3,7 +3,11 @@ package app.absentmotion.ui.editor
 import app.absentmotion.ui.editor.panels.buttonLabel
 import app.absentmotion.ui.adaptive.deskLayout
 import app.absentmotion.platform.Toast
+import app.absentmotion.editor.StyleClipboard
+import app.absentmotion.editor.canPasteStyle
+import app.absentmotion.editor.pasteStyleOnChosen
 import app.absentmotion.editor.selectAll
+import app.absentmotion.editor.removeAllBookmarks
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -43,19 +47,22 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import app.absentmotion.library.PreviewQuality
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.rememberCoroutineScope
 import app.absentmotion.editor.MultiSelect
 import app.absentmotion.editor.openCrop
-import app.absentmotion.editor.keepCopy
-import app.absentmotion.model.replaceMedia
+import app.absentmotion.model.remapped
 import app.absentmotion.model.outlineShape
 import app.absentmotion.audio.soundUri
 import app.absentmotion.editor.canClip
-import app.absentmotion.editor.markBeatsNote
 import app.absentmotion.editor.toggleClippingMask
+import app.absentmotion.editor.toggleIgnoreCamera
+import app.absentmotion.editor.canIgnoreCamera
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
@@ -89,6 +96,8 @@ import app.absentmotion.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -109,6 +118,7 @@ import app.absentmotion.ui.editor.panels.Turn
 import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.isPlainGroup
 import app.absentmotion.editor.askUngroup
+import app.absentmotion.editor.canUngroup
 import app.absentmotion.editor.canPaste
 import app.absentmotion.editor.canSavePreset
 import app.absentmotion.editor.savePreset
@@ -149,8 +159,11 @@ private val FieldShape = RoundedCornerShape(10.dp)
 
 internal class RightEdge(private val top: (IntRect) -> Int) : PopupPositionProvider {
     override fun calculatePosition(anchorBounds: IntRect, windowSize: IntSize, layoutDirection: LayoutDirection, popupContentSize: IntSize) =
-        IntOffset(anchorBounds.right - popupContentSize.width, top(anchorBounds))
+        IntOffset(endX(anchorBounds, windowSize, layoutDirection, popupContentSize), top(anchorBounds))
 }
+
+private fun endX(anchor: IntRect, window: IntSize, direction: LayoutDirection, popup: IntSize): Int =
+    (if (direction == LayoutDirection.Rtl) anchor.left else anchor.right - popup.width).coerceIn(0, maxOf(0, window.width - popup.width))
 
 @Composable
 internal fun MenuPopup(
@@ -162,7 +175,9 @@ internal fun MenuPopup(
 ) {
     val width = if (deskLayout) 240.dp else 250.dp
     Popup(position, onDismiss, PopupProperties(focusable = true)) {
-        Column(Modifier.deskCursor().presence(scaleFrom = 0.92f, origin = origin).then(if (fit) Modifier.widthIn(min = width).width(IntrinsicSize.Max) else Modifier.width(width)).clip(MenuShape).background(MenuBg).then(if (deskLayout) Modifier.border(1.dp, ListLine, MenuShape) else Modifier), content = content)
+        app.absentmotion.ui.editor.panels.NativeOverlayLayer {
+            Column(Modifier.deskCursor().presence(scaleFrom = 0.92f, origin = origin).then(if (fit) Modifier.widthIn(min = width).width(IntrinsicSize.Max) else Modifier.width(width)).clip(MenuShape).background(MenuBg).then(if (deskLayout) Modifier.border(1.dp, ListLine, MenuShape) else Modifier), content = content)
+        }
     }
 }
 
@@ -175,6 +190,9 @@ internal fun MenuRow(
     trailing: ImageVector? = null,
     divider: Boolean = false,
     busy: Boolean = false,
+    trailingAction: (() -> Unit)? = null,
+    trailingDescription: String? = null,
+    trailingTag: String? = null,
     onClick: () -> Unit = {},
 ) {
     Box(
@@ -188,30 +206,36 @@ internal fun MenuRow(
                 Text(text, color = Am.OnDark, fontSize = if (deskLayout) 14.sp else 15.sp, lineHeight = if (subText == null) 20.sp else 19.5.sp, maxLines = 1)
                 if (subText != null) Text(subText, color = Am.OnDark, fontSize = deskSp(10f), lineHeight = 20.5.sp, maxLines = 1)
             }
-            if (trailing != null) Icon(trailing, null, Modifier.padding(end = 7.dp).size(24.dp), tint = Am.OnDark)
+            if (trailing != null) {
+                if (trailingAction == null) Icon(trailing, null, Modifier.padding(end = 7.dp).size(24.dp), tint = Am.OnDark)
+                else Box(
+                    Modifier.size(40.dp)
+                        .then(if (trailingTag != null) Modifier.testTag(trailingTag) else Modifier)
+                        .then(if (enabled) Modifier.clickable(role = Role.Button, onClick = trailingAction) else Modifier),
+                    Alignment.Center,
+                ) { Icon(trailing, trailingDescription, Modifier.size(24.dp), tint = Am.OnDark) }
+            }
             if (busy) CircularProgressIndicator(Modifier.padding(end = 14.dp).size(18.dp), color = Am.Accent, strokeWidth = 2.dp)
         }
     }
 }
 
 @Composable
-internal fun LayerMenu(state: EditorState, onDismiss: () -> Unit) {
+internal fun LayerMenu(state: EditorState, position: PopupPositionProvider = RightEdge { it.bottom }, onDismiss: () -> Unit) {
     val scope = LocalEditorScope.current
-    val position = remember { RightEdge { it.bottom } }
     var mediaInfo by remember { mutableStateOf(false) }
-    var marking by remember { mutableStateOf(false) }
     val context = LocalContext.current
-    val media = state.selected?.mediaFill
+    val media = state.selectedLayer?.mediaFill
     val video = media?.takeIf { it.video }
     val mediaRecord = media?.let { state.scene.media(it.uri) }
     if (mediaInfo && mediaRecord != null) {
-        MediaInfoDialog(mediaRecord, video != null, onReplace = { picked -> val kept = state.keepCopy(context, picked); state.edit { s -> s.replaceMedia(mediaRecord.uri, kept, dropMarks = true) } }) { mediaInfo = false; onDismiss() }
+        MediaInfoDialog(mediaRecord, video != null, onReplace = { picked -> state.replaceMissing(context, sameNameMissing(state.scene, state.missingMedia, mediaRecord.uri), picked) }) { mediaInfo = false; onDismiss() }
         return
     }
     val saveElement = rememberSaveToMyElements(state)
     MenuPopup(position, onDismiss) {
-        if (state.selected?.link == null && !MultiSelect.active) MenuRow(stringResource(R.string.menu_save_to_my_assets)) { saveElement(onDismiss) }
-        if (state.selected?.kind != "audio") {
+        if (state.selectedLayer?.link == null && !MultiSelect.active) MenuRow(stringResource(R.string.menu_save_to_my_assets)) { saveElement(onDismiss) }
+        if (state.selectedLayer?.kind != "audio") {
             MenuRow(stringResource(R.string.menu_flip_horizontally)) {
                 state.flip(horizontal = true)
                 onDismiss()
@@ -227,18 +251,22 @@ internal fun LayerMenu(state: EditorState, onDismiss: () -> Unit) {
             MenuRow(stringResource(R.string.menu_fit_to_canvas)) { scope.launch { state.compositionArea("fit"); onDismiss() } }
             MenuRow(stringResource(R.string.menu_fill_the_canvas)) { scope.launch { state.compositionArea("fill"); onDismiss() } }
             MenuRow(stringResource(R.string.menu_stretch_to_canvas)) { scope.launch { state.compositionArea("stretch"); onDismiss() } }
-            val group = state.selected?.isPlainGroup == true && !MultiSelect.active
-            MenuRow(stringResource(if (state.selected?.node?.get("clippingMask") == "true") R.string.menu_release_clipping_mask else R.string.menu_create_clipping_mask), enabled = state.canClip, divider = !group) {
+            if (state.canIgnoreCamera && !MultiSelect.active) MenuRow(stringResource(if (state.selectedLayer?.node?.get("ignoreCamera") == "true") R.string.menu_follow_camera else R.string.menu_ignore_camera)) {
+                state.toggleIgnoreCamera()
+                onDismiss()
+            }
+            val group = state.selectedLayer?.isPlainGroup == true && !MultiSelect.active
+            MenuRow(stringResource(if (state.selectedLayer?.node?.get("clippingMask") == "true") R.string.menu_release_clipping_mask else R.string.menu_create_clipping_mask), enabled = state.canClip, divider = !group) {
                 state.toggleClippingMask()
                 onDismiss()
             }
-            if (group) MenuRow(stringResource(R.string.layer_tool_ungroup), divider = true) { onDismiss(); state.askUngroup() }
-            MenuRow(stringResource(R.string.menu_convert_to_outline), enabled = state.selected?.let { it.kind == "text" || (it.kind == "shape" && (it.shape.isNotEmpty() || it.outlineShape != null)) } == true) {
+            if (group) MenuRow(stringResource(R.string.layer_tool_ungroup), enabled = state.selectedLayer?.canUngroup == true, divider = true) { onDismiss(); state.askUngroup() }
+            MenuRow(stringResource(R.string.menu_convert_to_outline), enabled = state.selectedLayer?.let { it.kind == "text" || (it.kind == "shape" && (it.shape.isNotEmpty() || it.outlineShape != null)) } == true) {
                 scope.launch { state.convertToOutline(); onDismiss() }
             }
         }
         if (video != null) {
-            MenuRow(stringResource(R.string.menu_extract_audio)) {
+            MenuRow(stringResource(R.string.menu_extract_audio), enabled = state.selectedLayer?.remapped != true) {
                 state.extractAudio()
                 onDismiss()
             }
@@ -248,19 +276,28 @@ internal fun LayerMenu(state: EditorState, onDismiss: () -> Unit) {
             }
             if (!MultiSelect.active) {
                 val proxied = rememberProxied(video.uri)
-                MenuRow(stringResource(if (proxied) R.string.menu_remove_proxy else R.string.menu_create_proxy)) {
+                MenuRow(stringResource(if (proxied) R.string.menu_remove_proxy else R.string.menu_create_proxy), enabled = proxied || rememberProxyMakeable(video.uri)) {
                     toggleProxy(context, video.uri, proxied)
                     onDismiss()
                 }
             }
         }
-        if (state.selected?.soundUri != null && !MultiSelect.active) MenuRow(stringResource(R.string.menu_mark_beats), enabled = !marking, busy = marking) {
-            marking = true
-            scope.launch {
-                val note = state.markBeatsNote(context)
-                Toast.makeText(context, note, Toast.LENGTH_SHORT).show()
+        val beatLayer = state.selectedLayer
+        if (beatLayer?.soundUri != null && !MultiSelect.active) {
+            MenuRow(stringResource(R.string.menu_mark_beats)) {
+                state.playing = false
+                state.beatMarkersOpen = true
                 onDismiss()
             }
+            MenuRow(stringResource(R.string.beat_link)) {
+                state.playing = false
+                state.beatLinkOpen = true
+                onDismiss()
+            }
+        }
+        if (state.scene.bookmarks.isNotEmpty() && !MultiSelect.active) MenuRow(stringResource(R.string.menu_remove_all_bookmarks)) {
+            state.removeAllBookmarks()
+            onDismiss()
         }
         if (mediaRecord != null) MenuRow(stringResource(R.string.media_info)) { mediaInfo = true }
         LabelColours(state, onDismiss)
@@ -269,7 +306,7 @@ internal fun LayerMenu(state: EditorState, onDismiss: () -> Unit) {
 
 internal object DropOrRise : PopupPositionProvider {
     override fun calculatePosition(anchorBounds: IntRect, windowSize: IntSize, layoutDirection: LayoutDirection, popupContentSize: IntSize) = IntOffset(
-        (anchorBounds.right - popupContentSize.width).coerceAtLeast(0),
+        endX(anchorBounds, windowSize, layoutDirection, popupContentSize),
         if (anchorBounds.bottom + popupContentSize.height <= windowSize.height) anchorBounds.bottom else (anchorBounds.top - popupContentSize.height).coerceAtLeast(0),
     )
 }
@@ -278,14 +315,18 @@ internal class DropOrRiseSide(private val rose: androidx.compose.runtime.Mutable
     override fun calculatePosition(anchorBounds: IntRect, windowSize: IntSize, layoutDirection: LayoutDirection, popupContentSize: IntSize): IntOffset {
         val drop = anchorBounds.bottom + popupContentSize.height <= windowSize.height
         if (rose.value == drop) rose.value = !drop
-        return IntOffset((anchorBounds.right - popupContentSize.width).coerceAtLeast(0),
+        return IntOffset(endX(anchorBounds, windowSize, layoutDirection, popupContentSize),
             if (drop) anchorBounds.bottom else (anchorBounds.top - popupContentSize.height).coerceAtLeast(0))
     }
 }
 
 internal object AboveLeft : PopupPositionProvider {
     override fun calculatePosition(anchorBounds: IntRect, windowSize: IntSize, layoutDirection: LayoutDirection, popupContentSize: IntSize) =
-        IntOffset(aboveLeftX(anchorBounds.left, windowSize.width, popupContentSize.width, deskLayout), anchorBounds.top - popupContentSize.height)
+        IntOffset(
+            if (layoutDirection == LayoutDirection.Rtl) windowSize.width - popupContentSize.width - aboveLeftX(windowSize.width - anchorBounds.right, windowSize.width, popupContentSize.width, deskLayout)
+            else aboveLeftX(anchorBounds.left, windowSize.width, popupContentSize.width, deskLayout),
+            (anchorBounds.top - popupContentSize.height).coerceAtLeast(0),
+        )
 }
 
 internal fun aboveLeftX(anchorLeft: Int, windowWidth: Int, popupWidth: Int, desktop: Boolean): Int =
@@ -293,7 +334,7 @@ internal fun aboveLeftX(anchorLeft: Int, windowWidth: Int, popupWidth: Int, desk
 
 @Composable
 internal fun TransformMenu(state: EditorState, tab: Int, turn: Turn?, extra: (@Composable (close: () -> Unit) -> Unit)? = null, onDismiss: () -> Unit) {
-    val resetName = if (extra != null && tab == ROTATE_TAB && turn != null) R.string.menu_reset_3d_rotation
+    val resetName = if (!deskLayout && tab == ROTATE_TAB && turn != null) R.string.menu_reset_3d_rotation
         else listOf(R.string.menu_reset_location, R.string.menu_reset_rotation, R.string.menu_reset_scale, R.string.menu_reset_3d_rotation, R.string.menu_reset_skew, R.string.menu_reset_pivot)[tab]
     MenuPopup(AboveLeft, onDismiss, TransformOrigin(0f, 1f)) {
         extra?.invoke(onDismiss)
@@ -305,7 +346,7 @@ internal fun TransformMenu(state: EditorState, tab: Int, turn: Turn?, extra: (@C
             state.resetTransform(listOf(0, 1, 2, 3, 4, 5))
             onDismiss()
         }
-        if (extra == null) {
+        if (deskLayout) {
             val basic = state.settings.basicTransform
             MenuRow(stringResource(if (basic) R.string.transform_advanced_controls else R.string.transform_basic_controls), divider = true) {
                 state.settings.basicTransform = !basic
@@ -333,58 +374,84 @@ internal fun CopyPasteMenu(state: EditorState, below: Boolean = false, onDismiss
     val drop = with(LocalDensity.current) { 33.dp.roundToPx() }
     val phone = remember(drop) { RightEdge { it.top + drop } }
     val position = if (below) DropOrRise else phone
-    val layer = state.selected
+    val layer = state.selectedLayer
     val count = state.chosenLayers.size
     var styleOpen by remember { mutableStateOf(false) }
     var saved by remember { mutableStateOf<SavedPreset?>(null) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     saved?.let { PresetSavedDialog(it, PresetStore(context), onDismiss); return }
+    val snapshot = StyleClipboard.snapshot
     MenuPopup(position, onDismiss) {
-        MenuRow(stringResource(R.string.menu_select_all_layers), enabled = state.scene.layers.isNotEmpty(), icon = ChromeIcons.SelectAll) {
-            state.selectAll()
-            onDismiss()
-        }
-        MenuRow(pluralStringResource(R.plurals.menu_duplicate_layers, count, count.toString()), enabled = count > 0, icon = ChromeIcons.Duplicate) {
-            state.duplicateChosen()
-            onDismiss()
-        }
-        MenuRow(stringResource(R.string.menu_save_preset), enabled = layer != null && canSavePreset(layer), icon = ChromeIcons.SavePreset) {
-            scope.launch {
-                saved = try {
-                    state.savePreset(PresetStore(context))
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    Toast.makeText(context, context.getString(R.string.preset_save_failed), Toast.LENGTH_LONG).show()
-                    null
+        if (styleOpen && snapshot != null) {
+            PasteStylePanel(
+                snapshot = snapshot,
+                selected = StyleClipboard.selection,
+                onToggle = StyleClipboard::toggle,
+                onBack = { styleOpen = false },
+                onCancel = onDismiss,
+                onPaste = {
+                    styleToast(context, state.pasteStyleOnChosen(StyleClipboard.activeSelection()))
+                    onDismiss()
+                },
+            )
+        } else {
+            MenuRow(stringResource(R.string.menu_select_all_layers), enabled = state.scene.layers.isNotEmpty(), icon = ChromeIcons.SelectAll) {
+                state.selectAll()
+                onDismiss()
+            }
+            MenuRow(pluralStringResource(R.plurals.menu_duplicate_layers, count, count.toString()), enabled = count > 0, icon = ChromeIcons.Duplicate) {
+                state.duplicateChosen()
+                onDismiss()
+            }
+            MenuRow(stringResource(R.string.menu_save_preset), enabled = layer != null && canSavePreset(layer), icon = ChromeIcons.SavePreset) {
+                scope.launch {
+                    saved = try {
+                        state.savePreset(PresetStore(context))
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        Toast.makeText(context, context.getString(R.string.preset_save_failed), Toast.LENGTH_LONG).show()
+                        null
+                    }
+                    if (saved == null) onDismiss()
                 }
-                if (saved == null) onDismiss()
+            }
+            MenuRow(
+                pluralStringResource(R.plurals.menu_copy_layers, count, count.toString()), enabled = count > 0, icon = ChromeIcons.Copy,
+                subText = stringResource(R.string.menu_with_its_style),
+            ) {
+                state.copySelected()
+                onDismiss()
+            }
+            MenuRow(pluralStringResource(R.plurals.menu_paste_layers, maxOf(1, state.pasteCount), maxOf(1, state.pasteCount).toString()), enabled = state.canPaste, icon = ChromeIcons.Paste) {
+                state.pasteLayer()
+                onDismiss()
+            }
+            val canPasteStyle = state.canPasteStyle
+            MenuRow(
+                stringResource(R.string.menu_paste_style),
+                enabled = canPasteStyle,
+                icon = ChromeIcons.PasteStyle,
+                trailing = ChromeIcons.ChevronRight,
+                trailingAction = if (canPasteStyle) ({ styleOpen = true }) else null,
+                trailingDescription = stringResource(R.string.style_options),
+                trailingTag = "paste-style-options",
+            ) {
+                styleToast(context, state.pasteStyleOnChosen())
+                onDismiss()
+            }
+            if (state.scene.isElement || state.inGroup) {
+                MenuRow(stringResource(R.string.menu_set_intro_end), divider = true) { state.markIntroEnd(); onDismiss() }
+                MenuRow(stringResource(R.string.menu_set_outro_start)) { state.markOutroStart(); onDismiss() }
+            }
+            val videos = remember(state.project.node) { state.project.videoUris() }
+            if (videos.isNotEmpty()) MenuRow(stringResource(R.string.menu_create_all_proxies), divider = true) {
+                videos.forEach { VideoProxies.create(context, it) }
+                onDismiss()
             }
         }
-        MenuRow(
-            pluralStringResource(R.plurals.menu_copy_layers, count, count.toString()), enabled = count > 0, icon = ChromeIcons.Copy,
-            subText = stringResource(R.string.menu_with_its_style),
-        ) {
-            state.copySelected()
-            onDismiss()
-        }
-        MenuRow(pluralStringResource(R.plurals.menu_paste_layers, maxOf(1, state.pasteCount), maxOf(1, state.pasteCount).toString()), enabled = state.canPaste, icon = ChromeIcons.Paste) {
-            state.pasteLayer()
-            onDismiss()
-        }
-        MenuRow(stringResource(R.string.menu_paste_style), enabled = layer != null && state.canPaste, icon = ChromeIcons.PasteStyle, trailing = ChromeIcons.ChevronRight) { styleOpen = true }
-        if (state.scene.isElement || state.inGroup) {
-            MenuRow(stringResource(R.string.menu_set_intro_end), divider = true) { state.markIntroEnd(); onDismiss() }
-            MenuRow(stringResource(R.string.menu_set_outro_start)) { state.markOutroStart(); onDismiss() }
-        }
-        val videos = remember(state.project.node) { state.project.videoUris() }
-        if (videos.isNotEmpty()) MenuRow(stringResource(R.string.menu_create_all_proxies), divider = true) {
-            videos.forEach { VideoProxies.create(context, it) }
-            onDismiss()
-        }
     }
-    Presence(styleOpen) { PasteStyleMenu(state) { styleOpen = false; onDismiss() } }
 }
 
 @Composable
@@ -396,12 +463,18 @@ internal fun rememberProxied(uri: String): Boolean {
     return ready || uri in making
 }
 
+@Composable
+internal fun rememberProxyMakeable(uri: String): Boolean {
+    val context = LocalContext.current
+    return produceState(true, uri) { value = withContext(Dispatchers.IO) { VideoProxies.makeable(context, uri) } }.value
+}
+
 internal fun toggleProxy(context: android.content.Context, uri: String, proxied: Boolean) =
     if (proxied) VideoProxies.remove(context, uri) else VideoProxies.create(context, uri)
 
 @Composable
 private fun LabelColours(state: EditorState, onDismiss: () -> Unit) {
-    val chosen = state.selected?.labelColour
+    val chosen = state.selectedLayer?.labelColour
     Row(
         Modifier.fillMaxWidth().height(40.dp).drawBehind { drawRect(MenuLine, size = Size(size.width, 1.dp.toPx())) }
             .horizontalScroll(rememberScrollState()).padding(start = 10.dp),
@@ -489,7 +562,7 @@ internal fun ProjectSettingsPopup(state: EditorState, onDismiss: () -> Unit) {
     val position = remember(top) { FixedPosition(IntOffset(0, top)) }
     Popup(position, onDismiss, PopupProperties(focusable = true)) {
         Box(Modifier.size(area).presenceScrim(Color.Black.copy(alpha = 0.3f)).pointerInput(Unit) { detectTapGestures { onDismiss() } }) {
-            SettingsPanel(state, onDismiss, Modifier.align(Alignment.BottomCenter).presence(slide = 1f, fade = false))
+            SettingsPanel(state, onDismiss, Modifier.align(Alignment.BottomCenter).heightIn(max = area.height).presence(slide = 1f, fade = false))
         }
     }
 }
@@ -512,8 +585,10 @@ private fun SettingsPanel(state: EditorState, onDismiss: () -> Unit, modifier: M
         val (w, h) = sizeFor(ratio, short)
         change(width = w, height = h)
     }
+    var advanced by remember { mutableStateOf(false) }
+    val extra by androidx.compose.animation.core.animateDpAsState(if (advanced) 103.dp else 56.dp, app.absentmotion.ui.theme.Motion.fast(), label = "advanced")
     Column(
-        modifier.fillMaxWidth().height(if (scene.isElement) 447.dp else 377.dp).clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)).background(MenuBg)
+        modifier.fillMaxWidth().verticalScroll(rememberScrollState()).height((if (scene.isElement) 447.dp else 377.dp) + extra).clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)).background(MenuBg)
             .pointerInput(Unit) { detectTapGestures { } }
             .padding(horizontal = if (LocalWide.current) ((androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp.dp - 420.dp) / 2).coerceAtLeast(0.dp) else 0.dp),
     ) {
@@ -593,6 +668,27 @@ private fun SettingsPanel(state: EditorState, onDismiss: () -> Unit, modifier: M
                 }
             }
         }
+        AdvancedFold(advanced, { advanced = it }, stringResource(state.settings.previewQuality.label))
+        if (advanced) {
+            Spacer(Modifier.height(10.dp))
+            SettingRow(stringResource(R.string.preview_quality)) {
+                Dropdown(stringResource(state.settings.previewQuality.label)) { close ->
+                    PreviewQuality.entries.forEachIndexed { i, quality ->
+                        PickRow(stringResource(quality.label), divider = i < PreviewQuality.entries.lastIndex) { state.settings.previewQuality = quality; close() }
+                    }
+                }
+            }
+            if (deskLayout) {
+                Spacer(Modifier.height(10.dp))
+                SettingRow(stringResource(R.string.timeline_auto_scroll)) {
+                    val on = state.settings.timelineAutoScroll
+                    Dropdown(stringResource(if (on) R.string.audio_choice_on else R.string.audio_choice_off)) { close ->
+                        PickRow(stringResource(R.string.audio_choice_on), divider = true) { state.settings.timelineAutoScroll = true; close() }
+                        PickRow(stringResource(R.string.audio_choice_off), divider = false) { state.settings.timelineAutoScroll = false; close() }
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -643,6 +739,20 @@ private fun AspectButton(w: Dp, h: Dp, selected: Boolean, name: String = "", onC
                 .then(if (selected) Modifier.border(1.dp, Am.Navy, shape) else Modifier),
             Alignment.Center, content = content,
         )
+    }
+}
+
+@Composable
+private fun AdvancedFold(open: Boolean, onOpen: (Boolean) -> Unit, chosen: String) {
+    val turn by androidx.compose.animation.core.animateFloatAsState(if (open) 180f else 0f, app.absentmotion.ui.theme.Motion.fast(), label = "fold")
+    Row(
+        Modifier.padding(start = 32.dp, end = 24.dp, top = 8.dp).fillMaxWidth().height(40.dp).clip(FieldShape).clickable { onOpen(!open) },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(stringResource(R.string.settings_section_advanced), color = Am.OnDark, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+        Box(Modifier.weight(1f).padding(horizontal = 12.dp).height(1.dp).background(MenuLine))
+        if (!open) Text(chosen, color = Am.OnDarkDim, fontSize = 14.sp, maxLines = 1)
+        Icon(ChromeIcons.ChevronDown, null, Modifier.padding(start = 6.dp).size(20.dp).graphicsLayer { rotationZ = turn }, tint = Am.OnDark)
     }
 }
 

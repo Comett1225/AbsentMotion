@@ -6,6 +6,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <set>
+#include <string_view>
 #include <unordered_map>
 
 #include "include/core/SkCanvas.h"
@@ -153,10 +154,38 @@ float Anim::get(int i, float t, float fallback) const {
     auto at = [&](const std::vector<float>& v) { return i < (int)v.size() ? v[i] : fallback; };
     if (keys.empty()) return value.empty() ? fallback : at(value);
     if (!std::isfinite(t)) return at(keys.front().v);
+    if (loopMode && keys.size() > 1) {
+        const float start = keys.front().t;
+        const float end = keys.back().t;
+        const float span = end - start;
+        if (span > 1e-6f && t >= start) {
+            if (loopMode == 2) {
+                const float cycle = 2 * span + loopPause;
+                float phase = std::fmod(t - start, cycle);
+                if (phase < 0) phase += cycle;
+                if (phase < span) t = start + phase;
+                else if (phase < span + loopPause) t = end;
+                else if (phase < 2 * span + loopPause) t = start + (2 * span + loopPause - phase);
+                else t = start;
+            } else {
+                const float cycle = span + loopPause;
+                float phase = std::fmod(t - start, cycle);
+                if (phase < 0) phase += cycle;
+                t = phase < span ? start + phase : end;
+            }
+        }
+    }
     if (hasLead && t < keys.front().t) {
         if (t <= lead.t) return at(lead.v);
         const float u = (t - lead.t) / (keys.front().t - lead.t);
         return at(lead.v) + (at(keys.front().v) - at(lead.v)) * u;
+    }
+    if (extend && keys.size() > 1 && ((t < keys.front().t && keys.front().t <= 0) || (t > keys.back().t && keys.back().t >= 1)) && ShutterAnyTime()) {
+        const bool early = t < keys.front().t;
+        const Keyframe& a = early ? keys[0] : keys[keys.size() - 2];
+        const Keyframe& b = early ? keys[1] : keys.back();
+        if (b.t > a.t && (b.easing.type == Easing::kLinear || b.easing.type == Easing::kCubicBezier))
+            return at(a.v) + (at(b.v) - at(a.v)) * Ease(b.easing, (t - a.t) / (b.t - a.t));
     }
     if (t <= keys.front().t) return at(keys.front().v);
     if (t >= keys.back().t) return at(keys.back().v);
@@ -183,6 +212,7 @@ bool PropertyNumbers(const Layer& layer, int effect, const std::string& name, do
 
 bool Anim::steady(float from, float to) const {
     if (!links.empty()) return false;
+    if (loopMode && keys.size() > 1 && keys.back().t - keys.front().t > 1e-6f && to >= keys.front().t) return false;
     if (keys.empty()) return true;
     if (!std::isfinite(from) || !std::isfinite(to) || from > to) return false;
     const auto same = [](const std::vector<float>& a, const std::vector<float>& b) {
@@ -288,6 +318,14 @@ Anim ParseAnim(const XmlNode* node) {
         link.delay = std::clamp(number("delay", 0), -3600.0f, 3600.0f);
         link.fallback = number("fallback", 0);
         a.links.push_back(std::move(link));
+    }
+    const char* loop = node->attr("loop");
+    if (loop && std::strcmp(loop, "pingpong") == 0) a.loopMode = 2;
+    else if (loop && std::strcmp(loop, "repeat") == 0) a.loopMode = 1;
+    const char* loopPause = node->attr("loopPause");
+    if (loopPause) {
+        const float value = strtof(loopPause, nullptr);
+        if (std::isfinite(value)) a.loopPause = std::clamp(value, 0.0f, 0.95f);
     }
     for (const auto& c : node->children) {
         if (c->name != "kf") continue;
@@ -401,7 +439,7 @@ void LeadIn(Anim* location, float frame) {
 
 int IntAttr(const XmlNode& n, const char* key, int fallback) {
     const char* v = n.attr(key);
-    return v ? (int)strtol(v, nullptr, 10) : fallback;
+    return v ? (int)std::clamp(std::strtoll(v, nullptr, 10), (long long)INT32_MIN, (long long)INT32_MAX) : fallback;
 }
 
 int FpsAttr(const XmlNode& n) {
@@ -456,6 +494,7 @@ void BindLinks(std::vector<Layer>& layers) {
     if (!linked) return;
     auto context = std::make_shared<LinkContext>();
     context->layers = layers;
+    for (auto& l : context->layers) LinkAnims(l, [](Anim& a) { a.linkContext.reset(); });
     for (size_t i = 0; i < layers.size(); i++) context->ids.emplace(layers[i].id, i);
     for (auto& l : layers) LinkAnims(l, [&](Anim& a) { if (!a.links.empty()) a.linkContext = context; });
 }
@@ -558,8 +597,18 @@ bool ParseLayer(const XmlNode& node, int fps, Layer* out) {
     }
     l.video = l.fillType == "media" && StrAttr(*n, "fillImage").empty() && !l.mediaUri.empty();
     l.mediaFillMode = StrAttr(*n, "mediaFillMode");
+    if (const auto crop = ParseValue(n->attr("mediaCrop")); crop.size() == 4) {
+        const float left = std::clamp(crop[0], 0.0f, 0.999f);
+        const float top = std::clamp(crop[1], 0.0f, 0.999f);
+        const float right = std::clamp(crop[2], left + 0.001f, 1.0f);
+        const float bottom = std::clamp(crop[3], top + 0.001f, 1.0f);
+        if (std::isfinite(left) && std::isfinite(top) && std::isfinite(right) && std::isfinite(bottom)) {
+            l.mediaCrop = {left, top, right, bottom};
+        }
+    }
     l.startTime = IntAttr(*n, "startTime", 0);
     l.endTime = std::max(l.startTime, IntAttr(*n, "endTime", 0));
+    l.retiming.hostFps = fps;
     l.hidden = StrAttr(*n, "hidden") == "true";
     l.force3d = StrAttr(*n, "threeD") == "true";
     l.mixPieces = StrAttr(*n, "mixPieces") != "false";
@@ -569,6 +618,7 @@ bool ParseLayer(const XmlNode& node, int fps, Layer* out) {
         l.pivot = ParseAnim(t->child("pivot"));
         l.scale = ParseAnim(t->child("scale"));
         l.rotation = ParseAnim(t->child("rotation"));
+        l.location.extend = l.scale.extend = l.rotation.extend = true;
         l.tilt = ParseAnim(t->child("tilt"));
         l.skew = ParseAnim(t->child("skew"));
         l.opacity = ParseAnim(t->child("opacity"));
@@ -581,6 +631,7 @@ bool ParseLayer(const XmlNode& node, int fps, Layer* out) {
         l.outlineEdited = !l.outlineShape.empty() && (!d || StrAttr(*n, "outlineMark") != OutlineMark(d));
     }
     if (l.kind == "drawing") ParseStrokes(*n, &l);
+    ParsePaint(*n, &l);
     if (const XmlNode* stroke = n->child("path-stroke")) {
         l.stroke.present = true;
         l.stroke.direction = StrAttr(*stroke, "direction");
@@ -630,10 +681,71 @@ bool ParseLayer(const XmlNode& node, int fps, Layer* out) {
                 effect.props.push_back(std::move(zoom));
                 break;
             }
+            if (effect.id == "absent.spritecontroller" && !effect.hidden && !l.sprite) {
+                auto sc = std::make_shared<SpriteController>();
+                const auto setting = [&](const char* name) -> const std::string* {
+                    for (const Property& p : effect.props) if (p.name == name) return &p.text;
+                    return nullptr;
+                };
+                const auto number = [&](const char* name, float fallback) {
+                    const std::string* text = setting(name);
+                    const float v = text ? strtof(text->c_str(), nullptr) : fallback;
+                    return std::isfinite(v) ? v : fallback;
+                };
+                const long directions = std::lround(std::clamp(number("directions", 0), -8.0f, 8.0f));
+                sc->mode = directions == 1 ? "auto2" : directions == 2 ? "manual" : "auto4";
+                sc->idleMode = std::lround(std::clamp(number("stopped", 0), -8.0f, 8.0f)) == 1 ? "idle" : "lastDir";
+                sc->threshold = std::max(0.0f, number("moveFrom", 20));
+                const std::string* pixels = setting("pixelArt");
+                sc->pixelArt = !pixels || *pixels != "false";
+                for (const auto& s : c->children) {
+                    if (s->name != "spriteState") continue;
+                    SpriteState st;
+                    st.id = StrAttr(*s, "id");
+                    st.name = StrAttr(*s, "name");
+                    st.trigger = StrAttr(*s, "trigger");
+                    if (const char* f = s->attr("fps")) {
+                        const float v = strtof(f, nullptr);
+                        if (std::isfinite(v) && v > 0.0f) st.fps = std::clamp(v, 0.25f, 120.0f);
+                    }
+                    st.loop = StrAttr(*s, "loop") != "false";
+                    st.flipX = StrAttr(*s, "flipX") == "true";
+                    for (const auto& fr : s->children) {
+                        if (fr->name != "spriteFrame") continue;
+                        SpriteFrame frame;
+                        frame.uri = StrAttr(*fr, "uri");
+                        if (frame.uri.empty()) continue;
+                        if (const auto crop = ParseValue(fr->attr("crop")); crop.size() == 4) {
+                            const float left = std::clamp(crop[0], 0.0f, 0.999f);
+                            const float top = std::clamp(crop[1], 0.0f, 0.999f);
+                            const float right = std::clamp(crop[2], left + 0.001f, 1.0f);
+                            const float bottom = std::clamp(crop[3], top + 0.001f, 1.0f);
+                            if (std::isfinite(left) && std::isfinite(top) && std::isfinite(right) && std::isfinite(bottom)) {
+                                frame.crop = {left, top, right, bottom};
+                                frame.hasCrop = true;
+                            }
+                        }
+                        st.frames.push_back(std::move(frame));
+                    }
+                    sc->states.push_back(std::move(st));
+                }
+                if (!sc->states.empty()) l.sprite = std::move(sc);
+            }
             l.effects.push_back(std::move(effect));
         }
         if (c->name != "property") continue;
         l.props.push_back({StrAttr(*c, "name"), StrAttr(*c, "type"), ParseAnim(c.get())});
+    }
+    if (l.kind == "model" && l.value("model.dynamics", 0, 0, 0) > 0.5f) {
+        const auto setting = [&](const char* name, float fallback, float low, float high) {
+            const float value = l.value(name, 0, 0, fallback);
+            return std::isfinite(value) ? std::clamp(value, low, high) : fallback;
+        };
+        l.liveBones = std::make_shared<const LiveBoneDynamics>(LiveBoneDynamics{
+            setting("model.dynamics.stiffness", 80.f, 5.f, 300.f),
+            setting("model.dynamics.damping", 8.f, 1.f, 40.f),
+            setting("model.dynamics.delay", 80.f, 0.f, 500.f),
+        });
     }
     ParseSteps(&l);
     ParseStyle(*n, &l);
@@ -650,45 +762,146 @@ static void MarkAlight(std::vector<Layer>* layers) {
     }
 }
 
-bool ParseScene(const std::string& xml, Scene* scene, std::string* error) {
-    CNumbers();
-    auto root = ParseXml(xml, error);
-    if (!root) return false;
-    if (root->name != "scene") {
-        if (error) *error = "root element is <" + root->name + ">, expected <scene>";
+static void ReadSceneChild(const XmlNode& node, Scene& scene) {
+    if (node.name == "media") {
+        scene.mediaOrientation[StrAttr(node, "uri")] = IntAttr(node, "orientation", 0);
+    } else if (node.name == "bookmark") {
+        scene.beats.push_back(IntAttr(node, "t", 0) / 1000.0);
+    } else {
+        Layer layer;
+        if (ParseLayer(node, scene.fps, &layer)) scene.layers.push_back(std::move(layer));
+    }
+}
+
+static bool SetSceneRoot(const XmlNode& root, Scene& scene, std::string* error) {
+    if (root.name != "scene") {
+        if (error) *error = "root element is <" + root.name + ">, expected <scene>";
         return false;
     }
-    Scene next;
-    next.width = IntAttr(*root, "width", 0);
-    next.height = IntAttr(*root, "height", 0);
-    next.fps = FpsAttr(*root);
-    next.totalTime = IntAttr(*root, "totalTime", 0);
-    next.depthOrder = StrAttr(*root, "depthOrder") == "true";
-    next.pieceOrder = StrAttr(*root, "depthSort") == "piece";
-    const char* bg = root->attr("bgcolor");
-    next.bgColor = bg && *bg == '#' ? (uint32_t)strtoul(bg + 1, nullptr, 16) : 0;
-    if (next.width <= 0 || next.height <= 0) {
-        if (error) *error = "scene has no size";
-        return false;
-    }
-    for (const auto& n : root->children) {
-        if (n->name == "media") {
-            next.mediaOrientation[StrAttr(*n, "uri")] = IntAttr(*n, "orientation", 0);
-            continue;
-        }
-        if (n->name == "bookmark") {
-            next.beats.push_back(IntAttr(*n, "t", 0) / 1000.0);
-            continue;
-        }
-        Layer l;
-        if (ParseLayer(*n, next.fps, &l)) next.layers.push_back(std::move(l));
-    }
-    if (StrAttr(*root, "alightImport") == "true") MarkAlight(&next.layers);
+    scene.width = IntAttr(root, "width", 0);
+    scene.height = IntAttr(root, "height", 0);
+    scene.fps = FpsAttr(root);
+    scene.totalTime = IntAttr(root, "totalTime", 0);
+    scene.depthOrder = StrAttr(root, "depthOrder") == "true";
+    scene.pieceOrder = StrAttr(root, "depthSort") == "piece";
+    const char* bg = root.attr("bgcolor");
+    scene.bgColor = bg && *bg == '#' ? (uint32_t)strtoul(bg + 1, nullptr, 16) : 0;
+    if (scene.width > 0 && scene.height > 0) return true;
+    if (error) *error = "scene has no size";
+    return false;
+}
+
+static bool FinishScene(const XmlNode& root, Scene&& next, Scene* scene) {
+    if (StrAttr(root, "alightImport") == "true") MarkAlight(&next.layers);
     BindLinks(next.layers);
     std::sort(next.beats.begin(), next.beats.end());
     next.beats.erase(std::unique(next.beats.begin(), next.beats.end()), next.beats.end());
     *scene = std::move(next);
     return true;
+}
+
+bool ParseScene(const std::string& xml, Scene* scene, std::string* error) {
+    CNumbers();
+    const auto root = ParseXml(xml, error);
+    Scene next;
+    if (!root || !SetSceneRoot(*root, next, error)) return false;
+    for (const auto& child : root->children) ReadSceneChild(*child, next);
+    return FinishScene(*root, std::move(next), scene);
+}
+
+static uint64_t SpanKey(std::string_view span) {
+    uint64_t h = 0x9E3779B97F4A7C15ull ^ span.size();
+    size_t i = 0;
+    for (; i + 8 <= span.size(); i += 8) {
+        uint64_t word;
+        memcpy(&word, span.data() + i, 8);
+        h = (h ^ word) * 0xff51afd7ed558ccdull;
+        h ^= h >> 32;
+    }
+    uint64_t tail = 0;
+    memcpy(&tail, span.data() + i, span.size() - i);
+    h = (h ^ tail) * 0xc4ceb9fe1a85ec53ull;
+    return h ^ (h >> 29);
+}
+
+bool ParseScene(const std::string& xml, Scene* scene, std::string* error, SceneKeys* keys) {
+    static constexpr std::string_view kProlog = "<?xml version='1.0' encoding='UTF-8' ?>\n<";
+    const std::string_view text(xml);
+    const auto whole = [&] {
+        if (keys) keys->layers.clear();
+        return ParseScene(xml, scene, error);
+    };
+    if (!keys || text.substr(0, kProlog.size()) != kProlog) return whole();
+    const size_t nameStart = kProlog.size();
+    const size_t headEnd = text.find('>', nameStart);
+    if (headEnd == std::string_view::npos || headEnd + 1 >= text.size() || text[headEnd - 1] == '/' || text[headEnd + 1] != '\n') return whole();
+    const size_t nameEnd = std::min(text.find_first_of(" >", nameStart), headEnd);
+    const std::string close = "</" + std::string(text.substr(nameStart, nameEnd - nameStart)) + ">\n";
+    if (text.size() < headEnd + 2 + close.size() || text.substr(text.size() - close.size()) != close) return whole();
+    const size_t bodyStart = headEnd + 2, bodyEnd = text.size() - close.size();
+    std::vector<size_t> starts;
+    for (size_t at = bodyStart; at < bodyEnd;) {
+        if (text.compare(at, 3, "  <") == 0 && at + 3 < bodyEnd && text[at + 3] != '/') starts.push_back(at);
+        const size_t eol = text.find('\n', at);
+        if (eol == std::string_view::npos || eol >= bodyEnd) break;
+        at = eol + 1;
+    }
+    if (starts.empty() || starts.front() != bodyStart) return whole();
+    CNumbers();
+    const auto root = ParseXml(std::string(text.substr(0, headEnd + 1)) + close, error);
+    Scene next;
+    if (!root || !SetSceneRoot(*root, next, error)) return false;
+    if (StrAttr(*root, "alightImport") == "true") return whole();
+    std::unordered_map<uint64_t, std::vector<size_t>> old;
+    if (keys->fps == next.fps && keys->layers.size() == scene->layers.size()) {
+        for (size_t i = 0; i < keys->layers.size(); i++) old[keys->layers[i]].push_back(i);
+    }
+    std::vector<std::pair<bool, size_t>> order;
+    std::vector<Layer> fresh;
+    std::vector<uint64_t> made;
+    for (size_t i = 0; i < starts.size(); i++) {
+        const std::string_view span = text.substr(starts[i], (i + 1 < starts.size() ? starts[i + 1] : bodyEnd) - starts[i]);
+        const uint64_t key = SpanKey(span);
+        const auto found = old.find(key);
+        if (found != old.end() && !found->second.empty()) {
+            order.emplace_back(true, found->second.back());
+            found->second.pop_back();
+            made.push_back(key);
+            continue;
+        }
+        const auto node = ParseXml(std::string(span), error);
+        if (!node) {
+            if (error) error->clear();
+            return whole();
+        }
+        ReadSceneChild(*node, next);
+        if (next.layers.empty()) continue;
+        order.emplace_back(false, fresh.size());
+        fresh.push_back(std::move(next.layers.back()));
+        next.layers.pop_back();
+        made.push_back(key);
+    }
+    next.layers.reserve(order.size());
+    for (const auto& [kept, index] : order) next.layers.push_back(std::move(kept ? scene->layers[index] : fresh[index]));
+    keys->layers = std::move(made);
+    keys->fps = next.fps;
+    return FinishScene(*root, std::move(next), scene);
+}
+
+bool ParseScene(std::istream& source, Scene* scene, std::string* error) {
+    CNumbers();
+    Scene next;
+    bool headerRead = false;
+    bool valid = false;
+    const auto root = ParseXml(source, error, [&](const XmlNode& header, const XmlNode& child) {
+        if (!headerRead) {
+            headerRead = true;
+            valid = SetSceneRoot(header, next, error);
+        }
+        if (valid) ReadSceneChild(child, next);
+    });
+    if (!root || !(headerRead ? valid : SetSceneRoot(*root, next, error))) return false;
+    return FinishScene(*root, std::move(next), scene);
 }
 
 const Layer* ActiveCamera(const std::vector<Layer>& layers, double timeMs) {
@@ -774,11 +987,20 @@ SkMatrix LayerMatrix(const Layer& l, float t) {
     return m;
 }
 
-SkRect MediaRect(const Layer& layer, const SkRect& bounds, int width, int height) {
+SkRect MediaSourceRect(const Layer& layer, int width, int height) {
+    const float l = std::clamp(layer.mediaCrop.left, 0.0f, 1.0f);
+    const float t = std::clamp(layer.mediaCrop.top, 0.0f, 1.0f);
+    const float r = std::clamp(layer.mediaCrop.right, l, 1.0f);
+    const float b = std::clamp(layer.mediaCrop.bottom, t, 1.0f);
+    return SkRect::MakeLTRB(l * width, t * height, r * width, b * height);
+}
+
+SkRect MediaRect(const Layer& layer, const SkRect& bounds, float width, float height) {
     if (layer.mediaFillMode == "stretch") return bounds;
-    const float sx = bounds.width() / width, sy = bounds.height() / height;
+    const float w0 = std::max(width, 1e-3f), h0 = std::max(height, 1e-3f);
+    const float sx = bounds.width() / w0, sy = bounds.height() / h0;
     const float scale = layer.mediaFillMode == "fit" ? std::min(sx, sy) : std::max(sx, sy);
-    const float w = width * scale, h = height * scale;
+    const float w = w0 * scale, h = h0 * scale;
     return SkRect::MakeXYWH(bounds.centerX() - w / 2, bounds.centerY() - h / 2, w, h);
 }
 
@@ -801,35 +1023,265 @@ static bool Steadied(const Layer& layer, float t, const SkRect& dst, SkMatrix* m
     return false;
 }
 
+static int FindSpriteStateByTrigger(const SpriteController& sc, const std::string& trigger) {
+    for (size_t i = 0; i < sc.states.size(); i++) {
+        if (sc.states[i].trigger == trigger && !sc.states[i].frames.empty()) return (int)i;
+    }
+    return -1;
+}
+
+static int FindSpriteStateForDir(const SpriteController& sc, const std::string& dir, bool* autoFlip) {
+    *autoFlip = false;
+    int idx = FindSpriteStateByTrigger(sc, dir);
+    if (idx >= 0) return idx;
+    if (dir == "left") {
+        idx = FindSpriteStateByTrigger(sc, "right");
+        if (idx >= 0) { *autoFlip = true; return idx; }
+    } else if (dir == "right") {
+        idx = FindSpriteStateByTrigger(sc, "left");
+        if (idx >= 0) { *autoFlip = true; return idx; }
+    }
+    return -1;
+}
+
+static int FindFallbackSpriteState(const SpriteController& sc) {
+    int idx = FindSpriteStateByTrigger(sc, "idle");
+    if (idx >= 0) return idx;
+    idx = FindSpriteStateByTrigger(sc, "down");
+    if (idx >= 0) return idx;
+    for (size_t i = 0; i < sc.states.size(); i++) {
+        if (!sc.states[i].frames.empty()) return (int)i;
+    }
+    return -1;
+}
+
+static SkPoint SpritePosAt(const std::vector<Layer>* siblings, const Layer& layer, double ms) {
+    const Layer* src = layer.placed && layer.sight.layer ? layer.sight.layer : &layer;
+    const std::vector<Layer>* list = layer.placed && layer.sight.layers ? layer.sight.layers : siblings;
+    if (list && !list->empty()) return EffectivePlacement(*list, *src, ms).location;
+    const float u = src->localTime(ms);
+    return {src->location.get(0, u, 0.0f), src->location.get(1, u, 0.0f)};
+}
+
+static SkVector SpriteVelocityAt(const std::vector<Layer>* siblings, const Layer& layer, double ms) {
+    const double span = std::max(1.0, (double)(layer.endTime - layer.startTime));
+    const double eps = std::min(4.0, span * 0.25);
+    const double t0 = std::max((double)layer.startTime, ms - eps * 0.5);
+    const double t1 = std::min((double)layer.endTime, ms + eps * 0.5);
+    if (t1 - t0 < 0.1) return {0.0f, 0.0f};
+    const SkPoint p0 = SpritePosAt(siblings, layer, t0);
+    const SkPoint p1 = SpritePosAt(siblings, layer, t1);
+    const double dt = (t1 - t0) / 1000.0;
+    return {(float)((p1.fX - p0.fX) / dt), (float)((p1.fY - p0.fY) / dt)};
+}
+
+static std::string SpriteDirOf(SkVector v, const SpriteController& sc) {
+    const float speed = std::hypot(v.fX, v.fY);
+    if (!std::isfinite(speed) || speed < sc.threshold) return {};
+    if (sc.mode == "auto2") {
+        if (std::fabs(v.fY) > std::fabs(v.fX) * 1.25f) {
+            if (v.fY < 0.0f && FindSpriteStateByTrigger(sc, "up") >= 0) return "up";
+            if (v.fY > 0.0f && FindSpriteStateByTrigger(sc, "down") >= 0) return "down";
+        }
+        return v.fX < 0.0f ? "left" : "right";
+    }
+    if (std::fabs(v.fY) > std::fabs(v.fX) * 1.25f) return v.fY < 0.0f ? "up" : "down";
+    return v.fX < 0.0f ? "left" : "right";
+}
+
+ResolvedSprite ResolveSprite(const std::vector<Layer>* siblings, const Layer& layer, double timeMs) {
+    ResolvedSprite out;
+    if (!layer.sprite || layer.sprite->states.empty()) return out;
+    const SpriteController& sc = *layer.sprite;
+    out.pixelArt = sc.pixelArt;
+    int chosen = -1;
+    bool autoFlip = false;
+    bool holdFirst = false;
+    double elapsedSec = 0.0;
+
+    if (timeMs < 0.0) {
+        chosen = FindFallbackSpriteState(sc);
+        holdFirst = true;
+    } else {
+        int manual = 0;
+        double manualStartMs = layer.startTime;
+        if (const Property* p = layer.prop("spriteState")) {
+            const float u = layer.localTime(timeMs);
+            if (p->anim.keys.empty()) {
+                const float mv = p->anim.get(0, u, 0.0f);
+                manual = std::isfinite(mv) ? (int)std::lround(std::clamp(mv, -1000.0f, 1000.0f)) : 0;
+                manualStartMs = layer.startTime;
+            } else {
+                const Keyframe* active = &p->anim.keys.front();
+                for (const Keyframe& k : p->anim.keys) {
+                    if (k.t <= u + 1e-5f) active = &k;
+                    else break;
+                }
+                manual = active->v.empty() || !std::isfinite(active->v[0]) ? 0 : (int)std::lround(std::clamp(active->v[0], -1000.0f, 1000.0f));
+                manualStartMs = layer.startTime + (double)active->t * (layer.endTime - layer.startTime);
+            }
+        }
+        if (manual > 0 && manual <= (int)sc.states.size() && !sc.states[manual - 1].frames.empty()) {
+            chosen = manual - 1;
+            elapsedSec = std::max(0.0, (timeMs - manualStartMs) / 1000.0);
+        } else if (sc.mode == "manual") {
+            chosen = FindFallbackSpriteState(sc);
+            elapsedSec = std::max(0.0, (timeMs - layer.startTime) / 1000.0);
+        } else {
+            const std::string curDir = SpriteDirOf(SpriteVelocityAt(siblings, layer, timeMs), sc);
+            if (!curDir.empty()) {
+                chosen = FindSpriteStateForDir(sc, curDir, &autoFlip);
+                if (chosen < 0) chosen = FindFallbackSpriteState(sc);
+                double runStart = layer.startTime;
+                const double limit = std::max((double)layer.startTime, timeMs - 10000.0);
+                double probe = timeMs - 40.0;
+                bool foundEdge = false;
+                while (probe >= limit) {
+                    if (SpriteDirOf(SpriteVelocityAt(siblings, layer, probe), sc) != curDir) {
+                        double lo = probe, hi = std::min(timeMs, probe + 40.0);
+                        for (int b = 0; b < 6; b++) {
+                            const double mid = (lo + hi) * 0.5;
+                            if (SpriteDirOf(SpriteVelocityAt(siblings, layer, mid), sc) == curDir) hi = mid;
+                            else lo = mid;
+                        }
+                        runStart = hi;
+                        foundEdge = true;
+                        break;
+                    }
+                    probe -= 40.0;
+                }
+                for (double coarse = limit - 400.0; !foundEdge && coarse >= layer.startTime; coarse -= 400.0) {
+                    if (SpriteDirOf(SpriteVelocityAt(siblings, layer, coarse), sc) == curDir) continue;
+                    double lo = coarse, hi = coarse + 400.0;
+                    for (int b = 0; b < 9; b++) {
+                        const double mid = (lo + hi) * 0.5;
+                        if (SpriteDirOf(SpriteVelocityAt(siblings, layer, mid), sc) == curDir) hi = mid;
+                        else lo = mid;
+                    }
+                    runStart = hi;
+                    foundEdge = true;
+                }
+                if (!foundEdge) runStart = layer.startTime;
+                elapsedSec = std::max(0.0, (timeMs - runStart) / 1000.0);
+            } else {
+                std::string lastDir;
+                if (sc.idleMode == "lastDir") {
+                    const double limit = std::max((double)layer.startTime, timeMs - 10000.0);
+                    for (double probe = timeMs - 25.0; probe >= limit; probe -= 50.0) {
+                        const std::string d = SpriteDirOf(SpriteVelocityAt(siblings, layer, probe), sc);
+                        if (!d.empty()) { lastDir = d; break; }
+                    }
+                    if (lastDir.empty() && !layer.location.keys.empty() && layer.endTime > layer.startTime) {
+                        const float curT = layer.localTime(timeMs);
+                        for (int k = (int)layer.location.keys.size() - 1; k >= 1; k--) {
+                            const float tA = layer.location.keys[k - 1].t;
+                            const float tB = layer.location.keys[k].t;
+                            if (tA >= curT) continue;
+                            const double midMs = layer.startTime + (double)((tA + std::min(tB, curT)) * 0.5f) * (layer.endTime - layer.startTime);
+                            const std::string d = SpriteDirOf(SpriteVelocityAt(siblings, layer, midMs), sc);
+                            if (!d.empty()) { lastDir = d; break; }
+                        }
+                    }
+                }
+                if (!lastDir.empty()) {
+                    const int dirIdle = FindSpriteStateByTrigger(sc, "idle_" + lastDir);
+                    if (dirIdle >= 0) {
+                        chosen = dirIdle;
+                        elapsedSec = std::max(0.0, (timeMs - layer.startTime) / 1000.0);
+                    } else {
+                        chosen = FindSpriteStateForDir(sc, lastDir, &autoFlip);
+                        holdFirst = true;
+                    }
+                }
+                if (chosen < 0) {
+                    chosen = FindFallbackSpriteState(sc);
+                    if (chosen >= 0 && sc.states[chosen].trigger != "idle") holdFirst = true;
+                    elapsedSec = std::max(0.0, (timeMs - layer.startTime) / 1000.0);
+                }
+            }
+        }
+    }
+
+    if (chosen < 0 || chosen >= (int)sc.states.size() || sc.states[chosen].frames.empty()) return out;
+    const SpriteState& st = sc.states[chosen];
+    const int count = (int)st.frames.size();
+    int frameIdx = 0;
+    if (!holdFirst && count > 1) {
+        const long long raw = (long long)std::floor(elapsedSec * (double)std::max(0.1f, st.fps));
+        if (st.loop) frameIdx = (int)((raw % count + count) % count);
+        else frameIdx = (int)std::clamp<long long>(raw, 0, count - 1);
+    }
+    const SpriteFrame& fr = st.frames[frameIdx];
+    out.active = true;
+    out.uri = fr.uri;
+    out.crop = fr.crop;
+    out.hasCrop = fr.hasCrop;
+    out.flipX = st.flipX != autoFlip;
+    out.stateIndex = chosen;
+    out.frameIndex = frameIdx;
+    return out;
+}
+
 void DrawMedia(SkCanvas* canvas, const Layer& layer, const SkPath& path, float opacity,
-               const MediaPictures& pictures, float t) {
-    auto image = pictures(layer.mediaUri, layer.id);
+               const MediaPictures& pictures, float t, double timeMs) {
+    const ResolvedSprite sprite = ResolveSprite(EffectSiblings(), layer, timeMs);
+    const std::string& uri = sprite.active ? sprite.uri : layer.mediaUri;
+    auto image = pictures(uri, layer.id);
+    if (!image && sprite.active) image = pictures(layer.mediaUri, layer.id);
     if (!image) return;
     const SkRect bounds = path.getBounds();
     if (bounds.isEmpty()) return;
-    const SkRect dst = MediaRect(layer, bounds, image->width(), image->height());
-    const bool hard = layer.alight && path.isRect(nullptr);
+    SkRect src;
+    if (sprite.active && sprite.hasCrop) {
+        const float l = std::clamp(sprite.crop.left, 0.0f, 1.0f);
+        const float tp = std::clamp(sprite.crop.top, 0.0f, 1.0f);
+        const float r = std::clamp(sprite.crop.right, l, 1.0f);
+        const float b = std::clamp(sprite.crop.bottom, tp, 1.0f);
+        src = SkRect::MakeLTRB(l * image->width(), tp * image->height(), r * image->width(), b * image->height());
+    } else if (sprite.active) {
+        src = SkRect::MakeIWH(image->width(), image->height());
+    } else {
+        src = MediaSourceRect(layer, image->width(), image->height());
+    }
+    if (src.isEmpty()) return;
+    const SkRect dst = MediaRect(layer, bounds, src.width(), src.height());
+    const bool hard = (layer.alight && path.isRect(nullptr)) || (sprite.active && sprite.pixelArt);
+    const SkSamplingOptions nearest(SkFilterMode::kNearest);
     SkPaint paint;
     paint.setAntiAlias(!hard);
     paint.setAlphaf(std::clamp(opacity, 0.0f, 1.0f));
     SkMatrix steady;
     const bool steadied = Steadied(layer, t, dst, &steady);
     if (canvas->getTotalMatrix().hasPerspective()) {
-        SkMatrix local = SkMatrix::RectToRect(SkRect::MakeIWH(image->width(), image->height()), dst);
+        SkMatrix local = SkMatrix::RectToRect(src, dst);
+        if (sprite.active && sprite.flipX) {
+            SkMatrix flip = SkMatrix::Translate(dst.centerX(), 0.0f);
+            flip.preScale(-1.0f, 1.0f);
+            flip.preTranslate(-dst.centerX(), 0.0f);
+            local.postConcat(flip);
+        }
         if (steadied) local.postConcat(steady);
         const SkPath frame = SkPath::Rect(dst).makeTransform(steadied ? steady : SkMatrix::I());
         SkPath shape = path;
         if (!frame.conservativelyContainsRect(bounds) && !Op(path, frame, kIntersect_SkPathOp, &shape)) shape = path;
-        paint.setShader(image->makeShader(SkTileMode::kClamp, SkTileMode::kClamp, SkSamplingOptions(SkFilterMode::kLinear), &local));
+        paint.setShader(image->makeShader(SkTileMode::kClamp, SkTileMode::kClamp, sprite.active && sprite.pixelArt ? nearest : SkSamplingOptions(SkFilterMode::kLinear), &local));
         canvas->drawPath(shape, paint);
         return;
     }
     canvas->save();
     canvas->clipPath(path, !hard);
     if (steadied) canvas->concat(steady);
-    const float density = canvas->getTotalMatrix().getMinScale() * dst.width() / std::max(image->width(), 1);
+    if (sprite.active && sprite.flipX) {
+        canvas->translate(dst.centerX(), 0.0f);
+        canvas->scale(-1.0f, 1.0f);
+        canvas->translate(-dst.centerX(), 0.0f);
+    }
+    const float density = canvas->getTotalMatrix().getMinScale() * dst.width() / std::max(src.width(), 1.0f);
     const bool minified = !layer.alight && density > 0 && density < 0.25f && (image->hasMipmaps() || !image->isTextureBacked());
-    canvas->drawImageRect(image, dst, minified ? SkSamplingOptions(SkFilterMode::kLinear, SkMipmapMode::kLinear) : SkSamplingOptions(SkFilterMode::kLinear), &paint);
+    const SkSamplingOptions sampling = sprite.active && sprite.pixelArt
+        ? nearest
+        : (minified ? SkSamplingOptions(SkFilterMode::kLinear, SkMipmapMode::kLinear) : SkSamplingOptions(SkFilterMode::kLinear));
+    canvas->drawImageRect(image, src, dst, sampling, &paint, SkCanvas::kStrict_SrcRectConstraint);
     canvas->restore();
 }
 

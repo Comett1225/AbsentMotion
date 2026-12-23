@@ -1,9 +1,13 @@
 package app.absentmotion.ui.editor
 
+import app.absentmotion.editor.canPasteStyle
+import app.absentmotion.editor.pasteStyleOnChosen
 import app.absentmotion.model.withEdgeMotions
+import app.absentmotion.ui.AppDialog
 import app.absentmotion.ui.adaptive.deskLayout
 import app.absentmotion.ui.tutorial.tutorialGuard
 import app.absentmotion.model.Scene
+import app.absentmotion.model.XmlNode
 import app.absentmotion.model.shownName
 import app.absentmotion.model.defaultCameraId
 import androidx.compose.ui.unit.DpSize
@@ -13,22 +17,26 @@ import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.animateDecay
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.splineBasedDecay
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MenuDefaults
@@ -96,6 +104,9 @@ import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.input.pointer.isPrimaryPressed
 import androidx.compose.ui.input.pointer.isSecondaryPressed
 import androidx.compose.ui.input.pointer.isTertiaryPressed
+import androidx.compose.ui.input.pointer.isBackPressed
+import androidx.compose.ui.input.pointer.isForwardPressed
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.isAltPressed
 import androidx.compose.ui.input.pointer.isCtrlPressed
 import androidx.compose.ui.input.pointer.isMetaPressed
@@ -118,6 +129,8 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import app.absentmotion.platform.SystemClock
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
@@ -134,6 +147,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import app.absentmotion.editor.renameLayer
 import app.absentmotion.editor.copySelected
+import app.absentmotion.editor.copyKeyframes
+import app.absentmotion.editor.pasteKeyframes
 import app.absentmotion.editor.deleteChosen
 import app.absentmotion.editor.duplicateChosen
 import app.absentmotion.editor.pasteLayer
@@ -141,23 +156,31 @@ import app.absentmotion.editor.canPaste
 import app.absentmotion.editor.split
 import app.absentmotion.editor.groupLayersCentred
 import app.absentmotion.editor.chosenLayers
+import app.absentmotion.editor.isEditableGroup
 import app.absentmotion.editor.isPlainGroup
 import app.absentmotion.editor.askUngroup
+import app.absentmotion.editor.canUngroup
 import app.absentmotion.editor.EditorPanel
 import app.absentmotion.editor.MultiSelect
 import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.PreviewCache
 import app.absentmotion.editor.toggleBookmark
+import app.absentmotion.editor.removeAllBookmarks
+import app.absentmotion.audio.soundUri
 import app.absentmotion.editor.toggleHidden
 import app.absentmotion.editor.toggleLock
 import app.absentmotion.editor.setLock
 import app.absentmotion.editor.selectAll
 import app.absentmotion.editor.deselectLayer
 import app.absentmotion.editor.clearSelection
+import app.absentmotion.editor.switchLayer
 import app.absentmotion.media.VideoProxies
 import app.absentmotion.media.videoUris
 import app.absentmotion.model.LabelColour
 import app.absentmotion.model.Layer
+import app.absentmotion.model.videoTiming
+import androidx.compose.foundation.background
+import androidx.compose.ui.Alignment
 import app.absentmotion.ai.trimmedClip
 import app.absentmotion.ai.withClip
 import app.absentmotion.model.KeyScope
@@ -181,6 +204,7 @@ import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlin.coroutines.coroutineContext
 import app.absentmotion.ui.home.DialogPill
+import app.absentmotion.editor.jumpAlong
 
 private val RulerHeight = 42.dp
 private val RowHeight get() = if (deskLayout) 30.dp else 28.dp
@@ -199,6 +223,8 @@ private val PillHeight = 16.7.dp
 private val PillNotch = 5.dp
 
 private val ReadoutHalfWidth = PillWidth / 2 + 12.dp
+private val NoteGap = 3.dp
+private val NotePad = 5.dp
 private val PillInset = 2.dp
 private const val SelectedRowShade = 0.16f
 private val ReadoutTop = PillTop + PillHeight / 2 - 24.dp
@@ -292,6 +318,7 @@ private class TimelineStyles(font: androidx.compose.ui.text.font.FontFamily?) {
     val audioLabel = label.copy(color = Am.OnAudioBar)
     val header = TextStyle(color = Am.OnDark, fontSize = 13.sp, fontFamily = font)
     val hiddenHeader = TextStyle(color = Am.OnDarkDim, fontSize = 13.sp, fontFamily = font)
+    val keyNote = TextStyle(color = Am.Accent, fontSize = 12.sp, fontFamily = font, fontFeatureSettings = "tnum")
 }
 
 @Composable
@@ -315,8 +342,9 @@ fun Timeline(state: EditorState, modifier: Modifier = Modifier) {
     val eyeOff = rememberVectorPainter(TimelineIcons.EyeOff)
     val locks = listOf(rememberVectorPainter(TimelineIcons.LockOpen), rememberVectorPainter(TimelineIcons.Lock), rememberVectorPainter(TimelineIcons.LockTiming))
     val outline = remember { Path() }
+    val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
     val strips by remember(view) { derivedStateOf { view.stripWindow() } }
-    val proxies by VideoProxies.progress.collectAsState()
+    val proxies = VideoProxies.progress.collectAsState()
     val proxyRevision by VideoProxies.revision.collectAsState()
     val context = androidx.compose.ui.platform.LocalContext.current.applicationContext
     val videos = remember(state.scene.node) { state.scene.videoUris() }
@@ -353,15 +381,23 @@ fun Timeline(state: EditorState, modifier: Modifier = Modifier) {
         val zoom: (Float) -> Unit = { view.zoomBy(it) }
         val fit = { view.fit() }
         val frameAt: (Offset) -> Int? = { point -> view.frameAtWindow(point) }
+        val slotAt: (Offset) -> Int? = { point -> view.slotAtWindow(point) }
         val before = Triple(DeskTimelineControls.zoom, DeskTimelineControls.fit, DeskDrop.frameAt)
+        val slotBefore = DeskDrop.slotAt
         DeskTimelineControls.zoom = zoom
         DeskTimelineControls.fit = fit
         DeskDrop.frameAt = frameAt
+        DeskDrop.slotAt = slotAt
         onDispose {
             if (DeskTimelineControls.zoom === zoom) DeskTimelineControls.zoom = before.first
             if (DeskTimelineControls.fit === fit) DeskTimelineControls.fit = before.second
             if (DeskDrop.frameAt === frameAt) DeskDrop.frameAt = before.third
+            if (DeskDrop.slotAt === slotAt) DeskDrop.slotAt = slotBefore
         }
+    }
+
+    DisposableEffect(view) {
+        onDispose { if (DeskTimelineControls.slide === view.slider) DeskTimelineControls.slide = null }
     }
 
     TimelineSurface(
@@ -369,7 +405,7 @@ fun Timeline(state: EditorState, modifier: Modifier = Modifier) {
         modifier
             .then(if (deskLayout) Modifier else app.absentmotion.platform.wheel { delta, at, zoom ->
                 if (zoom) return@wheel view.zoomBy(1.1f.pow(-delta.y))
-                view.stopMotion(); state.playing = false
+                view.startWheelScrub(); state.playing = false
                 val horizontal = kotlin.math.abs(delta.x) > kotlin.math.abs(delta.y) || at.y < view.rulerH
                 view.dragBy(if (horizontal) Drag.Scrub else Drag.Scroll, if (horizontal) Offset(-(if (delta.x != 0f) delta.x else delta.y) * 18f, 0f) else Offset(0f, -delta.y * 18f), at)
                 view.finishWheelScrub()
@@ -379,14 +415,16 @@ fun Timeline(state: EditorState, modifier: Modifier = Modifier) {
             .tutorialRegion("ruler") { listOf(Rect(0f, 0f, view.size.width.toFloat(), view.rulerH)) }
             .tutorialRegion("clip") { view.clipRows(media = false) }
             .tutorialRegion("clip_media") { view.clipRows(media = true) }
+            .pointerInput(view) { sideButtons(view) }
             .pointerInput(view) {
                 if (deskLayout) desktopTimelineGestures(view, focus)
                 else timelineGestures(view) { if (state.settings.vibration) haptic.performHapticFeedback(HapticFeedbackType.LongPress) }
             }
-            .drawBehind { drawTimeline(view, measurer, styles, eye, eyeOff, locks, outline, mediaPictures, proxies, proxied, appear.value) },
+            .drawBehind { drawTimeline(view, measurer, styles, eye, eyeOff, locks, outline, mediaPictures, proxies.value, proxied, appear.value, view.keyNote(locale)) },
     ) {
         HeaderPictures(view) { drawLifted(view, measurer, styles, eye, eyeOff, locks, outline, mediaPictures, appear.value) }
         RowSemantics(view)
+        TimingStrip(view)
         LockMenu(view)
         if (!state.lookOnly) LaunchedEffect(view) {
             val reveal = Animatable(lockReveal)
@@ -397,6 +435,44 @@ fun Timeline(state: EditorState, modifier: Modifier = Modifier) {
         if (deskLayout) {
             DesktopTimelineMenu(view)
             DesktopTimelineRename(view)
+        }
+    }
+}
+
+@Composable
+private fun TimingStrip(view: TimelineView) {
+    val id = view.timingId ?: return
+    val base = view.timingBase ?: return
+    val layer = view.state.scene.layer(id) ?: return
+    val fps = view.fps
+    fun code(ms: Double, sign: Boolean = false): String {
+        val frames = TimelineMath.nearestFrame(abs(ms).toFloat(), fps)
+        return (if (!sign) "" else if (ms < 0 && frames > 0) "-" else "+") + TimelineMath.timecode(frames, fps)
+    }
+    val span = (layer.endTime + 1 - layer.startTime).toDouble()
+    val media = layer.mediaFill != null
+    val inMs = if (media) layer.videoTiming.mediaMs(0.0) else 0.0
+    val outMs = if (media) layer.videoTiming.mediaMs(span) else span
+    val cells = listOf(
+        stringResource(R.string.timing_start) to code(layer.startTime.toDouble()), stringResource(R.string.timing_end) to code(layer.endTime + 1.0),
+        stringResource(R.string.mediainfo_duration) to code(span), stringResource(R.string.timing_in) to code(inMs),
+        stringResource(R.string.timing_out) to code(outMs), stringResource(R.string.timing_change) to code(span - (base.endTime + 1 - base.startTime), sign = true),
+    )
+    val label = TextStyle(color = Am.OnDarkDim, fontSize = 12.sp)
+    val value = TextStyle(color = Am.OnDark, fontSize = 12.sp, fontFeatureSettings = "tnum")
+    androidx.compose.foundation.layout.Row(
+        Modifier.zIndex(3f).fillMaxWidth().height(RulerHeight).background(Am.TimelineBg).padding(horizontal = 12.dp),
+        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.SpaceEvenly,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        for (column in 0 until 3) androidx.compose.foundation.layout.Column {
+            for (line in 0 until 2) {
+                val (name, text) = cells[line * 3 + column]
+                androidx.compose.foundation.layout.Row {
+                    Text(name, style = label, maxLines = 1)
+                    Text(text, style = value, maxLines = 1, modifier = Modifier.padding(start = 8.dp))
+                }
+            }
         }
     }
 }
@@ -413,32 +489,72 @@ private fun DesktopTimelineMenu(view: TimelineView) {
     var styleAt by remember { mutableStateOf<Offset?>(null) }
     val scope = rememberCoroutineScope()
     stretch?.let { StretchSheet(view.state, it) { stretch = null } }
-    styleAt?.let { p -> Box(Modifier.offset { IntOffset(p.x.roundToInt(), p.y.roundToInt()) }) { PasteStyleMenu(view.state, chosen = MultiSelect.active) { styleAt = null } } }
+    styleAt?.let { p ->
+        PasteStylePopup(
+            state = view.state,
+            position = object : androidx.compose.ui.window.PopupPositionProvider {
+                override fun calculatePosition(
+                    anchorBounds: androidx.compose.ui.unit.IntRect,
+                    windowSize: androidx.compose.ui.unit.IntSize,
+                    layoutDirection: androidx.compose.ui.unit.LayoutDirection,
+                    popupContentSize: androidx.compose.ui.unit.IntSize,
+                ) = androidx.compose.ui.unit.IntOffset(
+                    p.x.roundToInt().coerceIn(0, maxOf(0, windowSize.width - popupContentSize.width)),
+                    p.y.roundToInt().coerceIn(0, maxOf(0, windowSize.height - popupContentSize.height)),
+                )
+            },
+        ) { styleAt = null }
+    }
     val at = view.menuAt ?: return
     val state = view.state
+    val context = androidx.compose.ui.platform.LocalContext.current
     val id = view.menuId
     val layer = id?.let { state.scene.layer(it) }
     val menuColors = MenuDefaults.itemColors(textColor = Am.OnDark, disabledTextColor = Am.OnDark.copy(alpha = 0.38f))
     Box(Modifier.offset { IntOffset(at.x.roundToInt(), at.y.roundToInt()) }) {
         DropdownMenu(expanded = true, onDismissRequest = { view.menuAt = null }, containerColor = Am.Field) {
             fun close(action: () -> Unit) { view.menuAt = null; action() }
+            if (id != null && view.menuOnKey) {
+                DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.desk_key_copy_keyframes), fontSize = 14.sp) }, onClick = { close { state.copyKeyframes() } })
+                DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.desk_key_paste_keyframes), fontSize = 14.sp) }, onClick = { close { state.pasteKeyframes() } })
+                HorizontalDivider(color = Am.OnDark.copy(alpha = 0.12f))
+            }
             if (id != null) {
                 DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.timeline_cut), fontSize = 14.sp) }, onClick = { close { state.copySelected(); state.deleteChosen() } })
                 DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.crash_copy), fontSize = 14.sp) }, onClick = { close { state.copySelected() } })
             }
             DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.downloader_paste), fontSize = 14.sp) }, enabled = state.canPaste, onClick = { close { state.pasteLayer() } })
-            if (id != null) DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.menu_paste_style), fontSize = 14.sp) }, enabled = state.canPaste, onClick = { close { styleAt = at } },
-                trailingIcon = { Icon(ChromeIcons.ChevronRight, null, Modifier.size(16.dp), tint = Am.OnDarkDim) })
+            if (id != null) {
+                val styleEnabled = state.canPasteStyle
+                DropdownMenuItem(
+                    colors = menuColors,
+                    text = { Text(stringResource(R.string.menu_paste_style), fontSize = 14.sp) },
+                    enabled = styleEnabled,
+                    onClick = { close { styleToast(context, state.pasteStyleOnChosen()) } },
+                    trailingIcon = {
+                        Box(
+                            Modifier.size(28.dp).testTag("timeline-paste-style-options")
+                                .then(if (styleEnabled) Modifier.clickable(role = Role.Button) { close { styleAt = at } } else Modifier),
+                            Alignment.Center,
+                        ) {
+                            Icon(
+                                ChromeIcons.ChevronRight,
+                                stringResource(R.string.style_options),
+                                Modifier.size(16.dp),
+                                tint = if (styleEnabled) Am.OnDarkDim else Am.OnDark.copy(alpha = 0.38f),
+                            )
+                        }
+                    },
+                )
+            }
             if (id != null) {
                 DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.home_duplicate), fontSize = 14.sp) }, onClick = { close { state.duplicateChosen() } })
                 DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.timeline_split), fontSize = 14.sp) }, onClick = { close { state.split() } })
                 DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.delete), fontSize = 14.sp) }, onClick = { close { state.deleteChosen() } })
                 if (MultiSelect.active && MultiSelect.ids.size > 1) DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.structure_group), fontSize = 14.sp) }, onClick = { close { scope.launch { state.groupLayersCentred(MultiSelect.ids) } } })
                 if (MultiSelect.active && MultiSelect.ids.size > 1) DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.multi_stretch_timing), fontSize = 14.sp) }, enabled = state.chosenLayers.any { it.endTime > it.startTime }, onClick = { close { state.playing = false; stretch = MultiSelect.ids } })
-                if (layer?.isPlainGroup == true && !MultiSelect.active) {
-                    DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.layer_tool_edit_group), fontSize = 14.sp) }, onClick = { close { state.enterGroup(id) } })
-                    DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.layer_tool_ungroup), fontSize = 14.sp) }, onClick = { close { state.askUngroup() } })
-                }
+                if (layer?.isEditableGroup == true && !MultiSelect.active) DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.layer_tool_edit_group), fontSize = 14.sp) }, onClick = { close { state.enterGroup(id) } })
+                if (layer?.isPlainGroup == true && !MultiSelect.active) DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.layer_tool_ungroup), fontSize = 14.sp) }, enabled = layer.canUngroup, onClick = { close { state.askUngroup() } })
                 DropdownMenuItem(colors = menuColors, text = { Text(stringResource(if (layer?.hidden == true) R.string.a11y_show_layer else R.string.a11y_hide_layer), fontSize = 14.sp) }, onClick = { close { state.toggleHidden(id) } })
                 DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.rename), fontSize = 14.sp) }, enabled = !MultiSelect.active, onClick = { close { view.renameId = id } })
                 DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.timeline_bring_forward), fontSize = 14.sp) }, onClick = { close { state.edit { scene -> scene.reorder(id, (scene.layers.indexOfFirst { it.id == id } + 1).coerceAtMost(scene.layers.lastIndex)) } } })
@@ -447,10 +563,17 @@ private fun DesktopTimelineMenu(view: TimelineView) {
                     val context = androidx.compose.ui.platform.LocalContext.current
                     val proxied = rememberProxied(video.uri)
                     DropdownMenuItem(colors = menuColors, text = { Text(stringResource(if (proxied) R.string.menu_remove_proxy else R.string.menu_create_proxy), fontSize = 14.sp) },
-                        onClick = { close { toggleProxy(context, video.uri, proxied) } })
+                        onClick = { close { toggleProxy(context, video.uri, proxied) } }, enabled = proxied || rememberProxyMakeable(video.uri))
+                }
+                if (layer?.soundUri != null && !MultiSelect.active) {
+                    DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.beat_markers_title), fontSize = 14.sp) },
+                        onClick = { close { state.playing = false; state.beatMarkersOpen = true } })
+                    DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.beat_link), fontSize = 14.sp) },
+                        onClick = { close { state.playing = false; state.beatLinkOpen = true } })
                 }
             } else {
                 DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.timeline_add_bookmark), fontSize = 14.sp) }, onClick = { close { if (state.scene.bookmarks.none { state.scene.frameAt(it) == state.frame }) state.toggleBookmark() } })
+                DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.menu_remove_all_bookmarks), fontSize = 14.sp) }, enabled = state.scene.bookmarks.isNotEmpty(), onClick = { close { state.removeAllBookmarks() } })
                 DropdownMenuItem(colors = menuColors, text = { Text(stringResource(R.string.menu_select_all_layers), fontSize = 14.sp) }, onClick = { close { state.selectAll() } })
             }
         }
@@ -482,7 +605,7 @@ private fun DesktopTimelineRename(view: TimelineView) {
         if (name.trim() != layer.label) view.state.renameLayer(id, name.trim())
         view.renameId = null
     }
-    AlertDialog(
+    AppDialog(
         onDismissRequest = { view.renameId = null },
         title = { Text(stringResource(R.string.rename)) },
         text = {
@@ -580,6 +703,11 @@ internal object TimelineMath {
 
     fun frameTimeMs(frame: Int, fps: Int): Float = frame * 1000f / fps
 
+    fun panFraction(x: Float, trackStart: Float, track: Float, thumb: Float, grab: Float): Float {
+        val free = (track - thumb).coerceAtLeast(1f)
+        return ((x - grab - trackStart) / free).coerceIn(0f, 1f)
+    }
+
     fun nearestFrame(timeMs: Float, fps: Int): Int = (timeMs * fps / 1000f).roundToInt()
 
     fun timecode(frame: Int, fps: Int): String {
@@ -587,12 +715,17 @@ internal object TimelineMath {
         return "${two(frame / fps / 60)}:${two(frame / fps % 60)}:${two(frame % fps)}"
     }
 
+    fun keyPercent(offsetMs: Int, spanMs: Int, locale: java.util.Locale): String = "(" + String.format(locale, "%.1f", offsetMs * 100.0 / spanMs) + "%)"
+
     fun tickStep(fps: Int, dpPerSecond: Float): Int =
         (1..fps).firstOrNull { fps % it == 0 && it * dpPerSecond / fps >= MIN_TICK_GAP_DP } ?: fps
 
     fun rowsBottom(height: Float, panelTop: Float?, barHeight: Float): Float = min(panelTop ?: height, height - barHeight)
 
     fun maxScroll(rows: Int, rowH: Float, top: Float, bottom: Float): Float = max(0f, rows * rowH - (bottom - top))
+
+    fun slid(startMs: Float, visibleMs: Float, maxMs: Float, later: Boolean): Float =
+        (startMs + visibleMs / (if (later) 4f else -4f)).coerceIn(0f, maxMs.coerceAtLeast(0f))
 
     fun centredScroll(row: Int, rowH: Float, top: Float, bottom: Float): Float = (row + 0.5f) * rowH - (bottom - top) / 2
 
@@ -609,6 +742,8 @@ internal object TimelineMath {
     }
 
     fun bookmarkFrames(scene: Scene): Set<Int> = scene.bookmarks.mapTo(HashSet()) { scene.frameAt(it) }
+
+    fun scrubSnapTargets(scene: Scene, desk: Boolean, enabled: Boolean): Set<Int> = if (desk || !enabled) emptySet() else bookmarkFrames(scene)
 
     fun scrubTarget(wantedMs: Float, bookmarks: Collection<Int>, fps: Int, zoneMs: Float, lastFrame: Int): MoveTarget {
         val limit = lastFrame + 1
@@ -710,7 +845,7 @@ private sealed interface Hit {
     data class Row(val id: Long) : Hit
 }
 
-private enum class Drag(val edit: Boolean = false) { Scrub, Scroll, Pinch, Spent, Select, TrimStart(true), TrimEnd(true), Reorder(true), Lift(true), Key(true) }
+private enum class Drag(val edit: Boolean = false) { Scrub, Scroll, Pan, Pinch, Spent, Select, TrimStart(true), TrimEnd(true), Reorder(true), Lift(true), Key(true) }
 
 private const val KEY_MOVE = "keyframe-move"
 private const val MOVE_EDIT = "clip-move"
@@ -738,6 +873,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
     var hoveredKey by mutableStateOf<Pair<Long, Int>?>(null)
     var menuAt by mutableStateOf<Offset?>(null)
     var menuId by mutableStateOf<Long?>(null)
+    var menuOnKey by mutableStateOf(false)
     var renameId by mutableStateOf<Long?>(null)
     var lockMenu by mutableStateOf<Pair<Long, Offset>?>(null)
     var snapDisabled = false
@@ -772,6 +908,20 @@ private class TimelineView(val state: EditorState, density: Density, private val
     var snapAt by mutableStateOf<Int?>(null)
         private set
     private var snapTargets = emptySet<Int>()
+    private var snapCacheNode: XmlNode? = null
+    private var snapCacheSkip: Set<Long> = emptySet()
+    private var snapCacheFrame = -1
+    private var snapCacheResult: Set<Int> = emptySet()
+
+    fun sceneSnapTargets(scene: Scene, skip: Set<Long>, playhead: Int): Set<Int> {
+        if (snapCacheNode === scene.node && snapCacheFrame == playhead && snapCacheSkip == skip) return snapCacheResult
+        val next = TimelineMath.snapTargets(scene, skip, playhead)
+        snapCacheNode = scene.node
+        snapCacheSkip = skip
+        snapCacheFrame = playhead
+        snapCacheResult = next
+        return next
+    }
 
     private class Slide(val from: Float, val at: Long)
 
@@ -786,6 +936,10 @@ private class TimelineView(val state: EditorState, density: Density, private val
     private var selectRows = 1
 
     var liftId by mutableStateOf<Long?>(null)
+        private set
+    var timingId by mutableStateOf<Long?>(null)
+        private set
+    var timingBase: Layer? = null
         private set
     private var liftTop by mutableFloatStateOf(0f)
     private var frameMs by mutableLongStateOf(0L)
@@ -840,6 +994,16 @@ private class TimelineView(val state: EditorState, density: Density, private val
         return TimeScale(nowMs, origin, pxPerMs)
     }
 
+    private fun dropRow(point: Offset): Int? {
+        val local = coordinates?.takeIf { it.isAttached }?.windowToLocal(point) ?: return null
+        if (local.x < 0f || local.x >= size.width || local.y < rulerH || local.y >= size.height) return null
+        return rowAt(local.y).coerceIn(0, layers.size)
+    }
+
+    fun slotAtWindow(point: Offset): Int? = dropRow(point)?.let { layers.size - it }
+
+    fun dropLineAt(point: Offset): Float? = dropRow(point)?.let { rulerH + it * rowH - scroll }
+
     fun frameAtWindow(point: Offset): Int? {
         val local = coordinates?.takeIf { it.isAttached }?.windowToLocal(point) ?: return null
         if (local.x < headerWidth || local.x >= size.width || local.y < rulerH || local.y >= rowsBottom) return null
@@ -853,8 +1017,45 @@ private class TimelineView(val state: EditorState, density: Density, private val
 
     private val minZoom: Float get() = min(fitZoom / 2f, (size.width - headerWidth).coerceAtLeast(1f) / scale * 1000f / FAR_OUT_MS)
 
-    private val endMs: Float
-        get() = max(TimelineMath.frameTimeMs(state.scene.lastFrame + 1, fps), (layers.maxOfOrNull { it.endTime + 1 } ?: 0).toFloat())
+    private val endState = derivedStateOf {
+        max(TimelineMath.frameTimeMs(state.scene.lastFrame + 1, fps), (layers.maxOfOrNull { it.endTime + 1 } ?: 0).toFloat())
+    }
+    private val endMs: Float get() = endState.value
+
+    private var barRevision = Long.MIN_VALUE
+    private var barNode: Any? = null
+    private var barProject: String? = null
+    private var barMedia = -1L
+    private var barDivisor = -1
+    private var barEmoji = ""
+    private var barBlur = false
+    private var barProxies = false
+    private var barGroup = 0
+    private var barRuns: List<IntRange> = emptyList()
+    fun cacheRuns(): List<IntRange> {
+        val revision = PreviewCache.revision
+        val node = state.scene.node
+        val project = state.projectId
+        val media = state.engine.mediaRevision.value
+        val divisor = state.settings.previewQuality.divisor
+        val emoji = state.settings.emojiCacheKey
+        val blur = state.settings.fullMotionBlur
+        val proxies = state.settings.useProxies
+        val group = state.groupPath.hashCode()
+        if (revision == barRevision && node === barNode && project == barProject && media == barMedia &&
+            divisor == barDivisor && emoji == barEmoji && blur == barBlur && proxies == barProxies && group == barGroup) return barRuns
+        barRuns = PreviewCache.runsFor(state)
+        barRevision = revision
+        barNode = node
+        barProject = project
+        barMedia = media
+        barDivisor = divisor
+        barEmoji = emoji
+        barBlur = blur
+        barProxies = proxies
+        barGroup = group
+        return barRuns
+    }
 
     private val visibleMs: Float get() = (size.width - headerWidth).coerceAtLeast(0f) / timeScale().pxPerMs
 
@@ -875,7 +1076,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
     }
 
     fun pagePlayback() {
-        if (size.width <= headerWidth) return
+        if (size.width <= headerWidth || !state.settings.timelineAutoScroll) return
         val x = timeScale().originX
         if (x >= size.width || x < headerWidth) setViewStart(nowMs)
     }
@@ -889,13 +1090,57 @@ private class TimelineView(val state: EditorState, density: Density, private val
     }
 
     fun revealPlayhead() {
-        if (size.width <= headerWidth || desktopDragging) return
+        if (size.width <= headerWidth || desktopDragging || !state.settings.timelineAutoScroll) return
         val x = timeScale().originX
         if (x > size.width || x < headerWidth) setViewStart(nowMs - visibleMs * 0.1f)
     }
 
     fun pan(dx: Float) {
         setViewStart(viewStartMs + dx / timeScale().pxPerMs)
+    }
+
+    val slider: (Boolean) -> Unit = { slide(it) }
+
+    fun slide(later: Boolean) {
+        if (deskLayout) return setViewStart(TimelineMath.slid(viewStartMs, visibleMs, panMax, later))
+        startWheelScrub()
+        state.playing = false
+        dragBy(Drag.Scrub, Offset(size.width / (if (later) -4f else 4f), 0f), Offset.Zero)
+        finishWheelScrub()
+    }
+
+    private var panGrab = 0f
+
+    private fun panBar(): FloatArray? {
+        if (panSpan >= 0.995f || size.width <= headerWidth) return null
+        val thick = 4.dp.px
+        val gap = 2.dp.px
+        val track = size.width - headerWidth - 2 * gap - thick
+        val thumb = max(24.dp.px, track * panSpan)
+        val left = headerWidth + gap + (track - thumb) * panFraction
+        return floatArrayOf(left, thumb, track, headerWidth + gap)
+    }
+
+    fun overPan(at: Offset): Boolean {
+        val bar = panBar() ?: return false
+        return at.y >= size.height - 4.dp.px - 2.dp.px - 10.dp.px && at.y <= size.height && at.x >= bar[3] && at.x <= bar[3] + bar[2] + 4.dp.px
+    }
+
+    fun beginPan(at: Offset): Boolean {
+        if (!overPan(at)) return false
+        val bar = panBar() ?: return false
+        panGrab = if (at.x in bar[0]..bar[0] + bar[1]) at.x - bar[0] else bar[1] / 2f
+        panTo(at.x)
+        return true
+    }
+
+    fun panTo(x: Float) {
+        val bar = panBar() ?: return
+        setViewStart(TimelineMath.panFraction(x, bar[3], bar[2], bar[1], panGrab) * panMax)
+    }
+
+    fun endPan() {
+        panGrab = 0f
     }
 
     fun seek(x: Float) {
@@ -929,7 +1174,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
         val hit = at?.let { hitAt(it) }
         hoveredId = hit?.let { clipId(it) }
         resizeHover = hit is Hit.Grip || at != null && nearHeaderEdge(at.x)
-        handHover = hit is Hit.Eye || hit is Hit.Lock || hit is Hit.Locked || hit is Hit.Header || hit is Hit.Bar || hit is Hit.Key || hit == Hit.Readout || hit == Hit.Ruler
+        handHover = hit is Hit.Eye || hit is Hit.Lock || hit is Hit.Locked || hit is Hit.Header || hit is Hit.Bar || hit is Hit.Key || hit == Hit.Readout || hit == Hit.Ruler || at != null && overPan(at)
         hoveredKey = (hit as? Hit.Key)?.let { it.id to it.frame }
     }
 
@@ -969,10 +1214,8 @@ private class TimelineView(val state: EditorState, density: Density, private val
             MultiSelect.active = MultiSelect.ids.isNotEmpty()
             state.deselectLayer()
         } else if (range || !(MultiSelect.active && id in MultiSelect.ids)) {
-            val same = state.selectedId == id
             MultiSelect.clear()
-            state.selectedId = id
-            if (!same) state.panel = EditorPanel.Tools
+            state.switchLayer(id)
         }
     }
 
@@ -980,10 +1223,12 @@ private class TimelineView(val state: EditorState, density: Density, private val
     private var rubberY = 0f
     private var rubberAt: Offset? = null
     private var rubberJob: Job? = null
+    private var rubberKeep = emptySet<Long>()
 
-    fun rubberStart(at: Offset) {
-        rubberTime = timeScale().time(at.x)
+    fun rubberStart(at: Offset, keep: Set<Long> = emptySet()) {
+        rubberTime = timeScale().time(max(at.x, headerWidth))
         rubberY = at.y + scroll
+        rubberKeep = keep
     }
 
     fun rubberTo(at: Offset) {
@@ -1040,7 +1285,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
             val layer = layerAt(row) ?: return@mapNotNull null
             val clip = Rect(time.x(layer.startTime.toFloat()), rowTop(row), time.x(layer.endTime + 1f), rowTop(row) + rowH)
             layer.id.takeIf { clip.overlaps(rect) && !layer.locked }
-        }.toSet()
+        }.toSet() + rubberKeep
         state.deselectLayer()
         MultiSelect.ids = ids
         MultiSelect.active = ids.isNotEmpty()
@@ -1125,7 +1370,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
     private var others: List<Int> = emptyList()
 
     fun otherKeyFrames(layer: Layer): List<Int> {
-        val scope = state.keyScope?.takeIf { layer.id == state.selectedId && (it.effectIndex >= 0 || it.ref?.kind == app.absentmotion.model.PropRef.Kind.Effect) } ?: return emptyList()
+        val scope = state.keyScope?.takeIf { layer.id == state.selectedId } ?: return emptyList()
         val fps = state.scene.fps
         if (othersNode === layer.node && othersScope == scope && othersFps == fps) return others
         val shown = keyFrames(layer).toSet()
@@ -1176,6 +1421,15 @@ private class TimelineView(val state: EditorState, density: Density, private val
     }
 
     fun isCovered(at: Offset): Boolean = (covered && at.y >= panelTop) || (multiBar > 0f && at.y >= size.height - multiBar)
+
+    fun keyNote(locale: java.util.Locale): String? {
+        if (state.atEnd) return null
+        val layer = state.scene.layer(state.selectedId ?: return null) ?: return null
+        val span = layer.endTime - layer.startTime
+        if (span <= 0 || state.frame !in keyFrames(layer)) return null
+        val ms = layer.keyframeTimes(scopeOf(layer)).firstOrNull { state.scene.frameAt(it) == state.frame } ?: return null
+        return TimelineMath.keyPercent(ms - layer.startTime, span, locale)
+    }
 
     fun dismissZone(at: Offset): Boolean = state.addOpen && TimelineMath.aboveAddMenu(at.y, size.height.toFloat(), AddPopupHeight.px, rulerH)
 
@@ -1240,15 +1494,15 @@ private class TimelineView(val state: EditorState, density: Density, private val
             is Hit.Key -> select(hit.id)
             Hit.Readout -> state.toggleBookmark()
             Hit.Empty, Hit.Ruler, is Hit.Row -> state.clearSelection()
-            Hit.Corner, is Hit.Grip, is Hit.Handle -> Unit
+            is Hit.Grip -> if (!deskLayout) state.scene.layer(hit.id)?.let { state.jumpAlong(it, later = !hit.start) }
+            Hit.Corner, is Hit.Handle -> Unit
         }
     }
 
     private fun select(id: Long, toggle: Boolean = false) {
         if (state.scene.layer(id)?.locked == true) return state.hint(R.string.layer_locked_hint)
         if (MultiSelect.active) MultiSelect.toggle(id) else if (toggle && state.selectedId == id) state.clearSelection() else {
-            state.selectedId = id
-            state.panel = EditorPanel.Tools
+            state.switchLayer(id)
         }
     }
 
@@ -1266,10 +1520,12 @@ private class TimelineView(val state: EditorState, density: Density, private val
         keyFrame = hit.frame
         keyMs = TimelineMath.frameTimeMs(hit.frame, fps)
         keyId = hit.id
-        snapTargets = TimelineMath.snapTargets(state.scene, hit.id, state.playheadFrame) + keyLayer?.let(::otherKeyFrames).orEmpty()
+        snapTargets = sceneSnapTargets(state.scene, setOf(hit.id), state.playheadFrame) + keyLayer?.let(::otherKeyFrames).orEmpty()
     }
 
-    private fun snapNear(ms: Float): Int? = if (deskLayout && snapDisabled) null else TimelineMath.snapFrame(ms, snapTargets, fps, SnapZone.px / timeScale().pxPerMs)
+    private fun snapNear(ms: Float): Int? = if (snapOff()) null else TimelineMath.snapFrame(ms, snapTargets, fps, SnapZone.px / timeScale().pxPerMs)
+
+    private fun snapOff() = (deskLayout && snapDisabled) || !state.settings.timelineSnap
 
     private fun showSnap(snap: Int?, landed: Int) {
         val shown = snap?.takeIf { it == landed }
@@ -1360,7 +1616,9 @@ private class TimelineView(val state: EditorState, density: Density, private val
                     return Drag.Spent
                 }
                 edgeMs = (if (hit.start) layer?.startTime else layer?.endTime?.plus(1))?.toFloat() ?: 0f
-                snapTargets = TimelineMath.snapTargets(state.scene, trimGroup.map { it.id }.toSet() + hit.id, state.playheadFrame)
+                timingBase = layer
+                timingId = layer?.id
+                snapTargets = sceneSnapTargets(state.scene, trimGroup.map { it.id }.toSet() + hit.id, state.playheadFrame)
                 if (hit.start) Drag.TrimStart else Drag.TrimEnd
             }
             hit is Hit.Handle && !state.lookOnly -> {
@@ -1370,7 +1628,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
             abs(moved.x) > abs(moved.y) -> {
                 state.playing = false
                 scrubRawMs = null
-                snapTargets = if (deskLayout) emptySet() else TimelineMath.bookmarkFrames(state.scene)
+                snapTargets = TimelineMath.scrubSnapTargets(state.scene, deskLayout, state.settings.scrubSnap)
                 Drag.Scrub
             }
             else -> Drag.Scroll
@@ -1382,6 +1640,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
         when (drag) {
             Drag.Scrub -> { state.transitionButtonDismissed = false; scrubBy(delta.x) }
             Drag.Scroll -> scrollBy(delta.y)
+            Drag.Pan -> panTo(at.x)
             Drag.TrimStart, Drag.TrimEnd -> {
                 trimBy(delta.x, start = drag == Drag.TrimStart)
                 autoEdge(at, drag)
@@ -1397,6 +1656,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
 
     fun endDrag(drag: Drag?, velocity: Velocity, lifted: Boolean = true) {
         val snappedScrub = drag == Drag.Scrub && snapAt != null
+        timingId = null
         lockHint = null
         autoStop()
         limits = emptyMap()
@@ -1406,10 +1666,14 @@ private class TimelineView(val state: EditorState, density: Density, private val
         if (drag == Drag.Lift) dropMove(lifted)
         if (drag == Drag.Select) endSelect()
         if (drag == Drag.Key) dropKey(lifted)
+        if (drag == Drag.Pan) endPan()
         if (drag == Drag.TrimStart || drag == Drag.TrimEnd) {
             val key = if (drag == Drag.TrimStart) "trim-start" else "trim-end"
             if (deskLayout && !lifted) state.cancelGesture(key) else dropTrim(key)
         }
+        trimBase = null
+        trimGroup = emptyList()
+        timingBase = null
         if (drag?.edit == true) state.endGesture()
         motion = scope.launch {
             if (drag == Drag.Scroll) launch { fling(velocity.y, ::scrollBy) }
@@ -1466,7 +1730,22 @@ private class TimelineView(val state: EditorState, density: Density, private val
         return scroll == wanted
     }
 
-    fun finishWheelScrub() { motion = scope.launch { kotlinx.coroutines.delay(120); settle() } }
+    fun startWheelScrub() {
+        if (motion?.isActive != true) {
+            scrubRawMs = null
+            snapTargets = TimelineMath.scrubSnapTargets(state.scene, deskLayout, state.settings.scrubSnap)
+        }
+        stopMotion()
+    }
+
+    fun finishWheelScrub() {
+        motion = scope.launch {
+            kotlinx.coroutines.delay(120)
+            scrubRawMs = null
+            snapAt = null
+            settle()
+        }
+    }
 
     private suspend fun settle() {
         val from = scrubMs ?: return
@@ -1515,7 +1794,10 @@ private class TimelineView(val state: EditorState, density: Density, private val
         if (autoJob?.isActive != true) autoJob = scope.launch { autoLoop() }
     }
 
+    private var edgeHeld = 0f
+
     private fun autoStop() {
+        edgeHeld = 0f
         autoAt = null
         panBias = 0f
     }
@@ -1545,8 +1827,9 @@ private class TimelineView(val state: EditorState, density: Density, private val
                     x < headerWidth + zone -> -(headerWidth + zone - x) / zone
                     else -> 0f
                 }.coerceIn(-1.5f, 1.5f)
+                edgeHeld = if (over == 0f || autoDrag != Drag.Scrub) 0f else edgeHeld + step
                 val before = viewStartMs
-                if (over != 0f) pan(over * 700.dp.px * step)
+                if (over != 0f) pan(over * 700.dp.px * step * 2f.pow(min(edgeHeld / 0.75f, 5f)))
                 viewStartMs - before
             } else {
                 val speed = push(at.x, autoFrom.x, headerWidth, size.width.toFloat())
@@ -1580,7 +1863,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
         moveDx = 0f
         moveSlide = 0f
         moveArmed = false
-        snapTargets = TimelineMath.snapTargets(state.scene, moveGroupIds + id, state.playheadFrame)
+        snapTargets = sceneSnapTargets(state.scene, moveGroupIds + id, state.playheadFrame)
         return true
     }
 
@@ -1592,7 +1875,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
         val wanted = original.startTime + moveDx / pxPerMs + panBias
         val spanFrames = scene.lastShownFrame(original.endTime) + 1 - scene.firstShownFrame(original.startTime)
         val spanMs = (original.endTime + 1 - original.startTime).toFloat()
-        val found = TimelineMath.moveTarget(wanted, spanMs, spanFrames, if (deskLayout && snapDisabled) emptySet() else snapTargets, fps, SnapZone.px / pxPerMs)
+        val found = TimelineMath.moveTarget(wanted, spanMs, spanFrames, if (snapOff()) emptySet() else snapTargets, fps, SnapZone.px / pxPerMs)
         val target = TimelineMath.groupTarget(scene, original, moveGroup, found)
         val start = TimelineMath.movedStart(scene, original, target.frame)
         showSnap(target.snap, target.snap ?: target.frame)
@@ -1618,7 +1901,9 @@ private class TimelineView(val state: EditorState, density: Density, private val
         if (layers.isEmpty()) return
         val index = layers.lastIndex - rowAt(y).coerceIn(0, layers.lastIndex)
         val id = dragId
-        if (layers[index].id != id) state.edit("reorder") { it.reorder(id, index) }
+        val group = if (MultiSelect.active && id in MultiSelect.ids) MultiSelect.ids.toSet() else emptySet()
+        if (group.size > 1) { if (state.scene.reorderBlock(group, id, index).layers.map { it.id } != layers.map { it.id }) state.edit("reorder") { it.reorderBlock(group, id, index) } }
+        else if (layers[index].id != id) state.edit("reorder") { it.reorder(id, index) }
     }
 
     fun rowOf(id: Long): Int? = layers.indexOfFirst { it.id == id }.takeIf { it >= 0 }?.let { layers.lastIndex - it }
@@ -1645,6 +1930,10 @@ private class TimelineView(val state: EditorState, density: Density, private val
         if (!moveBegin(id)) return false
         liftMoves = moves && (listOfNotNull(moveLayer) + moveGroup).none { it.timingLocked }
         if (moves && !liftMoves) lockHint = R.string.layer_timing_locked_hint
+        if (liftMoves) {
+            timingBase = moveLayer
+            timingId = id
+        }
         liftStartX = at.x
         liftJob?.cancel()
         liftAt = SystemClock.uptimeMillis()
@@ -1707,13 +1996,15 @@ private class TimelineView(val state: EditorState, density: Density, private val
         val to = RowDrag.slot(liftTop, rowH, rulerH, scroll, layers.size)
         if (to == from) return
         val now = SystemClock.uptimeMillis()
-        for ((i, layer) in layers.withIndex()) {
-            val shift = RowDrag.shift(layers.lastIndex - i, from, to)
+        val before = layers.withIndex().associate { it.value.id to it.index }
+        val group = moveGroupIds
+        state.edit(MOVE_EDIT) { if (group.isEmpty()) it.reorder(id, layers.lastIndex - to) else it.reorderBlock(group + id, id, layers.lastIndex - to) }
+        for ((i, layer) in state.scene.layers.withIndex()) {
+            val shift = (before[layer.id] ?: continue) - i
             if (shift == 0) continue
             val left = slides[layer.id]?.let { it.from * (1 - progress(now - it.at, SLIDE_MS)) } ?: 0f
             slides[layer.id] = Slide(left - shift, now)
         }
-        state.edit(MOVE_EDIT) { it.reorder(id, layers.lastIndex - to) }
         onTick()
     }
 
@@ -1748,6 +2039,7 @@ private class TimelineView(val state: EditorState, density: Density, private val
         } finally {
             if (liftJob === me) {
                 liftId = null
+                timingId = null
                 dropping = false
                 slides.clear()
             }
@@ -1763,6 +2055,21 @@ private val GripStub = 2.5.dp
 
 private val MacOs = System.getProperty("os.name").orEmpty().lowercase().contains("mac")
 
+private suspend fun PointerInputScope.sideButtons(view: TimelineView) = awaitPointerEventScope {
+    while (true) {
+        val event = awaitPointerEvent(PointerEventPass.Initial)
+        when (event.type) {
+            PointerEventType.Enter, PointerEventType.Move -> if (event.changes.any { it.type == PointerType.Mouse }) DeskTimelineControls.slide = view.slider
+            PointerEventType.Exit -> if (DeskTimelineControls.slide === view.slider) DeskTimelineControls.slide = null
+            PointerEventType.Press -> if (PlatformFeatures.timelineSideButtons && (event.buttons.isBackPressed || event.buttons.isForwardPressed)) {
+                view.slide(event.buttons.isForwardPressed)
+                event.changes.forEach { it.consume() }
+            }
+            else -> Unit
+        }
+    }
+}
+
 private suspend fun PointerInputScope.desktopTimelineGestures(view: TimelineView, focus: androidx.compose.ui.focus.FocusManager) {
     awaitPointerEventScope {
         var down: Offset? = null
@@ -1770,6 +2077,7 @@ private suspend fun PointerInputScope.desktopTimelineGestures(view: TimelineView
         var drag: Drag? = null
         var resizing = false
         var rubbering = false
+        var boxing = false
         var moved = false
         var previous = Offset.Zero
         var lastClickId: Long? = null
@@ -1786,6 +2094,7 @@ private suspend fun PointerInputScope.desktopTimelineGestures(view: TimelineView
             val plain = !command && !modifiers.isShiftPressed
             when (event.type) {
                 PointerEventType.Scroll -> {
+                    if (change.isConsumed) continue
                     if (drag == null) view.wheel(change.scrollDelta, at, modifiers.isCtrlPressed || modifiers.isMetaPressed, modifiers.isShiftPressed)
                     if (rubbering) view.rubberRefresh()
                     if (down == null) view.hover(at)
@@ -1808,6 +2117,7 @@ private suspend fun PointerInputScope.desktopTimelineGestures(view: TimelineView
             }
             if (event.type == PointerEventType.Press && event.buttons.isTertiaryPressed && down == null) {
                 view.stopMotion()
+                app.absentmotion.platform.dragPastEdgeNow()
                 grab = at
                 change.consume()
                 continue
@@ -1820,6 +2130,8 @@ private suspend fun PointerInputScope.desktopTimelineGestures(view: TimelineView
                 else {
                     val id = view.clipId(pressed)
                     if (id != null) view.selectDesktop(id, false, false)
+                    if (pressed is Hit.Key) { view.state.playing = false; view.state.stepTo(pressed.frame) }
+                    view.menuOnKey = pressed is Hit.Key
                     view.menuId = id
                     view.menuAt = at
                 }
@@ -1843,11 +2155,14 @@ private suspend fun PointerInputScope.desktopTimelineGestures(view: TimelineView
                 resizing = view.nearHeaderEdge(at.x)
                 view.resizingHeader = resizing
                 rubbering = false
+                boxing = !plain && (hit is Hit.Bar || hit is Hit.Header)
+                val keep = if (command) MultiSelect.ids + listOfNotNull(view.state.selectedId) else emptySet()
                 view.desktopCancel = false
                 view.desktopDragging = true
                 val pressedId = (hit as? Hit.Bar)?.id ?: (hit as? Hit.Header)?.id
                 wasSelected = plain && !MultiSelect.active && pressedId != null && pressedId == view.state.selectedId
-                if (!resizing) when (val h = hit) {
+                if (!view.state.lookOnly && view.beginPan(at)) drag = Drag.Pan
+                else if (!resizing) when (val h = hit) {
                     is Hit.Eye -> view.state.toggleHidden(h.id)
                     is Hit.Locked -> view.state.hint(R.string.layer_locked_hint)
                     is Hit.Grip -> { view.selectDesktop(h.id, false, false); drag = view.beginDrag(h, Offset.Zero) }
@@ -1866,9 +2181,10 @@ private suspend fun PointerInputScope.desktopTimelineGestures(view: TimelineView
                         if (plain && view.lift(h.id, at, 4.dp.toPx(), false)) drag = Drag.Lift
                     }
                     Hit.Ruler -> { view.state.transitionButtonDismissed = false; view.seek(at.x) }
-                    Hit.Empty, is Hit.Row -> view.rubberStart(at)
+                    Hit.Empty, is Hit.Row -> view.rubberStart(at, keep)
                     else -> Unit
                 }
+                if (boxing) view.rubberStart(at, keep)
                 view.cancelAction = { view.endDrag(drag, Velocity.Zero, false); view.rubberEnd(); drag = null }
                 change.consume()
                 continue
@@ -1887,7 +2203,7 @@ private suspend fun PointerInputScope.desktopTimelineGestures(view: TimelineView
                     drag == Drag.Lift -> view.liftDrag(at, true)
                     drag != null -> drag?.let { view.dragBy(it, at - previous, at) }
                     hit == Hit.Ruler || hit == Hit.Readout && moved -> view.seekDrag(at)
-                    moved && (hit == Hit.Empty || hit is Hit.Row) -> {
+                    moved && (hit == Hit.Empty || hit is Hit.Row || boxing) -> {
                         rubbering = true
                         view.rubberTo(at)
                     }
@@ -1900,7 +2216,7 @@ private suspend fun PointerInputScope.desktopTimelineGestures(view: TimelineView
                         if (plain && MultiSelect.active) { MultiSelect.clear(); view.state.selectedId = h.id; view.state.panel = EditorPanel.Tools }
                         if (plain && lastClickId == h.id && change.uptimeMillis - lastClickTime <= viewConfiguration.doubleTapTimeoutMillis) {
                             val layer = view.state.scene.layer(h.id)
-                            if (layer?.isPlainGroup == true) view.state.enterGroup(h.id)
+                            if (layer?.isEditableGroup == true) view.state.enterGroup(h.id)
                             else {
                                 view.state.selectedId = h.id
                                 MultiSelect.clear()
@@ -1915,7 +2231,7 @@ private suspend fun PointerInputScope.desktopTimelineGestures(view: TimelineView
                     is Hit.Header -> {
                         if (plain && MultiSelect.active) { MultiSelect.clear(); view.state.selectedId = h.id; view.state.panel = EditorPanel.Tools }
                         if (lastHeaderId == h.id && change.uptimeMillis - lastClickTime <= viewConfiguration.doubleTapTimeoutMillis) {
-                            if (plain && view.state.scene.layer(h.id)?.isPlainGroup == true) view.state.enterGroup(h.id)
+                            if (plain && view.state.scene.layer(h.id)?.isEditableGroup == true) view.state.enterGroup(h.id)
                             lastHeaderId = null
                         } else {
                             if (wasSelected) view.state.clearSelection()
@@ -2035,7 +2351,7 @@ private suspend fun PointerInputScope.timelineGestures(view: TimelineView, onLon
     }
 }
 
-private fun DrawScope.drawTimeline(view: TimelineView, measurer: TextMeasurer, styles: TimelineStyles, eye: Painter, eyeOff: Painter, locks: List<Painter>, outline: Path, pictures: Map<Long, StripPicture>, proxies: Map<String, Float>, proxied: Set<String>, appear: Float = 1f) {
+private fun DrawScope.drawTimeline(view: TimelineView, measurer: TextMeasurer, styles: TimelineStyles, eye: Painter, eyeOff: Painter, locks: List<Painter>, outline: Path, pictures: Map<Long, StripPicture>, proxies: Map<String, Float>, proxied: Set<String>, appear: Float = 1f, note: String? = null) {
     val state = view.state
     val fps = view.fps
     val time = view.timeScale()
@@ -2046,7 +2362,7 @@ private fun DrawScope.drawTimeline(view: TimelineView, measurer: TextMeasurer, s
         if (view.layers.isNotEmpty()) drawRuler(time, fps, state.scene.lastFrame, step)
         if (view.layers.isNotEmpty() && (state.scene.isElement || state.inGroup)) drawRetimeMarks(state.scene, time)
     }
-    if (view.layers.isNotEmpty() && !state.inGroup) drawCacheBar(state, time, fps, if (desktop) view.headerWidth else 0f, view.rulerH)
+    if (view.layers.isNotEmpty() && !state.inGroup) drawCacheBar(view, time, fps, if (desktop) view.headerWidth else 0f, view.rulerH)
     val stripe = TimelineMath.frameTimeMs(2 * step, fps) * time.pxPerMs
     fun paint(row: Int, layer: Layer) {
         val rowTime = view.timeFor(layer.id, time)
@@ -2080,19 +2396,20 @@ private fun DrawScope.drawTimeline(view: TimelineView, measurer: TextMeasurer, s
             drawRect(Am.Accent.copy(alpha = 0.14f), rect.topLeft, rect.size)
             drawRect(Am.Accent, rect.topLeft, rect.size, style = Stroke(1.dp.toPx()))
         }
-        if (DeskDrop.item != null && DeskDrop.at.isSpecified) view.frameAtWindow(DeskDrop.at)?.let { frame ->
+        if ((DeskDrop.item != null || DeskDrop.outside) && DeskDrop.at.isSpecified) view.frameAtWindow(DeskDrop.at)?.let { frame ->
             val x = time.x(state.scene.frameStart(frame).toFloat())
             drawLine(Am.Accent, Offset(x, view.rulerH), Offset(x, size.height), 2.dp.toPx())
+            view.dropLineAt(DeskDrop.at)?.let { y -> drawLine(Am.Accent, Offset(0f, y), Offset(size.width, y), 2.dp.toPx()) }
         }
     }
     val marks = state.scene.bookmarks
     val onBookmark = marks.any { state.scene.frameAt(it) == state.frame }
     if (desktop) {
         clipRect(left = view.headerWidth) { for (ms in marks) drawBookmark(time.x(ms.toFloat()), outline) }
-        if (time.originX in view.headerWidth..size.width) drawPlayhead(time.originX, TimelineMath.timecode(state.playheadFrame, fps), measurer, styles, outline, onBookmark, view.headerWidth + PillInset.toPx())
+        if (time.originX in view.headerWidth..size.width) drawPlayhead(time.originX, TimelineMath.timecode(state.playheadFrame, fps), measurer, styles, outline, onBookmark, view.headerWidth + PillInset.toPx(), note)
     } else {
         for (ms in marks) drawBookmark(time.x(ms.toFloat()), outline)
-        drawPlayhead(time.originX, TimelineMath.timecode(state.playheadFrame, fps), measurer, styles, outline, onBookmark)
+        drawPlayhead(time.originX, TimelineMath.timecode(state.playheadFrame, fps), measurer, styles, outline, onBookmark, note = note)
     }
 }
 
@@ -2231,9 +2548,8 @@ private fun DrawScope.drawBookmark(x: Float, outline: Path) {
     drawPath(outline, colour)
 }
 
-private fun DrawScope.drawCacheBar(state: EditorState, time: TimeScale, fps: Int, left: Float, rulerH: Float) {
-    PreviewCache.revision
-    val runs = PreviewCache.runsFor(state)
+private fun DrawScope.drawCacheBar(view: TimelineView, time: TimeScale, fps: Int, left: Float, rulerH: Float) {
+    val runs = view.cacheRuns()
     if (runs.isEmpty()) return
     val height = CacheBarHeight.toPx()
     val top = rulerH - height - 1.dp.toPx()
@@ -2402,7 +2718,7 @@ private fun DrawScope.drawBar(outline: Path, left: Float, right: Float, top: Flo
                     dstOffset = IntOffset(x.roundToInt(), top.roundToInt()), dstSize = IntSize(tileWidth, tileHeight))
                 x += tileWidth
             }
-        } else {
+        } else if (stripe >= 2f) {
             var x = left + stripe * (2 * floor((from - left) / (2 * stripe)) + 1)
             while (x < to) {
                 drawRect(if (camera) CameraStripe else if (text) TextStripe else BarStripe, Offset(x, top), Size(stripe, bottom - top))
@@ -2432,9 +2748,8 @@ private fun DrawScope.drawKeyframes(frames: List<Int>, scene: Scene, selected: B
                 drawPath(outline, Color.White.copy(alpha = 0.7f))
                 continue
             }
-            if (here) drawPath(outline, Am.Accent, style = Stroke(3.55.dp.toPx()))
             drawPath(outline, Color.Black, style = Stroke(1.4.dp.toPx()))
-            drawPath(outline, if (keyFrame == grabbed) Am.Accent else Color.White)
+            drawPath(outline, if (here) Am.Accent else Color.White)
         }
     }
 }
@@ -2568,7 +2883,7 @@ private fun DrawScope.drawClipHook(x: Float, y: Float) {
     drawPath(hook, Am.OnDark, style = Stroke(1.6.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
 }
 
-private fun DrawScope.drawPlayhead(originX: Float, timecode: String, measurer: TextMeasurer, styles: TimelineStyles, outline: Path, onBookmark: Boolean, minLeft: Float = Float.NEGATIVE_INFINITY) {
+private fun DrawScope.drawPlayhead(originX: Float, timecode: String, measurer: TextMeasurer, styles: TimelineStyles, outline: Path, onBookmark: Boolean, minLeft: Float = Float.NEGATIVE_INFINITY, note: String? = null) {
     val width = PlayheadWidth.toPx()
     drawRect(if (onBookmark) BookmarkColor else Am.OnDark, Offset(originX, 0f), Size(width, size.height))
     if (onBookmark) {
@@ -2609,6 +2924,17 @@ private fun DrawScope.drawPlayhead(originX: Float, timecode: String, measurer: T
     drawPath(outline, PillColor)
     if (onBookmark) clipPath(outline) { drawPath(outline, BookmarkColor, style = Stroke(2 * PillOutline.toPx())) }
 
-    val text = measurer.measure(timecode, styles.timecode)
-    drawText(text, topLeft = Offset((left + right - text.size.width) / 2, (top + bottom - text.size.height) / 2))
+    if (note != null) {
+        val text = measurer.measure(note, styles.keyNote, maxLines = 1)
+        val noteLeft = right + NoteGap.toPx()
+        drawRoundRect(PillColor, Offset(noteLeft, top), Size(text.size.width + 2 * NotePad.toPx(), bottom - top), CornerRadius(round))
+        drawText(text, topLeft = Offset(noteLeft + NotePad.toPx(), (top + bottom - text.size.height) / 2))
+    }
+
+    val glyphs = timecode.map { measurer.measure(it.toString(), styles.timecode) }
+    var x = (left + right - glyphs.sumOf { it.multiParagraph.intrinsics.maxIntrinsicWidth.toDouble() }.toFloat()) / 2
+    for (glyph in glyphs) {
+        drawText(glyph, topLeft = Offset(x, (top + bottom - glyph.size.height) / 2))
+        x += glyph.multiParagraph.intrinsics.maxIntrinsicWidth
+    }
 }

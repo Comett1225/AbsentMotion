@@ -129,6 +129,7 @@ Java_app_absentmotion_pc_engine_DesktopNative_pickFiles(JNIEnv* e, jobject, jlon
     CoUninitialize();
     if (!ok) return nullptr;
     jobjectArray result = e->NewObjectArray((jsize)paths.size(), e->FindClass("java/lang/String"), nullptr);
+    if (!result) return nullptr;
     for (size_t i = 0; i < paths.size(); i++) {
         jstring path = e->NewString(reinterpret_cast<const jchar*>(paths[i].c_str()), (jsize)paths[i].size());
         e->SetObjectArrayElement(result, (jsize)i, path);

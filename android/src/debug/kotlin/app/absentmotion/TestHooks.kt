@@ -208,6 +208,8 @@ internal object TestHooks {
             catch (e: Exception) { Log.e("AMCaps", "failed", e) }
         }
         intent.getStringExtra("mediabench")?.let { folder -> scope.launch(Dispatchers.IO) { runMediaBench(activity, folder) } }
+        if (intent.hasExtra("yuvpoison")) app.absentmotion.engine.NativeEngine.frameDebug(intent.getIntExtra("yuvpoison", 0))
+        if (intent.getBooleanExtra("framecheck", false)) Thread(FrameChecks::run, "am-frame-check").start()
         if (intent.getBooleanExtra("devicecheck", false)) scope.launch {
             try { checkDevice(activity) }
             catch (e: kotlinx.coroutines.CancellationException) { throw e }
@@ -269,7 +271,7 @@ internal object TestHooks {
         if (intent.hasExtra("hqinstall") || intent.hasExtra("hqremove")) scope.launch(Dispatchers.IO) {
             intent.getStringExtra("hqinstall")?.let { installCutout(activity, File(it)) }
             app.absentmotion.ai.BestCutout.sideOverride = intent.getIntExtra("hqside", 0).takeIf { it > 0 }
-            intent.getStringExtra("hqremove")?.let { checkBestCutout(activity, File(it)) }
+            intent.getStringExtra("hqremove")?.let { checkBestCutout(activity, File(it), intent.getBooleanExtra("hqsmall", false)) }
         }
         intent.getStringExtra("exifcheck")?.let { path ->
             scope.launch(kotlinx.coroutines.Dispatchers.IO) {
@@ -452,7 +454,7 @@ internal object TestHooks {
 
     private fun peakKb(): Long = File("/proc/self/status").readLines().firstOrNull { it.startsWith("VmHWM:") }?.filter(Char::isDigit)?.toLongOrNull() ?: -1L
 
-    private suspend fun checkBestCutout(activity: MainActivity, source: File) {
+    private suspend fun checkBestCutout(activity: MainActivity, source: File, small: Boolean) {
         val inputs = if (source.isDirectory) source.listFiles().orEmpty().filter { it.isFile }.sortedBy { it.name } else listOf(source)
         val out = File(activity.getExternalFilesDir(null), "hqremove").apply { mkdirs() }
         for (input in inputs) {
@@ -460,7 +462,10 @@ internal object TestHooks {
                 runCatching { File("/proc/self/clear_refs").writeText("5") }
                 val before = peakKb()
                 val start = SystemClock.elapsedRealtime()
-                val media = app.absentmotion.ai.BestCutout.run(activity.applicationContext, Uri.fromFile(input).toString(), null, activity.engine.maxPictureSize()) { _, _ -> }
+                val uri = Uri.fromFile(input).toString()
+                val limit = activity.engine.maxPictureSize()
+                val media = if (small) app.absentmotion.ai.BestCutout.runSmall(activity.applicationContext, uri, null, limit) { _, _ -> }
+                    else app.absentmotion.ai.BestCutout.run(activity.applicationContext, uri, null, limit) { _, _ -> }
                 val ms = SystemClock.elapsedRealtime() - start
                 val result = File(out, input.nameWithoutExtension + ".png")
                 media.file.copyTo(result, overwrite = true)
@@ -502,16 +507,16 @@ internal object TestHooks {
         intent.takeIf { it.hasExtra("channels") }?.let { a = a.copy(channels = it.getIntExtra("channels", a.channels)) }
         s = s.copy(audio = a)
         val dir = activity.getExternalFilesDir(null)!!
-        val ext = mapOf(ExportKind.Video to s.fixedFormat().container.ext, ExportKind.Audio to s.audioFormat.ext, ExportKind.Gif to "gif", ExportKind.Frame to "png", ExportKind.FrameAs to s.image.ext, ExportKind.Xml to "xml", ExportKind.Package to "absproj")
+        val ext = mapOf(ExportKind.Video to s.fixedFormat(app.absentmotion.platform.platformSdk).container.ext, ExportKind.Audio to s.audioFormat.ext, ExportKind.Gif to "gif", ExportKind.Frame to "png", ExportKind.FrameAs to s.image.ext, ExportKind.Xml to "xml", ExportKind.Package to "absproj")
         val name = if (kind == ExportKind.Sequence) "export.seq" else "export"
         val job = activity.lifecycleScope.launch {
             try {
                 if (kind == ExportKind.Video) {
                     val probe = app.absentmotion.export.DeviceCapabilities.of(activity.applicationContext).load()?.probe
-                    Log.i("AMExport", "estimate ms=${app.absentmotion.export.ExportTimes(activity.applicationContext).estimateMs(s.fixedFormat(), scene, probe)}")
+                    Log.i("AMExport", "estimate ms=${app.absentmotion.export.ExportTimes(activity.applicationContext).estimateMs(s.fixedFormat(app.absentmotion.platform.platformSdk), scene, probe)}")
                 }
                 if (kind == ExportKind.Gif) Log.i("AMExport", "estimate ms=" + app.absentmotion.export.gifTimeMs(
-                    app.absentmotion.export.frameCount(scene, s.fps), app.absentmotion.export.measureGif(engine, scene, s),
+                    app.absentmotion.export.gifFrameCount(scene, s.fps), app.absentmotion.export.measureGif(engine, scene, s),
                     app.absentmotion.export.ExportTimes(activity.applicationContext).estimateMs(s, scene)))
                 val started = SystemClock.elapsedRealtime()
                 val mediaStore = intent.getBooleanExtra("mediastore", false)

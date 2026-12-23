@@ -116,7 +116,7 @@ function Leftovers { Get-Process | Where-Object { ${'$'}_.Path -and ${'$'}_.Path
 Leftovers | ForEach-Object { ${'$'}_.CloseMainWindow() | Out-Null }
 for (${'$'}i = 0; ${'$'}i -lt 50 -and (Leftovers); ${'$'}i++) { Start-Sleep -Milliseconds 100 }
 Leftovers | Stop-Process -Force
-${'$'}run = Start-Process -FilePath 'msiexec.exe' -ArgumentList @('/i', ('"' + ${'$'}msi + '"'), ('INSTALLDIR="' + ${'$'}folder + '"'), '/passive', '/norestart', '/L*v', ('"' + ${'$'}log + '"')) -Wait -PassThru
+${'$'}run = Start-Process -FilePath 'msiexec.exe' -ArgumentList @('/i', ('"' + ${'$'}msi + '"'), ('INSTALLDIR="' + ${'$'}folder.TrimEnd('\') + '"'), '/passive', '/norestart', '/L*v', ('"' + ${'$'}log + '"')) -Wait -PassThru
 Set-Content -LiteralPath ${'$'}result -Value ('exit ' + ${'$'}run.ExitCode)
 if (-not (Test-Path -LiteralPath ${'$'}launcher)) {
     ${'$'}entry = Get-ChildItem 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall', 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall' | Get-ItemProperty | Where-Object { ${'$'}_.DisplayName -eq 'AbsentMotion' -and ${'$'}_.InstallLocation } | Select-Object -First 1
@@ -230,7 +230,7 @@ internal object UpdateInstall {
         install.result?.let { runCatching { it.delete() } }
         val process = try {
             ProcessBuilder(detached(install.command)).redirectErrorStream(true).redirectOutput(ProcessBuilder.Redirect.DISCARD)
-                .apply { environment().remove("APPIMAGE"); environment().remove("APPDIR") }.start()
+                .apply { environment().remove("APPIMAGE"); environment().remove("APPDIR"); environment().remove("_JPACKAGE_LAUNCHER") }.start()
         } catch (e: IOException) {
             return startFailure(e.message.orEmpty())
         }
@@ -274,10 +274,12 @@ internal object UpdateInstall {
     }
 
     fun failureOf(raw: String): String? {
-        val text = raw.lines().map { it.trim() }.lastOrNull { it.isNotEmpty() }.orEmpty()
+        val lines = raw.lines().map { it.trim() }.filter { it.isNotEmpty() }
+        val text = lines.lastOrNull().orEmpty()
         return when {
             text.isEmpty() || text == "ok" || text.startsWith("ok ") -> null
-            text == "started" || text.startsWith("stage") -> "the updater was stopped"
+            text == "started" || text.startsWith("stage") || text.startsWith("held by ") -> "the updater was stopped"
+            text == "fail files were in use" -> lines.lastOrNull { it.startsWith("held by ") }?.let { "files were in use (" + it.removePrefix("held by ").trim() + ")" } ?: "files were in use"
             text.startsWith("fail") -> text.removePrefix("fail").trim().ifEmpty { "unknown" }
             text.startsWith("exit") -> text.removePrefix("exit").trim().takeIf { it !in setOf("0", "3010") }?.let { "installer code " + it.ifEmpty { "unknown" } }
             else -> "unknown"

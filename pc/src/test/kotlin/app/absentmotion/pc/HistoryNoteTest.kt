@@ -64,7 +64,8 @@ class HistoryNoteTest {
             setContent { DeskApp(app) }
             val id = app.store.create(notes)
             runBlocking { app.openNow(id) }
-            waitUntil(timeoutMillis = 30_000) { app.engine.frame != null }
+            waitUntil(timeoutMillis = 30_000) { app.engine.effects.value.definitions.isNotEmpty() && app.engine.frame != null }
+            waitUntil(timeoutMillis = 30_000) { app.engine.effects.value.find("absent.blur") != null }
             settle(800)
             body(app.editor!!)
             runBlocking { app.closeEditor() }

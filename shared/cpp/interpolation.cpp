@@ -154,8 +154,9 @@ half4 main(float2 p) {
     half4 blend = mix(a.eval(p), b.eval(p), half(t));
     float wa = max(1 - t, 0.01) * ca;
     float wb = max(t, 0.01) * cb;
-    if (wa + wb <= 0) { return blend; }
-    half4 warped = (sharpa(pa) * half(wa) + sharpb(pb) * half(wb)) / half(wa + wb);
+    if (wa + wb <= 1e-5) { return blend; }
+    float inv = 1 / (wa + wb);
+    half4 warped = sharpa(pa) * half(wa * inv) + sharpb(pb) * half(wb * inv);
     return mix(blend, warped, half(max(ca, cb)));
 }
 )";

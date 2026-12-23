@@ -41,13 +41,16 @@ data class MediaFill(
 
 private fun XmlNode.usesMediaFill(): Boolean = this["fillType"].let { it == null || it == "media" }
 
+private val MarkNodes = setOf("media", "facepath", "stabpath")
+
 fun XmlNode.mediaUris(): Set<String> = buildSet {
     fun walk(n: XmlNode) {
-        if (n.name != "media" && n.name != "facepath") {
+        if (n.name !in MarkNodes) {
             if (n.usesMediaFill()) {
                 n["fillImage"]?.let { add(it) }
                 n["fillVideo"]?.let { add(it) }
             }
+            if (n.name == "spriteFrame") n["uri"]?.let { add(it) }
             n["src"]?.let { add(it) }
             n.children.forEach(::walk)
         }
@@ -65,8 +68,9 @@ fun XmlNode.storedMediaUris(): Set<String> = mediaUris() + buildSet {
 
 fun XmlNode.imageUris(): Set<String> = buildSet {
     fun walk(n: XmlNode) {
-        if (n.name != "media" && n.name != "facepath") {
+        if (n.name !in MarkNodes) {
             if (n.usesMediaFill()) n["fillImage"]?.let { add(it) }
+            if (n.name == "spriteFrame") n["uri"]?.let { add(it) }
             n.children.forEach(::walk)
         }
     }
@@ -85,8 +89,31 @@ fun XmlNode.modelKey(): String? = this["src"]?.let { src ->
     app.absentmotion.media.modelKey(src, this["pose"], children.mapNotNull { m -> if (m.name == "material") m["index"]?.let { i -> m["picture"]?.let { i to it } } else null })
 }
 
+internal class EngineSceneWalk(
+    val fonts: List<String>,
+    val images: Set<String>,
+    val models: Set<String>,
+    val media: List<MediaDeclaration>,
+)
+
+internal fun XmlNode.walkForEngine(): EngineSceneWalk {
+    val fonts = LinkedHashSet<String>()
+    val images = LinkedHashSet<String>()
+    val models = LinkedHashSet<String>()
+    fun walk(n: XmlNode) {
+        if (n.name in MarkNodes) return
+        if (n.name == "text") fonts += (n["font"] ?: "")
+        if (n.name == "model") n.modelKey()?.let { models += it }
+        if (n.usesMediaFill()) n["fillImage"]?.let { images += it }
+        if (n.name == "spriteFrame") n["uri"]?.let { images += it }
+        n.children.forEach(::walk)
+    }
+    walk(this)
+    return EngineSceneWalk(fonts.toList(), images, models, children.filter { it.name == "media" }.map(::MediaDeclaration))
+}
+
 fun XmlNode.mapMediaUris(change: (String) -> String): XmlNode {
-    val keys = when (name) { "media", "facepath" -> listOf("uri"); "ai" -> listOf("original", "result"); else -> listOf("fillImage", "fillVideo", "src") }
+    val keys = when (name) { in MarkNodes, "spriteFrame" -> listOf("uri"); "ai" -> listOf("original", "result"); else -> listOf("fillImage", "fillVideo", "src") }
     val self = keys.fold(this) { node, key -> node[key]?.let { node.with(key, change(it)) } ?: node }
     return self.copy(children = children.map { it.mapMediaUris(change) })
 }
@@ -95,9 +122,20 @@ fun Scene.mediaName(uri: String): String = (media(uri)?.filename?.takeIf { it.is
     ?: (runCatching { java.net.URI(uri).path }.getOrNull() ?: uri).substringAfterLast('/').takeIf { it.isNotEmpty() } ?: "media").substringAfterLast('/')
 
 private fun XmlNode.withoutMarksOf(uri: String): XmlNode =
-    copy(children = children.filterNot { it.name == "ai" && it["result"] == uri || it.name == "facepath" && it["uri"] == uri }.map { it.withoutMarksOf(uri) })
+    copy(children = children.filterNot { it.name == "ai" && it["result"] == uri || (it.name == "facepath" || it.name == "stabpath") && it["uri"] == uri }.map { it.withoutMarksOf(uri) })
 
 fun Scene.replaceMedia(old: String, with: MediaDeclaration, dropMarks: Boolean = false): Scene =
     Scene(node.copy(children = node.children.filterNot { it.name == "media" && it["uri"] == old })
         .let { if (dropMarks) it.withoutMarksOf(old) else it }
-        .mapMediaUris { if (it == old) with.uri else it }).withMedia(with)
+        .mapMediaUris { if (it == old) with.uri else it }
+        .let { if (with.type.isEmpty()) it else it.withFillKind(with.uri, with.type.startsWith("video/"), (with.duration / 1000).takeIf { d -> d > 0 }?.coerceAtMost(Int.MAX_VALUE.toLong())) }).withMedia(with)
+
+private fun XmlNode.withFillKind(uri: String, video: Boolean, endMs: Long?): XmlNode {
+    val self = when {
+        video && this["fillImage"] == uri -> with("fillImage", null).with("fillVideo", uri).with("inTime", null).with("outTime", endMs?.let { "$it" })
+        !video && this["fillVideo"] == uri -> with("fillVideo", null).with("fillImage", uri).with("inTime", null).with("outTime", null)
+        video && endMs != null && this["fillVideo"] == uri && (this["inTime"]?.toLongOrNull() ?: 0L) >= endMs -> with("inTime", null).with("loopIn", null).with("outTime", "$endMs")
+        else -> this
+    }
+    return self.copy(children = self.children.map { it.withFillKind(uri, video, endMs) })
+}

@@ -130,7 +130,7 @@ data class DeviceReport(
 
     fun check(s: ExportSettings, width: Int, height: Int, hasAudio: Boolean = true): Support {
         formatProblem(s, hasAudio, sdk)?.let { reason ->
-            val fixed = s.fixedFormat(sdk)
+            val fixed = s.fixedFormat(sdk).let { if (hasAudio && encodersFor(it.audio.codec.mime).isEmpty()) withAac(it) else it }
             return Support.Unsupported(reason, if (formatProblem(fixed, hasAudio, sdk) == null) fixed else alternative(s, width, height))
         }
         val all = encodersFor(s.codec.mime)
@@ -315,7 +315,7 @@ class DeviceCapabilities private constructor(context: Context) {
             val start = SystemClock.elapsedRealtime()
             var first = 0L
             java.io.RandomAccessFile(out, "rw").use { file ->
-                exportVideo(engine, scene, ProbeScene, s, file.fd, null, progress = { if (first == 0L && it > 0f) first = SystemClock.elapsedRealtime(); progress(it) })
+                exportVideo(engine, scene, s, file.fd, null, progress = { if (first == 0L && it > 0f) first = SystemClock.elapsedRealtime(); progress(it) })
             }
             val ms = SystemClock.elapsedRealtime() - start
             return ProbeResult(s.codec, w, h, frameCount(scene, s.fps), ms, (first - start).coerceIn(0, maxOf(ms - 1, 0)))
@@ -405,13 +405,16 @@ internal val ProbeSizes = VideoResolutions.map { it.shortSide }.flatMap { side -
 
 internal fun analyseEncoders(): List<EncoderCaps> = MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos
     .filter { it.isEncoder && !it.alias }
-    .flatMap { info -> info.supportedTypes.mapNotNull { mime -> runCatching { encoderCaps(info, mime) }.getOrNull() } }
+    .flatMap { info -> info.supportedTypes.mapNotNull { mime -> runCatching { encoderCaps(info, mime) }.getOrNull() } } +
+    if (app.absentmotion.platform.PlatformFeatures.ffamp) listOf(EncoderCaps("ffamp-pcm", AudioCodec.Pcm.mime, false, maxChannels = 2),
+        EncoderCaps("ffamp-prores", Codec.ProRes.mime, false, 2..8192, 2..8192, 2, 2, listOf(SizePoint(8192, 8192, 240.0)), 10_000..800_000_000)) else emptyList()
 
 private fun encoderCaps(info: MediaCodecInfo, mime: String): EncoderCaps? {
     val caps = info.getCapabilitiesForType(mime)
     caps.videoCapabilities?.let { v ->
         val probes = if (mime == Codec.H264.mime) ProbeSizes.map { (w, h) -> alignedAvc540p(w, h, v.widthAlignment, v.heightAlignment) }.distinct() else ProbeSizes
-        val sizes = probes.filter { (w, h) -> v.isSizeSupported(w, h) }.map { (w, h) -> SizePoint(w, h, v.getSupportedFrameRatesFor(w, h).upper) }
+        val sizes = probes.filter { (w, h) -> runCatching { v.isSizeSupported(w, h) }.getOrDefault(false) }
+            .map { (w, h) -> SizePoint(w, h, runCatching { v.getSupportedFrameRatesFor(w, h).upper }.getOrDefault(0.0)) }
         return EncoderCaps(
             info.name, mime, info.hardware,
             v.supportedWidths.lower..v.supportedWidths.upper, v.supportedHeights.lower..v.supportedHeights.upper,
@@ -420,9 +423,13 @@ private fun encoderCaps(info: MediaCodecInfo, mime: String): EncoderCaps? {
         )
     }
     caps.audioCapabilities?.let { a ->
-        val rates = a.supportedSampleRates?.toList() ?: a.supportedSampleRateRanges.flatMap { r -> listOf(44100, 48000).filter { it in r.lower..r.upper } }
+        val rates = audioSampleRates(a.supportedSampleRates, a.supportedSampleRateRanges.map { it.lower..it.upper })
         return EncoderCaps(info.name, mime, info.hardware, bitrates = a.bitrateRange.lower..a.bitrateRange.upper,
             sampleRates = rates, maxChannels = a.maxInputChannelCount)
     }
     return null
 }
+
+internal fun audioSampleRates(supported: IntArray?, ranges: List<IntRange>): List<Int> =
+    supported?.toList() ?: ranges.flatMap { r -> listOf(44100, 48000).filter { it in r } }
+        .ifEmpty { if (ranges.isEmpty()) emptyList() else listOf(-1) }

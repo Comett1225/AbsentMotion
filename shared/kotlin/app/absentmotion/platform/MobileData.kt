@@ -1,6 +1,7 @@
 package app.absentmotion.platform
 
 import android.content.Context
+import app.absentmotion.globalState
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Looper
@@ -26,7 +27,7 @@ object MobileData {
     @Volatile private var context: Context? = null
     @Volatile private var allowed = false
 
-    var question by mutableStateOf<Question?>(null)
+    var question by globalState { mutableStateOf<Question?>(null) }
         private set
 
     fun install(context: Context) {
@@ -45,6 +46,7 @@ object MobileData {
         if (allowed || !app.getSharedPreferences("settings", Context.MODE_PRIVATE).getBoolean(KEY, true) || !cellular(app)) return
         if (quiet || Looper.myLooper() == Looper.getMainLooper()) throw MobileDataRefused()
         val asked = synchronized(this) {
+            if (allowed) return
             (question ?: Question().also { question = it }).also { it.waiters++ }
         }
         try {
@@ -58,8 +60,13 @@ object MobileData {
     }
 
     fun answer(yes: Boolean) {
-        val asked = synchronized(this) { question.also { question = null } } ?: return
-        asked.yes = yes
+        val asked = synchronized(this) {
+            val current = question ?: return
+            question = null
+            if (yes) allowed = true
+            current.yes = yes
+            current
+        }
         asked.answered.countDown()
     }
 }

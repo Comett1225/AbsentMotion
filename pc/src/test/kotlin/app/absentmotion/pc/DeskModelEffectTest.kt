@@ -33,7 +33,7 @@ class DeskModelEffectTest {
         val uri = cube()
         val engine = EngineThread(0xff000000.toInt(), Desk.context)
         try {
-            engine.effects.first { it.definitions.isNotEmpty() }
+            kotlinx.coroutines.withTimeout(60_000) { engine.effects.first { it.definitions.isNotEmpty() } }
             for (mirror in listOf("1", "-1")) {
                 val s = Scene.parse("""<scene title="m" width="400" height="400" fps="30" totalTime="999" bgcolor="#ff000000">
 <media uri="$uri" filename="cube.obj" title="cube.obj" type="model/obj" />
@@ -55,7 +55,7 @@ class DeskModelEffectTest {
     @Test fun vignetteShadesTheVisibleCornersOfAFullBleedLayer() = runBlocking {
         val engine = EngineThread(0xff000000.toInt(), Desk.context)
         try {
-            engine.effects.first { it.definitions.isNotEmpty() }
+            kotlinx.coroutines.withTimeout(60_000) { engine.effects.first { it.definitions.isNotEmpty() } }
             for ((scale, x) in listOf(1 to 160, 3 to 160, 3 to 481)) {
                 val s = Scene.parse("""<scene title="Vignette" width="320" height="240" fps="30" totalTime="1000" bgcolor="#ff000000">
                     <shape id="1" startTime="0" endTime="1000" s=".rect" fillType="color">
@@ -86,7 +86,7 @@ class DeskModelEffectTest {
         val uri = cube()
         val engine = EngineThread(0xff000000.toInt(), Desk.context)
         try {
-            engine.effects.first { it.definitions.isNotEmpty() }
+            kotlinx.coroutines.withTimeout(60_000) { engine.effects.first { it.definitions.isNotEmpty() } }
             fun render(effect: String): Int = runBlocking {
                 val s = scene(uri, effect)
                 bright(checkNotNull(engine.exportSession(s.toXml()) { still(s.frameStart(5), 400, 400) }))

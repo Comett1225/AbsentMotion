@@ -1,0 +1,126 @@
+{
+ "id": "codedisintegration",
+ "name": "Code Disintegration",
+ "category": "distort",
+ "since": "5.6.3",
+ "description": "Sweeps a disintegration front across the layer, decoding pixels into falling digital code columns with glowing heads and fading trails.",
+ "params": [
+  {
+   "id": "progress",
+   "label": "Progress",
+   "type": "float",
+   "default": 0.5,
+   "min": 0,
+   "max": 1,
+   "step": 0.005,
+   "percent": true
+  },
+  {
+   "id": "direction",
+   "label": "Direction",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Top to Bottom",
+    "Bottom to Top",
+    "Left to Right",
+    "Dissolve",
+    "Brightness"
+   ]
+  },
+  {
+   "id": "bandWidth",
+   "label": "Band Width",
+   "type": "float",
+   "default": 0.3,
+   "min": 0.05,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "cellSize",
+   "label": "Cell Size",
+   "type": "float",
+   "default": 16,
+   "min": 8,
+   "max": 40,
+   "step": 1,
+   "pixels": true
+  },
+  {
+   "id": "fallSpeed",
+   "label": "Fall Speed",
+   "type": "float",
+   "default": 1.2,
+   "min": 0,
+   "max": 5,
+   "step": 0.05
+  },
+  {
+   "id": "trailLength",
+   "label": "Trail Length",
+   "type": "float",
+   "default": 12,
+   "min": 3,
+   "max": 40,
+   "step": 1
+  },
+  {
+   "id": "changeRate",
+   "label": "Glyph Rate",
+   "type": "float",
+   "default": 8,
+   "min": 0,
+   "max": 30,
+   "step": 0.5,
+   "unit": "Hz"
+  },
+  {
+   "id": "codeColor",
+   "label": "Code Color",
+   "type": "color",
+   "default": "#3cff6b"
+  },
+  {
+   "id": "keepColor",
+   "label": "Keep Image Color",
+   "type": "float",
+   "default": 0.65,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "headGlow",
+   "label": "Head Glow",
+   "type": "float",
+   "default": 0.85,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "background",
+   "label": "Background",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Transparent",
+    "Dark"
+   ]
+  },
+  {
+   "id": "seed",
+   "label": "Seed",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 1000,
+   "step": 1
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float progress;\nuniform float direction;\nuniform float bandWidth;\nuniform float cellSize;\nuniform float fallSpeed;\nuniform float trailLength;\nuniform float changeRate;\nlayout(color) uniform half4 codeColor;\nuniform float keepColor;\nuniform float headGlow;\nuniform float background;\nuniform float seed;\n\nfloat hash12(float2 p) {\n    float3 q = fract(float3(p.xyx) * 0.1031);\n    q += dot(q, q.yzx + 33.33);\n    return fract((q.x + q.y) * q.z);\n}\n\nfloat vnoise(float2 p) {\n    float2 i = floor(p);\n    float2 f = fract(p);\n    float2 u = f * f * (3.0 - 2.0 * f);\n    return mix(mix(hash12(i), hash12(i + float2(1.0, 0.0)), u.x), mix(hash12(i + float2(0.0, 1.0)), hash12(i + float2(1.0, 1.0)), u.x), u.y);\n}\n\nfloat2 glyphBits(float id) {\n    if (id < 12.0) {\n        if (id < 6.0) {\n            if (id < 3.0) {\n                return id < 1.0 ? float2(12831.0, 68.0) : (id < 2.0 ? float2(10632.0, 264.0) : float2(18404.0, 136.0));\n            }\n            return id < 4.0 ? float2(4255.0, 996.0) : (id < 5.0 ? float2(21476.0, 306.0) : float2(4580.0, 159.0));\n        }\n        if (id < 9.0) {\n            return id < 7.0 ? float2(8674.0, 68.0) : (id < 8.0 ? float2(16927.0, 1008.0) : float2(11242.0, 138.0));\n        }\n        return id < 10.0 ? float2(8785.0, 100.0) : (id < 11.0 ? float2(4367.0, 554.0) : float2(14638.0, 68.0));\n    }\n    if (id < 18.0) {\n        if (id < 15.0) {\n            return id < 13.0 ? float2(5092.0, 68.0) : (id < 14.0 ? float2(480.0, 31.0) : float2(10570.0, 562.0));\n        }\n        return id < 16.0 ? float2(8735.0, 68.0) : (id < 17.0 ? float2(22318.0, 467.0) : float2(4292.0, 452.0));\n    }\n    if (id < 21.0) {\n        return id < 19.0 ? float2(14863.0, 993.0) : (id < 20.0 ? float2(15423.0, 496.0) : float2(8735.0, 132.0));\n    }\n    return id < 22.0 ? float2(14894.0, 465.0) : (id < 23.0 ? float2(31278.0, 464.0) : float2(31893.0, 676.0));\n}\n\nfloat sampleGlyph(float id, float2 uv) {\n    float2 g = (uv - float2(0.14, 0.12)) / float2(0.72, 0.76);\n    if (g.x < 0.0 || g.x >= 1.0 || g.y < 0.0 || g.y >= 1.0) return 0.0;\n    float2 px = floor(g * 5.0);\n    float2 frac = fract(g * 5.0);\n    float2 bits = glyphBits(id);\n    float val = px.y < 3.0 ? bits.x : bits.y;\n    float idx = px.y < 3.0 ? (px.y * 5.0 + px.x) : ((px.y - 3.0) * 5.0 + px.x);\n    float on = floor(mod(floor(val / exp2(idx) + 0.0005), 2.0));\n    float bevel = smoothstep(0.0, 0.18, frac.x) * smoothstep(1.0, 0.82, frac.x) * smoothstep(0.0, 0.18, frac.y) * smoothstep(1.0, 0.82, frac.y);\n    return on * (0.72 + 0.28 * bevel);\n}\n\nhalf4 main(float2 coord) {\n    half4 orig = image.eval(coord);\n    if (progress <= 0.0005) return orig;\n    float2 sz = max(size, float2(1.0));\n    if (coord.x < 0.0 || coord.y < 0.0 || coord.x >= sz.x || coord.y >= sz.y) return orig;\n    float cW = clamp(floor(cellSize + 0.5), 8.0, 40.0);\n    float cH = floor(cW * 1.2 + 0.5);\n    float2 cell = floor(coord / float2(cW, cH));\n    float2 localUv = fract(coord / float2(cW, cH));\n    float2 cellCenter = clamp((cell + 0.5) * float2(cW, cH), float2(0.5), max(sz - 0.5, float2(0.5)));\n    half4 cSrc = image.eval(cellCenter);\n    float layerAlpha = float(max(orig.a, cSrc.a));\n    if (layerAlpha < 0.002) return half4(0.0);\n    float3 cellRgb = cSrc.a > 0.001 ? float3(cSrc.rgb / cSrc.a) : float3(0.0);\n    float2 cellNorm = clamp(cellCenter / sz, float2(0.0), float2(1.0));\n    float colRand = hash12(float2(cell.x * 1.37 + 3.0, seed * 7.13 + 5.0));\n    float frontCoord = 0.0;\n    if (direction < 0.5) {\n        frontCoord = cellNorm.y + (colRand - 0.5) * 0.16;\n    } else if (direction < 1.5) {\n        frontCoord = (1.0 - cellNorm.y) + (colRand - 0.5) * 0.16;\n    } else if (direction < 2.5) {\n        float rowRand = hash12(float2(cell.y * 1.91 + 7.0, seed * 5.31 + 9.0));\n        frontCoord = cellNorm.x + (rowRand - 0.5) * 0.16;\n    } else if (direction < 3.5) {\n        frontCoord = vnoise(cell * 0.22 + float2(seed * 3.7, seed * 1.9)) * 0.72 + hash12(cell + float2(seed, 11.3)) * 0.28;\n    } else {\n        float lum = dot(cellRgb, float3(0.2126, 0.7152, 0.0722));\n        frontCoord = 1.0 - lum + (colRand - 0.5) * 0.10;\n    }\n    float bw = max(bandWidth, 0.05);\n    float edge = progress * (1.18 + bw * 2.2) - bw * 0.2 - 0.09;\n    float dist = edge - frontCoord;\n    if (dist <= 0.0) return orig;\n    float bandT = clamp(dist / bw, 0.0, 1.0);\n    float postT = clamp((dist - bw) / max(bw * 1.2, 0.25), 0.0, 1.0);\n    float fadeOut = 1.0 - smoothstep(0.35, 1.0, postT);\n    if (progress >= 0.999) fadeOut = 0.0;\n    float colSpeed = (0.55 + 0.95 * hash12(float2(cell.x * 3.17 + 1.0, seed + 19.7))) * max(fallSpeed, 0.0);\n    float colPhase = hash12(float2(cell.x * 5.71 + 9.0, seed + 41.3));\n    float tr = max(trailLength, 3.0);\n    float cycle = tr * 1.65 + 4.0;\n    float headY = time * colSpeed * 5.5 + colPhase * cycle;\n    float behind1 = mod(headY - cell.y, cycle);\n    float head1 = clamp(1.0 - behind1, 0.0, 1.0);\n    float tail1 = behind1 < tr ? pow(clamp(1.0 - behind1 / tr, 0.0, 1.0), 1.5) : 0.0;\n    float behind2 = mod(headY * 0.73 + cycle * 0.48 - cell.y, cycle);\n    float head2 = clamp(1.0 - behind2, 0.0, 1.0) * 0.55;\n    float tail2 = behind2 < tr * 0.7 ? pow(clamp(1.0 - behind2 / (tr * 0.7), 0.0, 1.0), 1.5) * 0.45 : 0.0;\n    float rainBright = max(tail1, tail2);\n    float isHead = max(head1, head2);\n    float tickRate = max(changeRate, 0.0) * (1.0 + isHead * 1.5);\n    float gTick = tickRate > 0.01 ? floor(time * tickRate + hash12(cell + float2(seed, 13.7)) * 11.0) : 0.0;\n    float glyphId = floor(hash12(cell + float2(gTick * 7.31, seed * 2.17 + 3.0)) * 24.0);\n    float gMask = sampleGlyph(glyphId, localUv);\n    float halo = exp(-dot(localUv - 0.5, localUv - 0.5) * 6.5) * isHead * headGlow * 0.65;\n    float activeRain = mix(max(rainBright, 0.35), rainBright, bandT);\n    float3 baseCode = float3(codeColor.rgb);\n    float keepAmt = clamp(keepColor, 0.0, 1.0) * (1.0 - bandT * 0.85);\n    float3 glyphRgb = mix(baseCode, max(cellRgb, baseCode * 0.25), keepAmt);\n    float3 headRgb = mix(glyphRgb, float3(0.92, 1.0, 0.95), isHead * (0.45 + 0.50 * headGlow));\n    float3 litGlyph = headRgb * (0.35 + 1.15 * activeRain) * gMask + mix(baseCode, float3(1.0), 0.55) * halo;\n    float glyphAlpha = clamp((gMask * (0.28 + 0.72 * activeRain) + halo * 0.7) * fadeOut, 0.0, 1.0);\n    float3 darkBg = baseCode * 0.045;\n    float imgKeep = (1.0 - smoothstep(0.0, 0.55, bandT)) * float(orig.a);\n    float3 imgRgb = orig.a > 0.001 ? float3(orig.rgb / orig.a) : float3(0.0);\n    float bgA = background > 0.5 ? layerAlpha * (1.0 - imgKeep) : 0.0;\n    float3 underRgb = imgRgb * imgKeep + darkBg * bgA;\n    float underA = clamp(imgKeep + bgA, 0.0, 1.0);\n    float gA = glyphAlpha * layerAlpha;\n    float3 outRgb = clamp(litGlyph * gA + underRgb * (1.0 - gA * 0.85), 0.0, 1.0);\n    float outA = clamp(gA + underA * (1.0 - gA), 0.0, 1.0);\n    if (outA < 0.002) return half4(0.0);\n    return half4(half3(min(outRgb, float3(outA))), half(outA));\n}\n"
+}

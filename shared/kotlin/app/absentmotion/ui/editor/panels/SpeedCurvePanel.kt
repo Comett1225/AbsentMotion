@@ -112,7 +112,7 @@ internal fun CurvePresets(state: EditorState, layer: Layer, modifier: Modifier, 
     Column(modifier.padding(top = 8.dp), Arrangement.spacedBy(6.dp)) {
         Row(Modifier.fillMaxWidth().height(100.dp).horizontalScroll(rememberScrollState()).padding(horizontal = 15.dp), Arrangement.spacedBy(8.dp)) {
             CurveTile(stringResource(R.string.none), null, curve == null) { if (curve != null) state.applySpeedCurve(null) }
-            CurveTile(stringResource(R.string.speed_curve_custom), if (custom) curve else Flat, custom) { edit(Flat) }
+            CurveTile(stringResource(R.string.speed_curve_custom), if (custom) curve else Flat, custom) { edit(curve.takeIf { custom } ?: Flat) }
             for (preset in SpeedRamp.entries) {
                 val chosen = ramp == preset
                 CurveTile(stringResource(preset.label), preset.curve, chosen) { if (chosen) edit(preset.curve) else state.applySpeedCurve(preset.curve) }
@@ -192,12 +192,6 @@ internal fun SpeedCurveEditor(state: EditorState, layer: Layer, ai: AiTools, bas
                 state.applySpeedCurve(points.without(chosen))
             } else RampChip(stringResource(R.string.speed_curve_add_point), points.size < CURVE_MOST_POINTS, modifier = Modifier.weight(1f)) {
                 points.withPointNear(playhead ?: -1f)?.let { (next, index) -> state.applySpeedCurve(next); picked = index }
-            }
-            val canSmooth = layer.mediaFill?.video == true && ai.running == null
-            Text(stringResource(R.string.smooth_clip), Modifier.alpha(if (canSmooth) 1f else 0.35f), color = Am.OnDark, fontSize = 12.sp, maxLines = 1, softWrap = false)
-            ThinSwitch(layer.aiMarks.any { it.kind == AiKind.Smooth }, enabled = canSmooth) { on ->
-                state.playing = false
-                if (on) ai.apply(AiAction.Smooth) else state.edit { it.withoutAiMark(layer.id, AiKind.Smooth) }
             }
         }
     }

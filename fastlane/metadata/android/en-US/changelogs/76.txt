@@ -1,0 +1,8 @@
+New: Volumetric Clouds, Sprite Corruption, Code Disintegration, Pixel Sort, Bitwise Corruption and Vaporize effects.
+New: optional XYZ rotation on the Move pad.
+New: easing curves for path points.
+Fix: Add or Screen Copy Background presets no longer turn white.
+Fix: imported Alight effects no longer look greyed out.
+Fix: Pre-render works again.
+Fix: swapped shorter videos play.
+Fix: 3D model parts no longer vanish when tilted.

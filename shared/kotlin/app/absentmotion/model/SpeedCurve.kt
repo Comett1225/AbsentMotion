@@ -119,21 +119,7 @@ fun Layer.withSpeedCurve(points: List<CurvePoint>?): Layer {
 
 fun Layer.lengthWithCurve(points: List<CurvePoint>?): Int = withSpeedCurve(points).let { it.endTime - it.startTime }
 
-fun Layer.normalSpeed(): Float {
-    val timing = VideoTiming(this)
-    val length = endTime - startTime
-    if (node.child("speedMap")?.isKeyframed != true || length <= 0) return timing.speed(0.0)
-    return ((timing.mediaMs(length.toDouble()) - timing.mediaMs(0.0)) / length).toFloat()
-}
-
-fun Layer.withNormalSpeed(speed: Float): Layer {
-    val map = node.child("speedMap")
-    if (map?.isKeyframed != true) return withVideoSpeedMap(XmlNode("speedMap", mapOf("value" to speedText(speed))))
-    val keys = map.keyframes
-    val top = keys.maxOf { it.v.finiteFloat() ?: 0f }
-    val factor = (speed / normalSpeed()).let { if (top > 0f) minOf(it, FASTEST_SPEED / top) else it }
-    return withVideoSpeedMap(map.withKeyframes(keys.map { key -> key.v.finiteFloat()?.let { key.copy(v = speedText(it * factor)) } ?: key }))
-}
+fun Layer.withNormalSpeed(speed: Float): Layer = withVideoSpeedMap(XmlNode("speedMap", mapOf("value" to speedText(speed))))
 
 private fun speedText(speed: Float): String = speed.toBigDecimal().stripTrailingZeros().toPlainString()
 

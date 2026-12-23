@@ -99,8 +99,8 @@ class BlurMigrationTest {
         assertEquals(0.15f, migrate("streaks-zoom").number("zoom"), 1e-6f)
         assertEquals(2f, migrate("streaks-zoom").number("alight"), 0f)
         assertEquals(3f, migrate("streaks-zoom", "adaptive" to "false").number("alight"), 0f)
-        assertEquals(3.29f, migrate("streaks-spin").number("sweep"), 1e-5f)
-        assertEquals(11.28f, migrate("streaks-spin", "angle" to "12").number("sweep"), 1e-4f)
+        assertEquals(3.5f, migrate("streaks-spin").number("sweep"), 1e-5f)
+        assertEquals(12f, migrate("streaks-spin", "angle" to "12").number("sweep"), 1e-4f)
     }
 
     @Test fun boxBlursBecomeBoxBlurWithAlightsSizes() {

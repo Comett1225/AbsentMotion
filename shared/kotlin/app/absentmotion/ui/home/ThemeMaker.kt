@@ -109,10 +109,12 @@ internal fun colorText(color: Color): String {
     return if (argb ushr 24 == 0xFF) String.format(java.util.Locale.ROOT, "#%06X", argb and 0xFFFFFF) else String.format(java.util.Locale.ROOT, "#%08X", argb)
 }
 
-internal fun themeJson(name: String, colors: Map<String, Color>): String {
+internal fun themeJson(name: String, colors: Map<String, Color>, devices: Map<String, Map<String, Color>> = emptyMap()): String {
+    fun keys(from: Map<String, Color>) = ThemeGroups.flatMap { group -> group.colors.mapNotNull { (key, _) -> from[key]?.let { "\"$key\": \"${colorText(it)}\"" } } }
     val lines = buildList {
         if (name.isNotBlank()) add("\"name\": " + JSONObject.quote(name.trim()))
-        for (group in ThemeGroups) for ((key, _) in group.colors) colors[key]?.let { add("\"$key\": \"${colorText(it)}\"") }
+        addAll(keys(colors))
+        for ((device, own) in devices) keys(own).takeIf { it.isNotEmpty() }?.let { add("\"$device\": " + it.joinToString(",\n    ", "{\n    ", "\n  }")) }
     }
     return lines.joinToString(",\n  ", "{\n  ", "\n}\n")
 }
@@ -123,6 +125,8 @@ internal fun ThemeMaker(settings: AppSettings, onClose: () -> Unit) {
     val starts = remember { settings.themes.filter { it.first != Themes.SYSTEM } }
     val colors = remember { mutableStateMapOf<String, Color>().apply { putAll(Themes.palette(context, settings.theme, settings.systemDark).toMap()) } }
     var name by remember { mutableStateOf(if (settings.theme == Themes.CUSTOM) Themes.custom(context)?.name.orEmpty() else "") }
+    var devices by remember { mutableStateOf(if (settings.theme == Themes.CUSTOM) Themes.custom(context)?.devices.orEmpty() else emptyMap()) }
+    fun json() = themeJson(name, colors, devices - Themes.device)
     var editing by remember { mutableStateOf<String?>(null) }
     var help by remember { mutableStateOf(false) }
     var saved by remember { mutableStateOf(false) }
@@ -133,7 +137,8 @@ internal fun ThemeMaker(settings: AppSettings, onClose: () -> Unit) {
         if (uri != null) scope.launch {
             try {
                 val theme = ThemeFile.parse(withContext(Dispatchers.IO) { readThemeText(context, uri) })
-                colors.putAll(theme.palette.toMap())
+                colors.putAll(theme.paletteFor(Themes.device).toMap())
+                devices = theme.devices
                 theme.name?.let { name = it }
                 show()
             } catch (e: CancellationException) {
@@ -144,13 +149,18 @@ internal fun ThemeMaker(settings: AppSettings, onClose: () -> Unit) {
         }
     }
     val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
-        if (uri != null) runCatching { context.contentResolver.openOutputStream(uri)?.use { it.write(themeJson(name, colors).toByteArray()) } }
+        if (uri != null) runCatching { context.contentResolver.openOutputStream(uri)?.use { it.write(json().toByteArray()) } }
     }
     ToolSheet(stringResource(R.string.theme_maker_title), onClose, closeButton = true, bottom = {
         Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             BigButton(stringResource(R.string.export), Modifier.weight(1f), primary = false) { export.launch(name.trim().ifEmpty { "theme" } + ".json") }
             BigButton(stringResource(R.string.theme_maker_save), Modifier.weight(1f)) {
-                settings.importTheme(themeJson(name, colors))
+                try {
+                    settings.importTheme(json())
+                } catch (_: Exception) {
+                    Toast.makeText(context, context.getString(R.string.compress_save_failed, name.trim().ifEmpty { context.getString(R.string.theme_maker_title) }), Toast.LENGTH_LONG).show()
+                    return@BigButton
+                }
                 settings.accent = null
                 saved = true
                 onClose()
@@ -169,6 +179,7 @@ internal fun ThemeMaker(settings: AppSettings, onClose: () -> Unit) {
             for ((id, label) in starts) {
                 Text(label.text(), Modifier.clip12().background(Am.Card).clickable {
                     colors.putAll(Themes.palette(context, id).toMap())
+                    devices = emptyMap()
                     show()
                 }.padding(horizontal = 14.dp, vertical = 10.dp), color = Am.Navy, fontSize = 15.sp, maxLines = 1)
             }

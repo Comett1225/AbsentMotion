@@ -17,7 +17,7 @@ internal class OfflineMix(
     master: ClipFx? = null,
     private val rate: Int = ExportAudio.SAMPLE_RATE,
 ) : AudioMix, FloatMix, Closeable {
-    private val limiter: ClipFx = master ?: NativeFx.limiter(rate) ?: SafeLimiter(rate)
+    private val limiter: ClipFx = master ?: FullScale
     private val sources = HashMap<Long, OfflineSource>()
     val unreadable: MutableSet<String> = java.util.Collections.synchronizedSet(LinkedHashSet())
     private val voices = HashMap<Long, Voice>()
@@ -69,7 +69,7 @@ internal class OfflineMix(
         val dt = 1000.0 / rate
         val t0 = first * dt
         for (clip in clips) {
-            if (clip.loop && clip.outMs.isInfinite() && t0 + frames * dt > clip.startMs && t0 <= clip.endMs) {
+            if (clip.loop && clip.outMs.isInfinite() && clip.overlapsAudio(t0, t0 + frames * dt)) {
                 clip.resolveDuration(source(clip).durationUs)
             }
             val dst = rack.target(clip, block, frames)
@@ -89,14 +89,19 @@ internal class OfflineMix(
                 voice.begin(pos0, step, count, if (clip.keepPitch) dt * rate / 1000.0 else 0.0)
                 if (voice.jump) { source.window(voice.ghostBase, voice.ghostSize, voice.ghostWindow()); voice.ghostOk = true }
                 source.window(voice.base, voice.size, voice.win)
-                voice.render(dst, span.from, count, pos0, step, span.g0, span.g1, quality, span.clipMs0, dt, span.lengthMs)
+                voice.render(dst, span.from, count, pos0, step, span.g0, span.g1, quality, span.clipMs0, dt, span.lengthMs, span.gains)
                 rendered = true
             }
             if (rendered) heard[clip.id] = t0 + frames * dt
-            rack.finish(clip, block, frames, rendered)
+            rack.finish(clip, block, frames, rendered, t0)
         }
         rack.sweep()
-        for (clip in clips) if (t0 > minOf(clip.endMs.toDouble(), heard[clip.id] ?: Double.MAX_VALUE) + 300) sources.remove(clip.id)?.close()
+        for (clip in clips) {
+            if (t0 <= minOf(clip.audioEnd, heard[clip.id] ?: Double.MAX_VALUE) + 300) continue
+            sources.remove(clip.id)?.close()
+            voices.remove(clip.id)
+            heard.remove(clip.id)
+        }
     }
 
     private fun source(clip: AudioClip) = sources.getOrPut(clip.id) {
@@ -126,6 +131,7 @@ internal class OfflineMix(
         fun hasSoundTrack(context: Context, uri: String): Boolean {
             val openable = runCatching { openableUri(uri) }.getOrNull() ?: return false
             val parsed = android.net.Uri.parse(uri)
+            if (soundTracks.size > 128) soundTracks.clear()
             return soundTracks.getOrPut(uri + "\n" + app.absentmotion.media.fileVersion(context.contentResolver, parsed)) {
                 val file = android.net.Uri.parse(openable)
                 val extractor = android.media.MediaExtractor()

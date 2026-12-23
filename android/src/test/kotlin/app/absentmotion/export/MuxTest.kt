@@ -115,4 +115,16 @@ class MuxTest {
         assertEquals(0x08, av1Config(delimited)[1].toInt())
         assertEquals(31, av1Config(byteArrayOf(0x32, 0x01, 0x00))[1].toInt())
     }
+
+    @Test fun writesAfterReleaseDoNotTouchTheReleasedSink() {
+        val sink = Queued()
+        val mux = Mux(sink, 1, onError = {})
+        mux.addTrack(MediaFormat())
+        packet(mux, 0, 10L)
+        assertEquals(1, sink.written.size)
+        mux.release()
+        packet(mux, 0, 20L)
+        mux.end(0)
+        assertEquals(1, sink.written.size)
+    }
 }

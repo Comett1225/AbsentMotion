@@ -36,6 +36,9 @@ class TourTest {
         TourAction.Ease -> f.copy(eased = f.eased + 1)
         TourAction.Effect -> f.copy(effects = f.effects + 1, panel = TourFacts.EFFECTS, selected = TourFacts.MEDIA)
         TourAction.Animation -> f.copy(motions = f.motions + 1, panel = TourFacts.TOOLS)
+        TourAction.Shake -> f.copy(motions = f.motions + 1, shakes = f.shakes + 1, panel = TourFacts.TOOLS)
+        TourAction.Rewind -> f.copy(frame = 0, playing = false)
+        TourAction.Play -> f.copy(playing = true, frame = f.frame + 90)
         TourAction.Export -> f.copy(exporting = true, selected = null)
     }
 
@@ -638,5 +641,48 @@ class TourTest {
         val area = Area(0f, 0f, 1000f, 2000f)
         val (region, _) = CardPlacement.region(area, Area(-10f, -10f, 1010f, 2010f), 10f, 600f, 300f)
         assertEquals(area, region)
+    }
+
+    @Test fun keyframesAndShakesCoursesReuseTheBasicStepsAndEndWithPlayback() {
+        assertEquals(TourSteps.all, TourSteps.of(Tutorial.BASICS))
+        assertEquals(listOf("keyframes_welcome", "picture", "keyframes", "easing", "play", "keyframes_finish"), TourSteps.of(Tutorial.KEYFRAMES).map { it.id })
+        assertEquals(listOf("shakes_welcome", "picture", "shake", "play", "shakes_finish"), TourSteps.of(Tutorial.SHAKES).map { it.id })
+        assertTrue(TourSteps.of(Tutorial.KEYFRAMES).first { it.id == "keyframes" } === TourSteps.all.first { it.id == "keyframes" })
+    }
+
+    @Test fun shakeStepNeedsAShakeNotAnyAnimationThenPlaybackKeepsGoingToTheEnd() {
+        val tour = Tour(TourSteps.of(Tutorial.SHAKES), startAt = "shake")
+        val start = editing.copy(media = 1, selected = TourFacts.MEDIA)
+        tour.observe(start)
+        tour.observe(start.copy(motions = 1))
+        assertEquals("shake", tour.step.id)
+        val shaken = start.copy(motions = 2, shakes = 1, frame = 45)
+        assertEquals(listOf(TourAction.Rewind), tour.observe(shaken))
+        assertEquals("play", tour.step.id)
+        assertEquals(listOf("play"), tour.targets())
+        val rewound = shaken.copy(frame = 0)
+        assertEquals(emptyList<TourAction>(), tour.observe(rewound))
+        assertEquals(emptyList<TourAction>(), tour.observe(rewound.copy(playing = true, frame = 20)))
+        assertEquals("play", tour.step.id)
+        assertEquals(emptyList<TourAction>(), tour.observe(rewound.copy(playing = true, frame = 60)))
+        assertEquals("shakes_finish", tour.step.id)
+        assertEquals(emptyList<TourAction>(), tour.observe(rewound.copy(playing = true, frame = 75)))
+        val stopped = Tour(TourSteps.of(Tutorial.KEYFRAMES), startAt = "play")
+        stopped.observe(rewound)
+        stopped.observe(rewound)
+        stopped.observe(rewound.copy(frame = 40))
+        assertEquals("keyframes_finish", stopped.step.id)
+        val helped = Tour(TourSteps.of(Tutorial.SHAKES), startAt = "shake")
+        helped.observe(start)
+        helped.drive(start, helped.doIt())
+        assertEquals("play", helped.step.id)
+    }
+
+    @Test fun onlyShakeAnimationsCountAsShakes() {
+        val picture = Layer(XmlNode("shape", linkedMapOf("id" to "1", "startTime" to "0", "endTime" to "2000")))
+        val scene = Scene.create("s", 100, 100, 30, 0).add(picture)
+        assertEquals(0, sceneFacts(scene.withAnimation(1L, MotionSlot.In, "pop", 500)).shakes)
+        assertEquals(1, sceneFacts(scene.withAnimation(1L, MotionSlot.In, "x-shake", 500)).shakes)
+        assertEquals(1, sceneFacts(scene.withAnimation(1L, MotionSlot.Out, "hard-impact", 500)).motions)
     }
 }

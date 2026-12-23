@@ -15,6 +15,7 @@ import androidx.compose.ui.draganddrop.awtTransferable
 import androidx.compose.ui.res.stringResource
 import app.absentmotion.R
 import app.absentmotion.desk.DeskFiles
+import app.absentmotion.library.ProjectQrMaxPictures
 import app.absentmotion.library.ProjectQrMaxSide
 import app.absentmotion.library.projectQrLinks
 import app.absentmotion.platform.Context
@@ -24,30 +25,35 @@ import java.util.Locale
 
 private val qrPictureExtensions = setOf("png", "jpg", "jpeg", "webp", "bmp", "gif")
 
+internal class QrPicturePickers(val gallery: () -> Unit, val files: () -> Unit)
+
 @Composable
-internal fun ProjectQrPictureButtons(enabled: Boolean, onPicture: (Uri) -> Unit, onDevice: (() -> Unit)? = null) {
-    val title = stringResource(R.string.project_link_qr_picture)
-    ProjectQrPictureButton(R.string.project_link_qr_picture, enabled) {
-        DeskFiles.chooseFiles(true, false, imageOnly = true, title = title, pictureExtensions = qrPictureExtensions)
-            .firstOrNull()?.let { onPicture(Uri.fromFile(it)) }
+internal fun rememberQrPicturePickers(onPictures: (List<Uri>) -> Unit): QrPicturePickers {
+    val title = stringResource(R.string.project_link_scan_image)
+    val pick = {
+        DeskFiles.chooseFiles(true, true, imageOnly = true, title = title, pictureExtensions = qrPictureExtensions)
+            .take(ProjectQrMaxPictures).takeIf { it.isNotEmpty() }?.let { files -> onPictures(files.map(Uri::fromFile)) }
+        Unit
     }
+    return QrPicturePickers(gallery = pick, files = pick)
 }
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
-internal fun projectQrDropTarget(enabled: Boolean, onPicture: (Uri) -> Unit): Modifier {
+internal fun projectQrDropTarget(enabled: Boolean, onPictures: (List<Uri>) -> Unit): Modifier {
     val accept by rememberUpdatedState(enabled)
-    val pick by rememberUpdatedState(onPicture)
+    val pick by rememberUpdatedState(onPictures)
     val target = remember {
         object : DragAndDropTarget {
             override fun onDrop(event: DragAndDropEvent): Boolean {
                 if (!accept) return false
                 val transfer = event.awtTransferable
                 val files = runCatching { transfer.getTransferData(DataFlavor.javaFileListFlavor) as? List<*> }.getOrNull()
-                val picture = files?.filterIsInstance<File>()?.firstOrNull {
+                val pictures = files?.filterIsInstance<File>()?.filter {
                     it.isFile && it.extension.lowercase(Locale.ROOT) in qrPictureExtensions
-                } ?: return false
-                pick(Uri.fromFile(picture))
+                }?.take(ProjectQrMaxPictures)
+                if (pictures.isNullOrEmpty()) return false
+                pick(pictures.map(Uri::fromFile))
                 return true
             }
         }

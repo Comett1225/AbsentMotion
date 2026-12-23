@@ -12,7 +12,6 @@ import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.PointMode
 import app.absentmotion.ui.editor.DeskDrop
 import app.absentmotion.ui.editor.DrawingKeys
-import app.absentmotion.ui.home.DeskModals
 
 object DeskKeys {
     private val mac = DeskOs.mac
@@ -28,7 +27,7 @@ object DeskKeys {
     fun isCommand(event: KeyEvent): Boolean = commandKey(mac, windows, event.isCtrlPressed, event.isMetaPressed, event.isAltPressed)
 
     internal fun bindable(mac: Boolean, windows: Boolean, ctrl: Boolean, meta: Boolean, alt: Boolean): Boolean =
-        !(if (mac) ctrl else meta) && !altGr(windows, ctrl, alt)
+        (mac || !meta) && !altGr(windows, ctrl, alt)
 
     fun bindable(event: KeyEvent): Boolean = bindable(mac, windows, event.isCtrlPressed, event.isMetaPressed, event.isAltPressed)
 
@@ -44,14 +43,9 @@ object DeskKeys {
         return before == null || now - before > STALE_NS
     }
 
-    private fun modal(state: EditorState): Boolean =
-        DeskModals.open > 0 || state.exportOpen || state.effectBrowserOpen || state.historyOpen || state.presetsOpen || state.cameraOpen ||
-            (state.drawing != null && state.drawing !is PointMode) || state.fullColor != null || state.keypad != null || state.easingHint || state.ungroupAsk ||
-            app.absentmotion.ui.home.EmbedRequest.templateId != null
+    private fun modal(state: EditorState): Boolean = DeskShortcuts.blocked(state)
 
-    private val pointModeKeys = setOf(Shortcut.PlayPause, Shortcut.PreviousFrame, Shortcut.NextFrame, Shortcut.Back10, Shortcut.Forward10, Shortcut.GoStart, Shortcut.GoEnd,
-        Shortcut.PreviousBookmark, Shortcut.NextBookmark, Shortcut.PreviousKeyframe, Shortcut.NextKeyframe, Shortcut.TimelineFit, Shortcut.TimelineZoomIn,
-        Shortcut.TimelineZoomOut, Shortcut.Undo, Shortcut.Redo)
+    private val pointModeKeys get() = DeskShortcuts.pointModeKeys
 
     var viewer: ((KeyEvent) -> Boolean)?
         get() = DeskShortcuts.viewer
@@ -62,7 +56,7 @@ object DeskKeys {
         app.editor?.let { if (DeskTyping.active == 0 && DrawingKeys.handle(it, event)) { released(event); return true } }
         if (event.type == KeyEventType.KeyUp) {
             released(event)
-            if (viewer != null && event.key == Key.Spacebar) return true
+            if (viewer != null && DeskTyping.active == 0 && event.key == Key.Spacebar) return true
             val open = app.editor?.let { !modal(it) } == true
             return open && DeskTyping.active == 0 && event.key == Key.Spacebar && !isCommand(event) && !event.isAltPressed
         }

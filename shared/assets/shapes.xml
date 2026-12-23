@@ -43,10 +43,48 @@
     <property name="radius" type="float" value="100.000000" />
     <property name="offsetAngle" type="float" value="0.000000" />
   </shape>
+  <shape name="Polygon Triangle" fillType="color" s=".poly">
+    <property name="sideCount" type="float" value="3.000000" />
+    <property name="radius" type="float" value="100.000000" />
+    <property name="offsetAngle" type="float" value="0.000000" />
+  </shape>
+  <shape name="Polygon Pentagon" fillType="color" s=".poly">
+    <property name="sideCount" type="float" value="5.000000" />
+    <property name="radius" type="float" value="100.000000" />
+    <property name="offsetAngle" type="float" value="0.000000" />
+  </shape>
+  <shape name="Polygon Octagon" fillType="color" s=".poly">
+    <property name="sideCount" type="float" value="8.000000" />
+    <property name="radius" type="float" value="100.000000" />
+    <property name="offsetAngle" type="float" value="0.000000" />
+  </shape>
+  <shape name="Polygon Decagon" fillType="color" s=".poly">
+    <property name="sideCount" type="float" value="10.000000" />
+    <property name="radius" type="float" value="100.000000" />
+    <property name="offsetAngle" type="float" value="0.000000" />
+  </shape>
   <shape name="Multifoil" fillType="color" s=".multifoil">
     <property name="pointCount" type="float" value="5.000000" />
     <property name="outerRadius" type="float" value="100.000000" />
     <property name="innerRadius" type="float" value="50.000000" />
+    <property name="offsetAngle" type="float" value="0.000000" />
+  </shape>
+  <shape name="Multifoil 3" fillType="color" s=".multifoil">
+    <property name="pointCount" type="float" value="3.000000" />
+    <property name="outerRadius" type="float" value="100.000000" />
+    <property name="innerRadius" type="float" value="30.000000" />
+    <property name="offsetAngle" type="float" value="0.000000" />
+  </shape>
+  <shape name="Multifoil 6" fillType="color" s=".multifoil">
+    <property name="pointCount" type="float" value="6.000000" />
+    <property name="outerRadius" type="float" value="100.000000" />
+    <property name="innerRadius" type="float" value="65.000000" />
+    <property name="offsetAngle" type="float" value="0.000000" />
+  </shape>
+  <shape name="Multifoil 12" fillType="color" s=".multifoil">
+    <property name="pointCount" type="float" value="12.000000" />
+    <property name="outerRadius" type="float" value="100.000000" />
+    <property name="innerRadius" type="float" value="80.000000" />
     <property name="offsetAngle" type="float" value="0.000000" />
   </shape>
   <shape name="Arrow" fillType="color" s=".arrow">
@@ -73,6 +111,30 @@
     <property name="pointCount" type="float" value="5.000000" />
     <property name="outerRadius" type="float" value="100.000000" />
     <property name="innerRadius" type="float" value="50.000000" />
+    <property name="offsetAngle" type="float" value="0.000000" />
+  </shape>
+  <shape name="Star 4" fillType="color" s=".star">
+    <property name="pointCount" type="float" value="4.000000" />
+    <property name="outerRadius" type="float" value="100.000000" />
+    <property name="innerRadius" type="float" value="42.000000" />
+    <property name="offsetAngle" type="float" value="0.000000" />
+  </shape>
+  <shape name="Star 6" fillType="color" s=".star">
+    <property name="pointCount" type="float" value="6.000000" />
+    <property name="outerRadius" type="float" value="100.000000" />
+    <property name="innerRadius" type="float" value="55.000000" />
+    <property name="offsetAngle" type="float" value="0.000000" />
+  </shape>
+  <shape name="Star 8" fillType="color" s=".star">
+    <property name="pointCount" type="float" value="8.000000" />
+    <property name="outerRadius" type="float" value="100.000000" />
+    <property name="innerRadius" type="float" value="62.000000" />
+    <property name="offsetAngle" type="float" value="0.000000" />
+  </shape>
+  <shape name="Star 12" fillType="color" s=".star">
+    <property name="pointCount" type="float" value="12.000000" />
+    <property name="outerRadius" type="float" value="100.000000" />
+    <property name="innerRadius" type="float" value="75.000000" />
     <property name="offsetAngle" type="float" value="0.000000" />
   </shape>
   <shape name="Line" fillType="none" s=".line">

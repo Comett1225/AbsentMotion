@@ -1,0 +1,8 @@
+Playback is fast again with Motion Blur and big previews.
+New: speed keyframes in Time Remapping, Normal.
+New: Ignore Camera in the layer menu.
+Big videos show at once while they copy.
+Fix: Tiles glitch at high Crop and dark lines.
+Fix: reversed clips flash on Android.
+Fix: exports closed for low memory with Tiles.
+Fix: video clips stutter on Android.

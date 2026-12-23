@@ -18,10 +18,13 @@ object NativeLoad {
         override fun exceptionHandler(window: java.awt.Window): WindowExceptionHandler {
             val default = DefaultWindowExceptionHandlerFactory.exceptionHandler(window)
             return object : WindowExceptionHandler {
-                override fun onException(throwable: Throwable) = default.onException(problem?.takeIf { throwable is LinkageError }?.let(::UnsatisfiedLinkError) ?: throwable)
+                override fun onException(throwable: Throwable) = default.onException(problem?.takeIf { throwable is LinkageError }?.let(::UnsatisfiedLinkError) ?: named(throwable))
             }
         }
     }
+
+    internal fun named(error: Throwable): Throwable =
+        if (!error.message.isNullOrBlank()) error else RuntimeException("${Strings.get(R.string.crash_reason_error)}\n${error.javaClass.simpleName}", error)
 
     fun load(file: File) {
         try {
@@ -41,14 +44,22 @@ object DesktopNative {
     }
 
     external fun detectFaces(pixels: IntArray, width: Int, height: Int): FloatArray?
+    external fun subjectLabels(pixels: IntArray, width: Int, height: Int): ByteArray?
+    external fun warpPointer(x: Int, y: Int): Boolean
     external fun create(): Long
     external fun gpuState(): Int
-    external fun useSoftware()
+    external fun useSoftware(on: Boolean)
     external fun gpuLost(handle: Long): Boolean
+    external fun trim(handle: Long)
+    external fun release(handle: Long)
+    external fun exportPriority(low: Boolean)
+    external fun lowerThread()
+    external fun gpuBytes(handle: Long): Long
     external fun gpuName(): String
     external fun destroy(handle: Long)
     external fun loadEffect(handle: Long, xml: String): String
     external fun setScene(handle: Long, xml: String, keepHeld: Boolean = false): String?
+    external fun setSceneFile(handle: Long, path: String, keepHeld: Boolean): String?
     external fun setPicture(handle: Long, uri: String, path: String, raw: Boolean): Boolean
     external fun setFrame(handle: Long, uri: String, width: Int, height: Int, rgba: ByteArray): Boolean
     external fun clearLayerFrames(handle: Long)
@@ -72,19 +83,24 @@ object DesktopNative {
     external fun stillInto(handle: Long, timeMs: Double, width: Int, height: Int, out: ByteArray): Boolean
     external fun exportFrame(handle: Long, timeMs: Double, width: Int, height: Int, out: ByteArray): Int
     external fun exportFlush(handle: Long, out: ByteArray?): Int
+    external fun worked(): Long
     external fun setPixels(handle: Long, uri: String, width: Int, height: Int, argb: IntArray): Boolean
     external fun setModel(uri: String, positions: FloatArray?, normals: FloatArray?, uvs: FloatArray?, colors: IntArray?, triangles: IntArray?, slots: IntArray?, twoSided: Boolean,
                           parts: IntArray?, skinInts: IntArray?, skinFloats: FloatArray?): Boolean
     external fun dropPicture(handle: Long, uri: String)
     external fun setCameraView(handle: Long, on: Boolean)
     external fun setAccurateBlur(handle: Long, on: Boolean)
+    external fun stopPreview()
     external fun propertyNumbers(handle: Long, layerId: Long, effect: Int, name: String, timeMs: Double): FloatArray?
     external fun layerMatrix(handle: Long, id: Long, timeMs: Double): FloatArray?
     external fun layerBounds(handle: Long, id: Long, timeMs: Double): FloatArray?
     external fun modelJoints(handle: Long, id: Long, timeMs: Double): FloatArray?
     external fun layerOutline(handle: Long, id: Long, timeMs: Double): String?
+    external fun textGlyphs(handle: Long, id: Long, timeMs: Double): FloatArray?
+    external fun setTextGlyphs(handle: Long, id: Long, values: FloatArray?): Boolean
     external fun shapeIcon(handle: Long, xml: String, size: Int, color: Int): ByteArray?
     external fun ease(easing: String, u: Float): Float
+    external fun fontOpens(data: ByteArray, faces: Int): Boolean
     external fun shapeOutline(scene: String, t: Float, rounded: Boolean): String?
     external fun encodeWebp(rgba: ByteArray, width: Int, height: Int, quality: Int, lossless: Boolean): ByteArray?
     external fun ffampVideoOpen(path: String): Long
@@ -92,8 +108,12 @@ object DesktopNative {
     external fun ffampVideoFrame(handle: Long, video: Long, uri: String, timeUs: Long, exact: Boolean): Int
     external fun ffampVideoFrameLayer(handle: Long, video: Long, uri: String, layer: Long, timeUs: Long, waitMs: Int): Int
     external fun ffampVideoClose(video: Long)
+    external fun ffampVideoRest(video: Long): Int
+    external fun ffampFewerFrames(on: Boolean)
+    external fun ffampFullFrames(on: Boolean)
     external fun blipTimes(text: String, speed: Float, pause: Float, every: Int): FloatArray
     external fun pickFiles(owner: Long, mode: Int, multiple: Boolean, title: String, name: String, filters: Array<String>): Array<String>?
     external fun exportFolder(root: String): String?
     external fun systemMenu(window: Long): Boolean
+    external fun suppressKeyMenu(window: Long): Boolean
 }

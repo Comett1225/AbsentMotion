@@ -1,6 +1,7 @@
 package app.absentmotion.ui.editor.effects
 
 import androidx.compose.foundation.Image
+import app.absentmotion.ui.AppDialog
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -11,7 +12,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
@@ -19,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -63,11 +64,9 @@ import app.absentmotion.library.ProjectStore
 import app.absentmotion.library.effectPacks
 import app.absentmotion.model.Scene
 import app.absentmotion.platform.ActivityResultContracts
-import app.absentmotion.platform.BitmapFactory
 import app.absentmotion.platform.Context
 import app.absentmotion.platform.MobileDataRefused
 import app.absentmotion.platform.Uri
-import app.absentmotion.platform.asImageBitmap
 import app.absentmotion.platform.rememberLauncherForActivityResult
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -122,12 +121,16 @@ internal class AddedEffectImport(private val context: Context, private val getEn
         private set
     var removing by mutableStateOf<EffectDefinition?>(null)
     val engine get() = getEngine()
+    val idle: Boolean get() = previews.isEmpty() && loading == null && error == null && projectPrompt == null && removing == null && !handlingProject && !busy
 
     suspend fun showInCategory(id: String, show: Boolean) =
         engine.updateAddedEffectPlacement { it.placeAddedEffect(store, id, show) }
 
     suspend fun showCreatorCategory(slug: String, show: Boolean) =
         engine.updateAddedEffectPlacement { it.placeAddedCreator(store, slug, show) }
+
+    suspend fun mergePacks(entries: Collection<String>, merge: Boolean) =
+        engine.updateAddedEffectPlacement { it.mergePacks(store, entries, merge) }
 
     suspend fun pick(uris: List<Uri>) {
         if (uris.isEmpty()) return
@@ -153,6 +156,44 @@ internal class AddedEffectImport(private val context: Context, private val getEn
             loading = PackLoading(title, pictured.contents.size, 0)
             val pictures = communityPictures(pictured) { done -> loading = PackLoading(title, pictured.contents.size, done) }
             present(entries.map { (_, effect) -> effect.map { listOf(it.from(source)) } }, skipped(rejected), pictures)
+        } finally {
+            loading = null
+            loadingJob = null
+        }
+    }
+
+    suspend fun pickCommunityBundle(title: String, packs: List<Pair<CommunityItem, File>>) {
+        if (loading != null || packs.isEmpty()) return
+        loading = PackLoading(title, packs.sumOf { it.first.contents.size }, 0)
+        loadingJob = kotlinx.coroutines.currentCoroutineContext()[kotlinx.coroutines.Job]
+        try {
+            val loaded = withContext(Dispatchers.IO) {
+                packs.map { (item, file) ->
+                    val name = item.title.ifBlank { item.name }
+                    val all = runCatching {
+                        file.inputStream().use { readAddedEffectEntries(item.file.substringAfterLast('/'), it, context.cacheDir, item.official) }
+                    }.getOrElse { listOf(name to Result.failure(it)) }
+                    item to item.runnable(all)
+                }
+            }
+            val rejected = loaded.flatMap { (_, entries) -> entries.filter { it.second.isFailure }.map { it.first } }
+            val picturedPacks = loaded.map { (item, entries) ->
+                val wanted = entries.mapNotNullTo(hashSetOf()) { it.second.getOrNull()?.definition?.key }
+                item.copy(contents = item.contents.filter { it.id in wanted })
+            }
+            val totalPictures = picturedPacks.sumOf { it.contents.size }
+            loading = PackLoading(title, totalPictures, 0)
+            val pictures = HashMap<String, Pair<ByteArray?, ByteArray?>>()
+            var baseDone = 0
+            for (pack in picturedPacks) {
+                pictures.putAll(communityPictures(pack) { done -> loading = PackLoading(title, totalPictures, baseDone + done) })
+                baseDone += pack.contents.size
+            }
+            val tagged = loaded.flatMap { (item, entries) ->
+                val source = AddedEffectSource(item.name, item.sha256)
+                entries.map { (_, effect) -> effect.map { listOf(it.from(source)) } }
+            }
+            present(tagged, skipped(rejected), pictures)
         } finally {
             loading = null
             loadingJob = null
@@ -494,7 +535,7 @@ internal fun AddedEffectDialogs(importer: AddedEffectImport, showImport: Boolean
             .firstOrNull { it in actions } ?: AddedEffectAction.Add
         val cancel = { if (!importer.busy) importer.dismissPreview() }
         val categories = catalog.categories.toMap()
-        AlertDialog(
+        AppDialog(
             onDismissRequest = cancel,
             title = { Text(stringResource(addedEffectQuestion(previews.size)), color = Am.Navy) },
             text = {
@@ -512,7 +553,7 @@ internal fun AddedEffectDialogs(importer: AddedEffectImport, showImport: Boolean
             containerColor = Am.Card,
         )
     } else if (showFiles && loading != null) {
-        AlertDialog(
+        AppDialog(
             onDismissRequest = {},
             title = { Text(stringResource(addedEffectQuestion(loading.count)), color = Am.Navy) },
             text = {
@@ -528,7 +569,7 @@ internal fun AddedEffectDialogs(importer: AddedEffectImport, showImport: Boolean
             containerColor = Am.Card,
         )
     } else if (showFiles && error != null) {
-        AlertDialog(
+        AppDialog(
             onDismissRequest = importer::dismissError,
             text = { Text(error.text(), color = Am.Navy) },
             confirmButton = { DialogPill(stringResource(R.string.done), onClick = importer::dismissError) },
@@ -539,7 +580,7 @@ internal fun AddedEffectDialogs(importer: AddedEffectImport, showImport: Boolean
     }
     importer.removing?.let { effect ->
         val cancel = { importer.removing = null }
-        AlertDialog(
+        AppDialog(
             onDismissRequest = cancel,
             title = { Text(stringResource(R.string.added_effect_remove_question, effect.name), color = Am.Navy) },
             confirmButton = {
@@ -574,7 +615,7 @@ private fun ProjectEffectsDialog(prompt: ProjectEffectPrompt, answer: (ProjectEf
     val add = { answer(ProjectEffectAnswer.Add) }
     val next = { answer(ProjectEffectAnswer.Continue) }
     when (prompt) {
-        is ProjectEffectPrompt.Bundle -> AlertDialog(
+        is ProjectEffectPrompt.Bundle -> AppDialog(
             onDismissRequest = open,
             text = {
                 Text(stringResource(R.string.added_effect_bundle_question, prompt.names.joinToString(", ")), Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState()), color = Am.Navy)
@@ -583,7 +624,7 @@ private fun ProjectEffectsDialog(prompt: ProjectEffectPrompt, answer: (ProjectEf
             dismissButton = { EffectDialogButton(R.string.added_effect_open_without, primary = false, onClick = open) },
             containerColor = Am.Card,
         )
-        is ProjectEffectPrompt.Missing -> AlertDialog(
+        is ProjectEffectPrompt.Missing -> AppDialog(
             onDismissRequest = {},
             title = { Text(stringResource(R.string.added_effect_missing), color = Am.Navy) },
             text = {
@@ -604,7 +645,7 @@ private fun ProjectEffectsDialog(prompt: ProjectEffectPrompt, answer: (ProjectEf
             },
             containerColor = Am.Card,
         )
-        ProjectEffectPrompt.Consent -> AlertDialog(
+        ProjectEffectPrompt.Consent -> AppDialog(
             onDismissRequest = next,
             title = { Text(stringResource(R.string.community_ask_title), color = Am.Navy) },
             text = { Text(stringResource(R.string.community_ask_note), color = Am.HomeMid) },
@@ -612,7 +653,7 @@ private fun ProjectEffectsDialog(prompt: ProjectEffectPrompt, answer: (ProjectEf
             dismissButton = { EffectDialogButton(R.string.cancel, primary = false, onClick = next) },
             containerColor = Am.Card,
         )
-        is ProjectEffectPrompt.Packs -> AlertDialog(
+        is ProjectEffectPrompt.Packs -> AppDialog(
             onDismissRequest = open,
             title = { Text(stringResource(R.string.added_effect_community_question), color = Am.Navy) },
             text = {
@@ -630,7 +671,7 @@ private fun ProjectEffectsDialog(prompt: ProjectEffectPrompt, answer: (ProjectEf
             dismissButton = { EffectDialogButton(R.string.added_effect_open_without, primary = false, onClick = open) },
             containerColor = Am.Card,
         )
-        is ProjectEffectPrompt.Progress -> AlertDialog(
+        is ProjectEffectPrompt.Progress -> AppDialog(
             onDismissRequest = { if (prompt.cancellable) open() },
             text = {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
@@ -641,7 +682,7 @@ private fun ProjectEffectsDialog(prompt: ProjectEffectPrompt, answer: (ProjectEf
             confirmButton = { if (prompt.cancellable) EffectDialogButton(R.string.cancel, primary = false, onClick = open) },
             containerColor = Am.Card,
         )
-        is ProjectEffectPrompt.Notice -> AlertDialog(
+        is ProjectEffectPrompt.Notice -> AppDialog(
             onDismissRequest = if (prompt.canOpen) open else next,
             text = {
                 Column(Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
@@ -669,9 +710,9 @@ private fun AddedEffectPreviewRow(preview: AddedEffectPreview, categories: Map<S
     val otherAuthor = installedEffect?.addedAuthor?.trim()?.takeUnless { it.equals(preview.effect.definition.addedAuthor.trim(), ignoreCase = true) }
     val effect = preview.effect
     val definition = effect.definition
-    val picture = remember(preview.picture) { decodeAddedEffectPicture(preview.picture) }
+    val picture by produceState<ImageBitmap?>(null, preview.picture) { value = withContext(Dispatchers.Default) { app.absentmotion.ui.home.decodeCommunityThumb(preview.picture) } }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        picture?.let { Image(it, null, Modifier.size(92.dp), contentScale = ContentScale.Fit) }
+        if (preview.picture != null) androidx.compose.foundation.layout.Box(Modifier.size(92.dp)) { picture?.let { Image(it, null, Modifier.size(92.dp), contentScale = ContentScale.Fit) } }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(definition.name, color = Am.Navy)
             if (effect.author.isNotBlank()) Text(stringResource(R.string.added_effect_author, effect.author), color = Am.HomeMid)
@@ -693,8 +734,4 @@ private fun AddedEffectPreviewRow(preview: AddedEffectPreview, categories: Map<S
             }
         }
     }
-}
-
-internal fun decodeAddedEffectPicture(bytes: ByteArray?): ImageBitmap? = bytes?.let {
-    BitmapFactory.decodeByteArray(it, 0, it.size)?.asImageBitmap()
 }

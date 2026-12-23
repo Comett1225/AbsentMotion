@@ -1,7 +1,7 @@
 package app.absentmotion.ui.home
 
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
+import app.absentmotion.ui.AppDialog
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -13,6 +13,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import app.absentmotion.R
+import app.absentmotion.effects.AddedEffectStore
+import app.absentmotion.effects.EffectCatalog
 import app.absentmotion.engine.EngineThread
 import app.absentmotion.library.AppSettings
 import app.absentmotion.library.CommunityClient
@@ -34,13 +36,13 @@ internal fun PackUpdateAlert(settings: AppSettings, engine: (() -> EngineThread)
     val importer = remember(context) { AddedEffectImport(context, engine) }
     var update by remember { mutableStateOf<PackUpdate?>(null) }
     LaunchedEffect(Unit) {
-        val running = engine()
-        running.awaitEffects()
-        update = withContext(Dispatchers.IO) { runCatching { PackUpdates.check(context, running.effects.value) }.getOrNull() }
+        update = withContext(Dispatchers.IO) {
+            runCatching { PackUpdates.check(context, EffectCatalog(AddedEffectStore(context).definitions())) }.getOrNull()
+        }
     }
     val unreachable = stringResource(R.string.added_effect_community_unreachable)
     update?.let { found ->
-        AlertDialog(
+        AppDialog(
             onDismissRequest = { update = null },
             title = { Text(stringResource(R.string.pack_update_title, found.item.title), color = Am.Navy) },
             text = { Text(pluralStringResource(R.plurals.pack_update_body, found.changed.size, found.changed.size), color = Am.HomeMid) },

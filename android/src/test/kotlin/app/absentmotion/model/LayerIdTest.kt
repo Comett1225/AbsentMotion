@@ -1,10 +1,18 @@
 package app.absentmotion.model
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LayerIdTest {
+    @Test fun duplicateIdsAreFoundAndZeroIsIgnored() {
+        fun layer(id: String?) = XmlNode("shape", if (id == null) emptyMap() else mapOf("id" to id))
+        assertTrue(XmlNode("scene", children = listOf(layer("7"), layer("8"), layer("7"))).duplicateLayerIds())
+        assertFalse(XmlNode("scene", children = listOf(layer("0"), layer(null), layer("9"))).duplicateLayerIds())
+        assertFalse(XmlNode("scene", children = listOf(layer("7"), layer("8"))).duplicateLayerIds())
+    }
+
     @Test fun newIdsDoNotRepeatInABulkCreation() {
         val ids = List(200_000) { Layer.newId() }
         assertEquals(ids.size, ids.toSet().size)

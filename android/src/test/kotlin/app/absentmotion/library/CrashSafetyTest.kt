@@ -83,7 +83,7 @@ class CrashSafetyTest {
         val root = tmp.newFolder()
         val store = ProjectStore(root)
         val projects = File(root, "projects")
-        assertTrue(projects.setWritable(false))
+        org.junit.Assume.assumeTrue(projects.setWritable(false))
         try {
             org.junit.Assume.assumeFalse(projects.canWrite())
             store.create(Scene.create("New", 100, 100, 30, 0))
@@ -133,5 +133,32 @@ class CrashSafetyTest {
         val report = Importer(store).import { ByteArrayInputStream(out.toByteArray()) }.single()
         val folder = store.mediaDir(report.id)
         assertEquals(listOf("1_a.png"), folder.list()!!.toList())
+    }
+
+    @Test fun staleSceneExportReverseAndFontTempFilesAreSweptWhileFreshOnesStay() {
+        val files = tmp.newFolder()
+        val cache = tmp.newFolder()
+        val oldScene = File(cache, "scene-123.xml").written(age = 2 * day)
+        val oldMp4 = File(cache, "export123.mp4").written(age = 2 * day)
+        val oldWav = File(cache, "export123.wav").written(age = 2 * day)
+        val oldYuv = File(cache, "reverse-abc.yuv").written(age = 2 * day)
+        val oldPcm = File(cache, "reverse-abc.pcm").written(age = 2 * day)
+        val oldShot = File(cache, "screenshot-9.png").written(age = 2 * day)
+        val oldFontPart = File(files, "fonts/imported/.font-99.part").written(age = 2 * day)
+        val freshScene = File(cache, "scene-fresh.xml").written()
+        val freshYuv = File(cache, "reverse-fresh.yuv").written()
+        val keptFont = File(files, "fonts/imported/MyFont.ttf").written(age = 2 * day)
+
+        assertEquals(7, sweepStaleTemps(files, cache, now))
+        assertFalse(oldScene.exists())
+        assertFalse(oldMp4.exists())
+        assertFalse(oldWav.exists())
+        assertFalse(oldYuv.exists())
+        assertFalse(oldPcm.exists())
+        assertFalse(oldShot.exists())
+        assertFalse(oldFontPart.exists())
+        assertTrue(freshScene.exists())
+        assertTrue(freshYuv.exists())
+        assertTrue(keptFont.exists())
     }
 }

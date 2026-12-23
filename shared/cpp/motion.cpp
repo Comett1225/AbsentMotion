@@ -20,8 +20,9 @@ constexpr double kTau = 6.283185307179586;
 
 const char* const kMotionIds[] = {"absent.autoshake", "absent.randomdisplace", "absent.randomjitter", "absent.oscillate",
                                   "absent.swing", "absent.spin", "absent.pulsesize", "absent.pulseopacity",
-                                  "absent.echo", "absent.videofeedback", "absent.timequant", "absent.shutterblur", "absent.motionblur", "absent.movealongpath",
-                                  "absent.scaleassist", "absent.parenthelper", "absent.facetrack", "absent.stabilizer"};
+                                  "absent.echo", "absent.timeslice", "absent.videofeedback", "absent.timequant", "absent.shutterblur", "absent.motionblur", "absent.movealongpath",
+                                  "absent.scaleassist", "absent.parenthelper", "absent.facetrack", "absent.objecttrack", "absent.stabilizer",
+                                  "absent.spritecontroller", "absent.collider2d"};
 
 thread_local bool gFastShutter = false;
 thread_local bool gShutterAnyTime = false;
@@ -45,7 +46,8 @@ double Integral(const LayerEffect& e, const char* name, const Layer& l, double s
     if ((a->keys.empty() && a->links.empty()) || !(length > 0)) return a->get(0, 0, fallback) * seconds;
     auto f = [&](double s) { return (double)a->get(0, (float)(s / length), fallback); };
     std::vector<double> marks = {0, seconds};
-    const auto mark = [&](double s) { if (s > 0 && s < seconds) marks.push_back(s); };
+    const double lo = std::min(0.0, seconds), hi = std::max(0.0, seconds);
+    const auto mark = [&](double s) { if (s > lo && s < hi) marks.push_back(s); };
     for (size_t k = 0; k < a->keys.size(); k++) {
         const Keyframe& key = a->keys[k];
         mark(key.t * length);
@@ -78,11 +80,29 @@ double Sum120(const LayerEffect& e, const char* name, const Layer& l, double sec
     const Anim* f = Find(e, name);
     const double span = std::round((l.endTime - l.startTime) * 0.12) / 120;
     if (!f || (f->keys.empty() && f->links.empty()) || !(span > 0)) return Integral(e, name, l, seconds, fallback);
-    double sum = 0;
     const long n = std::lround(seconds * 120);
-    for (long k = 0; k <= n; k++) sum += f->get(0, (float)(k / 120.0 / span), fallback) / 120;
-    for (long k = n + 1; k < 0; k++) sum -= f->get(0, (float)(k / 120.0 / span), fallback) / 120;
-    return sum;
+    const long first = n >= 0 ? 0 : n, last = n >= 0 ? n : 0;
+    const auto at = [&](long k) { return (float)(k / 120.0 / span); };
+    const auto value = [&](long k) { return (double)(f->get(0, at(k), fallback) / 120); };
+    long from = first, to = last + 1;
+    double sum = 0;
+    const float head = f->keys.empty() ? 0 : f->keys.front().t, tail = f->keys.empty() ? 0 : std::max(head, f->keys.back().t);
+    if (f->links.empty() && !f->hasLead && f->loopMode == 0 && !f->keys.empty() && std::isfinite(head) && std::isfinite(tail) && first <= last) {
+        const auto split = [&](long lo, long hi, auto past) {
+            while (lo < hi) {
+                const long mid = lo + (hi - lo) / 2;
+                if (past(at(mid))) hi = mid;
+                else lo = mid + 1;
+            }
+            return lo;
+        };
+        from = split(first, last + 1, [&](float t) { return t > head; });
+        to = split(from, last + 1, [&](float t) { return t > head && t >= tail; });
+        if (from > first) sum += value(first) * (double)(from - first);
+        if (to <= last) sum += value(to) * (double)(last + 1 - to);
+    }
+    for (long k = from; k < to; k++) sum += value(k);
+    return n >= 0 ? sum : -sum;
 }
 
 uint64_t Mix(uint64_t x) {
@@ -386,6 +406,7 @@ void OnPath(const LayerEffect& e, float t, const RepeatSpace& space, std::vector
     std::vector<std::pair<float, float>> placed;
     for (int i = 0; i < n; i++) {
         float f = start + phase + spacing * i;
+        if (!std::isfinite(f)) continue;
         if (closed) f -= std::floor(f);
         else if (f < -1e-4f || f > 1 + 1e-4f) continue;
         placed.push_back({std::clamp(f, 0.0f, 1.0f) * total, n > 1 ? (float)i / (n - 1) : 0});
@@ -517,7 +538,8 @@ void FaceTrack(const Layer& l, const LayerEffect& e, float t, Placement* p) {
     if (!(size > 0) || !(now > 0) || width < 1 || height < 1 || frame.isEmpty()) return;
     const SkRect bounds = ShapePath(l, t).getBounds();
     if (bounds.isEmpty()) return;
-    const SkRect media = MediaRect(l, bounds, (int)width, (int)height);
+    const SkRect src = MediaSourceRect(l, (int)width, (int)height);
+    const SkRect media = MediaRect(l, bounds, src.isEmpty() ? width : src.width(), src.isEmpty() ? height : src.height());
     const SkPoint face = {media.left() + path->get(0, t, 0.5f) * media.width(), media.top() + path->get(1, t, 0.5f) * media.height()};
     const float k = std::clamp(Param(e, "zoom", t, 1) * size / now, 0.01f, 100.0f);
     p->scale = {p->scale.fX * k, p->scale.fY * k};
@@ -588,7 +610,7 @@ void ApplyMotion(const Layer& l, double timeMs, Placement* p, size_t from) {
             const float lo = Param(e, "shrink", t, 0.9f), hi = Param(e, "grow", t, 1.1f);
             const float k = (float)std::max(0.0, (lo + hi) / 2 + (hi - lo) / 2 * w);
             p->scale = {p->scale.fX * k, p->scale.fY * k};
-        } else if (id == "facetrack") {
+        } else if (id == "facetrack" || id == "objecttrack") {
             FaceTrack(l, e, t, p);
         } else if (id == "scaleassist") {
             const float s = Param(e, "scale", t, 1), damp = Param(e, "damp", t, 1);
@@ -743,6 +765,18 @@ bool EchoOf(const Layer& l, double timeMs, Echo* echo) {
     return false;
 }
 
+bool TimeSliceOf(const Layer& l, double timeMs, TimeSlice* slice) {
+    for (const LayerEffect& e : l.effects) {
+        if (e.hidden || e.id != "absent.timeslice") continue;
+        const float t = l.localTime(timeMs);
+        slice->count = std::clamp((int)std::lround(Param(e, "slices", t, 12)), 1, 64);
+        slice->direction = std::clamp((int)std::lround(Param(e, "direction", t, 0)), 0, 5);
+        slice->frames = std::clamp(Param(e, "frames", t, -2), -30.0f, 30.0f);
+        return slice->count > 1 && slice->frames != 0;
+    }
+    return false;
+}
+
 bool ShutterBlurOf(const Layer& l, double timeMs, ShutterBlur* blur) {
     for (const LayerEffect& e : l.effects) {
         if (e.hidden || (e.id != "absent.shutterblur" && e.id != "absent.motionblur")) continue;
@@ -767,6 +801,7 @@ bool ShutterBlurOf(const Layer& l, double timeMs, ShutterBlur* blur) {
 }
 
 void SetFastShutterBlur(bool fast) { gFastShutter = fast; }
+bool FastShutterBlur() { return gFastShutter; }
 
 void SetShutterAnyTime(bool on) { gShutterAnyTime = on; }
 

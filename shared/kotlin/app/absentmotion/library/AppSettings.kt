@@ -20,12 +20,14 @@ class AppSettings(private val context: Context) {
     private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
     val demoModeShown = context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0
 
-    private var previewQualityState by mutableStateOf(PreviewQuality.of(prefs.getString("previewQuality", null), prefs.getBoolean("lowQualityPreview", false)))
+    private var previewQualityState by mutableStateOf(PreviewQuality.chosen(prefs.getString("previewQuality", null), prefs.getBoolean("lowQualityPreview", false)))
     private var defaultLayerDurationState by mutableIntStateOf(prefs.getInt("defaultLayerDuration", 2))
     private var sortByState by mutableStateOf(prefs.getString("sortBy", "date")!!)
-    private var audioResamplingState by mutableIntStateOf(prefs.getInt("audioResampling", 2))
+    private var audioResamplingState by mutableStateOf(if (prefs.contains("audioResampling")) prefs.getInt("audioResampling", 2) else null)
+    private var lighterPreviewState by mutableStateOf(if (prefs.contains(LIGHTER_PREVIEW)) prefs.getBoolean(LIGHTER_PREVIEW, false) else null)
     private var demoModeState by mutableStateOf(prefs.getBoolean("demoMode", false))
     private var loopingPlayState by mutableStateOf(prefs.getBoolean("loopingPlay", false))
+    private var timelineAutoScrollState by mutableStateOf(prefs.getBoolean("timelineAutoScroll", true))
     private var countInState by mutableIntStateOf(prefs.getInt("playCountIn", 0).coerceIn(0, 3))
     private var overwriteRecordingState by mutableStateOf(prefs.getBoolean("overwriteRecording", false))
     private var askMobileDataState by mutableStateOf(prefs.getBoolean(app.absentmotion.platform.MobileData.KEY, true))
@@ -39,6 +41,8 @@ class AppSettings(private val context: Context) {
     private var basicTransformState by mutableStateOf(prefs.getBoolean("basicTransform", true))
     private var rotate3dState by mutableStateOf(prefs.getBoolean("rotate3d", false))
     private var rotateFreeState by mutableStateOf(prefs.getBoolean("rotateFree", false))
+    private var moveXyzRotationState by mutableStateOf(prefs.getBoolean("moveXyzRotation", false))
+    private var legacyRotationDialState by mutableStateOf(prefs.getBoolean("legacyRotationDial", false))
     private var openGlState by mutableStateOf(prefs.getBoolean("graphicsOpenGl", false))
     private var ffampState by mutableStateOf(app.absentmotion.media.ffampChosen(prefs))
 
@@ -47,25 +51,36 @@ class AppSettings(private val context: Context) {
     private var customThemeState by mutableStateOf(Themes.custom(context)?.let { it.name ?: "" })
     private var accentState by mutableStateOf(prefs.getString("accent", null)?.toLongOrNull(16)?.toInt())
     private var uiFontState by mutableStateOf(prefs.getString("uiFont", null))
+    private var allowLandscapeState by mutableStateOf(prefs.getBoolean("allowLandscape", false))
+
+    private fun show(palette: app.absentmotion.ui.theme.Palette) = androidx.compose.runtime.snapshots.Snapshot.global { Am.palette = palette }
 
     private fun look(accent: Int? = accentState) = Accents.apply(Themes.palette(context, themeState, systemDarkState), accent)
 
     init {
         if (!prefs.contains("theme")) prefs.edit().putString("theme", themeState).apply()
-        Am.palette = look()
+        show(look())
+        val scrims = prefs.getBoolean("scrimCloses", true)
+        androidx.compose.runtime.snapshots.Snapshot.global { app.absentmotion.ui.theme.Scrims.closes = scrims }
+        val computer = prefs.getBoolean("computerLayout", true)
+        androidx.compose.runtime.snapshots.Snapshot.global { app.absentmotion.ui.adaptive.DeskLayout.allowed = computer }
     }
+
+    var computerLayout: Boolean
+        get() = app.absentmotion.ui.adaptive.DeskLayout.allowed
+        set(value) { app.absentmotion.ui.adaptive.DeskLayout.allowed = value; prefs.edit().putBoolean("computerLayout", value).apply() }
 
     var accent: Int?
         get() = accentState
         set(value) {
             accentState = value
             prefs.edit().putString("accent", value?.let(Integer::toHexString)).apply()
-            Am.palette = look()
+            show(look())
         }
 
-    fun showAccent(value: Int) { Am.palette = look(value) }
+    fun showAccent(value: Int) { show(look(value)) }
 
-    fun restoreLook() { Am.palette = look() }
+    fun restoreLook() { show(look()) }
 
     val themeAccent: androidx.compose.ui.graphics.Color get() = Themes.palette(context, themeState, systemDarkState).HomeAccent
 
@@ -107,8 +122,20 @@ class AppSettings(private val context: Context) {
         prefs.getString("savedColours", null)?.split(',')?.mapNotNull { it.toIntOrNull() } ?: listOf(0x264653, 0x2A9D8F, 0xE9C46A, 0xE76F51),
     )
 
+    val weakComputer: Boolean get() = app.absentmotion.platform.weakComputer()
+
+    var lighterPreview: Boolean
+        get() = lighterPreviewState ?: weakComputer
+        set(value) {
+            lighterPreviewState = value
+            prefs.edit().putBoolean(LIGHTER_PREVIEW, value).apply()
+            app.absentmotion.media.VideoProxies.settingChanged()
+        }
+
+    val quickerWhileMoving: Boolean get() = previewQualityState == null && lighterPreview && app.absentmotion.platform.PlatformFeatures.desktop
+
     var previewQuality: PreviewQuality
-        get() = previewQualityState
+        get() = previewQualityState ?: if (lighterPreview && app.absentmotion.platform.PlatformFeatures.desktop) PreviewQuality.Half else PreviewQuality.Full
         set(value) { previewQualityState = value; prefs.edit().putString("previewQuality", value.name).apply() }
 
     var defaultLayerDuration: Int
@@ -116,7 +143,7 @@ class AppSettings(private val context: Context) {
         set(value) { defaultLayerDurationState = value; prefs.edit().putInt("defaultLayerDuration", value).apply() }
 
     var audioResampling: Int
-        get() = audioResamplingState
+        get() = audioResamplingState ?: if (lighterPreview) app.absentmotion.audio.Resampler.LOW else app.absentmotion.audio.Resampler.ULTRA
         set(value) { audioResamplingState = value; prefs.edit().putInt("audioResampling", value).apply() }
 
     var demoMode: Boolean
@@ -126,6 +153,10 @@ class AppSettings(private val context: Context) {
     var loopingPlay: Boolean
         get() = loopingPlayState
         set(value) { loopingPlayState = value; prefs.edit().putBoolean("loopingPlay", value).apply() }
+
+    var timelineAutoScroll: Boolean
+        get() = timelineAutoScrollState
+        set(value) { timelineAutoScrollState = value; prefs.edit().putBoolean("timelineAutoScroll", value).apply() }
 
     var overwriteRecording: Boolean
         get() = overwriteRecordingState
@@ -155,6 +186,14 @@ class AppSettings(private val context: Context) {
         get() = rotateFreeState
         set(value) { rotateFreeState = value; prefs.edit().putBoolean("rotateFree", value).apply() }
 
+    var moveXyzRotation: Boolean
+        get() = moveXyzRotationState
+        set(value) { moveXyzRotationState = value; prefs.edit().putBoolean("moveXyzRotation", value).apply() }
+
+    var legacyRotationDial: Boolean
+        get() = legacyRotationDialState
+        set(value) { legacyRotationDialState = value; prefs.edit().putBoolean("legacyRotationDial", value).apply() }
+
     var openGl: Boolean
         get() = openGlState
         set(value) { openGlState = value; prefs.edit().putBoolean("graphicsOpenGl", value).apply() }
@@ -167,17 +206,173 @@ class AppSettings(private val context: Context) {
         get() = vibrationState
         set(value) { vibrationState = value; prefs.edit().putBoolean("trimLimitVibration", value).apply() }
 
+    private var timelineSnapState by mutableStateOf(prefs.getBoolean("timelineSnap", true))
+
+    var timelineSnap: Boolean
+        get() = timelineSnapState
+        set(value) { timelineSnapState = value; prefs.edit().putBoolean("timelineSnap", value).apply() }
+
+    private var scrubSnapState by mutableStateOf(prefs.getBoolean("scrubSnapBookmarks", false))
+
+    var scrubSnap: Boolean
+        get() = scrubSnapState
+        set(value) { scrubSnapState = value; prefs.edit().putBoolean("scrubSnapBookmarks", value).apply() }
+
     private var transitionInPreviewState by mutableStateOf(prefs.getBoolean("transitionInPreview", false))
 
     var transitionInPreview: Boolean
         get() = transitionInPreviewState
         set(value) { transitionInPreviewState = value; prefs.edit().putBoolean("transitionInPreview", value).apply() }
 
-    private var androidEmojiState by mutableStateOf(prefs.getBoolean(app.absentmotion.fonts.FontLibrary.ANDROID_EMOJI, false))
+    private var discordStatusState by mutableStateOf(prefs.getBoolean("discordStatus", true))
 
-    var androidEmoji: Boolean
-        get() = androidEmojiState
-        set(value) { androidEmojiState = value; prefs.edit().putBoolean(app.absentmotion.fonts.FontLibrary.ANDROID_EMOJI, value).apply() }
+    var discordStatus: Boolean
+        get() = discordStatusState
+        set(value) { discordStatusState = value; prefs.edit().putBoolean("discordStatus", value).apply() }
+
+    private var dragPastEdgeState by mutableStateOf(prefs.getBoolean("dragPastEdge", false))
+
+    var dragPastEdge: Boolean
+        get() = dragPastEdgeState
+        set(value) { dragPastEdgeState = value; prefs.edit().putBoolean("dragPastEdge", value).apply() }
+
+    private var packsInCategoriesState by mutableStateOf(prefs.getBoolean("packsInCategories", false))
+
+    var packsInCategories: Boolean
+        get() = packsInCategoriesState
+        set(value) { packsInCategoriesState = value; prefs.edit().putBoolean("packsInCategories", value).apply() }
+
+    private var emojiStyleState by mutableStateOf(app.absentmotion.fonts.migrateEmojiStyle(prefs))
+    private var customEmojiFileState by mutableStateOf(prefs.getString(app.absentmotion.fonts.FontLibrary.CUSTOM_EMOJI_FILE, null))
+    private var customEmojiNameState by mutableStateOf(prefs.getString(app.absentmotion.fonts.FontLibrary.CUSTOM_EMOJI_NAME, null))
+    private val customEmojiDir: java.io.File get() = java.io.File(context.filesDir, app.absentmotion.fonts.FontLibrary.CUSTOM_EMOJI_DIR)
+
+    sealed interface CustomEmojiImport {
+        class Saved(val fileName: String, val displayName: String) : CustomEmojiImport
+        class Failed(val problem: app.absentmotion.fonts.FontProblem) : CustomEmojiImport
+    }
+
+    var emojiStyle: app.absentmotion.fonts.EmojiStyle
+        get() = emojiStyleState
+        set(value) {
+            emojiStyleState = value
+            prefs.edit()
+                .putString(app.absentmotion.fonts.FontLibrary.EMOJI_STYLE, value.id)
+                .putBoolean(app.absentmotion.fonts.FontLibrary.ANDROID_EMOJI, value == app.absentmotion.fonts.EmojiStyle.Android)
+                .apply()
+        }
+
+    val customEmojiFileName: String? get() = customEmojiFileState
+    val customEmojiName: String? get() = customEmojiNameState
+
+    val effectiveEmojiStyle: app.absentmotion.fonts.EmojiStyle
+        get() = app.absentmotion.fonts.emojiSelection(emojiStyleState, customEmojiFileState, customEmojiDir).first
+
+    val emojiCacheKey: String
+        get() = app.absentmotion.fonts.emojiIdentity(emojiStyleState, customEmojiFileState, customEmojiDir)
+
+    fun validCustomEmojiFile(): java.io.File? =
+        app.absentmotion.fonts.resolveCustomEmojiFile(customEmojiDir, customEmojiFileState)
+
+    fun customEmojiExists(): Boolean {
+        val name = customEmojiFileState ?: return false
+        if (name.contains('/') || name.contains('\\') || name == "." || name == "..") return false
+        return java.io.File(customEmojiDir, name).isFile
+    }
+
+    fun setCustomEmoji(fileName: String, displayName: String) {
+        val oldName = customEmojiFileState
+        customEmojiFileState = fileName
+        customEmojiNameState = displayName
+        emojiStyleState = app.absentmotion.fonts.EmojiStyle.Custom
+        prefs.edit()
+            .putString(app.absentmotion.fonts.FontLibrary.EMOJI_STYLE, app.absentmotion.fonts.EmojiStyle.Custom.id)
+            .putString(app.absentmotion.fonts.FontLibrary.CUSTOM_EMOJI_FILE, fileName)
+            .putString(app.absentmotion.fonts.FontLibrary.CUSTOM_EMOJI_NAME, displayName)
+            .putBoolean(app.absentmotion.fonts.FontLibrary.ANDROID_EMOJI, false)
+            .apply()
+        if (oldName != null && oldName != fileName && !oldName.contains('/') && !oldName.contains('\\')) {
+            runCatching { java.io.File(customEmojiDir, oldName).delete() }
+        }
+    }
+
+    fun fallbackCustomEmoji() {
+        val oldName = customEmojiFileState
+        customEmojiFileState = null
+        customEmojiNameState = null
+        emojiStyleState = app.absentmotion.fonts.EmojiStyle.System
+        prefs.edit()
+            .putString(app.absentmotion.fonts.FontLibrary.EMOJI_STYLE, app.absentmotion.fonts.EmojiStyle.System.id)
+            .remove(app.absentmotion.fonts.FontLibrary.CUSTOM_EMOJI_FILE)
+            .remove(app.absentmotion.fonts.FontLibrary.CUSTOM_EMOJI_NAME)
+            .putBoolean(app.absentmotion.fonts.FontLibrary.ANDROID_EMOJI, false)
+            .apply()
+        if (oldName != null && !oldName.contains('/') && !oldName.contains('\\')) {
+            runCatching { java.io.File(customEmojiDir, oldName).delete() }
+        }
+    }
+
+    fun importCustomEmoji(uri: android.net.Uri): CustomEmojiImport {
+        val displayName = readEmojiDisplayName(uri)
+        val raw = try {
+            context.contentResolver.openInputStream(uri)?.use { input ->
+                val out = java.io.ByteArrayOutputStream()
+                val buf = ByteArray(8192)
+                var total = 0
+                while (true) {
+                    val n = input.read(buf)
+                    if (n < 0) break
+                    total += n
+                    if (total > app.absentmotion.fonts.MAX_FONT_BYTES) throw app.absentmotion.fonts.FontImportError(app.absentmotion.fonts.FontProblem.TooLarge)
+                    out.write(buf, 0, n)
+                }
+                out.toByteArray()
+            } ?: throw app.absentmotion.fonts.FontImportError(app.absentmotion.fonts.FontProblem.Unreadable)
+        } catch (e: app.absentmotion.fonts.FontImportError) {
+            return CustomEmojiImport.Failed(e.problem)
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (_: OutOfMemoryError) {
+            return CustomEmojiImport.Failed(app.absentmotion.fonts.FontProblem.TooLarge)
+        } catch (_: Exception) {
+            return CustomEmojiImport.Failed(app.absentmotion.fonts.FontProblem.Unreadable)
+        }
+        val (checked, kind) = try {
+            app.absentmotion.fonts.checkedFont(raw)
+        } catch (e: app.absentmotion.fonts.FontImportError) {
+            return CustomEmojiImport.Failed(e.problem)
+        } catch (_: Exception) {
+            return CustomEmojiImport.Failed(app.absentmotion.fonts.FontProblem.Corrupted)
+        }
+        return try {
+            val dir = customEmojiDir.apply { mkdirs() }
+            val digest = java.security.MessageDigest.getInstance("SHA-256").digest(checked)
+                .take(8).joinToString("") { "%02x".format(it) }
+            val target = java.io.File(dir, "custom-$digest.${kind.extension.ifBlank { "ttf" }}")
+            if (!target.isFile || target.length() != checked.size.toLong()) {
+                val pending = java.io.File.createTempFile("custom-", ".part", dir)
+                try {
+                    pending.writeBytes(checked)
+                    java.nio.file.Files.move(pending.toPath(), target.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+                } finally {
+                    pending.delete()
+                }
+            }
+            CustomEmojiImport.Saved(target.name, displayName)
+        } catch (_: Exception) {
+            CustomEmojiImport.Failed(app.absentmotion.fonts.FontProblem.Unreadable)
+        }
+    }
+
+    private fun readEmojiDisplayName(uri: android.net.Uri): String {
+        val queried = runCatching {
+            context.contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
+                if (it.moveToFirst()) it.getString(0) else null
+            }
+        }.getOrNull()
+        val raw = queried?.takeIf { it.isNotBlank() } ?: uri.lastPathSegment
+        return raw?.substringAfterLast('/')?.substringAfterLast('\\')?.takeIf { it.isNotBlank() } ?: "emoji.ttf"
+    }
 
     private var previewCopiesState by mutableStateOf(prefs.getBoolean(app.absentmotion.media.VideoProxies.SETTING, true))
 
@@ -203,17 +398,31 @@ class AppSettings(private val context: Context) {
 
     var proxySize: Int
         get() = proxySizeState
-        set(value) { proxySizeState = value; prefs.edit().putInt(app.absentmotion.media.VideoProxies.SIZE, value).apply() }
+        set(value) {
+            proxySizeState = value
+            prefs.edit().putInt(app.absentmotion.media.VideoProxies.SIZE, value).apply()
+            app.absentmotion.media.VideoProxies.settingChanged()
+        }
+
+    private var proxyLimitState by mutableIntStateOf(app.absentmotion.media.VideoProxies.limitGb(context))
+
+    var proxyLimitGb: Int
+        get() = proxyLimitState
+        set(value) {
+            proxyLimitState = value
+            prefs.edit().putInt(app.absentmotion.media.VideoProxies.LIMIT, value).apply()
+            app.absentmotion.media.VideoProxies.limitChanged(context)
+        }
 
     private var fullMotionBlurState by mutableStateOf(prefs.getBoolean("fullMotionBlur", false))
-    private var backgroundPreviewState by mutableStateOf(prefs.getBoolean("backgroundPreview", true))
+    private var backgroundPreviewState by mutableStateOf(if (prefs.contains("backgroundPreview")) prefs.getBoolean("backgroundPreview", true) else null)
 
     var fullMotionBlur: Boolean
         get() = fullMotionBlurState
         set(value) { fullMotionBlurState = value; prefs.edit().putBoolean("fullMotionBlur", value).apply() }
 
     var backgroundPreview: Boolean
-        get() = backgroundPreviewState
+        get() = backgroundPreviewState ?: !lighterPreview
         set(value) { backgroundPreviewState = value; prefs.edit().putBoolean("backgroundPreview", value).apply() }
 
     private var highDetailModelsState by mutableStateOf(prefs.getBoolean("highDetailModels", false).also(::useModelDetail))
@@ -300,20 +509,24 @@ class AppSettings(private val context: Context) {
         get() = prefs.getBoolean("autoBackupFailed", false)
         set(value) { prefs.edit().putBoolean("autoBackupFailed", value).apply() }
 
+    var communityConnectedAt: Long
+        get() = prefs.getLong("communityConnectedAt", 0L)
+        set(value) { prefs.edit().putLong("communityConnectedAt", value).apply() }
+
     var theme: String
         get() = themeState
         set(value) {
             themeState = value
             prefs.edit().putString("theme", value).apply()
             if (value == Themes.SYSTEM) systemDarkState = app.absentmotion.platform.systemDark(context)
-            Am.palette = look()
+            show(look())
         }
 
     var systemDark: Boolean
         get() = systemDarkState
         set(value) {
             systemDarkState = value
-            if (themeState == Themes.SYSTEM) Am.palette = look()
+            if (themeState == Themes.SYSTEM) show(look())
         }
 
     val themes: List<Pair<String, UiText>>
@@ -360,7 +573,7 @@ class AppSettings(private val context: Context) {
         if (prefs.contains("toolsHidden")) app.absentmotion.ui.home.toolSet(savedTools("toolsHidden") + (app.absentmotion.ui.home.DefaultHiddenTools - knownTools()))
         else app.absentmotion.ui.home.DefaultHiddenTools,
     )
-    private var projectToolOrderState by mutableStateOf(app.absentmotion.ui.home.toolOrder(savedTools("projectToolOrder")))
+    private var projectToolOrderState by mutableStateOf(app.absentmotion.ui.home.toolOrder(savedTools("projectToolOrder"), project = true))
     private var projectToolsHiddenState by mutableStateOf(app.absentmotion.ui.home.toolSet(savedTools("projectToolsHidden")))
 
     var toolsHidden: Set<String>
@@ -372,7 +585,7 @@ class AppSettings(private val context: Context) {
 
     var projectToolOrder: List<String>
         get() = projectToolOrderState
-        set(value) { projectToolOrderState = app.absentmotion.ui.home.toolOrder(value); prefs.edit().putString("projectToolOrder", projectToolOrderState.joinToString(",")).apply() }
+        set(value) { projectToolOrderState = app.absentmotion.ui.home.toolOrder(value, project = true); prefs.edit().putString("projectToolOrder", projectToolOrderState.joinToString(",")).apply() }
 
     var projectToolsHidden: Set<String>
         get() = projectToolsHiddenState
@@ -402,6 +615,14 @@ class AppSettings(private val context: Context) {
         get() = whatsNewSeenState
         set(value) { whatsNewSeenState = value; prefs.edit().putString("whatsNewSeen", value).apply() }
 
+    var scrimCloses: Boolean
+        get() = app.absentmotion.ui.theme.Scrims.closes
+        set(value) { androidx.compose.runtime.snapshots.Snapshot.global { app.absentmotion.ui.theme.Scrims.closes = value }; prefs.edit().putBoolean("scrimCloses", value).apply() }
+
+    var allowLandscape: Boolean
+        get() = allowLandscapeState
+        set(value) { allowLandscapeState = value; prefs.edit().putBoolean("allowLandscape", value).apply() }
+
     private var tutorialStepState by mutableStateOf(prefs.getString("tutorialStep", null))
 
     var tutorialStep: String?
@@ -411,6 +632,10 @@ class AppSettings(private val context: Context) {
     var tutorialProject: String?
         get() = prefs.getString("tutorialProject", null)
         set(value) { prefs.edit().putString("tutorialProject", value).apply() }
+
+    var tutorialCourse: String?
+        get() = prefs.getString("tutorialCourse", null)
+        set(value) { prefs.edit().putString("tutorialCourse", value).apply() }
 
     var tutorialAsk: Int
         get() = prefs.getInt("tutorialAsk", 0)
@@ -431,16 +656,21 @@ class AppSettings(private val context: Context) {
             .putInt("np.fps", v.fps).putInt("np.background", v.background).apply()
 
     companion object {
+        const val LIGHTER_PREVIEW = "lighterPreview"
+        fun lighterPreview(context: Context): Boolean = context.getSharedPreferences("settings", Context.MODE_PRIVATE).let { prefs ->
+            if (prefs.contains(LIGHTER_PREVIEW)) prefs.getBoolean(LIGHTER_PREVIEW, false) else app.absentmotion.platform.weakComputer()
+        }
         val LAYER_DURATIONS = listOf(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 25, 30, 45, 60)
         fun vibrates(context: Context) = context.getSharedPreferences("settings", Context.MODE_PRIVATE).getBoolean("trimLimitVibration", true)
     }
 }
 
 enum class PreviewQuality(val divisor: Int, @StringRes val label: Int) {
-    Full(1, R.string.settings_preview_full), Half(2, R.string.settings_preview_half), Quarter(4, R.string.settings_preview_quarter);
+    Auto(1, R.string.settings_preview_auto), Full(1, R.string.settings_preview_full), Half(2, R.string.settings_preview_half), Quarter(4, R.string.settings_preview_quarter);
 
     companion object {
-        fun of(stored: String?, draft: Boolean): PreviewQuality = entries.firstOrNull { it.name == stored } ?: if (draft) Half else Full
+        fun of(stored: String?, draft: Boolean): PreviewQuality = chosen(stored, draft) ?: Full
+        fun chosen(stored: String?, draft: Boolean): PreviewQuality? = entries.firstOrNull { it.name == stored } ?: if (draft) Half else null
     }
 }
 

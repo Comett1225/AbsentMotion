@@ -61,8 +61,8 @@ class RecoveryTest {
         val before = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { _, e -> passedOn = e }
         try {
-            val handler = RecoveryHandler.install(recovery) { id to xml("in memory") }
-            assertSame(handler, RecoveryHandler.install(recovery) { id to xml("in memory") })
+            val handler = RecoveryHandler.install(recovery) { id to Scene.parse(xml("in memory")) }
+            assertSame(handler, RecoveryHandler.install(recovery) { id to Scene.parse(xml("in memory")) })
             val crash = IllegalStateException("boom")
             handler.uncaughtException(Thread.currentThread(), crash)
             assertSame(crash, passedOn)

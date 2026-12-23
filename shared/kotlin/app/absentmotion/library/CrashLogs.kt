@@ -205,6 +205,7 @@ object CrashLogs {
     @Volatile private var screen = "starting"
     @Volatile var gpu = ""
     @Volatile var display = ""
+    @Volatile var graphicsMb: () -> Long = { -1L }
     @Volatile var project: () -> Scene? = { null }
     private val crumbs = Ring<Crumb>(30)
     private val memory = Ring<MemorySample>(12)
@@ -234,12 +235,20 @@ object CrashLogs {
         publish()
         val chained = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, error ->
-            runCatching {
+            folder?.let { dir ->
                 val now = System.currentTimeMillis()
-                val what = failedDuring?.takeIf { (failed, _) -> generateSequence(error) { it.cause }.any { it === failed } }?.second ?: doing
-                val trace = runCatching { error.stackTraceToString() }.getOrDefault(error.toString())
-                val facts = runCatching { snapshot() }.getOrElse { last }
-                folder?.let { writeCrash(it, now, crashReason(error, what), "$about\nKind: Java exception on thread ${thread.name}\nDoing: $what", "${errorLines(trace)}\n\n$facts\n\n${trace.take(MaxDetail)}") }
+                val oom = generateSequence(error) { it.cause }.any { it is OutOfMemoryError }
+                val what = runCatching { failedDuring?.takeIf { (failed, _) -> generateSequence(error) { it.cause }.any { it === failed } }?.second ?: doing }.getOrDefault(doing)
+                val reason = runCatching { crashReason(error, what) }.getOrDefault(if (oom) CrashReason.Memory else CrashReason.Error)
+                val header = "$about\nKind: Java exception on thread ${thread.name}\nDoing: $what"
+                val wrote = runCatching {
+                    val trace = runCatching { error.stackTraceToString() }.getOrElse { "${error.javaClass.name}: ${error.message.orEmpty()}" }
+                    val facts = if (oom) last else runCatching { snapshot() }.getOrElse { last }
+                    writeCrash(dir, now, reason, header, "${errorLines(trace)}\n\n$facts\n\n${trace.take(MaxDetail)}")
+                }.isSuccess
+                if (!wrote) runCatching {
+                    writeCrash(dir, now, reason, header, "${error.javaClass.name}: ${error.message.orEmpty()}\n\n$last")
+                }
             }
             chained?.uncaughtException(thread, error)
         }
@@ -283,7 +292,7 @@ object CrashLogs {
         activities?.getMemoryInfo(info)
         val rss = runCatching { File("/proc/self/status").useLines { lines -> lines.first { it.startsWith("VmRSS:") }.filter(Char::isDigit).toLong() / 1024 } }
             .getOrElse { Runtime.getRuntime().run { totalMemory() - freeMemory() } shr 20 }
-        memory.add(MemorySample(rss, info.availMem shr 20, info.lowMemory))
+        memory.add(MemorySample(rss, info.availMem shr 20, info.lowMemory, runCatching { graphicsMb() }.getOrDefault(-1L)))
     }
 
     private fun gb(bytes: Long) = String.format(java.util.Locale.ROOT, "%.1f GB", bytes / 1073741824.0)
@@ -311,6 +320,10 @@ object CrashLogs {
         runCatching { project() }.getOrNull()?.let { scene ->
             val known = summarized
             lines += if (known != null && known.first === scene.node) known.second else projectSummary(scene).also { summarized = scene.node to it }
+            if (app != null) runCatching {
+                val info = ActivityManager.MemoryInfo().also { activities?.getMemoryInfo(it) }
+                likelyCause(layerCount(scene), info.totalMem shr 20, info.availMem shr 20, info.lowMemory)?.let { lines += it }
+            }
         }
         val actions = crumbs.toList()
         if (actions.isNotEmpty()) {
@@ -392,6 +405,7 @@ object CrashLogs {
         val app = context.applicationContext
         val prefs = app.getSharedPreferences("crashlogs", Context.MODE_PRIVATE)
         val dir = File(app.filesDir, "crashlogs")
+        stallFile = File(dir, "stall.txt")
         if (Build.VERSION.SDK_INT >= 30) recordExits(app, prefs, dir)
         val shown = prefs.getLong("shown", 0L)
         return crashEntries(dir).firstOrNull { it.time > shown }
@@ -426,12 +440,22 @@ object CrashLogs {
         else -> "Exit $reason"
     }
 
+    private var stallFile: File? = null
+
+    private fun stallBefore(exitTime: Long): String? = runCatching {
+        val file = stallFile?.takeIf { it.isFile } ?: return null
+        val text = file.readText()
+        val time = text.substringBefore('\n').trim().toLongOrNull() ?: return null
+        text.substringAfter('\n').takeIf { time in exitTime - 60_000..exitTime + 5_000 }?.take(MaxDetail)
+    }.getOrNull()
+
     @RequiresApi(30)
     private fun details(info: ApplicationExitInfo, before: String?): String = buildString {
         append("Exit: ").append(kindOf(info.reason)).append(", importance ").append(info.importance).append('\n')
         info.description?.takeIf { it.isNotBlank() }?.let { append("Description: ").append(it).append('\n') }
         if (info.pss > 0 || info.rss > 0) append("Memory: pss ").append(info.pss / 1024).append(" MB, rss ").append(info.rss / 1024).append(" MB\n")
         if (!before.isNullOrBlank()) append('\n').append(before).append('\n')
+        if (info.reason == ApplicationExitInfo.REASON_ANR) stallBefore(info.timestamp)?.let { append('\n').append(it) }
         val trace = runCatching { info.traceInputStream?.use { it.readAtMost(4 * MaxDetail) } }.getOrNull()
         if (trace != null && trace.isNotEmpty()) {
             append('\n')

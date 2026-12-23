@@ -52,9 +52,15 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import app.absentmotion.R
+import app.absentmotion.audio.soundUri
 import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.MultiSelect
+import app.absentmotion.editor.AlightStyleParts
+import app.absentmotion.editor.StyleClipboard
 import app.absentmotion.editor.StylePart
+import app.absentmotion.editor.canPasteStyle
+import app.absentmotion.editor.openStylePaste
+import app.absentmotion.editor.pasteStyleOnChosen
 import app.absentmotion.editor.canPaste
 import app.absentmotion.editor.chosenLayers
 import app.absentmotion.editor.copySelected
@@ -63,15 +69,12 @@ import app.absentmotion.editor.deleteSelected
 import app.absentmotion.editor.duplicateChosen
 import app.absentmotion.editor.duplicateSelected
 import app.absentmotion.editor.pasteLayer
-import app.absentmotion.editor.pasteStyleOnChosen
-import app.absentmotion.editor.StyleAll
 import app.absentmotion.editor.split
 import app.absentmotion.i18n.AppText
 import app.absentmotion.platform.BackHandler
 import app.absentmotion.platform.Hint
 import app.absentmotion.platform.linkMediaFolder
 import app.absentmotion.ui.editor.ChromeIcons
-import app.absentmotion.ui.editor.PasteLabels
 import app.absentmotion.ui.editor.ShortcutItems
 import app.absentmotion.ui.editor.TextIcons
 import app.absentmotion.ui.editor.rightClick
@@ -103,6 +106,7 @@ interface DeskMenuHost {
     fun importLink()
     fun closeProject()
     fun openHelp()
+    fun checkForUpdate()
     fun openShortcuts()
     fun openAbout()
     fun openCrashLogs()
@@ -117,7 +121,8 @@ fun deskMenus(host: DeskMenuHost): List<DeskMenuItem> {
     val editor = host.editor
     val chosen = editor?.chosenLayers?.isNotEmpty() == true
     val picked = editor?.selectedId != null || MultiSelect.active
-    val style = chosen && editor.canPaste
+    val style = editor?.canPasteStyle == true
+    val snapshot = StyleClipboard.snapshot
     val linked = host.linkedFolders
     val view = host.view
     val quit = host.quit
@@ -143,12 +148,35 @@ fun deskMenus(host: DeskMenuHost): List<DeskMenuItem> {
             DeskMenuItem(t(R.string.desk_menu_cut_layer), chosen, action = Shortcut.Cut) { editor?.let { it.copySelected(); if (MultiSelect.active) it.deleteChosen() else it.deleteSelected() } },
             DeskMenuItem(t(R.string.desk_menu_copy_layer), chosen, action = Shortcut.Copy) { editor?.copySelected() },
             DeskMenuItem(t(R.string.desk_menu_paste_layer), editor != null, action = Shortcut.Paste) { editor?.pasteLayer() },
-            DeskMenuItem(t(R.string.menu_paste_style), style, children = (StylePart.entries.map { t(PasteLabels.getValue(it)) to setOf(it) } +
-                (t(R.string.structure_paste_style) to StyleAll)).map { (label, parts) ->
-                DeskMenuItem(label, style) { editor?.let { styleToast(host.context, it.pasteStyleOnChosen(parts), onto = MultiSelect.active) } }
-            }),
+            DeskMenuItem(
+                t(R.string.menu_paste_style),
+                style,
+                children = buildList {
+                    add(DeskMenuItem(t(R.string.menu_paste_style), style, menuKey(Shortcut.PasteStyle), action = Shortcut.PasteStyle) {
+                        editor?.let { styleToast(host.context, it.pasteStyleOnChosen(), onto = MultiSelect.active) }
+                    })
+                    add(DeskMenuItem(t(R.string.style_options) + "…", style) { editor?.openStylePaste() })
+                    add(separator)
+                    for (part in AlightStyleParts) {
+                        val partEnabled = style && snapshot?.isOffered(part) == true
+                        add(DeskMenuItem(t(part.label), partEnabled) {
+                            editor?.let { styleToast(host.context, it.pasteStyleOnChosen(setOf(part)), onto = MultiSelect.active) }
+                        })
+                    }
+                    if (snapshot?.hasMotions == true) {
+                        add(DeskMenuItem(t(StylePart.Motions.label), style) {
+                            editor?.let { styleToast(host.context, it.pasteStyleOnChosen(setOf(StylePart.Motions)), onto = MultiSelect.active) }
+                        })
+                    }
+                },
+            ),
             DeskMenuItem(t(R.string.home_duplicate), picked, action = Shortcut.Duplicate) { editor?.let { if (MultiSelect.active) it.duplicateChosen() else it.duplicateSelected() } },
             DeskMenuItem(t(R.string.timeline_split), picked, action = Shortcut.Split) { editor?.split() },
+            DeskMenuItem(t(R.string.a11y_trim_start), picked, action = Shortcut.TrimStart) { editor?.let { DeskShortcuts.run(it, Shortcut.TrimStart) {} } },
+            DeskMenuItem(t(R.string.a11y_trim_end), picked, action = Shortcut.TrimEnd) { editor?.let { DeskShortcuts.run(it, Shortcut.TrimEnd) {} } },
+            DeskMenuItem(t(R.string.beat_markers_title) + "…", editor?.selectedLayer?.let { it.soundUri != null } == true && !MultiSelect.active, menuKey(Shortcut.BeatMarkers), action = Shortcut.BeatMarkers) { editor?.let { DeskShortcuts.run(it, Shortcut.BeatMarkers) {} } },
+            DeskMenuItem(t(R.string.beat_link) + "…", editor?.selectedLayer?.let { it.soundUri != null } == true && !MultiSelect.active, menuKey(Shortcut.BeatLink), action = Shortcut.BeatLink) { editor?.let { DeskShortcuts.run(it, Shortcut.BeatLink) {} } },
+            DeskMenuItem(t(R.string.quick_effects_title) + "…", picked, menuKey(Shortcut.QuickEffects), action = Shortcut.QuickEffects) { editor?.let { DeskShortcuts.run(it, Shortcut.QuickEffects) {} } },
             DeskMenuItem(t(R.string.delete), picked, action = Shortcut.Delete) { editor?.let { if (MultiSelect.active) it.deleteChosen() else it.deleteSelected() } },
         )),
         if (view.isEmpty()) null else DeskMenuItem(t(R.string.desk_menu_view), children = view),
@@ -162,8 +190,9 @@ fun deskMenus(host: DeskMenuHost): List<DeskMenuItem> {
         )),
         DeskMenuItem(t(R.string.settings_help), children = listOf(
             DeskMenuItem(t(R.string.desk_menu_help)) { host.openHelp() },
+            DeskMenuItem(t(R.string.update_check_now)) { host.checkForUpdate() },
             DeskMenuItem(t(R.string.desk_shortcuts)) { host.openShortcuts() },
-            DeskMenuItem(t(R.string.desk_menu_about)) { host.openAbout() },
+            DeskMenuItem(t(R.string.settings_about)) { host.openAbout() },
             DeskMenuItem(t(R.string.desk_menu_crash_logs)) { host.openCrashLogs() },
         )),
     )
@@ -245,8 +274,9 @@ private fun DeskMenuPopup(menus: List<DeskMenuItem>, light: Boolean, run: (() ->
     val entered = rememberUpdatedState<(Int, Int) -> Unit> { level, index -> hoverAt(level, index) }
     DisposableEffect(Unit) {
         val before = DeskShortcuts.viewer
-        DeskShortcuts.viewer = { keys.value(it) }
-        onDispose { DeskShortcuts.viewer = before }
+        val mine: (KeyEvent) -> Boolean = { keys.value(it) }
+        DeskShortcuts.viewer = mine
+        onDispose { if (DeskShortcuts.viewer === mine) DeskShortcuts.viewer = before }
     }
     val surface = if (light) Am.Card else Am.Field
     val edge = if (light) Am.HomeLine else Am.Line

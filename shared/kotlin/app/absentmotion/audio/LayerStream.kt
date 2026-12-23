@@ -245,7 +245,7 @@ internal class LayerStream(val uri: String, startMs: Double, val loopMs: Double?
 
     fun mix(
         dst: FloatArray, from: Int, to: Int, posMs: Double, stepMs: Double, g0: Float, g1: Float, quality: Int,
-        clipMs0: Double, dtMs: Double, clipLenMs: Double, waitUntil: Long = 0, keepPitch: Boolean = false,
+        clipMs0: Double, dtMs: Double, clipLenMs: Double, waitUntil: Long = 0, pitchMs: Double = 0.0, gains: FloatArray? = null,
     ): Boolean {
         val r = rate
         val count = to - from
@@ -256,7 +256,7 @@ internal class LayerStream(val uri: String, startMs: Double, val loopMs: Double?
         }
         val pos0 = posMs * r / 1000.0
         val step = stepMs * r / 1000.0
-        voice.begin(pos0, step, count, if (keepPitch) dtMs * r / 1000.0 else 0.0)
+        voice.begin(pos0, step, count, pitchMs * r / 1000.0)
         val ok = lock.withLock {
             keepFrom = voice.base - KEEP
             changed.signalAll()
@@ -273,22 +273,51 @@ internal class LayerStream(val uri: String, startMs: Double, val loopMs: Double?
             true
         }
         if (!ok) { voice.ready = false; return false }
-        voice.render(dst, from, count, pos0, step, g0, g1, quality, clipMs0, dtMs, clipLenMs)
+        voice.render(dst, from, count, pos0, step, g0, g1, quality, clipMs0, dtMs, clipLenMs, gains)
         return true
     }
 
     private fun copyWindow(base: Long, frames: Int, out: FloatArray, includePrevious: Boolean = false) {
-        for (i in 0 until frames) {
-            val abs = base + i
-            if ((valid || includePrevious) && abs >= 0 && abs >= startAbs && abs < endAbs) {
-                val at = (abs % cap).toInt() * 2
-                out[2 * i] = ring[at] * INV
-                out[2 * i + 1] = ring[at + 1] * INV
-            } else if (abs >= headStart && abs < headEnd) {
-                val at = (abs - headStart).toInt() * 2
-                out[2 * i] = head[at] * INV
-                out[2 * i + 1] = head[at + 1] * INV
-            } else { out[2 * i] = 0f; out[2 * i + 1] = 0f }
+        val end = base + frames
+        out.fill(0f, 0, 2 * frames)
+        val ringLo = if (valid || includePrevious) maxOf(base, startAbs, 0L) else 0L
+        val ringHi = if (valid || includePrevious) minOf(end, endAbs) else 0L
+        if (ringLo < ringHi && cap > 0) {
+            var oi = ((ringLo - base) * 2).toInt()
+            var ai = (ringLo % cap).toInt() * 2
+            var left = (ringHi - ringLo).toInt()
+            while (left > 0) {
+                val part = minOf(left, cap - ai / 2)
+                var k = 0
+                while (k < part) {
+                    out[oi] = ring[ai] * INV
+                    out[oi + 1] = ring[ai + 1] * INV
+                    oi += 2; ai += 2; k++
+                }
+                ai = 0
+                left -= part
+            }
+        }
+        val headLo = maxOf(base, headStart, 0L)
+        val headHi = minOf(end, headEnd)
+        if (headLo < headHi) {
+            if (ringLo >= ringHi) copyHead(base, headLo, headHi, out)
+            else {
+                if (headLo < ringLo) copyHead(base, headLo, minOf(headHi, ringLo), out)
+                if (headHi > ringHi) copyHead(base, maxOf(headLo, ringHi), headHi, out)
+            }
+        }
+    }
+
+    private fun copyHead(base: Long, lo: Long, hi: Long, out: FloatArray) {
+        if (lo >= hi) return
+        var oi = ((lo - base) * 2).toInt()
+        var ai = ((lo - headStart) * 2).toInt()
+        var left = (hi - lo).toInt()
+        while (left-- > 0) {
+            out[oi] = head[ai] * INV
+            out[oi + 1] = head[ai + 1] * INV
+            oi += 2; ai += 2
         }
     }
 
@@ -312,25 +341,25 @@ internal class LayerStream(val uri: String, startMs: Double, val loopMs: Double?
 internal fun List<AudioClip>.audibleAfter(startMs: Double, sound: (String) -> Boolean?): Boolean = any { it.endMs > startMs && sound(it.uri) != false }
 
 internal fun mixStreams(
-    clips: List<AudioClip>, out: FloatArray, frames: Int, t0: Double, rate: Int, quality: Int, rack: FxRack,
+    clips: List<AudioClip>, out: FloatArray, frames: Int, t0: Double, rate: Int, quality: Int, rack: FxRack, speed: Double = 1.0,
     stream: (AudioClip) -> LayerStream?,
 ) {
     java.util.Arrays.fill(out, 0, 2 * frames, 0f)
-    val dt = 1000.0 / rate
+    val dt = 1000.0 * speed / rate
     val waitUntil = System.nanoTime() + 4_000_000L
     for (clip in clips) {
-        stream(clip)?.let { clip.resolveDuration(it.durationUs) }
+        val source = stream(clip)
+        source?.let { clip.resolveDuration(it.durationUs) }
         val dst = rack.target(clip, out, frames)
         var rendered = false
         var next = 0
-        while (true) {
+        while (source != null) {
             val span = clip.span(t0, frames, dt, next) ?: break
             next = span.to
-            val source = stream(clip) ?: break
             if (!span.inMedia) { source.restart(); continue }
-            if (source.mix(dst, span.from, span.to, span.pos, span.step, span.g0, span.g1, quality, span.clipMs0, dt, span.lengthMs, waitUntil, clip.keepPitch)) rendered = true
+            if (source.mix(dst, span.from, span.to, span.pos, span.step, span.g0, span.g1, quality, span.clipMs0, dt, span.lengthMs, waitUntil, if (clip.keepPitch) 1000.0 / rate else 0.0, span.gains)) rendered = true
         }
-        rack.finish(clip, out, frames, rendered)
+        rack.finish(clip, out, frames, rendered, t0)
     }
     rack.sweep()
 }

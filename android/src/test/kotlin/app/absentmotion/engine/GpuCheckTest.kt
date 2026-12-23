@@ -10,10 +10,11 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class GpuCheckTest {
-    private fun picture(mix: Int, color: (Int, Int) -> IntArray) = ByteArray(64 * 64 * 4).also { px ->
+    private fun picture(mix: Int, stroke: Boolean = true, color: (Int, Int) -> IntArray) = ByteArray(64 * 64 * 4).also { px ->
         for (y in 0 until 64) for (x in 0 until 64) {
             var c = color(x, y)
             if (y >= 48) c = IntArray(3) { (c[it] + 255 * mix / 100) * 100 / (100 + mix) }
+            if (stroke && x in 18..46 && y in 1..7) c = intArrayOf(255, 255, 0)
             for (k in 0..2) px[(y * 64 + x) * 4 + k] = c[k].toByte()
             px[(y * 64 + x) * 4 + 3] = -1
         }
@@ -28,7 +29,9 @@ class GpuCheckTest {
         }
     }
 
-    @Test fun rightPictureMatches() = assertTrue(GpuCheck.matches(picture(100, quad)))
+    @Test fun rightPictureMatches() = assertTrue(GpuCheck.matches(picture(100, color = quad)))
+
+    @Test fun missingStrokeFails() = assertFalse(GpuCheck.matches(picture(100, stroke = false, color = quad)))
 
     @Test fun whitePictureFails() = assertFalse(GpuCheck.matches(picture(0) { _, _ -> intArrayOf(255, 255, 255) }))
 
@@ -38,7 +41,7 @@ class GpuCheckTest {
 
     @Test fun oldMaliAndPowerVrStartWithOpenGl() {
         listOf("5045\tMali-G52 MC2", "5045\tMali-G51", "5045\tMali-G31 MP2", "5045\tMali-T880 MP12",
-            "4112\tPowerVR Rogue GE8320", "4112\tPowerVR B-Series BXM-8-256", "20803\tAdreno (TM) 735").forEach { assertTrue(it, GpuCheck.vulkanRisky(it)) }
+            "4112\tPowerVR Rogue GE8320", "4112\tPowerVR B-Series BXM-8-256", "20803\tAdreno (TM) 735", "20803\tAdreno 735").forEach { assertTrue(it, GpuCheck.vulkanRisky(it)) }
         listOf("5045\tMali-G57 MC2", "5045\tMali-G510", "5045\tMali-G310", "5045\tMali-G76 MP10", "5045\tMali-G715-Immortalis MC11",
             "4112\tPowerVR D-Series DXT-48-1536", "20803\tAdreno (TM) 740", "20803\tAdreno (TM) 7350", "20803\tAdreno (TM) 840", "20803\tAdreno (TM) 750", "6880\tSwiftShader Device (Subzero)",
             "garbage", null).forEach { assertFalse("$it", GpuCheck.vulkanRisky(it)) }

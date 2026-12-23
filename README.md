@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/Comett1225/AbsentMotion/releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/Comett1225/AbsentMotion?label=latest%20version&style=for-the-badge&color=f07850"></a>
   <a href="https://github.com/Comett1225/AbsentMotion/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/Comett1225/AbsentMotion/total?label=downloads&style=for-the-badge&color=2b2b33"></a>
-  <a href="LICENSE"><img alt="Licence: GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-2b2b33?style=for-the-badge"></a>
+  <a href="LICENSE"><img alt="Licence: Apache-2.0" src="https://img.shields.io/badge/licence-Apache--2.0-2b2b33?style=for-the-badge"></a>
   <a href="#requirements"><img alt="Android 8 and newer" src="https://img.shields.io/badge/Android-8%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a>
 </p>
 <p align="center">
@@ -20,13 +20,13 @@
   <a href="https://github.com/Comett1225/AbsentMotion/releases"><img alt="All versions" src="https://img.shields.io/badge/All-versions-2b2b33?style=for-the-badge"></a>
 </p>
 <p align="center">
-  <a href="https://discord.gg/xXEHj8Sx8X"><img alt="Join the Discord" src="https://img.shields.io/badge/Discord-join%20the%20server-5865F2?style=for-the-badge&logo=discord&logoColor=white"></a>
+  <a href="https://discord.gg/xXEHj8Sx8X"><img alt="Join the Discord" src="https://img.shields.io/badge/Discord-Join%20the%20AbsentMotion%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white"></a>
   <br>
   <sub>Found a bug or have an idea? Come tell us on Discord.</sub>
 </p>
 
 AbsentMotion is a free, open-source alternative to CapCut and Alight Motion: a motion graphics, animation and video
-editor for Android phones and Chromebooks, with desktop versions for Mac, Windows and Linux from 5.0. Everything runs on your device and it works without
+editor for Android phones, tablets and Chromebooks, iPhone and iPad, and Mac, Windows and Linux computers. Everything runs on your device and it works without
 an internet connection. There is no subscription, no account and no advertising, and your projects never leave your device.
 
 <p align="center">
@@ -37,8 +37,6 @@ an internet connection. There is no subscription, no account and no advertising,
 <p align="center"><sub>Photo: Ruby Mountain reflected in Diablo Lake, public domain (CC0), Wikimedia Commons.</sub></p>
 
 ## What it does
-
-**Faster than Alight Motion:** with the same heavy project on the same phone, AbsentMotion 4.0 started about 5 times faster, opened the project about 3 times faster and exported it in about a quarter less time.
 
 <details>
 <summary><strong>Layers and a timeline</strong></summary>
@@ -55,16 +53,16 @@ Any value (position, size, rotation, 3D tilt, skew, opacity, colour, shape and e
 </details>
 
 <details>
-<summary><strong>213 effects</strong></summary>
+<summary><strong>251 effects</strong></summary>
 
-Colour, blur, distort, stylize, noise, keying, Move (Auto-Shake, Oscillate, Swing, Spin, Random Displacement, Random Jitter, Pulse, Echo, Offset, Move Along Path, true motion blur, Parenting Helper, Scale Assist), Repeat (linear, radial, grid, along a path, scatter, with a delay and random variation per copy), 3D objects (cube, sphere, torus, prisms, raster extrude and more), Text (typewriter reveal, per-letter transforms, shaking letters, talking blips, font weight, scramble, count up, timecode), ASCII art, Copy Background (an adjustment layer), VHS, Datamosh, Glass, Displacement Map and many more, with animated previews, presets and a "New" category. [Check out all the effects](https://absentmotion.com/effects/index.html).
+Colour, blur, distort, stylize, noise, keying, Move (Auto-Shake, Oscillate, Swing, Spin, Random Displacement, Random Jitter, Pulse, Echo, Offset, Move Along Path, true motion blur, Parenting Helper, Scale Assist), Repeat (linear, radial, grid, along a path, scatter, with a delay and random variation per copy), 3D objects (cube, sphere, torus, prisms, raster extrude and more), Text (typewriter reveal, per-letter transforms, shaking letters, talking blips, font weight, scramble, count up, timecode), ASCII art, Copy Background (an adjustment layer), VHS, Datamosh, Glass, Displacement Map and many more, with animated previews, presets and a "New" category. More effects come in packs from **More Effects** and the **Community**, made by creators and signed by AbsentMotion. [Check out all the effects](https://absentmotion.com/effects/index.html).
 
 </details>
 
 <details>
 <summary><strong>Transitions and animations</strong></summary>
 
-One-tap transitions between clips and In / Out / Loop animations for any layer, written as ordinary keyframes you can edit.
+One-tap transitions between clips (sorted into Basic, Slide, Wipe, Zoom & Spin, Blur, Light & Colour, Shake and Glitch) and dozens of In / Out / Loop animations for any layer, written as ordinary keyframes you can edit. **Loops** repeat or ping-pong any keyframed setting, and **Bone Dynamics** makes hair, tails and clothes on rigged models trail behind their bones.
 
 </details>
 
@@ -85,7 +83,7 @@ Text layers with spacing and alignment, 50 fonts built in and 100 more to downlo
 <details>
 <summary><strong>Video tools</strong></summary>
 
-Speed ramps with presets and freeze frames, motion tracking, background removal for photos and videos, frame blending and optical-flow slow motion, preview copies for heavy 4K videos, and an in-app camera.
+Speed ramps with presets and freeze frames, motion tracking, Face Tracking and Object Tracking (keeps a person, character or car in frame), background removal for photos and videos, **Split into layers** (AI puts each part of a picture on its own layer), **Smooth Slowmo** (AI slow motion down to 0.1x), frame blending and optical-flow slow motion, preview copies for heavy 4K videos, and an in-app camera.
 
 </details>
 
@@ -106,21 +104,21 @@ Open `.fla` files from Flash CS5 and later: shapes, symbols, pictures, classic t
 <details>
 <summary><strong>Audio</strong></summary>
 
-Audio layers and the sound of video clips, a waveform view, volume, audio effects (EQ, filters, reverb, echo, compressor, noise gate, limiter, with presets), beat detection (Mark Beats) and noise reduction.
+Audio layers and the sound of video clips, a waveform view, volume, audio effects (EQ, filters, reverb, echo, compressor, noise gate, limiter, bass boost, with presets and keyframes), volume up to 500%, **Beat Markers** with a live waveform and BPM, **Beat Link** (beats drive a layer's size, shake, rotation or flash) and AI noise reduction.
 
 </details>
 
 <details>
 <summary><strong>Offline text to speech and auto captions</strong></summary>
 
-**Offline text to speech** with the voices already on the device, and **auto captions** with on-device speech recognition (whisper.cpp; the speech model is downloaded once, after the app tells you its size).
+**Offline text to speech** with the voices already on the device, and **auto captions** with on-device speech recognition in 31 languages (whisper.cpp; the speech model is downloaded once, after the app tells you its size).
 
 </details>
 
 <details>
 <summary><strong>Export</strong></summary>
 
-MP4, MOV, MKV or WebM video (H.264, HEVC, AV1, VP9 or APV, as the phone supports), audio settings, audio only (WAV, FLAC, M4A, OGG or MP3), animated GIF, image sequences and single frames, with a time estimate, a storage check, protection when the phone is hot and a check of every finished video and audio file.
+MP4, MOV, MKV or WebM video (H.264, HEVC, AV1, VP9 or APV, as the phone supports, and ProRes on computers), transparent WebM and MOV videos, audio settings, audio only (WAV, FLAC, M4A, OGG or MP3), animated GIF, image sequences and single frames, with a time estimate, a storage check, protection when the phone is hot and a check of every finished video and audio file.
 
 </details>
 
@@ -134,14 +132,14 @@ MP4, MOV, MKV or WebM video (H.264, HEVC, AV1, VP9 or APV, as the phone supports
 <details>
 <summary><strong>Tablets, Chromebooks and computers</strong></summary>
 
-Layouts for big tablet screens in portrait and landscape, with panels beside the preview. Chromebooks run the Android app, with their own files for Intel and AMD chips. From 5.0 there is a desktop version for Macs (Apple silicon and Intel), Windows and Linux (`.deb`, AppImage and `.tar.gz`, arm64 and x86_64): the same editor, effects and export with a mouse timeline, right-click menus, keyboard shortcuts and drag and drop.
+Layouts for big tablet screens in portrait and landscape, with panels beside the preview. Chromebooks run the Android app, with their own files for Intel and AMD chips. There is a desktop version for Macs (Apple silicon and Intel), Windows and Linux (`.deb`, AppImage and `.tar.gz` for x86_64): the same editor, effects and export with a mouse timeline, right-click menus, keyboard shortcuts, Quick Effects search (Shift+Space) and drag and drop. The iPhone and iPad app is the same editor too, with iOS's own bars, Photos, Files and the camera.
 
 </details>
 
 <details>
 <summary><strong>Safe projects</strong></summary>
 
-Automatic version history, crash recovery, crash logs that say in one sentence what happened, imported media copied into the project and one-tap backup of every project to a folder that survives reinstalling.
+Automatic version history, crash recovery, crash logs that say in one sentence what happened, imported media copied into the project and one-tap backup of every project to a folder that survives reinstalling, or to a WebDAV server (Nextcloud, ownCloud and others).
 
 </details>
 
@@ -167,10 +165,7 @@ without Optical flow High, AI Smooth, AI Enhance and AI background removal 2.0.
 There are two builds: `foss`, which contains no Google libraries at all, and `compat`, the Compatible build of `foss`
 (with a 32-bit file). The `play` build ended with 4.4; Play installs move to `foss` when they update.
 
-Not sure about your phone? The [phone checker](https://absentmotion.com/phone-checker.html) tells you
-which build to download.
-
-The desktop version runs on Macs with Apple silicon (`-macos-arm64.dmg`) or an Intel chip (`-macos-x64.dmg`) from macOS 11, on 64-bit Windows 10 and 11 with an Intel or AMD chip (`-windows-x64.msi`), and on Linux (`.deb`, AppImage and `.tar.gz`, `arm64` and `x86_64`) with glibc 2.35 or newer: Ubuntu 22.04, Debian 12 and later.
+The desktop version runs on Macs with Apple silicon (`-macos-arm64.dmg`) or an Intel chip (`-macos-x64.dmg`) from macOS 11, on 64-bit Windows 10 and 11 with an Intel or AMD chip (`-windows-x64-setup.exe`), and on Linux (`.deb`, AppImage and `.tar.gz`, `x86_64`) with glibc 2.35 or newer: Ubuntu 22.04, Debian 12 and later. iPhones and iPads need iOS or iPadOS 17 or newer.
 
 ## Install on a Mac
 
@@ -189,14 +184,19 @@ After that it starts like any other app. Updates are offered inside the app: **S
 
 ## Install on Windows
 
-Download `AbsentMotion-*-windows-x64.msi` and open it. If your browser says the file isn't commonly downloaded, choose to
+Download `AbsentMotion-*-windows-x64-setup.exe` and open it. If your browser says the file isn't commonly downloaded, choose to
 keep it. It installs for your user only, without administrator rights, and adds AbsentMotion to the Start menu and the
 desktop. The installer is not signed, so Windows may say it protected your PC: click **More info**, then **Run anyway**. The first start after installing can take a little longer while Windows checks
 the new files. Remove it in **Settings** > **Apps**; your projects stay. Updates are offered inside the app: **Settings** > **Updates** > **Download update** > **Install and restart** saves your project, installs the new version for your user and opens it again.
 
+## Install on iPhone and iPad
+
+Download `AbsentMotion-*-ios.ipa` on an iPhone or iPad with iOS or iPadOS 17 or newer. It is the same app. The file is not
+from the App Store, so install it with a sideloading app such as AltStore, SideStore, Sideloadly or Feather.
+
 ## Install on Linux
 
-Every release has three Linux files, for `x86_64` and `arm64`. They need glibc 2.35 or newer: Ubuntu 22.04, Debian 12,
+Every release has three Linux files, for `x86_64`. They need glibc 2.35 or newer: Ubuntu 22.04, Debian 12,
 Linux Mint 21, Fedora 36 or newer, and current Arch, Manjaro, EndeavourOS and openSUSE Tumbleweed. Pick one:
 
 **AppImage** (any distribution, nothing to install):
@@ -257,9 +257,7 @@ On another chip or an older system, build it from source ([`docs/BUILD.md`](docs
 
 [Go here for the full roadmap.](https://absentmotion.com/roadmap.html)
 
-### 6.0
-
-- An IPA file for sideloading on iPhones and iPads.
+- **6.0:** the iPhone and iPad app rewritten natively in Swift on top of the shared C++ engine, a 16-bit or 24-bit choice for FLAC audio export, voiceover recording while the video plays, loudness normalisation on export, more physics effects, proxy files for 4K editing, a pre-render that updates itself after changes, and a documented Tools API.
 
 ## Updates to AbsentMotion
 
@@ -294,28 +292,18 @@ source. See [`docs/BUILD.md`](docs/BUILD.md).
 Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by
 [SignPath Foundation](https://signpath.org/).
 
-- **What is signed:** the Windows files built from this repository by its GitHub Actions workflow
-  [`.github/workflows/windows.yml`](.github/workflows/windows.yml): the app `AbsentMotion.exe`, its engine `amdesktop.dll`,
-  its updater `AbsentMotionSetup.exe`, the setup program (`-windows-x64-setup.exe`) and the installer (`-windows-x64.msi`).
-  Files made by other projects that ship inside the app, such as the Java runtime and Skiko from JetBrains, are not signed
-  with this certificate. Windows shows SignPath Foundation as the publisher of the signed files.
+- **Status:** releases are not signed yet. Signing starts with the first release after SignPath Foundation has issued the
+  project's certificate.
+- **What is signed:** the Windows files built from this repository by its
+  [GitHub Actions workflow](.github/workflows/windows.yml): the app launcher
+  `AbsentMotion.exe`, the engine `amdesktop.dll`, the updater `AbsentMotionSetup.exe` and the setup program
+  (`-windows-x64-setup.exe`). Files made by other projects that ship inside the app are not signed with this certificate:
+  the Java runtime's files are signed by JetBrains and Microsoft, and Skiko's `skiko-windows-x64.dll` (JetBrains) comes
+  unsigned from its project.
 - **Committers and reviewers:** the [repository](https://github.com/Comett1225/AbsentMotion) owner. Changes from anyone else
   come as pull requests and are reviewed by the owner before they are merged.
 - **Approvers:** the repository owner approves every release signing request by hand.
-- **Privacy:** see the [privacy policy](PRIVACY.md). The app has no account, analytics, telemetry or crash reporting and
-  uploads nothing. It goes online only for:
-  - the update check, while "Check for a new version each time the app opens" is on (the app asks once) or when you tap
-    Check for update; while that switch is on it also reads this README for the feedback links and, with Community effect
-    packs installed, checks them for changes once a day
-  - an update you chose to download
-  - Google Fonts, when you search or pick a font, or open a project that uses one not yet on the device
-  - the models of the AI tools and captions, the first time you use them, after showing their size
-  - the Community tab, after you press Connect
-  - the Video Downloader, when you use it, and project links you enter
-
-  These are plain HTTPS downloads from GitHub, Google Fonts, Hugging Face, python.org (the Video Downloader on Android) and
-  the sites of the links you give. Send between devices goes straight between your own devices on your local network,
-  encrypted.
+- **Privacy:** see the [privacy policy](PRIVACY.md) and the [code signing page](https://absentmotion.com/code-signing.html).
 
 ## Contributing and security
 
@@ -325,17 +313,30 @@ Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before opening a pull request. To repo
 ## Credits
 
 Thanks to [TrueMotion](https://github.com/Mushroom65/TrueMotion) by Mushroom65, a project based on AbsentMotion, for feature
-ideas, including the Particles effect planned for 4.4.
+ideas, including the Particles effect.
 
 Thanks to [Absent Motion Pro](https://github.com/duplexspy/AbsentMotion-pro) by duplexspy, a project based on AbsentMotion,
 for suggesting online font search.
 
+Thanks to [AbsentMotion](https://github.com/skybord32222/AbsentMotion) by skybord32222, a project based on AbsentMotion, for the
+physics code that Text Physics is built on.
+
 Thanks to [dexkaua](https://github.com/dexkaua/AbsentMotionteste/tree/codex/font-library-desktop) for the desktop font library
-work that informed the font import fixes.
+work that informed the font import fixes, and for the [selective Paste Style](https://github.com/dexkaua/AbsentMotion/tree/codex/selective-paste-style)
+work that Paste Style options are based on.
+
+Thanks to [krutkrutaya](https://github.com/krutkrutaya), [sanzydev](https://github.com/sanzydev) and [Hada45](https://github.com/Hada45)
+for the features and fixes they contributed, listed in each release's notes.
+
+Thanks to platinumcm ([discord.gg/devizon](https://discord.gg/devizon)) for the preview cache and editing speed-ups they measured
+and shared, and for the ideas behind the sharp paused frame, the Smart Edge mask brush and the proxy storage limit.
 
 ## Licence
 
-AbsentMotion 5.0 and later is released under the [GNU General Public License v3.0](LICENSE) (GPL-3.0). Version 4.x and
-earlier stay under the Apache License 2.0. See [`NOTICE`](NOTICE) and
-[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for the third-party software it uses (Skia, whisper.cpp, RNNoise,
-AndroidX Compose and others) and their licences.
+AbsentMotion 5.5 and later is released under the [Apache License 2.0](LICENSE). You may use, change and share it, also in
+closed-source apps, as long as you keep [`NOTICE`](NOTICE) and show its credit, "Based on AbsentMotion by the AbsentMotion
+authors, https://github.com/Comett1225/AbsentMotion", where your app lists licences or credits. Versions 5.0 to 5.4.6 were
+released under the GNU General Public License v3.0 (GPL-3.0) and stay under it; 4.x and earlier were released under the
+Apache License 2.0. Some media decoders in FFamp are based on FFmpeg and stay under the LGPL (listed in FFamp's
+`LGPL_FILES.md`). See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for the third-party software it uses (Skia,
+whisper.cpp, RNNoise, AndroidX Compose and others) and their licences.

@@ -54,7 +54,7 @@ internal fun stabLevel(effect: XmlNode): Int = effect.effectProperty("stabilizat
 private fun Layer.steadyFrames(scene: Scene): List<Int> = (scene.firstShownFrame(startTime)..scene.lastShownFrame(endTime)).toList()
 
 internal fun Scene.stabKey(layer: Layer, effect: XmlNode): String = listOf(
-    fps, layer.endTime - layer.startTime, layer.mediaFill?.uri, layer.node["inTime"], layer.node["outTime"], layer.node["speed"], layer.node["loop"],
+    fps, layer.startTime, layer.endTime - layer.startTime, layer.mediaFill?.uri, layer.node["inTime"], layer.node["outTime"], layer.node["speed"], layer.node["loop"],
     layer.node["loopIn"], layer.node.child("speedMap"), layer.node.child("timeRemap"),
     layer.effects.firstOrNull { it["id"] == "absent.timequant" && it["hidden"] != "true" }, stabLevel(effect),
 ).hashCode().toUInt().toString(16)

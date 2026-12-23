@@ -1,0 +1,137 @@
+{
+ "id": "vaporize",
+ "name": "Vaporize",
+ "category": "opacity",
+ "since": "5.6.3",
+ "description": "Erases the layer from top to bottom in discrete rows and turns the erased silhouette into drifting pixel specks or scattering horizontal streaks that float beyond the layer bounds and fade out.",
+ "params": [
+  {
+   "id": "style",
+   "label": "Style",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Dust",
+    "Lines"
+   ]
+  },
+  {
+   "id": "progress",
+   "label": "Progress",
+   "type": "float",
+   "default": 0.4,
+   "min": 0,
+   "max": 1,
+   "step": 0.005,
+   "percent": true
+  },
+  {
+   "id": "pixelSize",
+   "label": "Pixel Size",
+   "type": "float",
+   "default": 2,
+   "min": 1,
+   "max": 8,
+   "step": 0.5,
+   "pixels": true
+  },
+  {
+   "id": "speckSize",
+   "label": "Speck Size",
+   "type": "float",
+   "default": 2,
+   "min": 1,
+   "max": 4,
+   "step": 1
+  },
+  {
+   "id": "linesPerStep",
+   "label": "Lines per Step",
+   "type": "float",
+   "default": 4,
+   "min": 1,
+   "max": 16,
+   "step": 1
+  },
+  {
+   "id": "driftAngle",
+   "label": "Drift Direction",
+   "type": "angle",
+   "default": -90,
+   "min": -180,
+   "max": 180,
+   "step": 1
+  },
+  {
+   "id": "driftDistance",
+   "label": "Drift Distance",
+   "type": "float",
+   "default": 40,
+   "min": 10,
+   "max": 200,
+   "step": 1,
+   "pixels": true
+  },
+  {
+   "id": "speckLife",
+   "label": "Speck Life",
+   "type": "float",
+   "default": 0.4,
+   "min": 0.1,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "density",
+   "label": "Density",
+   "type": "float",
+   "default": 0.6,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "colorMode",
+   "label": "Color Mode",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Dust Color",
+    "Sprite Color"
+   ]
+  },
+  {
+   "id": "dustColor",
+   "label": "Dust Color",
+   "type": "color",
+   "default": "#ffffff",
+   "when": {
+    "colorMode": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "edgeSoftness",
+   "label": "Edge Softness",
+   "type": "float",
+   "default": 0.25,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "seed",
+   "label": "Seed",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 1000,
+   "step": 1
+  }
+ ],
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float style;\nuniform float progress;\nuniform float pixelSize;\nuniform float speckSize;\nuniform float linesPerStep;\nuniform float driftAngle;\nuniform float driftDistance;\nuniform float speckLife;\nuniform float density;\nuniform float colorMode;\nlayout(color) uniform half4 dustColor;\nuniform float edgeSoftness;\nuniform float seed;\n\nfloat hash12(float2 p) {\n    float3 q = fract(float3(p.xyx) * 0.1031);\n    q += dot(q, q.yzx + 33.33);\n    return fract((q.x + q.y) * q.z);\n}\n\nfloat colRag(float xPx, float px) {\n    float col = floor(xPx / px);\n    return (hash12(float2(col * 1.73 + 3.0, seed * 3.7 + 11.1)) - 0.5) * edgeSoftness * 20.0 * px;\n}\n\nhalf4 main(float2 coord) {\n    if (progress <= 0.0005) return image.eval(coord);\n    float2 sz = max(size, float2(1.0));\n    float px = max(pixelSize, 1.0);\n    float sp = clamp(speckSize, 1.0, 4.0) * px;\n    float life = clamp(speckLife, 0.1, 1.0);\n    float hLife = max(sz.y * life, px * 4.0);\n    float stepPx = max(floor(linesPerStep + 0.5), 1.0) * px;\n    float frontNorm = progress * (1.0 + life);\n    float eraseY = progress >= 0.999 ? (sz.y + hLife + stepPx * 3.0) : floor((frontNorm * sz.y) / stepPx) * stepPx;\n    float localEraseY = eraseY + colRag(coord.x, px);\n    half4 baseCol = half4(0.0);\n    if (coord.x >= 0.0 && coord.x <= sz.x && coord.y >= 0.0 && coord.y <= sz.y && coord.y >= localEraseY) {\n        baseCol = image.eval(coord);\n    }\n    if (progress >= 0.999 || density <= 0.001) return baseCol;\n    float maxDisp = driftDistance * 2.05 + sp + px * 2.0;\n    float ragMax = edgeSoftness * 12.0 * px + sp;\n    float activeMinY = max(0.0, eraseY - hLife - ragMax) - maxDisp;\n    float activeMaxY = min(sz.y, eraseY + ragMax) + maxDisp;\n    if (coord.x < -maxDisp || coord.x > sz.x + maxDisp || coord.y < activeMinY || coord.y > activeMaxY) return baseCol;\n    float ang = radians(driftAngle);\n    float2 dir = float2(cos(ang), sin(ang));\n    float2 perp = float2(-dir.y, dir.x);\n    if (dir.y < -0.25 && coord.y > localEraseY + driftDistance * 0.35 + sp) return baseCol;\n    float bestAlpha = 0.0;\n    float3 bestRgb = float3(dustColor.rgb);\n    float pitch = max(sp, px * 2.0);\n    if (style < 0.5) {\n        for (int m = 0; m < 3; m++) {\n            float mf = float(m);\n            float spd = m == 0 ? 0.52 : (m == 1 ? 0.92 : 1.38);\n            float2 vel = dir * (driftDistance * spd);\n            float k = vel.y / hLife;\n            float sy = abs(1.0 - k) > 0.15 ? (coord.y - k * eraseY) / (1.0 - k) : (coord.y - vel.y * 0.35);\n            float estAge = clamp((eraseY - sy) / hLife, 0.0, 1.0);\n            float2 srcEst = coord - vel * estAge;\n            float2 baseCell = floor(srcEst / pitch);\n            for (int dy = -1; dy <= 1; dy++) {\n                for (int dx = -1; dx <= 1; dx++) {\n                    float2 c = baseCell + float2(float(dx), float(dy));\n                    float2 srcPt = (c + 0.5) * pitch;\n                    if (srcPt.x < 0.0 || srcPt.x > sz.x || srcPt.y < 0.0 || srcPt.y > sz.y) continue;\n                    float cErase = eraseY + colRag(srcPt.x, px);\n                    float age = (cErase - srcPt.y) / hLife;\n                    if (age <= 0.0 || age >= 1.0) continue;\n                    float h1 = hash12(c + float2(mf * 23.1 + 5.0, seed * 2.3 + 7.0));\n                    float aliveProb = density * (1.0 - age * 0.56) * (m == 0 ? 0.88 : (m == 1 ? 0.74 : 0.60));\n                    if (h1 > aliveProb) continue;\n                    float h2 = hash12(c * 1.9 + float2(mf * 41.7 + 13.0, seed + 31.0));\n                    float h3 = hash12(c * 2.7 + float2(mf * 67.3 + 29.0, seed + 59.0));\n                    float jit = pitch * 0.6;\n                    float sway = clamp((h2 - 0.5) * 0.52 * driftDistance * age, -jit, jit);\n                    float along = driftDistance * spd * age + clamp(driftDistance * spd * age * 0.36 * (h3 - 0.5), -jit, jit);\n                    float2 landed = floor((srcPt + dir * along + perp * sway) / px + 0.5) * px;\n                    float2 d = abs(coord - landed);\n                    if (d.x > sp * 0.5 || d.y > sp * 0.5) continue;\n                    half4 sc = image.eval(srcPt);\n                    if (sc.a <= 0.1) continue;\n                    float3 srgb = float3(sc.rgb) / max(float(sc.a), 0.001);\n                    if (max(max(srgb.r, srgb.g), srgb.b) <= 0.04) continue;\n                    float fade = (1.0 - smoothstep(0.48, 1.0, age)) * (0.68 + 0.32 * h3) * float(sc.a);\n                    float aOut = fade * (colorMode > 0.5 ? 1.0 : float(dustColor.a));\n                    if (aOut > bestAlpha) {\n                        bestAlpha = aOut;\n                        bestRgb = colorMode > 0.5 ? srgb : float3(dustColor.rgb);\n                    }\n                }\n            }\n        }\n    } else {\n        for (int m = 0; m < 3; m++) {\n            float mf = float(m);\n            float spd = m == 0 ? 0.45 : (m == 1 ? 0.90 : 1.35);\n            float vy = dir.y * driftDistance * 0.25 * spd;\n            float k = vy / hLife;\n            float sy = abs(1.0 - k) > 0.15 ? (coord.y - k * eraseY) / (1.0 - k) : (coord.y - vy * 0.35);\n            float rowY = (floor(sy / px) + 0.5) * px;\n            if (rowY < 0.0 || rowY > sz.y) continue;\n            float rowIdx = floor(rowY / px);\n            float rowRag = (hash12(float2(rowIdx * 2.1 + mf * 9.0, seed + 17.0)) - 0.5) * edgeSoftness * 14.0 * px;\n            float age = (eraseY + rowRag - rowY) / hLife;\n            if (age <= 0.0 || age >= 1.0) continue;\n            float sideSign = mod(rowIdx + mf, 2.0) < 0.5 ? -1.0 : 1.0;\n            float hRow = hash12(float2(rowIdx * 3.7 + 1.0, mf * 19.7 + seed));\n            float slideX = sideSign * driftDistance * (0.35 + 1.15 * hRow) * age + dir.x * driftDistance * 0.5 * age;\n            float srcX = coord.x - floor(slideX / px + 0.5) * px;\n            if (srcX < 0.0 || srcX > sz.x) continue;\n            float segLen = (4.0 + 12.0 * hash12(float2(rowIdx * 5.1 + 2.0, mf * 7.3 + seed))) * px;\n            float segId = floor(srcX / segLen);\n            float segU = fract(srcX / segLen);\n            float hSeg = hash12(float2(segId * 5.3 + mf * 17.1, rowIdx + seed * 3.1));\n            float margin = age * 0.38;\n            if (hSeg < density * (1.0 - age * 0.52) && segU >= margin && segU <= 1.0 - margin) {\n                half4 sc = image.eval(float2(srcX, rowY));\n                if (sc.a > 0.1) {\n                    float3 srgb = float3(sc.rgb) / max(float(sc.a), 0.001);\n                    if (max(max(srgb.r, srgb.g), srgb.b) > 0.04) {\n                        float fade = (1.0 - smoothstep(0.45, 1.0, age)) * float(sc.a);\n                        float aOut = fade * (colorMode > 0.5 ? 1.0 : float(dustColor.a));\n                        if (aOut > bestAlpha) {\n                            bestAlpha = aOut;\n                            bestRgb = colorMode > 0.5 ? srgb : float3(dustColor.rgb);\n                        }\n                    }\n                }\n            }\n        }\n        float2 vel = dir * (driftDistance * 0.85);\n        float k = vel.y / hLife;\n        float sy = abs(1.0 - k) > 0.15 ? (coord.y - k * eraseY) / (1.0 - k) : (coord.y - vel.y * 0.35);\n        float estAge = clamp((eraseY - sy) / hLife, 0.0, 1.0);\n        float2 baseCell = floor((coord - vel * estAge) / pitch);\n        for (int dy = -1; dy <= 1; dy++) {\n            for (int dx = -1; dx <= 1; dx++) {\n                float2 c = baseCell + float2(float(dx), float(dy));\n                float2 srcPt = (c + 0.5) * pitch;\n                if (srcPt.x < 0.0 || srcPt.x > sz.x || srcPt.y < 0.0 || srcPt.y > sz.y) continue;\n                float age = (eraseY + colRag(srcPt.x, px) - srcPt.y) / hLife;\n                if (age <= 0.0 || age >= 1.0) continue;\n                float h1 = hash12(c + float2(77.3, seed * 2.9 + 19.0));\n                if (h1 > density * 0.45 * (1.0 - age * 0.5)) continue;\n                float h2 = hash12(c * 2.1 + float2(33.7, seed + 47.0));\n                float2 landed = floor((srcPt + dir * (driftDistance * 0.85 * age) + perp * clamp((h2 - 0.5) * 0.65 * driftDistance * age, -pitch * 0.6, pitch * 0.6)) / px + 0.5) * px;\n                float2 d = abs(coord - landed);\n                if (d.x > sp * 0.5 || d.y > sp * 0.5) continue;\n                half4 sc = image.eval(srcPt);\n                if (sc.a <= 0.1) continue;\n                float3 srgb = float3(sc.rgb) / max(float(sc.a), 0.001);\n                if (max(max(srgb.r, srgb.g), srgb.b) <= 0.04) continue;\n                float aOut = (1.0 - smoothstep(0.4, 1.0, age)) * float(sc.a) * (colorMode > 0.5 ? 1.0 : float(dustColor.a));\n                if (aOut > bestAlpha) {\n                    bestAlpha = aOut;\n                    bestRgb = colorMode > 0.5 ? srgb : float3(dustColor.rgb);\n                }\n            }\n        }\n    }\n    if (bestAlpha <= 0.002) return baseCol;\n    half4 dust = half4(half3(clamp(bestRgb, 0.0, 1.0) * bestAlpha), half(bestAlpha));\n    return dust + baseCol * (1.0 - dust.a);\n}\n"
+}

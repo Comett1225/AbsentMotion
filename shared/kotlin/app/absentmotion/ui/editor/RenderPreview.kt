@@ -108,7 +108,7 @@ internal class LiveHandoff {
 
     fun draws(playing: Boolean, frame: Int, timeMs: Int, covered: Boolean, rendered: RenderedView, shownFrame: Int?): Boolean {
         if (shownFrame == null || !active(playing, timeMs, covered, rendered)) return false
-        return shownFrame == frame || (handing(playing, covered, rendered.serial) && shownFrame in cachedFrom..cachedTo)
+        return shownFrame == frame || ((cached || handing(playing, covered, rendered.serial)) && shownFrame in cachedFrom..cachedTo)
     }
 
     private fun handing(playing: Boolean, covered: Boolean, renderedSerial: Long): Boolean =
@@ -190,16 +190,12 @@ internal fun CachedFrame(state: EditorState, usable: Boolean, live: LiveHandoff,
             }
         }
     }
-    val rendered by state.engine.rendered.collectAsState()
-    val frame = state.frame
-    val timeMs = state.timeMs
-    val playing = state.playing
-    val covered = PreviewCache.covers(frame)
-    if (!live.active(playing, timeMs, covered, rendered)) return
+    val rendered = state.engine.rendered.collectAsState()
     val background = Am.PreviewBg
     Canvas(Modifier.fillMaxSize()) {
         val shown = player.shown ?: return@Canvas
-        if (!live.draws(playing, frame, timeMs, covered, rendered, shown.frame)) return@Canvas
+        val frame = state.frame
+        if (!live.draws(state.playing, frame, state.timeMs, PreviewCache.covers(frame), rendered.value, shown.frame)) return@Canvas
         drawRect(background)
         drawImage(
             shown.image, dstOffset = IntOffset(left.roundToInt(), top.roundToInt()),
@@ -300,7 +296,7 @@ private fun AutomaticPreview(state: EditorState) {
                     while (!PreviewCache.idle()) delay(80)
                     fun current() = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && PreviewCache.idle() && !thermal.hot &&
                         !state.playing && !state.exportOpen && state.scene == request.key.scene && state.frame == request.frame &&
-                        state.settings.fullMotionBlur == request.key.accurateBlur && state.settings.androidEmoji == request.key.androidEmoji &&
+                        state.settings.fullMotionBlur == request.key.accurateBlur && state.settings.emojiCacheKey == request.key.emoji &&
                         state.settings.previewQuality.divisor == request.key.divisor &&
                         state.soloMode == 0 && !state.pixelMode && !state.gridMode && state.canvasZoom == 1f && state.canvasPan == Offset.Zero && state.drawing == null && state.panel != EditorPanel.EditText
                     if (current()) PreviewCache.prepare(state, context, ::current)

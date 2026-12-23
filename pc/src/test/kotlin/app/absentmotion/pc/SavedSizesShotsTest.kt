@@ -25,7 +25,7 @@ class SavedSizesShotsTest {
                 app.settings.savedSizes = SavedSizes.with(SavedSizes.with(emptyList(), "Wide ad", 1920, 300), "Banner", 1080, 550)
                 fun shot(name: String) { waitForIdle(); ImageIO.write(onAllNodes(isRoot()).onFirst().captureToImage().toAwtImage(), "png", shots.resolve("$name-$w.png")) }
                 setContent { DeskApp(app) }
-                onAllNodesWithText("New project", substring = false).onFirst().performClick()
+                onAllNodes((hasText("New project") or hasContentDescription("New project")) and hasClickAction()).onFirst().performClick()
                 mainClock.advanceTimeBy(1500)
                 shot("a-before")
                 onAllNodesWithText("Custom", substring = false).onFirst().performClick()
@@ -59,7 +59,7 @@ class SavedSizesShotsTest {
             val app = DeskAppState()
             app.settings.savedSizes = emptyList()
             setContent { DeskApp(app) }
-            onAllNodesWithText("New project", substring = false).onFirst().performClick()
+            onAllNodes((hasText("New project") or hasContentDescription("New project")) and hasClickAction()).onFirst().performClick()
             mainClock.advanceTimeBy(1500)
             onAllNodesWithText("Custom", substring = false).onFirst().performClick()
             mainClock.advanceTimeBy(1500)

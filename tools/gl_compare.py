@@ -59,6 +59,10 @@ class Jobs:
         et.push(self.work / f"{name}.png", f"{name}.png")
         self.pushed.add(name)
 
+    def pictures(self, show):
+        for name in ([show["photo"]] if "photo" in show else []) + et.backdrops(show):
+            self.picture(name)
+
     def add(self, group, name, xml, frames):
         path = self.work / "scenes" / f"{name}.xml"
         path.write_text(xml)
@@ -73,8 +77,7 @@ def effects(jobs, keys):
     index = json.loads((et.PACK / "index.json").read_text())
     for key in keys or index:
         show = et.SHOWCASE["effects"].get(key, CROP)
-        for name in ([show["photo"]] if "photo" in show else []) + et.backdrops(show):
-            jobs.picture(name)
+        jobs.pictures(show)
         if "split" in show:
             name = f'{show["photo"]}-before{round(show["split"] * 100)}'
             if name not in jobs.pushed:
@@ -92,7 +95,11 @@ def effects(jobs, keys):
         jobs.add("effect", key, et.scene(show, effect), frames)
         for preset in effect.get("presets", []):
             slug = et.slug(preset["name"])
-            sample = {"layout": show["layout"], "text": show.get("presets", {}).get(slug, preset["name"]), "animate": et.PRESET_FRAMES}
+            custom = show.get("presets", {}).get(slug, preset["name"])
+            sample = {k: show[k] for k in ("layout", "photo", "half", "shape", "under") if k in show}
+            sample.update(custom if isinstance(custom, dict) else {"text": custom})
+            sample["animate"] = et.PRESET_FRAMES
+            jobs.pictures(sample)
             jobs.add("preset", f"{key}.{slug}", et.scene(sample, effect, preset), [et.PRESET_FRAMES // 2])
 
 
@@ -142,14 +149,16 @@ def render(jobs, gl, out):
     (jobs.work / "list.txt").write_text("\n".join(jobs.lines) + "\n")
     et.push(jobs.work / "list.txt", "list.txt")
     et.adb("shell", "am", "force-stop", et.PKG)
-    et.adb("logcat", "-c")
+    since = et.adb("shell", "date", "+%s").strip() + ".000"
     et.adb("shell", "am", "start", "-n", f"{et.PKG}/app.absentmotion.MainActivity", "--es", "batch", f"{et.APP_PATH}/list.txt", "--ez", "gl", "true" if gl else "false")
     deadline = time.time() + 120 + 15 * len(jobs.lines)
-    while "batch done" not in (log := et.adb("logcat", "-d", "-s", "AMTest")):
+    while "batch done" not in (log := et.adb("logcat", "-d", "-T", since, "-s", "AMTest")):
         if time.time() > deadline:
             sys.exit(f"the app did not finish {len(jobs.lines)} stills in time")
         time.sleep(2)
-    engine = next((line for line in et.adb("logcat", "-d", "-s", "AMEngine").splitlines() if "engine ready" in line), "")
+    pid = next(line.split()[2] for line in log.splitlines() if "batch done" in line)
+    engine = next((line for line in et.adb("logcat", "-d", "-T", since, "-s", "AMEngine").splitlines()
+                   if "engine ready" in line and line.split()[2] == pid), "")
     backend = re.search(r'"backend":"(\w+)"', engine)
     if not backend or (backend.group(1) == "gl") != gl:
         sys.exit(f"wanted {'OpenGL' if gl else 'Vulkan'}, the engine says: {engine[-160:]}")

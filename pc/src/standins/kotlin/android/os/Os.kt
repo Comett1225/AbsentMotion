@@ -42,9 +42,27 @@ open class Handler(private val looper: Looper = Looper.getMainLooper()) {
     private fun run(r: Runnable) { if (looper.main) javax.swing.SwingUtilities.invokeLater(r) else r.run() }
     fun post(r: Runnable): Boolean = postDelayed(r, 0)
     fun postDelayed(r: Runnable, delay: Long): Boolean {
-        val f = try { timer.schedule({ pending[r]?.removeIf { it.isDone }; run(r) }, delay.coerceAtLeast(0), java.util.concurrent.TimeUnit.MILLISECONDS) }
-            catch (_: java.util.concurrent.RejectedExecutionException) { return false }
-        pending.getOrPut(r) { java.util.Collections.synchronizedList(mutableListOf()) }.add(f)
+        val list = pending.getOrPut(r) { java.util.Collections.synchronizedList(mutableListOf()) }
+        val ref = java.util.concurrent.atomic.AtomicReference<java.util.concurrent.Future<*>>()
+        val done = java.util.concurrent.atomic.AtomicBoolean(false)
+        val f = try {
+            timer.schedule({
+                try {
+                    run(r)
+                } finally {
+                    done.set(true)
+                    val empty = synchronized(list) { ref.get()?.let { list.remove(it) }; list.isEmpty() }
+                    if (empty) pending.remove(r, list)
+                }
+            }, delay.coerceAtLeast(0), java.util.concurrent.TimeUnit.MILLISECONDS)
+        } catch (_: java.util.concurrent.RejectedExecutionException) {
+            if (synchronized(list) { list.isEmpty() }) pending.remove(r, list)
+            return false
+        }
+        synchronized(list) {
+            ref.set(f)
+            if (!done.get()) list.add(f)
+        }
         return true
     }
     fun removeCallbacks(r: Runnable) { pending.remove(r)?.forEach { it.cancel(false) } }

@@ -1,6 +1,8 @@
 #pragma once
 
+#include <functional>
 #include <memory>
+#include <istream>
 #include <string>
 #include <utility>
 #include <vector>
@@ -22,5 +24,7 @@ struct XmlNode {
 };
 
 std::unique_ptr<XmlNode> ParseXml(const std::string& text, std::string* error);
+using XmlChild = std::function<void(const XmlNode& root, const XmlNode& child)>;
+std::unique_ptr<XmlNode> ParseXml(std::istream& source, std::string* error, const XmlChild& onChild);
 
 }

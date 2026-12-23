@@ -33,26 +33,31 @@ static void DrawSelection(SkCanvas* canvas, const SkPoint q[4], int handles, flo
         canvas->drawCircle(at, radius * px, paint);
     };
     auto handle = [&](int i) { return i < 4 ? q[i] : (q[i - 4] + q[(i - 3) % 4]) * 0.5f; };
+    const float shortSide = std::min((q[1] - q[0]).length(), (q[2] - q[1]).length());
+    const float hScale = px > 0 ? std::clamp(shortSide / (120.0f * px), 0.45f, 1.0f) : 1.0f;
     if (handles >= 0 && handles < 8) {
         const SkColor accent = SkColorSetRGB(0xff, 0x8f, 0x66);
-        dot(handle(handles), SkColorSetA(accent, 0x40), 42.5f);
-        dot(handle(handles), SK_ColorBLACK, 18.5f);
-        dot(handle(handles), accent, 15.5f);
+        dot(handle(handles), SkColorSetA(accent, 0x40), 42.5f * hScale);
+        dot(handle(handles), SK_ColorBLACK, 18.5f * hScale);
+        dot(handle(handles), accent, 15.5f * hScale);
     } else {
-        stroke(SK_ColorBLACK, 7.3f);
-        stroke(SK_ColorWHITE, 5.3f);
+        stroke(SK_ColorBLACK, 7.3f * hScale);
+        stroke(SK_ColorWHITE, 5.3f * hScale);
         paint.setStyle(SkPaint::kStroke_Style);
         paint.setStrokeWidth(1.1f * px);
         dot(centre, SkColorSetRGB(0x80, 0x80, 0x80), 3.4f);
         paint.setStyle(SkPaint::kFill_Style);
         for (int i = 0; i < 8 && handles == 8; i++) {
-            dot(handle(i), SK_ColorBLACK, 15.5f);
-            dot(handle(i), SK_ColorWHITE, 12.5f);
+            dot(handle(i), SK_ColorBLACK, 15.5f * hScale);
+            dot(handle(i), SK_ColorWHITE, 12.5f * hScale);
         }
     }
 }
 
-static long FrameOf(double ms, int fps) { return ((std::lround(ms) + 1) * fps + 999) / 1000 - 1; }
+static long FrameOf(double ms, int fps) {
+    const long num = (std::lround(ms) + 1) * fps + 999;
+    return (num >= 0 ? num / 1000 : (num - 999) / 1000) - 1;
+}
 
 static void DrawMotionPath(SkCanvas* canvas, const Scene& scene, const Layer& layer, double timeMs, int fps,
                            const SkMatrix& toTarget, float px) {

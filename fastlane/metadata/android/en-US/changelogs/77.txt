@@ -1,0 +1,8 @@
+New: DaFont fonts inside the font browser.
+New: Time Remapping graph in Speed > Remap.
+New: replace missing files by name, fixing every layer at once.
+New: Allow unsigned tools setting for testing your own tools.
+Better: effects stay sharp when you zoom in.
+Fix: animated Text Spacing moves smoothly.
+Fix: Flow smoothing exports on computers.
+Fix: iPad keyboard typing in search boxes.

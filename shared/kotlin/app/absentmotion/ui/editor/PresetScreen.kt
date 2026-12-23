@@ -1,6 +1,7 @@
 package app.absentmotion.ui.editor
 
 import androidx.compose.foundation.layout.widthIn
+import app.absentmotion.ui.AppDialog
 import app.absentmotion.ui.adaptive.deskLayout
 import app.absentmotion.platform.Toast
 import app.absentmotion.platform.BackHandler
@@ -11,6 +12,7 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -29,7 +31,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -70,6 +71,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.applyPreset
+import app.absentmotion.editor.canSavePreset
+import app.absentmotion.editor.savePreset
 import app.absentmotion.editor.applyPresetToLayers
 import app.absentmotion.editor.MultiSelect
 import app.absentmotion.engine.PreviewView
@@ -100,12 +103,15 @@ fun PresetScreen(state: EditorState) {
     val store = remember { PresetStore(context) }
     val scope = rememberCoroutineScope()
     var rev by remember { mutableIntStateOf(0) }
-    val loaded by produceState<List<SavedPreset>?>(null, rev) { value = withContext(Dispatchers.IO) { store.list() } }
+    val loaded by produceState<List<SavedPreset>?>(null, rev) {
+        value = withContext(Dispatchers.IO) { store.list(runCatching { app.absentmotion.compat.EffectMigration.read(context) }.getOrNull()) }
+    }
     val presets = loaded.orEmpty()
     var chosen by remember { mutableStateOf<String?>(null) }
     var renaming by remember { mutableStateOf<SavedPreset?>(null) }
     var deleting by remember { mutableStateOf<SavedPreset?>(null) }
     var menuFor by remember { mutableStateOf<String?>(null) }
+    var savedNew by remember { mutableStateOf<SavedPreset?>(null) }
     var playing by remember { mutableStateOf(false) }
     var pos by remember { mutableIntStateOf(0) }
     var box by remember { mutableStateOf(IntSize.Zero) }
@@ -117,7 +123,7 @@ fun PresetScreen(state: EditorState) {
         return
     }
     val current = presets.firstOrNull { it.id == chosen }
-    val shown = remember(current) { current?.layer?.let { applyPreset(base, it) } ?: base }
+    val shown = remember(current) { current?.layerFor(base.kind)?.let { applyPreset(base, it) } ?: base }
     val scene = remember(shown) {
         val node = state.scene.node
         val layer = shown.node.with("parent", null).with("clippingMask", null).with("hidden", null)
@@ -125,7 +131,7 @@ fun PresetScreen(state: EditorState) {
     }
     val length = (shown.endTime - shown.startTime).coerceAtLeast(1)
     val fps = scene.fps
-    fun timecode(ms: Int) = TimelineMath.timecode((ms * fps / 1000f).roundToInt(), fps)
+    fun timecode(ms: Int) = TimelineMath.timecode((ms.toLong() * fps / 1000.0).roundToInt(), fps)
 
     LaunchedEffect(scene) { state.engine.setScene(scene) }
     DisposableEffect(Unit) {
@@ -152,19 +158,52 @@ fun PresetScreen(state: EditorState) {
 
     val applyChosen: () -> Unit = {
         if (current != null) {
-            if (targets.isEmpty()) state.applyPreset(current) else current.layer?.let { preset ->
-                state.edit { it.applyPresetToLayers(targets, preset, current.id) }
-            }
+            val before = state.scene.node
+            if (targets.isEmpty()) state.applyPreset(current) else state.edit { it.applyPresetToLayers(targets, current) }
             state.presetsOpen = false
-            val message = if (targets.isEmpty()) context.getString(R.string.preset_applied)
-                else state.scene.layers.count { it.id in targets }.let { context.resources.getQuantityString(R.plurals.multi_applied_count, it, it.toString()) }
-            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+            if (state.scene.node !== before) {
+                val message = if (targets.isEmpty()) context.getString(R.string.preset_applied)
+                    else state.scene.layers.count { it.id in targets }.let { context.resources.getQuantityString(R.plurals.multi_applied_count, it, it.toString()) }
+                Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+            }
         }
     }
     val desk = deskLayout
+    val canSave = targets.isEmpty() && canSavePreset(base)
+    val savePill: @Composable () -> Unit = {
+        Row(
+            Modifier.height(32.dp).clip(RoundedCornerShape(16.dp)).background(Am.Button).alpha(if (canSave) 1f else DimAlpha)
+                .then(if (canSave) Modifier.clickable {
+                    scope.launch {
+                        savedNew = try {
+                            state.savePreset(store)
+                        } catch (e: kotlinx.coroutines.CancellationException) {
+                            throw e
+                        } catch (_: Exception) {
+                            Toast.makeText(context, context.getString(R.string.preset_save_failed), Toast.LENGTH_LONG).show()
+                            null
+                        }
+                        rev++
+                    }
+                } else Modifier).padding(start = 10.dp, end = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(ChromeIcons.Plus, null, Modifier.size(18.dp), tint = Am.OnDark)
+            Text(stringResource(R.string.menu_save_preset), Modifier.padding(start = 4.dp), color = Am.OnDark, fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1)
+        }
+    }
+    val load = app.absentmotion.ui.home.rememberPresetLoader { rev++ }
+    val loadPill: @Composable () -> Unit = {
+        Box(
+            Modifier.height(32.dp).clip(RoundedCornerShape(16.dp)).background(Am.Button).clickable(onClick = load).padding(horizontal = 14.dp),
+            Alignment.Center,
+        ) { Text(stringResource(R.string.presets_load), color = Am.OnDark, fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1) }
+    }
     Column(Modifier.fillMaxSize().background(Am.TopBar).systemBarsPadding()) {
         if (desk) Row(Modifier.fillMaxWidth().height(52.dp).padding(start = 16.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.try_a_preset), Modifier.weight(1f), color = Am.OnDark, fontSize = 15.sp, fontWeight = FontWeight.Medium, maxLines = 1)
+            Box(Modifier.padding(end = 8.dp)) { savePill() }
+            Box(Modifier.padding(end = 8.dp)) { loadPill() }
             Box(
                 Modifier.padding(end = 6.dp).height(32.dp).clip(RoundedCornerShape(8.dp)).background(if (current == null) Am.Field else Am.Accent)
                     .then(if (current == null) Modifier else Modifier.pointerHoverIcon(PointerIcon.Hand).clickable(onClick = applyChosen)).padding(horizontal = 16.dp),
@@ -181,17 +220,18 @@ fun PresetScreen(state: EditorState) {
             Text(stringResource(R.string.try_a_preset), Modifier.weight(1f).padding(horizontal = 4.dp), color = Am.OnDark, fontWeight = FontWeight.Bold, maxLines = 1,
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center, autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(12.sp, 22.sp))
             Box(
-                Modifier.height(48.dp).widthIn(min = 52.dp).padding(horizontal = 4.dp).alpha(if (current == null) DimAlpha else 1f)
-                    .then(if (current == null) Modifier else Modifier.clickable(onClick = applyChosen)),
+                Modifier.padding(start = 4.dp, end = 16.dp).height(38.dp).widthIn(min = 72.dp).clip(RoundedCornerShape(8.dp)).background(if (current == null) Am.Accent.copy(alpha = DimAlpha) else Am.Accent)
+                    .then(if (current == null) Modifier else Modifier.clickable(onClick = applyChosen)).padding(horizontal = 16.dp),
                 Alignment.Center,
-            ) { Text(stringResource(R.string.apply), color = Am.OnDark, fontSize = 18.sp, maxLines = 1) }
+            ) { Text(stringResource(R.string.apply), color = if (current == null) Am.OnAccent.copy(alpha = DimAlpha) else Am.OnAccent, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1) }
         }
-        Spacer(Modifier.height(16.dp))
+        Row(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 12.dp), Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) { savePill(); loadPill() }
         }
         val wide = app.absentmotion.ui.adaptive.LocalAdaptiveSpace.current?.wide == true
+        val phonePreview = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp - 420).coerceIn(160, 352).dp
         val previewContent: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = {
         Box(
-            Modifier.padding(horizontal = 16.dp).fillMaxWidth().then(if (desk || wide) Modifier.weight(1f) else Modifier.height(352.dp)).clip(RowShape).background(Am.PreviewBg)
+            Modifier.padding(horizontal = 16.dp).fillMaxWidth().then(if (desk || wide) Modifier.weight(1f) else Modifier.height(phonePreview)).clip(RowShape).background(Am.PreviewBg)
                 .onSizeChanged { box = it }.clickable { playing = !playing },
         ) {
             app.absentmotion.platform.SceneSurface(state.engine, 1, box, Modifier.fillMaxSize())
@@ -253,6 +293,7 @@ fun PresetScreen(state: EditorState) {
         }
     }
 
+    savedNew?.let { PresetSavedDialog(it, store) { savedNew = null; rev++ } }
     renaming?.let { preset ->
         RenamePresetDialog(preset.title, onDone = { title ->
             scope.launch {
@@ -263,14 +304,21 @@ fun PresetScreen(state: EditorState) {
         }, onDismiss = { renaming = null })
     }
     deleting?.let { preset ->
-        AlertDialog(
+        AppDialog(
             onDismissRequest = { deleting = null }, title = { Text(stringResource(R.string.template_delete_preset)) },
             confirmButton = {
                 DialogPill(stringResource(R.string.delete)) {
                     deleting = null
-                    scope.launch { withContext(Dispatchers.IO) { store.delete(preset.id) }; rev++ }
-                    if (chosen == preset.id) { chosen = null; pos = pos.coerceAtMost((base.endTime - base.startTime).coerceAtLeast(1)) }
-                    Toast.makeText(context, context.getString(R.string.preset_deleted), Toast.LENGTH_SHORT).show()
+                    scope.launch {
+                        val removed = withContext(Dispatchers.IO) { runCatching { store.delete(preset.id) }.getOrDefault(false) }
+                        rev++
+                        if (removed) {
+                            if (chosen == preset.id) { chosen = null; pos = pos.coerceAtMost((base.endTime - base.startTime).coerceAtLeast(1)) }
+                            Toast.makeText(context, context.getString(R.string.preset_deleted), Toast.LENGTH_SHORT).show()
+                        } else {
+                            Toast.makeText(context, context.getString(R.string.preset_save_failed), Toast.LENGTH_SHORT).show()
+                        }
+                    }
                 }
             },
             dismissButton = { DialogPill(stringResource(R.string.cancel), primary = false, editor = true) { deleting = null } },
@@ -323,7 +371,7 @@ private fun Scrubber(progress: Float, now: String, start: String, end: String, m
 @Composable
 internal fun RenamePresetDialog(title: String, onDone: (String) -> Unit, onDismiss: () -> Unit) {
     var text by remember { mutableStateOf(title) }
-    AlertDialog(
+    AppDialog(
         onDismissRequest = onDismiss, title = { Text(stringResource(R.string.rename_preset)) },
         text = {
             BasicTextField(
@@ -352,7 +400,7 @@ internal fun PresetSavedDialog(preset: SavedPreset, store: PresetStore, onDismis
         }, onDismiss = onDismiss)
         return
     }
-    AlertDialog(
+    AppDialog(
         onDismissRequest = onDismiss, title = { Text(stringResource(R.string.preset_stored)) },
         confirmButton = { DialogPill(stringResource(R.string.name_it)) { renaming = true } },
         dismissButton = { DialogPill(stringResource(R.string.action_close), primary = false, editor = true, onClick = onDismiss) },

@@ -4,6 +4,7 @@
 #include <bit>
 #include <cmath>
 #include <cstdlib>
+#include <filesystem>
 #include <map>
 #include <mutex>
 #include <optional>
@@ -14,6 +15,7 @@
 #include "textanim.h"
 #include "warp.h"
 #include "include/core/SkContourMeasure.h"
+#include "include/core/SkData.h"
 #include "include/core/SkCanvas.h"
 #include "include/core/SkColorFilter.h"
 #include "include/core/SkColorSpace.h"
@@ -54,10 +56,10 @@ struct TextLine {
     std::unique_ptr<Paragraph> paragraph;
 };
 struct TextLayout {
-    std::string content, family, path, align, emoji, flags, locale;
+    std::string content, family, path, align, emoji, flags, locale, variation;
     float size = 54, width = 512, height = 0, letterSpacing = 0, lineSpacing = 1;
     int weight = 400, index = 0;
-    bool italic = false, imported = false, axes = false, wrap = true, pixel = false, androidLayout = false;
+    bool italic = false, imported = false, axes = false, wrap = true, pixel = false, androidLayout = false, keyedSpacing = false;
     sk_sp<FontCollection> fonts;
     std::vector<TextLine> lines;
     bool inked = false;
@@ -106,8 +108,13 @@ sk_sp<SkTypeface> EmojiFace(const std::string& path) {
     return face;
 }
 sk_sp<SkTypeface> TextFace(const TextLayout& text, const sk_sp<SkFontMgr>& manager) {
+#ifdef _WIN32
+    struct _stat64 info {};
+    const bool found = _wstat64(std::filesystem::path(std::u8string(text.path.begin(), text.path.end())).c_str(), &info) == 0;
+#else
     struct stat info {};
     const bool found = stat(text.path.c_str(), &info) == 0;
+#endif
 #ifdef __APPLE__
     const long nanos = (long)info.st_mtimespec.tv_nsec;
 #elif defined(_WIN32)
@@ -154,13 +161,24 @@ sk_sp<SkTypeface> TextFace(const TextLayout& text, const sk_sp<SkFontMgr>& manag
         }
         keep(file, base);
     }
-    if (base.axes.empty() || (text.imported && !text.axes)) return base.face;
-    const std::string key = file + "\n" + (base.weighted ? std::to_string(text.weight) : "-");
+    const bool weighs = !(text.imported && !text.axes);
+    if (base.axes.empty() || (!weighs && text.variation.empty())) return base.face;
+    const std::string key = file + "\n" + (base.weighted && weighs ? std::to_string(text.weight) : "-") + "\n" + text.variation;
     Cached made;
     if (find(key, &made)) return made.face;
+    std::map<SkFourByteTag, float> chosen;
+    for (size_t at = 0; at < text.variation.size();) {
+        const size_t end = std::min(text.variation.find(',', at), text.variation.size());
+        if (end >= at + 6 && text.variation[at + 4] == '=') {
+            const char* tag = text.variation.c_str() + at;
+            chosen[SkSetFourByteTag(tag[0], tag[1], tag[2], tag[3])] = strtof(tag + 5, nullptr);
+        }
+        at = end + 1;
+    }
     std::vector<SkFontArguments::VariationPosition::Coordinate> coordinates;
     for (const auto& axis : base.axes) {
-        const float value = axis.tag == SkSetFourByteTag('w', 'g', 'h', 't') ? text.weight : axis.def;
+        float value = axis.tag == SkSetFourByteTag('w', 'g', 'h', 't') && weighs ? text.weight : axis.def;
+        if (auto found = chosen.find(axis.tag); found != chosen.end() && std::isfinite(found->second)) value = found->second;
         coordinates.push_back({axis.tag, std::clamp(value, axis.min, axis.max)});
     }
     SkFontArguments arguments;
@@ -220,7 +238,7 @@ std::unique_ptr<Paragraph> paragraph(TextLayout& text, const std::string& conten
     style.setFontStyle(SkFontStyle(text.weight, SkFontStyle::kNormal_Width,
         text.italic ? SkFontStyle::kItalic_Slant : SkFontStyle::kUpright_Slant));
     style.setFontFamilies({SkString(text.family)});
-    style.setLetterSpacing(text.pixel ? std::round(text.letterSpacing * text.size) : text.letterSpacing * text.size);
+    style.setLetterSpacing(text.pixel && !text.keyedSpacing ? std::round(text.letterSpacing * text.size) : text.letterSpacing * text.size);
     style.setWordSpacing(wordSpacing);
     if (!text.locale.empty()) style.setLocale(SkString(text.locale));
     if (tabular) style.addFontFeature(SkString("tnum"), 1);
@@ -502,6 +520,7 @@ std::shared_ptr<TextLayout> ParseText(const XmlNode& n) {
     text->locale = attr(n, "_locale");
     text->imported = attr(n, "font").starts_with("imported?");
     text->axes = attr(n, "_fontAxes") == "true";
+    text->variation = attr(n, "_fontVariation");
     text->pixel = attr(n, "textMetrics") == "pixel";
     for (const auto& child : n.children) {
         if (child->name == "effect" && attr(*child, "id") == "absent.textpath" && attr(*child, "hidden") != "true") text->wrap = false;
@@ -510,7 +529,10 @@ std::shared_ptr<TextLayout> ParseText(const XmlNode& n) {
         const std::string id = attr(*child, "id");
         if (child->name != "effect" || (id != "absent.textspacing" && id != "com.alightcreative.effects.textspacing") || attr(*child, "hidden") == "true") continue;
         for (const auto& p : child->children) {
-            if (attr(*p, "name") == "letterspacing") text->letterSpacing = number(*p, "value", 0);
+            if (attr(*p, "name") == "letterspacing") {
+                text->letterSpacing = number(*p, "value", 0);
+                text->keyedSpacing = p->child("kf") != nullptr;
+            }
             if (attr(*p, "name") == "linespacing") text->lineSpacing = number(*p, "value", 1);
         }
         break;
@@ -574,27 +596,51 @@ template <typename F> void EachGlyph(TextLayout& text, F&& at) {
         });
     });
 }
-bool Colored(const SkFont& font) {
+struct ColorGlyphs {
+    bool all = false;
+    std::vector<bool> some;
+};
+ColorGlyphs FindColorGlyphs(SkTypeface* face) {
+    ColorGlyphs found;
+    found.all = face->getTableSize(SkSetFourByteTag('C', 'B', 'D', 'T')) > 0 || face->getTableSize(SkSetFourByteTag('s', 'b', 'i', 'x')) > 0;
+    const sk_sp<SkData> colr = found.all ? nullptr : face->copyTableData(SkSetFourByteTag('C', 'O', 'L', 'R'));
+    if (!colr) return found;
+    const uint8_t* p = colr->bytes();
+    const size_t n = colr->size();
+    const auto u16 = [&](uint64_t at) -> uint64_t { return at + 2 <= n ? (uint64_t)p[at] << 8 | p[at + 1] : 0; };
+    const auto u32 = [&](uint64_t at) -> uint64_t { return at + 4 <= n ? u16(at) << 16 | u16(at + 2) : 0; };
+    found.some.resize(std::max(0, face->countGlyphs()));
+    const auto mark = [&](uint64_t glyph) { if (glyph < found.some.size()) found.some[(size_t)glyph] = true; };
+    for (uint64_t i = 0, base = u32(4); i < u16(2) && base + i * 6 + 2 <= n; i++) mark(u16(base + i * 6));
+    if (u16(0) >= 1) {
+        for (uint64_t i = 0, list = u32(14); list && i < u32(list) && list + 4 + i * 6 + 2 <= n; i++) mark(u16(list + 4 + i * 6));
+    }
+    return found;
+}
+bool Colored(const SkFont& font, SkGlyphID glyph) {
     SkTypeface* face = font.getTypeface();
     if (!face) return false;
-    thread_local std::map<SkTypefaceID, bool> known;
+    thread_local std::map<SkTypefaceID, ColorGlyphs> known;
     if (known.size() > 512) known.clear();
-    auto [entry, fresh] = known.try_emplace(face->uniqueID(), false);
-    if (fresh) {
-        for (const char* tag : {"COLR", "CBDT", "sbix", "SVG "}) {
-            entry->second = entry->second || face->getTableSize(SkSetFourByteTag(tag[0], tag[1], tag[2], tag[3])) > 0;
-        }
-    }
-    return entry->second;
+    auto [entry, fresh] = known.try_emplace(face->uniqueID());
+    if (fresh) entry->second = FindColorGlyphs(face);
+    return entry->second.all || (glyph < entry->second.some.size() && entry->second.some[glyph]);
 }
 void DrawRuns(SkCanvas* canvas, TextLayout& text, bool colored, const SkPaint& paint) {
     EachParagraph(text, [&](Paragraph& paragraph, float x, float y) {
         paragraph.visit([&](int, const Paragraph::VisitorInfo* info) {
-            if (!info || Colored(info->font) != colored) return;
+            if (!info) return;
+            std::vector<SkGlyphID> glyphs;
+            std::vector<SkPoint> positions;
+            for (int i = 0; i < info->count; i++) {
+                if (Colored(info->font, info->glyphs[i]) != colored) continue;
+                glyphs.push_back(info->glyphs[i]);
+                positions.push_back(info->positions[i]);
+            }
+            if (glyphs.empty()) return;
             SkFont font = info->font;
             font.setBaselineSnap(false);
-            canvas->drawGlyphs({info->glyphs, (size_t)info->count}, {info->positions, (size_t)info->count},
-                               {x + info->origin.fX, y + info->origin.fY}, font, paint);
+            canvas->drawGlyphs({glyphs.data(), glyphs.size()}, {positions.data(), positions.size()}, {x + info->origin.fX, y + info->origin.fY}, font, paint);
         });
     });
 }
@@ -612,7 +658,7 @@ const SkRect& InkBounds(TextLayout& text) {
 }
 namespace {
 const char* const kTextIds[] = {"absent.textprogress", "absent.texttransform", "absent.textrandomizer", "absent.countupdown",
-                                "absent.timecode", "absent.textpath", "absent.textshake", "absent.textblips", "absent.fontweight", "absent.textspacing"};
+                                "absent.timecode", "absent.textpath", "absent.textshake", "absent.textblips", "absent.fontweight", "absent.textspacing", "absent.textphysics"};
 
 struct Piece {
     Paragraph* paragraph;
@@ -657,12 +703,15 @@ std::string Shown(const Layer& l, float t, int fps, std::string text, bool* tabu
             text = textanim::FormatTimecode(clock * e.value("speed", t, 1) + e.value("offset", t, 0), fps, Choice(e, "format", t, 0, 6));
             *tabular = true;
         } else if (e.id == "absent.textprogress" && e.value("style", t, 0) >= 0.5f) {
-            const std::vector<uint32_t> points = textanim::CodePoints(text);
-            const int n = (int)points.size();
+            const textanim::Segments parts = textanim::Split(text);
+            const int n = parts.characters;
             const int from = std::clamp((int)std::lround(e.value("start", t, 0) * n), 0, n);
             const int to = std::clamp((int)std::lround(e.value("progress", t, 1) * n), from, n);
             std::string kept;
-            for (int i = from; i < to; i++) kept += textanim::Utf8(points[i]);
+            for (size_t b = 0; b < text.size(); b++) {
+                const int c = parts.character[b];
+                if ((c >= from && c < to) || (c < from && text[b] == '\n')) kept += text[b];
+            }
             text = kept;
         } else if (e.id == "absent.textrandomizer") {
             const Property* custom = e.prop("characters");
@@ -1020,7 +1069,7 @@ std::vector<int> WordBreaks(const std::string& text) {
     const std::vector<uint32_t> points = textanim::CodePoints(text);
     if (std::none_of(points.begin(), points.end(), textanim::Spaceless)) return out;
     std::vector<SkUnicode::Position> found;
-    const sk_sp<SkUnicode> unicode = SkUnicodes::ICU::Make();
+    thread_local const sk_sp<SkUnicode> unicode = SkUnicodes::ICU::Make();
     if (unicode && unicode->getUtf8Words(text.data(), (int)text.size(), "th", &found)) {
         for (const SkUnicode::Position p : found) out.push_back((int)p);
     }
@@ -1097,7 +1146,7 @@ void Cut(const Layer& l, float t, std::vector<Glyph>* glyphs) {
     std::vector<Glyph> cut;
     int part = 0;
     for (const Glyph& g : *glyphs) {
-        const std::optional<SkPath> path = Colored(g.font) ? std::nullopt : g.font.getPath(g.id);
+        const std::optional<SkPath> path = Colored(g.font, g.id) ? std::nullopt : g.font.getPath(g.id);
         if (!path || path->isEmpty()) {
             cut.push_back(g);
             continue;
@@ -1113,12 +1162,47 @@ void Cut(const Layer& l, float t, std::vector<Glyph>* glyphs) {
     *glyphs = std::move(cut);
 }
 
-std::vector<Glyph> Animate(const Layer& l, float t, int fps) {
+void ApplyPhysics(const Layer& l, const textanim::Segments& seg, std::vector<Glyph>* glyphs) {
+    if (l.textGlyphs.size() < 4) return;
+    if (std::none_of(l.effects.begin(), l.effects.end(), [](const LayerEffect& e) { return !e.hidden && e.id == "absent.textphysics"; })) return;
+    const int count = (int)std::min<size_t>((size_t)std::max(0, seg.characters), l.textGlyphs.size() / 4);
+    if (count <= 0) return;
+    std::vector<SkRect> box(count, SkRect::MakeEmpty());
+    std::vector<SkPoint> fallback(count);
+    for (const Glyph& g : *glyphs) {
+        if (g.offset < 0 || g.offset >= (int)seg.character.size()) continue;
+        const int c = seg.character[g.offset];
+        if (c < 0 || c >= count) continue;
+        box[c].join(g.matrix.mapRect(g.bounds));
+        fallback[c] = g.matrix.mapPoint(g.at);
+    }
+    for (Glyph& g : *glyphs) {
+        if (g.offset < 0 || g.offset >= (int)seg.character.size()) continue;
+        const int c = seg.character[g.offset];
+        if (c < 0 || c >= count) continue;
+        const float dx = l.textGlyphs[(size_t)c * 4 + 0];
+        const float dy = l.textGlyphs[(size_t)c * 4 + 1];
+        const float rot = l.textGlyphs[(size_t)c * 4 + 2];
+        const float alpha = l.textGlyphs[(size_t)c * 4 + 3];
+        if (!std::isfinite(dx) || !std::isfinite(dy) || !std::isfinite(rot) || !std::isfinite(alpha)) continue;
+        const SkPoint center = box[c].isEmpty() ? fallback[c] : box[c].center();
+        SkMatrix m = SkMatrix::Translate(-center.fX, -center.fY);
+        m.postRotate(rot);
+        m.postTranslate(center.fX + dx, center.fY + dy);
+        g.matrix.postConcat(m);
+        g.alpha *= std::clamp(alpha, 0.0f, 1.0f);
+    }
+}
+
+std::vector<Glyph> Animate(const Layer& l, float t, int fps, bool skipPhysics = false, textanim::Segments* outSeg = nullptr) {
     std::string shown;
     std::vector<Glyph> glyphs = Collect(Pieces(*l.text, l, t, fps, &shown));
     Cut(l, t, &glyphs);
-    Apply(l, t, (float)(t * std::max(0, l.endTime - l.startTime) / 1000.0), shown, textanim::Split(shown, WordBreaks(shown)), &glyphs);
+    textanim::Segments seg = textanim::Split(shown, WordBreaks(shown));
+    Apply(l, t, (float)(t * std::max(0, l.endTime - l.startTime) / 1000.0), shown, seg, &glyphs);
     OnPath(l, t, &glyphs);
+    if (!skipPhysics) ApplyPhysics(l, seg, &glyphs);
+    if (outSeg) *outSeg = std::move(seg);
     return glyphs;
 }
 
@@ -1142,7 +1226,7 @@ void DrawGlyphs(SkCanvas* canvas, const std::vector<Glyph>& glyphs, SkColor4f co
     const sk_sp<SkColorFilter> plain = SkColorFilters::Blend(color, nullptr, SkBlendMode::kSrcIn);
     for (const Glyph& g : glyphs) {
         if (!(g.alpha > 0.002f)) continue;
-        const bool colored = Colored(g.font);
+        const bool colored = Colored(g.font, g.id);
         if (part != TextPart::kAll && colored != (part == TextPart::kColor)) continue;
         SkPaint paint;
         paint.setAntiAlias(true);
@@ -1176,7 +1260,37 @@ bool TextEffect(const std::string& id) {
     return std::any_of(std::begin(kTextIds), std::end(kTextIds), [&](const char* k) { return id == k; });
 }
 bool TextAnimated(const Layer& layer) {
-    return layer.text && std::any_of(layer.effects.begin(), layer.effects.end(), [](const LayerEffect& e) { return !e.hidden && TextEffect(e.id) && e.id != "absent.fontweight" && e.id != "absent.textspacing"; });
+    return layer.text && std::any_of(layer.effects.begin(), layer.effects.end(), [&](const LayerEffect& e) {
+        if (e.hidden || !TextEffect(e.id) || e.id == "absent.fontweight" || e.id == "absent.textspacing") return false;
+        return e.id != "absent.textphysics" || !layer.textGlyphs.empty();
+    });
+}
+std::vector<float> TextGlyphBoxes(const Layer& layer, float t, int fps) {
+    if (!layer.text) return {};
+    layout(*layer.text);
+    textanim::Segments seg;
+    const std::vector<Glyph> glyphs = Animate(layer, t, fps, true, &seg);
+    const int count = std::max(0, seg.characters);
+    if (count <= 0) return {};
+    std::vector<SkRect> box(count, SkRect::MakeEmpty());
+    for (const Glyph& g : glyphs) {
+        if (!(g.alpha > 0.002f) || g.offset < 0 || g.offset >= (int)seg.character.size()) continue;
+        const int c = seg.character[g.offset];
+        if (c < 0 || c >= count) continue;
+        const SkRect mapped = g.matrix.mapRect(g.bounds);
+        if (!mapped.isEmpty() && mapped.isFinite()) box[c].join(mapped);
+    }
+    std::vector<float> out;
+    out.reserve((size_t)count * 5);
+    for (int c = 0; c < count; c++) {
+        if (box[c].isEmpty() || !box[c].isFinite()) continue;
+        out.push_back((float)c);
+        out.push_back(box[c].fLeft);
+        out.push_back(box[c].fTop);
+        out.push_back(box[c].fRight);
+        out.push_back(box[c].fBottom);
+    }
+    return out;
 }
 SkPath TextGlyphPath(const Layer& layer, float t, int fps) {
     auto& text = *layer.text;
@@ -1184,7 +1298,7 @@ SkPath TextGlyphPath(const Layer& layer, float t, int fps) {
     SkPathBuilder b;
     if (TextAnimated(layer)) {
         for (const Glyph& g : Animate(layer, t, fps)) {
-            if (!(g.alpha > 0.002f) || Colored(g.font)) continue;
+            if (!(g.alpha > 0.002f) || Colored(g.font, g.id)) continue;
             SkMatrix m = SkMatrix::Translate(g.at.fX, g.at.fY);
             m.postConcat(g.matrix);
             if (g.part >= 0) b.addPath(g.piece, m);
@@ -1193,7 +1307,7 @@ SkPath TextGlyphPath(const Layer& layer, float t, int fps) {
         return b.detach();
     }
     EachGlyph(text, [&](const SkFont& font, SkGlyphID glyph, float x, float y) {
-        if (Colored(font)) return;
+        if (Colored(font, glyph)) return;
         if (auto path = font.getPath(glyph)) b.addPath(*path, SkMatrix::Translate(x, y));
     });
     return b.detach();
@@ -1301,5 +1415,13 @@ SkRect TextInkBounds(const Layer& layer) {
     auto& text = *layer.text;
     layout(text);
     return InkBounds(text);
+}
+bool FontOpens(const void* data, size_t size, int faces) {
+    const sk_sp<SkData> bytes = SkData::MakeWithCopy(data, size);
+    for (int i = 0; i < faces; i++) {
+        const sk_sp<SkTypeface> face = FileFonts(systemFonts())->makeFromData(bytes, i);
+        if (!face || face->countGlyphs() <= 0) return false;
+    }
+    return faces > 0;
 }
 }

@@ -124,7 +124,7 @@ private val GridPad = 24.dp
 
 internal fun deskKey(letter: String): String = app.absentmotion.desk.ShortcutPlatform.commandKey + letter
 
-internal enum class DeskSection { Projects, Assets, Community, Templates, Tools }
+internal enum class DeskSection { Projects, Assets, Presets, Community, Templates, Tools }
 
 @Composable
 internal fun DeskHome(
@@ -205,7 +205,7 @@ internal fun DeskHome(
         }
     }
 
-    Box(Modifier.fillMaxSize().background(Am.HomeBg)) {
+    Box(Modifier.fillMaxSize().background(Am.HomeBg).toolBackdrop()) {
         if (app.absentmotion.platform.PlatformFeatures.desktop) HomePicture(settings)
         Column(Modifier.fillMaxSize()) {
             DeskHeader(section, { section = it; if (it == DeskSection.Templates) selected = null; if (it != DeskSection.Tools) customizingTools = false }, search, { search = it }, templates = section == DeskSection.Templates, newProject, import, onSettings, settings, onImportLink)
@@ -213,11 +213,12 @@ internal fun DeskHome(
                 Box(Modifier.widthIn(max = ContentMax).fillMaxSize()) {
                     when (section) {
                         DeskSection.Templates -> DeskTemplates(version + changes, query, onTemplate, onTemplateProject, engine)
+                        DeskSection.Presets -> TemplatesTab(version + changes, onTemplate, onTemplateProject, Modifier.fillMaxSize(), query, engine, presetsOnly = true)
                         DeskSection.Tools -> ToolsTab(Modifier, store, settings, customizingTools, { customizingTools = it }, onImportLink = onImportLink) { id -> version++; onOpen(id) }
-                        DeskSection.Community -> CommunityTab(Modifier.fillMaxSize(), engine) { onImportFiles(listOf(Uri.fromFile(it))) }
+                        DeskSection.Community -> CommunityTab(Modifier.fillMaxSize(), engine, settings::importTheme) { onImportFiles(listOf(Uri.fromFile(it))) }
                         else -> Column(Modifier.fillMaxSize()) {
                             if (app.absentmotion.platform.PlatformFeatures.desktop || settings.xmlUpload) HomeImportRow(
-                                assets, importToSection, Modifier.padding(start = GridPad, end = GridPad, top = 8.dp).then(WideCard),
+                                assets, importToSection, Modifier.padding(start = GridPad, end = GridPad, top = 8.dp).then(WideCard), onImportLink,
                             )
                             ProjectsPane(
                                 Modifier.weight(1f), shown, loaded, assets, query, settings, version, selected, { selected = it },
@@ -256,15 +257,16 @@ private fun DeskHeader(
     val context = LocalContext.current
     val notes = remember { WhatsNewNotes.currentName(context) != null }
     var changelog by remember { mutableStateOf(false) }
-    val compact = maxWidth < 1180.dp
-    val iconNew = maxWidth < 900.dp
-    val tight = maxWidth < 780.dp
-    val fixed = (if (tight) 600.dp else 566.dp + (if (compact) 72.dp else 216.dp) + (if (iconNew) 36.dp else 150.dp) + 32.dp) + (if (notes) 44.dp else 0.dp) + 30.dp
+    val compact = maxWidth < 1240.dp
+    val iconNew = maxWidth < 1100.dp
+    val tight = maxWidth < 1000.dp
+    val fixed = (if (tight) 680.dp else 662.dp + (if (compact) 72.dp else 216.dp) + (if (iconNew) 36.dp else 150.dp) + 32.dp) + (if (notes) 44.dp else 0.dp) + 30.dp
     val searchWidth = (maxWidth - fixed).coerceIn(if (tight) 110.dp else 140.dp, 300.dp)
     Box(Modifier.fillMaxWidth(), Alignment.TopCenter) {
         Row(Modifier.widthIn(max = ContentMax).fillMaxWidth().height(68.dp).padding(horizontal = if (tight) 16.dp else GridPad), Arrangement.spacedBy(if (tight) 6.dp else 8.dp), Alignment.CenterVertically) {
             DeskTab(stringResource(R.string.home_tab_projects), section == DeskSection.Projects, tight) { onSection(DeskSection.Projects) }
             DeskTab(stringResource(R.string.home_tab_assets), section == DeskSection.Assets, tight) { onSection(DeskSection.Assets) }
+            DeskTab(stringResource(R.string.presets), section == DeskSection.Presets, tight) { onSection(DeskSection.Presets) }
             DeskTab(stringResource(R.string.home_tab_community), section == DeskSection.Community, tight) { onSection(DeskSection.Community) }
             DeskTab(stringResource(R.string.home_tab_templates), section == DeskSection.Templates, tight) { onSection(DeskSection.Templates) }
             DeskTab(stringResource(R.string.home_tab_tools), section == DeskSection.Tools, tight) { onSection(DeskSection.Tools) }
@@ -337,6 +339,7 @@ private fun ProjectsPane(
     val seen = remember { HashSet<Any>() }
     val grid = rememberLazyGridState()
     val focus = remember { FocusRequester() }
+    LaunchedEffect(focus) { runCatching { focus.requestFocus() } }
     val ids = remember(cards) { cards.map { it.id }.toSet() }
 
     var columns by remember { mutableIntStateOf(1) }
@@ -459,6 +462,7 @@ private fun rememberProjectThumb(info: ProjectInfo, version: Int, cache: Mutable
         cache[info.id]?.takeIf { it.stamp == stamp }?.let { value = it.image; return@produceState }
         val decoded = withContext(Dispatchers.IO) { BitmapFactory.decodeFile(file.path)?.asImageBitmap() }
         if (decoded != null) { cache[info.id] = Thumb(stamp, decoded); value = decoded }
+        else { cache.remove(info.id); value = null }
     }
     return bitmap
 }
@@ -514,19 +518,22 @@ internal fun DeskCard(
 
 @Composable
 private fun DeskEmpty(assets: Boolean, onNew: () -> Unit, onImport: () -> Unit) {
-    Column(Modifier.fillMaxSize().padding(top = 96.dp, start = 32.dp, end = 32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.size(88.dp).background(Am.HomePanel, CircleShape), Alignment.Center) {
-            Icon(if (assets) HomeIcons.Duplicate else HomeIcons.ProjectsTabOff, null, Modifier.size(40.dp), tint = Am.HomeMid)
-        }
+    Column(
+        Modifier.fillMaxSize().padding(top = if (assets) 96.dp else 0.dp, start = 32.dp, end = 32.dp),
+        if (assets) Arrangement.Top else Arrangement.Center, Alignment.CenterHorizontally,
+    ) {
+        if (assets) Box(Modifier.size(88.dp).background(Am.HomePanel, CircleShape), Alignment.Center) {
+            Icon(HomeIcons.Duplicate, null, Modifier.size(40.dp), tint = Am.HomeMid)
+        } else EmptyProjectsArt()
         Spacer(Modifier.height(20.dp))
         Text(stringResource(if (assets) R.string.home_empty_assets else R.string.home_empty_projects), color = Am.Navy, fontSize = 24.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-        if (assets) Text(
-            stringResource(R.string.home_asset_prompt_first) + " " + stringResource(R.string.home_asset_prompt_bold), Modifier.padding(top = 8.dp),
-            color = Am.HomeMid, fontSize = 15.sp, textAlign = TextAlign.Center,
+        Text(
+            if (assets) stringResource(R.string.home_asset_prompt_first) + " " + stringResource(R.string.home_asset_prompt_bold) else stringResource(R.string.home_empty_projects_body),
+            Modifier.padding(top = 8.dp), color = Am.HomeMid, fontSize = 15.sp, textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(24.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            DeskButton(stringResource(R.string.home_new_project), onNew, primary = true, icon = HomeIcons.Plus, height = 40.dp)
+            DeskButton(stringResource(if (assets) R.string.home_new_project else R.string.home_create_project), onNew, primary = true, icon = HomeIcons.Plus, height = 40.dp)
             DeskButton(stringResource(R.string.desk_import), onImport, icon = HomeIcons.Upload, height = 40.dp)
         }
         Text(stringResource(R.string.desk_drop_hint), Modifier.padding(top = 16.dp), color = Am.HomeDim, fontSize = 13.sp)

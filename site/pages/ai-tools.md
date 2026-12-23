@@ -6,7 +6,7 @@ summary: Auto captions, background removal, noise reduction, AI Enhance and AI S
 ---
 Everything in this page **runs on your device**. Your photos, videos and sound are never uploaded. The only downloads are listed in the table at the end.
 
-The AI tools are in three places: the **AI** category of the Effects Library (**Remove Background**, **Remove Background (video)**, **Reduce Noise** and **Enhance**), the **Captions** button of the Add menu, and **AI Smooth**, one of the smoothing methods in a clip's **Smooth** tool and on the Export screen. For an audio or video clip, **AI > Auto captions** captions just that clip. Audio clips also have **AI > Reduce Noise**. A tool that does not fit the selected layer is grayed with a note such as "Select an image layer". One AI job runs at a time, with a progress bar and a **Cancel** button.
+The AI tools are in three places: the **AI** category of the Effects Library (**Remove Background**, **Remove Background (video)**, **Reduce Noise**, **Enhance** and **Remove Object**), the **Captions** button of the Add menu, and **AI Smooth**, one of the smoothing methods in a clip's **Smooth** tool and on the Export screen. For an audio or video clip, **AI > Auto captions** captions just that clip. Audio clips also have **AI > Reduce Noise**. A tool that does not fit the selected layer is grayed with a note such as "Select an image layer". One AI job runs at a time, with a progress bar and a **Cancel** button.
 
 ## Auto captions
 
@@ -114,6 +114,23 @@ On computers, image enhancement also offers **Standard** and **Max** quality, wi
 
 Tap **Start** and use **Cancel** to stop a job. The comparison opens when enhancement finishes. Drag anywhere across the image to move the divider: the original is on the left and the enhanced result is on the right. Move it to either edge to see one image completely. In the editor, **Compare** on the Enhance row opens it again; the row's restore button brings back the original, and Undo works. In the Home tool, tap **Save** to keep the result.
 
+## Remove Object
+
+Select an image or video layer and choose **AI > Remove Object**. The dialog shows the picture (for a video, its first frame).
+
+- **Tap**: tap the person or thing to remove. The app finds its outline and shows it in red. Tap more things to add them, and tap a dot again to take it back.
+- **Brush**: paint over what to remove, such as a logo, text or a shadow.
+- **Grow** makes the area a little bigger, so edges and soft shadows go too.
+- **Clear** starts the selection again.
+
+Choose **Light** (fast and good for small things, about 15 MB) or **Strong** (the best fill for big areas such as a whole person, slower, about 98 MB). Each model is downloaded once, after the dialog has shown its size. Tap **Start** (or **Download and start** the first time).
+
+The app fills the area with background that matches the rest of the picture and replaces the layer's picture with the result. The original is kept: the effect list shows a **Remove Object** row with an AI badge and a button that brings the original back, and **Undo** works. To remove something else too, choose **Remove Object** again.
+
+For a video, every frame is processed and saved as a new video for the clip, with its sound. Tapped people and things are followed from frame to frame; brushed areas stay in place. When the camera stands still, background seen in other frames is used first, so the filled area stays steady and only parts that are never visible are made up. When the camera moves, each frame is filled on its own and the filled area can flicker a little. A clip can be up to five minutes, and **Light** suits videos best.
+
+On a Mac with macOS 14 or later, tapping uses the Mac's own subject finder. Elsewhere the app's background removal model finds the outline (about 3 MB, downloaded once).
+
 ## AI Smooth
 
 **AI Smooth** draws in-between frames with an AI model. It copes with fast motion and with edges that appear or disappear better than **Optical flow**, but it is much slower. Choose it as the method in a clip's **Smooth** tool (see [Photos, video and speed](@media)) or as the **Frame Interpolation** method when you export (see [Export](@export)).
@@ -139,6 +156,7 @@ Each level has its own model, downloaded once (about 11 MB) after the app has sh
 | AI Enhance Max models | The first time you choose Max for an image, computers only | about 32 MB Realistic or 8.6 MB Anime and cartoon | this project's GitHub releases |
 | AI background removal 2.0 | The first time you remove a background with AI background removal 2.0 | about 62 MB | this project's GitHub releases |
 | AI Smooth models | The first time you use AI Smooth at a level | about 11 MB per level | GitHub (the rife-ncnn-vulkan project) |
+| Remove Object models | The first time you use Remove Object, after you tap Download and start | about 15 MB Light or 98 MB Strong | this project's GitHub releases |
 | Sharpen faces | Never: it uses Android's own face finder | | |
 
 Every model is checked against a fixed fingerprint (SHA-256) before it is used; a damaged file is deleted and downloaded again. Nothing else is downloaded for AI. The [Privacy](@privacy) page lists every use of the internet.

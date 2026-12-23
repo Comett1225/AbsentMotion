@@ -1,5 +1,6 @@
 #include "video.h"
 #include "absent/media.h"
+#include <atomic>
 #include <memory>
 #include "include/core/SkColorSpace.h"
 #include "include/core/SkYUVAInfo.h"
@@ -11,17 +12,7 @@
 #include "include/gpu/ganesh/mtl/GrMtlTypes.h"
 #import <CoreVideo/CoreVideo.h>
 #import <Foundation/Foundation.h>
-#import <objc/runtime.h>
 #import <Metal/Metal.h>
-
-@interface AMFrameKeeper : NSObject {
-@public
-    std::shared_ptr<void> pixels;
-}
-@end
-
-@implementation AMFrameKeeper
-@end
 
 namespace {
 
@@ -37,16 +28,23 @@ CVMetalTextureCacheRef Cache() {
 
 struct Held {
     CVMetalTextureRef planes[2] = {};
+    std::shared_ptr<void> pixels;
 };
+
+std::atomic<uint32_t> gFlushTick{0};
+
+void MaybeFlushCache() {
+    if ((gFlushTick.fetch_add(1, std::memory_order_relaxed) & 15u) == 0u && Cache()) {
+        CVMetalTextureCacheFlush(Cache(), 0);
+    }
+}
 
 void Release(void* context) {
     auto* held = static_cast<Held*>(context);
     for (auto plane : held->planes) if (plane) CFRelease(plane);
     delete held;
-    if (Cache()) CVMetalTextureCacheFlush(Cache(), 0);
+    MaybeFlushCache();
 }
-
-const char kKeeperKey = 0;
 
 SkYUVColorSpace Space(const absent::Frame& f) {
     const bool full = f.color.full;
@@ -59,37 +57,37 @@ SkYUVColorSpace Space(const absent::Frame& f) {
 bool Hdr(const absent::Frame& f) { return f.color.transfer == 16 || f.color.transfer == 18; }
 
 sk_sp<SkImage> Direct(GrDirectContext* context, const absent::Frame& frame) {
-    auto pixels = static_cast<CVPixelBufferRef>(frame.native.get());
-    if (!context || context->backend() != GrBackendApi::kMetal || !Cache() || CVPixelBufferGetPlaneCount(pixels) != 2) return nullptr;
-    const bool deep = frame.bits > 8;
-    const int width = (int)CVPixelBufferGetWidth(pixels), height = (int)CVPixelBufferGetHeight(pixels);
-    const int chromaWidth = (int)CVPixelBufferGetWidthOfPlane(pixels, 1), chromaHeight = (int)CVPixelBufferGetHeightOfPlane(pixels, 1);
-    SkYUVAInfo::Subsampling subsampling;
-    if (chromaWidth == width && chromaHeight == height) subsampling = SkYUVAInfo::Subsampling::k444;
-    else if (chromaWidth == (width + 1) / 2 && chromaHeight == height) subsampling = SkYUVAInfo::Subsampling::k422;
-    else if (chromaWidth == (width + 1) / 2 && chromaHeight == (height + 1) / 2) subsampling = SkYUVAInfo::Subsampling::k420;
-    else return nullptr;
-    auto* held = new Held;
-    AMFrameKeeper* keeper = [AMFrameKeeper new];
-    keeper->pixels = frame.native;
-    GrBackendTexture textures[SkYUVAInfo::kMaxPlanes];
-    for (int i = 0; i < 2; ++i) {
-        const MTLPixelFormat format = i == 0 ? (deep ? MTLPixelFormatR16Unorm : MTLPixelFormatR8Unorm) : (deep ? MTLPixelFormatRG16Unorm : MTLPixelFormatRG8Unorm);
-        const size_t w = CVPixelBufferGetWidthOfPlane(pixels, i), h = CVPixelBufferGetHeightOfPlane(pixels, i);
-        if (CVMetalTextureCacheCreateTextureFromImage(kCFAllocatorDefault, Cache(), pixels, nullptr, format, w, h, i, &held->planes[i]) != kCVReturnSuccess) {
-            Release(held);
-            return nullptr;
+    @autoreleasepool {
+        auto pixels = static_cast<CVPixelBufferRef>(frame.native.get());
+        if (!context || context->backend() != GrBackendApi::kMetal || !Cache() || CVPixelBufferGetPlaneCount(pixels) != 2) return nullptr;
+        const bool deep = frame.bits > 8;
+        const int width = (int)CVPixelBufferGetWidth(pixels), height = (int)CVPixelBufferGetHeight(pixels);
+        const int chromaWidth = (int)CVPixelBufferGetWidthOfPlane(pixels, 1), chromaHeight = (int)CVPixelBufferGetHeightOfPlane(pixels, 1);
+        SkYUVAInfo::Subsampling subsampling;
+        if (chromaWidth == width && chromaHeight == height) subsampling = SkYUVAInfo::Subsampling::k444;
+        else if (chromaWidth == (width + 1) / 2 && chromaHeight == height) subsampling = SkYUVAInfo::Subsampling::k422;
+        else if (chromaWidth == (width + 1) / 2 && chromaHeight == (height + 1) / 2) subsampling = SkYUVAInfo::Subsampling::k420;
+        else return nullptr;
+        auto* held = new Held;
+        held->pixels = frame.native;
+        GrBackendTexture textures[SkYUVAInfo::kMaxPlanes];
+        for (int i = 0; i < 2; ++i) {
+            const MTLPixelFormat format = i == 0 ? (deep ? MTLPixelFormatR16Unorm : MTLPixelFormatR8Unorm) : (deep ? MTLPixelFormatRG16Unorm : MTLPixelFormatRG8Unorm);
+            const size_t w = CVPixelBufferGetWidthOfPlane(pixels, i), h = CVPixelBufferGetHeightOfPlane(pixels, i);
+            if (CVMetalTextureCacheCreateTextureFromImage(kCFAllocatorDefault, Cache(), pixels, nullptr, format, w, h, i, &held->planes[i]) != kCVReturnSuccess) {
+                Release(held);
+                return nullptr;
+            }
+            GrMtlTextureInfo info;
+            info.fTexture.retain((__bridge GrMTLHandle)CVMetalTextureGetTexture(held->planes[i]));
+            textures[i] = GrBackendTextures::MakeMtl((int)w, (int)h, skgpu::Mipmapped::kNo, info);
         }
-        objc_setAssociatedObject(CVMetalTextureGetTexture(held->planes[i]), &kKeeperKey, keeper, OBJC_ASSOCIATION_RETAIN);
-        GrMtlTextureInfo info;
-        info.fTexture.retain((__bridge GrMTLHandle)CVMetalTextureGetTexture(held->planes[i]));
-        textures[i] = GrBackendTextures::MakeMtl((int)w, (int)h, skgpu::Mipmapped::kNo, info);
+        const SkYUVAInfo yuva({width, height}, SkYUVAInfo::PlaneConfig::kY_UV, subsampling, Space(frame));
+        const GrYUVABackendTextures planes(yuva, textures, kTopLeft_GrSurfaceOrigin);
+        auto image = SkImages::TextureFromYUVATextures(context, planes, SkColorSpace::MakeSRGB(), Release, held);
+        MaybeFlushCache();
+        return image;
     }
-    const SkYUVAInfo yuva({width, height}, SkYUVAInfo::PlaneConfig::kY_UV, subsampling, Space(frame));
-    const GrYUVABackendTextures planes(yuva, textures, kTopLeft_GrSurfaceOrigin);
-    auto image = SkImages::TextureFromYUVATextures(context, planes, SkColorSpace::MakeSRGB(), Release, held);
-    CVMetalTextureCacheFlush(Cache(), 0);
-    return image;
 }
 
 bool Alpha(const absent::Frame& frame) {

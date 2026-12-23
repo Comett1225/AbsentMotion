@@ -5,32 +5,28 @@ import android.graphics.BitmapFactory
 import android.net.Uri
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import app.absentmotion.R
+import app.absentmotion.library.ProjectQrMaxPictures
 import app.absentmotion.library.ProjectQrMaxSide
 import app.absentmotion.library.projectQrLinks
 import app.absentmotion.platform.Context
 import app.absentmotion.platform.rememberLauncherForActivityResult
 
+internal class QrPicturePickers(val gallery: () -> Unit, val files: () -> Unit)
+
 @Composable
-internal fun ProjectQrPictureButtons(enabled: Boolean, onPicture: (Uri) -> Unit, onDevice: (() -> Unit)? = null) {
-    val gallery = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { it?.let(onPicture) }
-    val files = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { it?.let(onPicture) }
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        ProjectQrPictureButton(R.string.project_link_qr_gallery, enabled) {
-            gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-        }
-        ProjectQrPictureButton(R.string.project_link_qr_files, enabled) { files.launch(arrayOf("image/*")) }
-        if (onDevice != null) ProjectQrPictureButton(R.string.send_from_device, enabled, onDevice)
-    }
+internal fun rememberQrPicturePickers(onPictures: (List<Uri>) -> Unit): QrPicturePickers {
+    val gallery = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(ProjectQrMaxPictures)) { if (it.isNotEmpty()) onPictures(it.take(ProjectQrMaxPictures)) }
+    val files = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { if (it.isNotEmpty()) onPictures(it.take(ProjectQrMaxPictures)) }
+    return QrPicturePickers(
+        gallery = { gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+        files = { files.launch(arrayOf("image/*")) },
+    )
 }
 
 @Composable
-internal fun projectQrDropTarget(enabled: Boolean, onPicture: (Uri) -> Unit): Modifier = Modifier
+internal fun projectQrDropTarget(enabled: Boolean, onPictures: (List<Uri>) -> Unit): Modifier = Modifier
 
 internal fun readProjectQrPicture(context: Context, uri: Uri): List<String> {
     val resolver = context.contentResolver

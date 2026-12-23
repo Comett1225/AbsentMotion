@@ -241,6 +241,10 @@ struct DBus {
 unsigned long toplevel(unsigned long window) {
     void* x = dlopen("libX11.so.6", RTLD_NOW | RTLD_LOCAL);
     if (!x) return window;
+    struct Closer {
+        void* handle;
+        ~Closer() { dlclose(handle); }
+    } closer{x};
     auto connect = reinterpret_cast<void* (*)(const char*)>(dlsym(x, "XOpenDisplay"));
     auto disconnect = reinterpret_cast<int (*)(void*)>(dlsym(x, "XCloseDisplay"));
     auto atom = reinterpret_cast<unsigned long (*)(void*, const char*, int)>(dlsym(x, "XInternAtom"));

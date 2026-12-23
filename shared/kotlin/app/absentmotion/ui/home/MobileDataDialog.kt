@@ -1,7 +1,7 @@
 package app.absentmotion.ui.home
 
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
+import app.absentmotion.ui.AppDialog
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import app.absentmotion.R
@@ -11,7 +11,7 @@ import app.absentmotion.ui.theme.Am
 @Composable
 fun MobileDataDialog() {
     if (MobileData.question == null) return
-    AlertDialog(
+    AppDialog(
         onDismissRequest = { MobileData.answer(false) },
         title = { Text(stringResource(R.string.mobile_data_title), color = Am.Navy) },
         text = { Text(stringResource(R.string.mobile_data_body), color = Am.Navy) },

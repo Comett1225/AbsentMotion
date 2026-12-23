@@ -58,6 +58,7 @@ internal class MatroskaWriter(private val out: FileChannel, private val docType:
         val codecDelayNs: Long = 0,
         val seekPreRollNs: Long = 0,
         val bt601: Boolean = false,
+        val alpha: Boolean = false,
     )
 
     private class Cue(val timeMs: Long, val track: Int, val clusterPosition: Long)
@@ -71,6 +72,8 @@ internal class MatroskaWriter(private val out: FileChannel, private val docType:
     private val cues = ArrayList<Cue>()
     private var cluster: ByteArrayOutputStream? = null
     private var clusterMs = 0L
+    private var clusterAt = 0L
+    private var clusterCued = false
     private val lastUs = LongArray(16) { Long.MIN_VALUE }
     private val stepUs = LongArray(16)
     private var endUs = 0L
@@ -129,6 +132,7 @@ internal class MatroskaWriter(private val out: FileChannel, private val docType:
                         if (t.video) Ebml.master(this, 0xE0) {
                             Ebml.uint(this, 0xB0, t.width.toLong())
                             Ebml.uint(this, 0xBA, t.height.toLong())
+                            if (t.alpha) Ebml.uint(this, 0x53C0, 1)
                             Ebml.master(this, 0x55B0) {
                                 val code = if (t.bt601) 6L else 1L
                                 Ebml.uint(this, 0x55B1, code); Ebml.uint(this, 0x55B9, 1); Ebml.uint(this, 0x55BA, code); Ebml.uint(this, 0x55BB, code)
@@ -143,7 +147,7 @@ internal class MatroskaWriter(private val out: FileChannel, private val docType:
         })
     }
 
-    fun write(track: Int, data: ByteArray, timeUs: Long, key: Boolean) {
+    fun write(track: Int, data: ByteArray, timeUs: Long, key: Boolean, alpha: ByteArray? = null) {
         val t = tracks[track]
         val ms = Math.floorDiv(timeUs + 500, 1000)
         val video = tracks.any { it.video }
@@ -153,19 +157,35 @@ internal class MatroskaWriter(private val out: FileChannel, private val docType:
         if (split) {
             flushCluster()
             clusterMs = ms
+            clusterAt = position() - segmentStart
+            clusterCued = false
             cluster = ByteArrayOutputStream().also { Ebml.uint(it, 0xE7, maxOf(ms, 0)) }
-            if (t.video && key || !video) cues += Cue(maxOf(ms, 0), track + 1, position() - segmentStart)
             if (ms < 0) clusterMs = 0
+        }
+        if (!clusterCued && (t.video && key || !video)) {
+            cues += Cue(maxOf(ms, 0), track + 1, clusterAt)
+            clusterCued = true
         }
         val relative = (ms - clusterMs).toInt()
         val block = cluster!!
-        Ebml.id(block, 0xA3)
-        Ebml.size(block, data.size + 4L)
-        block.write(0x80 or (track + 1))
-        block.write(relative shr 8)
-        block.write(relative)
-        block.write(if (key) 0x80 else 0)
-        block.write(data)
+        if (alpha != null) {
+            Ebml.master(block, 0xA0) {
+                Ebml.element(this, 0xA1, Ebml.bytes { write(0x80 or (track + 1)); write(relative shr 8); write(relative); write(0); write(data) })
+                if (!key) {
+                    val back = if (lastUs[track] == Long.MIN_VALUE) -1L else (Math.floorDiv(lastUs[track] + 500, 1000) - ms).coerceIn(-32768L, -1L)
+                    Ebml.element(this, 0xFB, byteArrayOf((back shr 8).toByte(), back.toByte()))
+                }
+                Ebml.master(this, 0x75A1) { Ebml.master(this, 0xA6) { Ebml.uint(this, 0xEE, 1); Ebml.element(this, 0xA5, alpha) } }
+            }
+        } else {
+            Ebml.id(block, 0xA3)
+            Ebml.size(block, data.size + 4L)
+            block.write(0x80 or (track + 1))
+            block.write(relative shr 8)
+            block.write(relative)
+            block.write(if (key) 0x80 else 0)
+            block.write(data)
+        }
         if (lastUs[track] != Long.MIN_VALUE && timeUs > lastUs[track]) stepUs[track] = timeUs - lastUs[track]
         lastUs[track] = maxOf(lastUs[track], timeUs)
         val step = if (t.frameDurationNs > 0) t.frameDurationNs / 1000 else stepUs[track]

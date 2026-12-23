@@ -58,6 +58,19 @@ class ProxyRulesTest {
         assertNull(ProxyRules.key(uri, null))
     }
 
+    @Test fun eachProxySizeHasItsOwnCopyAndTheDefaultKeepsTheOldName() {
+        val uri = "content://media/external/video/media/42"
+        val keys = ProxyRules.SHORT_SIDES.map { ProxyRules.key(uri, "1:2:3000:17.5", it) }
+        assertEquals(3, keys.toSet().size)
+        assertEquals(ProxyRules.key(uri, "1:2:3000:17.5"), ProxyRules.key(uri, "1:2:3000:17.5", ProxyRules.SHORT_SIDE))
+    }
+
+    @Test fun anHdrClipGetsAnAutomaticCopyOnlyWhenTheDecoderGivesSdr() {
+        assertFalse(ProxyRules.needed(3840, 2160, 1_000_000, hdr = true))
+        assertTrue(ProxyRules.needed(3840, 2160, 1_000_000, hdr = true, sdr = true))
+        assertFalse(ProxyRules.needed(1920, 1080, 1_000_000, hdr = true, sdr = true))
+    }
+
     @Test fun aCopyIsUsedOnlyWhenEveryFrameKeepsItsTime() {
         val source = longArrayOf(0, 33_333, 66_666, 100_000)
         assertTrue(ProxyRules.sameFrames(source, longArrayOf(0, 33_333, 66_667, 100_000)))

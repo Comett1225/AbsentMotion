@@ -1,0 +1,16 @@
+{
+  "id": "haptics-demo",
+  "name": "Haptics Demo",
+  "version": 1,
+  "versionName": "1.0",
+  "creator": "AbsentMotion",
+  "description": "Plays the vibrations a tool can use: tick, click, heavy and double. Follows the vibration setting.",
+  "logo": "logo.svg",
+  "api": 2,
+  "minVersion": 68,
+  "permissions": {"haptics": true},
+  "where": ["home"],
+  "inputs": [
+    {"id": "kind", "type": "choice", "label": "Vibration", "options": ["Tick", "Click", "Heavy", "Double", "Heartbeat"], "default": 1}
+  ]
+}

@@ -65,6 +65,7 @@ class KeyScopeTest {
         assertEquals(listOf(30, 45, 50), others(KeyScope(effectIndex = 1)))
         assertEquals(listOf(20, 45, 50), others(KeyScope(radius)))
         assertEquals(listOf(10, 20, 30, 45, 50), others(KeyScope(effectIndex = 5)))
+        assertEquals(listOf(20, 30, 50), others(KeyScope(PropRef.Location)))
     }
 
     @Test fun aParameterWithoutKeyframesOrAPropertyHasNone() {

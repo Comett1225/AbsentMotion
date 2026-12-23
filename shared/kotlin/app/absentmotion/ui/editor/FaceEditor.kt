@@ -1,6 +1,7 @@
 package app.absentmotion.ui.editor
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -36,9 +37,11 @@ import app.absentmotion.R
 import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.FaceMode
 import app.absentmotion.editor.FacePick
+import app.absentmotion.editor.ObjectPick
 import app.absentmotion.editor.leaveDrawing
 import app.absentmotion.editor.lookForFaces
 import app.absentmotion.editor.runFaceTracking
+import app.absentmotion.editor.runObjectTracking
 import app.absentmotion.editor.videoToScene
 import app.absentmotion.model.Pt
 import app.absentmotion.platform.LocalContext
@@ -89,6 +92,56 @@ internal fun FaceOverlay(state: EditorState, mode: FaceMode, modifier: Modifier)
                 drawLine(Color.Black, corners[k], corners[(k + 1) % 4], 4.dp.toPx())
                 drawLine(Am.Accent, corners[k], corners[(k + 1) % 4], 2.dp.toPx())
             }
+        }
+    }
+}
+
+@Composable
+internal fun ObjectOverlay(state: EditorState, mode: FaceMode, modifier: Modifier) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var size by remember { mutableStateOf(IntSize.Zero) }
+    val scene = state.scene
+    val scale = if (size.width == 0) 1f else min(size.width.toFloat() / scene.width, size.height.toFloat() / scene.height)
+    val dx = (size.width - scene.width * scale) / 2
+    val dy = (size.height - scene.height * scale) / 2
+    val video = scene.layer(mode.layerId)
+    val media = video?.mediaFill?.uri?.let(scene::media)
+    val toScene = if (video != null && media != null) scene.videoToScene(video, state.frame, media.width, media.height) else null
+    val current by rememberUpdatedState(toScene)
+    val view by rememberUpdatedState(Triple(scale, dx, dy))
+    val frame by rememberUpdatedState(state.frame)
+    var box by remember(mode, state.frame) { mutableStateOf<Pair<Offset, Offset>?>(null) }
+    Canvas(
+        modifier.onSizeChanged { size = it }.pointerInput(mode) {
+            detectDragGestures(
+                onDragStart = { at -> if (!mode.running) box = at to at },
+                onDragCancel = { if (!mode.running) box = null },
+                onDrag = { change, _ -> if (!mode.running) box = box?.let { it.first to change.position } },
+                onDragEnd = {
+                    val (a, b) = box ?: return@detectDragGestures
+                    val (s, ox, oy) = view
+                    val inverse = current?.inverse() ?: return@detectDragGestures
+                    if (mode.running) return@detectDragGestures
+                    val corners = listOf(a, b, Offset(a.x, b.y), Offset(b.x, a.y)).map { inverse.map(Pt((it.x - ox) / s, (it.y - oy) / s)) }
+                    val left = corners.minOf { it.x }
+                    val top = corners.minOf { it.y }
+                    val width = corners.maxOf { it.x } - left
+                    val height = corners.maxOf { it.y } - top
+                    if (width < 4 || height < 4) {
+                        box = null
+                        return@detectDragGestures
+                    }
+                    state.runObjectTracking(context, mode, ObjectPick(frame, left + width / 2, top + height / 2, width, height), scope)
+                },
+            )
+        },
+    ) {
+        val (a, b) = box ?: return@Canvas
+        val corners = listOf(a, Offset(b.x, a.y), b, Offset(a.x, b.y))
+        for (k in 0..3) {
+            drawLine(Color.Black, corners[k], corners[(k + 1) % 4], 4.dp.toPx())
+            drawLine(Am.Accent, corners[k], corners[(k + 1) % 4], 2.dp.toPx())
         }
     }
 }

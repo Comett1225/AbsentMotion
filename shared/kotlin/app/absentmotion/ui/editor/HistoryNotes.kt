@@ -1,6 +1,7 @@
 package app.absentmotion.ui.editor
 
 import androidx.compose.animation.AnimatedVisibility
+import app.absentmotion.ui.AppDialog
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
@@ -47,7 +48,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.material3.AlertDialog
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -89,7 +89,7 @@ private fun SmoothUpdates(state: EditorState) {
     val keeper = remember(state, tools) { SmoothKeeper(context.applicationContext, state, tools) }
     LaunchedEffect(keeper) { keeper.watch() }
     keeper.asking?.let { change ->
-        AlertDialog(onDismissRequest = { keeper.asking = null },
+        AppDialog(onDismissRequest = { keeper.asking = null },
             title = { Text(stringResource(R.string.smooth_stale_title), color = Am.OnDark) },
             text = { Text(stringResource(R.string.smooth_stale_body), color = Am.OnDark, fontSize = 14.sp) },
             confirmButton = {

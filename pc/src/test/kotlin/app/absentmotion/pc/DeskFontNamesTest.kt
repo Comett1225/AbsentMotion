@@ -29,6 +29,15 @@ class DeskFontNamesTest {
         assertEquals("My Font.ttf", android.net.Uri.parse("file:///tmp/My%20Font.ttf").lastPathSegment)
     }
 
+    @Test fun networkFontUrisKeepTheServerAndDecodeThePathOnce() {
+        val unc = java.net.URI("file://font-server/Shared%20Fonts/Шрифт%20%2520%23.ttf")
+        assertEquals("//font-server/Shared Fonts/Шрифт %20#.ttf", android.net.Uri.networkPath(unc, windows = true))
+        assertEquals(null, android.net.Uri.networkPath(unc, windows = false))
+        if (File.separatorChar == '\\') {
+            assertEquals(File("//font-server/Shared Fonts/Шрифт %20#.ttf"), android.net.Uri.parse(unc.toString()).toFile())
+        }
+    }
+
     @Test fun importedFontsCanBeSavedWithoutTheCacheFolder() = runBlocking {
         val libraryDir = tmp.newFolder("library")
         val unavailableCache = tmp.newFile("cache")
@@ -38,11 +47,11 @@ class DeskFontNamesTest {
         }
         val library = FontLibrary(context)
         val source = File("../shared/assets/fonts/AbrilFatface/AbrilFatface-Regular.ttf")
-        val picked = File(tmp.newFolder("Picked #100%"), "Sample Font.ttf").also { source.copyTo(it) }
+        val picked = File(tmp.newFolder("Picked #100%"), "Шрифт Space.ttf").also { source.copyTo(it) }
         val result = library.importAll(android.net.Uri.fromFile(picked))
         assertTrue(result.failures.toString(), result.failures.isEmpty())
         val font = result.fonts.single()
-        assertEquals("Sample Font.ttf", font.family)
+        assertEquals("Шрифт Space.ttf", font.family)
         assertEquals(font, library.importedFonts().single())
         assertTrue(source.readBytes().contentEquals(library.localFile(font.xml)!!.readBytes()))
     }

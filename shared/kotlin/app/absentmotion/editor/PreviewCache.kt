@@ -1,6 +1,7 @@
 package app.absentmotion.editor
 
 import android.app.ActivityManager
+import app.absentmotion.globalState
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -57,7 +58,10 @@ fun previewCacheBudget(memoryClassMb: Int, lowRam: Boolean, compatible: Boolean)
     return minOf(MAX_BUDGET, memoryClassMb.coerceAtLeast(16) * MIB * percent / 100)
 }
 
-fun rawStoreBudget(heapMax: Long): Long = minOf(4096 * MIB, heapMax * 2 / 5)
+const val LOW_RAM_BYTES = 8704 * MIB
+
+fun rawStoreBudget(heapMax: Long, physical: Long): Long =
+    minOf(4096 * MIB, heapMax * 2 / 5, if (physical > 0) physical / (if (physical <= LOW_RAM_BYTES) 16 else 8) else Long.MAX_VALUE)
 
 fun storeBudget(budget: Long, width: Int, height: Int): Long = maxOf(budget / 4, budget - POOL * 4L * width * height)
 
@@ -112,6 +116,8 @@ class FrameStore(val first: Int, val budget: Long, private val file: java.io.Fil
         private set
     @Volatile var count = 0
         private set
+    private var runsDirty = true
+    private var runsCache: List<IntRange> = emptyList()
     val last: Int get() = synchronized(this) { records.lastKeyOrNull() ?: first - 1 }
     val onDisk: Boolean get() = disk != null
 
@@ -130,6 +136,7 @@ class FrameStore(val first: Int, val budget: Long, private val file: java.io.Fil
         records[index] = Record(if (target == null) frame else null, offset, frame.size)
         bytes += frame.size
         count = records.size
+        runsDirty = true
         return true
     }
 
@@ -140,6 +147,7 @@ class FrameStore(val first: Int, val budget: Long, private val file: java.io.Fil
             if (remove(record.key)) { bytes -= record.value.size; iterator.remove() }
         }
         count = records.size
+        runsDirty = true
     }
 
     @Synchronized fun evictFarther(at: Int, frame: Int): Boolean {
@@ -149,10 +157,12 @@ class FrameStore(val first: Int, val budget: Long, private val file: java.io.Fil
         if (distance(victim) <= distance(frame)) return false
         bytes -= records.remove(victim)!!.size
         count = records.size
+        runsDirty = true
         return true
     }
 
     @Synchronized fun runs(): List<IntRange> {
+        if (!runsDirty) return runsCache
         val out = ArrayList<IntRange>()
         var start = -1
         var end = -2
@@ -161,6 +171,8 @@ class FrameStore(val first: Int, val budget: Long, private val file: java.io.Fil
             end = k
         }
         if (start >= 0) out += start..end
+        runsCache = out
+        runsDirty = false
         return out
     }
 
@@ -182,6 +194,7 @@ class FrameStore(val first: Int, val budget: Long, private val file: java.io.Fil
         records.clear()
         bytes = 0L
         count = 0
+        runsDirty = true
         file?.delete()
     }
 
@@ -190,7 +203,7 @@ class FrameStore(val first: Int, val budget: Long, private val file: java.io.Fil
 
 fun diskBudget(free: Long): Long = minOf(MAX_DISK_BUDGET, (free - DISK_RESERVE) / 4).coerceAtLeast(0L)
 
-data class CacheKey(val projectId: String, val scene: Scene, val divisor: Int, val androidEmoji: Boolean, val resources: Long = 0, val accurateBlur: Boolean = true, val group: List<Long> = emptyList(), val proxies: Boolean = true)
+data class CacheKey(val projectId: String, val scene: Scene, val divisor: Int, val emoji: String, val resources: Long = 0, val accurateBlur: Boolean = true, val group: List<Long> = emptyList(), val proxies: Boolean = true)
 
 internal fun cacheBarShows(cached: CacheKey, now: CacheKey, catchingUp: Boolean): Boolean =
     cached.projectId == now.projectId && (cached.scene.node === now.scene.node || catchingUp && cached.copy(scene = now.scene) == now)
@@ -239,7 +252,7 @@ class FramePlayer internal constructor(private val store: FrameStore, val width:
         val version = epoch.get()
         val target = wanted
         if (target < 0 || closed) return
-        decode(target, version)?.let { if (wanted == target) show(target, it.image, version) }
+        decode(target, version)?.let { if (wanted == target || ahead && target <= wanted && (shown?.frame ?: -1) !in target..wanted) show(target, it.image, version) }
         if (!ahead) return
         for (k in 1..AHEAD) {
             if (wanted != target || closed || epoch.get() != version) return
@@ -249,7 +262,9 @@ class FramePlayer internal constructor(private val store: FrameStore, val width:
 
     private fun decode(frame: Int, version: Long): Decoded? {
         synchronized(this) { decoded[frame] }?.let { return it }
+        if (!current(frame, version)) return null
         val bytes = store[frame] ?: return null
+        if (!current(frame, version)) return null
         val reuse = synchronized(this) { victim() }
         val made = if (store.raw) {
             Decoded(null, (try { rawFrameImage(bytes, width, height) } catch (_: OutOfMemoryError) { null }) ?: return null)
@@ -258,10 +273,19 @@ class FramePlayer internal constructor(private val store: FrameStore, val width:
             Decoded(bitmap, bitmap.asImageBitmap())
         }
         synchronized(this) {
-            if (closed || version != epoch.get()) return null
+            if (closed || version != epoch.get()) {
+                made.bitmap?.recycle()
+                return null
+            }
             decoded[frame] = made
         }
         return made
+    }
+
+    private fun current(frame: Int, version: Long): Boolean {
+        if (closed || version != epoch.get()) return false
+        val now = wanted
+        return frame == now || (ahead && frame in now..now + AHEAD)
     }
 
     private fun decodeEncoded(bytes: ByteArray, reuse: Bitmap?): Bitmap? {
@@ -286,8 +310,9 @@ class FramePlayer internal constructor(private val store: FrameStore, val width:
 
     internal fun drop() {
         epoch.incrementAndGet()
-        synchronized(this) { decoded.clear(); recent.clear() }
+        val gone = synchronized(this) { decoded.values.toList().also { decoded.clear(); recent.clear() } }
         shown = null
+        if (store.raw) gone.forEach { releaseFrameImage(it.image) }
     }
 
     internal fun close() {
@@ -303,16 +328,16 @@ object PreviewCache {
     enum class PreRender { None, Rendering, Ready, Outdated }
     private enum class Outcome { Done, Full, Stopped, Failed, NoMemory }
 
-    var phase by mutableStateOf(Phase.Empty)
+    var phase by globalState { mutableStateOf(Phase.Empty) }
         private set
-    var progress by mutableFloatStateOf(0f)
+    var progress by globalState { mutableFloatStateOf(0f) }
         private set
-    var key by mutableStateOf<CacheKey?>(null)
+    var key by globalState { mutableStateOf<CacheKey?>(null) }
         private set
-    var player by mutableStateOf<FramePlayer?>(null)
+    var player by globalState { mutableStateOf<FramePlayer?>(null) }
         private set
-    private var rendered by mutableStateOf<CacheKey?>(null)
-    var paused by mutableStateOf(false)
+    private var rendered by globalState { mutableStateOf<CacheKey?>(null) }
+    var paused by globalState { mutableStateOf(false) }
         private set
     private var resumable = false
     private var storeSize = 0 to 0
@@ -322,7 +347,7 @@ object PreviewCache {
     @Volatile private var building: FrameStore? = null
     private var job: Job? = null
     private var generation = 0
-    var revision by mutableLongStateOf(0L)
+    var revision by globalState { mutableLongStateOf(0L) }
         private set
     private var revisedNs = 0L
     private fun revise(force: Boolean = false) {
@@ -332,8 +357,8 @@ object PreviewCache {
     fun runs(): List<IntRange> = if (!paused && (automatic || phase == Phase.Ready)) store?.runs().orEmpty() else emptyList()
     fun runsFor(state: EditorState): List<IntRange> =
         if (key?.let { cacheBarShows(it, keyOf(state), automatic && phase != Phase.Rendering) } == true) runs() else emptyList()
-    var fit by mutableFloatStateOf(0f)
-    var checkerCell by mutableFloatStateOf(25f)
+    var fit by globalState { mutableFloatStateOf(0f) }
+    var checkerCell by globalState { mutableFloatStateOf(25f) }
     var automatic = false
         private set
     private var preparedCell = 0f
@@ -367,7 +392,7 @@ object PreviewCache {
             clear()
             val manager = context.applicationContext.getSystemService(ActivityManager::class.java)
             val raw = PlatformFeatures.desktop
-            val budget = if (raw) rawStoreBudget(Runtime.getRuntime().maxMemory())
+            val budget = if (raw) rawStoreBudget(Runtime.getRuntime().maxMemory(), ActivityManager.MemoryInfo().also { manager?.getMemoryInfo(it) }.totalMem)
                 else storeBudget(previewCacheBudget(manager?.memoryClass ?: 128, manager?.isLowRamDevice == true, Tier.compatible), width, height)
             store = FrameStore(0, budget, raw = raw)
             player = FramePlayer(store!!, width, height)
@@ -409,9 +434,13 @@ object PreviewCache {
                 if (!current()) return
                 while (!built.put(frame, stored)) if (!built.evictFarther(at, frame)) { revise(force = true); return }
                 revise()
-                if (encoder == null) continue
                 val elapsed = System.nanoTime() - started
-                if (elapsed > 80_000_000L) { slowUntilNs = System.nanoTime() + 10_000_000_000L; return }
+                if (elapsed > 80_000_000L) {
+                    slowUntilNs = System.nanoTime() + 10_000_000_000L
+                    if (!built.raw) return
+                    delay(10_000L)
+                    continue
+                }
                 delay(maxOf(30L, elapsed / 1_000_000))
             }
             revise(force = true)
@@ -439,7 +468,7 @@ object PreviewCache {
     }
 
     fun keyOf(state: EditorState, resources: Long = state.engine.mediaRevision.value) =
-        CacheKey(state.projectId, state.scene, state.settings.previewQuality.divisor, state.settings.androidEmoji, resources, state.settings.fullMotionBlur, state.groupPath, state.settings.useProxies)
+        CacheKey(state.projectId, state.scene, state.settings.previewQuality.divisor, state.settings.emojiCacheKey, resources, state.settings.fullMotionBlur, state.groupPath, state.settings.useProxies)
 
     fun render(state: EditorState, context: Context, scope: CoroutineScope) {
         if (phase == Phase.Rendering) return
@@ -527,7 +556,7 @@ object PreviewCache {
 
     private suspend fun renderFrames(engine: EngineThread, scene: Scene, range: IntRange, expected: Int, total: Int, width: Int, height: Int, cell: Float, accurateBlur: Boolean, built: FrameStore,
                                      ready: (Long) -> Unit): Outcome =
-        engine.exportSession(scene.toXml(), Smoothing(), scene.fps) {
+        engine.exportSession(scene, Smoothing(), scene.fps) {
             ready(engine.mediaRevision.value)
             stillNs = 0L
             encodeNs = 0L
@@ -649,6 +678,13 @@ object PreviewCache {
                 memoryStopped = true
                 cancel()
                 Log.i(TAG, "rendering stopped early at trim level $level")
+            }
+            if (level == RUNNING_CRITICAL && automatic) {
+                generation++
+                store?.removeWhere { true }
+                player?.drop()
+                slowUntilNs = System.nanoTime() + 30_000_000_000L
+                revise(force = true)
             }
             return
         }

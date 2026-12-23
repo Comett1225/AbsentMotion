@@ -38,6 +38,8 @@ object DeskVideoDownloader : VideoFetcher {
     private val changes = MutableStateFlow(0)
     override val revision = changes.asStateFlow()
     private val busy = AtomicInteger()
+    private val updateLock = Any()
+    private var updating = false
 
     private val asset: String? = run {
         val arch = System.getProperty("os.arch").orEmpty().lowercase()
@@ -84,22 +86,30 @@ object DeskVideoDownloader : VideoFetcher {
 
     override suspend fun updateIfDue(context: Context) {
         val name = asset ?: return
-        if (!installed(context) || busy.get() > 0) return
-        withContext(Dispatchers.IO) {
-            val mark = stamp(context)
-            if (System.currentTimeMillis() - mark.lastModified() in 0 until DAY_MS) return@withContext
-            try {
-                val (tag, sha) = latestRelease(name)
-                if (tag != mark.readText().trim() && busy.get() == 0) {
-                    download(name, tag, sha, binary(context)) {}
-                    mark.writeText(tag)
-                } else mark.setLastModified(System.currentTimeMillis())
-            } catch (e: kotlinx.coroutines.CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                System.err.println("downloader update check failed: $e")
-                mark.setLastModified(System.currentTimeMillis())
+        if (!installed(context)) return
+        val started = synchronized(updateLock) {
+            if (updating || busy.get() > 0) false else { updating = true; true }
+        }
+        if (!started) return
+        try {
+            withContext(Dispatchers.IO) {
+                val mark = stamp(context)
+                if (System.currentTimeMillis() - mark.lastModified() in 0 until DAY_MS) return@withContext
+                try {
+                    val (tag, sha) = latestRelease(name)
+                    if (tag != mark.readText().trim() && busy.get() == 0) {
+                        download(name, tag, sha, binary(context)) {}
+                        mark.writeText(tag)
+                    } else mark.setLastModified(System.currentTimeMillis())
+                } catch (e: kotlinx.coroutines.CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    System.err.println("downloader update check failed: $e")
+                    mark.setLastModified(System.currentTimeMillis())
+                }
             }
+        } finally {
+            synchronized(updateLock) { updating = false }
         }
     }
 
@@ -169,7 +179,9 @@ object DeskVideoDownloader : VideoFetcher {
                     ?: if (items.size > 1) continue else throw DownloadProblem(R.string.downloader_error_novideo)
                 val start = index * share
                 val fetched = fetchTo(exe, url, if (items.size > 1) index + 1 else 0, quality.plan, itemMode, File(work, "item$index")) { progress(start + share * 0.95f * it) }
-                val file = if (itemMode == SaveMode.VideoOnly && quality.plan.video?.hasAudio == true) withoutAudio(fetched) else fetched
+                val strip = itemMode == SaveMode.VideoOnly && quality.plan.video?.hasAudio == true
+                val file = if (strip) withoutAudio(fetched) else fetched
+                if (strip && file == fetched) throw DownloadProblem(R.string.downloader_error_unknown, "strip audio failed")
                 val (mime, extension) = typeOf(file)
                 val saveName = "$name.$extension"
                 val uri: Uri = withContext(Dispatchers.IO) { MediaStoreExport(context).save(null, saveName, mime) { out -> file.inputStream().use { it.copyTo(out) } } }
@@ -184,7 +196,13 @@ object DeskVideoDownloader : VideoFetcher {
     }
 
     internal suspend fun <T> counted(block: suspend () -> T): T {
-        busy.incrementAndGet()
+        while (true) {
+            val acquired = synchronized(updateLock) {
+                if (updating) false else { busy.incrementAndGet(); true }
+            }
+            if (acquired) break
+            kotlinx.coroutines.delay(50)
+        }
         try { return block() } finally { busy.decrementAndGet() }
     }
 
@@ -196,7 +214,7 @@ object DeskVideoDownloader : VideoFetcher {
         args += listOf("--ignore-config", "--no-playlist", "--no-warnings", "--newline", "--no-mtime") + MediaEngine.current.downloadOptions(plan, mode, dir)
         if (entry > 0) args += listOf("--playlist-items", entry.toString())
         var stream = 0
-        val result = execute(exe, args + url) { line ->
+        val result = execute(exe, args + "--" + url) { line ->
             if (line.startsWith("[download] Destination:")) stream += 1
             Regex("""\[download\]\s+(\d+(?:\.\d+)?)%""").find(line)?.let {
                 val whole = ((stream - 1).coerceAtLeast(0) + it.groupValues[1].toFloat() / 100f) / pieces
@@ -212,7 +230,7 @@ object DeskVideoDownloader : VideoFetcher {
     internal suspend fun readInfo(exe: File, url: String): LinkInfo = counted {
         if (!exe.isFile) throw DownloadProblem(R.string.downloader_engine_blocked)
         val out = StringBuilder()
-        val result = execute(exe, listOf("--ignore-config", "--dump-single-json", "--no-warnings", "--no-playlist", url)) { out.append(it) }
+        val result = execute(exe, listOf("--ignore-config", "--dump-single-json", "--no-warnings", "--no-playlist", "--", url)) { out.append(it) }
         failIf(result)
         val json = try { JSONObject(out.toString()) } catch (e: Exception) { throw DownloadProblem(R.string.downloader_error_unknown, "bad json") }
         parseLinkInfo(toInfoJson(json).toString())

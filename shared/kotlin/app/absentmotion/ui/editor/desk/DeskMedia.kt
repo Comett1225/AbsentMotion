@@ -14,6 +14,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
@@ -47,7 +50,7 @@ internal fun DeskMedia(state: EditorState, library: AddLibrary) {
     AskOnce(visual + listOfNotNull(android.Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED.takeIf { partial }), "asked",
         { granted -> !visual.all(granted) && !(partial && granted(android.Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED)) }) { library.mediaRevision++; state.engine.refreshMedia() }
     LaunchedEffect(Unit) { if (!app.absentmotion.platform.PlatformFeatures.desktop) library.mediaRevision++ }
-    Column(Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize().libraryDropZone()) {
         Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 DeskFileAction(stringResource(R.string.sounds_from_files), Modifier.weight(1f).tutorialTarget("lib_media_files")) { MediaPicks.openFiles() }
@@ -83,7 +86,7 @@ internal fun DeskAudio(state: EditorState, library: AddLibrary) {
     val shared = remember(library.audio) {
         library.audio.groupBy { it.title.ifBlank { it.name } }.filterValues { it.size > 1 }.mapValues { (_, group) -> group.map { it.name.substringAfterLast('.', "").uppercase() }.distinct().size > 1 }
     }
-    Column(Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize().libraryDropZone()) {
         Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 DeskFileAction(stringResource(R.string.sounds_from_files), Modifier.weight(1f).tutorialTarget("lib_audio_files")) { MediaPicks.openSounds() }
@@ -120,6 +123,14 @@ internal fun DeskAudio(state: EditorState, library: AddLibrary) {
         onAdd = { file -> if (!state.addingMedia) scope.launch { state.addingMedia = true; try { state.addPicked(context, android.net.Uri.parse(file.uri)) } finally { state.addingMedia = false } } },
         onReveal = { file -> app.absentmotion.platform.revealDeskFile(android.net.Uri.parse(file.uri)) },
     ) { browsing = false }
+}
+
+@Composable
+private fun Modifier.libraryDropZone(): Modifier {
+    val mine = remember { arrayOf(androidx.compose.ui.geometry.Rect.Zero) }
+    DisposableEffect(Unit) { onDispose { if (DeskDrop.library === mine[0]) DeskDrop.library = androidx.compose.ui.geometry.Rect.Zero } }
+    return onGloballyPositioned { mine[0] = it.boundsInWindow(); DeskDrop.library = mine[0] }
+        .drawWithContent { drawContent(); if (DeskDrop.outside && DeskDrop.library.contains(DeskDrop.at)) with(DeskDrop) { dropOutline() } }
 }
 
 @Composable

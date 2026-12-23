@@ -20,7 +20,7 @@ internal class Ring<T : Any>(private val size: Int) {
 
 internal class Crumb(val time: Long, val text: String)
 
-internal class MemorySample(val appMb: Long, val freeMb: Long, val low: Boolean)
+internal class MemorySample(val appMb: Long, val freeMb: Long, val low: Boolean, val graphicsMb: Long = -1)
 
 internal class Snapshot(val pid: Int, val doing: String, val context: String)
 
@@ -36,7 +36,8 @@ internal fun parseSnapshot(text: String): Snapshot? {
 internal fun memoryLine(samples: List<MemorySample>): String? {
     if (samples.isEmpty()) return null
     val low = if (samples.any { it.low }) ", low memory" else ""
-    return "Memory, last minute (MB): app ${samples.joinToString(" ") { "${it.appMb}" }}; free ${samples.joinToString(" ") { "${it.freeMb}" }}$low"
+    val graphics = if (samples.any { it.graphicsMb >= 0 }) "; graphics ${samples.joinToString(" ") { if (it.graphicsMb >= 0) "${it.graphicsMb}" else "?" }}" else ""
+    return "Memory, last minute (MB): app ${samples.joinToString(" ") { "${it.appMb}" }}$graphics; free ${samples.joinToString(" ") { "${it.freeMb}" }}$low"
 }
 
 private fun countText(counts: Map<String, Int>): String =
@@ -74,6 +75,25 @@ internal fun projectSummary(scene: Scene): String {
         if (effects.isNotEmpty()) append("\nEffects: ").append(countText(effects).let { if (it.length > 600) it.take(600).substringBeforeLast(", ") + ", …" else it })
     }
 }
+
+internal fun layerCount(scene: Scene): Int = scene.layers.sumOf { 1 + (it.nested?.let(::layerCount) ?: 0) }
+
+internal fun likelyCause(layers: Int, totalMb: Long, freeMb: Long, lowMemory: Boolean): String? {
+    fun gb(mb: Long) = String.format(Locale.ROOT, "%.1f GB", mb / 1024.0)
+    val heavy = layers >= HEAVY_LAYERS
+    val starved = lowMemory || freeMb in 0 until 800
+    val weak = totalMb in 1 until 4 * 1024
+    val device = "this device (${gb(totalMb)} RAM, ${gb(freeMb)} free)"
+    return when {
+        heavy && (starved || weak || totalMb in 1 until 8 * 1024) -> "Likely cause: this project is very heavy ($layers layers) for $device. It might be because of your device: big projects can freeze or close on phones with less memory. Splitting the project into smaller ones or groups, and closing other apps, can help."
+        heavy -> "Likely cause: this project is very heavy ($layers layers). It might be because of your device not keeping up with that many layers. Splitting the project into smaller ones or groups can help."
+        starved -> "Likely cause: $device was almost out of memory. It might be because of your device. Closing other apps can help."
+        weak -> "Likely cause: $device has little memory. It might be because of your device."
+        else -> null
+    }
+}
+
+private const val HEAVY_LAYERS = 1000
 
 internal fun projectBrief(scene: Scene): String = runCatching { projectSummary(scene).substringBefore('\n').removePrefix("Project: ").substringBefore(" (") }.getOrDefault("")
 

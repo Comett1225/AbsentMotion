@@ -8,19 +8,25 @@ import app.absentmotion.ai.withVideoMatte
 import app.absentmotion.audio.audioDeclaration
 import app.absentmotion.editor.EditorPanel
 import app.absentmotion.editor.addAudio
+import app.absentmotion.editor.audioLayer
 import app.absentmotion.editor.videoLayer
+import app.absentmotion.editor.imageLayer
 import app.absentmotion.media.GifError
 import app.absentmotion.media.GifProblem
 import app.absentmotion.media.gifVideo
 import app.absentmotion.media.isGif
 import app.absentmotion.model.Layer
+import app.absentmotion.model.withKeyframes
 import app.absentmotion.platform.readAtMost
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.LazyHorizontalGrid
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -38,6 +44,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.text.font.FontWeight
+import app.absentmotion.media.DeviceMedia
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
@@ -90,6 +100,94 @@ private suspend fun looksLikeGif(context: Context, uri: Uri): Boolean = kotlinx.
     runCatching { context.contentResolver.openInputStream(uri)?.use { isGif(it.readAtMost(6)) } }.getOrNull() == true
 }
 
+internal fun app.absentmotion.model.Layer.publicKind(): String = when {
+    kind == "embedScene" -> "group"
+    kind == "nullobj" -> "null"
+    mediaFill?.video == true -> "video"
+    mediaFill != null -> "image"
+    else -> kind
+}
+
+internal fun app.absentmotion.model.Scene.frameSize(): Pair<Int, Int> {
+    val fit = minOf(1f, 4096f / maxOf(width, height, 1))
+    return maxOf(1, (width * fit).toInt()) to maxOf(1, (height * fit).toInt())
+}
+
+internal fun EditorState.toolProject(context: Context): app.absentmotion.tools.custom.ToolProject = object : app.absentmotion.tools.custom.ToolProject {
+    override suspend fun frame(ms: Int?, out: java.io.File): Boolean {
+        val s = scene
+        val (w, h) = s.frameSize()
+        return engine.stillPng(s, (ms ?: timeMs).coerceIn(0, maxOf(s.totalTime - 1, 0)), w, h, out)
+    }
+
+    override fun media(): List<app.absentmotion.tools.custom.ProjectMedia> = scene.let { s ->
+        s.media.filter { it.uri.isNotEmpty() && listOf("video/", "image/", "audio/").any(it.type::startsWith) }.map { m ->
+            val users = s.layers.filter { it.node["src"] == m.uri || it.mediaFill?.uri == m.uri }.map { it.id }
+            app.absentmotion.tools.custom.ProjectMedia(Uri.parse(app.absentmotion.library.openableUri(m.uri)), m.title.ifEmpty { m.filename }, m.type, users)
+        }
+    }
+
+    override fun info(): Map<String, Any?> = scene.let { s ->
+        mapOf("id" to projectId, "name" to project.title, "width" to s.width, "height" to s.height, "fps" to s.fps, "durationMs" to s.totalTime, "timeMs" to timeMs)
+    }
+
+    override fun layers(): List<Map<String, Any?>> {
+        val s = scene
+        val now = timeMs
+        var measured = 0
+        return s.layers.take(500).map { layer ->
+            val at = layer.at(now, s.fps)
+            val bounds = if (layer.activeAt(now) && measured++ < 64) runCatching { kotlinx.coroutines.runBlocking { engine.layerBounds(layer.id, now) } }.getOrNull() else null
+            mapOf(
+                "id" to layer.id.toString(), "kind" to layer.publicKind(), "name" to layer.label, "text" to if (layer.kind == "text") layer.node.child("content")?.text else null,
+                "startMs" to layer.startTime, "endMs" to layer.endTime, "x" to at.location[0], "y" to at.location[1], "rotation" to at.rotation,
+                "scaleX" to at.scale[0], "scaleY" to at.scale.getOrElse(1) { at.scale[0] }, "opacity" to at.opacity, "locked" to layer.locked,
+                "bounds" to bounds?.toList(),
+            )
+        }
+    }
+
+    override suspend fun commit(adds: List<Pair<java.io.File, Long>>, keys: List<app.absentmotion.tools.custom.KeyChange>) = oneStep {
+        val made = adds.mapNotNull { (file, atMs) ->
+            val uri = Uri.fromFile(file)
+            val ext = file.extension.lowercase()
+            val image = ext in setOf("png", "jpg", "jpeg", "webp")
+            val sound = ext in setOf("mp3", "wav", "ogg", "m4a", "flac", "opus")
+            val media = when {
+                image -> app.absentmotion.media.imageDeclaration(context, uri)
+                sound -> app.absentmotion.audio.audioDeclaration(context, uri)
+                else -> app.absentmotion.media.videoDeclaration(context, uri)
+            } ?: return@mapNotNull null
+            val kept = keepCopy(context, media, always = true).takeIf { store.inMediaFolder(it.uri) } ?: return@mapNotNull null
+            val frame = scene.frameAt(atMs.coerceIn(0, Int.MAX_VALUE.toLong()).toInt())
+            when {
+                image -> scene.imageLayer(kept, frame, settings.defaultLayerDuration)
+                sound -> scene.audioLayer(kept, frame)
+                else -> scene.videoLayer(kept, frame)
+            }?.let { it to kept }
+        }
+        if (made.isNotEmpty()) edit { s -> made.fold(s) { acc, (layer, media) -> acc.add(layer, listOf(media)) } }
+        if (keys.isNotEmpty()) edit { s -> keys.fold(s) { acc, change -> acc.withToolKeys(change) } }
+    }
+}
+
+private fun app.absentmotion.model.Scene.withToolKeys(change: app.absentmotion.tools.custom.KeyChange): app.absentmotion.model.Scene {
+    val layer = layer(change.layerId)?.takeIf { !it.locked } ?: return this
+    val length = (layer.endTime - layer.startTime).coerceAtLeast(1).toFloat()
+    val ref = app.absentmotion.model.PropRef(app.absentmotion.model.PropRef.Kind.Transform, change.property)
+    val z = layer.location.getOrElse(2) { 0f }
+    val keys = change.keys.map { (ms, v) ->
+        val value = when (change.property) {
+            "location" -> floatArrayOf(v[0], v[1], z)
+            "rotation" -> floatArrayOf(-v[0])
+            "opacity" -> floatArrayOf(v[0].coerceIn(0f, 1f))
+            else -> v
+        }
+        app.absentmotion.model.Keyframe(((ms.coerceIn(layer.startTime, layer.endTime) - layer.startTime) / length), app.absentmotion.model.formatFloats(value))
+    }.distinctBy { it.t }
+    return update(change.layerId) { it.withElement(ref, (it.element(ref) ?: app.absentmotion.model.XmlNode(change.property)).withKeyframes(keys)) }
+}
+
 internal suspend fun EditorState.addToolResult(context: Context, uri: Uri) {
     if (uri.scheme != "file") return addPicked(context, uri)
     val ext = uri.lastPathSegment.orEmpty().substringAfterLast('.', "").lowercase()
@@ -110,21 +208,30 @@ internal suspend fun EditorState.addToolResult(context: Context, uri: Uri) {
 }
 
 internal suspend fun EditorState.addPicked(context: Context, uri: Uri, video: Boolean? = null, svg: Boolean = false, alwaysCopy: Boolean = false, mime: String? = null) {
-    val type = mime ?: runCatching { context.contentResolver.getType(uri) }.getOrNull().orEmpty()
-    val name = uri.lastPathSegment.orEmpty()
-    when {
-        svg || type == "image/svg+xml" || name.endsWith(".svg", ignoreCase = true) -> importSvgFile(context, uri)
-        video == null && (type.startsWith("audio/") || type == "application/ogg" || type == "application/x-flac") -> {
-            val media = audioDeclaration(context, uri, mime) ?: return unsupportedPick(context, uri)
-            val kept = keepPickedCopy(context, media, alwaysCopy) ?: return
-            if (kept.duration > 0) addAudio(kept) else unsupportedPick(context, uri)
+    try {
+        val type = mime ?: runCatching { context.contentResolver.getType(uri) }.getOrNull().orEmpty()
+        val name = uri.lastPathSegment.orEmpty()
+        when {
+            svg || type == "image/svg+xml" || name.endsWith(".svg", ignoreCase = true) -> importSvgFile(context, uri)
+            video == null && (type.startsWith("audio/") || type == "application/ogg" || type == "application/x-flac") -> {
+                val media = audioDeclaration(context, uri, mime) ?: return unsupportedPick(context, uri)
+                val kept = keepPickedCopy(context, media, alwaysCopy) ?: return
+                if (kept.duration > 0) addAudio(kept) else unsupportedPick(context, uri)
+            }
+            video != true && !type.startsWith("video/") && looksLikeGif(context, uri) && addGif(context, uri, alwaysCopy) -> Unit
+            else -> {
+                val media = mediaDeclaration(context, uri, mime) ?: return unsupportedPick(context, uri)
+                val kept = keepPickedCopy(context, media, alwaysCopy) ?: return
+                if (kept.type.startsWith("video/")) { addVideo(kept); troubledPick(context, uri) } else addImage(kept)
+            }
         }
-        video != true && !type.startsWith("video/") && looksLikeGif(context, uri) && addGif(context, uri, alwaysCopy) -> Unit
-        else -> {
-            val media = mediaDeclaration(context, uri, mime) ?: return unsupportedPick(context, uri)
-            val kept = keepPickedCopy(context, media, alwaysCopy) ?: return
-            if (kept.type.startsWith("video/")) { addVideo(kept); troubledPick(context, uri) } else addImage(kept)
-        }
+    } catch (e: kotlinx.coroutines.CancellationException) {
+        throw e
+    } catch (_: OutOfMemoryError) {
+        unsupportedPick(context, uri)
+    } catch (e: Exception) {
+        app.absentmotion.platform.Log.w("AMMedia", "cannot add $uri", e)
+        unsupportedPick(context, uri)
     }
 }
 
@@ -166,15 +273,26 @@ private suspend fun EditorState.addGif(context: Context, uri: Uri, alwaysCopy: B
     return true
 }
 
+private object MediaSpot {
+    var album: String? = null
+    var index = 0
+    var offset = 0
+}
+
 @Composable
 internal fun MediaTab(state: EditorState, modifier: Modifier, library: AddLibrary) {
     val context = LocalContext.current
     val scope = LocalEditorScope.current
-    var album by remember { mutableStateOf<String?>(null) }
+    var album by remember { mutableStateOf(MediaSpot.album) }
     var albumsOpen by remember { mutableStateOf(false) }
+    val grid = androidx.compose.foundation.lazy.grid.rememberLazyGridState(MediaSpot.index, MediaSpot.offset)
+    DisposableEffect(Unit) { onDispose { MediaSpot.album = album; MediaSpot.index = grid.firstVisibleItemIndex; MediaSpot.offset = grid.firstVisibleItemScrollOffset } }
     var search by remember { mutableStateOf("") }
     var searching by remember { mutableStateOf(false) }
     val focus = LocalFocusManager.current
+    val picks = library.picks
+    DisposableEffect(Unit) { onDispose { picks.clear() } }
+    BackHandler(picks.isNotEmpty()) { picks.clear() }
     BackHandler(searching) { focus.clearFocus(); searching = false }
     val query = debounced(search)
     val media = library.media
@@ -258,6 +376,11 @@ internal fun MediaTab(state: EditorState, modifier: Modifier, library: AddLibrar
                     if (app.absentmotion.platform.PlatformFeatures.linkFolders) MediaSquare(app.absentmotion.ui.home.HomeIcons.Folder, app.absentmotion.platform.linkFolderLabel(), false) { app.absentmotion.platform.linkMediaFolder() }
                 }
             }
+            item(key = "paste") {
+                Column(cell.padding(6.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    MediaSquare(ChromeIcons.Paste, stringResource(R.string.downloader_paste), false) { MediaPicks.paste(state.projectId) }
+                }
+            }
             if (!full) item(key = "access", span = { GridItemSpan(maxLineSpan) }) {
                 AccessNotice((if (tall) Modifier.fillMaxWidth().height(120.dp) else Modifier.width(168.dp).fillMaxHeight()).padding(6.dp), blocked, ::ask,
                     body = if (some) R.string.media_permission_partial else R.string.media_permission_body,
@@ -269,14 +392,16 @@ internal fun MediaTab(state: EditorState, modifier: Modifier, library: AddLibrar
             items(shown, key = { it.uri.toString() }) { file ->
                 val bitmap by produceState<android.graphics.Bitmap?>(cachedMediaThumbnail(file.uri), file.uri, file.modified, library.mediaRevision) { value = mediaThumbnail(context, file.uri, file.video) }
                 val press = remember { MutableInteractionSource() }
-                Box((if (tall) Modifier.fillMaxWidth() else Modifier.fillMaxHeight()).aspectRatio(1f).pressScale(press, TilePress).background(Color.Black).semantics { contentDescription = file.name }.clickable(press, LocalIndication.current, enabled = !state.addingMedia) {
-                    scope.launch {
-                        state.addingMedia = true
-                        try {
-                            state.addPicked(context, file.uri, video = file.video, svg = file.svg)
-                        } finally { state.addingMedia = false }
-                    }
-                }) {
+                val order = picks.indexOfFirst { it.uri == file.uri } + 1
+                Box((if (tall) Modifier.fillMaxWidth() else Modifier.fillMaxHeight()).aspectRatio(1f).pressScale(press, TilePress).background(Color.Black)
+                    .semantics { contentDescription = file.name; if (order > 0) selected = true }
+                    .combinedClickable(press, LocalIndication.current, enabled = !state.addingMedia, hapticFeedbackEnabled = state.settings.vibration,
+                        onLongClick = { if (picks.none { it.uri == file.uri }) picks += file }) {
+                        when {
+                            picks.isEmpty() -> state.addDeviceMedia(context, scope, listOf(file))
+                            !picks.removeAll { it.uri == file.uri } -> picks += file
+                        }
+                    }) {
                     bitmap?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
                     if (file.svg && bitmap == null) Text(file.name, Modifier.align(Alignment.Center).padding(6.dp), color = Am.OnDarkDim, fontSize = 11.sp, maxLines = 3,
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center)
@@ -286,15 +411,49 @@ internal fun MediaTab(state: EditorState, modifier: Modifier, library: AddLibrar
                         Text("${seconds / 60}:${(seconds % 60).toString().padStart(2, '0')}",
                             Modifier.align(Alignment.BottomEnd).padding(4.dp).background(Color(0x66000000)), color = Color.White, fontSize = 10.sp)
                     }
+                    if (order > 0) {
+                        Box(Modifier.matchParentSize().border(2.dp, Am.Accent))
+                        Box(Modifier.align(Alignment.TopEnd).padding(5.dp).size(22.dp).background(Am.Accent, CircleShape), Alignment.Center) {
+                            Text("$order", color = Am.OnAccent, fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                        }
+                    }
                 }
             }
         }
-        if (tall) androidx.compose.foundation.lazy.grid.LazyVerticalGrid(androidx.compose.foundation.lazy.grid.GridCells.Adaptive(96.dp), Modifier.fillMaxSize(), content = cells)
-        else LazyHorizontalGrid(AtLeastTwo(96.dp), Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(0.dp), content = cells)
+        if (tall) androidx.compose.foundation.lazy.grid.LazyVerticalGrid(androidx.compose.foundation.lazy.grid.GridCells.Adaptive(96.dp), Modifier.fillMaxSize(), grid, content = cells)
+        else LazyHorizontalGrid(AtLeastTwo(96.dp), Modifier.fillMaxSize(), grid, horizontalArrangement = Arrangement.spacedBy(0.dp), content = cells)
         Presence(searching) {
             Box(Modifier.align(Alignment.TopCenter).presence(slide = -1f).fillMaxWidth().background(Am.Panel).padding(6.dp)) {
                 SearchField(search, { search = it }, Modifier.fillMaxWidth().height(36.dp), hint = stringResource(R.string.mediatab_search_hint), autoFocus = true,
                     onClose = { focus.clearFocus(); searching = false })
+            }
+        }
+    }
+}
+
+private fun EditorState.addDeviceMedia(context: Context, scope: kotlinx.coroutines.CoroutineScope, files: List<DeviceMedia>) {
+    scope.launch {
+        addingMedia = true
+        try {
+            for (file in files) addPicked(context, file.uri, video = file.video, svg = file.svg)
+        } finally { addingMedia = false }
+    }
+}
+
+@Composable
+internal fun BoxScope.MediaPickBar(state: EditorState, library: AddLibrary) {
+    val context = LocalContext.current
+    val scope = LocalEditorScope.current
+    val picks = library.picks
+    val count = remember { intArrayOf(0) }.also { if (picks.isNotEmpty()) it[0] = picks.size }[0]
+    Presence(picks.isNotEmpty()) {
+        Row(Modifier.matchParentSize().presence().background(Am.Button).pointerInput(Unit) {}.padding(horizontal = 8.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+            Box(Modifier.size(40.dp).clickable { picks.clear() }, Alignment.Center) {
+                Icon(ChromeIcons.CloseThick, stringResource(R.string.structure_cancel_selection), Modifier.size(18.dp), tint = Am.OnDark)
+            }
+            Box(Modifier.height(36.dp).background(Am.Accent, CircleShape).clickable(enabled = !state.addingMedia) { state.addDeviceMedia(context, scope, picks.toList()); picks.clear() }
+                .padding(horizontal = 20.dp), Alignment.Center) {
+                Text(stringResource(R.string.mediatab_add_picked, count), color = Am.OnAccent, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1)
             }
         }
     }
@@ -336,8 +495,12 @@ internal fun EditorCamera(state: EditorState, scope: kotlinx.coroutines.Coroutin
         scope.launch {
             try {
                 val media = mediaDeclaration(context, uri)?.let { state.keepCopy(context, it) }
-                if (media == null) android.widget.Toast.makeText(context, context.getString(R.string.mediatab_capture_failed), android.widget.Toast.LENGTH_LONG).show()
-                else if (video) state.addVideo(media) else state.addImage(media)
+                when {
+                    media == null -> android.widget.Toast.makeText(context, context.getString(R.string.mediatab_capture_failed), android.widget.Toast.LENGTH_LONG).show()
+                    app.absentmotion.editor.inCache(context, media.uri) -> Unit
+                    video -> state.addVideo(media)
+                    else -> state.addImage(media)
+                }
             } finally {
                 state.cameraOpen = false
             }

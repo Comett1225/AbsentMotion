@@ -1,5 +1,6 @@
 #include "particles.h"
 
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <map>
@@ -177,11 +178,12 @@ int main() {
         depth.perspective = 0;
         const auto flat = at(field(depth), 4.25);
         check(!same(first, flat), "perspective changes projected particles");
-        d.orient = [](double, float* m) { m[0] = 0; m[2] = 1; m[6] = -1; m[8] = 0; };
+        const float turn[9] = {0, 0, 1, 0, 1, 0, -1, 0, 0};
+        std::copy(turn, turn + 9, d.orient);
         check(!same(first, at(d, 4.25)), "tilt rotates depth motion");
         depth.depth = false;
         d = field(depth);
-        d.orient = [](double, float* m) { m[0] = 0; m[2] = 1; m[6] = -1; m[8] = 0; };
+        std::copy(turn, turn + 9, d.orient);
         check(same(at(d, 4.25), at(f, 4.25)), "depth off keeps the old simulation");
     }
     if (failures) {

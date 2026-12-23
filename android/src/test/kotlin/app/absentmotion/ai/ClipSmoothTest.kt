@@ -281,4 +281,28 @@ class ClipSmoothTest {
         val layer = videoLayer(0, 121_000, inTime = 0, outTime = 120_000, uri = "raw.mp4").let { it.copy(node = it.node.withChild("speedMap", XmlNode("speedMap", children = keys))) }
         assertEquals(240, smoothPlan(layer, long, 30, Smoothing(FrameInterpolation.Flow))!!.fps)
     }
+
+    @Test fun slowmoPlanStretchesDurationHandlesRotationAndRestoresClip() {
+        val opts = SlowmoOptions(speed = 0.25f, fps = 60, model = SlowmoModel.Best, blur = MotionBlur.Low)
+        val plan = slowmoPlan(1920, 1080, 90, 500, 2000, opts, upright = true)!!
+        assertEquals(1080 to 1920, plan.width to plan.height)
+        assertEquals(8.0, plan.outputSeconds, 1e-6)
+        assertEquals(480, plan.frames)
+        assertEquals(90, plan.orientation)
+        val scene = slowmoScene("raw.mp4", media, plan)
+        assertEquals(8000, scene.layers.single().endTime)
+        assertEquals(60, scene.fps)
+        val clip = videoLayer(1000, 3000, inTime = 500, outTime = 2500, speed = "1", uri = "raw.mp4")
+        val slowed = clip.withSlowmo("slow.mp4", "raw.mp4", opts, media, clip, 8000)
+        assertEquals("slow.mp4", slowed.mediaFill!!.uri)
+        assertEquals(1000 to 9000, slowed.startTime to slowed.endTime)
+        assertNull(slowed.node["speed"])
+        val restored = slowed.withoutAiMark(AiKind.Smooth)
+        assertEquals("raw.mp4", restored.mediaFill!!.uri)
+        assertEquals(1000 to 3000, restored.startTime to restored.endTime)
+        assertEquals(500 to 2500, restored.mediaFill!!.inTime to restored.mediaFill!!.outTime)
+        assertEquals("1", restored.node["speed"])
+        assertTrue(AiAction.Smooth.offered)
+        assertTrue("twixtor" in AiAction.Smooth.aliases)
+    }
 }

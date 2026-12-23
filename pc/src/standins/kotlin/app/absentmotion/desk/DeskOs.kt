@@ -7,6 +7,13 @@ object DeskOs {
     val mac = name.startsWith("mac")
     val windows = name.startsWith("windows")
     val linux = !mac && !windows
+    val x11 = linux && x11Session(System.getenv("XDG_SESSION_TYPE"), System.getenv("WAYLAND_DISPLAY"), System.getenv("DISPLAY"))
+
+    fun x11Session(type: String?, wayland: String?, display: String?): Boolean = when (type?.lowercase()) {
+        "x11" -> true
+        "wayland" -> false
+        else -> wayland.isNullOrEmpty() && !display.isNullOrEmpty()
+    }
     val home: File get() = File(System.getProperty("user.home"))
 
     fun systemDark(): Boolean = runCatching {
@@ -36,10 +43,11 @@ object DeskOs {
         gnome = process.inputStream.bufferedReader().use { it.readText() }.contains("dark")
         return gnome
     }
+    private val appFolder = if (app.absentmotion.BuildConfig.TESTER) "AbsentMotion Tester" else "AbsentMotion"
     val dataDir: File get() = when {
-        mac -> home.resolve("Library/Application Support/AbsentMotion")
-        windows -> File(System.getenv("APPDATA") ?: home.path).resolve("AbsentMotion")
-        else -> File(System.getenv("XDG_DATA_HOME")?.takeIf { it.isNotBlank() } ?: home.resolve(".local/share").path).resolve("absentmotion")
+        mac -> home.resolve("Library/Application Support/" + appFolder)
+        windows -> File(System.getenv("APPDATA") ?: home.path).resolve(appFolder)
+        else -> File(System.getenv("XDG_DATA_HOME")?.takeIf { it.isNotBlank() } ?: home.resolve(".local/share").path).resolve(appFolder.lowercase().replace(" ", "-"))
     }
     val nativeName = when { mac -> "libamdesktop.dylib"; windows -> "amdesktop.dll"; else -> "libamdesktop.so" }
     val revealLabel: String get() = Strings.byName(when { mac -> "desk_reveal_finder"; windows -> "desk_reveal_explorer"; else -> "desk_reveal_folder" }) ?: when { mac -> "Show in Finder"; windows -> "Show in Explorer"; else -> "Show in Folder" }
@@ -125,7 +133,7 @@ object DeskOs {
         if (shell) runCatching {
             when {
                 mac -> ProcessBuilder("open", "-R", file.absolutePath).start()
-                windows -> ProcessBuilder("explorer.exe", "/select,", file.absolutePath).start()
+                windows -> ProcessBuilder("explorer.exe", "/select,", "\"" + file.absolutePath + "\"").start()
                 else -> kotlin.concurrent.thread(isDaemon = true) {
                     val shown = runCatching { ProcessBuilder(showItemsCommand(file)).redirectErrorStream(true).redirectOutput(ProcessBuilder.Redirect.DISCARD).start().waitFor() == 0 }.getOrDefault(false)
                     if (!shown) open(file.parentFile)

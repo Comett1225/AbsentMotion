@@ -61,6 +61,11 @@ struct Copier {
         EGLImageKHR image = createImage(display, EGL_NO_CONTEXT, EGL_NATIVE_BUFFER_ANDROID, clientBuffer(buffer), attributes);
         if (image == EGL_NO_IMAGE_KHR) return image;
         AHardwareBuffer_acquire(buffer);
+        if (images.size() >= 8) {
+            destroyImage(display, images.front().image);
+            AHardwareBuffer_release(images.front().buffer);
+            images.erase(images.begin());
+        }
         images.push_back({buffer, image});
         return image;
     }
@@ -197,6 +202,7 @@ JNIEXPORT jlong JNICALL Java_app_absentmotion_export_EncoderCopy_nativeOpen(JNIE
 }
 
 JNIEXPORT jboolean JNICALL Java_app_absentmotion_export_EncoderCopy_nativeCopy(JNIEnv* env, jclass, jlong handle, jobject buffer, jlong presentNs) {
+    if (!handle || !buffer) return JNI_FALSE;
     return copy(reinterpret_cast<Copier*>(handle), AHardwareBuffer_fromHardwareBuffer(env, buffer), presentNs);
 }
 

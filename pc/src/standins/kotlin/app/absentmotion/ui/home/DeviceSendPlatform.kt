@@ -1,11 +1,11 @@
 package app.absentmotion.ui.home
 
 import androidx.compose.foundation.layout.Box
+import app.absentmotion.ui.AppDialog
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -76,7 +76,7 @@ internal fun SendPermitted(onClose: () -> Unit, content: @Composable () -> Unit)
         content()
         return
     }
-    AlertDialog(
+    AppDialog(
         onDismissRequest = onClose,
         title = { Text(stringResource(if (DeskOs.mac) R.string.send_mac_title else R.string.send_windows_title), color = Am.Navy, fontSize = 20.sp, fontWeight = FontWeight.SemiBold) },
         text = {

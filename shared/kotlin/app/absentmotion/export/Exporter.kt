@@ -12,13 +12,17 @@ import app.absentmotion.platform.Uri
 import app.absentmotion.engine.EngineThread
 import app.absentmotion.library.CrashLogs
 import app.absentmotion.library.ImportLimits
+import app.absentmotion.library.Importer
 import app.absentmotion.library.MediaAccess
 import app.absentmotion.library.modelFolder
 import app.absentmotion.model.Scene
+import app.absentmotion.model.XmlNode
 import app.absentmotion.model.fontNames
 import app.absentmotion.model.mapMediaUris
 import app.absentmotion.model.mediaName
 import app.absentmotion.model.storedMediaUris
+import app.absentmotion.model.writeUtf8
+import app.absentmotion.model.xmlBytes
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
@@ -66,22 +70,23 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
         try {
             CrashLogs.note("export ${kind.name.lowercase()}: ${s.shortSide}p, ${s.fps} fps, ${s.codec} ${s.container}, quality ${s.quality}, bitrate ${s.bitrate}, smoothing ${s.interpolation} ${s.interpolationLevel}, blur ${s.motionBlur}, image ${s.image}")
             return CrashLogs.during("exporting ${kind.name.lowercase()}") { withContext(Dispatchers.Default) {
-                val xml = scene.toXml()
                 when (kind) {
-                    ExportKind.Video -> s.fixedFormat().let { f ->
-                        formatProblem(f, false, android.os.Build.VERSION.SDK_INT)?.let { throw ExportError(it) }
-                        val started = android.os.SystemClock.elapsedRealtime()
+                    ExportKind.Video -> s.fixedFormat(app.absentmotion.platform.platformSdk).let { f ->
+                        formatProblem(f, false, app.absentmotion.platform.platformSdk)?.let { throw ExportError(it) }
+                        var started = android.os.SystemClock.elapsedRealtime()
                         var paused = 0L
                         var mix: AudioMix? = null
                         var looks: FrameLooks? = null
                         val written = retryingEncoder(note) {
+                            started = android.os.SystemClock.elapsedRealtime()
+                            paused = 0L
                             progress(0f)
                             mix = ExportAudio.mixFor?.invoke(scene, f.audio.effectiveRate)
                             closingUnlessAbandoned(mix) {
                                 direct(saved, name, f.container.ext, f.container.mime, "Movies/$AppFolder", targetFor(kind)) { fd, checkStorage ->
                                     watched { alive ->
                                         cool { thermal ->
-                                            exportVideo(engine, scene, xml, f, fd, mix, thermal.hot, { thermal.pauseMs().also { paused += it } }, note, { looks = it }, checkStorage = checkStorage) { alive(); progress(it) }
+                                            exportVideo(engine, if (f.clear) Scene(scene.node.with("bgcolor", "#00000000")) else scene, f, fd, mix, thermal.hot, { thermal.pauseMs().also { paused += it } }, note, { looks = it }, checkStorage = checkStorage) { alive(); progress(it) }
                                         }
                                     }
                                 }
@@ -105,19 +110,19 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
                     ExportKind.Gif -> {
                         exportSize(scene, s.shortSide, even = false).let { (w, h) -> checkPicture(w, h) }
                         direct(saved, name, "gif", "image/gif", "Pictures/$AppFolder", targetFor(kind)) { fd, checkStorage ->
-                            watched { alive -> cool { gif(scene, xml, s, fdStream(fd), it::pauseMs, checkStorage) { p -> alive(); progress(p) } } }
+                            watched { alive -> cool { gif(scene, s, fdStream(fd), it::pauseMs, checkStorage) { p -> alive(); progress(p) } } }
                         }.verified(kind, scene, s, false)
                     }
                     ExportKind.Frame, ExportKind.FrameAs -> {
                         val shape = if (kind == ExportKind.Frame) s.copy(image = ImageKind.Png) else s
                         imageProblem(shape.image, android.os.Build.VERSION.SDK_INT)?.let { throw ExportError(it) }
                         checkPicture(scene.width, scene.height)
-                        val pixels = engine.exportSession(xml) { still(scene.frameStart(frame), scene.width, scene.height) } ?: throw ExportError(txt(R.string.export_error_draw_still))
+                        val pixels = engine.exportSession(scene) { still(scene.frameStart(frame), scene.width, scene.height) } ?: throw ExportError(txt(R.string.export_error_draw_still))
                         save(saved, null, "$name.${shape.image.ext}", shape.image.mime, targetFor(kind)) { encode(pixels, scene.width, scene.height, shape, null, it) }
                         ExportResult(saved, shape.image.mime, store.location("Pictures/$AppFolder")).verified(kind, scene, shape, false)
                     }
                     ExportKind.Xml -> {
-                        save(saved, null, "$name.xml", "text/xml") { it.write(xml.toByteArray()) }
+                        save(saved, null, "$name.xml", "text/xml") { it.writeUtf8(scene::writeXml) }
                         ExportResult(saved, "text/xml", store.location("Documents/$AppFolder"))
                     }
                     ExportKind.Package -> {
@@ -126,12 +131,12 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
                             checkAddedEffectBundleSize(added.bundleBytes(scene))
                             added.bundled(scene)
                         } else emptyMap()
-                        val shared = community?.let { communityPart(scene, xml, it, effects.values.sumOf { bytes -> bytes.size.toLong() }) }
+                        val shared = community?.let { communityPart(scene, it, effects.values.sumOf { bytes -> bytes.size.toLong() }) }
                         direct(saved, name, "absproj", "application/octet-stream", "Documents/$AppFolder", targetFor(kind)) { fd, checkStorage ->
-                            watched { alive -> pack(scene, xml, fdStream(fd), shared, effects) { checkStorage(); alive(); progress(it) } }
+                            watched { alive -> pack(scene, fdStream(fd), shared, effects) { checkStorage(); alive(); progress(it) } }
                         }
                     }
-                    ExportKind.Sequence -> watched { alive -> sequence(saved, scene, xml, s, name) { alive(); progress(it) } }
+                    ExportKind.Sequence -> watched { alive -> sequence(saved, scene, s, name) { alive(); progress(it) } }
                 }
             } }
         } catch (t: Throwable) {
@@ -142,22 +147,21 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
     }
 
     suspend fun measureBytes(kind: ExportKind, scene: Scene, s: ExportSettings, frame: Int, community: CommunityDetails? = null, includeAddedEffects: Boolean = true): Long = withContext(Dispatchers.Default) {
-        val xml = scene.toXml()
         when (kind) {
-            ExportKind.Xml -> xml.toByteArray().size.toLong()
+            ExportKind.Xml -> scene.savedNode().xmlBytes()
             ExportKind.Frame, ExportKind.FrameAs -> {
                 val shape = if (kind == ExportKind.Frame) s.copy(image = ImageKind.Png) else s
                 checkPicture(scene.width, scene.height)
-                val pixels = engine.exportSession(xml) { still(scene.frameStart(frame), scene.width, scene.height) } ?: error("Cannot draw the frame")
+                val pixels = engine.exportSession(scene) { still(scene.frameStart(frame), scene.width, scene.height) } ?: error("Cannot draw the frame")
                 ByteCounter().also { encode(pixels, scene.width, scene.height, shape, null, it) }.bytes
             }
             ExportKind.Audio -> measureAudioBytes(s, (scene.totalTime + 1) * 1000L, { ExportAudio.mixFor?.invoke(scene, audioRate(s)) }, context.cacheDir)
             ExportKind.Package -> withContext(Dispatchers.IO) {
                 val effects = if (includeAddedEffects) AddedEffectStore(context.filesDir).bundled(scene) else emptyMap()
-                val shared = community?.let { communityPart(scene, xml, it, effects.values.sumOf { bytes -> bytes.size.toLong() }) }
+                val shared = community?.let { communityPart(scene, it, effects.values.sumOf { bytes -> bytes.size.toLong() }) }
                 var media = 0L
                 ByteCounter().also { counter ->
-                    writeProjectPackage(scene, xml, counter, access, { uri -> streamLength(uri)?.let { media += it; java.io.ByteArrayInputStream(ByteArray(0)) } }, shared, effects) {}
+                    writeProjectPackage(scene, counter, access, { uri -> streamLength(uri)?.let { media += it; java.io.ByteArrayInputStream(ByteArray(0)) } }, shared, effects) {}
                 }.bytes + media
             }
             else -> error("${kind.name} is measured elsewhere")
@@ -209,7 +213,7 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
             withContext(Dispatchers.IO) { saved.add(file.publish()) }
         } catch (t: Throwable) {
             val error = storageFailure(t) { used.storage(mime) }
-            if (!abandoned(t)) withContext(NonCancellable + Dispatchers.IO) { file.discard() }
+            if (!abandoned(t) || app.absentmotion.platform.PlatformFeatures.desktopAi) withContext(NonCancellable + Dispatchers.IO) { file.discard() }
             throw error ?: t
         }
         return ExportResult(saved, mime, used.location(where))
@@ -239,32 +243,37 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
         }
     }
 
-    private suspend fun gif(scene: Scene, xml: String, s: ExportSettings, out: OutputStream, pauseMs: () -> Long, checkStorage: () -> Unit, progress: (Float) -> Unit) {
+    private suspend fun gif(scene: Scene, s: ExportSettings, out: OutputStream, pauseMs: () -> Long, checkStorage: () -> Unit, progress: (Float) -> Unit) {
         val (width, height) = exportSize(scene, s.shortSide, even = false)
         val frames = frameCount(scene, s.fps)
+        val kept = gifFrameCount(frames, s.fps)
         val lanes = workLanes(width.toLong() * height * 6)
         val coders = java.util.concurrent.ConcurrentLinkedQueue<GifFrameCoder>()
-        engine.exportSession(xml, s.smoothing, s.fps) {
+        engine.exportSession(scene, s.smoothing, s.fps) {
             out.buffered().use { stream ->
                 val writer = GifWriter(stream, width, height)
                 coroutineScope {
                     val coding = ArrayDeque<Deferred<ByteArray>>()
+                    var written = 0
                     for (k in 0 until frames) {
                         currentCoroutineContext().ensureActive()
+                        val endTimeMs = gifEndMs(k, s.fps)
+                        if (written > 0 && !writer.due(endTimeMs)) continue
                         val pixels = still(frameTimeMs(scene, s.fps, k), width, height) ?: throw ExportError(txt(R.string.export_error_draw_frame, k.toString()))
-                        val delay = writer.delay((k + 1) * 1000L / s.fps)
+                        val delay = writer.delay(endTimeMs)
                         coding += async(Dispatchers.Default) {
                             val coder = coders.poll() ?: GifFrameCoder(width, height)
                             try { coder.encode(ImageEncode.flatten(pixels, s.background, pixels), delay) } finally { coders.offer(coder) }
                         }
+                        written++
                         while (coding.size >= lanes) writer.write(coding.removeFirst().await())
-                        progress((k + 1f - coding.size) / frames)
-                        if (k % 30 == 0) checkStorage()
+                        progress((written - coding.size).toFloat() / kept)
+                        if ((written - 1) % 30 == 0) checkStorage()
                         pauseMs().takeIf { it > 0 }?.let { kotlinx.coroutines.delay(it) }
                     }
                     while (coding.isNotEmpty()) {
                         writer.write(coding.removeFirst().await())
-                        progress((frames - coding.size).toFloat() / frames)
+                        progress((written - coding.size).toFloat() / kept)
                     }
                 }
                 writer.finish()
@@ -272,7 +281,7 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
         }
     }
 
-    private suspend fun sequence(saved: MutableList<Uri>, scene: Scene, xml: String, s: ExportSettings, name: String, progress: (Float) -> Unit): ExportResult {
+    private suspend fun sequence(saved: MutableList<Uri>, scene: Scene, s: ExportSettings, name: String, progress: (Float) -> Unit): ExportResult {
         val (width, height) = exportSize(scene, s.shortSide, even = false)
         val frames = frameCount(scene, s.fps)
         imageProblem(s.image, android.os.Build.VERSION.SDK_INT)?.let { throw ExportError(it) }
@@ -282,14 +291,14 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
         val bitmaps = java.util.concurrent.ConcurrentLinkedQueue<Bitmap>()
         val uris = arrayOfNulls<Uri>(frames)
         try {
-            engine.exportSession(xml, s.smoothing, s.fps) {
+            engine.exportSession(scene, s.smoothing, s.fps) {
                 coroutineScope {
                     val saving = ArrayDeque<Deferred<Unit>>()
                     for (k in 0 until frames) {
                         currentCoroutineContext().ensureActive()
                         val pixels = still(frameTimeMs(scene, s.fps, k), width, height) ?: throw ExportError(txt(R.string.export_error_draw_frame, k.toString()))
                         saving += async(Dispatchers.IO) {
-                            val bitmap = if (app.absentmotion.platform.PlatformFeatures.desktop) null else bitmaps.poll() ?: app.absentmotion.platform.makeBitmap(width, height)
+                            val bitmap = if (app.absentmotion.platform.PlatformFeatures.desktopAi) null else bitmaps.poll() ?: app.absentmotion.platform.makeBitmap(width, height)
                             try {
                                 val uri = store.save(folder, sequenceFrameName(k, s.image.ext), s.image.mime) { encode(pixels, width, height, s, bitmap, it) }
                                 uris[k] = uri
@@ -315,7 +324,7 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
         return ExportResult(saved, s.image.mime, store.location("Pictures/$AppFolder/$folder"))
     }
 
-    private suspend fun communityPart(scene: Scene, xml: String, details: CommunityDetails, addedBytes: Long): CommunityPart {
+    private suspend fun communityPart(scene: Scene, details: CommunityDetails, addedBytes: Long): CommunityPart {
         val bytes = scene.communityBytes(access) + addedBytes
         if (bytes > CommunityLimitBytes) throw ExportError(txt(R.string.community_too_big, communitySizeText(bytes)))
         val info = communityInfo(scene, details, app.absentmotion.ui.home.Updates.installed(context))
@@ -325,7 +334,7 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
         val width = (scene.width * scale).roundToInt().coerceAtLeast(1)
         val height = (scene.height * scale).roundToInt().coerceAtLeast(1)
         val time = details.thumbMs.coerceIn(0, (scene.totalTime - 1).coerceAtLeast(0))
-        val pixels = engine.exportSession(xml) { still(time, width, height) } ?: throw ExportError(txt(R.string.export_error_draw_still))
+        val pixels = engine.exportSession(scene) { still(time, width, height) } ?: throw ExportError(txt(R.string.export_error_draw_still))
         val (cropped, side) = cropSquare(pixels, width, height, ThumbSquare(square.left * scale, square.top * scale, square.side * scale))
         val picture = java.io.ByteArrayOutputStream().also {
             app.absentmotion.platform.encodeRgba(cropped, side, side, ExportSettings(shortSide = side, fps = scene.fps, image = ImageKind.Webp, imageQuality = 85), null, it)
@@ -333,8 +342,8 @@ class Exporter(context: Context, private val engine: EngineThread, private val s
         return CommunityPart(info.put("thumbnail", CommunityThumbnail).put("thumbnailMs", time), picture)
     }
 
-    private suspend fun pack(scene: Scene, xml: String, out: OutputStream, community: CommunityPart?, effects: Map<String, ByteArray>, progress: (Float) -> Unit) = withContext(Dispatchers.IO) {
-        writeProjectPackage(scene, xml, out, access, { uri -> runCatching { context.contentResolver.openInputStream(Uri.parse(uri)) }.getOrNull() }, community, effects, progress)
+    private suspend fun pack(scene: Scene, out: OutputStream, community: CommunityPart?, effects: Map<String, ByteArray>, progress: (Float) -> Unit) = withContext(Dispatchers.IO) {
+        writeProjectPackage(scene, out, access, { uri -> runCatching { context.contentResolver.openInputStream(Uri.parse(uri)) }.getOrNull() }, community, effects, progress = progress)
     }
 
     private fun encode(pixels: ByteArray, width: Int, height: Int, settings: ExportSettings, reuse: Bitmap?, out: OutputStream) {
@@ -376,6 +385,7 @@ internal suspend fun <T> retryingEncoder(note: (UiText) -> Unit, attempt: suspen
     EncoderTrouble.blameLast()
     runCatching { android.util.Log.w("AMExport", "the encoder failed, trying once more with another one", t) }
     note(txt(R.string.export_note_retry))
+    EncoderTrouble.copying = true
     try {
         attempt()
     } catch (again: Throwable) {
@@ -383,6 +393,8 @@ internal suspend fun <T> retryingEncoder(note: (UiText) -> Unit, attempt: suspen
         blamed?.let { EncoderTrouble.bad -= it }
         t.addSuppressed(again)
         throw t
+    } finally {
+        EncoderTrouble.copying = false
     }
 }
 
@@ -394,14 +406,24 @@ internal fun codecFailed(t: Throwable): Boolean = t is android.media.MediaCodec.
 
 internal suspend fun <T> watched(stallMs: Long = StallMs, block: suspend (alive: () -> Unit) -> T): T {
     val last = java.util.concurrent.atomic.AtomicLong(System.nanoTime() + 2 * stallMs * 1_000_000L)
-    val work = CoroutineScope(Dispatchers.Default).async { block { last.set(System.nanoTime()) } }
+    val alive: () -> Unit = { last.accumulateAndGet(System.nanoTime()) { a, b -> maxOf(a, b) } }
+    val work = CoroutineScope(Dispatchers.Default).async { block(alive) }
+    var worked = app.absentmotion.platform.exportWork()
+    var wasPaused = false
     try {
         while (!work.isCompleted) {
-            withTimeoutOrNull(minOf(1_000L, stallMs)) { work.join() }
+            val wait = minOf(1_000L, stallMs)
+            val before = System.nanoTime()
+            withTimeoutOrNull(wait) { work.join() }
+            if (System.nanoTime() - before > wait * 5_000_000L) alive()
+            app.absentmotion.platform.exportWork().let { if (it != worked) { worked = it; alive() } }
+            val paused = app.absentmotion.platform.exportGpuPaused()
+            if (paused || wasPaused) alive()
+            wasPaused = paused
             if (!work.isCompleted && System.nanoTime() - last.get() > stallMs * 1_000_000L) {
                 work.cancel()
                 val ended = withTimeoutOrNull(StallGraceMs) { work.join() } != null
-                throw ExportError(txt(R.string.export_error_stalled, (stallMs / 1000).toString()), ExportStalled(abandoned = !ended))
+                throw ExportError(txt(if (app.absentmotion.platform.PlatformFeatures.desktop) R.string.export_error_stalled_computer else R.string.export_error_stalled, (stallMs / 1000).toString()), ExportStalled(abandoned = !ended))
             }
         }
         return work.await()
@@ -414,7 +436,7 @@ internal suspend fun <T> watched(stallMs: Long = StallMs, block: suspend (alive:
     }
 }
 
-internal fun Scene.communityBytes(access: MediaAccess): Long = packageBytes() + packedFonts(access).sumOf { it.length() } + toXml().length + (128L shl 10)
+internal fun Scene.communityBytes(access: MediaAccess): Long = packageBytes() + packedFonts(access).sumOf { it.length() } + savedNode().xmlBytes() + (128L shl 10)
 
 private fun Scene.packedFonts(access: MediaAccess): Set<File> = fontNames().mapNotNull { access.importedFont(it) }.toSet()
 
@@ -437,19 +459,33 @@ internal fun communityInfo(scene: Scene, details: CommunityDetails, madeWith: St
 
 internal const val CommunityThumbnail = "community/thumb.webp"
 
-private fun app.absentmotion.model.XmlNode.effectIds(): Set<String> =
-    (if (name == "effect") setOfNotNull(this["id"]) else emptySet()) + children.flatMap { it.effectIds() }
+private fun app.absentmotion.model.XmlNode.effectIds(): Set<String> {
+    val out = HashSet<String>()
+    val stack = ArrayDeque<app.absentmotion.model.XmlNode>()
+    stack.addLast(this)
+    while (stack.isNotEmpty()) {
+        val node = stack.removeLast()
+        if (node.name == "effect") node["id"]?.let(out::add)
+        for (child in node.children) stack.addLast(child)
+    }
+    return out
+}
 
 internal suspend fun writeProjectPackage(scene: Scene, xml: String, out: OutputStream, access: MediaAccess, open: (String) -> InputStream?, progress: (Float) -> Unit) =
     writeProjectPackage(scene, xml, out, access, open, null, effects = emptyMap(), progress = progress)
 
 internal suspend fun writeProjectPackage(
     scene: Scene, xml: String, out: OutputStream, access: MediaAccess, open: (String) -> InputStream?, community: CommunityPart?, effects: Map<String, ByteArray> = emptyMap(), progress: (Float) -> Unit,
+) = writeProjectPackage(scene, out, access, open, community, effects, xml, progress)
+
+internal suspend fun writeProjectPackage(
+    scene: Scene, out: OutputStream, access: MediaAccess, open: (String) -> InputStream?, community: CommunityPart?, effects: Map<String, ByteArray> = emptyMap(), original: String? = null, progress: (Float) -> Unit,
 ) {
     val allowed = ImportLimits().unpacked - PACKAGE_MARGIN
     val effectBytes = effects.values.sumOf { it.size.toLong() }
+    val fontBytes = scene.packedFonts(access).sumOf { it.length() }
     checkAddedEffectBundleSize(effectBytes)
-    if (scene.packageBytes() + effectBytes > allowed) throw ExportError(txt(R.string.export_package_too_large, (allowed shr 20).toString()))
+    if (scene.packageBytes() + fontBytes + effectBytes > allowed) throw ExportError(txt(R.string.export_package_too_large, (allowed shr 20).toString()))
     val uris = scene.node.storedMediaUris().toList()
     val limit = ImportLimits().entries
     val entries = 2 + effects.size + scene.packedFonts(access).size +
@@ -467,11 +503,23 @@ internal suspend fun writeProjectPackage(
             else -> uri
         }
     }
-    val portable = if (shared.all { (old, new) -> old == new }) xml
-        else Scene(scene.node.mapMediaUris { shared[it] ?: if (it.startsWith("file:", ignoreCase = true)) scene.mediaName(it) else it }).toXml()
+    val unchanged = shared.all { (old, new) -> old == new }
+    val portable = if (unchanged) scene.savedNode() else Scene(scene.node.mapMediaUris {
+        shared[it] ?: if (it.startsWith("file:", ignoreCase = true)) scene.mediaName(it) else it
+    }).savedNode()
+    val writeXml = { out: java.io.Writer ->
+        if (unchanged && original != null) {
+            for (offset in original.indices step 8192) out.write(original, offset, minOf(8192, original.length - offset))
+        } else portable.writeXml(out)
+    }
+    val byteCount = app.absentmotion.model.XmlByteCount().also { it.writeUtf8(writeXml) }.bytes
+    if (byteCount > Importer.OwnXml || scene.node.nodeCount() > XmlNode.PROJECT_NODES) throw ExportError(txt(R.string.library_err_project_too_large, (Importer.OwnXml shr 20).toString()))
+    var remaining = allowed - byteCount - effectBytes - fontBytes
     ZipOutputStream(out.buffered()).use { zip ->
         zip.setLevel(0)
-        zip.putNextEntry(ZipEntry("project.xml")); zip.write(portable.toByteArray()); zip.closeEntry()
+        zip.putNextEntry(ZipEntry("project.xml"))
+        zip.writeUtf8(writeXml)
+        zip.closeEntry()
         uris.forEachIndexed { i, uri ->
             currentCoroutineContext().ensureActive()
             val file = scene.mediaName(uri)
@@ -485,7 +533,9 @@ internal suspend fun writeProjectPackage(
                 var copied = 0L
                 for (part in parts) {
                     zip.putNextEntry(ZipEntry("media/${i + 1}_model/${part.name}"))
-                    copied = part.inputStream().use { it.copyChunks(zip, copied) { done -> step(done.toFloat() / total) } }
+                    val next = part.inputStream().use { it.copyChunks(zip, copied, remaining, allowed) { done -> step(done.toFloat() / total) } }
+                    remaining -= next - copied
+                    copied = next
                     zip.closeEntry()
                 }
                 record.put("entry", "media/${i + 1}_model/${main.name}")
@@ -496,7 +546,8 @@ internal suspend fun writeProjectPackage(
                 if (input != null) {
                     zip.putNextEntry(ZipEntry(entry))
                     val total = scene.media(uri)?.size?.takeIf { it > 0 }
-                    input.use { it.copyChunks(zip, 0) { done -> step(if (total == null) 0f else done.toFloat() / total) } }
+                    val written = input.use { it.copyChunks(zip, 0, remaining, allowed) { done -> step(if (total == null) 0f else done.toFloat() / total) } }
+                    remaining -= written
                     zip.closeEntry()
                     record.put("entry", entry)
                 }
@@ -536,13 +587,14 @@ private fun checkAddedEffectBundleSize(bytes: Long) {
     }
 }
 
-private suspend fun InputStream.copyChunks(out: OutputStream, start: Long, copied: (Long) -> Unit): Long {
+private suspend fun InputStream.copyChunks(out: OutputStream, start: Long, limit: Long, allowed: Long, copied: (Long) -> Unit): Long {
     val buffer = ByteArray(1 shl 20)
     var done = start
     while (true) {
         currentCoroutineContext().ensureActive()
         val count = read(buffer)
         if (count < 0) return done
+        if (done - start + count > limit) throw ExportError(txt(R.string.export_package_too_large, (allowed shr 20).toString()))
         out.write(buffer, 0, count)
         done += count
         copied(done)

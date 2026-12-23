@@ -30,21 +30,23 @@ internal object TextBlips {
     private const val KEEP = 200
     private const val BLOCK = RATE
     private const val GRACE_MS = 3_600_000L
+    private const val RETRY_MS = 30_000L
     private val lock = Any()
     @Volatile var dir: File? = null
     @Volatile var context: android.content.Context? = null
     val listeners = java.util.concurrent.CopyOnWriteArraySet<() -> Unit>()
-    private val pending = LinkedHashMap<Long, () -> Unit>()
+    private val pending = LinkedHashMap<Long, () -> Boolean>()
+    private val failed = java.util.concurrent.ConcurrentHashMap<String, Long>()
+    private val blipCache = BlipCache()
     private val worker = java.util.concurrent.Executors.newSingleThreadExecutor { Thread(it, "text-blips").apply { isDaemon = true } }
 
     private fun drain() {
         val jobs = synchronized(pending) { pending.values.toList().also { pending.clear() } }
         if (jobs.isEmpty()) return
-        jobs.forEach { it() }
-        listeners.forEach { it() }
+        if (jobs.map { it() }.any { it }) listeners.forEach { it() }
     }
 
-    fun clip(layer: Layer, track: LayerTrack?, wait: Boolean = true): AudioClip? {
+    fun clip(layer: Layer, track: LayerTrack?, wait: Boolean = true, id: Long = layer.id or (1L shl 62)): AudioClip? {
         if (layer.kind != "text" || layer.hidden || layer.element(GainRef)?.mutes == true) return null
         val effect = layer.effects.lastOrNull { it["id"] == "absent.textblips" && it["hidden"] != "true" } ?: return null
         val folder = dir ?: return null
@@ -54,7 +56,9 @@ internal object TextBlips {
         val length = (layer.endTime - layer.startTime) / 1000f
         val delay = value("delay", 0f)
         val times = runCatching {
-            NativeEngine.blipTimes(layer.content, value("speed", 30f), value("pause", 0.25f), value("every", 1f).roundToInt())
+            blipCache.get(layer.node, effect) ?: NativeEngine.blipTimes(
+                layer.content, value("speed", 30f), value("pause", 0.25f), value("every", 1f).roundToInt(),
+            ).also { made -> blipCache.put(layer.node, effect, made) }
         }.getOrNull()?.map { it + delay }?.filter { it >= 0f && it < length } ?: return null
         if (times.isEmpty()) return null
         val voice = value("voice", 0f).roundToInt()
@@ -63,9 +67,12 @@ internal object TextBlips {
         val variation = value("variation", 1f).coerceAtLeast(0f)
         val seed = value("seed", 1f).roundToInt()
         val key = "$voice|$volume|$pitch|$variation|$seed|${times.joinToString(",")}" + (custom?.let { "|$it" } ?: "")
-        val file = File(folder, "blips-${Integer.toHexString(key.hashCode())}-${key.length}.wav")
+        val digest = java.security.MessageDigest.getInstance("SHA-256").digest(key.toByteArray(Charsets.UTF_8))
+            .joinToString("") { "%02x".format(it) }
+        val file = File(folder, "blips-$digest.wav")
         fun build(): Boolean {
             if (file.isFile) { file.setLastModified(System.currentTimeMillis()); return true }
+            failed[file.path]?.let { if (System.currentTimeMillis() - it < RETRY_MS) return false }
             return synchronized(lock) {
                 if (!file.isFile) runCatching {
                     val sound = custom?.let { uri -> context?.let { soundOf(it, uri) } ?: return@runCatching }
@@ -79,7 +86,7 @@ internal object TextBlips {
                         temp.delete()
                     }
                 }
-                file.isFile
+                file.isFile.also { if (it) failed.remove(file.path) else failed[file.path] = System.currentTimeMillis() }
             }
         }
         if (!file.isFile && !wait) {
@@ -90,7 +97,7 @@ internal object TextBlips {
         if (!build()) return null
         val plain = XmlNode("text", mapOf("id" to "${layer.id or (1L shl 62)}", "startTime" to "${layer.startTime}", "endTime" to "${layer.endTime}"), listOfNotNull(layer.node.child("gain")))
         val durationMs = if (custom == null) (times.last() + 0.3) * 1000.0 else (file.length() - 44) / 2.0 / RATE * 1000.0
-        return AudioClip(Layer(plain), Uri.fromFile(file).toString(), track, durationMs)
+        return AudioClip(Layer(plain), Uri.fromFile(file).toString(), track, durationMs, id)
     }
 
     private fun sweep(folder: File) {
@@ -232,4 +239,21 @@ internal object TextBlips {
 
     fun wav(times: List<Float>, voice: Int, volume: Float, pitch: Float, variation: Float, seed: Int, sound: FloatArray? = null): ByteArray =
         ByteArrayOutputStream().also { write(it, times, voice, volume, pitch, variation, seed, sound) }.toByteArray()
+}
+
+internal class BlipCache(private val max: Int = 64) {
+    private class Key(val layer: XmlNode, val effect: XmlNode) {
+        override fun equals(other: Any?): Boolean = other is Key && other.layer === layer && other.effect === effect
+        override fun hashCode(): Int = System.identityHashCode(layer) * 31 + System.identityHashCode(effect)
+    }
+
+    private val values = object : LinkedHashMap<Key, FloatArray>(max, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Key, FloatArray>): Boolean = size > max
+    }
+
+    @Synchronized fun get(layer: XmlNode, effect: XmlNode): FloatArray? = values[Key(layer, effect)]
+
+    @Synchronized fun put(layer: XmlNode, effect: XmlNode, times: FloatArray) {
+        values[Key(layer, effect)] = times
+    }
 }

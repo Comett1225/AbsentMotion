@@ -4,6 +4,8 @@ import androidx.annotation.StringRes
 import app.absentmotion.R
 import app.absentmotion.model.Layer
 import app.absentmotion.model.XmlNode
+import app.absentmotion.model.isKeyframed
+import app.absentmotion.model.valueAt
 import java.math.BigDecimal
 import java.math.MathContext
 import kotlin.math.abs
@@ -86,6 +88,10 @@ enum class FxKind(val id: Int, val xml: String, @StringRes val label: Int, val p
     RingModulator(10, "ringmod", R.string.audio_fx_ring_modulator, listOf(
         FxParam("freq", R.string.audio_param_frequency, 5f, 5000f, 100f, "Hz", log = true),
     )),
+    BassBoost(-1, "bassboost", R.string.audio_preset_bass_boost, listOf(
+        FxParam("amount", R.string.audio_param_amount, 0f, 18f, 8f, "dB"),
+        FxParam("freq", R.string.audio_param_frequency, 40f, 250f, 110f, "Hz", log = true),
+    )),
 }
 
 private fun filter(cutoff: Float) = listOf(
@@ -153,6 +159,10 @@ private fun AudioFx.units(kind: FxKind): List<FxUnit> = when (kind) {
     FxKind.HighPitch -> listOf(FxUnit(kind.id, mix, bypass, floatArrayOf(this[kind.params[0]])))
     FxKind.LowPitch -> listOf(FxUnit(kind.id, mix, bypass, floatArrayOf(-this[kind.params[0]])))
     FxKind.Voice -> voiceUnits()
+    FxKind.BassBoost -> this[kind.params[0]].let { amount ->
+        val freq = this[kind.params[1]]
+        listOf(FxUnit(FxKind.Eq.id, mix, bypass || amount < 0.05f, floatArrayOf(freq, amount, freq * 1.6f, amount * 0.6f, 0.8f, 1500f, 0f, 1f, 5000f, 0f, 1f, 10000f, 0f)))
+    }
     FxKind.LowPass, FxKind.HighPass -> listOf(FxUnit(kind.id, mix, bypass, FloatArray(kind.params.size) { this[kind.params[it]] } + if (flatSlope) 1f else 0f))
     else -> listOf(FxUnit(kind.id, mix, bypass, FloatArray(kind.params.size) { this[kind.params[it]] }))
 }
@@ -181,6 +191,21 @@ private fun AudioFx.voiceUnits(): List<FxUnit> {
 }
 
 fun List<AudioFx>.fits(kind: FxKind): Boolean = sumOf { it.kind?.units ?: 0 } + kind.units <= MAX_AUDIO_FX
+
+fun AudioFx.keyed(param: FxParam): XmlNode? = node.child(param.key)?.takeIf { it.isKeyframed }
+
+fun AudioFx.at(param: FxParam, t: Float): Float =
+    keyed(param)?.valueAt(t)?.toFloatOrNull()?.takeIf { it.isFinite() }?.coerceIn(param.min, param.max) ?: this[param]
+
+val AudioFx.animated: Boolean get() = kind?.params?.any { keyed(it) != null } == true
+
+fun AudioFx.frozenAt(t: Float): AudioFx = kind?.params?.fold(this) { fx, p -> if (fx.keyed(p) == null) fx else fx.with(p, fx.at(p, t)) } ?: this
+
+internal fun List<AudioFx>.specAt(t: Float): FxSpec? = map { it.frozenAt(t) }.spec()
+
+fun audioFxRef(index: Int, param: FxParam) = app.absentmotion.model.PropRef(app.absentmotion.model.PropRef.Kind.Child, "$AUDIO_FX_TAG/$FX_TAG[$index]/${param.key}")
+
+fun audioFxNumber(value: Float): String = number(value)
 
 internal fun List<AudioFx>.spec(): FxSpec? {
     val units = mapNotNull { fx -> fx.kind?.let(fx::units) }.flatten().take(MAX_AUDIO_FX)
@@ -221,14 +246,14 @@ val AudioPresets: List<AudioPreset> by lazy { listOf(
         AudioFx.of(FxKind.Echo, "time" to 260f, "feedback" to 0.2f, "level" to 0.18f, "lowCut" to 200f),
     )),
     AudioPreset(R.string.audio_preset_underwater, listOf(
-        AudioFx.of(FxKind.LowPass, "freq" to 500f, "resonance" to 2.5f, "slope" to 24f),
+        AudioFx.of(FxKind.LowPass, "freq" to 500f, "resonance" to 0.70710677f, "slope" to 24f),
         AudioFx.of(FxKind.Reverb, "room" to 0.6f, "damping" to 0.85f, "wet" to 0.35f, "dry" to 0.8f, "width" to 0.6f, "preDelay" to 10f),
     )),
     AudioPreset(R.string.audio_fx_echo, listOf(
         AudioFx.of(FxKind.Echo, "time" to 380f, "feedback" to 0.45f, "level" to 0.35f, "pingPong" to 1f, "lowCut" to 120f),
     )),
     AudioPreset(R.string.audio_preset_bass_boost, listOf(
-        AudioFx.of(FxKind.Eq, "lowFreq" to 110f, "lowGain" to 8f, "mid1Freq" to 300f, "mid1Gain" to -2f),
+        AudioFx.of(FxKind.Eq, "lowFreq" to 110f, "lowGain" to 8f, "mid1Freq" to 176f, "mid1Gain" to 4.8f, "mid1Q" to 0.8f),
     )),
     AudioPreset(R.string.audio_preset_vocal_clarity, listOf(
         AudioFx.of(FxKind.HighPass, "freq" to 90f),

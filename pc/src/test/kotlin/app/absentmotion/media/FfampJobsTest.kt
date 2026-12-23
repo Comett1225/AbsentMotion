@@ -13,6 +13,7 @@ import app.absentmotion.export.DeskEncoders
 import app.absentmotion.export.Expectation
 import app.absentmotion.export.ExportError
 import app.absentmotion.export.ExportSettings
+import app.absentmotion.export.FrameLooks
 import app.absentmotion.export.audioCodecsFor
 import app.absentmotion.export.verifyExport
 import app.absentmotion.export.videoCodecsFor
@@ -22,6 +23,7 @@ import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Before
@@ -41,6 +43,18 @@ class FfampJobsTest {
     @Before fun withFfamp() {
         assumeTrue(app.absentmotion.platform.PlatformFeatures.ffamp)
         DesktopNative.hashCode()
+    }
+
+    @Test fun aBlackVideoWhoseProjectShowsPicturesIsReported() {
+        val black = File(dir, "black.mp4")
+        ffmpeg("-f", "lavfi", "-i", "color=black:size=320x240:rate=30:duration=1", "-c:v", "libx264", "-pix_fmt", "yuv420p", black.path)
+        fun verify(look: Float) = withoutFfmpeg { runBlocking {
+            verifyExport(context, Uri.fromFile(black), Expectation(true, false, 1_000_000, 33_333, FrameLooks(500_000, FloatArray(64) { look }, FloatArray(64) { look })))
+        } }
+        val drawnBright = verify(0.6f)
+        assertTrue("${drawnBright.problems}", drawnBright.firstLooks == false && drawnBright.middleFrame == false && !drawnBright.ok)
+        val drawnBlack = verify(0f)
+        assertTrue("${drawnBlack.problems}", drawnBlack.ok && drawnBlack.firstLooks == true)
     }
 
     private fun run(vararg command: String): String {
@@ -119,17 +133,18 @@ class FfampJobsTest {
         val old = app.absentmotion.Judge.engine.encoders()
         withoutFfmpeg {
             val names = MediaEngine.current.encoders()
-            val own = when { DeskOs.mac -> listOf("h264_videotoolbox", "hevc_videotoolbox", "aac_at"); DeskOs.windows -> listOf("h264_mf", "hevc_mf", "aac"); else -> listOf("libx264", "libx265", "aac") }
-            assertTrue("$names", names.containsAll(own + "flac"))
-            assertTrue(names.all { it in old || it == "liboapv" })
+            val own = when { DeskOs.mac -> listOf("h264_videotoolbox", "aac_at"); DeskOs.windows -> listOf("h264_mf", "aac"); else -> listOf("h264_ffamp", "aac") }
+            assertTrue("$names", names.containsAll(own + "h264_ffamp" + "flac"))
+            assertTrue(names.all { it in old || it == "liboapv" || it.endsWith("_ffamp") })
             assertTrue(MediaEngine.current.encoderWorks(own[0], ExportSettings(720, 30), 1280, 720))
-            assertTrue(MediaEngine.current.encoderWorks(own[1], ExportSettings(720, 30, Codec.Hevc), 1280, 720))
+            assertTrue(MediaEngine.current.encoderWorks("h264_ffamp", ExportSettings(720, 30), 1280, 720))
+            names.filter { it.startsWith("hevc_") }.forEach { assertTrue(it, MediaEngine.current.encoderWorks(it, ExportSettings(720, 30, Codec.Hevc), 1280, 720)) }
             assertTrue(!MediaEngine.current.encoderWorks("h264_nvenc", ExportSettings(720, 30), 1280, 720))
         }
     }
 
     @Test fun everyContainerAndCodecExportsWithoutFfmpeg() {
-        val names = mapOf(Codec.H264 to "h264", Codec.Hevc to "hevc", Codec.Av1 to "av1", Codec.Vp9 to "vp9", Codec.Apv to "apv")
+        val names = mapOf(Codec.H264 to "h264", Codec.Hevc to "hevc", Codec.Av1 to "av1", Codec.Vp9 to "vp9", Codec.Apv to "apv", Codec.ProRes to "prores")
         val expected = frames.toDouble() / fps
         var pairs = 0
         for (container in Container.entries) for (codec in videoCodecsFor(container)) for (sound in audioCodecsFor(container)) {
@@ -142,7 +157,7 @@ class FfampJobsTest {
             val video = stream(json, "video")!!
             val audio = stream(json, "audio")!!
             assertEquals(label, names[codec], video.getString("codec_name"))
-            assertEquals(label, if (sound == AudioCodec.Opus) "opus" else "aac", audio.getString("codec_name"))
+            assertEquals(label, when (sound) { AudioCodec.Opus -> "opus"; AudioCodec.Pcm -> "pcm_s16le"; else -> "aac" }, audio.getString("codec_name"))
             assertEquals(label, frames, video.getString("nb_read_packets").toInt())
             assertEquals(label, width to height, video.getInt("width") to video.getInt("height"))
             assertEquals(label, expected, json.getJSONObject("format").getString("duration").toDouble(), 0.05)
@@ -233,6 +248,41 @@ class FfampJobsTest {
     private fun seconds(file: File) = judged(file).getJSONObject("format").getString("duration").toDouble()
 
     private fun frame(file: File, at: String, w: Int = 320, h: Int = 180) = raw(file, "-ss", at, "-frames:v", "1", "-vf", "scale=$w:$h", "-pix_fmt", "rgb24", "-f", "rawvideo")
+
+    @Test fun theSoftwareRetryOfCompressReplacesTheFileOnlyWhenItWorked() {
+        val dir = File("build/compress-retry").also { it.deleteRecursively(); it.mkdirs() }
+        val out = File(dir, "small.mp4")
+        val calls = ArrayList<Pair<String, Boolean>>()
+        fun pass(second: String?): (File, Boolean) -> String? = { target, software ->
+            calls += target.name to software
+            target.writeText(if (software) "software" else "first")
+            if (software) second else null
+        }
+        FfampEngine.compress(out, false, true, { true }, { true }, pass("software encoder stopped"))
+        assertEquals("first", out.readText())
+        assertEquals(listOf("small.mp4" to false, "software-small.mp4" to true), calls)
+        assertFalse(File(dir, "software-small.mp4").exists())
+        calls.clear()
+        FfampEngine.compress(out, false, false, { true }, { true }, pass(null))
+        assertEquals(listOf("small.mp4" to false), calls)
+        FfampEngine.compress(out, false, true, { true }, { true }, pass(null))
+        assertEquals("software", out.readText())
+        assertFalse(File(dir, "software-small.mp4").exists())
+    }
+
+    @Test fun aPreviewCopyHasAKeyFrameEveryQuarterSecondNoReorderingAndNoSecondPass() {
+        val out = File(dir, "proxy-keys.mp4").also { it.delete() }
+        FfampEngine.compress(source, app.absentmotion.tools.VideoJob(320, 180, 0, 150_000, 0, false, 0, proxy = true), false, 0, out, 0, 0, {}) { true }
+        val video = checkNotNull(stream(judged(out), "video"))
+        assertEquals(0, video.optInt("has_b_frames", 0))
+        val fps = video.getString("avg_frame_rate").split('/').let { it[0].toDouble() / it[1].toDouble() }
+        val flags = run(app.absentmotion.Judge.ffprobe, "-v", "error", "-select_streams", "v:0", "-show_entries", "packet=flags", "-of", "csv=p=0", out.path).lines().map { it.trim() }.filter { it.isNotEmpty() }
+        var run = 0
+        var longest = 0
+        for (f in flags) { run = if (f.startsWith("K")) 0 else run + 1; longest = maxOf(longest, run) }
+        assertTrue("$longest frames without a key frame at $fps fps", longest < Math.round(fps / 4).coerceAtLeast(1))
+        assertFalse("x264 - core" in String(out.readBytes(), Charsets.ISO_8859_1))
+    }
 
     @Test fun compressExtractAndTrimRunWithoutFfmpeg() = runBlocking {
         val uri = Uri.fromFile(source).toString()
@@ -381,15 +431,21 @@ class FfampJobsTest {
         val record = File(dir, "camera.mp4").also { it.delete() }
         val shown = java.util.concurrent.atomic.AtomicInteger()
         val sizes = java.util.Collections.synchronizedSet(HashSet<Pair<Int, Int>>())
+        var elapsed = 0.0
         withoutFfmpeg {
             val devices = FfampNative.devices()
             assertTrue(devices.isEmpty() || devices.lines().filter { it.isNotBlank() }.all { it.split('\t').size == 3 })
-            val feed = MediaEngine.current.camera(app.absentmotion.ui.camera.CameraInput(fake.video[0], fake.audio[0]), record, { jpeg ->
-                org.jetbrains.skia.Image.makeFromEncoded(jpeg).use { sizes += it.width to it.height }
+            val started = System.nanoTime()
+            val feed = MediaEngine.current.camera(app.absentmotion.ui.camera.CameraInput(fake.video[0], fake.audio[0]), record, { pixels, width, height ->
+                if (pixels.size == width * height * 4) sizes += width to height
                 shown.incrementAndGet()
             }) { _, _ -> }
-            Thread.sleep(2000)
+            Thread.sleep(1000)
+            val photo = checkNotNull(feed.photo())
+            org.jetbrains.skia.Image.makeFromEncoded(photo).use { assertEquals(1280 to 720, it.width to it.height) }
+            Thread.sleep(1000)
             assertTrue(feed.finish())
+            elapsed = (System.nanoTime() - started) / 1e9
             assertTrue(feed.stopping)
         }
         assertTrue("${shown.get()} preview frames", shown.get() >= 10)
@@ -397,10 +453,10 @@ class FfampJobsTest {
         val json = judged(record)
         assertEquals("h264", stream(json, "video")!!.getString("codec_name"))
         assertEquals("aac", stream(json, "audio")!!.getString("codec_name"))
-        assertEquals(2.0, seconds(record), 0.6)
+        assertEquals(elapsed, seconds(record), 0.6)
         val preview = withoutFfmpeg {
             val seen = java.util.concurrent.atomic.AtomicInteger()
-            val feed = MediaEngine.current.camera(app.absentmotion.ui.camera.CameraInput(fake.video[0], null), null, { seen.incrementAndGet() }) { _, _ -> }
+            val feed = MediaEngine.current.camera(app.absentmotion.ui.camera.CameraInput(fake.video[0], null), null, { _, _, _ -> seen.incrementAndGet() }) { _, _ -> }
             Thread.sleep(700)
             feed.stop()
             seen.get()

@@ -30,6 +30,15 @@ class BookmarksTest {
     }
 
     @Test
+    fun removingAllBookmarksKeepsEverythingElse() {
+        val marked = base.withBookmarks(listOf(500, 1200, 2000))
+        val clear = marked.withoutBookmarks()
+        assertEquals(emptyList<Int>(), clear.bookmarks)
+        assertEquals(listOf("media", "shape"), clear.node.children.map { it.name })
+        assertTrue(base.withoutBookmarks().node === base.node)
+    }
+
+    @Test
     fun mediaAddedLaterStaysBeforeTheBookmarks() {
         val next = base.withBookmarkToggled(3).withMedia(MediaDeclaration(XmlNode("media", mapOf("uri" to "b"))))
         assertEquals(listOf("media", "media", "bookmark", "shape"), next.node.children.map { it.name })

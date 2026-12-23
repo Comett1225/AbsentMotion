@@ -11,7 +11,6 @@ data=/sdcard/Android/data/$pkg/files
 [ -d "$files" ] || { echo "no file set in $files: make it with tools/ab_files.sh $files <windows media samples>"; exit 1; }
 mkdir -p "$results"
 if [ -z "${AB_NO_BUILD:-}" ]; then
-  [ -f "$root/build/ffamp-android/arm64-v8a/lib/libxvidcore.a" ] || "$root/third_party/FFamp/third_party/build_android.sh" "$root/build/ffamp-android"
   (cd "$root" && ./gradlew -q :app:assembleFossDebug)
   cp "$root/android/build/outputs/apk/foss/debug/app-foss-debug.apk" "$results/app.apk"
 fi

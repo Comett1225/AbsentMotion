@@ -30,6 +30,11 @@ internal fun sweepStorage(files: File, shared: List<File>, now: Long = System.cu
     val paths = HashSet<String>()
     val names = HashSet<String>()
     val canonical = HashMap<String, String?>()
+    fun keep(uri: String) {
+        names += runCatching { URLDecoder.decode(uri.substringAfterLast('/').replace("+", "%2B"), "UTF-8") }.getOrDefault(uri.substringAfterLast('/'))
+        if (uri.startsWith("file:", ignoreCase = true)) canonical.getOrPut(uri) { runCatching { File(URI(uri)).canonicalPath }.getOrNull() }?.let(paths::add)
+    }
+    app.absentmotion.editor.clipboardUris().forEach(::keep)
     val texts = projects.listFiles { f -> f.extension == "xml" }.orEmpty().asSequence() +
         versionsRoot.listFiles { f -> f.isDirectory }.orEmpty().asSequence().flatMap { it.listFiles { f -> f.extension == "xml" || f.extension == "damaged" }.orEmpty().asSequence() } +
         File(files, "recovery").listFiles { f -> f.extension == "xml" }.orEmpty().asSequence() +
@@ -42,10 +47,7 @@ internal fun sweepStorage(files: File, shared: List<File>, now: Long = System.cu
             candidates.removeAll { f -> listOf(f.name, f.toURI().rawPath.trimEnd('/').substringAfterLast('/')).any { it.isNotEmpty() && (text.contains(it) || text.contains(it.replace("&", "&amp;"))) } }
             continue
         }
-        for (uri in uris) {
-            names += runCatching { URLDecoder.decode(uri.substringAfterLast('/').replace("+", "%2B"), "UTF-8") }.getOrDefault(uri.substringAfterLast('/'))
-            if (uri.startsWith("file:", ignoreCase = true)) canonical.getOrPut(uri) { runCatching { File(URI(uri)).canonicalPath }.getOrNull() }?.let(paths::add)
-        }
+        uris.forEach(::keep)
     }
     for (f in candidates) {
         val path = runCatching { f.canonicalPath }.getOrNull() ?: continue

@@ -262,6 +262,7 @@ internal fun DeskHelpReader(start: String, onTitle: ((String) -> Unit)?, onClose
     val blocks = loaded?.second
     val list = rememberLazyListState()
     LaunchedEffect(loaded?.first, anchor) {
+        if (loaded?.first != page) return@LaunchedEffect
         val shown = blocks ?: return@LaunchedEffect
         val index = anchor?.let { a -> shown.indexOfFirst { it is HelpBlock.Heading && it.id == a } }?.takeIf { it >= 0 }
         list.scrollToItem(index ?: 0)

@@ -93,6 +93,30 @@ class NativeFixesTest {
         }
     }
 
+    @Test fun twoLayersOnTheSameFrameOfOneVideoBothShowIt() {
+        val file = File("../testdata/media/test-video.mp4").canonicalFile
+        val source = NativeVideoSource(file)
+        val handle = DesktopNative.create()
+        val video = VideoDecodeTest()
+        try {
+            DesktopNative.setScene(handle, video.sceneXml(file, 1280, 720))
+            fun timed(block: () -> Unit): Long = System.nanoTime().let { start -> block(); System.nanoTime() - start }
+            source.showLayer(handle, file.path, 1, 0, true)
+            val alone = timed { for (k in 1..30) assertEquals(1, source.showLayer(handle, file.path, 1, video.frameUs(k), true)) }
+            source.showLayer(handle, file.path, 1, 0, true)
+            val both = timed {
+                for (k in 1..30) {
+                    assertEquals(1, source.showLayer(handle, file.path, 1, video.frameUs(k), true))
+                    assertEquals(1, source.showLayer(handle, file.path, 2, video.frameUs(k), true))
+                }
+            }
+            println("[same frame on two layers] alone=${alone / 1_000_000}ms both=${both / 1_000_000}ms")
+        } finally {
+            source.close()
+            DesktopNative.destroy(handle)
+        }
+    }
+
     @Test fun errorDiffusionDitherRunsOnDesktop() {
         val root = File("..").canonicalFile
         fun frame(pattern: Int) = DesktopEngine(root.resolve("shared/assets"), root).use { engine ->
@@ -151,6 +175,17 @@ class NativeFixesTest {
         compare("""<effect id="absent.flip"><property name="rotX" type="float" value="10" /><property name="rotY" type="float" value="60" /><property name="pivot" type="vec2" value="80,0" /><property name="pivotDepth" type="float" value="0.3" /><property name="shading" type="float" value="0" /><property name="shine" type="float" value="0" /></effect>""", "")
     }
 
+    @Test fun anImportedExtrudeGivesAShapeItsWalls() {
+        fun covered(depth: String): Int {
+            val effect = """<effect id="absent.rasterextrude"><property name="style" type="float" value="1" /><property name="rotX" type="float" value="30" /><property name="rotY" type="float" value="40" /><property name="depth" type="float" value="$depth" /><property name="scale" type="float" value="0.97" /><property name="shading" type="float" value="1" /><property name="shine" type="float" value="0.8" /><property name="ambient" type="float" value="0.1" /><property name="glossiness" type="float" value="30" /><property name="alZ" type="float" value="500" /><property name="alLight" type="vec2" value="75,-75" /><property name="alElev" type="float" value="100" /></effect>"""
+            val pixels = shot("""<scene width="400" height="400" totalTime="999" fps="30" bgcolor="#ff000000"><shape id="1" startTime="0" endTime="999" fillType="color" s=".arrow"><transform><location value="200,200,0" /></transform><fillColor value="#ffe8e8e8" />$effect<property name="start" type="vec2" value="-110,0" /><property name="end" type="vec2" value="110,0" /><property name="headWidth" type="float" value="95" /></shape></scene>""")
+            return pixels.count { (it and 0xffffff) != 0 }
+        }
+        val thin = covered("0.0015")
+        assertTrue(thin > 2000)
+        assertTrue(covered("0.09") > thin * 2)
+    }
+
     private fun shot(xml: String, size: Int = 400, time: Int = 0): IntArray {
         val root = File("..").canonicalFile
         return DesktopEngine(root.resolve("shared/assets"), root).use { engine ->
@@ -199,6 +234,30 @@ class NativeFixesTest {
         assertEquals(255, pixels[100 * 200 + 100] shr 16 and 255)
     }
 
+    @Test fun aLayerThatIgnoresTheCameraStaysPutWhileTheCameraMoves() {
+        fun scene(camera: Boolean) = """<scene width="400" height="400" totalTime="999" fps="30" bgcolor="#ff000000">""" +
+            (if (camera) """<camera id="1" startTime="0" endTime="999" type="perspective"><transform><location><kf t="0" v="200,200,-346" /><kf t="1" v="150,170,-346" /></location><rotation><kf t="0" v="0" /><kf t="1" v="8" /></rotation></transform><fov value="60" /></camera>""" else "") +
+            """<shape id="2" startTime="0" endTime="999" fillType="color" s=".rect" ignoreCamera="true"><transform><location value="120,120,0" /></transform><fillColor value="#ffff0000" /><property name="size" type="vec2" value="40,40" /></shape>""" +
+            """<shape id="3" startTime="0" endTime="999" fillType="color" s=".rect"><transform><location value="280,280,0" /></transform><fillColor value="#ff00ff00" /><property name="size" type="vec2" value="40,40" /></shape></scene>"""
+        fun middle(pixels: IntArray, shift: Int): Pair<Float, Float> {
+            var x = 0f; var y = 0f; var n = 0
+            for (i in pixels.indices) if ((pixels[i] shr shift and 255) > 128 && (pixels[i] shr (if (shift == 16) 8 else 16) and 255) < 64) { x += i % 400; y += i / 400; n++ }
+            assertTrue("only $n pixels for shift $shift", n > 100)
+            return x / n to y / n
+        }
+        val flat = middle(shot(scene(false)), 16)
+        val start = shot(scene(true), time = 0)
+        val end = shot(scene(true), time = 990)
+        for (pixels in listOf(start, end)) {
+            val red = middle(pixels, 16)
+            assertEquals("red x $flat $red", flat.first, red.first, 0.5f)
+            assertEquals("red y $flat $red", flat.second, red.second, 0.5f)
+        }
+        val greenStart = middle(start, 8)
+        val greenEnd = middle(end, 8)
+        assertTrue("green $greenStart $greenEnd", kotlin.math.hypot(greenStart.first - greenEnd.first, greenStart.second - greenEnd.second) > 20f)
+    }
+
     @Test fun layerQuadFollowsTheCameraViewSwitchAfterAStill() {
         val handle = DesktopNative.create()
         try {
@@ -245,6 +304,22 @@ class NativeFixesTest {
             assertTrue(DesktopNative.setPixels(handle, "pic", 4, 2, IntArray(8) { 0xffff0000.toInt() }))
             val (w, h) = opaque(DesktopNative.shapeIcon(handle, xml, 32, -1)!!)
             assertTrue("w=$w h=$h", h > w)
+        } finally {
+            DesktopNative.destroy(handle)
+        }
+    }
+
+    @Test fun ellipseAndUnknownCustomShapeWithPathKeepTheirOutline() {
+        val handle = DesktopNative.create()
+        try {
+            DesktopNative.setScene(handle, """<scene width="200" height="200" totalTime="999" fps="30">
+                <shape id="1" startTime="0" endTime="999" fillType="color" s=".ellipse"><property name="size" type="vec2" value="60,30" /></shape>
+                <shape id="2" startTime="0" endTime="999" fillType="color" s=".squiggly"><path d="M 0,-40 L 30,20 L -30,20 Z" /></shape>
+            </scene>""")
+            val ellipse = DesktopNative.layerOutline(handle, 1, 0.0)!!
+            val custom = DesktopNative.layerOutline(handle, 2, 0.0)!!
+            assertTrue(ellipse, ellipse.contains("C"))
+            assertTrue(custom, custom.contains("L") && !custom.contains("100"))
         } finally {
             DesktopNative.destroy(handle)
         }

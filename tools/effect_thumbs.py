@@ -25,9 +25,11 @@ APP_PATH = f"/data/user/0/{PKG}/{APP_DIR}"
 OUT_DIR = f"/sdcard/Android/data/{PKG}/files"
 RENDER, THUMB, SAME = 384, 192, 2.0
 HERO, HERO_QUALITY = 720, 55
+SAMPLE = 512
 OPTION = 128
 BASE_FPS, ANIM_FPS, ANIM_BYTES, SLOW_BYTES, PRESET_FRAMES = 12, 30, 400_000, 150_000, 30
 FREE = {"cc0", "pd"}
+CREDITED = {"cc-by-3.0", "cc-by-4.0"}
 TYPES = {"point": "vec2", "color": "color", "switch": "bool", "text": "string"}
 UA = {"User-Agent": "AbsentMotion-effect-thumbs/1.0"}
 
@@ -46,46 +48,55 @@ def fetch(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120).read()
 
 
-def download(title, path):
+def download(title, path, credit=None):
     query = urllib.parse.urlencode({"action": "query", "titles": title, "prop": "imageinfo", "iiprop": "url|extmetadata",
                                     "iiurlwidth": 960, "format": "json", "formatversion": 2})
     info = json.loads(fetch("https://commons.wikimedia.org/w/api.php?" + query))["query"]["pages"][0]["imageinfo"][0]
     licence = info["extmetadata"].get("License", {}).get("value", "")
-    if licence not in FREE:
-        sys.exit(f"{title}: licence '{licence}', only CC0 or public domain photos may be used")
+    if licence in CREDITED and not credit:
+        sys.exit(f"{title}: licence '{licence}' needs a \"credit\" in tools/effect_showcase.json")
+    if licence not in FREE | CREDITED:
+        sys.exit(f"{title}: licence '{licence}', only CC0, public domain or credited CC BY 3.0/4.0 photos may be used")
     path.write_bytes(fetch(info["thumburl"]))
     image = Image.open(path).convert("RGB")
     image.thumbnail((1024, 1024), Image.LANCZOS)
     image.save(path, quality=92)
 
 
-def photo(name, work, made):
+def photo(name, work, made, side=RENDER):
     if name in made:
         return made[name]
     spec = SHOWCASE["photos"][name]
     if "grid" in spec:
-        made[name] = Image.new("RGB", (RENDER, RENDER), (38, 40, 50))
+        made[name] = Image.new("RGB", (side, side), (38, 40, 50))
         draw = ImageDraw.Draw(made[name])
-        for k in range(0, RENDER + 1, spec["grid"]):
-            draw.line([(k, 0), (k, RENDER)], fill=(78, 82, 98), width=2)
-            draw.line([(0, k), (RENDER, k)], fill=(78, 82, 98), width=2)
+        for k in range(0, side + 1, spec["grid"]):
+            draw.line([(k, 0), (k, side)], fill=(78, 82, 98), width=2)
+            draw.line([(0, k), (side, k)], fill=(78, 82, 98), width=2)
         return made[name]
     if "from" in spec:
-        base = photo(spec["from"], work, made)
+        base = photo(spec["from"], work, made, side)
         lo, hi = spec["cut"]
         mask = base.convert("L").point(lambda v: max(0, min(255, round((v / 255 - lo) / (hi - lo) * 255))))
         made[name] = Image.composite(base, Image.new("RGB", base.size, spec["backdrop"]), mask)
         return made[name]
     source = work / f"source-{name}.jpg"
     if not source.exists():
-        download(spec["commons"], source)
+        download(spec["commons"], source, spec.get("credit"))
     image = Image.open(source).convert("RGB")
-    cx, cy, side = spec["crop"]
-    s = side * min(image.size)
+    cx, cy, part = spec["crop"]
+    s = part * min(image.size)
     x = min(max(cx * image.width - s / 2, 0), image.width - s)
     y = min(max(cy * image.height - s / 2, 0), image.height - s)
-    made[name] = image.resize((RENDER, RENDER), Image.LANCZOS, box=(x, y, x + s, y + s))
+    made[name] = image.resize((side, side), Image.LANCZOS, box=(x, y, x + s, y + s))
     return made[name]
+
+
+def photos(work):
+    work.mkdir(parents=True, exist_ok=True)
+    made = {}
+    for name in ("colour", "landscape", "portrait", "sunset", "greenscreen"):
+        photo(name, work, made, HERO).save(work / f"{name}.png")
 
 
 def before(image, at):
@@ -110,10 +121,17 @@ def value(kind, v):
     return f"{float(v):.6f}"
 
 
+def key_tag(v, kind, format_value):
+    return f'<kf t="{v["t"]:.6f}" v="{format_value(v["v"])}"' + (f' e="{v["e"]}"' if v.get("e") else "") + "/>"
+
+
 def prop(p, v):
     kind = TYPES.get(p["type"], "float")
     if isinstance(v, tuple):
         keys = "".join(f'<kf t="{t:.6f}" v="{value(p["type"], x)}"' + (f' e="{e}"' if e else "") + "/>" for t, x, e in v)
+        return f'<property name="{p["id"]}" type="{kind}">{keys}</property>'
+    if isinstance(v, list) and v and isinstance(v[0], dict):
+        keys = "".join(key_tag(k, kind, lambda x: value(p["type"], x)) for k in v)
         return f'<property name="{p["id"]}" type="{kind}">{keys}</property>'
     if isinstance(v, list) and (p["type"] in ("float", "angle") or isinstance(v[0], list)):
         keys = "".join(f'<kf t="{k / (len(v) - 1):.6f}" v="{value(p["type"], x)}"/>' for k, x in enumerate(v))
@@ -124,8 +142,12 @@ def prop(p, v):
 def layer(id, image, effect="", half=RENDER // 2, keys=None, end=999, shape=".rect"):
     c = RENDER // 2
     hw, hh = half if isinstance(half, list) else (half, half)
-    location = (f'<location value="{c},{c},0"/>' if not keys else
-                "<location>" + "".join(f'<kf t="{k / (len(keys) - 1):.6f}" v="{c + x},{c + y},0"/>' for k, (x, y) in enumerate(keys)) + "</location>")
+    if not keys:
+        location = f'<location value="{c},{c},0"/>'
+    elif isinstance(keys[0], dict):
+        location = "<location>" + "".join(key_tag(k, "vec2", lambda xy: f"{c + xy[0]},{c + xy[1]},0") for k in keys) + "</location>"
+    else:
+        location = "<location>" + "".join(f'<kf t="{k / (len(keys) - 1):.6f}" v="{c + x},{c + y},0"/>' for k, (x, y) in enumerate(keys)) + "</location>"
     return (f'<shape id="{id}" label="{image}" startTime="0" endTime="{end}" s="{shape}" fillType="media" mediaFillMode="fill" '
             f'fillImage="file://{APP_PATH}/{image}.png"><transform>{location}</transform>'
             f'<property name="size" type="vec2" value="{hw},{hh}"/>{effect}</shape>')
@@ -142,11 +164,23 @@ def parented(id, image, effect, half, end):
     return parent + child
 
 
-def words(id, content, effect="", end=999, font="googlefonts?name=Montserrat&amp;weight=700", size=18):
+def words(id, content, effect="", end=999, font="googlefonts?name=Montserrat&amp;weight=700", size=18, y=0, opacity=None):
     c = RENDER // 2
+    alpha = ""
+    if isinstance(opacity, list) and opacity and isinstance(opacity[0], dict):
+        alpha = "<opacity>" + "".join(key_tag(k, "float", lambda x: f"{float(x):.6f}") for k in opacity) + "</opacity>"
+    elif opacity is not None:
+        alpha = f'<opacity value="{float(opacity):.6f}"/>'
     return (f'<text id="{id}" label="text" startTime="0" endTime="{end}" fillType="color" size="{size}" wrapWidth="{RENDER - 48}" '
-            f'align="center" font="{font}"><transform><location value="{c},{c},0"/></transform>'
+            f'align="center" font="{font}"><transform><location value="{c},{c + y},0"/>{alpha}</transform>'
             f'<fillColor value="#ffffffff"/><content>{content}</content>{effect}</text>')
+
+
+def floor_bar(at, end):
+    c = RENDER // 2
+    return (f'<shape id="5" label="floor" startTime="0" endTime="{end}" s=".rect" fillType="color">'
+            f'<transform><location value="{c},{at * RENDER:.2f},0"/></transform>'
+            f'<property name="size" type="vec2" value="{c - 28},2"/><fillColor value="#99ffffff"/></shape>')
 
 
 def sketch(id, effect="", end=999):
@@ -201,8 +235,10 @@ def scene(show, effect, preset=None):
     layers = [layer(1, name, end=total - 1) for name in backdrops(show)]
     if "path" in show:
         layers.append(path_layer(show, total - 1))
+    if "floor" in show:
+        layers.append(floor_bar(show["floor"], total - 1))
     if show.get("layout") == "text":
-        layers.append(words(2, show["text"], fx, total - 1, show.get("font", "googlefonts?name=Montserrat&amp;weight=700"), show.get("size", 18)))
+        layers.append(words(2, show["text"], fx, total - 1, show.get("font", "googlefonts?name=Montserrat&amp;weight=700"), show.get("size", 18), show.get("y", 0), show.get("opacity")))
     elif show.get("layout") == "drawing":
         layers.append(sketch(2, fx, total - 1))
     elif show.get("layout") == "parent":
@@ -277,7 +313,7 @@ def save_animated(frames, path, fps=ANIM_FPS, limit=ANIM_BYTES):
     frames = [f.convert("RGB") if opaque else f for f in frames]
     for quality in [q - step for q in range(80, 20, -10) for step in (0, 2, 4)]:
         frames[0].save(path, save_all=True, append_images=frames[1:], duration=round(1000 / fps), loop=0,
-                       quality=quality, method=6, minimize_size=True)
+                       quality=quality, method=6, minimize_size=False)
         if path.stat().st_size <= limit and clean(path):
             return quality
     sys.exit(f"{path.name} stays above {limit} bytes")
@@ -356,8 +392,15 @@ def main():
     args.add_argument("--sheet", type=Path, help="also write a contact sheet of the thumbnails here")
     args.add_argument("--only-options", action="store_true", help="render only the per-option pictures of choice settings listed under \"options\"")
     args.add_argument("--heroes", action="store_true", help="write only the large effect-page pictures (thumb/<key>.hero.avif)")
+    args.add_argument("--photos", action="store_true", help="only write the photos Community effect thumbnails are rendered on (<work>/<name>.png) and stop")
+    args.add_argument("--sample", type=Path, help="only write the photo the app previews added effects on (WebP) and stop")
     args.add_argument("keys", nargs="*", help="only these effects (default: every effect in index.json)")
     opts = args.parse_args()
+    if opts.photos:
+        return photos(opts.work)
+    if opts.sample:
+        opts.work.mkdir(parents=True, exist_ok=True)
+        return save_still(photo("colour", opts.work, {}, SAMPLE), opts.sample, 80, method=6)
     index = json.loads((PACK / "index.json").read_text())
     keys = opts.keys or index + [s["key"] for k in index for s in json.loads((PACK / f"{k}.json").read_text()).get("shortcuts", [])]
     missing = [k for k in keys if k not in SHOWCASE["effects"]]
@@ -387,7 +430,8 @@ def main():
         animated = show.get("animate", 0)
         frames = list(range(span(animated))) if animated else show.get("frames", [show.get("frame", 0)])
         base = (show.get("photo"), show.get("text"), show.get("under"), show.get("split"), tuple(frames), show.get("layout"),
-                json.dumps(show.get("keys")), animated, json.dumps(show.get("path")), json.dumps(show.get("half")), show.get("shape"))
+                json.dumps(show.get("keys")), animated, json.dumps(show.get("path")), json.dumps(show.get("half")), show.get("shape"),
+                show.get("y"), json.dumps(show.get("opacity")), show.get("floor"))
         if base not in plain:
             plain[base] = batch.add(f"plain{len(plain)}", scene(show, None), frames)
         effect = json.loads((PACK / f"{show.get('effect', key)}.json").read_text())
@@ -435,6 +479,8 @@ def main():
         thumbs.append((key, image, diff))
         note = "   <- hardly visible" if diff < SAME else "   <- does not move" if moving is not None and moving < SAME else ""
         if show.get("animate"):
+            if show.get("bounce"):
+                frames = frames + frames[-2:0:-1]
             quality = save_animated(frames, target)
             note += f"   animated q{quality} {target.stat().st_size // 1024} KB"
             if getattr(Image.open(target), "n_frames", 1) > 1:

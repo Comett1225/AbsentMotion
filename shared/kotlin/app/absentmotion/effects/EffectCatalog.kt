@@ -21,12 +21,15 @@ data class EffectCatalog(
     private val addedPictures: Map<String, java.io.File> = emptyMap(),
     private val shownAddedEffects: Set<String> = emptySet(),
     internal val shownAddedCreators: Set<String> = emptySet(),
+    internal val mergedPacks: Set<String> = emptySet(),
 ) {
-    fun find(id: String): EffectDefinition? = definitions.firstOrNull { it.id == id }
+    private val byId by lazy(LazyThreadSafetyMode.PUBLICATION) { definitions.associateBy { it.id } }
+
+    fun find(id: String): EffectDefinition? = byId[id]
 
     fun isNew(effect: EffectDefinition): Boolean = effect.since in newest
 
-    private val tiles: List<EffectDefinition> get() = definitions + definitions.flatMap { it.shortcutTiles() }
+    private val tiles: List<EffectDefinition> by lazy(LazyThreadSafetyMode.PUBLICATION) { definitions + definitions.flatMap { it.shortcutTiles() } }
 
     fun listed(category: String? = null): List<EffectDefinition> = tiles.filter {
         when {
@@ -39,39 +42,52 @@ data class EffectCatalog(
 
     internal fun isShownInCategory(effect: EffectDefinition) = effect.category != null && effect.id in shownAddedEffects
 
+    internal fun isPackMerged(effect: EffectDefinition) = effect.addedCreator in mergedPacks || mergedKey(effect.addedCreator, effect.category) in mergedPacks
+
+    internal fun isMerged(effect: EffectDefinition, all: Boolean) =
+        effect.isAdded && effect.category in Categories && (all || isPackMerged(effect) || isShownInCategory(effect))
+
+    internal fun packSections(category: String, packs: Map<String, List<EffectDefinition>>, name: (String) -> String, all: Boolean): List<Pair<String, List<EffectDefinition>>> =
+        packs.mapNotNull { (key, effects) -> effects.filter { it.category == category && isMerged(it, all) }.takeIf { it.isNotEmpty() }?.let { key to it } }
+            .sortedWith(compareBy({ name(it.first).lowercase() }, { it.first }))
+
+    internal fun mergePacks(store: AddedEffectStore, entries: Collection<String>, merge: Boolean): EffectCatalog =
+        savePlacement(store, shownAddedEffects, shownAddedCreators, if (merge) mergedPacks + entries else mergedPacks - entries.toSet())
+
     internal fun placeAddedEffect(store: AddedEffectStore, id: String, show: Boolean): EffectCatalog {
         if (show && find(id)?.let { it.isAdded && it.category in Categories } != true) return this
-        return savePlacement(store, if (show) shownAddedEffects + id else shownAddedEffects - id, shownAddedCreators)
+        return savePlacement(store, if (show) shownAddedEffects + id else shownAddedEffects - id, shownAddedCreators, mergedPacks)
     }
 
     internal fun placeAddedCreator(store: AddedEffectStore, slug: String, show: Boolean): EffectCatalog {
         if (show && definitions.none { it.isAdded && it.addedCreator == slug }) return this
-        return savePlacement(store, shownAddedEffects, if (show) shownAddedCreators + slug else shownAddedCreators - slug)
+        return savePlacement(store, shownAddedEffects, if (show) shownAddedCreators + slug else shownAddedCreators - slug, mergedPacks)
     }
 
     internal fun clearAddedPlacement(store: AddedEffectStore, effect: EffectDefinition): EffectCatalog {
-        val creators = if (definitions.any { it.isAdded && it.addedCreator == effect.addedCreator }) {
-            shownAddedCreators
-        } else shownAddedCreators - effect.addedCreator
-        return savePlacement(store, shownAddedEffects - effect.id, creators)
+        val left = definitions.any { it.isAdded && it.addedCreator == effect.addedCreator }
+        val creators = if (left) shownAddedCreators else shownAddedCreators - effect.addedCreator
+        val packs = if (left) mergedPacks else mergedPacks.filterNot { it == effect.addedCreator || it.startsWith(mergedKey(effect.addedCreator, "")) }.toSet()
+        return savePlacement(store, shownAddedEffects - effect.id, creators, packs)
     }
 
-    private fun savePlacement(store: AddedEffectStore, effects: Set<String>, creators: Set<String>): EffectCatalog {
-        if (effects == shownAddedEffects && creators == shownAddedCreators) return this
-        store.savePlacement(effects, creators)
-        return copy(shownAddedEffects = effects, shownAddedCreators = creators)
+    private fun savePlacement(store: AddedEffectStore, effects: Set<String>, creators: Set<String>, packs: Set<String>): EffectCatalog {
+        if (effects == shownAddedEffects && creators == shownAddedCreators && packs == mergedPacks) return this
+        store.savePlacement(effects, creators, packs)
+        return copy(shownAddedEffects = effects, shownAddedCreators = creators, mergedPacks = packs)
     }
 
     fun search(query: String): List<EffectDefinition> {
-        val all = tiles
-        val byName = all.filter { e -> matchesSearch(query, e.name) || e.aliases.any { matchesSearch(query, it) } }
-            .sortedWith(compareBy({ e -> (e.aliases + e.name).minOf { searchRank(query, it) } }, { it.name.lowercase() }))
-        return byName + all.filter { it !in byName && matchesSearch(query, it.name, it.description, *it.aliases.toTypedArray()) }.sortedBy { it.name.lowercase() }
+        val (named, rest) = tiles.partition { e -> matchesSearch(query, e.name) || e.aliases.any { matchesSearch(query, it) } }
+        val byName = named.map { e -> Triple(e, (e.aliases + e.name).minOf { searchRank(query, it) }, e.name.lowercase()) }
+            .sortedWith(compareBy({ it.second }, { it.third })).map { it.first }
+        return byName + rest.filter { matchesSearch(query, it.name, it.description, *it.aliases.toTypedArray()) }.sortedBy { it.name.lowercase() }
     }
 
-    val categories: List<Pair<String, String>> get() =
+    val categories: List<Pair<String, String>> by lazy(LazyThreadSafetyMode.PUBLICATION) {
         (EffectCategories.take(Categories.size) + (if (definitions.any(::isNew)) listOf("new" to "New") else emptyList()) + EffectCategories.drop(Categories.size))
             .map { (k, v) -> k to (categoryNames[k] ?: v) }
+    }
 
     internal fun withAdded(store: AddedEffectStore): EffectCatalog {
         val pictures = mutableMapOf<String, java.io.File>()
@@ -82,7 +98,7 @@ data class EffectCatalog(
             effect.copy(addedPicture = path(store.picture(effect.key), "webp"), addedHero = path(store.hero(effect.key), "hero.webp"))
         }
         return copy(definitions = definitions.filterNot { it.isAdded } + added, addedPictures = pictures,
-            shownAddedEffects = store.shownEffects, shownAddedCreators = store.shownCreators)
+            shownAddedEffects = store.shownEffects, shownAddedCreators = store.shownCreators, mergedPacks = store.mergedPacks)
     }
 
     fun bytes(path: String?): ByteArray? = path?.let { p -> runCatching { (addedPictures[p]?.inputStream() ?: open?.invoke(p))?.use { it.readBytes() } }.getOrNull() }
@@ -99,15 +115,20 @@ data class EffectCatalog(
         return copy(definitions = definitions.map { it.copy(status = status.getValue(it.id)) })
     }
 
+    fun withStatus(status: (EffectDefinition) -> String): EffectCatalog =
+        copy(definitions = definitions.map { it.copy(status = status(it).substringBefore('\n')) })
+
     fun withRuntimeStatusFrom(previous: EffectCatalog): EffectCatalog {
         if (message != null && previous.definitions.isNotEmpty()) return previous
         val status = previous.definitions.associate { it.id to it.status }
         return copy(definitions = definitions.filterNot { it.isAdded }.map { it.copy(status = status[it.id] ?: it.status) } +
             previous.definitions.filter { it.isAdded }, addedPictures = previous.addedPictures,
-            shownAddedEffects = previous.shownAddedEffects, shownAddedCreators = previous.shownAddedCreators)
+            shownAddedEffects = previous.shownAddedEffects, shownAddedCreators = previous.shownAddedCreators, mergedPacks = previous.mergedPacks)
     }
 
     companion object {
+        internal fun mergedKey(slug: String, category: String?) = "$slug|$category"
+
         val Categories = linkedMapOf("color" to "Color & Light", "drawing" to "Drawing & Edge", "blur" to "Blur", "distort" to "Distortion/Warp",
             "procedural" to "Procedural", "3d" to "3D", "move" to "Move/Transform", "repeat" to "Repeat", "key" to "Matte/Mask/Key",
             "opacity" to "Opacity/Visibility", "text" to "Text", "other" to "Other")
@@ -124,10 +145,11 @@ data class EffectCatalog(
             fun text(path: String) = open(path).bufferedReader().use { it.readText() }
             val keys = JSONArray(text("index.json"))
             val definitions = List(keys.length()) { keys.getString(it) }.mapNotNull { key ->
-                runCatching { EffectDefinition.parse(JSONObject(text("$key.json"))) }.getOrNull()
+                if (!app.absentmotion.platform.PlatformFeatures.physics && key == "textphysics") return@mapNotNull null
+                runCatching { EffectDefinition.parse(JSONObject(text("$key.json")), open) }.getOrNull()
             }
             val releases = runCatching { JSONArray(text("releases.json")).let { a -> List(a.length()) { a.getString(it) } } }.getOrDefault(emptyList())
-            val catalog = EffectCatalog(definitions, open = open, newest = newestLine(releases + definitions.mapNotNull { it.since }))
+            val catalog = EffectCatalog(definitions, open = open, newest = (definitions.mapNotNull { it.since } + definitions.flatMap { it.shortcuts }.mapNotNull { it.since }).let { since -> newestLine(releases + since, since) })
             if (language == "en") catalog else runCatching { catalog.translated(JSONObject(text("i18n/$language.json"))) }.getOrDefault(catalog)
         }.getOrElse { EffectCatalog(message = "The effects could not be loaded") }
     }
@@ -178,8 +200,18 @@ internal fun searchRank(query: String, name: String): Int {
     }
 }
 
-internal fun newestLine(versions: List<String>): Set<String> {
+internal fun newestLine(versions: List<String>, within: List<String> = versions): Set<String> {
     fun line(version: String) = version.split('.').let { (it.getOrNull(0)?.toIntOrNull() ?: -1) to (it.getOrNull(1)?.toIntOrNull() ?: 0) }
-    val top = versions.map(::line).maxWithOrNull(compareBy({ it.first }, { it.second })) ?: return emptySet()
+    val top = within.map(::line).maxWithOrNull(compareBy({ it.first }, { it.second })) ?: return emptySet()
     return versions.filterTo(HashSet()) { line(it) == top }
+}
+
+internal fun usedEffectIds(root: app.absentmotion.model.XmlNode): Set<String> {
+    val out = HashSet<String>()
+    fun walk(node: app.absentmotion.model.XmlNode) {
+        if (node.name == "effect" && node["hidden"] != "true") node["id"]?.let(out::add)
+        for (child in node.children) walk(child)
+    }
+    walk(root)
+    return out
 }

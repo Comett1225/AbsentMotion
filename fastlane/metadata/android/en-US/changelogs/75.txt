@@ -1,0 +1,8 @@
+New: 2D Sprite Controller and 2D Collider effects, steer a character with a joystick.
+New: export WebM and MOV (64-bit phones) videos with a transparent background.
+New: show a pack's effects inside the normal effect categories, each pack in its own section.
+New: Themes tab in Community.
+New: Fast mode for Reduce Noise, about twice as fast.
+Fix: effects can be pasted onto a null layer.
+Fix: swapping a picture for a video plays the video.
+Fix: Bend bends all the way round.

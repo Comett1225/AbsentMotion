@@ -1,0 +1,6 @@
+Beat Markers rebuilt: markers stay on the beat, and every step from Light to Intense builds on the one below.
+New: ½×, 2× and Shift buttons for beat markers.
+New: one AE tile in More Effects installs AE Studio, AE Compositor and AE Classic together.
+Fix: music no longer gets quieter while a sound effect plays over it.
+Fix: phones with less memory show a sharp preview again.
+Fix: fewer crashes and lower memory use.

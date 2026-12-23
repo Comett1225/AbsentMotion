@@ -1,19 +1,28 @@
 package app.absentmotion.editor
 
+import app.absentmotion.ai.trimmedClip
 import app.absentmotion.ai.withMattesFollowing
 import app.absentmotion.library.ProjectStore
 import app.absentmotion.model.Layer
+import app.absentmotion.model.MediaDeclaration
 import app.absentmotion.model.Scene
 import app.absentmotion.model.XmlNode
 import app.absentmotion.model.copyLayers
+import app.absentmotion.model.importSvg
 import app.absentmotion.model.layerTracks
+import app.absentmotion.model.nestedTime
 import app.absentmotion.model.trimEndAt
 import app.absentmotion.model.trimStartAt
+import app.absentmotion.model.trimmedTo
+import app.absentmotion.model.withPinnedClock
 import app.absentmotion.model.withSplit
 import app.absentmotion.model.withVideoSpeedMap
 import app.absentmotion.sceneOf
 import app.absentmotion.shapeNode
+import app.absentmotion.videoNode
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -150,5 +159,102 @@ class GroupLengthTest {
         val nested = followed.layer(9)!!.nested!!
         assertEquals(2499, nested.layer(2)!!.endTime)
         assertEquals(4999, nested.totalTime)
+    }
+
+    @Test fun extendingAGroupExtendsItsTotalTimeAndFlushInnerLayers() {
+        val grouped = start.grouped(setOf(2, 3), null, 100, "G1").grouped(setOf(100, 1, 4), null, 200, "G2")
+        val extended = grouped.withClipEdgesAt(listOf(200), start.frameAt(5999), end = true, extend = true)
+        val g2 = extended.group("G2")
+        val inner2 = g2.nested!!
+        assertEquals(5999, g2.endTime)
+        assertEquals(5999, inner2.totalTime)
+        assertEquals(2999, inner2.layer(1)!!.endTime)
+        assertEquals(999, inner2.layer(4)!!.endTime)
+        val g1 = inner2.group("G1")
+        val inner1 = g1.nested!!
+        assertEquals(5999, g1.endTime)
+        assertEquals(5499, inner1.totalTime)
+        assertEquals(2999, inner1.layer(2)!!.endTime)
+        assertEquals(5499, inner1.layer(3)!!.endTime)
+        val activeAtTail = shown(extended, extended.frameAt(5000)..extended.frameAt(5900))
+        assertTrue(activeAtTail.values.all { entries -> entries.any { it.first == "L3" } })
+    }
+
+    @Test fun extendingAnImportedSvgAndSplittingItKeepsNestedShapesActive() {
+        val host = Scene.create("Test", 1000, 1000, 30, 0)
+        val svg = importSvg(
+            """
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+              <rect width="10" height="10" fill="#f00"/>
+              <g><rect x="50" width="10" height="10" fill="#0f0"/><rect x="70" width="10" height="10" fill="#00f"/></g>
+            </svg>
+            """.trimIndent(),
+            "Logo",
+            host,
+            0,
+            2000,
+        ).layer!!
+        val scene = host.add(svg)
+        val lengthened = scene.layer(svg.id)!!.trimmedTo(0, 5000)
+        assertEquals(4999, lengthened.nested!!.totalTime)
+        assertTrue(lengthened.nested!!.layers.all { it.endTime == 5000 })
+        val nestedGroup = lengthened.nested!!.layers.first { it.kind == "embedScene" }
+        assertEquals(4999, nestedGroup.nested!!.totalTime)
+        assertTrue(nestedGroup.nested!!.layers.all { it.endTime == 5000 })
+
+        val split = scene.withSplit(scene.layer(svg.id)!!.withPinnedClock(), scene.frameAt(1000), 900)!!
+        val secondHalf = split.layer(900)!!.trimmedTo(1000, 4999)
+        assertNull(secondHalf.node["retimeLength"])
+        assertEquals(4999, secondHalf.nested!!.totalTime)
+        val atTail = secondHalf.nestedTime(4500.0, host.fps).ms
+        assertTrue(atTail in 4400.0..4600.0)
+        for (child in secondHalf.nested!!.layers) {
+            assertTrue("${child.label} inactive at $atTail", child.activeAt(atTail.toInt()))
+            child.nested?.let { deeper ->
+                val innerMs = child.nestedTime(atTail, host.fps).ms.toInt()
+                assertTrue(deeper.layers.all { it.activeAt(innerMs) })
+            }
+        }
+    }
+
+    @Test fun extendingALeftEdgePastZeroShiftsInnerLayersAndPreservesKeyframes() {
+        val box = leaf(1, 0, 1999)
+        val base = sceneOf(box).node.with("totalTime", "2999").let(::Scene).grouped(setOf(1), null, 100, "G").let { s ->
+            s.update(100) { it.movedTo(1000) }
+        }
+        val extendedLeft = base.update(100) { it.trimmedTo(200, 2999) }
+        val g = extendedLeft.group("G")
+        val inner = g.nested!!
+        val child = inner.layer(1)!!
+        assertEquals(200 to 2999, g.startTime to g.endTime)
+        assertEquals(0 to 2799, child.startTime to child.endTime)
+        assertEquals(2799, inner.totalTime)
+        val kfTimes = child.node.child("transform")!!.child("rotation")!!.children.filter { it.name == "kf" }.map {
+            g.startTime + child.startTime + it["t"]!!.toFloat() * (child.endTime - child.startTime)
+        }
+        assertEquals(1000f + 0.2f * 1999f, kfTimes[0], 1.0f)
+        assertEquals(1000f + 0.8f * 1999f, kfTimes[1], 1.0f)
+    }
+
+    @Test fun extendingAGroupContainingAFiniteVideoStopsTheVideoAtItsSourceLength() {
+        val v = videoNode(0, 1999, id = 1, inTime = 0, uri = "content://v")
+        val s = shapeNode(id = 2, start = 0, end = 1999, attrs = mapOf("label" to "S"))
+        val media = MediaDeclaration(XmlNode("media", mapOf("uri" to "content://v", "duration" to "2500000")))
+        val base = sceneOf(v, s).withMedia(media).grouped(setOf(1, 2), null, 100, "G")
+        val g = base.trimmedClip(base.group("G"), 0, 4999)
+        val inner = g.nested!!
+        assertEquals(4999, g.endTime)
+        assertEquals(4999, inner.totalTime)
+        assertEquals(2500, inner.layer(1)!!.endTime)
+        assertEquals(4999, inner.layer(2)!!.endTime)
+    }
+
+    @Test fun extendingALinkedElementNeverMutatesItsInnerLayers() {
+        val inner = XmlNode("scene", linkedMapOf("totalTime" to "1999", "fps" to "30", "retime" to "freeze"), listOf(leaf(1, 0, 1999)))
+        val linked = Layer(shapeNode("embedScene", id = 9, start = 0, end = 1999, attrs = mapOf("link" to "elem://x"), children = listOf(inner)))
+        val extended = linked.trimmedTo(0, 4999)
+        assertEquals(0 to 4999, extended.startTime to extended.endTime)
+        assertFalse(extended.nested!!.totalTime != 1999)
+        assertEquals(1999, extended.nested!!.layer(1)!!.endTime)
     }
 }

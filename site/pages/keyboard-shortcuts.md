@@ -7,7 +7,7 @@ summary: Every shortcut of the computer app on macOS, Windows and Linux, with th
 ::: os
 :::
 
-These are the keys the app starts with. To change one, open **Settings** > **Keyboard shortcuts** in the app, click a shortcut and press the new keys (Esc cancels). **Reset all** brings back the keys on this page.
+These are the keys the app starts with. To change one in the computer app, open **Settings** > **Keyboard shortcuts**, click a shortcut and press the new keys (Esc cancels). **Reset all** brings back the keys on this page.
 
 ::: mac
 On a Mac keyboard: {{keys:cmd}} Command, {{keys:alt}} Option, {{keys:shift}} Shift, {{keys:ctrl}} Control, {{keys:Backspace}} Delete, {{keys:Delete}} Forward Delete (fn and {{keys:Backspace}}), {{keys:Home}} Home (fn and {{keys:Left}}), {{keys:End}} End (fn and {{keys:Right}}), {{keys:Enter}} Return.
@@ -28,6 +28,8 @@ Most shortcuts work while a project is open. These also work on the home screen:
 | Scroll the timeline sideways | {{keys:shift Scroll}} |
 | Add a clip to the selection, or take it out | {{keys:cmd Click}} |
 | Select every layer from the selected one to this one | {{keys:shift Click}} |
+| Select the clips inside a box, also when it starts on a clip; near an edge the timeline scrolls | {{keys:shift Drag}} |
+| Add the clips inside a box to the selection | {{keys:cmd Drag}} |
 | Drag a clip without snapping | {{keys:alt Drag}} |
 | Scale the selected layer in the preview | {{keys:alt Scroll}} |
 | Rotate the selected layer in the preview | {{keys:alt shift Scroll}}, or {{keys:alt}} while dragging a corner |

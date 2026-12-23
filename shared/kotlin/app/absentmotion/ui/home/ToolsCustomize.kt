@@ -1,10 +1,15 @@
 package app.absentmotion.ui.home
 
 import androidx.compose.animation.core.Animatable
+import app.absentmotion.ui.AppDialog
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitLongPressOrCancellation
+import androidx.compose.foundation.gestures.awaitTouchSlopOrCancellation
 import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,6 +17,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -28,6 +34,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -37,6 +44,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -44,19 +52,28 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import app.absentmotion.R
 import app.absentmotion.library.AppSettings
+import app.absentmotion.ui.editor.ChromeIcons
 import app.absentmotion.ui.editor.PanelIcons
+import app.absentmotion.ui.export.ExportIcons
 import app.absentmotion.ui.editor.effects.EffectIcons
 import app.absentmotion.ui.theme.Am
 import app.absentmotion.ui.theme.Motion
@@ -161,15 +178,31 @@ internal fun Modifier.animateToolPlace(board: ToolBoard, id: String, scope: kotl
 internal fun CustomizeToolsSheet(settings: AppSettings, onClose: () -> Unit) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
     val project = tab == 1
-    val order = if (project) settings.projectToolOrder else settings.toolOrder
-    val hidden = if (project) settings.projectToolsHidden else settings.toolsHidden
+    var pageOrder by remember { mutableStateOf(settings.toolOrder) }
+    var pageHidden by remember { mutableStateOf(settings.toolsHidden) }
+    var projectOrder by remember { mutableStateOf(settings.projectToolOrder) }
+    var projectHidden by remember { mutableStateOf(settings.projectToolsHidden) }
+    val order = if (project) projectOrder else pageOrder
+    val hidden = if (project) projectHidden else pageHidden
     val listed = order.filter { !project || it != "downloader" || app.absentmotion.platform.videoDownloader().available }
     val shown = listed.filterNot { it in hidden }
     val off = listed.filter { it in hidden }
     fun write(next: List<String>, nextHidden: Set<String>) {
-        if (project) { settings.projectToolOrder = next; settings.projectToolsHidden = nextHidden }
-        else { settings.toolOrder = next; settings.toolsHidden = nextHidden }
+        if (project) { projectOrder = next; projectHidden = nextHidden }
+        else { pageOrder = next; pageHidden = nextHidden }
     }
+    fun load() {
+        pageOrder = settings.toolOrder; pageHidden = settings.toolsHidden
+        projectOrder = settings.projectToolOrder; projectHidden = settings.projectToolsHidden
+    }
+    fun save() {
+        settings.toolOrder = pageOrder; settings.toolsHidden = pageHidden
+        settings.projectToolOrder = projectOrder; settings.projectToolsHidden = projectHidden
+        load()
+    }
+    val changed = pageOrder != settings.toolOrder || pageHidden != settings.toolsHidden ||
+        projectOrder != settings.projectToolOrder || projectHidden != settings.projectToolsHidden
+    var asking by remember { mutableStateOf(false) }
     val board = remember(tab) { ToolBoard(shown) }
     board.order = shown
     val scope = rememberCoroutineScope()
@@ -179,11 +212,17 @@ internal fun CustomizeToolsSheet(settings: AppSettings, onClose: () -> Unit) {
         if (next != board.order) { board.order = next; write(next + order.filterNot { it in next }, hidden) }
     }
     val defaultHidden = if (project) emptySet() else DefaultHiddenTools
-    val canReset = order != DefaultToolOrder || hidden != defaultHidden
-    ToolSheet(stringResource(R.string.tools_customize), onClose, bottom = {
+    val defaultOrder = toolOrder(emptyList(), project)
+    val canReset = order != defaultOrder || hidden != defaultHidden
+    ToolSheet(stringResource(R.string.tools_customize), { if (changed) asking = true else onClose() }, bottom = {
         Row(Modifier.fillMaxWidth().background(Am.Card).padding(16.dp), Arrangement.spacedBy(12.dp)) {
-            BigButton(stringResource(R.string.audiofx_reset), Modifier.weight(1f), primary = false, enabled = canReset) { write(DefaultToolOrder, defaultHidden) }
-            BigButton(stringResource(R.string.done), Modifier.weight(1f), onClick = onClose)
+            if (changed) {
+                BigButton(stringResource(R.string.discard), Modifier.weight(1f), primary = false) { load() }
+                BigButton(stringResource(R.string.tools_save), Modifier.weight(1f), onClick = ::save)
+            } else {
+                BigButton(stringResource(R.string.audiofx_reset), Modifier.weight(1f), primary = false, enabled = canReset) { write(defaultOrder, defaultHidden) }
+                BigButton(stringResource(R.string.done), Modifier.weight(1f), onClick = onClose)
+            }
         }
     }) {
         Spacer(Modifier.height(12.dp))
@@ -200,84 +239,131 @@ internal fun CustomizeToolsSheet(settings: AppSettings, onClose: () -> Unit) {
             }
         }
         Spacer(Modifier.height(16.dp))
-        Column(Modifier.fillMaxWidth().onPlaced { board.coords = it }, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            shown.forEach { id ->
-                key(id) {
-                    CustomizeRow(id, true, Modifier.animateToolPlace(board, id, scope), { write(order, hidden + id) }) {
-                        DragGrip(board, id, tab, settings.vibration, scope) { reorder() }
+        if (project) {
+            ProjectToolsEditor(order, hidden, shown, off, settings.vibration, ::write)
+        } else {
+            Column(Modifier.fillMaxWidth().onPlaced { board.coords = it }, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                shown.forEach { id ->
+                    key(id) {
+                        CustomizeRow(id, true, Modifier.animateToolPlace(board, id, scope), { write(order, hidden + id) }) {
+                            DragGrip(board, id, tab, settings.vibration, scope) { reorder() }
+                        }
                     }
                 }
             }
-        }
-        if (off.isNotEmpty()) {
-            Text(stringResource(R.string.tools_not_shown), Modifier.padding(start = 4.dp, top = 20.dp, bottom = 8.dp), color = Am.HomeDim, fontSize = 13.sp, fontWeight = FontWeight.Medium)
-            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                off.forEach { id -> key(id) { CustomizeRow(id, false, Modifier, { write(order, hidden - id) }) { Spacer(Modifier.size(44.dp)) } } }
+            if (off.isNotEmpty()) {
+                Text(stringResource(R.string.tools_not_shown), Modifier.padding(start = 4.dp, top = 20.dp, bottom = 8.dp), color = Am.HomeDim, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    off.forEach { id -> key(id) { CustomizeRow(id, false, Modifier, { write(order, hidden - id) }) { Spacer(Modifier.size(44.dp)) } } }
+                }
             }
         }
         Spacer(Modifier.height(24.dp))
     }
+    if (asking) AppDialog(
+        onDismissRequest = { asking = false },
+        title = { Text(stringResource(R.string.tools_unsaved_title), color = Am.Navy) },
+        dismissButton = { DialogPill(stringResource(R.string.discard), primary = false) { asking = false; onClose() } },
+        confirmButton = { DialogPill(stringResource(R.string.tools_save)) { asking = false; save(); onClose() } },
+        containerColor = Am.Card,
+    )
 }
 
-@Composable
-internal fun DragGrip(board: ToolBoard, id: String, page: Any, vibrate: Boolean, scope: kotlinx.coroutines.CoroutineScope, onMove: () -> Unit) {
-    var handle by remember { mutableStateOf<LayoutCoordinates?>(null) }
-    val haptic = LocalHapticFeedback.current
-    val move by androidx.compose.runtime.rememberUpdatedState(onMove)
-    val buzz by androidx.compose.runtime.rememberUpdatedState(vibrate)
-    Box(
-        Modifier.size(44.dp).testTag("grip-" + id).onPlaced { handle = it }.pointerInput(page, id) {
-            fun at(local: Offset): Offset? {
-                val host = board.coords ?: return null
-                val own = handle ?: return null
-                return if (host.isAttached && own.isAttached) host.localPositionOf(own, local) else null
-            }
-            awaitEachGesture {
-                val down = awaitFirstDown(requireUnconsumed = false)
-                val point = at(down.position) ?: return@awaitEachGesture
-                down.consume()
-                board.grab = point - (board.slides[id]?.at ?: Offset.Zero)
-                board.dragAt = point
-                board.dragging = id
-                if (buzz) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                try {
-                    drag(down.id) { change ->
-                        change.consume()
-                        at(change.position)?.let { board.dragAt = it; move() }
-                    }
-                } finally {
-                    board.drop(scope)
-                }
-            }
-        },
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(EffectIcons.Grip, null, Modifier.size(20.dp), tint = Am.HomeMid)
+private const val DropSlot = ""
+private val BlockHeight = 96.dp
+
+private class BlockDrop(val board: ToolBoard) {
+    var grid: LayoutCoordinates? = null
+    var columns = 1
+    var row = 1f
+    var rtl = false
+    var order: List<String> = emptyList()
+    var hidden: Set<String> = emptySet()
+    var shown: List<String> = emptyList()
+    var change: (List<String>, Set<String>) -> Unit = { _, _ -> }
+    var index by mutableStateOf<Int?>(null)
+    var arrived by mutableStateOf<String?>(null)
+
+    fun commit(next: List<String>, nextHidden: Set<String>) {
+        shown = next
+        hidden = nextHidden
+        order = next + order.filterNot { it in next }
+        change(order, nextHidden)
+    }
+
+    fun remove(id: String) {
+        arrived = id
+        hidden = hidden + id
+        shown = shown - id
+        change(order, hidden)
+    }
+
+    fun add(id: String) {
+        arrived = id
+        commit(shown + id, hidden - id)
+    }
+
+    private fun cell(): Int? {
+        val id = board.dragging ?: return null
+        val host = board.coords ?: return null
+        val area = grid ?: return null
+        val size = board.slides[id]?.size ?: return null
+        if (!host.isAttached || !area.isAttached) return null
+        val at = board.dragAt - board.grab + Offset(size.width / 2f, size.height / 2f) - host.localPositionOf(area, Offset.Zero)
+        if (at.x < 0f || at.x > area.size.width || at.y < -row / 2f || at.y > area.size.height + row / 2f) return null
+        val column = (at.x / (area.size.width / columns).coerceAtLeast(1)).toInt().coerceIn(0, columns - 1)
+        return (at.y / row).toInt().coerceAtLeast(0) * columns + if (rtl) columns - 1 - column else column
+    }
+
+    fun move() {
+        val id = board.dragging ?: return
+        val at = cell()
+        if (id in hidden) { index = at?.coerceIn(0, shown.size); return }
+        val from = shown.indexOf(id)
+        val to = (at ?: return).coerceIn(0, shown.size - 1)
+        if (from >= 0 && from != to) commit(movedToolOrder(shown, from, to), hidden)
+    }
+
+    fun dropped() {
+        val id = board.dragging ?: return
+        val at = index
+        index = null
+        if (id !in hidden || at == null) return
+        arrived = id
+        commit(shown.toMutableList().apply { add(at.coerceIn(0, size), id) }, hidden - id)
     }
 }
 
 @Composable
-internal fun CustomizeQuickSheet(settings: AppSettings, onClose: () -> Unit) {
-    val shown = settings.quickSettings
-    val off = QuickAll.filterNot { it in shown }
-    val board = remember { ToolBoard(shown) }
-    board.order = shown
+private fun ProjectToolsEditor(order: List<String>, hidden: Set<String>, shown: List<String>, off: List<String>, vibrate: Boolean, onChange: (List<String>, Set<String>) -> Unit) {
+    val board = remember { ToolBoard(emptyList()) }
+    val drop = remember { BlockDrop(board) }
     val scope = rememberCoroutineScope()
-    ToolSheet(stringResource(R.string.settings_quick_customize), onClose, bottom = {
-        Row(Modifier.fillMaxWidth().background(Am.Card).padding(16.dp), Arrangement.spacedBy(12.dp)) {
-            BigButton(stringResource(R.string.audiofx_reset), Modifier.weight(1f), primary = false, enabled = shown != QuickDefault) { settings.quickSettings = QuickDefault }
-            BigButton(stringResource(R.string.done), Modifier.weight(1f), onClick = onClose)
-        }
-    }) {
-        Spacer(Modifier.height(12.dp))
-        Column(Modifier.fillMaxWidth().onPlaced { board.coords = it }, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            shown.forEach { id ->
-                key(id) {
-                    QuickRow(id, true, Modifier.animateToolPlace(board, id, scope), { settings.quickSettings = settings.quickSettings - id }) {
-                        DragGrip(board, id, Unit, settings.vibration, scope) {
-                            val to = board.target() ?: return@DragGrip
-                            val next = movedToolOrder(board.order, board.order.indexOf(board.dragging), to)
-                            if (next != board.order) { board.order = next; settings.quickSettings = next }
+    drop.order = order
+    drop.hidden = hidden
+    drop.shown = shown
+    drop.change = onChange
+    drop.rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    drop.row = with(LocalDensity.current) { BlockHeight.toPx() }
+    val slot = drop.index?.takeIf { board.dragging in hidden }
+    val top = if (slot != null) shown.toMutableList().apply { add(slot.coerceIn(0, size), DropSlot) } else shown
+    board.order = top + "|" + off
+    val userTools = rememberUserTools().filter { "editor" in it.manifest.where && it.usable }
+    Column(Modifier.fillMaxWidth().onPlaced { board.coords = it }) {
+        app.absentmotion.ui.editor.ProjectToolsPreview(Modifier.fillMaxWidth()) { columns ->
+            drop.columns = columns
+            BlockGrid(columns, 1, Modifier.fillMaxWidth().onPlaced { drop.grid = it }) {
+                top.forEach { id ->
+                    key(id) {
+                        if (id == DropSlot) Box(Modifier.padding(6.dp).border(1.5.dp, Am.OnDark.copy(alpha = 0.35f), RoundedCornerShape(12.dp)))
+                        else ToolBlock(id, true, drop, vibrate, scope)
+                    }
+                }
+                userTools.forEach { tool ->
+                    key(UserToolPrefix + tool.key) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                            Icon(remember(tool.hash) { toolLogo(tool) } ?: HomeIcons.ToolsTab, null, Modifier.size(28.dp), tint = Am.OnDark)
+                            Text(tool.manifest.name, Modifier.padding(top = 6.dp, start = 4.dp, end = 4.dp), color = Am.OnDark, fontSize = 12.sp, lineHeight = 14.sp, textAlign = TextAlign.Center, maxLines = 3)
                         }
                     }
                 }
@@ -285,25 +371,219 @@ internal fun CustomizeQuickSheet(settings: AppSettings, onClose: () -> Unit) {
         }
         if (off.isNotEmpty()) {
             Text(stringResource(R.string.tools_not_shown), Modifier.padding(start = 4.dp, top = 20.dp, bottom = 8.dp), color = Am.HomeDim, fontSize = 13.sp, fontWeight = FontWeight.Medium)
-            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                off.forEach { id -> key(id) { QuickRow(id, false, Modifier, { settings.quickSettings = settings.quickSettings + id }) { Spacer(Modifier.size(44.dp)) } } }
+            BoxWithConstraints(Modifier.fillMaxWidth().background(Am.Panel, RoundedCornerShape(16.dp)).padding(vertical = 4.dp)) {
+                BlockGrid(maxOf(1, (maxWidth / 80.dp).toInt()), 0, Modifier.fillMaxWidth()) {
+                    off.forEach { id -> key(id) { ToolBlock(id, false, drop, vibrate, scope) } }
+                }
             }
         }
-        Spacer(Modifier.height(24.dp))
     }
 }
 
 @Composable
-private fun QuickRow(id: String, on: Boolean, modifier: Modifier, onToggle: () -> Unit, end: @Composable () -> Unit) {
-    Row(
-        modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(12.dp)).background(Am.Card)
-            .toggleable(on, role = Role.Checkbox) { onToggle() }.padding(start = 14.dp, top = 6.dp, bottom = 6.dp, end = 2.dp),
-        verticalAlignment = Alignment.CenterVertically,
+private fun BlockGrid(columns: Int, minRows: Int, modifier: Modifier, content: @Composable () -> Unit) {
+    androidx.compose.ui.layout.Layout(content, modifier) { items, constraints ->
+        val width = constraints.maxWidth
+        val cell = width / columns
+        val row = BlockHeight.roundToPx()
+        val placed = items.map { it.measure(androidx.compose.ui.unit.Constraints.fixed(cell, row)) }
+        val rows = maxOf(minRows, (placed.size + columns - 1) / columns)
+        layout(width, rows * row) {
+            placed.forEachIndexed { i, item -> item.placeRelative((i % columns) * cell, (i / columns) * row) }
+        }
+    }
+}
+
+@Composable
+private fun ToolBlock(id: String, shown: Boolean, drop: BlockDrop, vibrate: Boolean, scope: kotlinx.coroutines.CoroutineScope) {
+    val board = drop.board
+    val tool = toolInfo(id)
+    val title = stringResource(tool.title)
+    val fade = remember { Animatable(if (drop.arrived == id) 0f else 1f) }
+    LaunchedEffect(Unit) { fade.animateTo(1f, androidx.compose.animation.core.tween(260, easing = Motion.EaseOut)) }
+    val lifted = board.dragging == id
+    DragHandle(
+        board, id, Unit, vibrate, scope,
+        Modifier.animateToolPlace(board, id, scope).graphicsLayer { alpha = fade.value }
+            .background(if (lifted) Am.FieldHi else Color.Transparent, RoundedCornerShape(12.dp)),
+        slop = true, onMove = drop::move, onDrop = drop::dropped,
     ) {
-        CheckMark(on)
-        Spacer(Modifier.width(14.dp))
-        Text(quickLabel(id), Modifier.weight(1f), color = Am.Navy, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-        end()
+        Column(Modifier.fillMaxSize().graphicsLayer { alpha = if (shown || lifted) 1f else 0.6f }.clearAndSetSemantics { contentDescription = title }, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+            Icon(tool.icon, null, Modifier.size(28.dp), tint = Am.OnDark)
+            Text(title, Modifier.padding(top = 6.dp, start = 4.dp, end = 4.dp), color = Am.OnDark, fontSize = 12.sp, lineHeight = 14.sp, textAlign = TextAlign.Center, maxLines = 3)
+        }
+        val action = stringResource(if (shown) R.string.added_effect_remove else R.string.palette_add)
+        Box(
+            Modifier.align(Alignment.TopEnd).padding(2.dp).size(32.dp).clip(CircleShape)
+                .clickable(role = Role.Button) { if (shown) drop.remove(id) else drop.add(id) }
+                .semantics { contentDescription = "$action $title" },
+            contentAlignment = Alignment.Center,
+        ) {
+            Box(Modifier.size(20.dp).background(if (shown) Am.Warning else Am.Accent, CircleShape), contentAlignment = Alignment.Center) {
+                Icon(if (shown) ChromeIcons.Close else ChromeIcons.Plus, null, Modifier.size(11.dp), tint = if (shown) Am.Card else Am.OnAccent)
+            }
+        }
+    }
+}
+
+@Composable
+internal fun DragGrip(board: ToolBoard, id: String, page: Any, vibrate: Boolean, scope: kotlinx.coroutines.CoroutineScope, onMove: () -> Unit) {
+    DragHandle(board, id, page, vibrate, scope, Modifier.size(44.dp).testTag("grip-" + id), slop = false, onMove = onMove) {
+        Icon(EffectIcons.Grip, null, Modifier.size(20.dp), tint = Am.HomeMid)
+    }
+}
+
+@Composable
+private fun DragHandle(
+    board: ToolBoard, id: String, page: Any, vibrate: Boolean, scope: kotlinx.coroutines.CoroutineScope, modifier: Modifier,
+    slop: Boolean, onMove: () -> Unit, onDrop: () -> Unit = {}, content: @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit,
+) {
+    var handle by remember { mutableStateOf<LayoutCoordinates?>(null) }
+    val haptic = LocalHapticFeedback.current
+    val move by androidx.compose.runtime.rememberUpdatedState(onMove)
+    val dropped by androidx.compose.runtime.rememberUpdatedState(onDrop)
+    val buzz by androidx.compose.runtime.rememberUpdatedState(vibrate)
+    Box(
+        modifier.onPlaced { handle = it }.pointerInput(page, id) {
+            fun at(local: Offset): Offset? {
+                val host = board.coords ?: return null
+                val own = handle ?: return null
+                return if (host.isAttached && own.isAttached) host.localPositionOf(own, local) else null
+            }
+            awaitEachGesture {
+                val down = awaitFirstDown(requireUnconsumed = false)
+                val held = when {
+                    down.type != androidx.compose.ui.input.pointer.PointerType.Mouse -> awaitLongPressOrCancellation(down.id)
+                    slop -> awaitTouchSlopOrCancellation(down.id) { change, _ -> change.consume() }
+                    else -> down
+                } ?: return@awaitEachGesture
+                val point = at(held.position) ?: return@awaitEachGesture
+                held.consume()
+                board.grab = point - (board.slides[id]?.at ?: Offset.Zero)
+                board.dragAt = point
+                board.dragging = id
+                if (buzz) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                try {
+                    drag(held.id) { change ->
+                        change.consume()
+                        at(change.position)?.let { board.dragAt = it; move() }
+                    }
+                } finally {
+                    dropped()
+                    board.drop(scope)
+                }
+            }
+        },
+        contentAlignment = Alignment.Center,
+        content = content,
+    )
+}
+
+@Composable
+internal fun CustomizeQuickSheet(settings: AppSettings, onClose: () -> Unit) {
+    var draft by remember { mutableStateOf(settings.quickSettings) }
+    var asking by remember { mutableStateOf(false) }
+    fun save() { settings.quickSettings = draft; onClose() }
+    ToolSheet(stringResource(R.string.settings_quick_customize), { if (draft != settings.quickSettings) asking = true else onClose() }, bottom = {
+        Row(Modifier.fillMaxWidth().background(Am.Card).padding(16.dp), Arrangement.spacedBy(12.dp)) {
+            BigButton(stringResource(R.string.audiofx_reset), Modifier.weight(1f), primary = false, enabled = draft != QuickDefault) { draft = QuickDefault }
+            BigButton(stringResource(R.string.tools_save), Modifier.weight(1f), onClick = ::save)
+        }
+    }) { QuickEditor(settings, draft) { draft = it } }
+    if (asking) AppDialog(
+        onDismissRequest = { asking = false },
+        title = { Text(stringResource(R.string.quick_unsaved_title), color = Am.Navy) },
+        dismissButton = { DialogPill(stringResource(R.string.discard), primary = false) { asking = false; onClose() } },
+        confirmButton = { DialogPill(stringResource(R.string.tools_save)) { asking = false; save() } },
+        containerColor = Am.Card,
+    )
+}
+
+private val QuickSlot = 44.dp
+
+@Composable
+internal fun QuickEditor(settings: AppSettings, chosen: List<String> = settings.quickSettings, onChosen: (List<String>) -> Unit = { settings.quickSettings = it }) {
+    val shown = chosen - "app"
+    val off = QuickAll.filterNot { it in chosen }
+    val board = remember { ToolBoard(shown) }
+    board.order = shown
+    val scope = rememberCoroutineScope()
+    val frame = RoundedCornerShape(12.dp)
+    Spacer(Modifier.height(12.dp))
+    BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+        val width = minOf(DrawerWidth, maxWidth - QuickSlot * 2)
+        Column {
+            Box {
+                Box(Modifier.matchParentSize().padding(horizontal = QuickSlot).clip(frame).background(Am.Card).border(1.dp, Am.HomeLine, frame))
+                Column(Modifier.onPlaced { board.coords = it }) {
+                    QuickLine(width, null) { DrawerTitle() }
+                    QuickLine(width, false) { Inert(quickLabel("app")) { QuickItem("app", settings, {}, {}) } }
+                    var last: String? = "app"
+                    shown.forEach { id ->
+                        if (quickGap(last, id)) Spacer(Modifier.height(CardGap))
+                        last = id
+                        key(id) {
+                            Row(Modifier.animateToolPlace(board, id, scope), verticalAlignment = Alignment.CenterVertically) {
+                                QuickToggle(false) { onChosen(chosen - id) }
+                                Box(Modifier.width(width)) { Inert(quickLabel(id)) { QuickItem(id, settings, {}, {}) } }
+                                DragGrip(board, id, Unit, settings.vibration, scope) {
+                                    val to = board.target() ?: return@DragGrip
+                                    val next = movedToolOrder(board.order, board.order.indexOf(board.dragging), to)
+                                    if (next != board.order) { board.order = next; onChosen(next) }
+                                }
+                            }
+                        }
+                    }
+                    QuickLine(width, false) { Inert(stringResource(R.string.camera_open_settings)) { DrawerCog {} } }
+                }
+            }
+            if (off.isNotEmpty()) {
+                Text(stringResource(R.string.tools_not_shown), Modifier.padding(start = QuickSlot + 4.dp, top = 20.dp, bottom = 8.dp), color = Am.HomeDim, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    off.forEach { id ->
+                        key(id) {
+                            QuickLine(width, true, { onChosen(chosen + id) }) {
+                                Box(Modifier.fillMaxWidth().clip(frame).background(Am.Card).padding(vertical = 6.dp)) { Inert(quickLabel(id)) { QuickItem(id, settings, {}, {}) } }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    Spacer(Modifier.height(24.dp))
+}
+
+@Composable
+private fun QuickLine(width: androidx.compose.ui.unit.Dp, add: Boolean?, onToggle: () -> Unit = {}, content: @Composable () -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        when (add) {
+            null -> Spacer(Modifier.size(QuickSlot))
+            false -> Box(Modifier.size(QuickSlot), contentAlignment = Alignment.Center) { Icon(ExportIcons.Lock, null, Modifier.size(18.dp), tint = Am.HomeMid) }
+            true -> QuickToggle(true, onToggle)
+        }
+        Box(Modifier.width(width)) { content() }
+        Spacer(Modifier.size(QuickSlot))
+    }
+}
+
+@Composable
+private fun QuickToggle(add: Boolean, onClick: () -> Unit) {
+    Box(Modifier.size(QuickSlot).clip(CircleShape).clickable(role = Role.Button, onClick = onClick), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(24.dp).background(if (add) Am.Accent else Am.Warning, CircleShape), contentAlignment = Alignment.Center) {
+            Icon(
+                if (add) ChromeIcons.Plus else ChromeIcons.Minus, stringResource(if (add) R.string.palette_add else R.string.added_effect_remove),
+                Modifier.size(14.dp), tint = if (add) Am.OnAccent else Am.Card,
+            )
+        }
+    }
+}
+
+@Composable
+private fun Inert(label: String, content: @Composable () -> Unit) {
+    Box(Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = label }.focusProperties { canFocus = false }) {
+        content()
+        Box(Modifier.matchParentSize().pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } })
     }
 }
 

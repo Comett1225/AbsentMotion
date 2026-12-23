@@ -1,6 +1,7 @@
 package app.absentmotion.ui.camera
 
 import android.os.Build
+import app.absentmotion.ui.AppDialog
 import android.Manifest
 import androidx.annotation.StringRes
 import android.annotation.SuppressLint
@@ -53,7 +54,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -117,7 +117,6 @@ private val RecordRed = Color(0xFFE53935)
 private val KeptVideo = setOf(
     VideoRecordEvent.Finalize.ERROR_NONE, VideoRecordEvent.Finalize.ERROR_SOURCE_INACTIVE,
     VideoRecordEvent.Finalize.ERROR_DURATION_LIMIT_REACHED, VideoRecordEvent.Finalize.ERROR_FILE_SIZE_LIMIT_REACHED,
-    VideoRecordEvent.Finalize.ERROR_INSUFFICIENT_STORAGE,
 )
 
 internal fun cameraRatio(aspect: Float, portrait: Boolean): Int {
@@ -269,6 +268,8 @@ private fun CameraBody(ui: CameraUi, aspect: Float, mic: Boolean, askMic: () -> 
     var blink by remember { mutableIntStateOf(0) }
 
     DisposableEffect(owner) {
+        ui.closed = false
+        ui.busy = false
         controller.bindToLifecycle(owner)
         controller.initializationFuture.addListener({
             val back = runCatching { controller.hasCamera(CameraSelector.DEFAULT_BACK_CAMERA) }.getOrDefault(false)
@@ -364,6 +365,7 @@ private fun CameraBody(ui: CameraUi, aspect: Float, mic: Boolean, askMic: () -> 
                         if (discard) {
                             if (uri != Uri.EMPTY) runCatching { context.contentResolver.delete(uri, null, null) }
                             ui.busy = false
+                            if (!ui.closed) onClose()
                         }
                         else if (uri != Uri.EMPTY && event.error in KeptVideo) { ui.busy = true; if (!ui.closed) onCaptured(uri, true) }
                         else {
@@ -403,7 +405,7 @@ private fun CameraBody(ui: CameraUi, aspect: Float, mic: Boolean, askMic: () -> 
         }
     }
 
-    if (ui.askDiscard) AlertDialog(
+    if (ui.askDiscard) AppDialog(
         onDismissRequest = { ui.askDiscard = false },
         title = { Text(stringResource(R.string.camera_discard_title)) },
         text = { Text(stringResource(R.string.camera_discard_text)) },

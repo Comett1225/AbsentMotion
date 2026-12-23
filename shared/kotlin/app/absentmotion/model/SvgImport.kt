@@ -95,7 +95,8 @@ private class GradientFill(val radial: Boolean, val start: Int, val end: Int, va
 
 private class SvgStroke(val argb: Int, val width: Float, val cap: String, val join: String)
 
-private class CssRule(val tag: String?, val id: String?, val classes: List<String>, val specificity: Int, val order: Int, val decls: Map<String, String>)
+private class CssDecl(val value: String, val important: Boolean)
+private class CssRule(val tag: String?, val id: String?, val classes: List<String>, val specificity: Int, val order: Int, val decls: Map<String, CssDecl>)
 
 private val Inherited = setOf(
     "fill", "fill-opacity", "fill-rule", "stroke", "stroke-width", "stroke-opacity", "stroke-linecap", "stroke-linejoin",
@@ -269,17 +270,30 @@ private class SvgReader(private val root: XmlNode) {
         }
     }
 
-    private fun declarations(text: String): Map<String, String> = text.split(';').mapNotNull { part ->
-        val colon = part.indexOf(':')
-        if (colon < 0) null else part.substring(0, colon).trim().lowercase(Locale.ROOT) to part.substring(colon + 1).replace("!important", "").trim()
-    }.filter { it.first.isNotEmpty() && it.second.isNotEmpty() }.toMap()
+    private fun declarations(text: String): Map<String, CssDecl> {
+        val out = LinkedHashMap<String, CssDecl>()
+        val importantSuffix = Regex("\\s*!\\s*important\\s*$", RegexOption.IGNORE_CASE)
+        for (part in text.split(';')) {
+            val colon = part.indexOf(':')
+            if (colon < 0) continue
+            val key = part.substring(0, colon).trim().lowercase(Locale.ROOT)
+            val raw = part.substring(colon + 1).trim()
+            val important = importantSuffix.containsMatchIn(raw)
+            val value = raw.replace(importantSuffix, "").trim()
+            if (key.isEmpty() || value.isEmpty()) continue
+            val prior = out[key]
+            if (prior != null && prior.important && !important) continue
+            out[key] = CssDecl(value, important)
+        }
+        return out
+    }
 
     private fun computed(parent: Map<String, String>, n: XmlNode): Map<String, String> {
         val own = HashMap<String, String>()
         for (key in Styled) n.attrs[key]?.let { own[key] = it.trim() }
         val classes = n.attr("class")?.split(Regex("\\s+"))?.filter { it.isNotEmpty() }.orEmpty()
         val id = n.attr("id")
-        if (rules.isNotEmpty() && ruleMatches < MaxRuleMatches) {
+        val matched = if (rules.isNotEmpty() && ruleMatches < MaxRuleMatches) {
             val candidates = ArrayList<CssRule>(anyTag)
             id?.let { byId[it]?.let(candidates::addAll) }
             for (c in classes.distinct()) byClass[c]?.let(candidates::addAll)
@@ -287,9 +301,13 @@ private class SvgReader(private val root: XmlNode) {
             ruleMatches += candidates.size + 1
             if (ruleMatches >= MaxRuleMatches) skipped += txt(R.string.model_svg_skipped_styles)
             candidates.filter { r -> (r.tag == null || r.tag == n.local) && (r.id == null || r.id == id) && classes.containsAll(r.classes) }
-                .sortedWith(compareBy({ it.specificity }, { it.order })).forEach { own.putAll(it.decls) }
-        }
-        n.attr("style")?.let { own.putAll(declarations(it)) }
+                .sortedWith(compareBy({ it.specificity }, { it.order }))
+        } else emptyList()
+        for (rule in matched) rule.decls.forEach { (k, d) -> if (!d.important) own[k] = d.value }
+        val inline = n.attr("style")?.let(::declarations).orEmpty()
+        inline.forEach { (k, d) -> if (!d.important) own[k] = d.value }
+        for (rule in matched) rule.decls.forEach { (k, d) -> if (d.important) own[k] = d.value }
+        inline.forEach { (k, d) -> if (d.important) own[k] = d.value }
         val out = HashMap(parent.filterKeys { it in Inherited })
         own.forEach { (k, v) -> if (v != "inherit") out[k] = v }
         return out

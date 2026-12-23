@@ -150,6 +150,17 @@ object ShapeCatalog {
 
     private val TITLES: Map<String, Int> = mapOf(
         "Circle" to R.string.shape_name_circle,
+        "Star 4" to R.string.shape_name_star_4,
+        "Star 6" to R.string.shape_name_star_6,
+        "Star 8" to R.string.shape_name_star_8,
+        "Star 12" to R.string.shape_name_star_12,
+        "Polygon Triangle" to R.string.shape_name_polygon_triangle,
+        "Polygon Pentagon" to R.string.shape_name_polygon_pentagon,
+        "Polygon Octagon" to R.string.shape_name_polygon_octagon,
+        "Polygon Decagon" to R.string.shape_name_polygon_decagon,
+        "Multifoil 3" to R.string.shape_name_multifoil_3,
+        "Multifoil 6" to R.string.shape_name_multifoil_6,
+        "Multifoil 12" to R.string.shape_name_multifoil_12,
         "Rounded Rectangle" to R.string.shape_name_rounded_rectangle,
         "Plus" to R.string.shape_name_plus,
         "Arc" to R.string.shape_name_arc,

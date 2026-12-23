@@ -2,6 +2,8 @@ package app.absentmotion.fonts
 
 import app.absentmotion.TestData
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -84,7 +86,7 @@ class FontFileTest {
     @Test fun everyFailureHasItsOwnReason() {
         assertEquals(FontProblem.NotFont, problem("PK\u0003\u0004 not a font at all".toByteArray()))
         assertEquals(FontProblem.NotFont, problem(ByteArray(0)))
-        assertEquals(FontProblem.Unsupported, problem("wOF2".toByteArray() + ByteArray(60)))
+        assertEquals(FontProblem.Corrupted, problem("wOF2".toByteArray() + ByteArray(60)))
         assertEquals(FontProblem.Unsupported, problem("%!PS-AdobeFont-1.0".toByteArray()))
         assertEquals(FontProblem.Corrupted, problem(real.copyOf(real.size / 2)))
         assertEquals(FontProblem.Corrupted, problem(sfnt("1", listOf("cmap", "head"))))
@@ -116,5 +118,88 @@ class FontFileTest {
         val at = b.getInt(entry + 4)
         for (i in at + 2 until at + 40) broken[i] = 0x55
         assertEquals(FontProblem.Corrupted, problem(broken))
+    }
+
+    private fun cmap(platform: Int, encoding: Int, subtable: ByteArray): ByteArray =
+        ByteBuffer.allocate(12 + subtable.size).putShort(0).putShort(1).putShort(platform.toShort()).putShort(encoding.toShort()).putInt(12).put(subtable).array()
+
+    private fun glyph(font: ByteArray, code: Int) = unicodeGlyph(fontTable(font, "cmap")!!, code)
+
+    @Test fun symbolAndMacRomanOnlyFontsGetAUnicodeMapToTheirOwnGlyphs() {
+        val letters = ('A'.code..'Z'.code) + ('a'.code..'z'.code)
+        val symbol = withTable(real, "cmap", cmap(3, 0, cmapFormat4(letters.associate { 0xF000 + it to glyph(real, it) })!!))
+        val codes = 'A'.code..'z'.code
+        val roman = withTable(real, "cmap", cmap(1, 0, ByteBuffer.allocate(10 + codes.count() * 2).putShort(6).putShort((10 + codes.count() * 2).toShort())
+            .putShort(0).putShort(codes.first.toShort()).putShort(codes.count().toShort()).apply { codes.forEach { putShort(glyph(real, it).toShort()) } }.array()))
+        for (font in listOf(symbol, roman)) {
+            assertEquals(0, glyph(font, 'A'.code))
+            val fixed = checkedFont(font).first
+            for (code in letters) assertEquals(glyph(real, code), glyph(fixed, code))
+        }
+        assertEquals(glyph(real, 'A'.code), glyph(checkedFont(symbol).first, 0xF041))
+        assertTrue(real.contentEquals(checkedFont(real).first))
+    }
+
+    @Test fun svgFontsWithoutOutlinesAreUnsupported() {
+        assertEquals(FontProblem.Unsupported, problem(sfnt("1", listOf("SVG ", "cmap", "head", "maxp"))))
+        assertEquals(null, problem(sfnt("1", listOf("SVG ", "cmap", "glyf", "head", "maxp"))))
+    }
+
+    @Test fun tablesThatFreeTypeSkipsDoNotRefuseTheFont() {
+        val bytes = real.copyOf()
+        val b = ByteBuffer.wrap(bytes)
+        val records = (0 until b.getShort(4).toInt()).map { 12 + it * 16 }
+        fun tagAt(record: Int) = String(bytes, record, 4, Charsets.ISO_8859_1)
+        val last = records.maxBy { b.getInt(it + 8) + b.getInt(it + 12) }
+        assertFalse(tagAt(last) in listOf("cmap", "head", "maxp", "glyf", "loca", "hhea"))
+        val end = b.getInt(last + 8) + b.getInt(last + 12)
+        b.putInt(last + 12, b.getInt(last + 12) + 3)
+        val empty = records.first { tagAt(it) == "gasp" }
+        b.putInt(empty + 8, real.size + 4097).putInt(empty + 12, 0)
+        assertEquals(null, problem(bytes.copyOf(end)))
+        val glyf = records.first { tagAt(it) == "glyf" }
+        b.putInt(glyf + 12, real.size)
+        assertEquals(FontProblem.Corrupted, problem(bytes.copyOf(end)))
+    }
+
+    @Test fun aFontWithOnlyCapitalsIsFoundFromItsCmap() {
+        val capitals = withTable(real, "cmap", cmap(3, 1, cmapFormat4(('A'.code..'Z'.code).associateWith { glyph(real, it) })!!))
+        val files = listOf(capitals, real).map { bytes -> File.createTempFile("font", ".ttf").apply { deleteOnExit(); writeBytes(bytes) } }
+        assertTrue(uppercaseOnly(files[0]))
+        assertFalse(uppercaseOnly(files[1]))
+    }
+
+    private fun symbolFont() = withTable(real, "cmap", cmap(3, 0, cmapFormat4(('A'.code..'z'.code).associate { 0xF000 + it to glyph(real, it) })!!))
+
+    @Test fun aFontWithoutAUnicodeMapIsDrawnFromANormalisedCopy() {
+        val dir = java.nio.file.Files.createTempDirectory("fonts").toFile().apply { deleteOnExit() }
+        val symbol = File(dir, "Wingdings.ttf").apply { writeBytes(symbolFont()) }
+        val plain = File(dir, "Plain.ttf").apply { writeBytes(real) }
+        val target = File(dir, "cache/copy.ttf")
+        assertEquals(target, unicodeCopy(symbol, target))
+        assertEquals(glyph(real, 'A'.code), glyph(target.readBytes(), 'A'.code))
+        assertTrue(symbol.readBytes().contentEquals(symbolFont()))
+        val made = target.lastModified()
+        assertEquals(target, unicodeCopy(symbol, target))
+        assertEquals(made, target.lastModified())
+        assertEquals(null, unicodeCopy(plain, File(dir, "cache/plain.ttf")))
+    }
+
+    @Test fun importedFontsWithoutAUnicodeMapAreFixedInPlaceOnce() {
+        val dir = java.nio.file.Files.createTempDirectory("imported").toFile().apply { deleteOnExit() }
+        val marker = File(dir.parentFile, "${dir.name}.done")
+        val old = File(dir, "Old Font.ttf").apply { writeBytes(symbolFont()) }
+        val plain = File(dir, "Plain.ttf").apply { writeBytes(real) }
+        val broken = File(dir, "Broken.ttf").apply { writeBytes(symbolFont().copyOf(200)) }
+        unicodeMapsOnce(dir, marker)
+        assertEquals(glyph(real, 'A'.code), glyph(old.readBytes(), 'A'.code))
+        assertTrue(plain.readBytes().contentEquals(real))
+        assertTrue(broken.readBytes().contentEquals(symbolFont().copyOf(200)))
+        assertEquals(setOf("Old Font.ttf", "Plain.ttf", "Broken.ttf"), dir.list()!!.toSet())
+        assertTrue(marker.exists())
+        val later = File(dir, "Later.ttf").apply { writeBytes(symbolFont()) }
+        unicodeMapsOnce(dir, marker)
+        assertTrue(later.readBytes().contentEquals(symbolFont()))
+        marker.delete()
     }
 }

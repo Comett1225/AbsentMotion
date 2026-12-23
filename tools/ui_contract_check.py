@@ -71,7 +71,8 @@ class UiContracts(unittest.TestCase):
         self.assertIn('player = nextPlayer', text)
         self.assertLess(text.index('player = nextPlayer'), text.index('setDataSource(context, Uri.parse(next))'))
         self.assertIn('catch (_: Exception) { stop() }', text)
-        self.assertIn('player?.release()', text)
+        self.assertIn('current?.apply {', text)
+        self.assertIn('release()', text.split('fun stop()', 1)[1])
 
     def test_template_and_preset_files_change_off_the_main_thread(self):
         tab = source('ui/home/TemplatesTab.kt')
@@ -80,8 +81,8 @@ class UiContracts(unittest.TestCase):
         self.assertIn('withContext(Dispatchers.IO) { presets.delete(p.id) }', tab)
         self.assertIn('runCatching { if (template) templates.rename(id, name) else presets.rename(id, name) }', tab)
         presets = source('ui/editor/PresetScreen.kt')
-        self.assertIn('produceState<List<SavedPreset>?>(null, rev) { value = withContext(Dispatchers.IO) { store.list() } }', presets)
-        self.assertIn('withContext(Dispatchers.IO) { store.delete(preset.id) }', presets)
+        self.assertIn('value = withContext(Dispatchers.IO) { store.list(runCatching { app.absentmotion.compat.EffectMigration.read(context) }.getOrNull()) }', presets)
+        self.assertIn('withContext(Dispatchers.IO) { runCatching { store.delete(preset.id) }', presets)
         self.assertEqual(2, presets.count('withContext(Dispatchers.IO) { runCatching { store.rename(preset.id, title) }'))
 
     def test_playback_clock_restarts_when_preset_changes(self):
@@ -126,13 +127,14 @@ class UiContracts(unittest.TestCase):
         self.assertIn('withContext(Dispatchers.IO)', load)
         self.assertIn('Log.i("AMStart", "onCreate took', text)
         self.assertNotIn('store.save(', source('editor/EditorState.kt'))
-        self.assertIn('saver.commit(xml)', source('editor/EditorState.kt'))
-        self.assertIn('saver.draft(xml)', source('editor/EditorState.kt'))
+        self.assertIn('saver.commit(next)', source('editor/EditorState.kt'))
+        self.assertIn('saver.draft(', source('editor/EditorState.kt'))
         self.assertIn('Choreographer.getInstance().postFrameCallback(sendDraft)', source('editor/EditorState.kt'))
 
     def test_settings_scroll_to_the_last_control(self):
         text = source('ui/home/SettingsDrawer.kt')
-        self.assertIn('.windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.captionBar)).verticalScroll(rememberScrollState())', text)
+        self.assertIn('.windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.captionBar)).navigationBarsPadding())', text)
+        self.assertIn('Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()))', text)
 
     def test_theme_provider_io_leaves_the_main_thread(self):
         text = source('ui/home/SettingsDrawer.kt')
@@ -160,7 +162,8 @@ class UiContracts(unittest.TestCase):
         self.assertLess(text.index('if (fromMs > layer.endTime || toMs < layer.startTime) return null'), text.index('produceState('))
 
     def test_camera_selection_resets_transform_tabs(self):
-        self.assertIn('var tab by remember(selected.kind)', source('ui/editor/LayerTools.kt'))
+        self.assertIn('if (oldKind != newKind) transformTab = 0', source('editor/EditorState.kt'))
+        self.assertIn('val shown = state.transformTab.takeIf(usableTab) ?: 0', source('ui/editor/LayerTools.kt'))
 
     def test_animation_button_floats_over_the_preview_in_both_layouts(self):
         tools = source('ui/editor/LayerTools.kt')
@@ -190,7 +193,8 @@ class UiContracts(unittest.TestCase):
             for line in source(path).splitlines():
                 if 'performHapticFeedback(' in line:
                     self.assertTrue('state.settings.vibration' in line or 'if (vibrate)' in line, path)
-        self.assertIn('state.edit(MOVE_EDIT) { it.reorder(id, layers.lastIndex - to) }\n        onTick()', source('ui/editor/Timeline.kt'))
+        self.assertIn('slides[layer.id] = Slide(left - shift, now)\n        }\n        onTick()', source('ui/editor/Timeline.kt'))
+        self.assertIn('state.edit(MOVE_EDIT) { if (group.isEmpty()) it.reorder(id, layers.lastIndex - to) else it.reorderBlock(group + id, id, layers.lastIndex - to) }', source('ui/editor/Timeline.kt'))
         self.assertIn('if (speed == 1f && !snapped) haptic(HapticFeedbackType.SegmentTick)', source('ui/editor/panels/SpeedCurvePanel.kt'))
         self.assertIn('if (guides.any { it !in state.snapGuides }) tick(HapticFeedbackType.SegmentTick)', source('ui/editor/panels/MoveTransformPanel.kt'))
 
@@ -202,8 +206,10 @@ class UiContracts(unittest.TestCase):
         reset = source('editor/EditorActions.kt').split('internal fun Scene.resetTransform', 1)[1].split('\nfun EditorState.toggleKeyframe', 1)[0]
         for tab, ref in [(1, 'PropRef.Rotation'), (2, 'PropRef.Scale'), (3, 'PropRef.Tilt')]:
             self.assertTrue(any(line.strip().startswith(f'{tab} -> ') and f'resetValue({ref}' in line for line in reset.splitlines()))
-        self.assertIn('val usable = i <= SIZE_TAB || selected.kind != "camera"', text)
-        self.assertIn('PanelIcon(icon, tint, size = 17.dp)\n                    Text(\n                        stringResource(names[if (i == 0 && shown == PIVOT_TAB) PIVOT_TAB else i])', text)
+        self.assertIn('val usableTab: (Int) -> Boolean = { i -> i <= SIZE_TAB || selected.kind != "camera" || (i == TILT_TAB && state.scene.depthOrder) }', text)
+        self.assertIn('val usable = usableTab(i)', text)
+        self.assertIn('val pivotShown = i == 0 && canPivot && shown == PIVOT_TAB', text)
+        self.assertIn('PanelIcon(icon, tint, size = 17.dp)\n                    Text(\n                        stringResource(names[if (pivotShown) PIVOT_TAB else i])', text)
         self.assertIn('2 -> if (layer.kind == "camera") CameraSizeTab(state, layer) else SizeTab(state, layer)', source('ui/editor/panels/MoveTransformPanel.kt'))
 
     def test_scale_link_is_saved_on_the_layer_and_the_ruler_glides(self):
@@ -250,8 +256,8 @@ class UiContracts(unittest.TestCase):
 
     def test_camera_view_refreshes_selection_quad(self):
         text = source('ui/editor/Preview.kt')
-        self.assertIn('LaunchedEffect(state.selectedId, scene, mediaRevision, state.cameraMode, cropping, shownChange) {', text)
-        self.assertIn('if (quadFor != Triple(state.selectedId, cropping, shownChange)) {', text)
+        self.assertIn('LaunchedEffect(state.selectedId, scene, mediaRevision, state.cameraMode, cropping, shownChange, realCropping) {', text)
+        self.assertIn('if (quadFor != listOf(state.selectedId, cropping, shownChange, realCropping)) {', text)
         self.assertIn('snapshotFlow { state.timeMs.takeUnless { state.playing } }.collectLatest', text)
 
     def test_curve_menu_and_both_paste_paths_share_compatibility_rules(self):
@@ -271,7 +277,7 @@ class UiContracts(unittest.TestCase):
 
     def test_single_group_duplicate_remaps_children(self):
         text = source('editor/EditorActions.kt').split('fun EditorState.duplicateSelected()', 1)[1].split('fun EditorState.toggleHidden', 1)[0]
-        self.assertIn('copyLayers(listOf(scene.pinnedPath(layer)), preserveOutsideParents = true, newId = scene::freeLayerId)', text)
+        self.assertIn('copyLayers(listOf(scene.pinnedPath(layer)), preserveOutsideParents = true, newId = scene.freeLayerIds())', text)
 
     def test_share_labels_match_export_names(self):
         text = source('ui/export/ExportDone.kt')
@@ -307,12 +313,12 @@ class UiContracts(unittest.TestCase):
         self.assertNotIn('state.selectedId && abs(moved.x)', text)
         self.assertIn('state.edit(MOVE_EDIT) { TimelineMath.movedClips(it, original, group, target.frame) }', text)
         self.assertIn('acc.update(layer.id) { acc.movedClip(layer, movedStart(acc, layer, acc.firstShownFrame(layer.startTime) + shift)) }', text)
-        self.assertIn('state.edit(MOVE_EDIT) { it.reorder(id, layers.lastIndex - to) }', text)
+        self.assertIn('state.edit(MOVE_EDIT) { if (group.isEmpty()) it.reorder(id, layers.lastIndex - to) else it.reorderBlock(group + id, id, layers.lastIndex - to) }', text)
         self.assertIn('if (!commit || state.scene == moveBase) state.cancelGesture(MOVE_EDIT)', text)
         self.assertIn('TimelineMath.moveTarget(wanted,', text)
         self.assertIn('if (state.settings.vibration) haptic.performHapticFeedback(HapticFeedbackType.LongPress)', text)
 
-    def test_selection_bar_pastes_copied_effects_in_one_edit_onto_visual_layers_only(self):
+    def test_selection_bar_pastes_copied_effects_in_one_edit_onto_layers_with_an_effects_panel(self):
         text = source('ui/editor/StructureUi.kt')
         bar = text.split('internal fun MultiBar', 1)[1].split('private val AlignNames', 1)[0]
         self.assertNotIn('PanelIcons.Effects', text.split('internal fun MultiTopBar', 1)[1].split('private fun pasteEffectsOnSelection', 1)[0])
@@ -328,7 +334,7 @@ class UiContracts(unittest.TestCase):
         self.assertIn('pasteEffectsOnSelection(state, context)', bar)
         self.assertEqual('Paste All Effects', english('effects_paste_all'))
         self.assertIn('if (targets > 0 && effects.isNotEmpty()) edit { it.withEffectsPasted(ids, effects) }', source('editor/EditorActions.kt'))
-        self.assertIn('it.id in ids && it.canAnimate', source('model/Effects.kt'))
+        self.assertIn('it.id in ids && it.takesEffects', source('model/Effects.kt'))
         self.assertIn('EffectClipboard.copy(layer.effects, ticked)', source('ui/editor/panels/EffectsPanel.kt'))
 
 if __name__ == '__main__':

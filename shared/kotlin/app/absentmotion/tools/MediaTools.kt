@@ -66,7 +66,7 @@ suspend fun trimVideo(context: Context, picked: PickedMedia, job: TrimJob, progr
     val app = context.applicationContext
     val folder = compressFolder(app).apply { mkdirs() }
     val out = File(folder, outputName(picked, "mp4", "trimmed"))
-    val sound = File(folder, "sound.m4a")
+    val sound = File.createTempFile("sound-", ".m4a", folder)
     val uri = picked.uri.toString()
     val range = job.range
     var finished = false

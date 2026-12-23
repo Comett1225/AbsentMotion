@@ -3,6 +3,8 @@
 #include <windows.h>
 #include <bcrypt.h>
 
+#include <algorithm>
+#include <cstddef>
 #include <cstdint>
 #include <cstring>
 #include <stdexcept>
@@ -119,14 +121,6 @@ inline void ReadAt(HANDLE h, uint64_t at, void* p, uint32_t n) {
     if (got != n) Fail(L"The installer is incomplete. Download it again.");
 }
 
-inline void WriteAt(HANDLE h, uint64_t at, const void* p, uint32_t n) {
-    OVERLAPPED o{};
-    o.Offset = (DWORD)at;
-    o.OffsetHigh = (DWORD)(at >> 32);
-    DWORD put = 0;
-    if (!WriteFile(h, p, n, &put, &o) || put != n) FailLast(L"Could not write a file");
-}
-
 inline uint64_t PayloadEnd(HANDLE h) {
     LARGE_INTEGER size{};
     GetFileSizeEx(h, &size);
@@ -139,6 +133,22 @@ inline uint64_t PayloadEnd(HANDLE h) {
     if (nt.Signature != IMAGE_NT_SIGNATURE || nt.OptionalHeader.Magic != IMAGE_NT_OPTIONAL_HDR64_MAGIC) return end;
     const IMAGE_DATA_DIRECTORY& cert = nt.OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_SECURITY];
     if (cert.Size && (uint64_t)cert.VirtualAddress + cert.Size == end) end = cert.VirtualAddress;
+    return end;
+}
+
+inline uint64_t ImageEnd(HANDLE h) {
+    IMAGE_DOS_HEADER dos{};
+    ReadAt(h, 0, &dos, sizeof dos);
+    if (dos.e_magic != IMAGE_DOS_SIGNATURE) return 0;
+    IMAGE_NT_HEADERS64 nt{};
+    ReadAt(h, (uint64_t)dos.e_lfanew, &nt, sizeof nt);
+    if (nt.Signature != IMAGE_NT_SIGNATURE) return 0;
+    uint64_t at = (uint64_t)dos.e_lfanew + offsetof(IMAGE_NT_HEADERS64, OptionalHeader) + nt.FileHeader.SizeOfOptionalHeader, end = 0;
+    for (WORD i = 0; i < nt.FileHeader.NumberOfSections; ++i) {
+        IMAGE_SECTION_HEADER sec{};
+        ReadAt(h, at + i * sizeof sec, &sec, sizeof sec);
+        end = (std::max)(end, (uint64_t)sec.PointerToRawData + sec.SizeOfRawData);
+    }
     return end;
 }
 

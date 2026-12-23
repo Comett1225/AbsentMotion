@@ -43,6 +43,13 @@ class PaletteLibraryTest {
         assertTrue(Palettes.fromPixels(gradient).size in 9..Palettes.MAX_PICTURE_COLORS)
     }
 
+    @Test fun aPalettePictureKeepsAllItsColoursAndAPhotoGetsItsMainOnes() {
+        val many = IntArray(200 * 4) { i -> (0xFF shl 24) or ((i % 200) * 0x010203) }
+        assertEquals(200, Palettes.fromPixels(many, Palettes.MAX_PICTURE_COLORS, Palettes.MAIN_COLORS).size)
+        val photo = IntArray(512 * 64) { i -> val x = i % 512; (0xFF shl 24) or ((x / 2) shl 16) or ((255 - x / 2) shl 8) or (i / 512 * 4) }
+        assertEquals(Palettes.MAIN_COLORS, Palettes.fromPixels(photo, Palettes.MAX_PICTURE_COLORS, Palettes.MAIN_COLORS).size)
+    }
+
     @Test fun swatchStripPicture() {
         val colors = List(20) { it * 0x0a0b0c }
         val (pixels, width, height) = Palettes.strip(colors, cell = 4)

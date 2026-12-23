@@ -78,6 +78,8 @@ class PictureVerifyTest {
     @Test fun expectationsFollowTheExportSettings() {
         val scene = Scene(Scene.create("t", 1080, 1920, 30, 0).node.with("totalTime", "2000"))
         assertEquals(PictureExpectation(360, 640, 31, 2_066_666, 66_666), pictureExpectationFor(ExportKind.Gif, scene, ExportSettings(360, 15)))
+        val scene60 = Scene(Scene.create("t", 1080, 1920, 60, 0).node.with("totalTime", "1999"))
+        assertEquals(PictureExpectation(360, 640, 100, 2_000_000, 20_000), pictureExpectationFor(ExportKind.Gif, scene60, ExportSettings(360, 60)))
         assertEquals(PictureExpectation(1080, 1920), pictureExpectationFor(ExportKind.Frame, scene, ExportSettings(360, 30)))
         assertEquals(PictureExpectation(1080, 1920), pictureExpectationFor(ExportKind.FrameAs, scene, ExportSettings(360, 30, image = ImageKind.Jpeg)))
         assertNull(pictureExpectationFor(ExportKind.Video, scene, ExportSettings(360, 30)))

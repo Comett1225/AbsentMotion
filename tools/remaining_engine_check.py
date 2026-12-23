@@ -18,7 +18,7 @@ def cases():
     wave = '<effect id="absent.wavewarp"><property name="magnitude" type="float" value="10"/><property name="spacing" type="float" value="20"/></effect>'
     yield 'wave warp stays near its layer', engine.scene(engine.rect(1, 100, 100, 50, 50, 0xffff0000, extra=wave)), [((100, 100), engine.RED), ((5, 5), engine.BLACK), ((100, 25), engine.BLACK), ((100, 175), engine.BLACK), ((20, 100), engine.BLACK)]
     arrow = '<shape id="1" s=".arrow" startTime="0" endTime="1000" fillType="color">' + engine.transform('100,100,0') + '<fillColor value="#ffff0000"/><property name="start" type="vec2" value="-60,0"/><property name="end" type="vec2" value="60,0"/><property name="lineWidth" type="float" value="20"/><property name="headWidth" type="float" value="40"/><property name="headLength" type="float" value="30"/></shape>'
-    yield 'arrow widths', engine.scene(arrow), [((70, 109), engine.RED), ((70, 111), engine.BLACK), ((70, 119), engine.BLACK)]
+    yield 'arrow widths', engine.scene(arrow), [((70, 119), engine.RED), ((70, 121), engine.BLACK), ((135, 130), engine.RED)]
     camera = '<camera id="2" startTime="500" endTime="700">' + engine.transform('200,100,-300') + '</camera>'
     yield 'the only camera also frames the time outside its clip', engine.scene(engine.rect(1, 100, 100, 15, 15, 0xffff0000) + camera), \
         [((42, 100), engine.RED), ((100, 100), engine.BLACK)]

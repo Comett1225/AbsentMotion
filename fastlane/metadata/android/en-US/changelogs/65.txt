@@ -1,0 +1,6 @@
+Remove Object: tap or paint over a person or thing and fill it with background.
+Paste Style pastes position, scale and rotation keyframes like Alight Motion.
+Auto Beats follow the music with no gaps.
+Phones scrub freely again; bookmark snapping is a setting.
+Paste pictures and videos with a keyboard, or drag them in from another app.
+Fixes for Copy Background, Ungroup, transitions, exports, fonts and cloud backup.

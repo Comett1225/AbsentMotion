@@ -82,6 +82,12 @@ fun cropRatio(visual: Float, layerWidth: Float, layerHeight: Float): Float = vis
 
 val Layer.cropIndex: Int get() = effects.indexOfFirst { it["id"] == CROP_ID }
 
+fun Layer.withNewCrop(crop: XmlNode): Layer {
+    val tiles = effects.indexOfFirst { it["id"] == "absent.tiles" }
+    val added = addEffect(crop)
+    return if (tiles < 0) added else added.moveEffect(added.effects.lastIndex, tiles)
+}
+
 fun Layer.cropBox(index: Int = cropIndex): CropBox {
     val effect = effects.getOrNull(index) ?: return CropBox()
     val v = CropSides.map { (effect.effectProperty(it)?.valueAt(t) ?: "0").finiteFloat() ?: 0f }
@@ -109,3 +115,42 @@ fun Layer.withCropKeyframes(index: Int): Layer {
         }
     }
 }
+
+data class MediaCrop(val left: Float = 0f, val top: Float = 0f, val right: Float = 1f, val bottom: Float = 1f) {
+    val width: Float get() = right - left
+    val height: Float get() = bottom - top
+    val active: Boolean get() = left > 0f || top > 0f || right < 1f || bottom < 1f
+
+    fun clamped(): MediaCrop {
+        val l = left.coerceIn(0f, 1f - CropBox.MIN)
+        val t = top.coerceIn(0f, 1f - CropBox.MIN)
+        val r = right.coerceIn(min(1f, l + CropBox.MIN), 1f)
+        val b = bottom.coerceIn(min(1f, t + CropBox.MIN), 1f)
+        return MediaCrop(l, t, r, b)
+    }
+
+    fun cropped(box: CropBox): MediaCrop {
+        val c = clamped()
+        val b = box.clamped()
+        return MediaCrop(
+            c.left + b.left * c.width,
+            c.top + b.top * c.height,
+            c.left + (1f - b.right) * c.width,
+            c.top + (1f - b.bottom) * c.height,
+        ).clamped()
+    }
+
+    fun toXml(): String? = if (!active) null else formatFloats(floatArrayOf(left, top, right, bottom))
+
+    companion object {
+        fun parse(text: String?): MediaCrop? {
+            val parts = text?.split(',')?.mapNotNull { it.trim().finiteFloat() }?.takeIf { it.size == 4 } ?: return null
+            return MediaCrop(parts[0], parts[1], parts[2], parts[3]).clamped().takeIf { it.active }
+        }
+    }
+}
+
+val Layer.mediaCrop: MediaCrop? get() = MediaCrop.parse(node["mediaCrop"])
+
+fun Layer.withMediaCrop(crop: MediaCrop?): Layer =
+    copy(node = node.with("mediaCrop", crop?.clamped()?.takeIf { it.active }?.toXml()))

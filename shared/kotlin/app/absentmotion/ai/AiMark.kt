@@ -3,6 +3,7 @@ package app.absentmotion.ai
 import androidx.annotation.StringRes
 import app.absentmotion.R
 import app.absentmotion.model.Layer
+import app.absentmotion.model.MediaFill
 import app.absentmotion.model.MediaDeclaration
 import app.absentmotion.model.Scene
 import app.absentmotion.model.XmlNode
@@ -13,9 +14,10 @@ enum class AiKind(val xml: String, @StringRes val title: Int, val attribute: Str
     Noise("noise", R.string.ai_reduce_noise, "src"),
     Background("background", R.string.ai_remove_background, "fillImage"),
     Video("video", R.string.ai_remove_background_video, null),
-    Smooth("smooth", R.string.smooth_clip, "fillVideo", false),
+    Smooth("smooth", R.string.smooth_slowmo, "fillVideo", true),
     Enhance("enhance", R.string.ai_enhance, "fillVideo"),
     Reverse("reverse", R.string.speed_reverse, null, false),
+    Remove("remove", R.string.ai_remove_object, "fillVideo"),
 }
 
 enum class NoiseSource(val xml: String, @StringRes val title: Int, @StringRes val hint: Int, val rumbleHz: Double, val blend: Double) {
@@ -72,7 +74,7 @@ internal fun Layer.aiBuried(kind: AiKind): Boolean = aiStack(kind).size > 1
 internal val Layer.backgroundMark: AiMark? get() = aiMarks.firstOrNull { it.kind == AiKind.Background }?.takeIf { aiStack(AiKind.Background).isNotEmpty() }
 
 internal fun Layer.shiftedMedia(by: Int): Layer {
-    val fill = mediaFill
+    val fill = mediaFill ?: node["src"]?.let { MediaFill(it, inTime = node["inTime"]?.toIntOrNull() ?: 0, outTime = node["outTime"]?.toIntOrNull() ?: Int.MAX_VALUE) }
     if (by == 0 || fill == null) return this
     val inTime = (fill.inTime.toLong() + by).coerceAtLeast(0)
     val looped = node["loopIn"]?.toLongOrNull()?.takeIf { it <= fill.inTime && node["loop"] == "true" }?.let { node.with("loopIn", "${(it + inTime - fill.inTime).coerceAtLeast(0)}") } ?: node
@@ -97,7 +99,17 @@ fun Layer.withoutAiMark(kind: AiKind): Layer {
     val mark = aiMarks.firstOrNull { it.kind == kind } ?: return this
     val key = mark.attribute
     val stack = aiStack(kind)
-    val back = if (key != null && mark.original != null && stack.isNotEmpty()) Layer(node.with(key, mark.original)).shiftedMedia(stack.sumOf { it.shift }).node else node
+    val back = if (key != null && mark.original != null && stack.isNotEmpty()) {
+        val base = Layer(node.with(key, mark.original)).shiftedMedia(stack.sumOf { it.shift }).node
+        if (kind == AiKind.Smooth && mark.node["mode"] == "slowmo") {
+            var restored = base
+            mark.node["origEnd"]?.let { restored = restored.with("endTime", it) }
+            mark.node["origIn"]?.let { restored = restored.with("inTime", it) }
+            restored = restored.with("outTime", mark.node["origOut"])
+            restored = restored.with("speed", mark.node["origSpeed"]?.takeIf { it.isNotEmpty() })
+            restored
+        } else base
+    } else node
     val gone = (stack.ifEmpty { listOf(mark) }).map { it.node }.toSet()
     return copy(node = back.copy(children = back.children.filterNot { it.name == AI_TAG && it in gone }))
 }

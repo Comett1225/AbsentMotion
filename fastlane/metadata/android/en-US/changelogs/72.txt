@@ -1,0 +1,6 @@
+New: Bone Dynamics, Loops, Beat Link, Bump Map 2, Light Sweep, more shapes and Backup to WebDAV.
+Alight projects look much closer to Alight Motion.
+Faster exports for projects with Edge Glow.
+Fix: big projects with hundreds of layers open again.
+Fix: Ease opens when the playhead is outside the keyframes.
+Fix: the export page no longer stutters on heavy projects.

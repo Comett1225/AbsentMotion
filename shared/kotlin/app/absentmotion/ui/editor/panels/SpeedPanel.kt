@@ -2,9 +2,12 @@ package app.absentmotion.ui.editor.panels
 
 import app.absentmotion.audio.keepPitch
 import app.absentmotion.audio.soundUri
+import app.absentmotion.platform.PlatformFeatures
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,6 +30,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -34,14 +38,23 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -55,19 +68,33 @@ import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.freezeFrame
 import app.absentmotion.editor.retimeVideo
 import app.absentmotion.editor.reverseRemap
+import app.absentmotion.editor.setRemapKeys
 import app.absentmotion.editor.turnOffRemap
 import app.absentmotion.editor.turnOnRemap
 import app.absentmotion.editor.setVideoSpeed
+import app.absentmotion.editor.stretchEndToPlayhead
 import app.absentmotion.model.CurvePoint
+import app.absentmotion.model.CURVE_GAP
 import app.absentmotion.model.FASTEST_SPEED
 import app.absentmotion.model.Layer
+import app.absentmotion.model.Keyframe
 import app.absentmotion.model.RemapRef
+import app.absentmotion.model.RemapPreset
 import app.absentmotion.model.VideoTiming
+import app.absentmotion.model.XmlNode
+import app.absentmotion.model.finiteFloat
+import app.absentmotion.model.formatNumber
+import app.absentmotion.model.keyframes
+import app.absentmotion.model.keys
+import app.absentmotion.model.remapMoved
+import app.absentmotion.model.valueAt
 import app.absentmotion.model.remapped
 import app.absentmotion.model.SLOWEST_SPEED
 import app.absentmotion.model.SpeedTicks
-import app.absentmotion.model.isKeyframed
-import app.absentmotion.model.normalSpeed
+import app.absentmotion.model.SpeedRef
+import app.absentmotion.model.videoTiming
+import app.absentmotion.model.speedKeyMs
+import app.absentmotion.editor.KeyTarget
 import app.absentmotion.model.layerSpeed
 import app.absentmotion.model.mediaTimed
 import app.absentmotion.model.rulerTick
@@ -75,13 +102,14 @@ import app.absentmotion.model.steppedSpeed
 import app.absentmotion.model.tickSpeed
 import app.absentmotion.platform.BackHandler
 import app.absentmotion.ui.editor.PanelIcons
+import app.absentmotion.ui.editor.deskSp
 import app.absentmotion.ui.editor.effects.AiProgressDialog
-import app.absentmotion.ui.editor.effects.AiSmoothDialog
 import app.absentmotion.ui.theme.Am
 import app.absentmotion.ui.theme.Swap
 import app.absentmotion.ui.theme.animatedColor
 import app.absentmotion.ui.theme.fadeBackground
 import kotlin.math.roundToInt
+import kotlin.math.abs
 import androidx.compose.runtime.SideEffect
 import app.absentmotion.ui.HoldName
 
@@ -91,8 +119,14 @@ fun SpeedPanel(state: EditorState, layer: Layer, modifier: Modifier = Modifier) 
     val scope = rememberCoroutineScope()
     val ai = remember(state, context, scope) { AiTools(context.applicationContext, state, scope) }
     val video = layer.mediaFill?.video == true
-    var tab by remember(layer.id) { mutableIntStateOf(if (layer.remapped && video) 2 else if (layer.node.child("speedMap")?.isKeyframed == true) 1 else 0) }
+    var tab by remember(layer.id) { mutableIntStateOf(if (layer.remapped && video) 2 else 0) }
     var editing by remember(layer.id) { mutableStateOf<List<CurvePoint>?>(null) }
+    val target = when {
+        layer.remapped -> KeyTarget(RemapRef, "0.000000")
+        layer.mediaTimed && tab == 0 && editing == null -> KeyTarget(SpeedRef, "1")
+        else -> null
+    }
+    SideEffect { if (state.keyTarget != target) state.keyTarget = target }
     if (!layer.mediaTimed) {
         NormalSpeed(state, layer, ai, modifier)
         return
@@ -114,7 +148,6 @@ fun SpeedPanel(state: EditorState, layer: Layer, modifier: Modifier = Modifier) 
             }
         }
     }
-    AiSmoothDialog(ai, state.scene)
     AiProgressDialog(ai)
 }
 
@@ -147,13 +180,26 @@ private fun RemapTime(state: EditorState, layer: Layer, modifier: Modifier) {
         }
         return
     }
-    val local = (state.sampleMs - layer.startTime).coerceIn(0, (layer.endTime - layer.startTime).coerceAtLeast(0))
+    val length = (layer.endTime - layer.startTime).coerceAtLeast(0)
+    val local = (state.sampleMs - layer.startTime).coerceIn(0, length)
     val seconds = remember(layer.node, local) { (VideoTiming(layer).mediaMs(local.toDouble()) / 1000).toFloat() }
-    val longest = ((layer.mediaFill?.let { state.scene.media(it.uri)?.duration } ?: 0L) / 1_000_000f).coerceAtLeast(seconds)
+    val clip = ((layer.mediaFill?.let { state.scene.media(it.uri)?.duration } ?: 0L) / 1_000_000f).coerceAtLeast(0f)
+    val longest = clip.coerceAtLeast(seconds)
     val label = stringResource(R.string.remap_clip_time)
-    Column(modifier.padding(top = 8.dp), Arrangement.spacedBy(8.dp)) {
-        Text(label, Modifier.padding(horizontal = 15.dp), color = Am.OnDarkDim, fontSize = 12.sp)
-        Row(Modifier.padding(horizontal = 15.dp).fillMaxWidth().height(48.dp), verticalAlignment = Alignment.CenterVertically) {
+    val remap = layer.node.child("timeRemap") ?: return
+    val keys = remap.keyframes
+    val top = maxOf(longest, keys.maxOfOrNull { it.v.finiteFloat() ?: 0f } ?: 0f, 0.1f)
+    var picked by remember(layer.id) { mutableIntStateOf(-1) }
+    val chosen = picked.takeIf { it in keys.indices }
+    val playhead = (local.toFloat() / length).takeIf { length > 0 && state.sampleMs in layer.startTime..layer.endTime }
+    fun scrub(u: Float) {
+        state.playing = false
+        state.frame = state.scene.frameAt(layer.startTime + (u * length).roundToInt()).coerceIn(state.scene.frameAt(layer.startTime), state.scene.frameAt(layer.endTime))
+    }
+    Column(modifier.padding(top = 6.dp), Arrangement.spacedBy(6.dp)) {
+        RemapGraph(state, layer, remap, keys, top, length / 1000f, chosen, playhead, Modifier.padding(horizontal = 15.dp).fillMaxWidth().weight(1f),
+            pick = { i, u -> picked = i ?: -1; scrub(u) }, scrub = ::scrub, move = { state.setRemapKeys(it, "remap-graph") }, drop = state::endGesture)
+        Row(Modifier.padding(horizontal = 15.dp).fillMaxWidth().height(40.dp), verticalAlignment = Alignment.CenterVertically) {
             EffectRuler(seconds, 1f / state.scene.fps, 0f, longest, true, {}, { v -> state.setNumber(RemapRef, v.coerceIn(0f, longest), "remap") }, state::endGesture,
                 Modifier.weight(1f).fillMaxHeight(), null, state.settings.vibration)
             Box(
@@ -163,22 +209,148 @@ private fun RemapTime(state: EditorState, layer: Layer, modifier: Modifier) {
                 Alignment.CenterEnd,
             ) { Text(formatFixed(seconds, 2) + "s", color = Am.OnDark, fontSize = 13.sp, maxLines = 1) }
         }
-        Row(Modifier.fillMaxWidth().height(34.dp).padding(horizontal = 15.dp), Arrangement.spacedBy(6.dp)) {
-            RampChip(stringResource(R.string.remap_reverse), true) { state.reverseRemap() }
-            RampChip(stringResource(R.string.remap_turn_off), true) { state.turnOffRemap() }
+        Row(Modifier.fillMaxWidth().height(32.dp).padding(horizontal = 15.dp), Arrangement.spacedBy(6.dp)) {
+            if (chosen != null) RampChip(stringResource(R.string.speed_curve_delete_point), chosen in 1 until keys.lastIndex, modifier = Modifier.weight(1f)) {
+                picked = -1
+                state.setRemapKeys(keys.filterIndexed { i, _ -> i != chosen })
+            } else RampChip(stringResource(R.string.speed_curve_add_point), playhead != null && keys.none { abs(it.t - playhead) < CURVE_GAP }, modifier = Modifier.weight(1f)) {
+                if (playhead != null) {
+                    val at = keys.indexOfFirst { it.t > playhead }.takeIf { it >= 0 } ?: keys.size
+                    state.setRemapKeys(keys.take(at) + Keyframe(playhead, formatNumber(seconds), keys.getOrNull(at)?.e) + keys.drop(at))
+                    picked = at
+                }
+            }
+            for (preset in RemapPreset.entries) RemapPresetButton(preset) { picked = -1; state.setRemapKeys(preset.keys(clip.takeIf { it > 0f } ?: top)) }
+            RampChip(stringResource(R.string.remap_reverse), true, modifier = Modifier.weight(1f)) { state.reverseRemap() }
+            RampChip(stringResource(R.string.remap_turn_off), true, modifier = Modifier.weight(1f)) { state.turnOffRemap() }
         }
     }
 }
 
 @Composable
+private fun RemapPresetButton(preset: RemapPreset, onClick: () -> Unit) {
+    val name = stringResource(preset.label)
+    Box(Modifier.width(36.dp).fillMaxHeight().clip(RoundedCornerShape(4.dp)).background(Am.Button)
+        .clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = name }, Alignment.Center) {
+        Canvas(Modifier.size(20.dp)) {
+            val k = size.width / 24
+            val line = Path()
+            preset.shape.forEachIndexed { i, v ->
+                val x = (2 + 20f * i / preset.shape.lastIndex) * k
+                val y = (21 - 18 * v) * k
+                if (i == 0) line.moveTo(x, y) else line.lineTo(x, y)
+            }
+            drawPath(line, Am.OnDark, style = Stroke(1.8f * k, cap = StrokeCap.Round, join = StrokeJoin.Round))
+        }
+        HoldName(name)
+    }
+}
+
+private const val REMAP_SAMPLES = 160
+
+@Composable
+private fun RemapGraph(
+    state: EditorState, layer: Layer, remap: XmlNode, keys: List<Keyframe>, top: Float, length: Float, chosen: Int?, playhead: Float?, modifier: Modifier,
+    pick: (Int?, Float) -> Unit, scrub: (Float) -> Unit, move: (List<Keyframe>) -> Unit, drop: () -> Unit,
+) {
+    val live by rememberUpdatedState(keys)
+    val ceiling by rememberUpdatedState(top)
+    val onPick by rememberUpdatedState(pick)
+    val onScrub by rememberUpdatedState(scrub)
+    val onMove by rememberUpdatedState(move)
+    val onDrop by rememberUpdatedState(drop)
+    val curve = remember(remap) { FloatArray(REMAP_SAMPLES + 1) { (remap.valueAt(it / REMAP_SAMPLES.toFloat())?.finiteFloat() ?: 0f).coerceAtLeast(0f) } }
+    val measurer = rememberTextMeasurer(cacheSize = 4)
+    val labelStyle = TextStyle(color = PanelCaption, fontSize = deskSp(9f), fontFamily = androidx.compose.material3.LocalTextStyle.current.fontFamily)
+    val ink = Am.OnDark
+    val accent = Am.Accent
+    val guide = PanelCaption
+    val graphLabel = stringResource(R.string.remap_graph)
+    val previous = stringResource(R.string.speed_curve_previous_point)
+    val next = stringResource(R.string.speed_curve_next_point)
+    Canvas(
+        modifier.clip(PanelShape).background(PanelDark).semantics {
+            contentDescription = graphLabel
+            stateDescription = chosen?.let { formatFixed(keys[it].v.finiteFloat() ?: 0f, 2) + "s" }.orEmpty()
+            customActions = listOf(
+                CustomAccessibilityAction(previous) { val i = ((chosen ?: keys.size) - 1).coerceAtLeast(0); if (i in keys.indices) onPick(i, keys[i].t); true },
+                CustomAccessibilityAction(next) { val i = ((chosen ?: -1) + 1).coerceAtMost(keys.lastIndex); if (i in keys.indices) onPick(i, keys[i].t); true },
+            )
+        }.pointerInput(layer.id) {
+            awaitEachGesture {
+                val down = awaitFirstDown()
+                down.consume()
+                val g = RemapGeo(size.width.toFloat(), size.height.toFloat(), 10.dp.toPx(), ceiling)
+                val start = live
+                val reach = 22.dp.toPx()
+                val near = start.indices.minByOrNull { (g.at(start[it]) - down.position).getDistance() }
+                    ?.takeIf { (g.at(start[it]) - down.position).getDistance() <= reach }
+                onPick(near, near?.let { start[it].t.coerceIn(0f, 1f) } ?: g.t(down.position.x))
+                var moved = false
+                while (true) {
+                    val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
+                    if (!change.pressed) break
+                    change.consume()
+                    if (!moved && (change.position - down.position).getDistance() < viewConfiguration.touchSlop) continue
+                    moved = true
+                    if (near == null) {
+                        onScrub(g.t(change.position.x))
+                        continue
+                    }
+                    val target = g.at(start[near]) + (change.position - down.position)
+                    onMove(start.remapMoved(near, g.t(target.x), g.seconds(target.y)))
+                }
+                if (moved && near != null) onDrop()
+            }
+        },
+    ) {
+        val g = RemapGeo(size.width, size.height, 10.dp.toPx(), top)
+        for (s in listOf(top, 0f)) {
+            val y = g.y(s)
+            drawLine(guide.copy(alpha = 0.4f), Offset(0f, y), Offset(size.width, y), 1.dp.toPx())
+            val text = measurer.measure(formatFixed(s, 1) + "s", labelStyle)
+            drawText(text, topLeft = Offset(4.dp.toPx(), if (s == 0f) y - text.size.height - 1.dp.toPx() else y + 1.dp.toPx()))
+        }
+        val reach = minOf(1f, if (length > 0f) top / length else 1f)
+        drawLine(ink.copy(alpha = 0.6f), Offset(g.x(0f), g.y(0f)), Offset(g.x(reach), g.y(reach * length)), 1.dp.toPx(),
+            pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 4.dp.toPx())))
+        if (playhead != null) drawLine(ink, Offset(g.x(playhead), 0f), Offset(g.x(playhead), size.height), 1.5.dp.toPx())
+        val path = Path()
+        curve.forEachIndexed { i, s -> val x = g.x(i / REMAP_SAMPLES.toFloat()); if (i == 0) path.moveTo(x, g.y(s)) else path.lineTo(x, g.y(s)) }
+        drawPath(path, accent, style = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+        keys.forEachIndexed { i, key ->
+            val at = g.at(key)
+            if (i == chosen) {
+                drawCircle(ink, 8.dp.toPx(), at)
+                drawCircle(accent, 6.dp.toPx(), at)
+            } else drawCircle(ink, 5.dp.toPx(), at)
+        }
+    }
+}
+
+private class RemapGeo(width: Float, height: Float, pad: Float, private val top: Float) {
+    private val left = pad
+    private val right = width - pad
+    private val upper = pad
+    private val bottom = height - pad
+    private val span = (bottom - upper).coerceAtLeast(1f)
+    fun x(t: Float) = left + (right - left) * t
+    fun y(seconds: Float) = bottom - span * seconds / top
+    fun t(x: Float) = ((x - left) / (right - left).coerceAtLeast(1f)).coerceIn(0f, 1f)
+    fun seconds(y: Float) = ((bottom - y) / span * top).coerceIn(0f, top)
+    fun at(key: Keyframe) = Offset(x(key.t), y(key.v.finiteFloat() ?: 0f))
+}
+
+@Composable
 private fun NormalSpeed(state: EditorState, layer: Layer, ai: AiTools, modifier: Modifier) {
     val timed = layer.mediaTimed
-    val speed = remember(layer.node) { (if (timed) layer.normalSpeed() else layer.layerSpeed()).coerceIn(SLOWEST_SPEED, FASTEST_SPEED) }
+    val speed = remember(layer.node, state.sampleMs) { (if (timed) layer.videoTiming.let { it.speed(it.localMs(layer.speedKeyMs(state.sampleMs, state.scene.fps))) } else layer.layerSpeed()).coerceIn(SLOWEST_SPEED, FASTEST_SPEED) }
     val inside = state.sampleMs in (layer.startTime + 1) until layer.endTime
     val before = state.sampleMs < layer.startTime
     val past = state.sampleMs > layer.endTime
     val usable = listOf(before, inside, inside, past)
     val held = remember { arrayOfNulls<Layer>(1) }
+    val anchor = remember { IntArray(1) }
     val speedLabel = stringResource(R.string.a11y_speed)
     val secondsLabel = stringResource(R.string.speed_seconds)
     val video = layer.mediaFill?.video == true && ai.running == null
@@ -186,16 +358,16 @@ private fun NormalSpeed(state: EditorState, layer: Layer, ai: AiTools, modifier:
         if (timed) RetimeButtons(state, usable, Modifier.padding(horizontal = 15.dp).fillMaxWidth().height(36.dp))
         Row(Modifier.padding(horizontal = 15.dp).fillMaxWidth().height(48.dp), verticalAlignment = Alignment.CenterVertically) {
             EffectRuler(rulerTick(speed).toFloat(), 1f, 1f, SpeedTicks.size.toFloat(), true,
-                { held[0] = state.selected }, { tick -> held[0]?.let { state.setVideoSpeed(tickSpeed(tick.roundToInt()), it) } }, state::endGesture,
+                { held[0] = state.selected; anchor[0] = state.sampleMs }, { tick -> held[0]?.let { state.setVideoSpeed(tickSpeed(tick.roundToInt()), it, anchor[0]) } }, state::endGesture,
                 Modifier.weight(1f).fillMaxHeight(), rulerTick(1f).toFloat(), state.settings.vibration)
             SpeedValue(speed, Modifier.padding(start = 8.dp).width(88.dp).height(40.dp)) {
                 state.askNumber(speedLabel, speed, "x", SLOWEST_SPEED, FASTEST_SPEED) { v -> if (v != speed) state.selected?.let { state.setVideoSpeed(steppedSpeed(v), it); state.endGesture() } }
             }
         }
+        StretchRow(state, layer, Modifier.padding(horizontal = 15.dp).fillMaxWidth().height(34.dp))
         if (timed) Row(Modifier.fillMaxWidth().height(34.dp).horizontalScroll(rememberScrollState()).padding(horizontal = 15.dp), Arrangement.spacedBy(6.dp)) {
-            RampChip(stringResource(R.string.smooth_clip), video, layer.aiMarks.any { it.kind == AiKind.Smooth }) { state.playing = false; ai.apply(AiAction.Smooth) }
             RampChip(stringResource(R.string.speed_reverse), video, layer.reverseMark != null) { state.playing = false; ai.apply(AiAction.Reverse) }
-            RampChip(stringResource(R.string.speed_freeze_frame), inside) { state.askNumber(secondsLabel, 2f, "", 0.1f, 30f) { state.freezeFrame(it) } }
+            RampChip(stringResource(R.string.speed_freeze_frame), inside, typed = true) { state.askNumber(secondsLabel, 2f, if (PlatformFeatures.desktop) "s" else "", 0.1f, 30f, confirm = true) { state.freezeFrame(it) } }
             RampChip(stringResource(R.string.speed_keep_pitch), layer.soundUri != null, layer.keepPitch) {
                 state.editSelected { it.copy(node = it.node.with("keepPitch", if (it.keepPitch) null else "true")) }
             }
@@ -216,9 +388,10 @@ internal fun SpeedValue(speed: Float, modifier: Modifier, onClick: (() -> Unit)?
 }
 
 @Composable
-internal fun RampChip(label: String, enabled: Boolean, active: Boolean = false, modifier: Modifier = Modifier, onClick: () -> Unit) {
+internal fun RampChip(label: String, enabled: Boolean, active: Boolean = false, modifier: Modifier = Modifier, typed: Boolean = false, onClick: () -> Unit) {
     Box(modifier.fillMaxHeight().alpha(if (enabled) 1f else 0.35f).clip(RoundedCornerShape(4.dp)).background(if (active) Am.Accent else Am.Button)
-        .clickable(enabled = enabled, onClick = onClick).padding(horizontal = 10.dp), Alignment.Center) {
+        .then(if (typed && PlatformFeatures.desktop) Modifier.typeOnDoubleTap(enabled, onSelect = onClick, onType = onClick) else Modifier.clickable(enabled = enabled, onClick = onClick))
+        .padding(horizontal = 10.dp), Alignment.Center) {
         Text(label, color = if (active) Am.OnAccent else Am.OnDark, maxLines = 1, softWrap = false, autoSize = TextAutoSize.StepBased(8.sp, 12.sp, 0.5.sp))
     }
 }
@@ -279,5 +452,40 @@ private fun RetimeGlyph(index: Int, modifier: Modifier) {
         val tip = if (extend) ax - 3 else ax + 2
         drawLine(Am.OnDark, p(tip, 12f), p(tip + if (extend) 2 else -2, 10f), k)
         drawLine(Am.OnDark, p(tip, 12f), p(tip + if (extend) 2 else -2, 14f), k)
+    }
+}
+
+@Composable
+private fun StretchRow(state: EditorState, layer: Layer, modifier: Modifier) {
+    val inside = state.sampleMs > layer.startTime && state.sampleMs < layer.endTime
+    val past = state.sampleMs > layer.endTime
+    val shrink = stringResource(R.string.a11y_shrink_end_to_playhead)
+    val stretch = stringResource(R.string.a11y_stretch_end_to_playhead)
+    Row(modifier, Arrangement.spacedBy(1.5.dp)) {
+        StretchButton(shrink, inside, true, Modifier.weight(1f).fillMaxHeight()) { state.stretchEndToPlayhead() }
+        StretchButton(stretch, past, false, Modifier.weight(1f).fillMaxHeight()) { state.stretchEndToPlayhead() }
+    }
+}
+
+@Composable
+private fun StretchButton(name: String, enabled: Boolean, inward: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    Box(modifier.alpha(if (enabled) 1f else 0.35f).clip(RoundedCornerShape(4.dp)).background(Am.Button)
+        .clickable(enabled = enabled, role = Role.Button, onClick = onClick).semantics { contentDescription = name }, Alignment.Center) {
+        Canvas(Modifier.size(23.dp)) {
+            val k = size.width / 24
+            fun p(x: Float, y: Float) = Offset(x * k, y * k)
+            fun line(a: Offset, b: Offset) = drawLine(Am.OnDark, a, b, k, StrokeCap.Round)
+            line(p(12f, 1f), p(12f, 23f))
+            if (inward) {
+                line(p(21f, 12f), p(15f, 12f))
+                line(p(15f, 12f), p(17f, 10f))
+                line(p(15f, 12f), p(17f, 14f))
+            } else {
+                line(p(3f, 12f), p(9f, 12f))
+                line(p(9f, 12f), p(7f, 10f))
+                line(p(9f, 12f), p(7f, 14f))
+            }
+        }
+        HoldName(name)
     }
 }

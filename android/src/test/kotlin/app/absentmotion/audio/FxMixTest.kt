@@ -9,7 +9,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.math.PI
 import kotlin.math.abs
-import kotlin.math.pow
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
@@ -101,7 +100,7 @@ class FxMixTest {
         val half = { layer: String -> layer.replace("</audio>", """<gain value="0.5"/></audio>""") }
         val sc = sceneXml(half(audio(1, 0, 2999, false, """speed="1.5"""")), half(audio(2, 0, 1999, false)), half(audio(3, 0, 2499, false, """loop="true" outTime="700"""")))
         val clips = AudioClip.of(sc)
-        val now = OfflineMix({ uri -> ToneSource(if (uri == "tone1") 440.0 else 660.0) }, clips, Resampler.ULTRA, { _, _ -> null }, SafeLimiter(44_100)).use { it(0, 3_000_000) }
+        val now = OfflineMix({ uri -> ToneSource(if (uri == "tone1") 440.0 else 660.0) }, clips, Resampler.ULTRA, { _, _ -> null }, FullScale).use { it(0, 3_000_000) }
         val rate = 44_100
         val block = FloatArray(2048)
         val sources = HashMap<Long, OfflineSource>()
@@ -186,32 +185,19 @@ class FxMixTest {
         assertEquals(0, level(short, 4000, 8000))
     }
 
-    @Test fun thePreviewLimiterNeverExceedsTheCeilingAndLeavesQuietSoundAlone() {
-        val ceiling = 10f.pow(CEILING_DB / 20f)
-        val limiter = SafeLimiter(48_000)
+    @Test fun theMasterNeverExceedsFullScaleAndLeavesQuietSoundAlone() {
         var seed = 99
         var size = 1
         repeat(400) {
             val buf = FloatArray(2 * size) { seed = seed * 1103515245 + 12345; ((seed ushr 8) and 0xffff) / 2048f - 16f }
-            limiter.process(buf, size)
-            assertTrue(buf.all { abs(it) <= ceiling })
+            FullScale.process(buf, size)
+            assertTrue(buf.all { abs(it) <= 1f })
             size = size * 3 % 1021 + 1
         }
-        limiter.reset()
-        val quiet = FloatArray(2 * 4800) { 0.5f * sin(it * 0.01f) }
+        val quiet = FloatArray(2 * 4800) { 0.99f * sin(it * 0.01f) }
         val copy = quiet.copyOf()
-        limiter.process(quiet, 4800)
+        FullScale.process(quiet, 4800)
         assertArrayEquals(copy, quiet, 0f)
-    }
-
-    @Test fun loudClipsAreLimitedInsteadOfClipped() {
-        val loud = """<gain value="1.5"/>"""
-        val sc = sceneXml(audio(1, 0, 1999, false).replace("</audio>", "$loud</audio>"), audio(2, 0, 1999, false).replace("</audio>", "$loud</audio>"))
-        val pcm = OfflineMix({ uri -> ToneSource(if (uri == "tone1") 440.0 else 660.0) }, AudioClip.of(sc), Resampler.ULTRA, { _, _ -> null }, SafeLimiter(44_100)).use { it(0, 2_000_000) }
-        val ceiling = (10f.pow(CEILING_DB / 20f) * 32767).roundToInt()
-        assertTrue(pcm.all { abs(it.toInt()) <= ceiling })
-        assertTrue(level(pcm, 100, 1900) > ceiling - 200)
-        assertTrue(pcm.count { abs(it.toInt()) >= ceiling - 1 } < pcm.size / 20)
     }
 
     @Test fun exportStartingInsideALongClipSoundsAtOnce() {
@@ -260,5 +246,13 @@ class FxMixTest {
         } finally {
             stream.close()
         }
+    }
+
+    @Test fun reverseVoiceWindowCoversWholeResamplingSpan() {
+        val voice = Voice()
+        voice.begin(1000.0, -1.0, 100)
+        assertEquals(901L - Resampler.TAPS, voice.base)
+        assertTrue(voice.size >= 100 + 2 * Resampler.TAPS)
+        assertTrue(voice.win.size >= 2 * voice.size)
     }
 }

@@ -83,10 +83,37 @@ class GroupedAudioTest {
         val clips = AudioClip.of(whole.update(1) { first }.add(second))
         assertEquals(2, clips.map { it.id }.toSet().size)
         val chains = mutableListOf<CountingFx>()
-        OfflineMix({ ToneSource(440.0) }, clips, Resampler.ULTRA, { _, _ -> CountingFx().also { chains += it } }, SafeLimiter(44_100), 44_100)
+        OfflineMix({ ToneSource(440.0) }, clips, Resampler.ULTRA, { _, _ -> CountingFx().also { chains += it } }, FullScale, 44_100)
             .use { it(0, 2_000_000) }
         assertEquals(2, chains.size)
         assertTrue(chains.all { it.frames <= 88_200 + 2048 })
+    }
+
+    @Test fun loopingSoundsWithLateInPointsInsideNestedAssetsDoNotOpenDecodersEarly() {
+        val inner = (0 until 12).joinToString("") {
+            val start = 30_000 + it * 500
+            """<audio id="${30 + it}" src="tone" loop="true" startTime="$start" endTime="${start + 499}"/>"""
+        }
+        val scene = Scene.parse("""
+            <scene width="1080" height="1920" fps="30" totalTime="179999">
+              <embedScene id="1" startTime="1000" endTime="179999" speed="2">
+                <scene width="1080" height="1920" fps="30" retime="off" totalTime="179999">
+                  <embedScene id="2" startTime="4000" endTime="179999">
+                    <scene width="1080" height="1920" fps="30" retime="off" totalTime="179999">$inner</scene>
+                  </embedScene>
+                </scene>
+              </embedScene>
+            </scene>""")
+        var opened = 0
+        val clips = AudioClip.of(scene)
+        assertEquals(12, clips.size)
+        OfflineMix({ opened++; ToneSource(440.0) }, clips, Resampler.ULTRA, master = FullScale)
+            .use { mix ->
+                mix(0, 17_000_000)
+                assertEquals(0, opened)
+                assertTrue(mix(18_000_000, 18_100_000).any { it != 0.toShort() })
+                assertEquals(1, opened)
+            }
     }
 
     @Test fun aGroupedSoundReleasesItsDecoderWhenItEndsNotWhenTheGroupEnds() {

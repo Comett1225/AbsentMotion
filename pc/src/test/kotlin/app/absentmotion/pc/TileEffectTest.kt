@@ -74,4 +74,25 @@ class TileEffectTest {
         val seen = listOf(75, 125, 175, 225).map { x -> image.getRGB(x, 150).let { p -> if (p shr 16 and 255 > 200) "red" else if (p and 255 > 200) "blue" else "other" } }
         assertEquals(listOf("blue", "red", "blue", "red"), seen)
     }
+
+    @Test fun tilesInsideAGroupBeforeWarpFillEdgesWithoutBackgroundGaps() {
+        val white = picture(true)
+        val pin = """<effect id="absent.pinchbulge" hidden="false"><property name="center" type="vec2" value="0,0"/><property name="radius" type="float" value="1"/><property name="strength" type="float" value="0.6"/></effect>"""
+        val child = layer(white, """<location value="150,150,0"/>""", tile(0.5f, true) + pin, "300,300")
+        val image = render(white, """<embedScene id="10" label="Group" startTime="0" endTime="1000"><transform><location value="150,150,0"/></transform>
+            <scene width="300" height="300" fps="30" totalTime="1000" bgcolor="#00000000">$child</scene></embedScene>""")
+        assertEquals(0, count(image, 5, 295) { p -> minOf(p shr 16 and 255, p shr 8 and 255, p and 255) < 250 })
+    }
+
+    @Test fun tilesDrawnAtAQuarterOfTheProjectSizeMeetWithoutBackgroundLines() {
+        val effects = listOf(tile(0.3f, true), """<effect id="absent.tiles" hidden="false"><property name="mirror" type="bool" value="true"/></effect>""")
+        for (effect in effects) {
+            val image = DesktopEngine(root.resolve("shared/assets"), root).use { engine ->
+                engine.setScene(Scene.parse("""<scene width="300" height="300" fps="30" totalTime="1000" bgcolor="#ff000000"><shape id="1" startTime="0" endTime="1000" fillType="color" s=".rect">
+                    <transform><location value="150.3,150.6,0"/></transform><property name="size" type="vec2" value="40,30"/><fillColor value="#ffffffff"/>$effect</shape></scene>"""), null)
+                engine.render(0, 75, 75)
+            }
+            assertEquals(effect, 0, count(image, 0, 75) { p -> maxOf(p shr 16 and 255, p shr 8 and 255, p and 255) < 230 })
+        }
+    }
 }

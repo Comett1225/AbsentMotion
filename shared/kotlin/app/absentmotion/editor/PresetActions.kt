@@ -53,12 +53,18 @@ suspend fun EditorState.savePreset(store: PresetStore): SavedPreset? {
 
 fun EditorState.applyPreset(preset: SavedPreset) {
     val id = selectedId ?: return
-    val from = preset.layer ?: return
+    val from = scene.layer(id)?.let { preset.layerFor(it.kind) } ?: preset.layer ?: return
     edit { s -> s.update(id) { applyPreset(it, from, preset.id) } }
 }
 
 internal fun Scene.applyPresetToLayers(ids: Set<Long>, preset: Layer, presetId: String? = null): Scene =
     layers.filter { it.id in ids }.fold(this) { scene, layer -> scene.update(layer.id) { applyPreset(it, preset, presetId) } }
+
+internal fun Scene.applyPresetToLayers(ids: Set<Long>, preset: SavedPreset): Scene =
+    layers.filter { it.id in ids }.fold(this) { scene, layer ->
+        val from = preset.layerFor(layer.kind) ?: return@fold scene
+        scene.update(layer.id) { applyPreset(it, from, preset.id) }
+    }
 
 fun applyPreset(target: Layer, preset: Layer, presetId: String? = null): Layer {
     val retimed = target.withPresetSpeed(preset)

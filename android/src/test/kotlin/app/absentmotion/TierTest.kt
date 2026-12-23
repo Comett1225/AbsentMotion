@@ -42,6 +42,25 @@ class TierTest {
         }
     }
 
+    @Test fun everyKindOfGlobalStateCanBeReadFromAnEarlierSnapshot() {
+        val earlier = androidx.compose.runtime.snapshots.Snapshot.takeSnapshot()
+        try {
+            val number = globalState { androidx.compose.runtime.mutableIntStateOf(3) }
+            val list = globalState { androidx.compose.runtime.mutableStateListOf("a") }
+            val map = globalState { androidx.compose.runtime.mutableStateMapOf("k" to 1) }
+            assertEquals(3, earlier.enter { number.intValue })
+            earlier.enter { list.toList() + map.keys }
+            assertEquals(listOf("a"), list.toList())
+            assertEquals(1, map["k"])
+            number.intValue = 4
+            list += "b"
+            assertEquals(4, number.intValue)
+            assertEquals(listOf("a", "b"), list.toList())
+        } finally {
+            earlier.dispose()
+        }
+    }
+
     @Test fun onlyPhonesUnderThreeGigabytesAreWarned() {
         assertTrue(lowMemory(1_900_000_000L))
         assertFalse(lowMemory(2_800_000_000L))

@@ -211,7 +211,8 @@ class ImporterTest {
         val moved = inner[0].id
         assertTrue(moved != 5L)
         assertEquals(5L, top[0].id)
-        assertEquals(listOf("$moved", "$moved", "$moved"), listOf("parent", "pathLayer", "noiseId").map { inner[1].node[it] })
+        assertEquals(listOf("$moved", "$moved", "5"), listOf("parent", "pathLayer", "noiseId").map { inner[1].node[it] })
+        assertEquals("5", inner[0].node["noiseId"])
         assertEquals("t fade 100 0 0 $moved", inner[1].node["genIn"])
         assertEquals("t fade 100 0 0 6", inner[2].node["genOut"])
     }

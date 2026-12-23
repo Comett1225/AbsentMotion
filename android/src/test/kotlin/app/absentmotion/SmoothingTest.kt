@@ -49,6 +49,13 @@ class SmoothingTest {
         assertEquals(Smoothing(FrameInterpolation.Blend), settingsFromJson(broken, ExportSettings(1080, 30)).smoothing)
     }
 
+    @Test fun hardwareInterpolationSurvivesTheSettingsRoundTrip() {
+        val chosen = ExportSettings(720, 60, hardwareInterpolation = true)
+        val loaded = settingsFromJson(JSONObject(settingsToJson(chosen).toString()), ExportSettings(1080, 30))
+        assertTrue(loaded.hardwareInterpolation)
+        assertFalse(settingsFromJson(JSONObject(), ExportSettings(1080, 30)).hardwareInterpolation)
+    }
+
     @Test fun onlyOpticalFlowLowAndHighChangeTheFlowSettings() {
         val medium = floatArrayOf(4f, 5f, 6f, 1f, 0.15f, 4f)
         for (level in SmoothLevel.entries) assertArrayEquals(medium, Smoothing(FrameInterpolation.Blend, level).flowParams(medium), 0f)

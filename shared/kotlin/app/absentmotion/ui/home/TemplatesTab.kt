@@ -1,6 +1,7 @@
 package app.absentmotion.ui.home
 
 import app.absentmotion.platform.BitmapFactory
+import app.absentmotion.ui.AppDialog
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -27,7 +28,6 @@ import androidx.compose.foundation.lazy.grid.items as gridItems
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -82,12 +82,12 @@ private val Grey get() = Am.HomeDim
 private val FactText get() = Am.HomeDim
 
 @Composable
-fun TemplatesTab(version: Int, onTemplate: (String) -> Unit, onProject: (Scene) -> Unit, modifier: Modifier = Modifier, query: String = "", engine: (() -> app.absentmotion.engine.EngineThread)? = null) {
+fun TemplatesTab(version: Int, onTemplate: (String) -> Unit, onProject: (Scene) -> Unit, modifier: Modifier = Modifier, query: String = "", engine: (() -> app.absentmotion.engine.EngineThread)? = null, presetsOnly: Boolean = false) {
     val context = LocalContext.current
     val templates = remember { TemplateStore(context) }
     val presets = remember { PresetStore(context) }
     val scope = rememberCoroutineScope()
-    var sub by rememberSaveable { mutableIntStateOf(0) }
+    var sub by rememberSaveable { mutableIntStateOf(if (presetsOnly) 1 else 0) }
     var rev by remember { mutableIntStateOf(0) }
     var menu by remember { mutableStateOf<String?>(null) }
     var renaming by remember { mutableStateOf<Pair<String, String>?>(null) }
@@ -99,10 +99,15 @@ fun TemplatesTab(version: Int, onTemplate: (String) -> Unit, onProject: (Scene) 
     val wide = LocalWide.current || LocalTablet.current
 
     Column(modifier.fillMaxSize()) {
+        if (presetsOnly) {
+            Spacer(Modifier.height(8.dp))
+            PresetTools(savedPresets.isNotEmpty()) { rev++ }
+        } else {
         Spacer(Modifier.height(if (wide) 8.dp else 24.dp))
         Row(Modifier.padding(start = 16.dp), horizontalArrangement = Arrangement.spacedBy(if (wide) 8.dp else 12.dp)) {
             SubChip(stringResource(R.string.template_my_templates), sub == 0, wide) { sub = 0; menu = null }
             SubChip(stringResource(R.string.template_my_presets), sub == 1, wide) { sub = 1; menu = null }
+        }
         }
         Spacer(Modifier.height(13.dp))
         Box(Modifier.weight(1f).fillMaxWidth()) {
@@ -139,7 +144,7 @@ fun TemplatesTab(version: Int, onTemplate: (String) -> Unit, onProject: (Scene) 
                     val presetCard: @Composable (SavedPreset, Modifier) -> Unit = { p, itemModifier ->
                         Card(itemModifier.heightIn(min = 96.dp), onClick = null) {
                             Box(Modifier.padding(8.dp).size(80.dp).clip(RoundedCornerShape(8.dp)).checkerboard(5.dp)) {
-                                rememberPresetPicture(p, engine)?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) }
+                                rememberPresetPicture(p, engine, PresetPreview.media.takeIf { presetsOnly })?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) }
                             }
                             Text(p.title, Modifier.weight(1f).padding(start = 8.dp), color = Am.Navy, fontSize = 17.sp, lineHeight = 20.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
                             Menu(
@@ -175,7 +180,7 @@ fun TemplatesTab(version: Int, onTemplate: (String) -> Unit, onProject: (Scene) 
         )
     }
     confirm?.let { (title, action) ->
-        AlertDialog(
+        AppDialog(
             onDismissRequest = { confirm = null },
             title = { Text(stringResource(title), color = Am.Navy) },
             dismissButton = { DialogPill(stringResource(R.string.cancel), primary = false) { confirm = null } },
@@ -281,12 +286,12 @@ private fun Menu(open: Boolean, onOpen: (Boolean) -> Unit, vararg rows: Pair<Pai
 }
 
 @Composable
-internal fun rememberPresetPicture(preset: SavedPreset, engine: (() -> app.absentmotion.engine.EngineThread)?): ImageBitmap? {
+internal fun rememberPresetPicture(preset: SavedPreset, engine: (() -> app.absentmotion.engine.EngineThread)?, on: app.absentmotion.model.MediaDeclaration? = null): ImageBitmap? {
     val context = LocalContext.current
-    val picture by produceState<ImageBitmap?>(null, preset, engine != null) {
+    val picture by produceState<ImageBitmap?>(null, preset, engine != null, on) {
         value = engine?.let { make ->
             try {
-                withContext(Dispatchers.IO) { decodeCommunityThumb(app.absentmotion.library.presetCardPicture(context, preset, make())) }
+                withContext(Dispatchers.IO) { decodeCommunityThumb(app.absentmotion.library.presetCardPicture(context, preset, make(), on)) }
             } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { null }
         }
     }
@@ -311,7 +316,7 @@ internal fun decodeThumbnail(file: File, limit: Int = 512): ImageBitmap? = try {
 @Composable
 private fun RenameDialog(title: String, onDone: (String) -> Unit, onDismiss: () -> Unit) {
     var text by remember { mutableStateOf(title) }
-    AlertDialog(
+    AppDialog(
         onDismissRequest = onDismiss, title = { Text(stringResource(R.string.rename), color = Am.Navy) },
         text = {
             BasicTextField(

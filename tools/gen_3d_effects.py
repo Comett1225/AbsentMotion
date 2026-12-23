@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -85,6 +86,10 @@ float4 tiled(float2 uv, float2 face) {
     float t = radians(texAngle);
     q = float2(cos(t) * q.x + sin(t) * q.y, cos(t) * q.y - sin(t) * q.x) * float2(texRepeatX, texRepeatY) + 0.5 - texOffset - texAnchor * (0.5 * float2(texRepeatX, texRepeatY) + 0.5);
     float2 f = fract(q);
+    if (texAnchor > 0.5) {
+        if (texRepeatX <= 0.0 && texOffset.x == 0.0) f.x = 1.0;
+        if (texRepeatY <= 0.0 && texOffset.y == 0.0) f.y = 1.0;
+    }
     if (texMirror > 0.5) f = mix(f, 1.0 - f, mod(floor(q), 2.0));
     f = (f - 0.5) * texCrop + 0.5;
     if (f.x < 0.0 || f.y < 0.0 || f.x > 1.0 || f.y > 1.0) return float4(0.0);
@@ -561,8 +566,10 @@ ORDER = ["cube", "box", "hollowbox", "cylinder", "ellipsoid", "torus", "pyramid"
 STANDARD_STYLE = {"id": "style", "label": "Style", "type": "choice", "default": 0, "options": ["Classic", "Standard"], "when": {"style": [1]}}
 STANDARD_EXTRA = {"tunnel": [{"id": "wrapStyle", "label": "Style", "type": "choice", "default": 0, "options": ["Classic", "Standard"], "when": {"wrapStyle": [2]}},
                              dict(number("depth", "Depth", 0.3, 0, 100), when={"wrapStyle": [1]})],
-                  "flip": [dict(number("alZ", "Position Z", 0, -100000, 100000), when={"style": [1]})],
-                  "rasterextrude": [dict({"id": "alLight", "label": "Direction", "type": "point", "default": [75, -75], "min": -100000, "max": 100000, "step": 1}, when={"style": [1]}),
+                  "flip": [dict(number("alZ", "Position Z", 0, -100000, 100000), when={"style": [1]}),
+                           dict(number("depthTravel", "Depth Travel", 0, -10, 10), when={"style": [0]}, section="advanced")],
+                  "rasterextrude": [dict(number("alZ", "Position Z", 500, -100000, 100000, 1), when={"style": [1]}),
+                                    dict({"id": "alLight", "label": "Direction", "type": "point", "default": [75, -75], "min": -100000, "max": 100000, "step": 1}, when={"style": [1]}),
                                     dict(number("alElev", "Elevation", 100, -100000, 100000, 0.1), when={"style": [1]})]}
 
 STANDARD = {
@@ -592,11 +599,12 @@ STANDARD = {
     ],
     'rasterextrude': [
         ('uniform float scale;\n',
-         'uniform float scale;\nuniform float style;\nuniform float2 alLight;\nuniform float alElev;\n'),
+         'uniform float scale;\nuniform float style;\nuniform float alZ;\nuniform float2 alLight;\nuniform float alElev;\n'),
         ('float alpha(float2 q, float2 h) {',
-         'float4 alShade(float4 c, float3 n) {\n    float3 l = normalize(float3(alLight, -4.1 * alElev));\n    float d = max(dot(n, l), 0.0);\n    float g = shine * pow(d, max(glossiness, 0.0001));\n    float3 lc = float3(lightColor.rgb);\n    return float4(c.rgb * (shading * mix(d, 1.0, ambient) * (1.0 - 0.1 * shine) * (1.0 - g)) * lc + g * lc * c.a, c.a);\n}\n\nfloat alpha(float2 q, float2 h) {'),
-        ('    c = shade(c, normalize(m * n), -rw);\n',
-         '    c = style > 0.5 ? alShade(c, normalize(m * n)) : shade(c, normalize(m * n), -rw);\n'),
+         'float4 alShade(float4 c, float3 n) {\n    float3 l = normalize(float3(alLight, -4.1 * alElev));\n    float d = max(dot(n, l), 0.0);\n    float g = shine * pow(d, max(glossiness, 0.0001));\n    float3 lc = float3(lightColor.rgb);\n    return float4(c.rgb * (shading * mix(d, 1.0, ambient) * (1.0 - 0.1 * shine) * (1.0 - g)) * lc + g * lc * c.a, c.a);\n}\n\n'
+         'float alpha(float2 q, float2 h) {'),
+        ('half4 main(float2 coord) {\n',
+         'half4 alExtrude(float2 coord) {\n    float sc = max(scale / 0.97, 0.005);\n    float f = 5.80 * size.x * sc;\n    float zc = (alZ + 100.0) / 100.0;\n    float3 h = float3(0.5, 0.5 * size.y / max(size.x, 1.0), max(depth / 0.3, 0.005));\n    float3 rw = normalize(float3((coord - size * 0.5 - position) / f, 1.0));\n    float3x3 m = orient * turn();\n    float3 ro = float3(0.0, 0.0, -zc) * m;\n    float3 rd = rw * m;\n    float3 inv = 1.0 / max(abs(rd), float3(0.000001)) * sign(rd + 0.0000001);\n    float3 t1 = (-h - ro) * inv;\n    float3 t2 = (h - ro) * inv;\n    float3 lo = min(t1, t2);\n    float3 hi = max(t1, t2);\n    float t0 = max(max(lo.x, lo.y), max(lo.z, 0.0));\n    float tEnd = min(hi.x, min(hi.y, hi.z));\n    if (t0 >= tEnd) return half4(0.0);\n    float3 p = ro + rd * t0;\n    float4 tex = pic(p.xy / h.xy * 0.5 + 0.5);\n    if (tex.a < 0.5) {\n        float steps = clamp(ceil(length(rd.xy) * (tEnd - t0) * size.x * sc), 64.0, 160.0);\n        float dt = (tEnd - t0) / steps;\n        for (int i = 1; i <= 160; i++) {\n            if (float(i) > steps) break;\n            float t = t0 + dt * float(i);\n            if (alpha((ro + rd * t).xy, h.xy) > 0.5) {\n                float lo2 = t - dt;\n                float hi2 = t;\n                for (int k = 0; k < 6; k++) {\n                    float mid = 0.5 * (lo2 + hi2);\n                    if (alpha((ro + rd * mid).xy, h.xy) > 0.5) hi2 = mid; else lo2 = mid;\n                }\n                float3 q = ro + rd * hi2;\n                float w = max(1.5 * zc / f, 0.0001);\n                float2 g = float2(alpha(q.xy + float2(w, 0.0), h.xy) - alpha(q.xy - float2(w, 0.0), h.xy),\n                                  alpha(q.xy + float2(0.0, w), h.xy) - alpha(q.xy - float2(0.0, w), h.xy));\n                float3 wn = length(g) > 0.0001 ? float3(-normalize(g), 0.0) : float3(0.0, 0.0, -1.0);\n                float4 s = pic(q.xy / h.xy * 0.5 + 0.5);\n                return half4(alShade(float4(s.rgb / max(s.a, 0.0001), 1.0), normalize(m * wn)));\n            }\n        }\n    }\n    float e = max(1.5 / f, 0.0001);\n    float3 n;\n    if (abs(p.z) > h.z - e) {\n        n = float3(0.0, 0.0, sign(p.z));\n    } else {\n        float ax = abs(p.x / h.x), ay = abs(p.y / h.y);\n        n = ax >= ay ? float3(sign(p.x), 0.0, 0.0) : float3(0.0, sign(p.y), 0.0);\n    }\n    float4 c = float4(tex.rgb / max(tex.a, 0.0001), 1.0);\n    return half4(alShade(c, normalize(m * n)) * tex.a);\n}\n\nhalf4 main(float2 coord) {\n    if (style > 0.5) return alExtrude(coord);\n'),
     ],
     'starprism': [
         ('uniform float scale;\n',
@@ -608,7 +616,9 @@ STANDARD = {
         ('uniform float scale;\n',
          'uniform float scale;\nuniform float style;\nuniform float alZ;\nuniform float sourceInset;\n'),
         ('    float3 pv = float3(pivot / unit, pivotDepth);\n    float3 ro = (float3(0.0, 0.0, -dist) - pv) * m;\n',
-         '    float3 pv = float3(pivot / unit, pivotDepth);\n    if (style > 0.5) {\n        float3 bh = float3(h * (1.0 - sourceInset), 0.01);\n        float3 rl = (float3(0.0, 0.0, -dist - alZ) - pv) * m + pv;\n        float3 rdl = rw * m;\n        float3 inv = 1.0 / max(abs(rdl), float3(0.000001)) * sign(rdl + 0.0000001);\n        float3 lo = min((-bh - rl) * inv, (bh - rl) * inv);\n        float3 hi = max((-bh - rl) * inv, (bh - rl) * inv);\n        float tn = max(max(lo.x, lo.y), lo.z);\n        if (tn > min(min(hi.x, hi.y), hi.z) || tn <= 0.0) return half4(0.0);\n        float3 q = rl + rdl * tn;\n        bool face = lo.z >= max(lo.x, lo.y);\n        bool horizontalEdge = lo.y > lo.x;\n        float2 uv = face ? q.xy / h : horizontalEdge ? -q.zx / float2(bh.z, h.x) : float2(-q.y / h.y, q.z / bh.z);\n        float4 c = tex(uv * 0.5 + 0.5, h);\n        if (face && rdl.z < 0.0 && back > 1.5) c = float4(backColor.rgb * backColor.a, backColor.a);\n        else if (face && rdl.z < 0.0 && back > 0.5) c = tex(float2(0.5 - q.x / h.x * 0.5, 0.5 + q.y / h.y * 0.5), h);\n        float3 normal = face ? float3(0.0, 0.0, -sign(rdl.z)) : horizontalEdge ? float3(0.0, sign(q.y), 0.0) : float3(sign(q.x), 0.0, 0.0);\n        return half4(shade(c, normalize(m * normal), -rw));\n    }\n    float3 ro = (float3(0.0, 0.0, -dist) - pv) * m;\n'),
+         '    float3 pv = float3(pivot / unit, pivotDepth);\n    if (style > 0.5) {\n        float3 bh = float3(h * (1.0 - sourceInset), 0.01);\n        float3 rl = (float3(0.0, 0.0, -dist - alZ) - pv) * m + pv;\n        float3 rdl = rw * m;\n        float3 inv = 1.0 / max(abs(rdl), float3(0.000001)) * sign(rdl + 0.0000001);\n        float3 lo = min((-bh - rl) * inv, (bh - rl) * inv);\n        float3 hi = max((-bh - rl) * inv, (bh - rl) * inv);\n        float tn = max(max(lo.x, lo.y), lo.z);\n        if (tn > min(min(hi.x, hi.y), hi.z) || tn <= 0.0) return half4(0.0);\n        float3 q = rl + rdl * tn;\n        bool face = lo.z >= max(lo.x, lo.y);\n        bool horizontalEdge = lo.y > lo.x;\n        float2 uv = face ? q.xy / h : horizontalEdge ? -q.zx / float2(bh.z, h.x) : float2(-q.y / h.y, q.z / bh.z);\n        float4 c = tex(uv * 0.5 + 0.5, h);\n        if (face && rdl.z < 0.0 && back > 1.5) c = float4(backColor.rgb * backColor.a, backColor.a);\n        else if (face && rdl.z < 0.0 && back > 0.5) c = tex(float2(0.5 - q.x / h.x * 0.5, 0.5 + q.y / h.y * 0.5), h);\n        float3 normal = face ? float3(0.0, 0.0, -sign(rdl.z)) : horizontalEdge ? float3(0.0, sign(q.y), 0.0) : float3(sign(q.x), 0.0, 0.0);\n        return half4(shade(c, normalize(m * normal), -rw));\n    }\n    float travel = depthTravel * (1.0 - m[2].z);\n    float3 ro = (float3(0.0, 0.0, -dist - travel) - pv) * m;\n'),
+        ('uniform float pivotDepth;\n',
+         'uniform float pivotDepth;\nuniform float depthTravel;\n'),
     ],
     'tunnel': [
         ('uniform float scale;\n',
@@ -625,7 +635,9 @@ ALIGHT_PARAMS = [{"id": "alight", "label": "Style", "type": "choice", "default":
                  dict(number("alElev", "Elevation", 100, -100000, 100000, 0.1), when={"alight": [1]})]
 
 ALIGHT_EXTRA = {"octahedron": [dict(number("alHeight", "Height", 1, 0.0001, 100000), when={"alight": [1]})],
-                "cube": [dict(number("alHeight", "Height", 1, 0.0001, 100000), when={"alight": [1]}), dict(number("alDepth", "Depth", 1, 0.0001, 100000), when={"alight": [1]})],
+                "cube": [dict(angle("orient" + k, "Orientation " + g, 0), when={"alight": [1]}) for k, g in (("A", "\u03b1"), ("B", "\u03b2"), ("G", "\u03b3"))] +
+                        [dict(number("alHeight", "Height", 1, 0.01, 10, 0.001), when={"alight": [1]}), dict(number("alDepth", "Depth", 1, 0.01, 10, 0.001), when={"alight": [1]}),
+                         {"id": "alShading", "label": "Shading", "type": "choice", "default": 1, "options": ["Flat", "Point Light", "Directional Light"], "when": {"alight": [1]}, "section": "light"}],
                 "box": [{"id": "faceStyle", "label": "Style", "type": "choice", "default": 0, "options": ["Classic", "Standard"], "when": {"faceStyle": [2]}},
                         {"id": "lightStyle", "label": "Style", "type": "choice", "default": 0, "options": ["Classic", "Standard"], "when": {"lightStyle": [2]}}]}
 
@@ -652,7 +664,11 @@ INSET_BOX = """half4 insetBox(float3 ro, float3 rd, float3x3 m) {
 
 """
 
-ALIGHT_POST = {"pyramid": [("    float4 col = alShade(surface(p, n), normalize(m * n));", "    float4 col = alShade(surfaceV(p, n, rd), normalize(m * n));")],
+ALIGHT_POST = {"cube": [("float4 alShade(float4 c, float3 n) {\n", "float4 alShade(float4 c, float3 n) {\n    if (alShading < 0.5) return c;\n")],
+               "pyramid": [("    float4 col = alShade(surface(p, n), normalize(m * n));", "    float4 col = alShade(surfaceV(p, n, rd), normalize(m * n));")],
+               "heart": [("half4 alMain(float2 coord) {\n    float f = size.y;", "half4 alMain(float2 coord) {\n    if (smoothing <= 0.0) return half4(0.0);\n    float f = size.y;")],
+               "spherize": [("    if (alight > 0.5) return alMain(coord);\n    float unit = max(min(size.x, size.y) * 0.5 * scale, 0.5);",
+                             "    if (alight > 0.5) return alMain(coord);\n    if (projection > 0.5 && texAnchor > 0.5 && perspective < 0.001) {\n        float unit = max(min(size.x, size.y) * 0.5 * scale, 0.5);\n        float2 d = (coord - size * 0.5 - position) / unit;\n        float r2 = dot(d, d);\n        if (r2 > 1.0) return half4(0.0);\n        float3 nw = float3(d, -sqrt(max(1.0 - r2, 0.0)));\n        float3 q = normalize(nw * (orient * turn()));\n        return half4(shade(surface(q, q), nw, float3(0.0, 0.0, -1.0)));\n    }\n    float unit = max(min(size.x, size.y) * 0.5 * scale, 0.5);")],
                "box": [("uniform float lightStyle;\n", "uniform float lightStyle;\nuniform float sourceInset;\n"),
                        ("float4 alShade(float4 c, float3 n) {\n",
                         "float4 alShade(float4 c, float3 n) {\n    if (lightStyle > 0.5) return float4(min(c.rgb * c.rgb / max(c.a, 0.0001) * 1.49, float3(c.a)), c.a);\n"),
@@ -712,12 +728,18 @@ def edged(main, hard=False):
 
 
 ALIGHT = {
-    "cube": [("float bound() { return edge * 1.7321; }",
+    "cube": [("float3x3 turn() {\n    float3 a = radians(float3(rotX, rotY, rotZ));\n", "float3x3 euler(float3 d) {\n    float3 a = radians(d);\n"),
+             ("float4 pic(float2 uv) {", "float3x3 turn() { return alight > 0.5 ? euler(float3(orientA, orientB, orientG)) * euler(float3(rotX, rotY, rotZ)) : euler(float3(rotX, rotY, rotZ)); }\n\nfloat4 pic(float2 uv) {"),
+             ("float4 tex(float2 uv, float2 face) { return texMode < 0.5 ?", "float4 tex(float2 uv, float2 face) { return texMode < 0.5 && alight < 0.5 ?"),
+             ("float4 wrap(float2 uv) { return texMode < 0.5 ?", "float4 wrap(float2 uv) { return texMode < 0.5 && alight < 0.5 ?"),
+             ("float bound() { return edge * 1.7321; }",
               "float3 dims() { return alight > 0.5 ? float3(edge, alHeight, alDepth) : float3(edge); }\nfloat bound() { return alight > 0.5 ? length(dims()) : edge * 1.7321; }"),
              ("float map(float3 p) { return sdRoundBox(p, float3(edge), smoothing * edge * 0.5); }",
               "float map(float3 p) { float3 h = dims(); return sdRoundBox(p, h, smoothing * min(h.x, min(h.y, h.z)) * 0.5); }"),
              ("float4 surface(float3 p, float3 n) { return boxFace(p, n, float3(edge)); }",
-              "float4 surface(float3 p, float3 n) { return boxFace(p / dims(), n, float3(1.0)); }")],
+              "float4 surface(float3 p, float3 n) { return boxFace(p / dims(), n, float3(1.0)); }"),
+             ("    float2 f = fract(q);\n", "    if (alight > 0.5) q = (q - 0.5) * texCrop + 0.5;\n    float2 f = fract(q);\n"),
+             ("    f = (f - 0.5) * texCrop + 0.5;\n", "    if (alight < 0.5) f = (f - 0.5) * texCrop + 0.5;\n")],
     "ellipsoid": [("float3 radii() { return radius * float3(1.0, squeezeRatio, flattenRatio); }",
                    "float3 radii() { return radius * (alight > 0.5 ? float3(squeezeRatio, flattenRatio, 1.0) : float3(1.0, squeezeRatio, flattenRatio)); }"),
                   ("    float3 q = normalize(p / radii());", "    float3 q = normalize(alight > 0.5 ? p : p / radii());")],
@@ -766,7 +788,9 @@ ALIGHT = {
                'float4 surface(float3 p, float3 n) {\n    if (alight > 0.5) {\n        float3 q = float3(p.x, -p.y - 0.5011, p.z - 0.0036) / (heartSize / 15.0 * 1.0055);\n        return pic(fract(float2((q.x < 0.0 ? -1.0 : 1.0) * (0.1182 - 6.14 * atan(1.2 * abs(q.x), 0.5 - q.z) / (2.0 * PI)), 0.5326 - 0.169 * q.y)));\n    }\n    return front(p, n, heartSize * 0.62);\n}')],
     "box": [("float3 dims() { float side", "float3 dims() { if (alight > 0.5) return float3(width, height, depth); float side"),
             ("float4 surface(float3 p, float3 n) { return boxFace(p, n, dims()); }",
-             "float4 surface(float3 p, float3 n) { return boxFace(p, n, alight > 0.5 && faceStyle < 0.5 ? float3(1.0) : dims()); }")],
+             "float4 surface(float3 p, float3 n) { return boxFace(p, n, alight > 0.5 && faceStyle < 0.5 ? float3(1.0) : dims()); }"),
+            ("    float2 f = fract(q);\n", "    if (alight > 0.5 && faceStyle > 0.5) q = (q - 0.5) * texCrop + 0.5;\n    float2 f = fract(q);\n"),
+            ("    f = (f - 0.5) * texCrop + 0.5;\n", "    if (alight < 0.5 || faceStyle < 0.5) f = (f - 0.5) * texCrop + 0.5;\n")],
 }
 
 
@@ -818,6 +842,44 @@ float3 normal(float3 p, float e) {
     return normalize(k.xyy * map(p + k.xyy * e) + k.yyx * map(p + k.yyx * e) + k.yxy * map(p + k.yxy * e) + k.xxx * map(p + k.xxx * e));
 }
 """
+
+
+CUBE_ORDER = ["orientA", "orientB", "orientG", "rotX", "rotY", "rotZ", "edge", "alHeight", "alDepth", "texCrop", "smoothing", "position", "alZ", "scale",
+              "perspective", "alShading", "shading", "shine", "glossiness", "ambient", "lightColor", "alLight", "alElev", "light", "lighting", "lightHeight",
+              "texMode", "texRepeatX", "texRepeatY", "texMirror", "texAngle", "texOffset", "texAnchor", "style", "alight"]
+CLASSIC = {"alight": [0]}
+CUBE_STANDARD = {
+    "rotX": {"default": 0, "legacyDefault": -20}, "rotY": {"default": 0, "legacyDefault": -35},
+    "edge": {"label": "Width", "default": 1, "legacyDefault": 0.7, "min": 0.01, "max": 10, "step": 0.001},
+    "texCrop": {"label": "Crop", "min": 0.01, "slider": [0.01, 2], "section": None},
+    "smoothing": {"default": 0, "legacyDefault": 0.15, "when": CLASSIC},
+    "position": {"default": [0, 100], "legacyDefault": [0, 0]},
+    "scale": {"min": 0},
+    "perspective": {"when": CLASSIC},
+    "shading": {"label": "Light Intensity", "default": 1, "legacyDefault": 0.6, "max": 2, "percent": True},
+    "shine": {"default": 0.8, "legacyDefault": 0.3},
+    "glossiness": {"label": "Specularity", "default": 30, "legacyDefault": 15, "slider": [1, 150]},
+    "ambient": {"default": 0.1, "legacyDefault": 0.03, "slider": [0, 1]},
+    "lightColor": {"label": "Color"},
+    "alLight": {"section": "light"},
+    "alElev": {"section": "light", "slider": [-100, 800]},
+    "light": {"when": CLASSIC}, "lighting": {"default": 1, "legacyDefault": 0, "when": CLASSIC},
+    "lightHeight": {"when": {"alight": [0], "lighting": [1, 2]}},
+    "texMode": {"default": 1, "legacyDefault": 0, "when": CLASSIC},
+    "style": {"default": 1, "legacyDefault": 0, "when": {"alight": [0], "style": [1]}},
+    "alight": {"default": 1, "legacyDefault": 0, "when": CLASSIC},
+}
+
+
+def standard_cube(params):
+    tiled = {"when": {"texMode": [1, 2], "alight": [0]}}
+    by = {p["id"]: p for p in params}
+    assert sorted(by) == sorted(CUBE_ORDER)
+    out = []
+    for key in CUBE_ORDER:
+        p = dict(by[key], **CUBE_STANDARD.get(key, tiled if key in ("texRepeatX", "texRepeatY", "texMirror", "texAngle", "texOffset", "texAnchor") else {}))
+        out.append({k: v for k, v in p.items() if v is not None})
+    return out
 
 
 def alight_solid(key, name, description, dims, code, steps=128):
@@ -879,7 +941,7 @@ float map(float3 p) {
 float bound() { return max(starOuter(), abs(depth * starSize / 100.0)) / 100.0 + 0.01; }
 float4 surface(float3 p, float3 n) {
     float3 q = p * 100.0;
-    float th = 1.52 * starSize;
+    float th = 1.50 * starSize;
     return wrap(float2(0.5 + q.x / (th * size.x / size.y), 0.5 + q.y / th));
 }
 """)
@@ -939,6 +1001,22 @@ def alightened(sksl, edits, steps, hard=False):
     return sksl.replace(head + " {\n    if (alight > 0.5) return alMain(coord); {", head + " {\n    if (alight > 0.5) return alMain(coord);", 1)
 
 
+LOCAL = """float unitPx() { return sqrt(abs(fromLayer[0][0] * fromLayer[1][1] - fromLayer[1][0] * fromLayer[0][1])); }
+float2 frame() { return layer * unitPx(); }
+half4 look(float2 p) { return image.eval((fromLayer * float3(p / unitPx(), 1.0)).xy); }
+"""
+
+
+def local(sksl):
+    head = "uniform float2 size;\n"
+    assert sksl.count(head) == 1 and sksl.count("half4 main(float2 coord) {") == 1
+    lines = sksl.replace(head, head + "uniform float2 layer;\nuniform float3x3 toLayer;\nuniform float3x3 fromLayer;\n").split("\n")
+    n = max(i for i, line in enumerate(lines) if line.startswith("uniform ") or line.startswith("layout(color) uniform ")) + 1
+    body = re.sub(r"\bsize\b", "frame()", "\n".join(lines[n:])).replace("image.eval(", "look(")
+    body = body.replace("half4 main(float2 coord) {", "half4 main(float2 xy) {\n    float2 coord = (toLayer * float3(xy, 1.0)).xy * unitPx();")
+    return "\n".join(lines[:n]) + "\n" + LOCAL + body
+
+
 def main():
     found = {key: (name, description, params, sksl) for key, name, description, params, sksl in EFFECTS}
     assert sorted(found) == sorted(ORDER)
@@ -960,7 +1038,10 @@ def main():
             for before, after in ALIGHT_POST.get(key, []):
                 assert sksl.count(before) == 1, before
                 sksl = sksl.replace(before, after)
-        effect = {"id": key, "name": name, "category": "3d", "since": SINCE, "description": description, "params": params, "sksl": sksl}
+        if key == "cube":
+            params = standard_cube(params)
+            description = "Wraps the layer onto every face of a box you can turn in 3D, with light and depth."
+        effect = {"id": key, "name": name, "category": "3d", "since": SINCE, "description": description, "params": params, "sksl": local(sksl)}
         if key in SHORTCUTS:
             effect["shortcuts"] = SHORTCUTS[key]
         text = json.dumps(effect, indent=1, ensure_ascii=False) + "\n"
@@ -971,7 +1052,7 @@ def main():
         else:
             path.write_text(text)
     for key, name, description, params, sksl in ALIGHT_EFFECTS:
-        effect = {"id": key, "name": name, "category": "3d", "since": "5.3.2", "description": description, "params": params, "sksl": sksl}
+        effect = {"id": key, "name": name, "category": "3d", "since": "5.3.2", "description": description, "params": params, "sksl": local(sksl)}
         text = json.dumps(effect, indent=1, ensure_ascii=False) + "\n"
         path = PACK / f"{key}.json"
         if "--check" in sys.argv:

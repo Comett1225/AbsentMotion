@@ -25,6 +25,8 @@ import app.absentmotion.model.floats
 import app.absentmotion.model.formatFloats
 import app.absentmotion.model.fpsText
 import app.absentmotion.model.loopStart
+import app.absentmotion.model.VideoTiming
+import app.absentmotion.model.remapped
 import java.io.Closeable
 import java.io.File
 import java.util.concurrent.TimeUnit
@@ -48,10 +50,18 @@ internal fun matteBitrate(width: Int, height: Int): Int = (width.toLong() * heig
 
 internal val Layer.processFromMs: Int get() = minOf(mediaFill?.inTime ?: 0, loopStart ?: Int.MAX_VALUE)
 
+internal val Layer.processToMs: Int get() {
+    val out = mediaFill?.outTime ?: Int.MAX_VALUE
+    if (node["loop"] == "true" || remapped || endTime <= startTime) return out
+    val shown = kotlin.math.ceil(VideoTiming(this).mediaMs((endTime - startTime).toDouble()))
+    return if (shown.isFinite() && shown > processFromMs) minOf(out.toDouble(), shown).toInt() else out
+}
+
 internal fun Layer.matteSeconds(media: MediaDeclaration): Double {
-    val fill = mediaFill ?: return 0.0
-    if (fill.outTime == Int.MAX_VALUE && media.duration <= 0) return MAX_MATTE_SECONDS.toDouble()
-    val end = if (fill.outTime == Int.MAX_VALUE) media.duration / 1000.0 else fill.outTime.toDouble()
+    if (mediaFill == null) return 0.0
+    val to = processToMs
+    if (to == Int.MAX_VALUE && media.duration <= 0) return MAX_MATTE_SECONDS.toDouble()
+    val end = if (to == Int.MAX_VALUE) media.duration / 1000.0 else to.toDouble()
     return ((end - processFromMs) / 1000).coerceAtLeast(0.0)
 }
 
@@ -127,16 +137,16 @@ private fun channel(v: Float): Int = v.roundToInt().coerceIn(0, 255)
 internal val MatteFollowedEffects = setOf(
     "absent.autoshake", "absent.bend", "absent.box", "absent.brokenglass", "absent.bulge", "absent.pagecurl", "absent.scatterrepeat",
     "absent.circularripple", "absent.cross", "absent.cube", "absent.curl",
-    "absent.cylinder", "absent.puppet", "absent.displacementmap", "absent.echo", "absent.ellipsoid", "absent.facetrack",
+    "absent.cylinder", "absent.puppet", "absent.displacementmap", "absent.echo", "absent.timeslice", "absent.ellipsoid", "absent.facetrack",
     "absent.flip", "absent.fractalwarp", "absent.glass", "absent.glitch",
     "absent.gridrepeat", "absent.heart", "absent.hexagontilerotate", "absent.hexagontileshift",
     "absent.hexagontiling", "absent.hexprism", "absent.hollowbox", "absent.innerbulge",
     "absent.kaleidoscope", "absent.linearrepeat", "absent.liquidglass", "absent.magnifybackground", "absent.mirror",
-    "absent.movealongpath", "absent.noisedisplace", "absent.octahedron", "absent.offset",
+    "absent.movealongpath", "absent.noisedisplace", "absent.objecttrack", "absent.octahedron", "absent.offset",
     "absent.ominoglass", "absent.oscillate", "absent.parenthelper", "absent.polar", "absent.polardisplacement",
     "absent.pulsesize", "absent.pyramid", "absent.radialrepeat",
     "absent.randomdisplace", "absent.randomjitter", "absent.rasterextrude", "absent.rastertransform", "absent.reorient360", "absent.ring",
-    "absent.repeat", "absent.repeatalongpath", "absent.ripple", "absent.scaleassist", "absent.scatter3d", "absent.stabilizer", "absent.scatterfield", "absent.fracture3d", "absent.videofeedback",
+    "absent.repeat", "absent.repeatalongpath", "absent.ripple", "absent.scaleassist", "absent.scatter3d", "absent.stabilizer", "absent.scatterfield", "absent.fracture3d", "absent.videofeedback", "absent.spritecorruption", "absent.codedisintegration", "absent.pixelsort", "absent.bitwisecorruption",
     "absent.shutterblur", "absent.spherize", "absent.spin", "absent.squeeze",
     "absent.starpolyhedron", "absent.starprism", "absent.stretch", "absent.stretchaxis",
     "absent.swing", "absent.tile", "absent.tilerotate", "absent.tiles",
@@ -369,7 +379,7 @@ internal fun storedIndex(upright: Int, width: Int, height: Int, turn: Int): Int 
 
 internal object VideoBackground {
     suspend fun run(context: Context, layer: Layer, media: MediaDeclaration, side: Int, keep: List<Tap>, progress: AiProgress): VideoMatte {
-        if (app.absentmotion.platform.PlatformFeatures.desktop) return app.absentmotion.platform.desktopVideoMatte(context, layer, media, side, keep, progress)
+        if (app.absentmotion.platform.PlatformFeatures.desktopAi) return app.absentmotion.platform.desktopVideoMatte(context, layer, media, side, keep, progress)
         val fill = checkNotNull(layer.mediaFill?.takeIf { it.video }) { AppText.get(R.string.ai_select_video_layer) }
         check(media.width > 0 && media.height > 0) { AppText.get(R.string.ai_video_no_size) }
         val seconds = layer.matteSeconds(media)
@@ -385,7 +395,7 @@ internal object VideoBackground {
             var encoded = width to height
             val (frameWidth, frameHeight) = BackgroundRemoval.withFrameMatte(context) { matte ->
                 FrameReader(context, fill.uri).use { reader ->
-                    val stamps = matteStamps(reader.timestamps, layer.processFromMs, fill.outTime)
+                    val stamps = matteStamps(reader.timestamps, layer.processFromMs, layer.processToMs)
                     check(stamps.isNotEmpty()) { AppText.get(R.string.ai_no_video_frames) }
                     var frame = media.width to media.height
                     MatteEncoder.open(file, width, height, fps).use { encoder ->

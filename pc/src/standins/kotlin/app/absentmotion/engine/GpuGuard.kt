@@ -1,5 +1,8 @@
 package app.absentmotion.engine
 
+import androidx.compose.runtime.getValue
+import app.absentmotion.globalState
+import androidx.compose.runtime.setValue
 import app.absentmotion.R
 import app.absentmotion.pc.engine.DesktopNative
 import java.io.File
@@ -12,9 +15,28 @@ object GpuGuard {
     @Volatile private var pending: CompletableFuture<Boolean?>? = null
     @Volatile var software = false
         private set
+    @Volatile var processorOnly = false
+        private set
+    var noGpu by globalState { androidx.compose.runtime.mutableStateOf(System.getenv("AM_SOFTWARE_RENDER") != null) }
+        private set
+
+    @Synchronized fun useProcessor(on: Boolean) {
+        processorOnly = on
+        if (on) noGpu = true
+        DesktopNative.useSoftware(on)
+    }
+
+    fun weak(): Boolean = weak(Runtime.getRuntime().availableProcessors(), android.app.ActivityManager.MemoryInfo().totalMem, !noGpu)
+
+    fun weak(cores: Int, ram: Long, gpu: Boolean): Boolean = !gpu || cores <= 2 || ram in 1..app.absentmotion.editor.LOW_RAM_BYTES
 
     fun softwareFor(dir: File, version: String, probe: Boolean? = null): Pair<Boolean, Boolean> {
-        val crashed = File(dir, "gpu-starting").isFile && probe != true
+        val again = File(dir, "gpu-crashed")
+        val left = File(dir, "gpu-starting").isFile
+        val twice = left && again.isFile
+        runCatching { if (twice) again.delete() else if (left) again.writeText(version) }
+        if (twice) record(dir, version, false)
+        val crashed = left && (twice || probe != true)
         val cpu = crashed || runCatching { File(dir, "gpu-software").readText().trim() == version }.getOrDefault(false)
         return cpu to crashed
     }
@@ -22,7 +44,7 @@ object GpuGuard {
     fun probed(dir: File, version: String): Boolean = !File(dir, "gpu-starting").isFile && runCatching { File(dir, "gpu-probe").readText().trim() == version }.getOrDefault(false)
 
     fun allow(on: Boolean, dir: File = android.content.Desk.dataDir, version: String = app.absentmotion.desk.DeskInfo.version) {
-        if (on) listOf("gpu-software", "gpu-probe").forEach { runCatching { File(dir, it).delete() } } else record(dir, version, false)
+        if (on) listOf("gpu-software", "gpu-probe", "gpu-crashed").forEach { runCatching { File(dir, it).delete() } } else record(dir, version, false)
     }
 
     fun record(dir: File, version: String, ok: Boolean) {
@@ -33,19 +55,24 @@ object GpuGuard {
         }
     }
 
-    fun command(): List<String>? {
+    fun command(flag: String = PROBE): List<String>? {
         val command = ProcessHandle.current().info().command().orElse(null) ?: return null
         val name = File(command).name.lowercase().removeSuffix(".exe")
-        if (name != "java" && name != "javaw") return listOf(command, PROBE)
+        if (name != "java" && name != "javaw") return listOf(command, flag)
         val classes = System.getProperty("java.class.path")?.takeIf { it.isNotEmpty() } ?: return null
         val options = java.lang.management.ManagementFactory.getRuntimeMXBean().inputArguments.filter { it.startsWith("-D") }
-        return listOf(command) + options + listOf("-cp", classes, "app.absentmotion.pc.MainKt", PROBE)
+        return listOf(command) + options + listOf("-cp", classes, "app.absentmotion.pc.MainKt", flag)
+    }
+
+    internal fun probeEnvironment(env: MutableMap<String, String>, extra: Map<String, String> = emptyMap()) {
+        env.remove("_JPACKAGE_LAUNCHER")
+        env.putAll(extra)
     }
 
     fun probe(command: List<String>, dir: File, timeoutMs: Long, environment: Map<String, String> = emptyMap()): Boolean? {
         val process = try {
             ProcessBuilder(command).directory(dir.takeIf { it.isDirectory }).redirectErrorStream(true).redirectOutput(ProcessBuilder.Redirect.DISCARD)
-                .apply { environment().putAll(environment) }.start()
+                .apply { probeEnvironment(environment(), environment) }.start()
         } catch (e: Exception) {
             return null
         }
@@ -86,7 +113,11 @@ object GpuGuard {
         }
     }
 
-    @Synchronized fun create(): Long {
+    @Synchronized fun create(processor: Boolean = false): Long {
+        if (processor) {
+            DesktopNative.useSoftware(true)
+            try { return DesktopNative.create() } finally { DesktopNative.useSoftware(processorOnly) }
+        }
         if (checked) return DesktopNative.create()
         checked = true
         val probe = pending?.let { future -> runCatching { future.get() }.getOrElse { e -> (e as? java.util.concurrent.ExecutionException)?.cause?.let { throw it }; null } }
@@ -95,12 +126,15 @@ object GpuGuard {
         val (cpu, crashed) = softwareFor(dir, app.absentmotion.desk.DeskInfo.version, probe)
         if (cpu) {
             software = true
-            DesktopNative.useSoftware()
+            useProcessor(true)
             runCatching { starting.delete() }
             if (crashed || probe == false) runCatching { app.absentmotion.desk.DeskNotify.show("AbsentMotion", app.absentmotion.i18n.AppText.get(R.string.gpu_software_fallback)) }
             return DesktopNative.create()
         }
         runCatching { dir.mkdirs(); starting.writeText("1") }
-        return DesktopNative.create().also { runCatching { starting.delete() } }
+        return DesktopNative.create().also {
+            if (DesktopNative.gpuState() != 1) noGpu = true
+            runCatching { starting.delete(); File(dir, "gpu-crashed").delete() }
+        }
     }
 }

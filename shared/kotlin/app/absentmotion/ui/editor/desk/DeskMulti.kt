@@ -18,6 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -38,23 +39,23 @@ import androidx.compose.ui.unit.sp
 import app.absentmotion.R
 import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.EffectClipboard
-import app.absentmotion.editor.StylePart
+import app.absentmotion.editor.canPasteStyle
+import app.absentmotion.editor.openStylePaste
+import app.absentmotion.editor.pasteStyleOnChosen
 import app.absentmotion.editor.MultiSelect
 import app.absentmotion.editor.alignClipTimes
 import app.absentmotion.editor.alignSelection
 import app.absentmotion.editor.chosenLayers
-import app.absentmotion.editor.copiedLayerForStyle
 import app.absentmotion.editor.deleteChosen
 import app.absentmotion.editor.distributeSelection
 import app.absentmotion.editor.groupLayersCentred
 import app.absentmotion.editor.moveClipEdges
-import app.absentmotion.editor.pasteStyleOnChosen
-import app.absentmotion.editor.StyleAll
 import app.absentmotion.editor.removeAudioOfChosen
 import app.absentmotion.editor.selectedCuts
 import app.absentmotion.editor.split
 import app.absentmotion.model.canAnimate
 import app.absentmotion.model.canSplitAt
+import app.absentmotion.model.effects
 import app.absentmotion.model.cutBetween
 import app.absentmotion.platform.LocalContext
 import app.absentmotion.platform.Toast
@@ -106,9 +107,10 @@ internal fun DeskMulti(state: EditorState, modifier: Modifier) {
     var stretch by remember { mutableStateOf<Set<Long>?>(null) }
     stretch?.let { StretchSheet(state, it) { stretch = null } }
     val some = layers.isNotEmpty()
-    val end = some && state.timeMs >= layers.maxOf { it.endTime }
+    val end by remember(state, layers) { derivedStateOf { layers.isNotEmpty() && state.timeMs >= layers.maxOf { it.endTime } } }
+    val splits by remember(state, layers) { derivedStateOf { layers.any { state.scene.canSplitAt(it, state.frame) } } }
     val copied = EffectClipboard.effects.isNotEmpty()
-    val style = copiedLayerForStyle != null
+    val style = state.canPasteStyle
     val noStyle = stringResource(R.string.desk_style_not_copied)
     val noEffects = stringResource(R.string.effects_none_copied)
     val noSound = stringResource(R.string.desk_no_video_sound)
@@ -120,7 +122,6 @@ internal fun DeskMulti(state: EditorState, modifier: Modifier) {
         layers.any { !it.canAnimate } -> R.string.transition_needs_visual
         else -> R.string.transition_needs_order
     })
-    fun paste(parts: Set<StylePart>) = styleToast(context, state.pasteStyleOnChosen(parts))
     val chosen = MultiSelect.ids
     val tiles = listOf(
         MultiTile(SelectionIcons.Group, R.string.structure_group, chosen.isNotEmpty()) { scope.launch { state.groupLayersCentred(chosen) } },
@@ -148,19 +149,14 @@ internal fun DeskMulti(state: EditorState, modifier: Modifier) {
         },
         MultiTile(PanelIcons.Speed, R.string.multi_stretch_timing, layers.any { it.endTime > it.startTime }) { state.playing = false; stretch = layers.map { it.id }.toSet() },
         MultiTile(PanelIcons.Star, R.string.multi_presets, some) { state.playing = false; state.presetsOpen = true },
-        MultiTile(PanelIcons.PaintBucket, R.string.structure_paste_fill_color, some && style, if (style) null else noStyle) { paste(setOf(StylePart.ColorFill)) },
-        MultiTile(PanelIcons.BorderShadow, R.string.structure_paste_border_shadow, some && style, if (style) null else noStyle) { paste(setOf(StylePart.BorderShadow)) },
-        MultiTile(PanelIcons.Blending, R.string.structure_paste_blending, some && style, if (style) null else noStyle) { paste(setOf(StylePart.Blending)) },
-        MultiTile(PanelIcons.Effects, R.string.effects_paste_effects, some && style, if (style) null else noStyle) { paste(setOf(StylePart.Effects)) },
-        MultiTile(PanelIcons.Animate, R.string.structure_paste_motions, some && style, if (style) null else noStyle) { paste(setOf(StylePart.Motions)) },
-        MultiTile(PanelIcons.MoveTransform, R.string.structure_paste_transform, some && style, if (style) null else noStyle) { paste(setOf(StylePart.Transform)) },
-        MultiTile(ChromeIcons.CopyPaste, R.string.structure_paste_style, some && style, if (style) null else noStyle) { paste(StyleAll) },
+        MultiTile(ChromeIcons.CopyPaste, R.string.menu_paste_style, style, if (style) null else noStyle) { styleToast(context, state.pasteStyleOnChosen()) },
+        MultiTile(ChromeIcons.PasteStyle, R.string.style_options, style, if (style) null else noStyle) { state.openStylePaste() },
         MultiTile(PanelIcons.AudioMuted, R.string.structure_remove_audio_all, layers.any { it.mediaFill?.video == true }, noSound) {
             val n = state.removeAudioOfChosen()
             Toast.makeText(context, context.resources.getQuantityString(R.plurals.structure_audio_removed, n, n.toString()), Toast.LENGTH_SHORT).show()
         },
         MultiTile(ChromeIcons.Transition, R.string.transition_title, cuts.isNotEmpty(), noTransition, R.string.transition_add_between) { state.playing = false; transition = cuts },
-        MultiTile(PanelIcons.Split, R.string.timeline_split, layers.any { state.scene.canSplitAt(it, state.frame) }) { state.split() },
+        MultiTile(PanelIcons.Split, R.string.timeline_split, splits) { state.split() },
         MultiTile(if (end) ChromeIcons.SkipForward else ChromeIcons.SkipBack, if (end) R.string.structure_move_ends else R.string.structure_move_starts, some) { state.moveClipEdges(end, false) },
         MultiTile(SelectionIcons.Align[0], R.string.structure_align_starts, layers.size > 1, needsTwo) { state.alignClipTimes(0) },
         MultiTile(SelectionIcons.DistributeHorizontal, R.string.structure_distribute_starts, layers.size > 2, needsThree) { state.alignClipTimes(1) },

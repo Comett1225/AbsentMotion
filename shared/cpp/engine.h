@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <memory>
 #include <string>
+#include <iosfwd>
 #include <vector>
 
 struct ANativeWindow;
@@ -76,6 +77,7 @@ public:
     virtual std::string timing(Target* target) = 0;
 
     virtual bool setScene(const std::string& xml, std::string* error, bool keepHeld = false) = 0;
+    virtual bool setScene(std::istream& source, std::string* error, bool keepHeld = false) = 0;
 
     virtual std::string loadEffect(const std::string& xml) = 0;
 
@@ -127,6 +129,10 @@ public:
     virtual bool shapeIcon(const std::string& xml, int size, uint32_t color, std::vector<uint8_t>* rgba) = 0;
 
     virtual bool layerOutline(int64_t layerId, double timeMs, std::string* svg) = 0;
+
+    virtual std::vector<float> textGlyphs(int64_t layerId, double timeMs) = 0;
+
+    virtual bool setTextGlyphs(int64_t layerId, const std::vector<float>& values) = 0;
 };
 
 }

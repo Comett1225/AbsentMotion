@@ -104,7 +104,7 @@ suspend fun mergeVideos(context: Context, clips: List<MergeClip>, job: MergeJob,
     val app = context.applicationContext
     val folder = compressFolder(app).apply { mkdirs() }
     val out = File(folder, outputName(clips.first().picked, "mp4", "merged"))
-    val sound = File(folder, "sound.m4a")
+    val sound = File.createTempFile("sound-", ".m4a", folder)
     val facts = clips.map { it.facts }
     var finished = false
     try {
@@ -189,6 +189,8 @@ private suspend fun joinCopies(context: Context, clips: List<MergeClip>, out: Fi
                     val track = extractor.sampleTrackIndex
                     if (track < 0) break
                     val time = extractor.sampleTime.coerceAtLeast(0)
+                    val wanted = if (android.os.Build.VERSION.SDK_INT >= 28) extractor.sampleSize else -1L
+                    if (wanted > data.capacity()) data = ByteBuffer.allocateDirect(wanted.toInt())
                     data.clear()
                     val size = extractor.readSampleData(data, 0)
                     if (size < 0) break

@@ -47,7 +47,7 @@ internal suspend fun copyRange(
         muxer.start()
         started = true
         if (fromUs > 0) extractor.seekTo(fromUs, MediaExtractor.SEEK_TO_PREVIOUS_SYNC)
-        val data = ByteBuffer.allocateDirect(buffer)
+        var data = ByteBuffer.allocateDirect(buffer)
         val info = MediaCodec.BufferInfo()
         val window = CopyWindow(fromUs, toUs, tracks.size, if (video >= 0) lastVideoUs(context, uri, video, toUs) else null)
         var written = 0
@@ -60,6 +60,8 @@ internal suspend fun copyRange(
             val take = window.take(track, track == video, time, sync)
             if (window.done) break
             if (take) {
+                val wanted = if (android.os.Build.VERSION.SDK_INT >= 28) extractor.sampleSize else -1L
+                if (wanted > data.capacity()) data = ByteBuffer.allocateDirect(wanted.toInt())
                 data.clear()
                 val size = extractor.readSampleData(data, 0)
                 if (size < 0) break

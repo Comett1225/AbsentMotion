@@ -25,6 +25,11 @@ import java.nio.file.StandardCopyOption.REPLACE_EXISTING
 
 class AlightRenderTest {
     @Test fun rendersImportedProject() {
+        val batchPath = System.getProperty("am.alightBatch")
+        if (!batchPath.isNullOrBlank()) {
+            renderBatch(File(batchPath).canonicalFile)
+            return
+        }
         val inputPath = System.getProperty("am.alightRender")
         assumeTrue("Set -Dam.alightRender to a downloaded share package or project file", !inputPath.isNullOrBlank())
         val input = File(requireNotNull(inputPath)).canonicalFile
@@ -34,16 +39,15 @@ class AlightRenderTest {
         val dimensions = requireNotNull(Regex("([1-9][0-9]*)[xX]([1-9][0-9]*)").matchEntire(size)) { "am.size must be WxH" }
         val (width, height) = dimensions.destructured.toList().map(String::toInt)
         val fps = requireNotNull(property("am.fps").toIntOrNull()?.takeIf { it > 0 }) { "am.fps must be a positive integer" }
-        val times = System.getProperty("am.pngTimes")?.takeIf { it.isNotBlank() }?.split(',').orEmpty().map { value ->
-            requireNotNull(value.trim().toIntOrNull()?.takeIf { it >= 0 }) { "am.pngTimes must contain comma-separated milliseconds" }
-        }.distinct()
+        val times = parseTimes(System.getProperty("am.pngTimes"))
+        val skipVideo = System.getProperty("am.skipVideo") == "true" && times.isNotEmpty()
         check(out.isDirectory || out.mkdirs()) { "Cannot create $out" }
 
         val working = Files.createTempDirectory(out.toPath(), ".alight-render-").toFile()
         val previousData = System.setProperty("am.data", working.resolve("data").path)
         val previousMix = ExportAudio.mixFor
         try {
-            runBlocking { render(input, out, working, width, height, fps, times) }
+            runBlocking { render(input, out, working, width, height, fps, times, skipVideo, null) }
         } finally {
             ExportAudio.mixFor = previousMix
             if (previousData == null) System.clearProperty("am.data") else System.setProperty("am.data", previousData)
@@ -51,7 +55,53 @@ class AlightRenderTest {
         }
     }
 
-    private suspend fun render(input: File, out: File, working: File, width: Int, height: Int, fps: Int, times: List<Int>) {
+    private fun parseTimes(raw: String?): List<Int> =
+        raw?.takeIf { it.isNotBlank() }?.split(',').orEmpty().map { value ->
+            requireNotNull(value.trim().toIntOrNull()?.takeIf { it >= 0 }) { "am.pngTimes must contain comma-separated milliseconds" }
+        }.distinct()
+
+    private fun renderBatch(batchFile: File) {
+        require(batchFile.isFile && batchFile.canRead()) { "Cannot read batch file $batchFile" }
+        val skipVideo = System.getProperty("am.skipVideo") != "false"
+        val previousData = System.getProperty("am.data")
+        val previousMix = ExportAudio.mixFor
+        val sharedRoot = Files.createTempDirectory("alight-batch-").toFile()
+        System.setProperty("am.data", sharedRoot.resolve("data").path)
+        val engine = EngineThread(Am.PreviewBg.toArgb(), Desk.context)
+        try {
+            runBlocking {
+                for (rawLine in batchFile.readLines()) {
+                    val line = rawLine.trim()
+                    if (line.isEmpty() || line.startsWith("#")) continue
+                    val parts = line.split('\t')
+                    require(parts.size >= 5) { "Invalid batch line: $line" }
+                    val input = File(parts[0]).canonicalFile
+                    val out = File(parts[1]).canonicalFile
+                    val dimensions = requireNotNull(Regex("([1-9][0-9]*)[xX]([1-9][0-9]*)").matchEntire(parts[2])) { "Invalid size ${parts[2]}" }
+                    val (width, height) = dimensions.destructured.toList().map(String::toInt)
+                    val fps = requireNotNull(parts[3].toIntOrNull()?.takeIf { it > 0 }) { "Invalid fps ${parts[3]}" }
+                    val times = parseTimes(parts[4])
+                    check(out.isDirectory || out.mkdirs()) { "Cannot create $out" }
+                    val working = Files.createTempDirectory(out.toPath(), ".alight-render-").toFile()
+                    System.setProperty("am.data", working.resolve("data").path)
+                    try {
+                        render(input, out, working, width, height, fps, times, skipVideo && times.isNotEmpty(), engine)
+                    } catch (e: Throwable) {
+                        out.resolve("render-error.txt").writeText("${e::class.simpleName}: ${e.message}\n")
+                    } finally {
+                        working.deleteRecursively()
+                    }
+                }
+            }
+        } finally {
+            engine.close()
+            ExportAudio.mixFor = previousMix
+            if (previousData == null) System.clearProperty("am.data") else System.setProperty("am.data", previousData)
+            sharedRoot.deleteRecursively()
+        }
+    }
+
+    private suspend fun render(input: File, out: File, working: File, width: Int, height: Int, fps: Int, times: List<Int>, skipVideo: Boolean, sharedEngine: EngineThread?) {
         val context = Desk.context
         val store = ProjectStore(context)
         val reportFile = out.resolve("import-report.txt")
@@ -88,17 +138,20 @@ class AlightRenderTest {
         }
         require(times.all { it <= scene.totalTime }) { "PNG times must be within 0..${scene.totalTime} ms" }
 
-        val engine = EngineThread(Am.PreviewBg.toArgb(), context)
+        val engine = sharedEngine ?: EngineThread(Am.PreviewBg.toArgb(), context)
         try {
-            val exporter = Exporter(context, engine, FolderExport(working))
-            val result = exporter.export(ExportKind.Video, scene, settings, 0, "ours") {}
-            val verification = result.verification
-            if (verification != null && !verification.ok) {
-                val problems = verification.problems.joinToString("\n") { it.resolve(context) }
-                reportFile.appendText("\nExport verification\n$problems\n")
+            if (!skipVideo) {
+                val exporter = Exporter(context, engine, FolderExport(working))
+                val result = exporter.export(ExportKind.Video, scene, settings, 0, "ours") {}
+                val verification = result.verification
+                if (verification != null && !verification.ok) {
+                    val problems = verification.problems.joinToString("\n") { it.resolve(context) }
+                    reportFile.appendText("\nExport verification\n$problems\n")
+                }
+                val video = checkNotNull(result.uris.single().toFile())
+                check(video.isFile && video.length() > 0) { "The exporter did not produce an MP4" }
+                Files.move(video.toPath(), videoFile.toPath(), REPLACE_EXISTING)
             }
-            val video = checkNotNull(result.uris.single().toFile())
-            check(video.isFile && video.length() > 0) { "The exporter did not produce an MP4" }
             if (times.isNotEmpty()) {
                 val pngs = engine.exportSession(scene.toXml(), settings.smoothing, fps) {
                     times.map { time ->
@@ -115,9 +168,8 @@ class AlightRenderTest {
                 check(frames.isDirectory || frames.mkdirs()) { "Cannot create $frames" }
                 for (png in pngs) Files.move(png.toPath(), frames.resolve(png.name).toPath(), REPLACE_EXISTING)
             }
-            Files.move(video.toPath(), videoFile.toPath(), REPLACE_EXISTING)
         } finally {
-            engine.close()
+            if (sharedEngine == null) engine.close()
         }
     }
 

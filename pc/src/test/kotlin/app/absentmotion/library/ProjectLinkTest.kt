@@ -1,14 +1,19 @@
 package app.absentmotion.library
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.platform.ClipboardManager
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.runSkikoComposeUiTest
+import androidx.compose.ui.text.AnnotatedString
 import app.absentmotion.R
 import app.absentmotion.i18n.AppText
 import app.absentmotion.ui.home.ProjectLinkDialog
@@ -17,7 +22,9 @@ import app.absentmotion.ui.home.UpdateProblem
 import app.absentmotion.ui.home.UpdateSource
 import com.sun.net.httpserver.HttpServer
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -32,8 +39,11 @@ import java.io.ByteArrayOutputStream
 import java.io.File
 import java.net.InetSocketAddress
 import java.net.URI
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
+import kotlin.coroutines.coroutineContext
 
 class ProjectLinkTest {
     @get:Rule val temporary = TemporaryFolder()
@@ -60,6 +70,13 @@ class ProjectLinkTest {
         assertNull(projectFileLink("https://alight.link@example.com/project.xml"))
         assertNull(projectFileLink("https://example.com/project.xml#fragment"))
         assertThrows(UpdateProblem::class.java) { projectFileHttp(origin).get(origin.toString()) {} }
+    }
+
+    @Test fun pasteTakesOnlyAnAlightLinkFromCopiedText() {
+        assertEquals("https://alight.link/SharedProject", alightLinkIn("look at this https://alight.link/SharedProject!"))
+        assertEquals("alight.link/SharedProject", alightLinkIn("alight.link/SharedProject"))
+        assertEquals(null, alightLinkIn("https://www.youtube.com/watch?v=abc"))
+        assertEquals(null, alightLinkIn("https://example.com/project.xml"))
     }
 
     @Test fun pastedShareLinksIgnoreInvisibleBoundaryMarksAndHandleHttp() {
@@ -214,6 +231,151 @@ class ProjectLinkTest {
         }
         assertNotNull(download)
         assertFalse(download!!.exists())
+    }
+
+    @Test fun downloadProgressNeverGoesBackwardsWithKnownOrUnknownLength() {
+        val payload = scene("Progress Test") + ByteArray(80 * 1024) { ' '.code.toByte() }
+        respond("/known", "text/xml", payload)
+        server.createContext("/chunked") { request ->
+            request.responseHeaders.set("Content-Type", "text/xml")
+            request.sendResponseHeaders(200, 0)
+            request.responseBody.use { out ->
+                out.write(payload, 0, payload.size / 2)
+                out.flush()
+                out.write(payload, payload.size / 2, payload.size - payload.size / 2)
+            }
+        }
+        server.start()
+        val seenKnown = mutableListOf<Pair<Long, Long>>()
+        runBlocking {
+            withProjectLinkFile(origin.resolve("/known"), temporary.root, http, onProgress = { done, total -> seenKnown += done to total }) {}
+        }
+        assertTrue(seenKnown.isNotEmpty())
+        assertEquals(payload.size.toLong(), seenKnown.last().first)
+        assertEquals(payload.size.toLong(), seenKnown.last().second)
+        assertTrue(seenKnown.zipWithNext().all { (a, b) -> b.first >= a.first })
+
+        val seenUnknown = mutableListOf<Pair<Long, Long>>()
+        runBlocking {
+            withProjectLinkFile(origin.resolve("/chunked"), temporary.root, http, onProgress = { done, total -> seenUnknown += done to total }) {}
+        }
+        assertTrue(seenUnknown.isNotEmpty())
+        assertEquals(payload.size.toLong(), seenUnknown.last().first)
+        assertEquals(payload.size.toLong(), seenUnknown.last().second)
+        assertTrue(seenUnknown.zipWithNext().all { (a, b) -> b.first >= a.first })
+    }
+
+    @Suppress("DEPRECATION")
+    @OptIn(ExperimentalTestApi::class)
+    @Test fun clipboardIconPastesAndProgressDialogCompletesWithOpenAndClose() {
+        val bytes = scene("Summer Edit")
+        respond("/summer.xml", "application/xml", bytes)
+        server.start()
+        val store = ProjectStore(temporary.newFolder("projects"))
+        var openedId: String? = null
+        var dismissed = false
+        val linkUrl = origin.resolve("/summer.xml").toString()
+        val linkHttp = TrustedHttp(object : UpdateSource {
+            override val https = false
+            override val releases = ""
+            override fun asset(tag: String, name: String) = ""
+            override fun allows(url: URI, first: Boolean) = url.scheme == origin.scheme && url.authority == origin.authority
+        })
+        val fakeClipboard = object : ClipboardManager {
+            private var held: AnnotatedString? = AnnotatedString(linkUrl)
+            override fun getText(): AnnotatedString? = held
+            override fun setText(annotatedString: AnnotatedString) { held = annotatedString }
+        }
+        runSkikoComposeUiTest(size = Size(720f, 520f)) {
+            setContent {
+                CompositionLocalProvider(LocalClipboardManager provides fakeClipboard) {
+                    ProjectLinkDialog(
+                        onDismiss = { dismissed = true },
+                        onOpen = { id, _ -> openedId = id },
+                        httpFor = { linkHttp },
+                        parseLink = { text -> runCatching { URI(text) }.getOrNull()?.takeIf { it.authority == origin.authority } ?: projectFileLink(text) },
+                    ) { uri, _ ->
+                        val reporter = coroutineContext[LinkProgressReporter]
+                        delay(80)
+                        val report = Importer(store).import(onProgress = { f ->
+                            reporter?.report(LinkImportUpdate(fraction = f * 0.9f))
+                        }) { File(uri.path!!).inputStream() }.single()
+                        reporter?.report(LinkImportUpdate(fraction = 0.98f, title = report.title))
+                        report.id
+                    }
+                }
+            }
+            onNodeWithContentDescription(AppText.get(R.string.project_link_paste)).performClick()
+            assertTrue(onAllNodesWithText(linkUrl).fetchSemanticsNodes().isEmpty())
+            onNode(hasSetTextAction()).performTextReplacement(linkUrl)
+            onNodeWithText(linkUrl).assertIsDisplayed()
+            onNodeWithText(AppText.get(R.string.desk_import)).performClick()
+            waitUntil(timeoutMillis = 5_000) {
+                onAllNodesWithText(AppText.get(R.string.project_link_imported, "Summer Edit")).fetchSemanticsNodes().isNotEmpty()
+            }
+            onNodeWithText(AppText.get(R.string.project_link_imported, "Summer Edit")).assertIsDisplayed()
+            onNodeWithText(AppText.get(R.string.action_close)).assertIsDisplayed()
+            onNodeWithText(AppText.get(R.string.open)).performClick()
+            assertTrue(dismissed)
+            assertEquals("Summer Edit", store.load(openedId!!)?.title)
+        }
+    }
+
+    @OptIn(ExperimentalTestApi::class)
+    @Test fun cancelStopsDownloadAndTryAgainReturnsToInputOnFailure() {
+        val started = CountDownLatch(1)
+        val release = CountDownLatch(1)
+        server.createContext("/slow.xml") { request ->
+            request.responseHeaders.set("Content-Type", "application/xml")
+            request.sendResponseHeaders(200, 1024L)
+            request.responseBody.write(scene("Slow"))
+            request.responseBody.flush()
+            started.countDown()
+            runCatching { release.await(5, TimeUnit.SECONDS) }
+            runCatching { request.close() }
+        }
+        server.start()
+        val linkHttp = TrustedHttp(object : UpdateSource {
+            override val https = false
+            override val releases = ""
+            override fun asset(tag: String, name: String) = ""
+            override fun allows(url: URI, first: Boolean) = url.scheme == origin.scheme && url.authority == origin.authority
+        })
+        var dismissed = false
+        try {
+            runSkikoComposeUiTest(size = Size(720f, 520f)) {
+                setContent {
+                    ProjectLinkDialog(
+                        onDismiss = { dismissed = true },
+                        httpFor = { linkHttp },
+                        parseLink = { text -> runCatching { URI(text) }.getOrNull()?.takeIf { it.authority == origin.authority } ?: projectFileLink(text) },
+                    ) { _, _ -> null }
+                }
+                onNode(hasSetTextAction()).performTextReplacement(origin.resolve("/slow.xml").toString())
+                onNodeWithText(AppText.get(R.string.desk_import)).performClick()
+                assertTrue(started.await(5, TimeUnit.SECONDS))
+                onNodeWithText(AppText.get(R.string.cancel)).assertIsDisplayed()
+                onNodeWithText(AppText.get(R.string.cancel)).performClick()
+                assertTrue(dismissed)
+            }
+
+            runSkikoComposeUiTest(size = Size(720f, 520f)) {
+                setContent { ProjectLinkDialog({}) { _, _ -> error("Unexpected file") } }
+                onNode(hasSetTextAction()).performTextReplacement("https://alight.link/invalid/share")
+                onNodeWithText(AppText.get(R.string.desk_import)).performClick()
+                waitUntil(timeoutMillis = 5_000) {
+                    onAllNodesWithText(AppText.get(R.string.community_try_again)).fetchSemanticsNodes().isNotEmpty()
+                }
+                onNodeWithText(AppText.get(R.string.action_close)).assertIsDisplayed()
+                onNodeWithText(AppText.get(R.string.community_try_again)).performClick()
+                waitUntil(timeoutMillis = 5_000) {
+                    onAllNodesWithText(AppText.get(R.string.desk_import)).fetchSemanticsNodes().isNotEmpty()
+                }
+                onNodeWithText("https://alight.link/invalid/share").assertIsDisplayed()
+            }
+        } finally {
+            release.countDown()
+        }
     }
 
     private fun respond(path: String, mime: String, bytes: ByteArray) = server.createContext(path) { request ->

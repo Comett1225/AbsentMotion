@@ -27,6 +27,7 @@ import app.absentmotion.model.content
 import app.absentmotion.model.effects
 import app.absentmotion.model.formatFloats
 import app.absentmotion.model.keyframes
+import app.absentmotion.model.motion
 import app.absentmotion.model.withAnimation
 import app.absentmotion.model.withContent
 import app.absentmotion.model.withKeyframes
@@ -44,6 +45,7 @@ internal fun sceneFacts(scene: Scene): TourFacts {
     var effects = 0
     var tune = 17
     var motions = 0
+    var shakes = 0
     val keys = IntArray(2)
     for (layer in scene.layers) {
         when (kindOf(layer)) {
@@ -53,13 +55,16 @@ internal fun sceneFacts(scene: Scene): TourFacts {
         }
         if (layer.kind != "audio") moves = 31 * moves + (layer.node.child("transform")?.hashCode() ?: 0)
         if (MotionSlot.entries.any { layer.node[it.attr] != null }) motions++
+        if (MotionSlot.entries.any { slot -> layer.motion(slot)?.takeUnless { it.transition }?.id in ShakeIds }) shakes++
         val own = layer.effects.filter { it["gen"] == null }
         effects += own.size
         tune = 31 * tune + own.hashCode()
         countKeys(layer.node, keys)
     }
-    return TourFacts(media = media, mediaMs = mediaMs, texts = texts, audio = audio, moves = moves, keyframes = keys[0], eased = keys[1], effects = effects, tune = tune, motions = motions)
+    return TourFacts(media = media, mediaMs = mediaMs, texts = texts, audio = audio, moves = moves, keyframes = keys[0], eased = keys[1], effects = effects, tune = tune, motions = motions, shakes = shakes)
 }
+
+private val ShakeIds = app.absentmotion.model.Animations.InOut.filter { it.category == app.absentmotion.model.MotionCategory.Shake || it.category == app.absentmotion.model.MotionCategory.Aggressive }.map { it.id }.toSet()
 
 private fun countKeys(node: XmlNode, out: IntArray) {
     for (child in node.children) when {
@@ -112,6 +117,9 @@ internal class TourHands(private val context: Context, private val state: Editor
             TourAction.Ease -> ease()
             TourAction.Effect -> effect()
             TourAction.Animation -> animation()
+            TourAction.Shake -> shake()
+            TourAction.Rewind -> { state.playing = false; state.frame = 0 }
+            TourAction.Play -> if (!state.playing) state.togglePlayback()
             TourAction.Export -> { state.playing = false; state.clearSelection(); state.exportOpen = true }
         }
     }
@@ -236,7 +244,15 @@ internal class TourHands(private val context: Context, private val state: Editor
         focus(layer, EditorPanel.Tools)
     }
 
+    private suspend fun shake() {
+        state.tutorialAnimation = null
+        val layer = visualOrSample() ?: return
+        state.edit { it.withAnimation(layer.id, MotionSlot.In, SAMPLE_SHAKE, 600) }
+        focus(layer, EditorPanel.Tools)
+    }
+
     companion object {
+        private const val SAMPLE_SHAKE = "x-shake"
         private const val WHITE = 0xFFFFFFFF.toInt()
         private const val SAMPLE_EFFECT = "absent.vignette"
         private const val SAMPLE_MOTION = "pop"

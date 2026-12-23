@@ -48,12 +48,30 @@ fun EditorState.retimeVideo(start: Boolean) {
     edit { it.update(layer.id) { current -> current.retimedVideo(newStart, newEnd) } }
 }
 
-fun EditorState.setVideoSpeed(value: Float, original: Layer) {
+fun EditorState.stretchEndToPlayhead() {
+    val layer = selected ?: return
+    if (layer.endTime <= layer.startTime) return
+    var end = scene.frameEnd(frame)
+    if (if (sampleMs < layer.endTime) end >= layer.endTime else end <= layer.endTime) return
+    if (!layer.remapped && layer.node.child("speedMap")?.isKeyframed != true) {
+        val timing = VideoTiming(layer)
+        val span = timing.mediaMs((layer.endTime - layer.startTime).toDouble()) - timing.mediaMs(0.0)
+        end = layer.startTime + (end - layer.startTime).coerceIn(ceil(span / FASTEST_SPEED).toInt(), (span / SLOWEST_SPEED).toInt())
+        if (end == layer.endTime) return
+    }
+    if (!scene.showsAnyFrame(layer.startTime, end)) return
+    edit { it.update(layer.id) { current -> current.timeStretchedTo(end) } }
+}
+
+fun EditorState.setVideoSpeed(value: Float, original: Layer, at: Int = sampleMs) {
     if (selectedId != original.id || value.isNaN() || original.remapped) return
     val speed = value.coerceIn(SLOWEST_SPEED, FASTEST_SPEED)
-    val changed = if (original.mediaTimed) original.withNormalSpeed(speed) else original.withLayerSpeed(speed)
+    val changed = if (original.mediaTimed) original.withSpeedAt(at, scene.fps, speed) else original.withLayerSpeed(speed)
     if (!scene.showsAnyFrame(changed.startTime, changed.endTime)) return
     edit("video-speed") { it.update(original.id) { changed } }
+    val after = scene.layer(original.id) ?: return
+    if (playing || after.node.child("speedMap")?.isKeyframed != true) return
+    frame = scene.frameAt(after.startTime + after.videoTiming.localMs(original.speedKeyMs(at, scene.fps)).roundToInt()).coerceIn(0, maxOf(scene.lastFrame, 0))
 }
 
 fun EditorState.applySpeedCurve(points: List<CurvePoint>?) {
@@ -96,6 +114,10 @@ fun EditorState.turnOnRemap() = editSelected { layer ->
 
 fun EditorState.turnOffRemap() = editSelected { layer ->
     layer.copy(node = layer.node.copy(children = layer.node.children.filterNot { it.name == "timeRemap" }))
+}
+
+fun EditorState.setRemapKeys(keys: List<Keyframe>, key: Any? = null) = editSelected(key) { layer ->
+    layer.withElement(RemapRef, (layer.node.child("timeRemap") ?: XmlNode("timeRemap")).withKeyframes(keys))
 }
 
 fun EditorState.reverseRemap() = editSelected { layer ->

@@ -51,7 +51,7 @@ The **Import project (XML, .absproj)** row at the top of your projects opens a f
 |---|---|
 | `.absproj` made by AbsentMotion | A normal project with its media |
 | A project package from another editor (`.amproj`) | Each scene becomes a **template**, and any assets stay assets |
-| A plain scene XML file | A normal project. Media links are not followed for safety, so media shows as missing unless it can be found in the gallery. |
+| A plain scene XML file | A normal project. Gallery media is found when the file was made on the same phone. Other media links are not followed for safety, so that media shows as missing unless it can be found in the gallery. |
 | An Adobe Animate file (`.fla`) | A normal project: see [Adobe Animate files](#adobe-animate-files) |
 
 Effects that AbsentMotion has are converted. Effects it does not have stay in the file but are not drawn. A **Community bundle** shows its thumbnail, title, creator, description and tags when it is imported. After an import, a report lists only what did not come over: effects it cannot run, settings that could not be carried over, media not found and fonts not installed. When everything came over, no report is shown. Backup files (`.absbackup`) are restored from Settings, not imported here.

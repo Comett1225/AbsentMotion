@@ -1,0 +1,21 @@
+{
+  "id": "background-gradient",
+  "name": "Background Gradient",
+  "version": 1,
+  "versionName": "1.0",
+  "creator": "AbsentMotion",
+  "description": "Gives Home a gradient background in your colours. Run it again to change it, or choose Remove to go back.",
+  "logo": "logo.svg",
+  "api": 2,
+  "minVersion": 68,
+  "permissions": {"theme": true},
+  "where": ["home"],
+  "inputs": [
+    {"id": "action", "type": "choice", "label": "Background", "options": ["Gradient", "Remove"], "default": 0},
+    {"id": "first", "type": "colour", "label": "First colour", "default": "#5B2BE0"},
+    {"id": "second", "type": "colour", "label": "Second colour", "default": "#E8508F"},
+    {"id": "third", "type": "switch", "label": "Add a third colour", "default": false},
+    {"id": "last", "type": "colour", "label": "Third colour", "default": "#FFC53D"},
+    {"id": "direction", "type": "choice", "label": "Direction", "options": ["Top to bottom", "Left to right", "Diagonal"], "default": 2}
+  ]
+}

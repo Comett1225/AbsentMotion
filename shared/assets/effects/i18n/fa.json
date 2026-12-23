@@ -527,6 +527,45 @@
     }
    }
   },
+  "bitwisecorruption": {
+   "description": "آرتیفکت‌های دیتابندینگ را با عملیات بیتی روی بایت‌ها، جابه‌جایی پیکسل با XOR مختصات، جابه‌جایی چرخشی سطرهای بلوک، کوانتیزاسیون ماکروبلوک و خرابی رنگینگی YCbCr اعمال می‌کند.",
+   "name": "خرابی بیتی",
+   "params": {
+    "amount": {
+     "label": "مقدار"
+    },
+    "bits": {
+     "label": "بیت‌ها"
+    },
+    "blockSize": {
+     "label": "اندازه بلوک"
+    },
+    "chromaShift": {
+     "label": "جابه‌جایی رنگینگی"
+    },
+    "coordXor": {
+     "label": "‏XOR مختصات"
+    },
+    "operation": {
+     "label": "عملیات",
+     "options": [
+      "‏XOR",
+      "‏AND",
+      "‏OR",
+      "شیفت"
+     ]
+    },
+    "quantize": {
+     "label": "سطوح کوانتیزاسیون"
+    },
+    "rate": {
+     "label": "نرخ"
+    },
+    "seed": {
+     "label": "بذر"
+    }
+   }
+  },
   "blink": {
    "description": "لایه را چند بار در ثانیه روشن و خاموش می‌کند.",
    "name": "چشمک",
@@ -638,14 +677,64 @@
    "description": "لایه را روی جعبه‌ای با عرض، ارتفاع و عمق انتخابی می‌پیچد.",
    "name": "جعبه",
    "params": {
+    "alElev": {
+     "label": "ارتفاع"
+    },
+    "alLight": {
+     "label": "جهت"
+    },
+    "alZ": {
+     "label": "موقعیت Z"
+    },
+    "alight": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
+    "ambient": {
+     "label": "محیطی"
+    },
     "depth": {
      "label": "عمق"
+    },
+    "faceStyle": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
+    "glossiness": {
+     "label": "براقیت"
     },
     "height": {
      "label": "ارتفاع"
     },
     "light": {
      "label": "زاویه نور"
+    },
+    "lightColor": {
+     "label": "رنگ نور"
+    },
+    "lightHeight": {
+     "label": "ارتفاع نور"
+    },
+    "lightStyle": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
+    "lighting": {
+     "label": "نورپردازی",
+     "options": [
+      "کلاسیک",
+      "ملایم",
+      "مستقیم"
+     ]
     },
     "perspective": {
      "label": "پرسپکتیو"
@@ -674,28 +763,21 @@
     "smoothing": {
      "label": "نرم‌سازی"
     },
-    "width": {
-     "label": "عرض"
-    },
-    "lighting": {
-     "label": "نورپردازی",
+    "texAnchor": {
+     "label": "لنگر بافت",
      "options": [
-      "کلاسیک",
-      "ملایم",
-      "مستقیم"
+      "مرکز",
+      "گوشه"
      ]
     },
-    "ambient": {
-     "label": "محیطی"
+    "texAngle": {
+     "label": "زاویه بافت"
     },
-    "lightHeight": {
-     "label": "ارتفاع نور"
+    "texCrop": {
+     "label": "برش بافت"
     },
-    "lightColor": {
-     "label": "رنگ نور"
-    },
-    "glossiness": {
-     "label": "براقیت"
+    "texMirror": {
+     "label": "آینه"
     },
     "texMode": {
      "label": "بافت",
@@ -705,60 +787,17 @@
       "کشیدگی"
      ]
     },
+    "texOffset": {
+     "label": "افست بافت"
+    },
     "texRepeatX": {
      "label": "تکرار X"
     },
     "texRepeatY": {
      "label": "تکرار Y"
     },
-    "texMirror": {
-     "label": "آینه"
-    },
-    "texAngle": {
-     "label": "زاویه بافت"
-    },
-    "texOffset": {
-     "label": "افست بافت"
-    },
-    "texCrop": {
-     "label": "برش بافت"
-    },
-    "texAnchor": {
-     "label": "لنگر بافت",
-     "options": [
-      "مرکز",
-      "گوشه"
-     ]
-    },
-    "alight": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
-    },
-    "alZ": {
-     "label": "موقعیت Z"
-    },
-    "alLight": {
-     "label": "جهت"
-    },
-    "alElev": {
-     "label": "ارتفاع"
-    },
-    "faceStyle": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
-    },
-    "lightStyle": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
+    "width": {
+     "label": "عرض"
     }
    }
   },
@@ -814,6 +853,58 @@
     }
    }
   },
+  "brokenglass": {
+   "description": "تصویر را مانند شیشه‌ای که در نقطه برخورد ضربه خورده می‌شکند: ترک‌ها از آن نقطه پخش می‌شوند، سپس تکه‌ها جدا شده، پراکنده می‌شوند، در سه‌بعد می‌چرخند و می‌افتند. پیشرفت را از ۰ تا ۱۰۰٪ انیمیت کنید تا از شیشه سالم به تکه‌های پرنده برسید. پروژه‌های ذخیره‌شده ظاهر کلاسیک را نگه می‌دارند.",
+   "name": "شیشه شکسته",
+   "params": {
+    "crackBright": {
+     "label": "روشنایی ترک"
+    },
+    "crackWidth": {
+     "label": "عرض ترک"
+    },
+    "cracks": {
+     "label": "خطوط ترک"
+    },
+    "debris": {
+     "label": "خرده‌ها"
+    },
+    "edges": {
+     "label": "هایلایت لبه"
+    },
+    "force": {
+     "label": "نیرو"
+    },
+    "gravity": {
+     "label": "گرانش"
+    },
+    "impact": {
+     "label": "نقطه برخورد"
+    },
+    "pieces": {
+     "label": "قطعات"
+    },
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "seed": {
+     "label": "بذر"
+    },
+    "spin": {
+     "label": "چرخش"
+    },
+    "style": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "خرد شدن"
+     ]
+    },
+    "tilt": {
+     "label": "کجی سه‌بعدی"
+    }
+   }
+  },
   "bulge": {
    "description": "لایه را درون دایره‌ای به اندازهٔ «شعاع» (سهمی از اندازهٔ لایه) مثل یک لنز به بیرون برجسته می‌کند («شدت» مثبت) یا به سمت «مرکز» به داخل می‌فشارد (منفی). با «مبنای اندازه‌گیری: صفحه»، شعاع سهمی از اندازهٔ صفحه است. با «میرایی: نرم»، لنز آرام‌تر با بقیهٔ لایه درمی‌آمیزد.",
    "name": "فشردگی/برآمدگی",
@@ -824,6 +915,13 @@
     "center": {
      "label": "مرکز"
     },
+    "curve": {
+     "label": "میرایی",
+     "options": [
+      "کلاسیک",
+      "نرم"
+     ]
+    },
     "radius": {
      "label": "شعاع"
     },
@@ -832,13 +930,6 @@
      "options": [
       "لایه",
       "صفحه"
-     ]
-    },
-    "curve": {
-     "label": "میرایی",
-     "options": [
-      "کلاسیک",
-      "نرم"
      ]
     }
    }
@@ -864,15 +955,100 @@
     }
    }
   },
+  "bumpmap2": {
+   "description": "لایه را با یک برجستگی نوری قابل جابه‌جایی و انتخابی از شش بافت سطحی روشن می‌کند.",
+   "name": "بامپ مپ ۲",
+   "params": {
+    "ambient": {
+     "label": "محیطی"
+    },
+    "coloring": {
+     "label": "رنگ‌آمیزی",
+     "options": [
+      "سیاه",
+      "رنگ لایه",
+      "رنگ بافت"
+     ]
+    },
+    "height": {
+     "label": "ارتفاع"
+    },
+    "legacy": {
+     "label": "مختصات قدیمی"
+    },
+    "lightColor": {
+     "label": "رنگ نور"
+    },
+    "lightDepth": {
+     "label": "عمق نور"
+    },
+    "lightDirection": {
+     "label": "جهت نور"
+    },
+    "lightIntensity": {
+     "label": "شدت نور"
+    },
+    "mirror": {
+     "label": "آینه"
+    },
+    "shadingType": {
+     "label": "نوع سایه‌زنی",
+     "options": [
+      "پخشی",
+      "پخشی و برق‌دار"
+     ]
+    },
+    "shine": {
+     "label": "درخشش"
+    },
+    "shineColor": {
+     "label": "رنگ درخشش"
+    },
+    "smoothing": {
+     "label": "هموارسازی"
+    },
+    "spec": {
+     "label": "بازتاب ویژه"
+    },
+    "texture": {
+     "label": "بافت",
+     "options": [
+      "هیچ",
+      "بافت بوم",
+      "چرم چروک‌خورده",
+      "زمین ترک‌خورده",
+      "گچ خشن",
+      "تخته‌های چوب",
+      "استوکوی پانلی",
+      "روشنایی لایه"
+     ]
+    },
+    "textureAngle": {
+     "label": "زاویه بافت"
+    },
+    "textureColor": {
+     "label": "رنگ بافت"
+    },
+    "textureCrop": {
+     "label": "برش بافت"
+    },
+    "textureScale": {
+     "label": "مقیاس بافت"
+    },
+    "textureStretch": {
+     "label": "کشش بافت"
+    }
+   }
+  },
   "cartoon": {
    "description": "رنگ‌ها را به چند پله محدود ساده می‌کند و جایی که تصویر ناگهان تغییر می‌کند خط دور می‌کشد. شدت تعیین می‌کند چند لبه خط دور بگیرند.",
    "name": "کارتونی",
    "params": {
-    "strength": {
-     "label": "شدت"
-    },
     "color": {
      "label": "رنگ محیط"
+    },
+    "strength": {
+     "label": "شدت"
     }
    }
   },
@@ -880,26 +1056,26 @@
    "description": "تصویر را از کانال‌های قرمز، سبز و آبی‌اش دوباره می‌سازد: هر کانال رنگ خودش را می‌افزاید، سپس گاما هر کانال را خم می‌کند و افست همه را بالا یا پایین می‌برد.",
    "name": "میکسر کانال",
    "params": {
-    "red": {
-     "label": "قرمز"
-    },
-    "green": {
-     "label": "سبز"
-    },
     "blue": {
      "label": "آبی"
-    },
-    "gammaRed": {
-     "label": "گامای قرمز"
-    },
-    "gammaGreen": {
-     "label": "گامای سبز"
     },
     "gammaBlue": {
      "label": "گامای آبی"
     },
+    "gammaGreen": {
+     "label": "گامای سبز"
+    },
+    "gammaRed": {
+     "label": "گامای قرمز"
+    },
+    "green": {
+     "label": "سبز"
+    },
     "offset": {
      "label": "افست"
+    },
+    "red": {
+     "label": "قرمز"
     }
    }
   },
@@ -1018,11 +1194,11 @@
     "angle": {
      "label": "زاویه"
     },
-    "color": {
-     "label": "رنگ"
-    },
     "cells": {
      "label": "تعداد"
+    },
+    "color": {
+     "label": "رنگ"
     },
     "offset": {
      "label": "جابه‌جایی"
@@ -1051,14 +1227,14 @@
     "key": {
      "label": "رنگ کلید"
     },
-    "softness": {
-     "label": "نرمی"
-    },
-    "tolerance": {
-     "label": "تلورانس"
-    },
     "luma": {
      "label": "وزن روشنایی"
+    },
+    "neutralLuma": {
+     "label": "روشنایی خنثی"
+    },
+    "softness": {
+     "label": "نرمی"
     },
     "style": {
      "label": "سبک",
@@ -1066,6 +1242,9 @@
       "کلاسیک",
       "استاندارد"
      ]
+    },
+    "tolerance": {
+     "label": "تلورانس"
     }
    }
   },
@@ -1114,15 +1293,15 @@
     "radius": {
      "label": "شعاع"
     },
-    "strength": {
-     "label": "شدت"
-    },
     "reach": {
      "label": "مبنای اندازه‌گیری",
      "options": [
       "لایه",
       "صفحه"
      ]
+    },
+    "strength": {
+     "label": "شدت"
     },
     "style": {
      "label": "سبک",
@@ -1146,8 +1325,14 @@
     "contrast": {
      "label": "کنتراست"
     },
+    "gain": {
+     "label": "شدت"
+    },
     "intensity": {
      "label": "شدت"
+    },
+    "legacy": {
+     "label": "مختصات قدیمی"
     },
     "octaves": {
      "label": "اکتاوها"
@@ -1173,6 +1358,13 @@
    "description": "لایه را مثل چاپ مجله بازترسیم می‌کند: نقاط سایان، ماژنتا، زرد و مشکی روی چهار صفحه چرخیده.",
    "name": "نقاط هافتون CMYK",
    "params": {
+    "alight": {
+     "label": "چیدمان",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
     "amount": {
      "label": "مقدار"
     },
@@ -1194,13 +1386,84 @@
       "کلاسیک",
       "لبه‌تیز"
      ]
-    },
-    "alight": {
-     "label": "چیدمان",
+    }
+   }
+  },
+  "codedisintegration": {
+   "description": "جبهه‌ای از تجزیه را روی لایه می‌کشد و پیکسل‌ها را به ستون‌های کد دیجیتال در حال سقوط با سرهای درخشان و رد محوشونده تبدیل می‌کند.",
+   "name": "تجزیه کد",
+   "params": {
+    "background": {
+     "label": "پس‌زمینه",
      "options": [
-      "کلاسیک",
-      "استاندارد"
+      "شفاف",
+      "تیره"
      ]
+    },
+    "bandWidth": {
+     "label": "عرض نوار"
+    },
+    "cellSize": {
+     "label": "اندازه سلول"
+    },
+    "changeRate": {
+     "label": "نرخ نماد"
+    },
+    "codeColor": {
+     "label": "رنگ کد"
+    },
+    "direction": {
+     "label": "جهت",
+     "options": [
+      "بالا به پایین",
+      "پایین به بالا",
+      "چپ به راست",
+      "انحلال",
+      "روشنایی"
+     ]
+    },
+    "fallSpeed": {
+     "label": "سرعت سقوط"
+    },
+    "headGlow": {
+     "label": "درخشش سر"
+    },
+    "keepColor": {
+     "label": "حفظ رنگ تصویر"
+    },
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "seed": {
+     "label": "بذر"
+    },
+    "trailLength": {
+     "label": "طول رد"
+    }
+   }
+  },
+  "collider2d": {
+   "aliases": [
+    "برخوردگر",
+    "دیوار",
+    "هیت‌باکس"
+   ],
+   "description": "یک دیوار نامرئی برای کنترلر اسپرایت و فیزیک متن. آن را به هر لایه‌ای اضافه کنید، لایه خالی مناسب است، و مربع، مثلث یا دایره‌ای با عرض و ارتفاع مخصوص خودش انتخاب کنید؛ همراه لایه جابه‌جا، چرخانده و مقیاس‌دهی هم می‌شود. طرح کلی فقط وقتی نشان داده می‌شود که لایه انتخاب شده یا کنترلر باز است، و برخوردگر هرگز ظاهر یا خروجی لایه را تغییر نمی‌دهد.",
+   "name": "برخوردگر دوبعدی",
+   "params": {
+    "height": {
+     "label": "ارتفاع"
+    },
+    "shape": {
+     "label": "شکل",
+     "options": [
+      "مربع",
+      "مثلث",
+      "دایره"
+     ]
+    },
+    "width": {
+     "label": "عرض"
     }
    }
   },
@@ -1235,11 +1498,11 @@
     "midtones": {
      "label": "میانه‌ها"
     },
-    "shadows": {
-     "label": "سایه‌ها"
-    },
     "preserve": {
      "label": "حفظ روشنایی"
+    },
+    "shadows": {
+     "label": "سایه‌ها"
     },
     "style": {
      "label": "سبک",
@@ -1344,15 +1607,15 @@
     "fill": {
      "label": "پرشدگی"
     },
+    "offset": {
+     "label": "افست"
+    },
     "spread": {
      "label": "حالت گسترش",
      "options": [
       "بلور",
       "فاصله"
      ]
-    },
-    "offset": {
-     "label": "افست"
     }
    }
   },
@@ -1375,11 +1638,11 @@
     "fill": {
      "label": "پرشدگی"
     },
+    "offset": {
+     "label": "افست"
+    },
     "phase": {
      "label": "فاز"
-    },
-    "width": {
-     "label": "پهنا"
     },
     "spread": {
      "label": "حالت گسترش",
@@ -1388,8 +1651,8 @@
       "فاصله"
      ]
     },
-    "offset": {
-     "label": "افست"
+    "width": {
+     "label": "پهنا"
     }
    }
   },
@@ -1397,6 +1660,13 @@
    "description": "نوارهای کاغذی روی هم می‌کشد که ارتفاعشان از روشنایی یا شفافیت لایه پیروی می‌کند، مثل منظره‌ای از خط‌الرأس.",
    "name": "نوارهای کانتور",
    "params": {
+    "alight": {
+     "label": "چیدمان",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
     "angle": {
      "label": "زاویه"
     },
@@ -1437,9 +1707,6 @@
     "phase": {
      "label": "فاز"
     },
-    "thickness": {
-     "label": "ضخامت"
-    },
     "style": {
      "label": "سبک",
      "options": [
@@ -1447,12 +1714,8 @@
       "روی هم"
      ]
     },
-    "alight": {
-     "label": "چیدمان",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
+    "thickness": {
+     "label": "ضخامت"
     }
    }
   },
@@ -1518,8 +1781,47 @@
    "description": "لایه را روی سه میله که در وسط یکدیگر را قطع می‌کنند قرار می‌دهد.",
    "name": "صلیب سه‌محوره",
    "params": {
+    "alElev": {
+     "label": "ارتفاع"
+    },
+    "alLight": {
+     "label": "جهت"
+    },
+    "alZ": {
+     "label": "موقعیت Z"
+    },
+    "alight": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
+    "ambient": {
+     "label": "محیطی"
+    },
+    "glossiness": {
+     "label": "براقیت"
+    },
+    "keep": {
+     "label": "حفظ لایه"
+    },
     "light": {
      "label": "زاویه نور"
+    },
+    "lightColor": {
+     "label": "رنگ نور"
+    },
+    "lightHeight": {
+     "label": "ارتفاع نور"
+    },
+    "lighting": {
+     "label": "نورپردازی",
+     "options": [
+      "کلاسیک",
+      "ملایم",
+      "مستقیم"
+     ]
     },
     "perspective": {
      "label": "پرسپکتیو"
@@ -1551,31 +1853,28 @@
     "smoothing": {
      "label": "نرم‌سازی"
     },
-    "thickness": {
-     "label": "ضخامت"
-    },
-    "keep": {
-     "label": "حفظ لایه"
-    },
-    "lighting": {
-     "label": "نورپردازی",
+    "style": {
+     "label": "سبک",
      "options": [
       "کلاسیک",
-      "ملایم",
-      "مستقیم"
+      "استاندارد"
      ]
     },
-    "ambient": {
-     "label": "محیطی"
+    "texAnchor": {
+     "label": "لنگر بافت",
+     "options": [
+      "مرکز",
+      "گوشه"
+     ]
     },
-    "lightHeight": {
-     "label": "ارتفاع نور"
+    "texAngle": {
+     "label": "زاویه بافت"
     },
-    "lightColor": {
-     "label": "رنگ نور"
+    "texCrop": {
+     "label": "برش بافت"
     },
-    "glossiness": {
-     "label": "براقیت"
+    "texMirror": {
+     "label": "آینه"
     },
     "texMode": {
      "label": "بافت",
@@ -1585,37 +1884,46 @@
       "کشیدگی"
      ]
     },
+    "texOffset": {
+     "label": "افست بافت"
+    },
     "texRepeatX": {
      "label": "تکرار X"
     },
     "texRepeatY": {
      "label": "تکرار Y"
     },
-    "texMirror": {
-     "label": "آینه"
+    "thickness": {
+     "label": "ضخامت"
+    }
+   }
+  },
+  "cube": {
+   "description": "لایه را روی همهٔ وجه‌های یک جعبه می‌پیچد که می‌توانید آن را سه‌بعدی بچرخانید، همراه با نور و عمق.",
+   "name": "مکعب",
+   "params": {
+    "alDepth": {
+     "label": "عمق"
     },
-    "texAngle": {
-     "label": "زاویه بافت"
+    "alElev": {
+     "label": "ارتفاع"
     },
-    "texOffset": {
-     "label": "افست بافت"
+    "alHeight": {
+     "label": "ارتفاع"
     },
-    "texCrop": {
-     "label": "برش بافت"
+    "alLight": {
+     "label": "جهت"
     },
-    "texAnchor": {
-     "label": "لنگر بافت",
+    "alShading": {
+     "label": "سایه‌زنی",
      "options": [
-      "مرکز",
-      "گوشه"
+      "تخت",
+      "نور نقطه‌ای",
+      "نور جهت‌دار"
      ]
     },
-    "style": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
+    "alZ": {
+     "label": "موقعیت Z"
     },
     "alight": {
      "label": "سبک",
@@ -1624,26 +1932,40 @@
       "استاندارد"
      ]
     },
-    "alZ": {
-     "label": "موقعیت Z"
+    "ambient": {
+     "label": "محیطی"
     },
-    "alLight": {
-     "label": "جهت"
-    },
-    "alElev": {
-     "label": "ارتفاع"
-    }
-   }
-  },
-  "cube": {
-   "description": "لایه را دور تمام وجه‌های یک مکعب چرخان با لبه‌های گرد و نورپردازی می‌پیچد.",
-   "name": "مکعب",
-   "params": {
     "edge": {
-     "label": "اندازه"
+     "label": "عرض"
+    },
+    "glossiness": {
+     "label": "درخشندگی"
     },
     "light": {
      "label": "زاویه نور"
+    },
+    "lightColor": {
+     "label": "رنگ"
+    },
+    "lightHeight": {
+     "label": "ارتفاع نور"
+    },
+    "lighting": {
+     "label": "نورپردازی",
+     "options": [
+      "کلاسیک",
+      "ملایم",
+      "مستقیم"
+     ]
+    },
+    "orientA": {
+     "label": "جهت α"
+    },
+    "orientB": {
+     "label": "جهت β"
+    },
+    "orientG": {
+     "label": "جهت γ"
     },
     "perspective": {
      "label": "پرسپکتیو"
@@ -1664,7 +1986,7 @@
      "label": "مقیاس"
     },
     "shading": {
-     "label": "سایه‌زنی"
+     "label": "شدت نور"
     },
     "shine": {
      "label": "درخشش"
@@ -1672,25 +1994,28 @@
     "smoothing": {
      "label": "نرم‌سازی"
     },
-    "lighting": {
-     "label": "نورپردازی",
+    "style": {
+     "label": "سبک",
      "options": [
       "کلاسیک",
-      "ملایم",
-      "مستقیم"
+      "استاندارد"
      ]
     },
-    "ambient": {
-     "label": "محیطی"
+    "texAnchor": {
+     "label": "لنگر بافت",
+     "options": [
+      "مرکز",
+      "گوشه"
+     ]
     },
-    "lightHeight": {
-     "label": "ارتفاع نور"
+    "texAngle": {
+     "label": "زاویه بافت"
     },
-    "lightColor": {
-     "label": "رنگ نور"
+    "texCrop": {
+     "label": "برش"
     },
-    "glossiness": {
-     "label": "براقیت"
+    "texMirror": {
+     "label": "آینه"
     },
     "texMode": {
      "label": "بافت",
@@ -1700,59 +2025,14 @@
       "کشیدگی"
      ]
     },
+    "texOffset": {
+     "label": "افست بافت"
+    },
     "texRepeatX": {
      "label": "تکرار X"
     },
     "texRepeatY": {
      "label": "تکرار Y"
-    },
-    "texMirror": {
-     "label": "آینه"
-    },
-    "texAngle": {
-     "label": "زاویه بافت"
-    },
-    "texOffset": {
-     "label": "افست بافت"
-    },
-    "texCrop": {
-     "label": "برش بافت"
-    },
-    "texAnchor": {
-     "label": "لنگر بافت",
-     "options": [
-      "مرکز",
-      "گوشه"
-     ]
-    },
-    "style": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
-    },
-    "alight": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
-    },
-    "alZ": {
-     "label": "موقعیت Z"
-    },
-    "alLight": {
-     "label": "جهت"
-    },
-    "alElev": {
-     "label": "ارتفاع"
-    },
-    "alHeight": {
-     "label": "ارتفاع"
-    },
-    "alDepth": {
-     "label": "عمق"
     }
    }
   },
@@ -1774,6 +2054,13 @@
       "پایین"
      ]
     },
+    "edgeStyle": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
     "offset": {
      "label": "افست"
     },
@@ -1782,13 +2069,6 @@
     },
     "stretch": {
      "label": "کشش"
-    },
-    "edgeStyle": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
     }
    }
   },
@@ -1796,11 +2076,47 @@
    "description": "لایه را دور یک استوانه و روی دو سر گرد آن می‌پیچد.",
    "name": "استوانه",
    "params": {
+    "alElev": {
+     "label": "ارتفاع"
+    },
+    "alLight": {
+     "label": "جهت"
+    },
+    "alZ": {
+     "label": "موقعیت Z"
+    },
+    "alight": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
+    "ambient": {
+     "label": "محیطی"
+    },
+    "glossiness": {
+     "label": "براقیت"
+    },
     "height": {
      "label": "ارتفاع"
     },
     "light": {
      "label": "زاویه نور"
+    },
+    "lightColor": {
+     "label": "رنگ نور"
+    },
+    "lightHeight": {
+     "label": "ارتفاع نور"
+    },
+    "lighting": {
+     "label": "نورپردازی",
+     "options": [
+      "کلاسیک",
+      "ملایم",
+      "مستقیم"
+     ]
     },
     "perspective": {
      "label": "پرسپکتیو"
@@ -1832,25 +2148,21 @@
     "smoothing": {
      "label": "نرم‌سازی"
     },
-    "lighting": {
-     "label": "نورپردازی",
+    "texAnchor": {
+     "label": "لنگر بافت",
      "options": [
-      "کلاسیک",
-      "ملایم",
-      "مستقیم"
+      "مرکز",
+      "گوشه"
      ]
     },
-    "ambient": {
-     "label": "محیطی"
+    "texAngle": {
+     "label": "زاویه بافت"
     },
-    "lightHeight": {
-     "label": "ارتفاع نور"
+    "texCrop": {
+     "label": "برش بافت"
     },
-    "lightColor": {
-     "label": "رنگ نور"
-    },
-    "glossiness": {
-     "label": "براقیت"
+    "texMirror": {
+     "label": "آینه"
     },
     "texMode": {
      "label": "بافت",
@@ -1860,46 +2172,14 @@
       "کشیدگی"
      ]
     },
+    "texOffset": {
+     "label": "افست بافت"
+    },
     "texRepeatX": {
      "label": "تکرار X"
     },
     "texRepeatY": {
      "label": "تکرار Y"
-    },
-    "texMirror": {
-     "label": "آینه"
-    },
-    "texAngle": {
-     "label": "زاویه بافت"
-    },
-    "texOffset": {
-     "label": "افست بافت"
-    },
-    "texCrop": {
-     "label": "برش بافت"
-    },
-    "texAnchor": {
-     "label": "لنگر بافت",
-     "options": [
-      "مرکز",
-      "گوشه"
-     ]
-    },
-    "alight": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
-    },
-    "alZ": {
-     "label": "موقعیت Z"
-    },
-    "alLight": {
-     "label": "جهت"
-    },
-    "alElev": {
-     "label": "ارتفاع"
     }
    }
   },
@@ -1919,15 +2199,15 @@
     "color": {
      "label": "رنگ"
     },
-    "threshold": {
-     "label": "آستانه"
-    },
     "style": {
      "label": "سبک",
      "options": [
       "کلاسیک",
       "استاندارد"
      ]
+    },
+    "threshold": {
+     "label": "آستانه"
     }
    }
   },
@@ -1965,6 +2245,9 @@
     "blur": {
      "label": "شعاع"
     },
+    "exposure": {
+     "label": "نوردهی"
+    },
     "falloff": {
      "label": "میرایی"
     },
@@ -1976,6 +2259,9 @@
     },
     "intensity": {
      "label": "شدت"
+    },
+    "knee": {
+     "label": "نرمی آستانه"
     },
     "limit": {
      "label": "آستانه"
@@ -1998,6 +2284,16 @@
     "softness": {
      "label": "نرمی آستانه"
     },
+    "style": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
     "tint": {
      "label": "رنگ ته‌رنگ"
     },
@@ -2006,22 +2302,6 @@
     },
     "vibrance": {
      "label": "ویبرانس"
-    },
-    "exposure": {
-     "label": "نوردهی"
-    },
-    "threshold": {
-     "label": "آستانه"
-    },
-    "knee": {
-     "label": "نرمی آستانه"
-    },
-    "style": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
     }
    }
   },
@@ -2053,11 +2333,11 @@
    "description": "بخش‌هایی از لایه را که شبیه لایه‌های پشت آن هستند پنهان می‌کند تا فقط آنچه متفاوت است بماند. آستانه تعیین می‌کند یک نقطه چقدر باید متفاوت باشد تا بماند و نرمی لبه را نرم می‌کند.",
    "name": "مات تفاوت",
    "params": {
-    "threshold": {
-     "label": "آستانه"
-    },
     "feather": {
      "label": "نرمی"
+    },
+    "threshold": {
+     "label": "آستانه"
     }
    }
   },
@@ -2109,6 +2389,13 @@
     "offset": {
      "label": "جابه‌جایی"
     },
+    "style": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
     "xchannel": {
      "label": "X",
      "options": [
@@ -2125,13 +2412,6 @@
       "G",
       "B",
       "روشنایی"
-     ]
-    },
-    "style": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
      ]
     }
    }
@@ -2175,6 +2455,9 @@
     "density": {
      "label": "چگالی"
     },
+    "dotRadius": {
+     "label": "شعاع"
+    },
     "feather": {
      "label": "نرمی"
     },
@@ -2187,17 +2470,14 @@
     "phase": {
      "label": "فاز"
     },
-    "dotRadius": {
-     "label": "شعاع"
-    },
-    "zoom": {
-     "label": "مقیاس"
-    },
     "seed": {
      "label": "بذر"
     },
     "slack": {
      "label": "شلی"
+    },
+    "zoom": {
+     "label": "مقیاس"
     }
    }
   },
@@ -2233,14 +2513,14 @@
     "opacity": {
      "label": "شفافیت"
     },
+    "spread": {
+     "label": "حالت گسترش"
+    },
     "x": {
      "label": "افست X"
     },
     "y": {
      "label": "افست Y"
-    },
-    "spread": {
-     "label": "حالت گسترش"
     }
    }
   },
@@ -2269,15 +2549,15 @@
     "alpha": {
      "label": "آلفا"
     },
+    "count": {
+     "label": "تعداد"
+    },
     "mode": {
      "label": "ترکیب",
      "options": [
       "روی",
       "پشت"
      ]
-    },
-    "count": {
-     "label": "تعداد"
     },
     "seconds": {
      "label": "ثانیه"
@@ -2298,6 +2578,12 @@
    "description": "در نقاطی که تصویر تغییر می‌کند خطوط روشن و در بقیه جاها تاریکی ایجاد می‌کند. جوهر خطوط تیره روی سفید می‌کشد؛ رنگ، رنگ‌های خود تصویر را روی لبه‌ها نگه می‌دارد.",
    "name": "یافتن لبه‌ها",
    "params": {
+    "invert": {
+     "label": "معکوس"
+    },
+    "spacing": {
+     "label": "نرم‌سازی"
+    },
     "strength": {
      "label": "شدت"
     },
@@ -2309,14 +2595,8 @@
       "رنگ"
      ]
     },
-    "spacing": {
-     "label": "نرم‌سازی"
-    },
     "threshold": {
      "label": "آستانه"
-    },
-    "invert": {
-     "label": "معکوس"
     }
    }
   },
@@ -2342,29 +2622,23 @@
     "gamma": {
      "label": "گاما"
     },
+    "hardEdges": {
+     "label": "ترکیب لبه‌های سخت"
+    },
     "invert": {
      "label": "معکوس"
-    },
-    "own": {
-     "label": "رنگ تصویر"
-    },
-    "spread": {
-     "label": "گسترش"
-    },
-    "threshold": {
-     "label": "آستانه"
-    },
-    "tint": {
-     "label": "ته‌رنگ"
-    },
-    "tintColor": {
-     "label": "رنگ ته‌رنگ"
     },
     "mask": {
      "label": "ماسک به لایه"
     },
+    "own": {
+     "label": "رنگ تصویر"
+    },
     "smoothing": {
      "label": "نرم‌سازی"
+    },
+    "spread": {
+     "label": "گسترش"
     },
     "strength": {
      "label": "شدت"
@@ -2375,6 +2649,15 @@
       "کلاسیک",
       "استاندارد"
      ]
+    },
+    "threshold": {
+     "label": "آستانه"
+    },
+    "tint": {
+     "label": "ته‌رنگ"
+    },
+    "tintColor": {
+     "label": "رنگ ته‌رنگ"
     }
    }
   },
@@ -2393,6 +2676,13 @@
     },
     "contourAngle": {
      "label": "زاویه کانتور"
+    },
+    "contourStyle": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "خطوط نازک"
+     ]
     },
     "contours": {
      "label": "رندر کانتور"
@@ -2444,13 +2734,6 @@
     },
     "thickness": {
      "label": "ضخامت"
-    },
-    "contourStyle": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "خطوط نازک"
-     ]
     }
    }
   },
@@ -2458,11 +2741,47 @@
    "description": "لایه را دور کره‌ای می‌پیچد که می‌توانید فشرده و صافش کنید.",
    "name": "بیضی‌گون",
    "params": {
+    "alElev": {
+     "label": "ارتفاع"
+    },
+    "alLight": {
+     "label": "جهت"
+    },
+    "alZ": {
+     "label": "موقعیت Z"
+    },
+    "alight": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
+    "ambient": {
+     "label": "محیطی"
+    },
     "flattenRatio": {
      "label": "تخت‌سازی"
     },
+    "glossiness": {
+     "label": "براقیت"
+    },
     "light": {
      "label": "زاویه نور"
+    },
+    "lightColor": {
+     "label": "رنگ نور"
+    },
+    "lightHeight": {
+     "label": "ارتفاع نور"
+    },
+    "lighting": {
+     "label": "نورپردازی",
+     "options": [
+      "کلاسیک",
+      "ملایم",
+      "مستقیم"
+     ]
     },
     "perspective": {
      "label": "پرسپکتیو"
@@ -2494,25 +2813,21 @@
     "squeezeRatio": {
      "label": "فشرده‌سازی"
     },
-    "lighting": {
-     "label": "نورپردازی",
+    "texAnchor": {
+     "label": "لنگر بافت",
      "options": [
-      "کلاسیک",
-      "ملایم",
-      "مستقیم"
+      "مرکز",
+      "گوشه"
      ]
     },
-    "ambient": {
-     "label": "محیطی"
+    "texAngle": {
+     "label": "زاویه بافت"
     },
-    "lightHeight": {
-     "label": "ارتفاع نور"
+    "texCrop": {
+     "label": "برش بافت"
     },
-    "lightColor": {
-     "label": "رنگ نور"
-    },
-    "glossiness": {
-     "label": "براقیت"
+    "texMirror": {
+     "label": "آینه"
     },
     "texMode": {
      "label": "بافت",
@@ -2522,46 +2837,14 @@
       "کشیدگی"
      ]
     },
+    "texOffset": {
+     "label": "افست بافت"
+    },
     "texRepeatX": {
      "label": "تکرار X"
     },
     "texRepeatY": {
      "label": "تکرار Y"
-    },
-    "texMirror": {
-     "label": "آینه"
-    },
-    "texAngle": {
-     "label": "زاویه بافت"
-    },
-    "texOffset": {
-     "label": "افست بافت"
-    },
-    "texCrop": {
-     "label": "برش بافت"
-    },
-    "texAnchor": {
-     "label": "لنگر بافت",
-     "options": [
-      "مرکز",
-      "گوشه"
-     ]
-    },
-    "alight": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
-    },
-    "alZ": {
-     "label": "موقعیت Z"
-    },
-    "alLight": {
-     "label": "جهت"
-    },
-    "alElev": {
-     "label": "ارتفاع"
     }
    }
   },
@@ -2705,8 +2988,8 @@
    "description": "لبه‌های آلفای لایه را نرم می‌کند و آن‌ها را از طرح کلی به‌تدریج نمایان می‌کند. هرچه «تکرارها» بیشتر باشد، محوشدگی نرم‌تر و عمیق‌تر می‌شود. در سبک «کلاسیک»: «به‌داخل» در طرح کلی موجود محو می‌شود؛ «محو آلفا» لبه نرم‌شده را به بیرون هم پخش می‌کند.",
    "name": "نرم‌سازی لبه",
    "params": {
-    "strength": {
-     "label": "شدت"
+    "iter": {
+     "label": "تکرارها"
     },
     "mode": {
      "label": "لبه‌ها",
@@ -2715,8 +2998,8 @@
       "محو آلفا"
      ]
     },
-    "iter": {
-     "label": "تکرارها"
+    "strength": {
+     "label": "شدت"
     },
     "style": {
      "label": "سبک",
@@ -2846,6 +3129,12 @@
    "description": "لایه را مثل یک کارت در فضای سه‌بعدی می‌چرخاند، با پشتی شفاف، تصویر یا رنگ.",
    "name": "برگرداندن لایه",
    "params": {
+    "alZ": {
+     "label": "موقعیت Z"
+    },
+    "ambient": {
+     "label": "محیطی"
+    },
     "axis": {
      "label": "محور"
     },
@@ -2860,11 +3149,37 @@
     "backColor": {
      "label": "رنگ پشت"
     },
+    "depthTravel": {
+     "label": "حرکت عمق"
+    },
+    "glossiness": {
+     "label": "براقیت"
+    },
     "light": {
      "label": "زاویه نور"
     },
+    "lightColor": {
+     "label": "رنگ نور"
+    },
+    "lightHeight": {
+     "label": "ارتفاع نور"
+    },
+    "lighting": {
+     "label": "نورپردازی",
+     "options": [
+      "کلاسیک",
+      "ملایم",
+      "مستقیم"
+     ]
+    },
     "perspective": {
      "label": "پرسپکتیو"
+    },
+    "pivot": {
+     "label": "نقطه چرخش"
+    },
+    "pivotDepth": {
+     "label": "عمق نقطه چرخش"
     },
     "position": {
      "label": "موقعیت"
@@ -2887,31 +3202,28 @@
     "shine": {
      "label": "درخشش"
     },
-    "lighting": {
-     "label": "نورپردازی",
+    "style": {
+     "label": "سبک",
      "options": [
       "کلاسیک",
-      "ملایم",
-      "مستقیم"
+      "استاندارد"
      ]
     },
-    "ambient": {
-     "label": "محیطی"
+    "texAnchor": {
+     "label": "لنگر بافت",
+     "options": [
+      "مرکز",
+      "گوشه"
+     ]
     },
-    "lightHeight": {
-     "label": "ارتفاع نور"
+    "texAngle": {
+     "label": "زاویه بافت"
     },
-    "lightColor": {
-     "label": "رنگ نور"
+    "texCrop": {
+     "label": "برش بافت"
     },
-    "glossiness": {
-     "label": "براقیت"
-    },
-    "pivot": {
-     "label": "نقطه چرخش"
-    },
-    "pivotDepth": {
-     "label": "عمق نقطه چرخش"
+    "texMirror": {
+     "label": "آینه"
     },
     "texMode": {
      "label": "بافت",
@@ -2921,40 +3233,14 @@
       "کشیدگی"
      ]
     },
+    "texOffset": {
+     "label": "افست بافت"
+    },
     "texRepeatX": {
      "label": "تکرار X"
     },
     "texRepeatY": {
      "label": "تکرار Y"
-    },
-    "texMirror": {
-     "label": "آینه"
-    },
-    "texAngle": {
-     "label": "زاویه بافت"
-    },
-    "texOffset": {
-     "label": "افست بافت"
-    },
-    "texCrop": {
-     "label": "برش بافت"
-    },
-    "texAnchor": {
-     "label": "لنگر بافت",
-     "options": [
-      "مرکز",
-      "گوشه"
-     ]
-    },
-    "style": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
-    },
-    "alZ": {
-     "label": "موقعیت Z"
     }
    }
   },
@@ -3006,6 +3292,13 @@
     "corner": {
      "label": "جابه‌جایی گوشه‌ها"
     },
+    "falloff": {
+     "label": "میرایی",
+     "options": [
+      "فاصله",
+      "نرم"
+     ]
+    },
     "opacity": {
      "label": "شفافیت"
     },
@@ -3024,19 +3317,15 @@
     "softness": {
      "label": "نرمی"
     },
-    "falloff": {
-     "label": "میرایی",
-     "options": [
-      "فاصله",
-      "نرم"
-     ]
-    },
     "style": {
      "label": "سبک",
      "options": [
       "کلاسیک",
       "استاندارد"
      ]
+    },
+    "wideBlend": {
+     "label": "ترکیب گسترده"
     }
    }
   },
@@ -3108,6 +3397,13 @@
     "scale": {
      "label": "مقیاس"
     },
+    "screenSize": {
+     "label": "اندازه بر اساس",
+     "options": [
+      "لایه",
+      "صفحه"
+     ]
+    },
     "screenSpace": {
      "label": "فضای صفحه"
     },
@@ -3116,13 +3412,6 @@
     },
     "strength": {
      "label": "قدرت"
-    },
-    "screenSize": {
-     "label": "اندازه بر اساس",
-     "options": [
-      "لایه",
-      "صفحه"
-     ]
     }
    }
   },
@@ -3193,6 +3482,13 @@
     "feather": {
      "label": "نرمی"
     },
+    "style": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
     "threshold1": {
      "label": "محدوده 1"
     },
@@ -3201,13 +3497,6 @@
     },
     "threshold3": {
      "label": "محدوده 3"
-    },
-    "style": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
     }
    }
   },
@@ -3401,6 +3690,9 @@
     "scaleBrightness": {
      "label": "مقیاس روشنایی"
     },
+    "squeeze": {
+     "label": "فشردن"
+    },
     "style": {
      "label": "سبک",
      "options": [
@@ -3408,8 +3700,8 @@
       "طیف"
      ]
     },
-    "squeeze": {
-     "label": "فشردن"
+    "useStopAlpha": {
+     "label": "استفاده از آلفای توقف"
     }
    }
   },
@@ -3443,6 +3735,13 @@
     "color2": {
      "label": "رنگ ۲"
     },
+    "look": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
     "offset": {
      "label": "جابه‌جایی"
     },
@@ -3466,13 +3765,6 @@
      "options": [
       "جعبه",
       "بیضی"
-     ]
-    },
-    "look": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
      ]
     }
    }
@@ -3504,17 +3796,14 @@
     "punch": {
      "label": "سوراخ‌کردن"
     },
-    "stretch": {
-     "label": "کشیدگی"
-    },
-    "width": {
-     "label": "عرض"
+    "smoothing": {
+     "label": "نرم‌سازی"
     },
     "spacing": {
      "label": "فاصله"
     },
-    "smoothing": {
-     "label": "نرم‌سازی"
+    "stretch": {
+     "label": "کشیدگی"
     },
     "style": {
      "label": "سبک",
@@ -3522,6 +3811,9 @@
       "کلاسیک",
       "استاندارد"
      ]
+    },
+    "width": {
+     "label": "عرض"
     }
    }
   },
@@ -3529,6 +3821,13 @@
    "description": "چندین کپی از لایه را به‌صورت پویا و در چیدمان شبکه تولید می‌کند.",
    "name": "تکرار شبکه",
    "params": {
+    "alight": {
+     "label": "چیدمان",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
     "copyDelay": {
      "label": "تأخیر برای هر کپی"
     },
@@ -3601,13 +3900,6 @@
       "کلاسیک",
       "استاندارد"
      ]
-    },
-    "alight": {
-     "label": "چیدمان",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
     }
    }
   },
@@ -3627,6 +3919,9 @@
     "grain": {
      "label": "دانه"
     },
+    "legacy": {
+     "label": "مختصات قدیمی"
+    },
     "scale": {
      "label": "اندازه چرک"
     },
@@ -3635,6 +3930,60 @@
     },
     "strength": {
      "label": "شدت"
+    },
+    "t1active": {
+     "label": "بافت"
+    },
+    "t1alpha": {
+     "label": "شفافیت"
+    },
+    "t1angle": {
+     "label": "زاویه بافت"
+    },
+    "t1blendMode": {
+     "label": "حالت ترکیب"
+    },
+    "t1burn": {
+     "label": "لبه‌های سوخته"
+    },
+    "t1color": {
+     "label": "رنگ بافت"
+    },
+    "t1grain": {
+     "label": "دانه"
+    },
+    "t1region": {
+     "label": "لبه‌ها"
+    },
+    "t1scale": {
+     "label": "مقیاس بافت"
+    },
+    "t2active": {
+     "label": "بافت"
+    },
+    "t2alpha": {
+     "label": "شفافیت"
+    },
+    "t2angle": {
+     "label": "زاویه بافت"
+    },
+    "t2blendMode": {
+     "label": "حالت ترکیب"
+    },
+    "t2burn": {
+     "label": "لبه‌های سوخته"
+    },
+    "t2color": {
+     "label": "رنگ بافت"
+    },
+    "t2grain": {
+     "label": "دانه"
+    },
+    "t2region": {
+     "label": "لبه‌ها"
+    },
+    "t2scale": {
+     "label": "مقیاس بافت"
     },
     "tint": {
      "label": "ته‌رنگ"
@@ -3702,6 +4051,13 @@
     "color2": {
      "label": "رنگ ۲"
     },
+    "edgeStyle": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
     "phase": {
      "label": "فاز"
     },
@@ -3714,13 +4070,6 @@
       "کلاسیک",
       "استاندارد"
      ]
-    },
-    "edgeStyle": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
     }
    }
   },
@@ -3728,14 +4077,50 @@
    "description": "لایه را به شکل یک قلب پفکی برش می‌دهد.",
    "name": "قلب",
    "params": {
+    "alElev": {
+     "label": "ارتفاع"
+    },
+    "alLight": {
+     "label": "جهت"
+    },
+    "alZ": {
+     "label": "موقعیت Z"
+    },
+    "alight": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
+    "ambient": {
+     "label": "محیطی"
+    },
     "depth": {
      "label": "عمق"
+    },
+    "glossiness": {
+     "label": "براقیت"
     },
     "heartSize": {
      "label": "اندازه"
     },
     "light": {
      "label": "زاویه نور"
+    },
+    "lightColor": {
+     "label": "رنگ نور"
+    },
+    "lightHeight": {
+     "label": "ارتفاع نور"
+    },
+    "lighting": {
+     "label": "نورپردازی",
+     "options": [
+      "کلاسیک",
+      "ملایم",
+      "مستقیم"
+     ]
     },
     "perspective": {
      "label": "پرسپکتیو"
@@ -3764,25 +4149,28 @@
     "smoothing": {
      "label": "نرم‌سازی"
     },
-    "lighting": {
-     "label": "نورپردازی",
+    "style": {
+     "label": "سبک",
      "options": [
       "کلاسیک",
-      "ملایم",
-      "مستقیم"
+      "استاندارد"
      ]
     },
-    "ambient": {
-     "label": "محیطی"
+    "texAnchor": {
+     "label": "لنگر بافت",
+     "options": [
+      "مرکز",
+      "گوشه"
+     ]
     },
-    "lightHeight": {
-     "label": "ارتفاع نور"
+    "texAngle": {
+     "label": "زاویه بافت"
     },
-    "lightColor": {
-     "label": "رنگ نور"
+    "texCrop": {
+     "label": "برش بافت"
     },
-    "glossiness": {
-     "label": "براقیت"
+    "texMirror": {
+     "label": "آینه"
     },
     "texMode": {
      "label": "بافت",
@@ -3792,53 +4180,14 @@
       "کشیدگی"
      ]
     },
+    "texOffset": {
+     "label": "افست بافت"
+    },
     "texRepeatX": {
      "label": "تکرار X"
     },
     "texRepeatY": {
      "label": "تکرار Y"
-    },
-    "texMirror": {
-     "label": "آینه"
-    },
-    "texAngle": {
-     "label": "زاویه بافت"
-    },
-    "texOffset": {
-     "label": "افست بافت"
-    },
-    "texCrop": {
-     "label": "برش بافت"
-    },
-    "texAnchor": {
-     "label": "لنگر بافت",
-     "options": [
-      "مرکز",
-      "گوشه"
-     ]
-    },
-    "style": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
-    },
-    "alight": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
-    },
-    "alZ": {
-     "label": "موقعیت Z"
-    },
-    "alLight": {
-     "label": "جهت"
-    },
-    "alElev": {
-     "label": "ارتفاع"
     }
    }
   },
@@ -3849,8 +4198,18 @@
     "angle": {
      "label": "زاویه"
     },
+    "cellSize": {
+     "label": "اندازه سلول"
+    },
     "count": {
      "label": "تعداد"
+    },
+    "edgeStyle": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
     },
     "offset": {
      "label": "آفست"
@@ -3864,12 +4223,11 @@
     "seed": {
      "label": "سید"
     },
-    "edgeStyle": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
+    "twirl": {
+     "label": "چرخش"
+    },
+    "warpAngle": {
+     "label": "زاویه پیچش"
     }
    }
   },
@@ -3904,12 +4262,25 @@
     "crop": {
      "label": "برش"
     },
+    "edgeStyle": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
+    "feather": {
+     "label": "نرمی لبه"
+    },
     "fit": {
      "label": "تصویر",
      "options": [
       "اندازهٔ کامل",
       "در هر کاشی"
      ]
+    },
+    "lineWidth": {
+     "label": "ضخامت خط"
     },
     "mask": {
      "label": "ماسک به لایه"
@@ -3928,19 +4299,6 @@
     },
     "stretch": {
      "label": "کشیدگی"
-    },
-    "lineWidth": {
-     "label": "ضخامت خط"
-    },
-    "feather": {
-     "label": "نرمی لبه"
-    },
-    "edgeStyle": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
     }
    }
   },
@@ -3948,6 +4306,14 @@
    "description": "لایه را با شبکه‌ای از شش‌ضلعی‌های پر شده با یک تا سه رنگ، با لبه‌های نرم و فاصله بین آن‌ها می‌پوشاند.",
    "name": "آرایه شش‌ضلعی",
    "params": {
+    "alight": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد",
+      "تصویر"
+     ]
+    },
     "angle": {
      "label": "زاویه"
     },
@@ -4002,14 +4368,6 @@
     },
     "stretch": {
      "label": "کشیدگی"
-    },
-    "alight": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد",
-      "تصویر"
-     ]
     }
    }
   },
@@ -4017,11 +4375,47 @@
    "description": "لایه را روی وجه‌های جلو و پشت یک منشور شش‌ضلعی قرار می‌دهد.",
    "name": "منشور شش‌ضلعی",
    "params": {
+    "alElev": {
+     "label": "ارتفاع"
+    },
+    "alLight": {
+     "label": "جهت"
+    },
+    "alZ": {
+     "label": "موقعیت Z"
+    },
+    "alight": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
+    "ambient": {
+     "label": "محیطی"
+    },
     "depth": {
      "label": "عمق"
     },
+    "glossiness": {
+     "label": "براقیت"
+    },
     "light": {
      "label": "زاویه نور"
+    },
+    "lightColor": {
+     "label": "رنگ نور"
+    },
+    "lightHeight": {
+     "label": "ارتفاع نور"
+    },
+    "lighting": {
+     "label": "نورپردازی",
+     "options": [
+      "کلاسیک",
+      "ملایم",
+      "مستقیم"
+     ]
     },
     "perspective": {
      "label": "پرسپکتیو"
@@ -4053,25 +4447,21 @@
     "smoothing": {
      "label": "نرم‌سازی"
     },
-    "lighting": {
-     "label": "نورپردازی",
+    "texAnchor": {
+     "label": "لنگر بافت",
      "options": [
-      "کلاسیک",
-      "ملایم",
-      "مستقیم"
+      "مرکز",
+      "گوشه"
      ]
     },
-    "ambient": {
-     "label": "محیطی"
+    "texAngle": {
+     "label": "زاویه بافت"
     },
-    "lightHeight": {
-     "label": "ارتفاع نور"
+    "texCrop": {
+     "label": "برش بافت"
     },
-    "lightColor": {
-     "label": "رنگ نور"
-    },
-    "glossiness": {
-     "label": "براقیت"
+    "texMirror": {
+     "label": "آینه"
     },
     "texMode": {
      "label": "بافت",
@@ -4081,46 +4471,14 @@
       "کشیدگی"
      ]
     },
+    "texOffset": {
+     "label": "افست بافت"
+    },
     "texRepeatX": {
      "label": "تکرار X"
     },
     "texRepeatY": {
      "label": "تکرار Y"
-    },
-    "texMirror": {
-     "label": "آینه"
-    },
-    "texAngle": {
-     "label": "زاویه بافت"
-    },
-    "texOffset": {
-     "label": "افست بافت"
-    },
-    "texCrop": {
-     "label": "برش بافت"
-    },
-    "texAnchor": {
-     "label": "لنگر بافت",
-     "options": [
-      "مرکز",
-      "گوشه"
-     ]
-    },
-    "alight": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
-    },
-    "alZ": {
-     "label": "موقعیت Z"
-    },
-    "alLight": {
-     "label": "جهت"
-    },
-    "alElev": {
-     "label": "ارتفاع"
     }
    }
   },
@@ -4150,8 +4508,30 @@
    "description": "جعبه‌ای با بالا و پایین باز: لایه بیرون را می‌پوشاند و داخل، رنگ داخلی را می‌گیرد.",
    "name": "جعبه توخالی",
    "params": {
+    "alElev": {
+     "label": "ارتفاع"
+    },
+    "alLight": {
+     "label": "جهت"
+    },
+    "alZ": {
+     "label": "موقعیت Z"
+    },
+    "alight": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
+    "ambient": {
+     "label": "محیطی"
+    },
     "depth": {
      "label": "عمق"
+    },
+    "glossiness": {
+     "label": "براقیت"
     },
     "height": {
      "label": "ارتفاع"
@@ -4161,6 +4541,20 @@
     },
     "light": {
      "label": "زاویه نور"
+    },
+    "lightColor": {
+     "label": "رنگ نور"
+    },
+    "lightHeight": {
+     "label": "ارتفاع نور"
+    },
+    "lighting": {
+     "label": "نورپردازی",
+     "options": [
+      "کلاسیک",
+      "ملایم",
+      "مستقیم"
+     ]
     },
     "perspective": {
      "label": "پرسپکتیو"
@@ -4189,31 +4583,28 @@
     "smoothing": {
      "label": "نرم‌سازی"
     },
-    "thickness": {
-     "label": "ضخامت"
-    },
-    "width": {
-     "label": "عرض"
-    },
-    "lighting": {
-     "label": "نورپردازی",
+    "style": {
+     "label": "سبک",
      "options": [
       "کلاسیک",
-      "ملایم",
-      "مستقیم"
+      "استاندارد"
      ]
     },
-    "ambient": {
-     "label": "محیطی"
+    "texAnchor": {
+     "label": "لنگر بافت",
+     "options": [
+      "مرکز",
+      "گوشه"
+     ]
     },
-    "lightHeight": {
-     "label": "ارتفاع نور"
+    "texAngle": {
+     "label": "زاویه بافت"
     },
-    "lightColor": {
-     "label": "رنگ نور"
+    "texCrop": {
+     "label": "برش بافت"
     },
-    "glossiness": {
-     "label": "براقیت"
+    "texMirror": {
+     "label": "آینه"
     },
     "texMode": {
      "label": "بافت",
@@ -4223,53 +4614,20 @@
       "کشیدگی"
      ]
     },
+    "texOffset": {
+     "label": "افست بافت"
+    },
     "texRepeatX": {
      "label": "تکرار X"
     },
     "texRepeatY": {
      "label": "تکرار Y"
     },
-    "texMirror": {
-     "label": "آینه"
+    "thickness": {
+     "label": "ضخامت"
     },
-    "texAngle": {
-     "label": "زاویه بافت"
-    },
-    "texOffset": {
-     "label": "افست بافت"
-    },
-    "texCrop": {
-     "label": "برش بافت"
-    },
-    "texAnchor": {
-     "label": "لنگر بافت",
-     "options": [
-      "مرکز",
-      "گوشه"
-     ]
-    },
-    "style": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
-    },
-    "alight": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
-    },
-    "alZ": {
-     "label": "موقعیت Z"
-    },
-    "alLight": {
-     "label": "جهت"
-    },
-    "alElev": {
-     "label": "ارتفاع"
+    "width": {
+     "label": "عرض"
     }
    }
   },
@@ -4436,20 +4794,20 @@
    "description": "لایه را درون دایره‌ای به «شعاع» دور «مرکز» به بیرون برآمده یا به داخل فشرده می‌کند، در حالی که لبه‌های لایه ثابت می‌مانند. «نرمی» تعیین می‌کند لایه از چه فاصله‌ای از لبه‌ها شروع به حرکت کند؛ «گاوسی» وسط را به‌طور یکنواخت بزرگ نگه می‌دارد و افت را کوتاه‌تر می‌کند.",
    "name": "فشردگی/برآمدگی داخلی",
    "params": {
-    "strength": {
-     "label": "شدت"
-    },
     "center": {
      "label": "مرکز"
-    },
-    "radius": {
-     "label": "شعاع"
     },
     "feather": {
      "label": "نرمی"
     },
     "gaussian": {
      "label": "گاوسی"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "strength": {
+     "label": "شدت"
     },
     "style": {
      "label": "سبک",
@@ -4464,15 +4822,6 @@
    "description": "در امتداد لبه‌های داخلی بخش‌های مات لایه درخشش اضافه می‌کند.",
    "name": "درخشش داخلی",
    "params": {
-    "blur": {
-     "label": "اندازه"
-    },
-    "color": {
-     "label": "رنگ"
-    },
-    "intensity": {
-     "label": "شدت"
-    },
     "blend": {
      "label": "ترکیب",
      "options": [
@@ -4480,8 +4829,11 @@
       "عادی"
      ]
     },
-    "opacity": {
-     "label": "شفافیت"
+    "blur": {
+     "label": "اندازه"
+    },
+    "color": {
+     "label": "رنگ"
     },
     "corners": {
      "label": "گوشه‌ها",
@@ -4489,6 +4841,12 @@
       "گرد",
       "تیز"
      ]
+    },
+    "intensity": {
+     "label": "شدت"
+    },
+    "opacity": {
+     "label": "شفافیت"
     },
     "style": {
      "label": "سبک",
@@ -4506,17 +4864,17 @@
     "amount": {
      "label": "مقدار"
     },
+    "blue": {
+     "label": "آبی"
+    },
+    "green": {
+     "label": "سبز"
+    },
     "invert_alpha": {
      "label": "معکوس آلفا"
     },
     "red": {
      "label": "قرمز"
-    },
-    "green": {
-     "label": "سبز"
-    },
-    "blue": {
-     "label": "آبی"
     }
    }
   },
@@ -4578,18 +4936,18 @@
       "پادساعتگرد"
      ]
     },
-    "mirror": {
-     "label": "آینه"
-    },
-    "segments": {
-     "label": "قطاع‌ها"
-    },
     "edgeStyle": {
      "label": "سبک",
      "options": [
       "کلاسیک",
       "استاندارد"
      ]
+    },
+    "mirror": {
+     "label": "آینه"
+    },
+    "segments": {
+     "label": "قطاع‌ها"
     }
    }
   },
@@ -4613,15 +4971,15 @@
     "radius": {
      "label": "شعاع"
     },
-    "sweep": {
-     "label": "زاویه"
-    },
     "style": {
      "label": "سبک",
      "options": [
       "کلاسیک",
       "استاندارد"
      ]
+    },
+    "sweep": {
+     "label": "زاویه"
     }
    }
   },
@@ -4652,6 +5010,9 @@
     "color": {
      "label": "رنگ"
     },
+    "importProfile": {
+     "label": "نمایهٔ وارد کردن"
+    },
     "points": {
      "label": "نقاط"
     },
@@ -4667,9 +5028,6 @@
       "کلاسیک",
       "استاندارد"
      ]
-    },
-    "importProfile": {
-     "label": "نمایهٔ وارد کردن"
     }
    }
   },
@@ -4710,17 +5068,14 @@
     "intensity": {
      "label": "شدت"
     },
+    "mask": {
+     "label": "ماسک به لایه"
+    },
     "opacity": {
      "label": "شفافیت"
     },
-    "threshold": {
-     "label": "آستانه"
-    },
     "soften": {
      "label": "نرم کردن"
-    },
-    "mask": {
-     "label": "ماسک به لایه"
     },
     "style": {
      "label": "سبک",
@@ -4728,6 +5083,9 @@
       "کلاسیک",
       "استاندارد"
      ]
+    },
+    "threshold": {
+     "label": "آستانه"
     }
    }
   },
@@ -4761,10 +5119,41 @@
     }
    }
   },
+  "lightsweep": {
+   "description": "Sweeps a soft band of light across the layer.",
+   "name": "Light Sweep",
+   "params": {
+    "angle": {
+     "label": "Angle"
+    },
+    "intensity": {
+     "label": "Intensity"
+    },
+    "position": {
+     "label": "Position"
+    },
+    "softness": {
+     "label": "Softness"
+    },
+    "speed": {
+     "label": "Speed"
+    },
+    "width": {
+     "label": "Width"
+    }
+   }
+  },
   "linearrepeat": {
    "description": "چندین کپی از لایه را به‌صورت پویا و در امتداد یک خط تولید می‌کند.",
    "name": "تکرار خطی",
    "params": {
+    "alight": {
+     "label": "چیدمان",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
     "copyDelay": {
      "label": "تأخیر برای هر کپی"
     },
@@ -4834,13 +5223,6 @@
       "کلاسیک",
       "استاندارد"
      ]
-    },
-    "alight": {
-     "label": "چیدمان",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
     }
    }
   },
@@ -4857,6 +5239,13 @@
     "bias": {
      "label": "بایاس"
     },
+    "copies": {
+     "label": "نسخه‌ها",
+     "options": [
+      "با فاصله",
+      "هر پیکسل"
+     ]
+    },
     "mode": {
      "label": "ترکیب",
      "options": [
@@ -4868,13 +5257,6 @@
     },
     "reach": {
      "label": "طول"
-    },
-    "copies": {
-     "label": "نسخه‌ها",
-     "options": [
-      "با فاصله",
-      "هر پیکسل"
-     ]
     }
    }
   },
@@ -4924,17 +5306,17 @@
     "fade": {
      "label": "محو"
     },
-    "reach": {
-     "label": "طول"
-    },
-    "solidity": {
-     "label": "چگالی"
-    },
     "fill": {
      "label": "پرشدگی"
     },
+    "reach": {
+     "label": "طول"
+    },
     "samples": {
      "label": "نمونه‌ها"
+    },
+    "solidity": {
+     "label": "چگالی"
     }
    }
   },
@@ -4942,17 +5324,14 @@
    "description": "بخش‌های تیره لایه (یا بخش‌های روشن) را حذف می‌کند.",
    "name": "لومینانس کی",
    "params": {
+    "high": {
+     "label": "آستانه بالا"
+    },
     "invert": {
      "label": "معکوس"
     },
     "softness": {
      "label": "نرمی"
-    },
-    "threshold": {
-     "label": "آستانه"
-    },
-    "high": {
-     "label": "آستانه بالا"
     },
     "style": {
      "label": "سبک",
@@ -4960,6 +5339,9 @@
       "کلاسیک",
       "استاندارد"
      ]
+    },
+    "threshold": {
+     "label": "آستانه"
     },
     "weighting": {
      "label": "حالت",
@@ -4978,6 +5360,13 @@
     "color": {
      "label": "رنگ"
     },
+    "compositing": {
+     "label": "ترکیب‌بندی",
+     "options": [
+      "مهر",
+      "ته‌رنگ"
+     ]
+    },
     "gamma": {
      "label": "گاما"
     },
@@ -4989,13 +5378,6 @@
     },
     "low": {
      "label": "نقطه سیاه"
-    },
-    "compositing": {
-     "label": "ترکیب‌بندی",
-     "options": [
-      "مهر",
-      "ته‌رنگ"
-     ]
     }
    }
   },
@@ -5043,15 +5425,15 @@
     "invert": {
      "label": "معکوس"
     },
-    "softness": {
-     "label": "نرمی"
-    },
     "method": {
      "label": "روش",
      "options": [
       "آستانه",
       "فرسایش"
      ]
+    },
+    "softness": {
+     "label": "نرمی"
     }
    }
   },
@@ -5065,25 +5447,25 @@
     "angle": {
      "label": "زاویه"
     },
-    "center": {
-     "label": "مرکز"
-    },
-    "style": {
-     "label": "سبک",
-     "options": [
-      "تاشو",
-      "برگردان"
-     ]
-    },
-    "offset": {
-     "label": "آفست"
-    },
     "blend": {
      "label": "ترکیب",
      "options": [
       "عادی",
       "مولتیپلای",
       "اسکرین"
+     ]
+    },
+    "center": {
+     "label": "مرکز"
+    },
+    "offset": {
+     "label": "آفست"
+    },
+    "style": {
+     "label": "سبک",
+     "options": [
+      "تاشو",
+      "برگردان"
      ]
     }
    }
@@ -5098,6 +5480,9 @@
       "خانه",
       "گوشه"
      ]
+    },
+    "cellSize": {
+     "label": "اندازه"
     },
     "count": {
      "label": "تعداد"
@@ -5198,12 +5583,69 @@
     }
    }
   },
+  "objecttrack": {
+   "aliases": [
+    "حرکت شیء"
+   ],
+   "description": "حرکت شیء برای لایه‌های ویدیو: ویدیو جابه‌جا و بزرگ‌نمایی می‌شود تا شیئی که انتخاب می‌کنید در همان نقطهٔ کادر بماند. این قابلیت روی آدم‌ها، حیوانات، خودروها، لوگوها و شخصیت‌های کارتونی یا انیمه کار می‌کند. روی «انتخاب شیء» بزنید و سپس در پیش‌نمایش دور شیء یک کادر بکشید. شیء یک بار در کل کلیپ ردیابی و نتیجه نگه داشته می‌شود، پس پیش‌نمایش و خروجی بی‌درنگ از آن استفاده می‌کنند. «بزرگ‌نمایی» اندازهٔ شیء را تعیین می‌کند (100% اندازهٔ آن هنگام انتخاب است)، «موقعیت» جای آن در کادر را، و «نرم‌سازی» حرکت را آرام‌تر می‌کند.",
+   "name": "ردیابی شیء",
+   "params": {
+    "position": {
+     "label": "موقعیت"
+    },
+    "smoothing": {
+     "label": "نرم‌سازی"
+    },
+    "zoom": {
+     "label": "بزرگ‌نمایی"
+    }
+   }
+  },
   "octahedron": {
    "description": "لایه را روی هشت وجه یک هشت‌وجهی می‌گذارد.",
    "name": "هشت‌وجهی",
    "params": {
+    "alElev": {
+     "label": "ارتفاع"
+    },
+    "alHeight": {
+     "label": "ارتفاع"
+    },
+    "alLight": {
+     "label": "جهت"
+    },
+    "alZ": {
+     "label": "موقعیت Z"
+    },
+    "alight": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
+    "ambient": {
+     "label": "محیطی"
+    },
+    "glossiness": {
+     "label": "براقیت"
+    },
     "light": {
      "label": "زاویه نور"
+    },
+    "lightColor": {
+     "label": "رنگ نور"
+    },
+    "lightHeight": {
+     "label": "ارتفاع نور"
+    },
+    "lighting": {
+     "label": "نورپردازی",
+     "options": [
+      "کلاسیک",
+      "ملایم",
+      "مستقیم"
+     ]
     },
     "perspective": {
      "label": "پرسپکتیو"
@@ -5232,25 +5674,21 @@
     "shine": {
      "label": "درخشش"
     },
-    "lighting": {
-     "label": "نورپردازی",
+    "texAnchor": {
+     "label": "لنگر بافت",
      "options": [
-      "کلاسیک",
-      "ملایم",
-      "مستقیم"
+      "مرکز",
+      "گوشه"
      ]
     },
-    "ambient": {
-     "label": "محیطی"
+    "texAngle": {
+     "label": "زاویه بافت"
     },
-    "lightHeight": {
-     "label": "ارتفاع نور"
+    "texCrop": {
+     "label": "برش بافت"
     },
-    "lightColor": {
-     "label": "رنگ نور"
-    },
-    "glossiness": {
-     "label": "براقیت"
+    "texMirror": {
+     "label": "آینه"
     },
     "texMode": {
      "label": "بافت",
@@ -5260,49 +5698,14 @@
       "کشیدگی"
      ]
     },
+    "texOffset": {
+     "label": "افست بافت"
+    },
     "texRepeatX": {
      "label": "تکرار X"
     },
     "texRepeatY": {
      "label": "تکرار Y"
-    },
-    "texMirror": {
-     "label": "آینه"
-    },
-    "texAngle": {
-     "label": "زاویه بافت"
-    },
-    "texOffset": {
-     "label": "افست بافت"
-    },
-    "texCrop": {
-     "label": "برش بافت"
-    },
-    "texAnchor": {
-     "label": "لنگر بافت",
-     "options": [
-      "مرکز",
-      "گوشه"
-     ]
-    },
-    "alight": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
-    },
-    "alZ": {
-     "label": "موقعیت Z"
-    },
-    "alLight": {
-     "label": "جهت"
-    },
-    "alElev": {
-     "label": "ارتفاع"
-    },
-    "alHeight": {
-     "label": "ارتفاع"
     }
    }
   },
@@ -5310,14 +5713,14 @@
    "description": "تصویر لایه را جابه‌جا می‌کند و در لبه‌های کادر لایه آن را می‌پیچاند.",
    "name": "آفست",
    "params": {
-    "seamFeather": {
-     "label": "نرمی لبه"
-    },
     "mask": {
      "label": "ماسک به لایه"
     },
     "offset": {
      "label": "جابه‌جایی"
+    },
+    "seamFeather": {
+     "label": "نرمی لبه"
     },
     "style": {
      "label": "سبک",
@@ -5411,11 +5814,11 @@
     "amount": {
      "label": "مقدار"
     },
-    "blend": {
-     "label": "ترکیب"
-    },
     "bevel": {
      "label": "پخ"
+    },
+    "blend": {
+     "label": "ترکیب"
     },
     "color": {
      "label": "رنگ"
@@ -5513,11 +5916,14 @@
    "description": "یک محیط توپر دور بیرون شکل لایه می‌کشد: رنگ، رنگ آن را و عرض، ضخامتش را به پیکسل تعیین می‌کند.",
    "name": "محیط",
    "params": {
+    "color": {
+     "label": "رنگ"
+    },
     "radius": {
      "label": "عرض"
     },
-    "color": {
-     "label": "رنگ"
+    "rawRadius": {
+     "label": "شعاع خام"
     },
     "style": {
      "label": "سبک",
@@ -5545,33 +5951,16 @@
     "follow": {
      "label": "پیروی از شکل"
     },
+    "frontShadow": {
+     "label": "سایهٔ جلو"
+    },
     "progress": {
      "label": "پیشرفت"
     },
     "radius": {
      "label": "شعاع"
     },
-    "shadow": {
-     "label": "سایه"
-    },
-    "shine": {
-     "label": "درخشش"
-    },
-    "style": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
-    },
     "roll": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
-    },
-    "space": {
      "label": "سبک",
      "options": [
       "کلاسیک",
@@ -5581,8 +5970,25 @@
     "rollAlpha": {
      "label": "آلفا"
     },
-    "frontShadow": {
-     "label": "سایهٔ جلو"
+    "shadow": {
+     "label": "سایه"
+    },
+    "shine": {
+     "label": "درخشش"
+    },
+    "space": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
+    "style": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
     }
    }
   },
@@ -5914,6 +6320,16 @@
     "blockSize": {
      "label": "اندازه"
     },
+    "centerCell": {
+     "label": "سلول مرکزی"
+    },
+    "edgeStyle": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
     "edges": {
      "label": "لبه‌ها",
      "options": [
@@ -5924,17 +6340,14 @@
     "offset": {
      "label": "جابه‌جایی"
     },
+    "saturation": {
+     "label": "اشباع"
+    },
     "screenSpace": {
      "label": "فضای صفحه"
     },
     "stretch": {
      "label": "کشیدگی"
-    },
-    "threshold": {
-     "label": "آستانه"
-    },
-    "vignette": {
-     "label": "وینیت"
     },
     "style": {
      "label": "سبک",
@@ -5943,15 +6356,74 @@
       "استاندارد"
      ]
     },
-    "edgeStyle": {
-     "label": "سبک",
+    "threshold": {
+     "label": "آستانه"
+    },
+    "vignette": {
+     "label": "وینیت"
+    }
+   }
+  },
+  "pixelsort": {
+   "description": "دنباله‌هایی از پیکسل‌ها را که با ماسک آستانه مطابقت دارند در امتداد سطرها، ستون‌ها یا یک زاویه پیدا می‌کند و هر بازه را در جا بر اساس روشنایی، رنگ‌مایه، اشباع یا کانال RGB مرتب می‌کند.",
+   "name": "مرتب‌سازی پیکسل",
+   "params": {
+    "amount": {
+     "label": "مقدار"
+    },
+    "angle": {
+     "label": "زاویه"
+    },
+    "direction": {
+     "label": "جهت",
      "options": [
-      "کلاسیک",
-      "استاندارد"
+      "افقی",
+      "عمودی",
+      "زاویه"
      ]
     },
-    "saturation": {
-     "label": "اشباع"
+    "jitter": {
+     "label": "لرزش سطرها"
+    },
+    "lower": {
+     "label": "آستانه پایین"
+    },
+    "maskMode": {
+     "label": "حالت ماسک",
+     "options": [
+      "داخل",
+      "خارج"
+     ]
+    },
+    "maxSpan": {
+     "label": "حداکثر طول بازه"
+    },
+    "order": {
+     "label": "ترتیب",
+     "options": [
+      "صعودی",
+      "نزولی"
+     ]
+    },
+    "seed": {
+     "label": "بذر"
+    },
+    "showMask": {
+     "label": "نمایش ماسک"
+    },
+    "sortBy": {
+     "label": "مرتب‌سازی بر اساس",
+     "options": [
+      "روشنایی",
+      "رنگ‌مایه",
+      "اشباع",
+      "قرمز",
+      "سبز",
+      "آبی"
+     ]
+    },
+    "upper": {
+     "label": "آستانه بالا"
     }
    }
   },
@@ -6047,6 +6519,9 @@
     "amount": {
      "label": "درون‌یابی"
     },
+    "angle": {
+     "label": "زاویه"
+    },
     "direction": {
      "label": "نوع",
      "options": [
@@ -6061,8 +6536,17 @@
       "پایین در وسط"
      ]
     },
+    "mirror": {
+     "label": "آینه"
+    },
     "radius": {
      "label": "شعاع"
+    },
+    "repeat": {
+     "label": "تکرار"
+    },
+    "scale": {
+     "label": "مقیاس"
     },
     "style": {
      "label": "سبک",
@@ -6070,18 +6554,6 @@
       "کلاسیک",
       "استاندارد"
      ]
-    },
-    "angle": {
-     "label": "زاویه"
-    },
-    "scale": {
-     "label": "مقیاس"
-    },
-    "repeat": {
-     "label": "تکرار"
-    },
-    "mirror": {
-     "label": "آینه"
     }
    }
   },
@@ -6092,28 +6564,8 @@
     "angle": {
      "label": "زاویه"
     },
-    "phi": {
-     "label": "φ",
-     "options": [
-      "Lum",
-      "R",
-      "G",
-      "B",
-      "آلفا"
-     ]
-    },
     "center": {
      "label": "مرکز"
-    },
-    "rho": {
-     "label": "ρ",
-     "options": [
-      "Lum",
-      "R",
-      "G",
-      "B",
-      "آلفا"
-     ]
     },
     "edges": {
      "label": "لبه‌ها",
@@ -6130,8 +6582,28 @@
     "invert": {
      "label": "معکوس"
     },
+    "phi": {
+     "label": "φ",
+     "options": [
+      "Lum",
+      "R",
+      "G",
+      "B",
+      "آلفا"
+     ]
+    },
     "reach": {
      "label": "درون/برون"
+    },
+    "rho": {
+     "label": "ρ",
+     "options": [
+      "Lum",
+      "R",
+      "G",
+      "B",
+      "آلفا"
+     ]
     }
    }
   },
@@ -6192,19 +6664,19 @@
     "shrink": {
      "label": "کوچک‌شدن"
     },
-    "wave": {
-     "label": "موج",
-     "options": [
-      "سینوسی",
-      "مثلثی"
-     ]
-    },
     "style": {
      "label": "سبک",
      "options": [
       "کلاسیک",
       "استاندارد",
       "استاندارد"
+     ]
+    },
+    "wave": {
+     "label": "موج",
+     "options": [
+      "سینوسی",
+      "مثلثی"
      ]
     }
    }
@@ -6257,14 +6729,50 @@
    "description": "لایه را روی وجه‌های یک هرم مربع‌القاعده می‌گذارد.",
    "name": "هرم",
    "params": {
+    "alElev": {
+     "label": "ارتفاع"
+    },
+    "alLight": {
+     "label": "جهت"
+    },
+    "alZ": {
+     "label": "موقعیت Z"
+    },
+    "alight": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
+    "ambient": {
+     "label": "محیطی"
+    },
     "base": {
      "label": "قاعده"
+    },
+    "glossiness": {
+     "label": "براقیت"
     },
     "height": {
      "label": "ارتفاع"
     },
     "light": {
      "label": "زاویه نور"
+    },
+    "lightColor": {
+     "label": "رنگ نور"
+    },
+    "lightHeight": {
+     "label": "ارتفاع نور"
+    },
+    "lighting": {
+     "label": "نورپردازی",
+     "options": [
+      "کلاسیک",
+      "ملایم",
+      "مستقیم"
+     ]
     },
     "perspective": {
      "label": "پرسپکتیو"
@@ -6290,25 +6798,21 @@
     "shine": {
      "label": "درخشش"
     },
-    "lighting": {
-     "label": "نورپردازی",
+    "texAnchor": {
+     "label": "لنگر بافت",
      "options": [
-      "کلاسیک",
-      "ملایم",
-      "مستقیم"
+      "مرکز",
+      "گوشه"
      ]
     },
-    "ambient": {
-     "label": "محیطی"
+    "texAngle": {
+     "label": "زاویه بافت"
     },
-    "lightHeight": {
-     "label": "ارتفاع نور"
+    "texCrop": {
+     "label": "برش بافت"
     },
-    "lightColor": {
-     "label": "رنگ نور"
-    },
-    "glossiness": {
-     "label": "براقیت"
+    "texMirror": {
+     "label": "آینه"
     },
     "texMode": {
      "label": "بافت",
@@ -6318,50 +6822,21 @@
       "کشیدگی"
      ]
     },
+    "texOffset": {
+     "label": "افست بافت"
+    },
     "texRepeatX": {
      "label": "تکرار X"
     },
     "texRepeatY": {
      "label": "تکرار Y"
-    },
-    "texMirror": {
-     "label": "آینه"
-    },
-    "texAngle": {
-     "label": "زاویه بافت"
-    },
-    "texOffset": {
-     "label": "افست بافت"
-    },
-    "texCrop": {
-     "label": "برش بافت"
-    },
-    "texAnchor": {
-     "label": "لنگر بافت",
-     "options": [
-      "مرکز",
-      "گوشه"
-     ]
-    },
-    "alight": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
-    },
-    "alZ": {
-     "label": "موقعیت Z"
-    },
-    "alLight": {
-     "label": "جهت"
-    },
-    "alElev": {
-     "label": "ارتفاع"
     }
    }
   },
   "radialblur": {
+   "aliases": [
+    "تاری شعاعی"
+   ],
    "description": "با میانگین‌گیری نمونه‌ها در امتداد پرتوهایی که از یک نقطهٔ مرکزی بیرون می‌روند، بلور زوم شعاعی با شدت قابل تنظیم می‌سازد. با «تطبیقی» رگه‌ها با دور شدن از مرکز بلندتر می‌شوند؛ اگر خاموش باشد، همهٔ رگه‌ها هم‌اندازه‌اند.",
    "name": "بلور زوم",
    "params": {
@@ -6371,15 +6846,15 @@
     "center": {
      "label": "مرکز"
     },
-    "zoom": {
-     "label": "شدت"
-    },
     "style": {
      "label": "سبک",
      "options": [
       "کلاسیک",
       "استاندارد"
      ]
+    },
+    "zoom": {
+     "label": "شدت"
     }
    }
   },
@@ -6387,6 +6862,13 @@
    "description": "پرتوهای خورشیدی یکدست را از یک نقطه روی بخش‌های مات لایه می‌کشد.",
    "name": "پرتوهای شعاعی",
    "params": {
+    "alight": {
+     "label": "چیدمان",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
     "alpha": {
      "label": "آلفا"
     },
@@ -6404,13 +6886,6 @@
     },
     "width": {
      "label": "عرض"
-    },
-    "alight": {
-     "label": "چیدمان",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
     }
    }
   },
@@ -6418,6 +6893,13 @@
    "description": "چند نسخه از لایه را به‌صورت پویا و در چیدمان دایره‌ای تولید می‌کند.",
    "name": "تکرار شعاعی",
    "params": {
+    "alight": {
+     "label": "چیدمان",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
     "angle": {
      "label": "زاویه"
     },
@@ -6499,13 +6981,6 @@
     },
     "sweep": {
      "label": "جاروب"
-    },
-    "alight": {
-     "label": "چیدمان",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
     }
    }
   },
@@ -6522,14 +6997,14 @@
     "fade": {
      "label": "محو"
     },
+    "fill": {
+     "label": "پرشدگی"
+    },
     "light": {
      "label": "نور"
     },
     "reach": {
      "label": "اندازه"
-    },
-    "fill": {
-     "label": "پرشدگی"
     },
     "style": {
      "label": "سبک",
@@ -6566,6 +7041,9 @@
     },
     "start": {
      "label": "زاویه شروع"
+    },
+    "symmetricFeather": {
+     "label": "نرمی متقارن لبه"
     },
     "wedges": {
      "label": "گوه‌ها",
@@ -6632,14 +7110,43 @@
    "description": "تصویر لایه را به یک بلوک توپُر بیرون می‌کشد؛ کناره‌ها رنگ داخل را می‌گیرند.",
    "name": "رستر اکسترود",
    "params": {
+    "alElev": {
+     "label": "ارتفاع"
+    },
+    "alLight": {
+     "label": "جهت"
+    },
+    "alZ": {
+     "label": "موقعیت Z"
+    },
+    "ambient": {
+     "label": "محیطی"
+    },
     "depth": {
      "label": "عمق"
+    },
+    "glossiness": {
+     "label": "براقیت"
     },
     "interior": {
      "label": "رنگ داخلی"
     },
     "light": {
      "label": "زاویه نور"
+    },
+    "lightColor": {
+     "label": "رنگ نور"
+    },
+    "lightHeight": {
+     "label": "ارتفاع نور"
+    },
+    "lighting": {
+     "label": "نورپردازی",
+     "options": [
+      "کلاسیک",
+      "ملایم",
+      "مستقیم"
+     ]
     },
     "perspective": {
      "label": "پرسپکتیو"
@@ -6665,38 +7172,12 @@
     "shine": {
      "label": "درخشش"
     },
-    "lighting": {
-     "label": "نورپردازی",
-     "options": [
-      "کلاسیک",
-      "ملایم",
-      "مستقیم"
-     ]
-    },
-    "ambient": {
-     "label": "محیطی"
-    },
-    "lightHeight": {
-     "label": "ارتفاع نور"
-    },
-    "lightColor": {
-     "label": "رنگ نور"
-    },
-    "glossiness": {
-     "label": "براقیت"
-    },
     "style": {
      "label": "سبک",
      "options": [
       "کلاسیک",
       "استاندارد"
      ]
-    },
-    "alLight": {
-     "label": "جهت"
-    },
-    "alElev": {
-     "label": "ارتفاع"
     }
    },
    "shortcuts": {
@@ -6760,6 +7241,13 @@
     "intensity": {
      "label": "شدت"
     },
+    "look": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
     "reach": {
      "label": "طول"
     },
@@ -6775,13 +7263,6 @@
     },
     "thresholdAdd": {
      "label": "افزودن آستانه"
-    },
-    "look": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
     }
    }
   },
@@ -6829,15 +7310,15 @@
     "scale": {
      "label": "مقیاس"
     },
-    "time": {
-     "label": "زمان"
-    },
     "style": {
      "label": "سبک",
      "options": [
       "کلاسیک",
       "استاندارد"
      ]
+    },
+    "time": {
+     "label": "زمان"
     }
    }
   },
@@ -6936,11 +7417,18 @@
     "choke": {
      "label": "تنگ‌کردن"
     },
-    "softness": {
-     "label": "نرم‌سازی لبه"
-    },
     "lockLuminance": {
      "label": "قفل روشنایی"
+    },
+    "match": {
+     "label": "تطبیق",
+     "options": [
+      "RGB",
+      "کروما"
+     ]
+    },
+    "softness": {
+     "label": "نرم‌سازی لبه"
     },
     "source": {
      "label": "رنگ مبدأ"
@@ -6950,13 +7438,6 @@
     },
     "tolerance": {
      "label": "آستانه"
-    },
-    "match": {
-     "label": "تطبیق",
-     "options": [
-      "RGB",
-      "کروما"
-     ]
     }
    }
   },
@@ -7047,20 +7528,14 @@
    "description": "یک روبان پیچ‌خورده با عرض متغیر روی بخش‌های مات لایه می‌کشد؛ برای جریان یافتن، فاز را انیمیت کنید یا آن را از لایه بیرون بزنید.",
    "name": "روبان",
    "params": {
-    "tilt": {
-     "label": "زاویه"
+    "amplitude": {
+     "label": "بزرگی"
     },
     "color": {
      "label": "رنگ"
     },
-    "waves": {
-     "label": "فرکانس"
-    },
-    "amplitude": {
-     "label": "بزرگی"
-    },
-    "shift": {
-     "label": "افست"
+    "legacy": {
+     "label": "مختصات قدیمی"
     },
     "phase": {
      "label": "فاز"
@@ -7068,8 +7543,14 @@
     "punch": {
      "label": "بیرون‌زنی"
     },
+    "shift": {
+     "label": "افست"
+    },
     "soften": {
      "label": "نرم‌سازی"
+    },
+    "tilt": {
+     "label": "زاویه"
     },
     "tint": {
      "label": "رنگ‌آمیزی"
@@ -7077,7 +7558,91 @@
     "tintAmount": {
      "label": "رنگ تینت"
     },
+    "waves": {
+     "label": "فرکانس"
+    },
     "width": {
+     "label": "عرض"
+    }
+   }
+  },
+  "ring": {
+   "description": "لایه را دور یک حلقه با سطوح صاف می‌پیچد، مانند یک لوله کوتاه، با نور و عمق.",
+   "name": "حلقه",
+   "params": {
+    "alZ": {
+     "label": "موقعیت Z"
+    },
+    "ambient": {
+     "label": "محیطی"
+    },
+    "height": {
+     "label": "طول"
+    },
+    "intensity": {
+     "label": "شدت نور"
+    },
+    "lightColor": {
+     "label": "رنگ"
+    },
+    "lightDepth": {
+     "label": "ارتفاع"
+    },
+    "lightDir": {
+     "label": "جهت"
+    },
+    "orientA": {
+     "label": "جهت α"
+    },
+    "orientB": {
+     "label": "جهت β"
+    },
+    "orientG": {
+     "label": "جهت γ"
+    },
+    "position": {
+     "label": "موقعیت"
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "rotX": {
+     "label": "چرخش X"
+    },
+    "rotY": {
+     "label": "چرخش Y"
+    },
+    "rotZ": {
+     "label": "چرخش Z"
+    },
+    "scale": {
+     "label": "مقیاس"
+    },
+    "shine": {
+     "label": "درخشش"
+    },
+    "smoothing": {
+     "label": "نرم‌سازی"
+    },
+    "spec": {
+     "label": "براقیت"
+    },
+    "texAngle": {
+     "label": "زاویه بافت"
+    },
+    "texCrop": {
+     "label": "برش"
+    },
+    "texMirror": {
+     "label": "آینه"
+    },
+    "texRepeatX": {
+     "label": "تکرار X"
+    },
+    "texRepeatY": {
+     "label": "تکرار Y"
+    },
+    "thickness": {
      "label": "عرض"
     }
    }
@@ -7107,20 +7672,23 @@
     "blur": {
      "label": "حاشیه"
     },
+    "detail": {
+     "label": "جزئیات"
+    },
     "evolution": {
      "label": "تحول"
+    },
+    "inside": {
+     "label": "داخل را نگه دار"
     },
     "octaves": {
      "label": "اکتاوها"
     },
-    "strength": {
-     "label": "شدت"
-    },
-    "detail": {
-     "label": "جزئیات"
-    },
     "seed": {
      "label": "بذر"
+    },
+    "strength": {
+     "label": "شدت"
     }
    }
   },
@@ -7418,11 +7986,11 @@
    "description": "با ماسک شارپ نشدنی و همسایگی ۳×۳ جزئیات ریز را برجسته می‌کند.",
    "name": "شارپ",
    "params": {
-    "sharpness": {
-     "label": "شدت"
-    },
     "radius": {
      "label": "شعاع"
+    },
+    "sharpness": {
+     "label": "شدت"
     },
     "style": {
      "label": "سبک",
@@ -7484,6 +8052,13 @@
     },
     "starSize": {
      "label": "اندازه"
+    },
+    "style": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "بلوکی"
+     ]
     }
    }
   },
@@ -7576,9 +8151,6 @@
     "blend": {
      "label": "ترکیب"
     },
-    "diffusion": {
-     "label": "پخش"
-    },
     "brightness": {
      "label": "روشنایی"
     },
@@ -7588,6 +8160,19 @@
     "contrast": {
      "label": "کنتراست"
     },
+    "diffusion": {
+     "label": "پخش"
+    },
+    "falloff": {
+     "label": "میرایی",
+     "options": [
+      "یکنواخت",
+      "لایه"
+     ]
+    },
+    "highlightRolloff": {
+     "label": "افت هایلایت"
+    },
     "highlights": {
      "label": "هایلایت‌ها"
     },
@@ -7596,13 +8181,6 @@
     },
     "outside": {
      "label": "درخشش بیرونی"
-    },
-    "falloff": {
-     "label": "میرایی",
-     "options": [
-      "یکنواخت",
-      "لایه"
-     ]
     },
     "style": {
      "label": "سبک",
@@ -7700,11 +8278,47 @@
    "description": "لایه را با پروجکشن روبرو یا بافت اکوی‌رکتانگولار روی یک کره می‌پیچد.",
    "name": "کروی‌سازی",
    "params": {
+    "alElev": {
+     "label": "ارتفاع"
+    },
+    "alLight": {
+     "label": "جهت"
+    },
+    "alZ": {
+     "label": "موقعیت Z"
+    },
+    "alight": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
+    "ambient": {
+     "label": "محیطی"
+    },
     "coverage": {
      "label": "پوشش"
     },
+    "glossiness": {
+     "label": "براقیت"
+    },
     "light": {
      "label": "زاویه نور"
+    },
+    "lightColor": {
+     "label": "رنگ نور"
+    },
+    "lightHeight": {
+     "label": "ارتفاع نور"
+    },
+    "lighting": {
+     "label": "نورپردازی",
+     "options": [
+      "کلاسیک",
+      "ملایم",
+      "مستقیم"
+     ]
     },
     "perspective": {
      "label": "پرسپکتیو"
@@ -7740,25 +8354,21 @@
     "shine": {
      "label": "درخشش"
     },
-    "lighting": {
-     "label": "نورپردازی",
+    "texAnchor": {
+     "label": "لنگر بافت",
      "options": [
-      "کلاسیک",
-      "ملایم",
-      "مستقیم"
+      "مرکز",
+      "گوشه"
      ]
     },
-    "ambient": {
-     "label": "محیطی"
+    "texAngle": {
+     "label": "زاویه بافت"
     },
-    "lightHeight": {
-     "label": "ارتفاع نور"
+    "texCrop": {
+     "label": "برش بافت"
     },
-    "lightColor": {
-     "label": "رنگ نور"
-    },
-    "glossiness": {
-     "label": "براقیت"
+    "texMirror": {
+     "label": "آینه"
     },
     "texMode": {
      "label": "بافت",
@@ -7768,46 +8378,14 @@
       "کشیدگی"
      ]
     },
+    "texOffset": {
+     "label": "افست بافت"
+    },
     "texRepeatX": {
      "label": "تکرار X"
     },
     "texRepeatY": {
      "label": "تکرار Y"
-    },
-    "texMirror": {
-     "label": "آینه"
-    },
-    "texAngle": {
-     "label": "زاویه بافت"
-    },
-    "texOffset": {
-     "label": "افست بافت"
-    },
-    "texCrop": {
-     "label": "برش بافت"
-    },
-    "texAnchor": {
-     "label": "لنگر بافت",
-     "options": [
-      "مرکز",
-      "گوشه"
-     ]
-    },
-    "alight": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
-    },
-    "alZ": {
-     "label": "موقعیت Z"
-    },
-    "alLight": {
-     "label": "جهت"
-    },
-    "alElev": {
-     "label": "ارتفاع"
     }
    }
   },
@@ -7854,15 +8432,15 @@
     "center": {
      "label": "مرکز"
     },
-    "sweep": {
-     "label": "زاویه"
-    },
     "style": {
      "label": "سبک",
      "options": [
       "کلاسیک",
       "استاندارد"
      ]
+    },
+    "sweep": {
+     "label": "زاویه"
     }
    }
   },
@@ -7967,18 +8545,110 @@
     "feather": {
      "label": "نرمی"
     },
-    "sat": {
-     "label": "اشباع"
-    },
-    "threshold": {
-     "label": "آستانه"
-    },
     "grey": {
      "label": "خاکستری",
      "options": [
       "HD",
       "SD"
      ]
+    },
+    "sat": {
+     "label": "اشباع"
+    },
+    "threshold": {
+     "label": "آستانه"
+    }
+   }
+  },
+  "spritecontroller": {
+   "aliases": [
+    "کنترلر اسپرایت",
+    "جوی‌استیک",
+    "شخصیت بازی"
+   ],
+   "description": "یک لایه تصویر را به شخصیت بازی دوبعدی تبدیل می‌کند. روی باز کردن کنترلر بزنید و برای حالت ایستاده و راه رفتن به بالا، پایین، چپ و راست اسپرایت بدهید، سپس ضبط را بزنید و با جوی‌استیک هدایتش کنید (در رایانه با کلیدهای جهت‌نما یا WASD، و Shift برای دویدن). شخصیت با سرعت خودش بر حسب پیکسل در ثانیه راه می‌رود و مسیر به صورت کی‌فریم‌های موقعیت ذخیره می‌شود، پس مثل هر حرکت دیگری پخش و خروجی گرفته می‌شود. اسپرایت مناسب هنگام حرکت خودکار پخش می‌شود. دویدن و دوی سرعت، سرعت‌های بالاتری اضافه می‌کنند و دیوارهای برخوردگر دوبعدی آن را متوقف می‌کنند.",
+   "name": "کنترلر اسپرایت دوبعدی",
+   "params": {
+    "directions": {
+     "label": "جهت‌ها",
+     "options": [
+      "بالا، پایین، چپ، راست",
+      "چپ و راست",
+      "فقط کی‌فریم"
+     ]
+    },
+    "hitSize": {
+     "label": "اندازه برخورد"
+    },
+    "moveFrom": {
+     "label": "حرکت از"
+    },
+    "pixelArt": {
+     "label": "پیکسل‌های واضح"
+    },
+    "run": {
+     "label": "دویدن"
+    },
+    "runSpeed": {
+     "label": "سرعت دویدن"
+    },
+    "sprint": {
+     "label": "دوی سرعت"
+    },
+    "sprintSpeed": {
+     "label": "سرعت دوی سرعت"
+    },
+    "stopped": {
+     "label": "هنگام توقف",
+     "options": [
+      "رو به آخرین جهت",
+      "ایستا"
+     ]
+    },
+    "walkSpeed": {
+     "label": "سرعت راه رفتن"
+    }
+   }
+  },
+  "spritecorruption": {
+   "description": "یک شخصیت یا لایه را به برش‌های افقی سوسوزن با جداسازی کانال RGB، بلوک‌های جابه‌جاشده یا وارونه، نوارهای آینه‌ای و نویز ساکن در انفجارهای ناگهانی پاره می‌کند.",
+   "name": "خرابی اسپرایت",
+   "params": {
+    "blockSize": {
+     "label": "اندازه بلوک"
+    },
+    "blocks": {
+     "label": "بلوک‌ها"
+    },
+    "burst": {
+     "label": "انفجار"
+    },
+    "channelSplit": {
+     "label": "جداسازی کانال"
+    },
+    "density": {
+     "label": "چگالی"
+    },
+    "offsetMax": {
+     "label": "حداکثر جابه‌جایی"
+    },
+    "offsetMin": {
+     "label": "حداقل جابه‌جایی"
+    },
+    "pixelSnap": {
+     "label": "چسبیدن به پیکسل"
+    },
+    "rate": {
+     "label": "نرخ"
+    },
+    "seed": {
+     "label": "بذر"
+    },
+    "slices": {
+     "label": "تکه‌ها"
+    },
+    "staticAmount": {
+     "label": "نویز ساکن"
     }
    }
   },
@@ -7995,6 +8665,21 @@
       "فشردن/برجستگی",
       "قدیمی",
       "ساعت شنی"
+     ]
+    }
+   }
+  },
+  "stabilizer": {
+   "description": "لایهٔ ویدیوی لرزان را ثابت می‌کند. کم، متوسط یا زیاد را انتخاب کنید؛ حرکت دوربین کلیپ یک بار اندازه‌گیری و همراه پروژه نگه داشته می‌شود و سپس تصویر در خلاف لرزش جابه‌جا و چرخانده می‌شود، با کمترین بزرگ‌نمایی برای پنهان کردن لبه‌ها. سطح‌های بالاتر تصویر را ثابت‌تر نگه می‌دارند.",
+   "name": "تثبیت‌کننده",
+   "params": {
+    "stabilization": {
+     "label": "تثبیت",
+     "options": [
+      "خاموش",
+      "کم",
+      "متوسط",
+      "زیاد"
      ]
     }
    }
@@ -8029,6 +8714,13 @@
     "color": {
      "label": "رنگ"
     },
+    "edgeStyle": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
     "points": {
      "label": "نقاط"
     },
@@ -8040,13 +8732,6 @@
     },
     "shine": {
      "label": "درخشش"
-    },
-    "edgeStyle": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
     }
    }
   },
@@ -8072,6 +8757,71 @@
    "description": "لایه را روی ستاره‌ای قرار می‌دهد که نوک‌هایش از جلو و پشت تا یک لبه بالا می‌آیند، با نور و عمق.",
    "name": "چندوجهی ستاره‌ای",
    "params": {
+    "alAmbient": {
+     "label": "محیطی"
+    },
+    "alColor": {
+     "label": "رنگ"
+    },
+    "alCrop": {
+     "label": "برش"
+    },
+    "alMirror": {
+     "label": "آینه"
+    },
+    "alPos": {
+     "label": "موقعیت"
+    },
+    "alRepeatX": {
+     "label": "تکرار X"
+    },
+    "alRepeatY": {
+     "label": "تکرار Y"
+    },
+    "alScale": {
+     "label": "مقیاس"
+    },
+    "alShine": {
+     "label": "درخشش"
+    },
+    "alTexAngle": {
+     "label": "زاویه بافت"
+    },
+    "alZ": {
+     "label": "موقعیت Z"
+    },
+    "ambient": {
+     "label": "محیطی"
+    },
+    "glossiness": {
+     "label": "براقیت"
+    },
+    "intensity": {
+     "label": "شدت نور"
+    },
+    "light": {
+     "label": "زاویه نور"
+    },
+    "lightColor": {
+     "label": "رنگ نور"
+    },
+    "lightDepth": {
+     "label": "ارتفاع"
+    },
+    "lightDir": {
+     "label": "جهت"
+    },
+    "lightHeight": {
+     "label": "ارتفاع نور"
+    },
+    "lighting": {
+     "label": "نورپردازی",
+     "options": [
+      "کلاسیک",
+      "ملایم",
+      "مستقیم"
+     ]
+    },
     "orientA": {
      "label": "جهت α"
     },
@@ -8080,6 +8830,21 @@
     },
     "orientG": {
      "label": "جهت γ"
+    },
+    "perspective": {
+     "label": "پرسپکتیو"
+    },
+    "pointLength": {
+     "label": "طول نوک‌ها"
+    },
+    "points": {
+     "label": "تعداد نوک"
+    },
+    "position": {
+     "label": "موقعیت"
+    },
+    "radius": {
+     "label": "شعاع"
     },
     "rotX": {
      "label": "چرخش X"
@@ -8090,106 +8855,49 @@
     "rotZ": {
      "label": "چرخش Z"
     },
-    "starSize": {
-     "label": "اندازه"
-    },
-    "starDepth": {
-     "label": "عمق"
-    },
-    "pointLength": {
-     "label": "طول نوک‌ها"
-    },
-    "smoothing": {
-     "label": "نرم‌سازی"
-    },
-    "points": {
-     "label": "تعداد نوک"
-    },
-    "alPos": {
-     "label": "موقعیت"
-    },
-    "alZ": {
-     "label": "موقعیت Z"
-    },
-    "alScale": {
-     "label": "مقیاس"
-    },
-    "intensity": {
-     "label": "شدت نور"
-    },
-    "alShine": {
-     "label": "درخشش"
-    },
-    "spec": {
-     "label": "براقیت"
-    },
-    "alAmbient": {
-     "label": "محیطی"
-    },
-    "alColor": {
-     "label": "رنگ"
-    },
-    "lightDir": {
-     "label": "جهت"
-    },
-    "lightDepth": {
-     "label": "ارتفاع"
-    },
-    "alMirror": {
-     "label": "آینه"
-    },
-    "alRepeatX": {
-     "label": "تکرار X"
-    },
-    "alRepeatY": {
-     "label": "تکرار Y"
-    },
-    "alTexAngle": {
-     "label": "زاویه بافت"
-    },
-    "alCrop": {
-     "label": "برش"
-    },
-    "radius": {
-     "label": "شعاع"
-    },
-    "position": {
-     "label": "موقعیت"
-    },
     "scale": {
      "label": "مقیاس"
-    },
-    "perspective": {
-     "label": "پرسپکتیو"
     },
     "shading": {
      "label": "سایه‌زنی"
     },
-    "light": {
-     "label": "زاویه نور"
-    },
     "shine": {
      "label": "درخشش"
     },
-    "lighting": {
-     "label": "نورپردازی",
+    "smoothing": {
+     "label": "نرم‌سازی"
+    },
+    "spec": {
+     "label": "براقیت"
+    },
+    "starDepth": {
+     "label": "عمق"
+    },
+    "starSize": {
+     "label": "اندازه"
+    },
+    "style": {
+     "label": "سبک",
      "options": [
       "کلاسیک",
-      "ملایم",
-      "مستقیم"
+      "استاندارد"
      ]
     },
-    "ambient": {
-     "label": "محیطی"
+    "texAnchor": {
+     "label": "لنگر بافت",
+     "options": [
+      "مرکز",
+      "گوشه"
+     ]
     },
-    "lightHeight": {
-     "label": "ارتفاع نور"
+    "texAngle": {
+     "label": "زاویه بافت"
     },
-    "lightColor": {
-     "label": "رنگ نور"
+    "texCrop": {
+     "label": "برش بافت"
     },
-    "glossiness": {
-     "label": "براقیت"
+    "texMirror": {
+     "label": "آینه"
     },
     "texMode": {
      "label": "بافت",
@@ -8199,37 +8907,14 @@
       "کشیدگی"
      ]
     },
+    "texOffset": {
+     "label": "افست بافت"
+    },
     "texRepeatX": {
      "label": "تکرار X"
     },
     "texRepeatY": {
      "label": "تکرار Y"
-    },
-    "texMirror": {
-     "label": "آینه"
-    },
-    "texAngle": {
-     "label": "زاویه بافت"
-    },
-    "texOffset": {
-     "label": "افست بافت"
-    },
-    "texCrop": {
-     "label": "برش بافت"
-    },
-    "texAnchor": {
-     "label": "لنگر بافت",
-     "options": [
-      "مرکز",
-      "گوشه"
-     ]
-    },
-    "style": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
     }
    }
   },
@@ -8237,14 +8922,50 @@
    "description": "لایه را به شکل ستاره می‌برد و به آن عمق می‌دهد.",
    "name": "منشور ستاره",
    "params": {
+    "alElev": {
+     "label": "ارتفاع"
+    },
+    "alLight": {
+     "label": "جهت"
+    },
+    "alZ": {
+     "label": "موقعیت Z"
+    },
+    "alight": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
+    "ambient": {
+     "label": "محیطی"
+    },
     "depth": {
      "label": "عمق"
+    },
+    "glossiness": {
+     "label": "براقیت"
     },
     "inner": {
      "label": "شعاع داخلی"
     },
     "light": {
      "label": "زاویه نور"
+    },
+    "lightColor": {
+     "label": "رنگ نور"
+    },
+    "lightHeight": {
+     "label": "ارتفاع نور"
+    },
+    "lighting": {
+     "label": "نورپردازی",
+     "options": [
+      "کلاسیک",
+      "ملایم",
+      "مستقیم"
+     ]
     },
     "perspective": {
      "label": "پرسپکتیو"
@@ -8286,25 +9007,28 @@
       "نوک‌تیز"
      ]
     },
-    "lighting": {
-     "label": "نورپردازی",
+    "style": {
+     "label": "سبک",
      "options": [
       "کلاسیک",
-      "ملایم",
-      "مستقیم"
+      "استاندارد"
      ]
     },
-    "ambient": {
-     "label": "محیطی"
+    "texAnchor": {
+     "label": "لنگر بافت",
+     "options": [
+      "مرکز",
+      "گوشه"
+     ]
     },
-    "lightHeight": {
-     "label": "ارتفاع نور"
+    "texAngle": {
+     "label": "زاویه بافت"
     },
-    "lightColor": {
-     "label": "رنگ نور"
+    "texCrop": {
+     "label": "برش بافت"
     },
-    "glossiness": {
-     "label": "براقیت"
+    "texMirror": {
+     "label": "آینه"
     },
     "texMode": {
      "label": "بافت",
@@ -8314,53 +9038,14 @@
       "کشیدگی"
      ]
     },
+    "texOffset": {
+     "label": "افست بافت"
+    },
     "texRepeatX": {
      "label": "تکرار X"
     },
     "texRepeatY": {
      "label": "تکرار Y"
-    },
-    "texMirror": {
-     "label": "آینه"
-    },
-    "texAngle": {
-     "label": "زاویه بافت"
-    },
-    "texOffset": {
-     "label": "افست بافت"
-    },
-    "texCrop": {
-     "label": "برش بافت"
-    },
-    "texAnchor": {
-     "label": "لنگر بافت",
-     "options": [
-      "مرکز",
-      "گوشه"
-     ]
-    },
-    "style": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
-    },
-    "alight": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
-    },
-    "alZ": {
-     "label": "موقعیت Z"
-    },
-    "alLight": {
-     "label": "جهت"
-    },
-    "alElev": {
-     "label": "ارتفاع"
     }
    }
   },
@@ -8404,17 +9089,17 @@
     "cutAngle": {
      "label": "زاویه"
     },
-    "shift": {
-     "label": "جابه‌جایی"
-    },
     "relative": {
      "label": "بر حسب اندازه لایه"
     },
-    "spread": {
-     "label": "گستردگی"
+    "shift": {
+     "label": "جابه‌جایی"
     },
     "span": {
      "label": "کشش"
+    },
+    "spread": {
+     "label": "گستردگی"
     },
     "style": {
      "label": "سبک",
@@ -8531,18 +9216,18 @@
     "phase": {
      "label": "فاز"
     },
-    "wave": {
-     "label": "موج",
-     "options": [
-      "سینوسی",
-      "مثلثی"
-     ]
-    },
     "style": {
      "label": "سبک",
      "options": [
       "کلاسیک",
       "استاندارد"
+     ]
+    },
+    "wave": {
+     "label": "موج",
+     "options": [
+      "سینوسی",
+      "مثلثی"
      ]
     }
    }
@@ -8666,6 +9351,62 @@
     }
    }
   },
+  "textphysics": {
+   "description": "حروف را با گرانش می‌اندازد و هنگام برخورد با لبه‌های صفحه، کف یا لایه‌ای دیگر خرد می‌کند. به‌طور پیش‌فرض از «لبه‌های صفحه» استفاده می‌کند؛ برای تنظیم ارتفاع کف «کف» و برای برخورد با لایه‌ای دیگر در پروژه «لایه» را انتخاب کنید.",
+   "name": "فیزیک متن",
+   "params": {
+    "bounce": {
+     "label": "پرش"
+    },
+    "colliderLayer": {
+     "label": "لایه"
+    },
+    "colliderMode": {
+     "label": "برخورد",
+     "options": [
+      "کف",
+      "لایه",
+      "لبه‌های صفحه"
+     ]
+    },
+    "fadeAfterImpact": {
+     "label": "محو شدن"
+    },
+    "fadeDelay": {
+     "label": "تأخیر محو"
+    },
+    "fadeDuration": {
+     "label": "مدت محو"
+    },
+    "floorY": {
+     "label": "ارتفاع کف"
+    },
+    "friction": {
+     "label": "اصطکاک"
+    },
+    "gravity": {
+     "label": "گرانش"
+    },
+    "gravityAngle": {
+     "label": "جهت"
+    },
+    "seed": {
+     "label": "بذر"
+    },
+    "shatterForce": {
+     "label": "نیروی پراکندگی"
+    },
+    "solidUntilImpact": {
+     "label": "جامد تا لحظه برخورد"
+    },
+    "spin": {
+     "label": "چرخش"
+    },
+    "startTime": {
+     "label": "زمان شروع"
+    }
+   }
+  },
   "textprogress": {
    "description": "متن را از شروع تا پایان، به‌صورت کاراکتر، کلمه یا خط، همراه با محو، لغزش، مقیاس یا بلور اختیاری نمایش می‌دهد.",
    "name": "پیشرفت متن",
@@ -8708,19 +9449,19 @@
     "start": {
      "label": "شروع"
     },
+    "style": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
     "unit": {
      "label": "بر اساس",
      "options": [
       "کاراکتر",
       "کلمه",
       "خط"
-     ]
-    },
-    "style": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
      ]
     }
    },
@@ -8870,11 +9611,25 @@
    "description": "حروف، کلمه‌ها یا خطوط را در یک محدوده جابه‌جا، مقیاس، چرخش، محو و رنگ‌آمیزی می‌کند. لنگر تعیین می‌کند مقیاس و چرخش از هر جزء استفاده کند یا از مرکز لایه. محدوده را با فاز جابه‌جا کنید تا تغییر در متن جاری شود.",
    "name": "ترنسفورم متن",
    "params": {
+    "alpha": {
+     "label": "شفافیت"
+    },
     "anchorTo": {
      "label": "لنگر",
      "options": [
       "لایه",
       "جزء"
+     ]
+    },
+    "curve": {
+     "label": "شکل",
+     "options": [
+      "مربع",
+      "نرم",
+      "مثلث",
+      "شیب صعودی",
+      "شیب نزولی",
+      "گرد"
      ]
     },
     "easeIn": {
@@ -8888,9 +9643,6 @@
     },
     "offset": {
      "label": "فاز"
-    },
-    "alpha": {
-     "label": "شفافیت"
     },
     "overlap": {
      "label": "هم‌پوشانی"
@@ -8910,17 +9662,6 @@
     "seed": {
      "label": "بذر"
     },
-    "curve": {
-     "label": "شکل",
-     "options": [
-      "مربع",
-      "نرم",
-      "مثلث",
-      "شیب صعودی",
-      "شیب نزولی",
-      "گرد"
-     ]
-    },
     "smoothness": {
      "label": "نرمی"
     },
@@ -8929,6 +9670,13 @@
     },
     "stretch": {
      "label": "کشیدگی"
+    },
+    "style": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
     },
     "tint": {
      "label": "رنگ‌آمیزی"
@@ -8946,13 +9694,6 @@
      "label": "محدوده",
      "options": [
       "قدیمی",
-      "استاندارد"
-     ]
-    },
-    "style": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
       "استاندارد"
      ]
     }
@@ -8983,14 +9724,14 @@
       "تیره‌سازی رنگ"
      ]
     },
+    "feather": {
+     "label": "نرمی لبه"
+    },
     "invert": {
      "label": "معکوس"
     },
     "level": {
      "label": "آستانه"
-    },
-    "feather": {
-     "label": "نرمی لبه"
     }
    }
   },
@@ -9018,6 +9759,13 @@
     },
     "count": {
      "label": "تعداد"
+    },
+    "edgeStyle": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
     },
     "edges": {
      "label": "لبه‌ها",
@@ -9050,13 +9798,6 @@
       "کلاسیک",
       "استاندارد"
      ]
-    },
-    "edgeStyle": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
     }
    }
   },
@@ -9072,6 +9813,9 @@
     },
     "offset": {
      "label": "آفست"
+    },
+    "sampleInset": {
+     "label": "آفست نمونه‌برداری"
     },
     "sizing": {
      "label": "اندازه‌گذاری",
@@ -9099,6 +9843,13 @@
     "count": {
      "label": "تعداد"
     },
+    "edgeStyle": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
     "edges": {
      "label": "لبه‌ها",
      "options": [
@@ -9122,13 +9873,6 @@
      "label": "کشیدگی"
     },
     "style": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
-    },
-    "edgeStyle": {
      "label": "سبک",
      "options": [
       "کلاسیک",
@@ -9187,6 +9931,33 @@
     }
    }
   },
+  "timeslice": {
+   "aliases": [
+    "اسلیت اسکن",
+    "جابجایی زمانی"
+   ],
+   "description": "کادر را به نوارها یا حلقه‌ها تقسیم می‌کند و در هر کدام لایه را در لحظه‌ای متفاوت نشان می‌دهد، به‌طوری که حرکت میان برش‌ها جابه‌جا و کشیده می‌شود. روی ویدیو، تصویر، متن و شکل کار می‌کند.",
+   "name": "برش زمانی",
+   "params": {
+    "direction": {
+     "label": "جهت",
+     "options": [
+      "چپ به راست",
+      "راست به چپ",
+      "بالا به پایین",
+      "پایین به بالا",
+      "از مرکز به بیرون",
+      "از لبه‌ها به داخل"
+     ]
+    },
+    "frames": {
+     "label": "فریم در هر برش"
+    },
+    "slices": {
+     "label": "برش‌ها"
+    }
+   }
+  },
   "tint": {
    "description": "روشنایی تصویر را بین رنگ سایه و رنگ هایلایت با مقداری ترکیب نگاشت می‌کند.",
    "name": "ته‌رنگ",
@@ -9206,8 +9977,44 @@
    "description": "لایه را دور یک حلقه می‌پیچد.",
    "name": "تور",
    "params": {
+    "alElev": {
+     "label": "ارتفاع"
+    },
+    "alLight": {
+     "label": "جهت"
+    },
+    "alZ": {
+     "label": "موقعیت Z"
+    },
+    "alight": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
+    "ambient": {
+     "label": "محیطی"
+    },
+    "glossiness": {
+     "label": "براقیت"
+    },
     "light": {
      "label": "زاویه نور"
+    },
+    "lightColor": {
+     "label": "رنگ نور"
+    },
+    "lightHeight": {
+     "label": "ارتفاع نور"
+    },
+    "lighting": {
+     "label": "نورپردازی",
+     "options": [
+      "کلاسیک",
+      "ملایم",
+      "مستقیم"
+     ]
     },
     "perspective": {
      "label": "پرسپکتیو"
@@ -9236,28 +10043,21 @@
     "shine": {
      "label": "درخشش"
     },
-    "thickness": {
-     "label": "ضخامت"
-    },
-    "lighting": {
-     "label": "نورپردازی",
+    "texAnchor": {
+     "label": "لنگر بافت",
      "options": [
-      "کلاسیک",
-      "ملایم",
-      "مستقیم"
+      "مرکز",
+      "گوشه"
      ]
     },
-    "ambient": {
-     "label": "محیطی"
+    "texAngle": {
+     "label": "زاویه بافت"
     },
-    "lightHeight": {
-     "label": "ارتفاع نور"
+    "texCrop": {
+     "label": "برش بافت"
     },
-    "lightColor": {
-     "label": "رنگ نور"
-    },
-    "glossiness": {
-     "label": "براقیت"
+    "texMirror": {
+     "label": "آینه"
     },
     "texMode": {
      "label": "بافت",
@@ -9267,46 +10067,17 @@
       "کشیدگی"
      ]
     },
+    "texOffset": {
+     "label": "افست بافت"
+    },
     "texRepeatX": {
      "label": "تکرار X"
     },
     "texRepeatY": {
      "label": "تکرار Y"
     },
-    "texMirror": {
-     "label": "آینه"
-    },
-    "texAngle": {
-     "label": "زاویه بافت"
-    },
-    "texOffset": {
-     "label": "افست بافت"
-    },
-    "texCrop": {
-     "label": "برش بافت"
-    },
-    "texAnchor": {
-     "label": "لنگر بافت",
-     "options": [
-      "مرکز",
-      "گوشه"
-     ]
-    },
-    "alight": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
-    },
-    "alZ": {
-     "label": "موقعیت Z"
-    },
-    "alLight": {
-     "label": "جهت"
-    },
-    "alElev": {
-     "label": "ارتفاع"
+    "thickness": {
+     "label": "ضخامت"
     }
    }
   },
@@ -9314,6 +10085,9 @@
    "description": "تونلی بی‌پایان را با لایه می‌پوشاند و از داخل آن پرواز می‌کند. فاز بافت را در طول تونل جابه‌جا می‌کند.",
    "name": "تونل",
    "params": {
+    "depth": {
+     "label": "عمق"
+    },
     "fog": {
      "label": "مه"
     },
@@ -9344,9 +10118,6 @@
     "speed": {
      "label": "سرعت"
     },
-    "twist": {
-     "label": "پیچش"
-    },
     "style": {
      "label": "سبک",
      "options": [
@@ -9354,15 +10125,15 @@
       "استاندارد"
      ]
     },
+    "twist": {
+     "label": "پیچش"
+    },
     "wrapStyle": {
      "label": "سبک",
      "options": [
       "کلاسیک",
       "استاندارد"
      ]
-    },
-    "depth": {
-     "label": "عمق"
     }
    }
   },
@@ -9459,6 +10230,9 @@
     "evolution": {
      "label": "تحول"
     },
+    "legacy": {
+     "label": "مختصات قدیمی"
+    },
     "octaves": {
      "label": "اکتاوها"
     },
@@ -9471,8 +10245,14 @@
     "scale": {
      "label": "مقیاس"
     },
+    "screenSpace": {
+     "label": "فضای صفحه"
+    },
     "seed": {
      "label": "دانه"
+    },
+    "singleAxis": {
+     "label": "فقط یک محور"
     },
     "strength": {
      "label": "قدرت"
@@ -9480,18 +10260,12 @@
     "stretch": {
      "label": "کشش"
     },
-    "screenSpace": {
-     "label": "فضای صفحه"
-    },
     "style": {
      "label": "سبک",
      "options": [
       "کلاسیک",
       "استاندارد"
      ]
-    },
-    "singleAxis": {
-     "label": "فقط یک محور"
     }
    }
   },
@@ -9502,11 +10276,15 @@
     "center": {
      "label": "مرکز"
     },
+    "edgeStyle": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
     "radius": {
      "label": "شعاع"
-    },
-    "strength": {
-     "label": "قدرت"
     },
     "reach": {
      "label": "مبنای اندازه‌گیری",
@@ -9515,12 +10293,8 @@
       "صفحه"
      ]
     },
-    "edgeStyle": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
+    "strength": {
+     "label": "قدرت"
     }
    }
   },
@@ -9534,12 +10308,6 @@
     "blurRadius": {
      "label": "شدت"
     },
-    "showMask": {
-     "label": "نمایش ماسک"
-    },
-    "threshold": {
-     "label": "آستانه"
-    },
     "maskColor": {
      "label": "رنگ ماسک",
      "options": [
@@ -9547,11 +10315,70 @@
       "قرمز"
      ]
     },
+    "showMask": {
+     "label": "نمایش ماسک"
+    },
     "style": {
      "label": "سبک",
      "options": [
       "کلاسیک",
       "استاندارد"
+     ]
+    },
+    "threshold": {
+     "label": "آستانه"
+    }
+   }
+  },
+  "vaporize": {
+   "description": "لایه را از بالا به پایین در سطرهای مجزا پاک می‌کند و شکل پاک‌شده را به ذره‌های پیکسلی شناور یا خط‌های افقی پراکنده تبدیل می‌کند که فراتر از مرز لایه شناور می‌شوند و محو می‌گردند.",
+   "name": "تبخیر",
+   "params": {
+    "colorMode": {
+     "label": "حالت رنگ",
+     "options": [
+      "رنگ غبار",
+      "رنگ اسپرایت"
+     ]
+    },
+    "density": {
+     "label": "چگالی"
+    },
+    "driftAngle": {
+     "label": "جهت رانش"
+    },
+    "driftDistance": {
+     "label": "فاصله رانش"
+    },
+    "dustColor": {
+     "label": "رنگ غبار"
+    },
+    "edgeSoftness": {
+     "label": "نرمی لبه"
+    },
+    "linesPerStep": {
+     "label": "خطوط در هر گام"
+    },
+    "pixelSize": {
+     "label": "اندازه پیکسل"
+    },
+    "progress": {
+     "label": "پیشرفت"
+    },
+    "seed": {
+     "label": "بذر"
+    },
+    "speckLife": {
+     "label": "عمر ذره"
+    },
+    "speckSize": {
+     "label": "اندازه ذره"
+    },
+    "style": {
+     "label": "سبک",
+     "options": [
+      "غبار",
+      "خطوط"
      ]
     }
    }
@@ -9640,17 +10467,27 @@
    "description": "لایه پانوراما 360° را از دریچه یک دوربین مجازی که می‌توانید بچرخانید و زوم کنید نشان می‌دهد.",
    "name": "نمایشگر 360º",
    "params": {
+    "alight": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
+    },
+    "eyeDistance": {
+     "label": "فاصله"
+    },
     "fov": {
      "label": "میدان دید"
     },
+    "frame": {
+     "label": "نسبت ابعاد قاب"
+    },
+    "mirror": {
+     "label": "آینه"
+    },
     "pitch": {
      "label": "چرخش عمودی"
-    },
-    "roll": {
-     "label": "چرخش دورانی"
-    },
-    "yaw": {
-     "label": "چرخش افقی"
     },
     "projection": {
      "label": "خروجی",
@@ -9659,11 +10496,14 @@
       "پانوراما"
      ]
     },
-    "eyeDistance": {
-     "label": "فاصله"
+    "roll": {
+     "label": "چرخش دورانی"
     },
-    "frame": {
-     "label": "نسبت ابعاد قاب"
+    "scale": {
+     "label": "مقیاس"
+    },
+    "yaw": {
+     "label": "چرخش افقی"
     }
    }
   },
@@ -9701,10 +10541,96 @@
     }
    }
   },
+  "volumetricclouds": {
+   "description": "ابرهای حجمی سه‌بعدی را با ریی‌مارچینگ و نور جهت‌دار خورشید، پراکندگی آسمان، حرکت باد و کیفیت و وضوح قابل تنظیم برای پخش روان بی‌درنگ رندر می‌کند.",
+   "name": "ابرهای حجمی",
+   "params": {
+    "camera": {
+     "label": "دوربین XY"
+    },
+    "cameraTilt": {
+     "label": "شیب دوربین"
+    },
+    "cameraYaw": {
+     "label": "چرخش دوربین"
+    },
+    "cameraZ": {
+     "label": "عمق دوربین"
+    },
+    "coverage": {
+     "label": "پوشش"
+    },
+    "density": {
+     "label": "چگالی"
+    },
+    "evolution": {
+     "label": "تحول"
+    },
+    "height": {
+     "label": "ارتفاع ابر"
+    },
+    "lightColor": {
+     "label": "رنگ نور"
+    },
+    "quality": {
+     "label": "کیفیت",
+     "options": [
+      "کم",
+      "متوسط",
+      "زیاد",
+      "اولترا"
+     ]
+    },
+    "resolution": {
+     "label": "وضوح",
+     "options": [
+      "کامل",
+      "نیم",
+      "یک‌چهارم"
+     ]
+    },
+    "scale": {
+     "label": "مقیاس"
+    },
+    "seed": {
+     "label": "بذر"
+    },
+    "shadowColor": {
+     "label": "رنگ سایه"
+    },
+    "sky": {
+     "label": "نمایش آسمان"
+    },
+    "skyHorizon": {
+     "label": "افق"
+    },
+    "skyTop": {
+     "label": "بالای آسمان"
+    },
+    "sunAngle": {
+     "label": "زاویه خورشید"
+    },
+    "sunColor": {
+     "label": "رنگ خورشید"
+    },
+    "sunElevation": {
+     "label": "ارتفاع خورشید"
+    },
+    "thickness": {
+     "label": "ضخامت"
+    },
+    "wind": {
+     "label": "باد"
+    }
+   }
+  },
   "voronoicells": {
    "description": "بخش‌های مات لایه را با الگویی از سلول‌ها حول نقاط تصادفی پر می‌کند.",
    "name": "سلول‌های وورونوی",
    "params": {
+    "cellScale": {
+     "label": "مقیاس"
+    },
     "color1": {
      "label": "رنگ 1"
     },
@@ -9720,9 +10646,6 @@
     "phase": {
      "label": "فاز"
     },
-    "cellScale": {
-     "label": "مقیاس"
-    },
     "seed": {
      "label": "بذر"
     }
@@ -9732,17 +10655,11 @@
    "description": "لایه را در گردابی دور مرکز محو می‌کند؛ در وسط از همه قوی‌تر است و تا شعاع (بخشی از صفحه) کم‌رنگ می‌شود. انحراف رنگ کانال‌های قرمز، سبز و آبی را دور کانال مرکزی از هم جدا می‌کند.",
    "name": "محوشدگی گردابی",
    "params": {
-    "center": {
-     "label": "مرکز"
-    },
-    "strength": {
-     "label": "شدت"
-    },
-    "radius": {
-     "label": "شعاع"
-    },
     "aberration": {
      "label": "انحراف رنگ"
+    },
+    "center": {
+     "label": "مرکز"
     },
     "centerChannel": {
      "label": "کانال مرکزی",
@@ -9751,6 +10668,45 @@
       "سبز",
       "آبی"
      ]
+    },
+    "radius": {
+     "label": "شعاع"
+    },
+    "strength": {
+     "label": "شدت"
+    }
+   }
+  },
+  "warmglow": {
+   "description": "لایه را محو می‌کند و در هر رنگ تیره‌تر از میان محوشدگی و تصویر را نگه می‌دارد، پس سایه‌ها نرم در بخش‌های روشن پخش می‌شوند. ماسک اثر را به یک مستطیل، بیضی یا چندضلعی محدود می‌کند.",
+   "name": "درخشش گرم",
+   "params": {
+    "blur": {
+     "label": "سطح"
+    },
+    "feather": {
+     "label": "نرمی لبه"
+    },
+    "mask": {
+     "label": "ماسک",
+     "options": [
+      "هیچ‌کدام",
+      "مستطیل",
+      "بیضی",
+      "چندضلعی"
+     ]
+    },
+    "maskCenter": {
+     "label": "موقعیت ماسک"
+    },
+    "maskHeight": {
+     "label": "ارتفاع ماسک"
+    },
+    "maskWidth": {
+     "label": "عرض ماسک"
+    },
+    "sides": {
+     "label": "ضلع‌ها"
     }
    }
   },
@@ -9758,17 +10714,8 @@
    "description": "لایه را در امتداد نویز فرکتالی نرم می‌کشد و پخش می‌کند، طوری که هر نقطه با طول و جهتی متفاوت رگه می‌اندازد. «جهت» مسیر رگه‌ها را انتخاب می‌کند، «فقط یک محور» آن‌ها را فقط در همان مسیر نگه می‌دارد و «بایاس» همهٔ رگه‌ها را به یک سو می‌راند.",
    "name": "بلور پیچشی",
    "params": {
-    "parallax": {
-     "label": "پارالاکس"
-    },
-    "offset": {
-     "label": "افست"
-    },
-    "strength": {
-     "label": "قدرت"
-    },
-    "evolution": {
-     "label": "تحول"
+    "bias": {
+     "label": "بایاس"
     },
     "direction": {
      "label": "جهت",
@@ -9781,11 +10728,23 @@
       "پیچش"
      ]
     },
+    "evolution": {
+     "label": "تحول"
+    },
+    "octaves": {
+     "label": "اکتاوها"
+    },
+    "offset": {
+     "label": "افست"
+    },
+    "parallax": {
+     "label": "پارالاکس"
+    },
     "scale": {
      "label": "مقیاس"
     },
-    "stretch": {
-     "label": "کشش"
+    "screenSpace": {
+     "label": "فضای صفحه"
     },
     "seed": {
      "label": "دانه"
@@ -9793,14 +10752,11 @@
     "singleAxis": {
      "label": "فقط یک محور"
     },
-    "screenSpace": {
-     "label": "فضای صفحه"
+    "strength": {
+     "label": "قدرت"
     },
-    "octaves": {
-     "label": "اکتاوها"
-    },
-    "bias": {
-     "label": "بایاس"
+    "stretch": {
+     "label": "کشش"
     }
    }
   },
@@ -9811,29 +10767,30 @@
     "angle": {
      "label": "زاویه"
     },
-    "magnitude": {
-     "label": "بزرگی"
+    "axes": {
+     "label": "سبک",
+     "options": [
+      "کلاسیک",
+      "استاندارد"
+     ]
     },
-    "phase": {
-     "label": "فاز"
-    },
-    "spacing": {
-     "label": "فاصله"
-    },
-    "speed": {
-     "label": "سرعت"
-    },
-    "warp": {
-     "label": "زاویه پیچش"
-    },
-    "screenSpace": {
-     "label": "فضای صفحه"
+    "crossMagnitude": {
+     "label": "بزرگی متقاطع"
     },
     "crossSpacing": {
      "label": "فاصله متقاطع"
     },
-    "crossMagnitude": {
-     "label": "بزرگی متقاطع"
+    "damping": {
+     "label": "میرایی"
+    },
+    "dampingOrigin": {
+     "label": "لنگر میرایی"
+    },
+    "dampingSpace": {
+     "label": "فاصلهٔ میرایی"
+    },
+    "magnitude": {
+     "label": "بزرگی"
     },
     "origin": {
      "label": "مبدأ",
@@ -9842,14 +10799,17 @@
       "پایین چپ صفحه"
      ]
     },
-    "damping": {
-     "label": "میرایی"
+    "phase": {
+     "label": "فاز"
     },
-    "dampingSpace": {
-     "label": "فاصلهٔ میرایی"
+    "screenSpace": {
+     "label": "فضای صفحه"
     },
-    "dampingOrigin": {
-     "label": "لنگر میرایی"
+    "spacing": {
+     "label": "فاصله"
+    },
+    "speed": {
+     "label": "سرعت"
     },
     "style": {
      "label": "سبک",
@@ -9858,12 +10818,8 @@
       "استاندارد"
      ]
     },
-    "axes": {
-     "label": "سبک",
-     "options": [
-      "کلاسیک",
-      "استاندارد"
-     ]
+    "warp": {
+     "label": "زاویه پیچش"
     }
    }
   },
@@ -9908,6 +10864,15 @@
       "خاموش"
      ]
     },
+    "alight": {
+     "label": "چیدمان",
+     "options": [
+      "کلاسیک",
+      "استاندارد",
+      "استاندارد",
+      "استاندارد"
+     ]
+    },
     "alpha": {
      "label": "آلفا"
     },
@@ -9946,153 +10911,6 @@
     },
     "zoom": {
      "label": "شدت"
-    },
-    "alight": {
-     "label": "چیدمان",
-     "options": [
-      "کلاسیک",
-      "استاندارد",
-      "استاندارد",
-      "استاندارد"
-     ]
-    }
-   }
-  },
-  "ring": {
-   "description": "لایه را دور یک حلقه با سطوح صاف می‌پیچد، مانند یک لوله کوتاه، با نور و عمق.",
-   "name": "حلقه",
-   "params": {
-    "orientA": {
-     "label": "جهت α"
-    },
-    "orientB": {
-     "label": "جهت β"
-    },
-    "orientG": {
-     "label": "جهت γ"
-    },
-    "rotX": {
-     "label": "چرخش X"
-    },
-    "rotY": {
-     "label": "چرخش Y"
-    },
-    "rotZ": {
-     "label": "چرخش Z"
-    },
-    "radius": {
-     "label": "شعاع"
-    },
-    "thickness": {
-     "label": "عرض"
-    },
-    "height": {
-     "label": "طول"
-    },
-    "smoothing": {
-     "label": "نرم‌سازی"
-    },
-    "position": {
-     "label": "موقعیت"
-    },
-    "alZ": {
-     "label": "موقعیت Z"
-    },
-    "scale": {
-     "label": "مقیاس"
-    },
-    "intensity": {
-     "label": "شدت نور"
-    },
-    "shine": {
-     "label": "درخشش"
-    },
-    "spec": {
-     "label": "براقیت"
-    },
-    "ambient": {
-     "label": "محیطی"
-    },
-    "lightColor": {
-     "label": "رنگ"
-    },
-    "lightDir": {
-     "label": "جهت"
-    },
-    "lightDepth": {
-     "label": "ارتفاع"
-    },
-    "texMirror": {
-     "label": "آینه"
-    },
-    "texRepeatX": {
-     "label": "تکرار X"
-    },
-    "texRepeatY": {
-     "label": "تکرار Y"
-    },
-    "texAngle": {
-     "label": "زاویه بافت"
-    },
-    "texCrop": {
-     "label": "برش"
-    }
-   }
-  },
-  "warmglow": {
-   "description": "لایه را محو می‌کند و در هر رنگ تیره‌تر از میان محوشدگی و تصویر را نگه می‌دارد، پس سایه‌ها نرم در بخش‌های روشن پخش می‌شوند. ماسک اثر را به یک مستطیل، بیضی یا چندضلعی محدود می‌کند.",
-   "name": "درخشش گرم",
-   "params": {
-    "blur": {
-     "label": "سطح"
-    },
-    "mask": {
-     "label": "ماسک",
-     "options": [
-      "هیچ‌کدام",
-      "مستطیل",
-      "بیضی",
-      "چندضلعی"
-     ]
-    },
-    "maskCenter": {
-     "label": "موقعیت ماسک"
-    },
-    "maskWidth": {
-     "label": "عرض ماسک"
-    },
-    "maskHeight": {
-     "label": "ارتفاع ماسک"
-    },
-    "sides": {
-     "label": "ضلع‌ها"
-    },
-    "feather": {
-     "label": "نرمی لبه"
-    }
-   }
-  },
-  "brokenglass": {
-   "description": "تصویر را مانند شیشه‌ای که نزدیک وسط ضربه خورده خرد می‌کند: ترک‌ها از نقطهٔ برخورد پخش می‌شوند و هر تکه کمی جابه‌جا و چرخانده می‌شود. خرده‌ها تعیین می‌کند به چند تکه بشکند و تکه‌ها چقدر دور شوند.",
-   "name": "شیشه شکسته",
-   "params": {
-    "debris": {
-     "label": "خرده‌ها"
-    }
-   }
-  },
-  "stabilizer": {
-   "description": "لایهٔ ویدیوی لرزان را ثابت می‌کند. کم، متوسط یا زیاد را انتخاب کنید؛ حرکت دوربین کلیپ یک بار اندازه‌گیری و همراه پروژه نگه داشته می‌شود و سپس تصویر در خلاف لرزش جابه‌جا و چرخانده می‌شود، با کمترین بزرگ‌نمایی برای پنهان کردن لبه‌ها. سطح‌های بالاتر تصویر را ثابت‌تر نگه می‌دارند.",
-   "name": "تثبیت‌کننده",
-   "params": {
-    "stabilization": {
-     "label": "تثبیت",
-     "options": [
-      "خاموش",
-      "کم",
-      "متوسط",
-      "زیاد"
-     ]
     }
    }
   }

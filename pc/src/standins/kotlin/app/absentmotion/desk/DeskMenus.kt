@@ -7,7 +7,7 @@ import androidx.compose.ui.window.FrameWindowScope
 import androidx.compose.ui.window.MenuBar
 import androidx.compose.ui.window.MenuScope
 
-private val DeskMenuItem.shortcut: KeyShortcut? get() = keys?.let { KeyShortcut(it.key, meta = it.command && DeskOs.mac, ctrl = it.command && !DeskOs.mac, alt = it.alt, shift = it.shift) }
+private val DeskMenuItem.shortcut: KeyShortcut? get() = keys?.takeUnless { it.key == WheelUp || it.key == WheelDown }?.let { KeyShortcut(it.key, meta = it.command && DeskOs.mac, ctrl = (it.command && !DeskOs.mac) || it.ctrl, alt = it.alt, shift = it.shift) }
 
 @Composable
 fun FrameWindowScope.DeskMenus(app: DeskAppState) {

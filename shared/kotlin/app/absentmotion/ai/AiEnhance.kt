@@ -173,6 +173,9 @@ internal fun displayTurn(orientation: Int): Int = ((orientation % 360) + 360) % 
 private class FaceWork(private val net: AiNet, orientation: Int) : FrameWork {
     private val tracks = mutableListOf<FaceBox>()
     private val turn = displayTurn(orientation)
+    private var full: Bitmap? = null
+    private var detector: FaceDetector? = null
+    private var detectorSize = 0 to 0
     var found = false
         private set
 
@@ -194,19 +197,22 @@ private class FaceWork(private val net: AiNet, orientation: Int) : FrameWork {
     }
 
     private suspend fun detect(argb: IntArray, width: Int, height: Int): List<FaceBox> = withContext(Dispatchers.Default) {
-        if (app.absentmotion.platform.PlatformFeatures.desktop) return@withContext app.absentmotion.platform.desktopFaces(argb, width, height, turn)
+        if (app.absentmotion.platform.PlatformFeatures.desktopAi) return@withContext app.absentmotion.platform.desktopFaces(argb, width, height, turn)
         val k = min(1f, DETECT_SIDE / max(width, height).toFloat())
         val w = max(2, (width * k).toInt() and 1.inv())
         val h = max(2, (height * k).toInt() and 1.inv())
-        val full = Bitmap.createBitmap(argb, width, height, Bitmap.Config.ARGB_8888)
-        val scaled = Bitmap.createScaledBitmap(full, w, h, true)
-        if (scaled !== full) full.recycle()
-        val upright = if (turn == 0) scaled else Bitmap.createBitmap(scaled, 0, 0, w, h, Matrix().apply { postRotate(turn.toFloat()) }, true).also { scaled.recycle() }
+        val source = full?.takeIf { it.width == width && it.height == height }
+            ?: Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888).also { full?.recycle(); full = it }
+        source.setPixels(argb, 0, width, 0, 0, width, height)
+        val scaled = if (w == width && h == height) source else Bitmap.createScaledBitmap(source, w, h, true)
+        val upright = if (turn == 0) scaled else Bitmap.createBitmap(scaled, 0, 0, w, h, Matrix().apply { postRotate(turn.toFloat()) }, true).also { if (scaled !== source) scaled.recycle() }
         val rgb = upright.copy(Bitmap.Config.RGB_565, false)
-        upright.recycle()
+        if (upright !== source) upright.recycle()
         try {
             val faces = arrayOfNulls<FaceDetector.Face>(MAX_FACES)
-            val count = FaceDetector(rgb.width, rgb.height, MAX_FACES).findFaces(rgb, faces)
+            val finder = detector?.takeIf { detectorSize == rgb.width to rgb.height }
+                ?: FaceDetector(rgb.width, rgb.height, MAX_FACES).also { detector = it; detectorSize = rgb.width to rgb.height }
+            val count = finder.findFaces(rgb, faces)
             val mid = PointF()
             val toFrame = width.toFloat() / w
             faces.take(count).filterNotNull().filter { it.confidence() >= MIN_CONFIDENCE }.map { face ->

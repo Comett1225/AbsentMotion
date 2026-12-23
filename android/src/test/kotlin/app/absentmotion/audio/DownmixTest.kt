@@ -27,9 +27,11 @@ class DownmixTest {
     }
 
     @Test fun loudSurroundMixesDownWithoutClippingLikeFfmpeg() {
-        for (channels in listOf(3, 4, 5, 6, 7, 8)) {
+        for (channels in listOf(3, 4, 5, 6, 7, 8, 10)) {
             val gains = downmixGains(channels, 0)
             for (side in 0..1) assertEquals("$channels channels at 0.5", 0.5, (0 until channels).sumOf { gains[2 * it + side] * 0.5 }, 1e-6)
         }
+        val ten = downmixGains(10, 0)
+        org.junit.Assert.assertTrue(ten[16] > 0f && ten[17] > 0f && ten[18] > 0f && ten[19] > 0f)
     }
 }

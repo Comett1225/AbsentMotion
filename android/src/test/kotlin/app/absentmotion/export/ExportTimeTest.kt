@@ -77,11 +77,9 @@ class ExportTimeTest {
     }
 
     @Test fun smoothedFramesAreSampledWhenTheDrawingTimeIsMeasured() {
-        assertEquals(listOf(0, 0, 100, 200), drawSamples(300, FrameInterpolation.Off))
-        assertEquals(listOf(0, 1, 100, 101, 200, 201), drawSamples(300, FrameInterpolation.Ai))
-        assertEquals(listOf(0, 0, 0, 0), drawSamples(1, FrameInterpolation.Off))
-        assertEquals(listOf(0, 0, 0, 0, 0, 0), drawSamples(1, FrameInterpolation.Flow))
-        assertEquals(63.0, drawingMs(listOf(400.0, 14.0, 63.0, 66.0), FrameInterpolation.Off), 0.0)
+        assertEquals(listOf(0, 1, 100, 101, 200, 201), drawSamples(300))
+        assertEquals(listOf(0, 0, 0, 0, 0, 0), drawSamples(1))
+        assertEquals(63.0, drawingMs(listOf(400.0, 14.0, 300.0, 63.0, 280.0, 66.0), FrameInterpolation.Off), 0.0)
         assertEquals(57.75, drawingMs(listOf(400.0, 40.0, 70.0, 45.0, 66.0, 50.0), FrameInterpolation.Flow), 1e-9)
     }
 
@@ -111,6 +109,13 @@ class ExportTimeTest {
     @Test fun recordsSurviveJson() {
         val records = listOf(ExportRecord(Codec.Vp9, 720, 1280, 60, 120, 9000, FrameInterpolation.Blend))
         assertEquals(records, recordsFromJson(JSONArray(recordsToJson(records).toString())))
+    }
+
+    @Test fun underAMinuteLeftHasNoClock() {
+        assertEquals(null, leftClock(0))
+        assertEquals(null, leftClock(59))
+        assertEquals("1:00", leftClock(60))
+        assertEquals("12:05", leftClock(725))
     }
 
     @Test fun labelsRound() {

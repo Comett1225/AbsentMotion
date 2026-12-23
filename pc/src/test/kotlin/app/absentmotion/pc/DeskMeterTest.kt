@@ -130,7 +130,7 @@ ${layers.withIndex().joinToString("\n") { (i, l) -> """  <audio id="${101 + i}" 
         }
     }
 
-    @Test fun theMuteButtonSitsLeftOfZoomInAndSilencesOnlyTheSpeakers() {
+    @Test fun theMuteButtonSitsRightOfZoomInAndSilencesOnlyTheSpeakers() {
         System.setProperty("am.data", File("build/meter-mute-data").also { it.deleteRecursively(); it.mkdirs() }.absolutePath)
         val loud = Uri.fromFile(File(tone("sine-6", 0.5))).toString()
         var heard = 0f
@@ -149,8 +149,8 @@ ${layers.withIndex().joinToString("\n") { (i, l) -> """  <audio id="${101 + i}" 
                 val zoomIn = onNodeWithContentDescription("Zoom in").getUnclippedBoundsInRoot()
                 val zoomOut = onNodeWithContentDescription("Zoom out").getUnclippedBoundsInRoot()
                 val fit = onAllNodesWithText("100%").onLast().getUnclippedBoundsInRoot()
-                assertEquals("just left of the +", zoomIn.left.value, mute.right.value, 0.5f)
-                assertTrue("between the zoom value and the +", zoomOut.right.value <= fit.left.value && fit.right.value <= mute.left.value)
+                assertEquals("just right of the +", zoomIn.right.value, mute.left.value, 0.5f)
+                assertTrue("the zoom value between - and +", zoomOut.right.value <= fit.left.value && fit.right.value <= zoomIn.left.value)
                 assertEquals("same row", zoomIn.top.value, mute.top.value, 0.5f)
                 fun play(name: String): Pair<Float, Int> {
                     synchronized(this) { heard = 0f; blocks = 0 }

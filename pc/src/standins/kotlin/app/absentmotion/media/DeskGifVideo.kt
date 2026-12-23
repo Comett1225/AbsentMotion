@@ -24,14 +24,14 @@ internal suspend fun convertDesktopGif(context: Context, uri: Uri): GifVideo? {
     val files = listOfNotNull(colour, matte)
     var success = false
     try {
-        MediaEngine.current.gifVideo(GifPlan(source, colour, matte, width, height)) { task.isActive }
+        val made = MediaEngine.current.gifVideo(GifPlan(source, colour, matte, width, height, fps)) { task.isActive }
         task.ensureActive()
         fun declare(file: File) = MediaDeclaration(XmlNode("media", linkedMapOf(
             "uri" to FileProvider.getUriForFile(context, "${context.packageName}.files", file).toString(), "filename" to file.name,
             "title" to source.name, "type" to "video/mp4", "size" to "${file.length()}", "orientation" to "0",
-            "duration" to "${summary.durationMs * 1000}", "fps" to fpsText(fps.toFloat()), "width" to "$width", "height" to "$height",
+            "duration" to "${summary.durationMs * 1000}", "fps" to fpsText((made.fps.takeIf { it > 0 } ?: fps).toFloat()), "width" to "${made.width}", "height" to "${made.height}",
             "infoUpdated" to "${System.currentTimeMillis()}", "audio" to "none",
         )))
-        return GifVideo(declare(colour), matte?.let(::declare), width, height, files).also { success = true }
+        return GifVideo(declare(colour), matte?.let(::declare), made.width, made.height, files).also { success = true }
     } finally { if (!success) files.forEach { it.delete() } }
 }

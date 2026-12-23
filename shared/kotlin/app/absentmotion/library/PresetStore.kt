@@ -11,6 +11,7 @@ import app.absentmotion.model.Layer
 import app.absentmotion.model.MediaDeclaration
 import app.absentmotion.model.Scene
 import app.absentmotion.model.XmlNode
+import app.absentmotion.model.effects
 import app.absentmotion.model.storedMediaUris
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -22,6 +23,12 @@ import java.util.UUID
 data class SavedPreset(val id: String, val scene: Scene) {
     val title: String get() = scene.title
     val layer: Layer? get() = scene.layers.firstOrNull()
+    fun layerFor(kind: String?): Layer? {
+        val all = scene.layers
+        if (all.size <= 1) return all.firstOrNull()
+        val match = kind?.let { k -> all.firstOrNull { it.kind == k && it.effects.isNotEmpty() } }
+        return match ?: all.firstOrNull { it.effects.isNotEmpty() } ?: all.firstOrNull()
+    }
     val ownLook: Boolean get() = layer?.let { it.kind != "audio" && it.node.storedMediaUris().isEmpty() } == true
     val pictureIndex: Int get() = Math.floorMod(id.hashCode(), PresetPictures.size)
 
@@ -86,8 +93,8 @@ private suspend fun presetPicture(context: Context, index: Int): MediaDeclaratio
     return if (file.isFile) imageDeclaration(context, Uri.fromFile(file)) else null
 }
 
-suspend fun presetCardPicture(context: Context, preset: SavedPreset, engine: EngineThread): ByteArray? = withContext(Dispatchers.IO) {
-    val choice = preset.placeholder
+suspend fun presetCardPicture(context: Context, preset: SavedPreset, engine: EngineThread, on: MediaDeclaration? = null): ByteArray? = withContext(Dispatchers.IO) {
+    val choice = on?.let { PresetPlaceholder.Media(it) } ?: preset.placeholder
     val key = sha256String(preset.scene.node.toXml() + choice)
     val cached = File(context.cacheDir, "presets/$key.png")
     if (cached.isFile && cached.length() > 0) runCatching { cached.readBytes() }.getOrNull()?.let { return@withContext it }
@@ -120,10 +127,13 @@ internal suspend fun addPresetBundle(context: Context, file: File, review: suspe
 class PresetStore(private val dir: File) {
     constructor(context: Context) : this(File(context.filesDir, "presets"))
 
-    fun list(): List<SavedPreset> = dir.listFiles { f -> f.extension == "xml" }.orEmpty().sortedByDescending { it.savedTime() }
-        .mapNotNull { load(it.nameWithoutExtension) }
+    fun list(migration: app.absentmotion.compat.EffectMigration? = null): List<SavedPreset> = dir.listFiles { f -> f.extension == "xml" }.orEmpty().sortedByDescending { it.savedTime() }
+        .mapNotNull { load(it.nameWithoutExtension, migration) }
 
-    fun load(id: String): SavedPreset? = runCatching { SavedPreset(id, Scene.parse(file(id).readText())) }.getOrNull()?.takeIf { it.layer != null }
+    fun load(id: String, migration: app.absentmotion.compat.EffectMigration? = null): SavedPreset? = runCatching {
+        val parsed = Scene.parse(file(id).readText())
+        SavedPreset(id, migration?.migrate(parsed)?.scene ?: parsed)
+    }.getOrNull()?.takeIf { it.layer != null }
 
     fun save(scene: Scene): String {
         val id = UUID.randomUUID().toString()
@@ -141,9 +151,10 @@ class PresetStore(private val dir: File) {
         write(id, preset.scene.withPlaceholder(choice))
     }
 
-    fun delete(id: String) {
+    fun delete(id: String): Boolean {
         file(id).delete()
         mediaDir(id).deleteRecursively()
+        return !file(id).exists()
     }
 
     fun deleteAll() {
@@ -177,7 +188,7 @@ class PresetStore(private val dir: File) {
 
     private fun mediaDir(id: String) = File(dir.parentFile, "media").child("preset-$id")
 
-    private fun write(id: String, scene: Scene) = writeAtomically(file(id), scene.toXml())
+    private fun write(id: String, scene: Scene) = writeAtomically(file(id), write = scene::writeXml)
 
     private fun file(id: String) = File(dir, "$id.xml")
 }

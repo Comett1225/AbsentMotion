@@ -1,6 +1,7 @@
 package app.absentmotion.ui.home
 
 import androidx.compose.foundation.background
+import app.absentmotion.ui.AppDialog
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,7 +14,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -79,23 +79,30 @@ internal data class ReportLinks(val issues: String, val discord: String, val for
             )
         }
 
+        private val busy = java.util.concurrent.locks.ReentrantLock()
+
         fun refresh(context: Context): ReportLinks {
-            fetched?.let { return it }
-            val now = stored(context)
-            val settings = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
-            if (!settings.getBoolean("checkUpdates", true) || !settings.getBoolean("updatesAsked", false)) return now
-            val readme = try {
-                TrustedHttp(ReadmeSource, 5_000, 5_000, quiet = true).get(ReadmeSource.releases, mapOf("Accept" to "application/vnd.github.raw")) { connection ->
-                    if (connection.responseCode != HttpURLConnection.HTTP_OK) null else connection.inputStream.use { it.readAtMost(1 shl 20) }.decodeToString()
-                }
-            } catch (e: Exception) {
-                Log.i("AMReport", "readme fetch failed: $e")
-                null
-            } ?: return now
-            val found = parseReportLinks(readme, now)
-            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("discord", found.discord).putString("form", found.form).putString("feature", found.feature).apply()
-            fetched = found
-            return found
+            if (!busy.tryLock()) { busy.lock(); busy.unlock(); return stored(context) }
+            try {
+                fetched?.let { return it }
+                val now = stored(context)
+                val settings = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+                if (!settings.getBoolean("checkUpdates", true) || !settings.getBoolean("updatesAsked", false)) return now
+                val readme = try {
+                    TrustedHttp(ReadmeSource, 5_000, 5_000, quiet = true).get(ReadmeSource.releases, mapOf("Accept" to "application/vnd.github.raw")) { connection ->
+                        if (connection.responseCode != HttpURLConnection.HTTP_OK) null else connection.inputStream.use { it.readAtMost(1 shl 20) }.decodeToString()
+                    }
+                } catch (e: Exception) {
+                    Log.i("AMReport", "readme fetch failed: $e")
+                    null
+                } ?: return now
+                val found = parseReportLinks(readme, now)
+                context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("discord", found.discord).putString("form", found.form).putString("feature", found.feature).apply()
+                fetched = found
+                return found
+            } finally {
+                busy.unlock()
+            }
         }
     }
 }
@@ -159,7 +166,7 @@ internal fun ReportDialog(summary: String, live: Boolean = true, onDismiss: () -
     LaunchedEffect(details) { clipboard.setText(AnnotatedString(details)) }
     if (adaptiveWindowIsWide()) {
         Dialog(onDismiss, sheetDialogProperties()) {
-            AdaptiveWindow(1000.dp, 400.dp) {
+            AdaptiveWindow(1000.dp, 400.dp, onDismiss = onDismiss) {
                 Column(Modifier.fillMaxSize().background(Am.Card).padding(24.dp)) {
                     Text(stringResource(R.string.report_title), color = Am.Navy, fontSize = 22.sp, fontWeight = FontWeight.Bold)
                     Row(Modifier.weight(1f).fillMaxWidth().padding(top = 24.dp), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
@@ -178,7 +185,7 @@ internal fun ReportDialog(summary: String, live: Boolean = true, onDismiss: () -
         }
         return
     }
-    AlertDialog(
+    AppDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.report_title), color = Am.Navy) },
         text = {

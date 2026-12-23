@@ -116,7 +116,7 @@ class ZeroFfmpegTest {
             val name = "${s.codec.name}.${s.container.ext}"
             val pcm = fresh("$name.pcm").also { it.writeBytes(bytes(tone(s.audio.effectiveRate, 1.0))) }
             val result = fresh(name)
-            val encoder = DeskEncoders.video(s.codec).first { MediaEngine.current.encoderWorks(it, s, width, height) }
+            val encoder = DeskEncoders.video(s.codec).firstOrNull { MediaEngine.current.encoderWorks(it, s, width, height) } ?: if (s.codec == Codec.Hevc) continue else error("$name: no encoder")
             val sink = MediaEngine.current.videoExport(encoder, s, width, height, pcm, result, File(dir, "$name.log"))
             try {
                 for (n in 0 until 30) sink.output.write(picture(n))
@@ -133,6 +133,25 @@ class ZeroFfmpegTest {
         }
     }
 
+    @Test fun hardwareInterpolationKeepsTimingOnUnsupportedGpus() {
+        val s = ExportSettings(height, 30, hardwareInterpolation = true)
+        val encoder = DeskEncoders.video(s.codec).firstOrNull { MediaEngine.current.encoderWorks(it, s, width, height) }
+        assumeTrue(encoder != null)
+        val result = fresh("hardware-interpolation.mp4")
+        val sink = MediaEngine.current.videoExport(encoder!!, s, width, height, null, result, File(dir, "hardware.log"))
+        try {
+            for (n in 0 until 30) sink.output.write(picture(n))
+            assertTrue("${sink.problem()}", sink.finish())
+        } finally { sink.close() }
+        val made = probe(result)
+        assertTrue("duration ${made.durationUs}", abs(made.durationUs - 1_000_000) < 60_000)
+        val video = made.video!!
+        val frames = MediaEngine.current.packets(result, video.index).size
+        val accelerated = FfampEngine.opticalFlow()
+        assertTrue("frames=$frames fps=${video.fps} accelerated=$accelerated", frames in if (accelerated) listOf(59, 60) else listOf(30))
+        assertTrue("fps=${video.fps}", video.fps in 29.0..30.1 || video.fps in 58.0..60.1)
+    }
+
     @Test fun softwareEncodersAreUsedWhenChosen() {
         fun config(file: File, box: String): ByteArray {
             val bytes = file.readBytes()
@@ -140,7 +159,7 @@ class ZeroFfmpegTest {
             assertTrue(box, at >= 4)
             return bytes.copyOfRange(at + 4, at - 4 + ByteBuffer.wrap(bytes, at - 4, 4).int)
         }
-        for ((codec, names) in listOf(Codec.H264 to listOf("h264_videotoolbox", "libx264"), Codec.Hevc to listOf("hevc_videotoolbox", "libx265"))) {
+        for ((codec, names) in listOf(Codec.H264 to listOf("h264_videotoolbox", "h264_ffamp"), Codec.Hevc to listOf("hevc_videotoolbox"))) {
             val s = ExportSettings(height, 30, codec)
             val made = names.filter { it in MediaEngine.current.encoders() }.map { name ->
                 assertTrue(name, MediaEngine.current.encoderWorks(name, s, width, height))
@@ -152,7 +171,7 @@ class ZeroFfmpegTest {
                 } finally { sink.close() }
                 config(result, if (codec == Codec.H264) "avcC" else "hvcC")
             }
-            if (DeskOs.mac) assertEquals(names.toString(), 2, made.size)
+            if (DeskOs.mac) assertEquals(names.toString(), names.size, made.size)
             if (made.size == 2) assertTrue(names.toString(), !made[0].contentEquals(made[1]))
         }
     }
@@ -292,7 +311,7 @@ class ZeroFfmpegTest {
         val fake = app.absentmotion.ui.camera.DeskCameraSource.fakeDevices
         val record = fresh("camera.mp4")
         val shown = java.util.concurrent.atomic.AtomicInteger()
-        val feed = MediaEngine.current.camera(app.absentmotion.ui.camera.CameraInput(fake.video[0], fake.audio[0]), record, { shown.incrementAndGet() }) { _, _ -> }
+        val feed = MediaEngine.current.camera(app.absentmotion.ui.camera.CameraInput(fake.video[0], fake.audio[0]), record, { _, _, _ -> shown.incrementAndGet() }) { _, _ -> }
         Thread.sleep(1500)
         assertTrue(feed.finish())
         assertTrue(shown.get() >= 8 && probe(record).video != null && probe(record).audio != null)

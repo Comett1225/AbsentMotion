@@ -70,8 +70,35 @@ internal fun EditorState.setNumber(ref: PropRef, value: Float, key: Any? = null)
 internal fun EditorState.setColour(ref: PropRef, argb: Int, key: Any? = null) =
     editSelected(key) { it.withValue(ref, String.format(Locale.US, "#%08x", argb)) }
 
-internal fun EditorState.askNumber(label: String, value: Float, unit: String = "", min: Float = -Float.MAX_VALUE, max: Float = Float.MAX_VALUE, onDone: (Float) -> Unit) {
-    keypad = KeypadRequest(listOf(KeypadField(label, value, unit, min, max)), 0) { onDone(it[0]) }
+internal fun EditorState.askNumber(label: String, value: Float, unit: String = "", min: Float = -Float.MAX_VALUE, max: Float = Float.MAX_VALUE, confirm: Boolean = false, onDone: (Float) -> Unit) {
+    keypad = KeypadRequest(listOf(KeypadField(label, value, unit, min, max)), 0, confirm) { onDone(it[0]) }
+}
+
+val LocalOverlayDepth = androidx.compose.runtime.compositionLocalOf { 0 }
+
+object NativeOverlay {
+    private val depths = androidx.compose.runtime.mutableStateListOf<Int>()
+    val topDepth: Int get() = depths.maxOrNull() ?: 0
+
+    internal fun push(depth: Int) { depths.add(depth) }
+    internal fun pop(depth: Int) {
+        val i = depths.lastIndexOf(depth)
+        if (i >= 0) depths.removeAt(i)
+    }
+}
+
+@Composable
+fun NativeOverlayLayer(content: @Composable () -> Unit) {
+    val depth = LocalOverlayDepth.current + 1
+    androidx.compose.runtime.DisposableEffect(depth) {
+        NativeOverlay.push(depth)
+        onDispose { NativeOverlay.pop(depth) }
+    }
+    androidx.compose.runtime.CompositionLocalProvider(LocalOverlayDepth provides depth, content = content)
+}
+
+object NativeSwitch {
+    var draw: (@Composable (on: Boolean, enabled: Boolean, tint: Color, modifier: Modifier, onChange: (Boolean) -> Unit) -> Boolean)? = null
 }
 
 @Composable
@@ -79,6 +106,7 @@ internal fun ThinSwitch(
     on: Boolean, modifier: Modifier = Modifier, enabled: Boolean = true,
     offTrack: Color = Am.Well, onTrack: Color = Am.AccentDeep, onThumb: Color = Am.AccentLit, onChange: (Boolean) -> Unit,
 ) {
+    if (NativeSwitch.draw?.invoke(on, enabled, onThumb, modifier, onChange) == true) return
     val thumbX by animateDpAsState(if (on) 19.5.dp else 3.5.dp, Motion.fast(), label = "switch thumb")
     val press = remember { MutableInteractionSource() }
     Box(modifier.size(47.dp, 27.dp).toggleable(value = on, interactionSource = press, indication = null, enabled = enabled, role = Role.Switch, onValueChange = onChange)) {

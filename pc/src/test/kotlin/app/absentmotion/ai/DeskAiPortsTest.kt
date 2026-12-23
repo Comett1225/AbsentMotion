@@ -190,6 +190,17 @@ class DeskAiPortsTest {
         } finally { result.file.delete() }
     }
 
+    @Test fun smallCutoutProducesAlpha() = runBlocking {
+        assumeTrue(AiModel.CutoutSmall.installed(context))
+        AiModel.CutoutSmall.verify(context, fresh = true)
+        val result = BestCutout.runSmall(context, Uri.fromFile(media.resolve("test-image.jpg")).toString(), null, 256) { _, _ -> }
+        try {
+            val image = ImageIO.read(result.file)
+            val values = image.getRGB(0, 0, image.width, image.height, null, 0, image.width).map { it ushr 24 }
+            assertTrue(values.max() - values.min() > 8)
+        } finally { result.file.delete() }
+    }
+
     @Test fun rifeInterpolatesFrames() = runBlocking {
         assumeTrue(AiModel.SmoothLow.installed(context))
         val input = media.resolve("test-video.mp4")
@@ -237,6 +248,28 @@ class DeskAiPortsTest {
             val output = net.upscale(input, image.width, image.height, 2)
             assertTrue(output.size == input.size * 4)
             assertTrue(output.toSet().size > 8)
+        }
+    }
+
+    @Test fun smoothSlowmoProducesSlowMotionWithBothModels() = runBlocking {
+        val (_, info) = tinyVideo()
+        for (model in SlowmoModel.entries) {
+            val opts = SlowmoOptions(speed = 0.25f, fps = 20, model = model)
+            val result = desktopSlowmo(context, info.uri, info, 0, 400, opts, upright = true) { _, _ -> }
+            try {
+                val video = DeskProbe.of(result.file).streams.first { it.type == "video" }
+                assertTrue(video.fps >= 19.0)
+                assertTrue(video.durationUs >= 1_400_000)
+                assumeReadable(result.file)
+                fun pixels(at: Long): IntArray {
+                    val img = DeskMedia.frame(result.file, at, 64)!!
+                    return img.getRGB(0, 0, img.width, img.height, null, 0, img.width)
+                }
+                val start = pixels(0)
+                val mid = pixels(400)
+                val end = pixels(1200)
+                assertTrue(!mid.contentEquals(start) && !mid.contentEquals(end))
+            } finally { result.file.delete() }
         }
     }
 }

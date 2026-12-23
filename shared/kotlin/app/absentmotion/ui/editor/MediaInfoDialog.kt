@@ -1,6 +1,7 @@
 package app.absentmotion.ui.editor
 
 import app.absentmotion.platform.numberOf
+import app.absentmotion.ui.AppDialog
 import android.media.MediaExtractor
 import android.media.MediaFormat
 import android.net.Uri
@@ -9,7 +10,6 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -63,7 +63,7 @@ internal fun MediaInfoDialog(record: MediaDeclaration, video: Boolean, onReplace
             } finally { extractor.release() }
         }
     }
-    AlertDialog(onDismissRequest = onDismiss, title = { Text(stringResource(R.string.media_info)) },
+    AppDialog(onDismissRequest = onDismiss, title = { Text(stringResource(R.string.media_info)) },
         text = {
             Column {
                 for ((name, value) in rows) Row(Modifier.fillMaxWidth()) {

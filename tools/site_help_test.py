@@ -167,6 +167,7 @@ class HelpLocaleTest(unittest.TestCase):
     def test_changed_structure_is_rejected(self):
         self.assertTrue(any("heading levels" in p for p in self.problems(lambda d: d["pages"]["settings"].update(body=d["pages"]["settings"]["body"].replace("## ", "### ", 1)))))
         self.assertTrue(any("blocks differ" in p for p in self.problems(lambda d: d["pages"]["getting-started"].update(body=d["pages"]["getting-started"]["body"].replace("::: app", "::: site", 1)))))
+        self.assertTrue(any("placeholders" in p for p in self.problems(lambda d: d["pages"]["keyboard-shortcuts"].update(body=d["pages"]["keyboard-shortcuts"]["body"].replace("{{keys:cmd Scroll}}", "{{keys:ctrl Scroll}}", 1)))))
 
     def test_unsafe_markup_is_rejected(self):
         self.assertTrue(any("raw HTML" in p for p in self.problems(lambda d: d["pages"]["settings"].update(body=d["pages"]["settings"]["body"] + "\n\n<script>alert(1)</script>"))))

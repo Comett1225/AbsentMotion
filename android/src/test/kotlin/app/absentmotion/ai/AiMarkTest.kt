@@ -131,6 +131,12 @@ class AiMarkTest {
         assertEquals(txt(R.string.ai_select_video_layer), AiAction.Smooth.unavailable(null))
     }
 
+    @Test fun aClipWithRemoveObjectCannotBeReversed() {
+        val removed = video().show("filled.mp4").withAiMark(AiKind.Remove, "raw.mp4", "filled.mp4", null)
+        assertEquals(txt(R.string.speed_reverse_remove_object), AiAction.Reverse.unavailable(removed))
+        assertNull(AiAction.Reverse.unavailable(video()))
+    }
+
     @Test fun replacedMediaIsNeitherBuriedNorBroughtBack() {
         val replaced = stacked(true).show("other.mp4")
         assertFalse(replaced.aiBuried(AiKind.Smooth))

@@ -239,19 +239,27 @@ private fun animation(
     out: File, to: PictureFormat, width: Int, height: Int, lossless: Boolean, frames: Int, check: () -> Unit, progress: (Float) -> Unit,
     read: ((IntArray, Int) -> Unit) -> Unit,
 ): Int {
-    var count = 0
-    fun step() { check(); progress(++count / frames.coerceAtLeast(1).toFloat()) }
+    var seen = 0
+    var written = 0
+    fun step() { check(); progress(++seen / frames.coerceAtLeast(1).toFloat()) }
     if (to == PictureFormat.Gif) out.outputStream().buffered().use { stream ->
         val writer = GifWriter(stream, width, height)
         var end = 0L
-        read { canvas, delay -> end += delay; writer.frame(argbToRgba(canvas, true), end); step() }
+        read { canvas, delay ->
+            end += delay
+            if (seen + 1 == frames || writer.due(end)) {
+                writer.frame(argbToRgba(canvas, true), end)
+                written++
+            }
+            step()
+        }
         writer.finish()
     } else RandomAccessFile(out, "rw").use { file ->
         val writer = AnimatedWebpWriter(file, width, height)
-        read { canvas, delay -> writer.frame(encodeWebp(canvas, width, height, lossless), delay); step() }
+        read { canvas, delay -> writer.frame(encodeWebp(canvas, width, height, lossless), delay); written++; step() }
         writer.finish()
     }
-    return count
+    return written
 }
 
 suspend fun convertPicture(context: Context, picked: PickedMedia, to: PictureFormat, progress: (Float) -> Unit): Compressed = withContext(Dispatchers.IO) {

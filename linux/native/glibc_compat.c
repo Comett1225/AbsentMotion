@@ -1,7 +1,12 @@
+#define _POSIX_C_SOURCE 200809L
+#include <errno.h>
+#include <fcntl.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/random.h>
+#include <time.h>
+#include <unistd.h>
 
 #if defined(__aarch64__)
 #define AM_OLD_LIBM "GLIBC_2.17"
@@ -20,8 +25,20 @@ AM_HIDDEN double __wrap_fmod(double x, double y) { return am_old_fmod(x, y); }
 AM_HIDDEN float __wrap_fmodf(float x, float y) { return am_old_fmodf(x, y); }
 AM_HIDDEN unsigned int arc4random(void) {
     unsigned int value = 0;
-    while (getrandom(&value, sizeof value, 0) != sizeof value) {}
-    return value;
+    for (;;) {
+        ssize_t got = getrandom(&value, sizeof value, 0);
+        if (got == (ssize_t)sizeof value) return value;
+        if (got < 0 && errno != EINTR) break;
+    }
+    int fd = open("/dev/urandom", O_RDONLY | O_CLOEXEC);
+    if (fd >= 0) {
+        ssize_t got = read(fd, &value, sizeof value);
+        close(fd);
+        if (got == (ssize_t)sizeof value) return value;
+    }
+    struct timespec now;
+    clock_gettime(CLOCK_MONOTONIC, &now);
+    return (unsigned int)now.tv_nsec ^ (unsigned int)now.tv_sec ^ ((unsigned int)getpid() << 16);
 }
 
 AM_HIDDEN long __isoc23_strtol(const char* s, char** end, int base) { return strtol(s, end, base); }

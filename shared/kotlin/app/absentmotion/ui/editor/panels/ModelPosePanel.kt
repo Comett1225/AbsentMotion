@@ -16,11 +16,14 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.snapshotFlow
+import kotlinx.coroutines.flow.collectLatest
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -34,6 +37,7 @@ import app.absentmotion.R
 import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.KeyTarget
 import app.absentmotion.editor.LayerPoints
+import app.absentmotion.editor.liveBoneDynamicsSettings
 import app.absentmotion.effects.EffectParam
 import app.absentmotion.media.ModelBone
 import app.absentmotion.media.boneProperty
@@ -64,14 +68,23 @@ internal fun PosePanel(state: EditorState, layer: Layer, modifier: Modifier = Mo
     val bones = rememberModelFacts(layer)?.bones.orEmpty()
     var chosen by remember(layer.id) { mutableIntStateOf(chosenBone[layer.id] ?: 0) }
     var axis by remember(layer.id) { mutableIntStateOf(chosenAxis[layer.id] ?: 2) }
-    SideEffect { chosenBone[layer.id] = chosen; chosenAxis[layer.id] = axis }
+    SideEffect {
+        if (chosenBone.size > 256) chosenBone.clear()
+        if (chosenAxis.size > 256) chosenAxis.clear()
+        chosenBone[layer.id] = chosen
+        chosenAxis[layer.id] = axis
+    }
     val bone = bones.getOrNull(chosen)
+    val keyRef = bone?.let { PropRef.shape(boneProperty(it.node, axis)) }
+    var dynamics by remember(layer.id) { mutableStateOf(false) }
     SideEffect { state.keyTarget = bone?.let { KeyTarget(PropRef.shape(boneProperty(it.node, axis)), "0") } }
     val revision by state.engine.mediaRevision.collectAsState()
-    val joints by produceState<FloatArray?>(null, layer.id, layer.node, state.timeMs, state.playing, revision) {
-        value = if (state.playing) null else state.engine.modelJoints(layer.id, state.timeMs)
+    var joints by remember { mutableStateOf<FloatArray?>(null) }
+    LaunchedEffect(layer.id, layer.node, revision) {
+        snapshotFlow { state.timeMs.takeUnless { state.playing } }.collectLatest { timeMs -> joints = timeMs?.let { state.engine.modelJoints(layer.id, it) } }
     }
-    SideEffect { state.layerPoints = jointPoints(joints, bones, chosen) { chosen = it } }
+    val points = jointPoints(joints, bones, chosen) { chosen = it }
+    SideEffect { state.layerPoints = points }
     DisposableEffect(Unit) { onDispose { state.layerPoints = null } }
     Column(modifier.deskVerticalScroll().padding(horizontal = if (deskLayout) 8.dp else 6.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         if (deskLayout) {
@@ -103,8 +116,14 @@ internal fun PosePanel(state: EditorState, layer: Layer, modifier: Modifier = Mo
                 state.editSelected(if (gesture) "model-$id" else null) { it.withProp(id, "float", text) }
             }
         }
+        if (keyRef != null) AccentPill(stringResource(R.string.bone_dynamics), Modifier.fillMaxWidth().height(36.dp).padding(top = 4.dp),
+            primary = layer.liveBoneDynamicsSettings() != null) { dynamics = true }
         AccentPill(stringResource(R.string.model_reset_pose), Modifier.fillMaxWidth().height(40.dp).padding(top = 4.dp), enabled = layer.posed, primary = false) {
             state.editSelected { it.withoutPose() }
         }
+    }
+    if (dynamics && keyRef != null) {
+        val label = bone.name.ifEmpty { stringResource(R.string.model_bone_number, "${chosen + 1}") }
+        BoneDynamicsSheet(state, layer, keyRef, bone.node, label) { dynamics = false }
     }
 }

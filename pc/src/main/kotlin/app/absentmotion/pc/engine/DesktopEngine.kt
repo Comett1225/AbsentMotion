@@ -31,7 +31,7 @@ class DesktopEngine(val assets: File, private val repo: File?, private val bundl
         val keys = JSONArray(effects.resolve("index.json").readText())
         definitions = (0 until keys.length()).mapNotNull { index ->
             val key = keys.getString(index)
-            runCatching { EffectDefinition.parse(JSONObject(effects.resolve("$key.json").readText())) }
+            runCatching { EffectDefinition.parse(JSONObject(effects.resolve("$key.json").readText())) { effects.resolve(it).inputStream() } }
                 .onFailure { loadErrors[key] = it.message ?: "Invalid definition" }.getOrNull()
         }
         definitions.forEach { def ->
@@ -68,13 +68,13 @@ class DesktopEngine(val assets: File, private val repo: File?, private val bundl
         val children = node.children.map(::prepare)
         if (node.name != "text") return node.copy(children = children)
         val font = node["font"].orEmpty()
-        val parts = font.substringAfter('?', "").split('&').mapNotNull { it.split('=', limit = 2).takeIf { p -> p.size == 2 }?.let { p -> p[0] to java.net.URLDecoder.decode(p[1], Charsets.UTF_8) } }.toMap()
-        val family = parts["name"] ?: "Roboto"
-        val weight = parts["weight"]?.toIntOrNull() ?: 400
-        val italic = parts["italic"] == "1"
+        val name = app.absentmotion.fonts.FontName.parse(font)
+        val family = name.family
+        val weight = name.weight
+        val italic = name.italic
         val folder = assets.resolve("fonts").resolve(family.replace(" ", ""))
         val files = folder.listFiles()?.filter { it.extension.lowercase() in setOf("ttf", "otf") }.orEmpty()
-        val imported = if (font.startsWith("imported?")) parts["name"]?.let { name -> DesktopPlatform.dataDir.resolve("fonts/imported").resolve(File(name).name).takeIf { it.isFile } } else null
+        val imported = if (name.source == "imported") DesktopPlatform.dataDir.resolve("fonts/imported").resolve(File(family).name).takeIf { it.isFile } else null
         val selected = imported ?: files.minByOrNull { f ->
             val name = f.name.lowercase()
             (if (italic == ("italic" in name)) 0 else 4) + (if ((weight >= 600) == ("bold" in name)) 0 else 2)
@@ -87,13 +87,15 @@ class DesktopEngine(val assets: File, private val repo: File?, private val bundl
             .with("_emoji", emojis.first).with("_emojiFlags", emojis.second)
     }
 
+    fun setAccurateBlur(on: Boolean) = DesktopNative.setAccurateBlur(handle, on)
+
     fun render(time: Int, width: Int, height: Int): BufferedImage {
-        videos.forEach { (uri, source) ->
-            val layer = scene.layers.firstOrNull { it.node["fillVideo"] == uri && time in it.startTime..it.endTime }
-            if (layer != null) {
-                val sourceTime = layer.videoTimeUs(time, scene, timings.getValue(layer.id)).coerceAtLeast(0) / 1000
-                source.frame(sourceTime)?.let { DesktopNative.setFrame(handle, uri, it.width, it.height, it.rgba) }
-            }
+        scene.layers.forEach { layer ->
+            val uri = layer.node["fillVideo"] ?: return@forEach
+            val source = videos[uri] ?: return@forEach
+            if (time !in layer.startTime..layer.endTime) return@forEach
+            val sourceTime = layer.videoTimeUs(time, scene, timings.getValue(layer.id)).coerceAtLeast(0) / 1000
+            source.frame(sourceTime)?.let { DesktopNative.setLayerFrame(handle, uri, layer.id, it.width, it.height, it.rgba) }
         }
         val byteCount = width * height * 4
         val output = buffer?.takeIf { it.capacity() == byteCount } ?: ByteBuffer.allocateDirect(byteCount).also { buffer = it }

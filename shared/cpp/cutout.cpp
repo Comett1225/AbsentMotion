@@ -208,11 +208,12 @@ bool netInput(const uint8_t *rgba, size_t stride, int width, int height, int siz
 void clean(float *alpha, int w, int h) {
     const size_t n = static_cast<size_t>(w) * h;
     const int reach = std::max(2, static_cast<int>(std::lround(8.0 * std::max(w, h) / 1024.0)));
+    const int inner = std::max(1, reach / 2);
     const size_t small = std::max<size_t>(16, static_cast<size_t>(n * 0.0003));
-    constexpr float Floor = .04f, Ceil = .12f, Core = .6f, Faint = .3f;
+    constexpr float Ceil = .12f, Core = .6f, Faint = .3f;
     Buffer<int> label(n), queue(n);
-    Buffer<uint8_t> alive(n), near(n), grown(n);
-    if (!label.data || !queue.data || !alive.data || !near.data || !grown.data) return;
+    Buffer<uint8_t> alive(n), dist(n), grown(n);
+    if (!label.data || !queue.data || !alive.data || !dist.data || !grown.data) return;
     std::fill(label.data, label.data + n, -1);
     std::fill(alive.data, alive.data + n, 0);
     int found = 0;
@@ -240,28 +241,37 @@ void clean(float *alpha, int w, int h) {
         for (size_t i = 0; i < tail; i++) alive[queue[i]] = keep ? 1 : 2;
     }
     if (found == 0) return;
-    for (size_t i = 0; i < n; i++) near[i] = alive[i] == 1;
-    for (int pass = 0; pass < 2; pass++) {
-        const bool rows = pass == 0;
-        const int length = rows ? w : h, lines = rows ? h : w;
-        for (int line = 0; line < lines; line++) {
-            for (int i = 0; i < length; i++) {
-                const size_t at = rows ? static_cast<size_t>(line) * w + i : static_cast<size_t>(i) * w + line;
-                uint8_t hit = 0;
-                const int lo = std::max(0, i - reach), hi = std::min(length - 1, i + reach);
-                for (int k = lo; k <= hi && !hit; k++) hit = near[rows ? static_cast<size_t>(line) * w + k : static_cast<size_t>(k) * w + line];
-                grown[at] = hit;
-            }
+    const uint8_t far = static_cast<uint8_t>(std::min(255, reach + 1));
+    for (size_t i = 0; i < n; i++) dist[i] = alive[i] == 1 ? 0 : far;
+    for (int y = 0; y < h; y++) {
+        const size_t row = static_cast<size_t>(y) * w;
+        for (int x = 0; x < w; x++) {
+            uint8_t best = far;
+            const int lo = std::max(0, x - reach), hi = std::min(w - 1, x + reach);
+            for (int k = lo; k <= hi; k++)
+                if (dist[row + k] == 0) best = std::min(best, static_cast<uint8_t>(std::abs(k - x)));
+            grown[row + x] = best;
         }
-        std::copy(grown.data, grown.data + n, near.data);
+    }
+    for (int x = 0; x < w; x++) {
+        for (int y = 0; y < h; y++) {
+            uint8_t best = far;
+            const int lo = std::max(0, y - reach), hi = std::min(h - 1, y + reach);
+            for (int k = lo; k <= hi; k++) {
+                const uint8_t d = grown[static_cast<size_t>(k) * w + x];
+                if (d < far) best = std::min(best, std::max(d, static_cast<uint8_t>(std::abs(k - y))));
+            }
+            dist[static_cast<size_t>(y) * w + x] = best;
+        }
     }
     for (size_t i = 0; i < n; i++) {
         if (alive[i] == 2) {
             alpha[i] = 0;
-        } else if (alpha[i] < Ceil && !near[i]) {
-            if (alpha[i] <= Floor) alpha[i] = 0;
-            else {
-                const float t = (alpha[i] - Floor) / (Ceil - Floor);
+        } else if (alpha[i] < Ceil) {
+            if (dist[i] >= reach) {
+                alpha[i] = 0;
+            } else if (dist[i] > inner) {
+                const float t = static_cast<float>(reach - dist[i]) / static_cast<float>(reach - inner);
                 alpha[i] *= t * t * (3 - 2 * t);
             }
         }

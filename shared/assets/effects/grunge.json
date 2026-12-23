@@ -73,7 +73,192 @@
    "min": 0,
    "max": 100,
    "step": 1
+  },
+  {
+   "id": "legacy",
+   "label": "Legacy Coordinates",
+   "type": "switch",
+   "default": false,
+   "hidden": true
+  },
+  {
+   "id": "t1active",
+   "label": "Texture",
+   "type": "switch",
+   "default": false,
+   "hidden": true
+  },
+  {
+   "id": "t1region",
+   "label": "Edges",
+   "type": "float",
+   "default": 3,
+   "min": 0,
+   "max": 3,
+   "step": 1,
+   "hidden": true
+  },
+  {
+   "id": "t1grain",
+   "label": "Grain",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 12,
+   "step": 1,
+   "hidden": true
+  },
+  {
+   "id": "t1scale",
+   "label": "Texture Scale",
+   "type": "float",
+   "default": 1,
+   "min": 0.01,
+   "max": 100,
+   "step": 0.01,
+   "hidden": true
+  },
+  {
+   "id": "t1angle",
+   "label": "Texture Angle",
+   "type": "angle",
+   "default": 0,
+   "min": -3600,
+   "max": 3600,
+   "step": 0.5,
+   "hidden": true
+  },
+  {
+   "id": "t1alpha",
+   "label": "Opacity",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "hidden": true
+  },
+  {
+   "id": "t1color",
+   "label": "Texture Color",
+   "type": "color",
+   "default": "#ff000000",
+   "hidden": true
+  },
+  {
+   "id": "t1burn",
+   "label": "Burnt edges",
+   "type": "float",
+   "default": 0,
+   "min": -1,
+   "max": 1,
+   "step": 0.01,
+   "hidden": true
+  },
+  {
+   "id": "t1blendMode",
+   "label": "Blending Mode",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 2,
+   "step": 1,
+   "hidden": true
+  },
+  {
+   "id": "t2active",
+   "label": "Texture",
+   "type": "switch",
+   "default": false,
+   "hidden": true
+  },
+  {
+   "id": "t2region",
+   "label": "Edges",
+   "type": "float",
+   "default": 3,
+   "min": 0,
+   "max": 3,
+   "step": 1,
+   "hidden": true
+  },
+  {
+   "id": "t2grain",
+   "label": "Grain",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 12,
+   "step": 1,
+   "hidden": true
+  },
+  {
+   "id": "t2scale",
+   "label": "Texture Scale",
+   "type": "float",
+   "default": 1,
+   "min": 0.01,
+   "max": 100,
+   "step": 0.01,
+   "hidden": true
+  },
+  {
+   "id": "t2angle",
+   "label": "Texture Angle",
+   "type": "angle",
+   "default": 0,
+   "min": -3600,
+   "max": 3600,
+   "step": 0.5,
+   "hidden": true
+  },
+  {
+   "id": "t2alpha",
+   "label": "Opacity",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "hidden": true
+  },
+  {
+   "id": "t2color",
+   "label": "Texture Color",
+   "type": "color",
+   "default": "#ff000000",
+   "hidden": true
+  },
+  {
+   "id": "t2burn",
+   "label": "Burnt edges",
+   "type": "float",
+   "default": 0,
+   "min": -1,
+   "max": 1,
+   "step": 0.01,
+   "hidden": true
+  },
+  {
+   "id": "t2blendMode",
+   "label": "Blending Mode",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 2,
+   "step": 1,
+   "hidden": true
   }
  ],
- "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float strength;\nuniform float grain;\nuniform float blotches;\nuniform float scale;\nuniform float burn;\nlayout(color) uniform half4 color;\nuniform float tint;\nuniform float seed;\nfloat hash11(float p) {\n    p = fract(p * 0.1031);\n    p *= p + 33.33;\n    p *= p + p;\n    return fract(p);\n}\nfloat hash21(float2 p) {\n    float3 q = fract(float3(p.xyx) * 0.1031);\n    q += dot(q, q.yzx + 33.33);\n    return fract((q.x + q.y) * q.z);\n}\nfloat vnoise(float2 p) {\n    float2 i = floor(p);\n    float2 f = fract(p);\n    f = f * f * (3.0 - 2.0 * f);\n    return mix(mix(hash21(i), hash21(i + float2(1, 0)), f.x), mix(hash21(i + float2(0, 1)), hash21(i + float2(1, 1)), f.x), f.y);\n}\nfloat fbm(float2 p) {\n    float s = 0.0;\n    float a = 0.5;\n    for (int i = 0; i < 5; i++) {\n        s += a * vnoise(p);\n        p = p * 2.03 + float2(17.1, 9.7);\n        a *= 0.5;\n    }\n    return s / 0.96875;\n}\nhalf4 main(float2 coord) {\n    half4 c = image.eval(coord);\n    if (c.a <= 0.0) return c;\n    float3 base = float3(unpremul(c).rgb);\n    float3 rgb = base;\n    float sc = max(scale, 4.0);\n    float blot = fbm(coord / sc + seed * 17.0);\n    float fine = fbm(coord / (sc * 0.3) + seed * 5.0 + 31.0);\n    float noise = hash21(floor(coord) + seed * 3.0);\n    float haze = smoothstep(0.3, 0.8, blot) * blotches * 0.6 + grain * (noise - 0.2) * 0.55;\n    rgb = 1.0 - (1.0 - rgb) * (1.0 - float3(1.0, 0.72, 0.66) * clamp(haze, 0.0, 1.0));\n    rgb *= 1.0 - blotches * 0.12 * smoothstep(0.55, 0.2, fine);\n    float2 e = min(coord, size - coord);\n    float reach = 0.12 * min(size.x, size.y);\n    float wall = min(e.x, e.y) + (fine - 0.5) * 0.5 * reach;\n    rgb = mix(rgb, rgb * float3(0.3, 0.2, 0.12), burn * (1.0 - smoothstep(0.0, reach, wall)));\n    rgb = mix(rgb, float3(color.rgb), tint * float(color.a));\n    rgb = mix(base, clamp(rgb, 0.0, 1.0), clamp(strength, 0.0, 1.0));\n    return half4(half3(rgb) * c.a, c.a);\n}\n"
+ "images": {
+  "grain1": "grunge-grain1.png",
+  "grain2": "grunge-grain2.png",
+  "grain3": "grunge-grain3.png",
+  "grain4": "grunge-grain4.png",
+  "grain5": "grunge-grain5.png",
+  "grain6": "grunge-grain6.png",
+  "grain10": "grunge-grain10.png",
+  "grain11": "grunge-grain11.png"
+ },
+ "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float strength;\nuniform float grain;\nuniform float blotches;\nuniform float scale;\nuniform float burn;\nlayout(color) uniform half4 color;\nuniform float tint;\nuniform float seed;\nuniform shader grain1;\nuniform shader grain2;\nuniform shader grain3;\nuniform shader grain4;\nuniform shader grain5;\nuniform shader grain6;\nuniform shader grain10;\nuniform shader grain11;\nuniform float4 screen;\nuniform float legacy;\nuniform float t1active;\nuniform float t1region;\nuniform float t1grain;\nuniform float t1scale;\nuniform float t1angle;\nuniform float t1alpha;\nuniform float t1burn;\nuniform float t1blendMode;\nlayout(color) uniform half4 t1color;\nuniform float t2active;\nuniform float t2region;\nuniform float t2grain;\nuniform float t2scale;\nuniform float t2angle;\nuniform float t2alpha;\nuniform float t2burn;\nuniform float t2blendMode;\nlayout(color) uniform half4 t2color;\nfloat erfa(float x) {\n    float k = 1.0 / (1.0 + 0.3275911 * abs(x));\n    float y = 1.0 - (((((1.061405429 * k - 1.453152027) * k) + 1.421413741) * k - 0.284496736) * k + 0.254829592) * k * exp(-x * x);\n    return x < 0.0 ? -y : y;\n}\nfloat tail1(float d, float s, float r) {\n    float x = abs(d);\n    float top = erfa(r / (s * 1.41421356));\n    float v = x >= r ? 0.0 : 0.5 * (top - erfa(x / (s * 1.41421356))) / top;\n    return d < 0.0 ? 1.0 - v : v;\n}\nfloat tail(float d, float s, float r) {\n    return 0.25 * (tail1(d - 1.5, s, r) + tail1(d - 0.5, s, r) + tail1(d + 0.5, s, r) + tail1(d + 1.5, s, r));\n}\nfloat grainAt(float g, float2 uv) {\n    if (g < 1.0) return 0.5;\n    if (g < 2.0) return float(grain1.eval(uv).r);\n    if (g < 3.0) return float(grain2.eval(uv).r);\n    if (g < 4.0) return float(grain3.eval(uv).r);\n    if (g < 5.0) return float(grain4.eval(uv).r);\n    if (g < 6.0) return float(grain5.eval(uv).r);\n    if (g < 7.0) return float(grain6.eval(uv).r);\n    if (g < 8.0) return float(grain1.eval(uv).r + grain2.eval(uv).r + grain3.eval(uv).r) / 3.0;\n    if (g < 9.0) return float(grain4.eval(uv).r + grain5.eval(uv).r + grain6.eval(uv).r) / 3.0;\n    if (g < 10.0) return float(grain4.eval(uv).r + grain6.eval(uv).r) * 0.5;\n    if (g < 11.0) return float(grain10.eval(uv * 8.0).r);\n    if (g < 12.0) return float(grain11.eval(uv).r);\n    return 0.5 - 0.5 * sin(94.24778 * uv.y);\n}\nfloat3 burned(float3 c, float t, float b) {\n    return clamp(b >= 0.0 ? c - b * t * t * c * (1.0 - 0.25 * c) : c - b * t * t * (1.0 - c) * (0.5 + 0.5 * c), 0.0, 1.0);\n}\nfloat3 layerOver(float3 rgb, float2 coord, float edge, float on, float region, float g, float sc, float ang, float alpha, half4 col, float b, float blend) {\n    if (on < 0.5 || region < 0.5) return rgb;\n    float a = radians(ang);\n    float2 p = coord / size.y - 0.5;\n    float2 uv = float2(p.x * cos(a) - p.y * sin(a), p.x * sin(a) + p.y * cos(a)) / max(sc, 0.01) + 0.5;\n    float t = grainAt(g, uv);\n    float m = region < 1.5 ? edge : region < 2.5 ? 1.0 - edge : 1.0;\n    float cover = clamp(t * m * alpha, 0.0, 1.0);\n    float3 c = burned(float3(col.rgb), t, b);\n    if (blend < 0.5) return mix(rgb, c, cover);\n    if (blend < 1.5) return rgb * mix(float3(1.0), c, cover);\n    return 1.0 - (1.0 - rgb) * (1.0 - cover * c);\n}\nhalf4 legacyGrunge(float2 coord) {\n    half4 src = image.eval(coord);\n    if (src.a <= 0.0) return src;\n    float3 rgb = float3(unpremul(src).rgb);\n    float s = max(max(strength, 0.0) * 0.0626 * min(screen.z, screen.w), 0.001);\n    float r = 2.2 * s;\n    float2 lo = coord;\n    float2 hi = size - coord;\n    float bx = 1.0 - (screen.x < -0.5 ? tail(lo.x, s, r) : 0.0) - (screen.x + screen.z > size.x + 0.5 ? tail(hi.x, s, r) : 0.0);\n    float by = 1.0 - (screen.y < -0.5 ? tail(lo.y, s, r) : 0.0) - (screen.y + screen.w > size.y + 0.5 ? tail(hi.y, s, r) : 0.0);\n    float kept = floor(clamp(bx, 0.0, 1.0) * clamp(by, 0.0, 1.0) * 255.0 + 0.5) / 255.0;\n    float edge = clamp(2.0 * (1.0 - kept), 0.0, 1.0);\n    rgb = layerOver(rgb, coord, edge, t1active, t1region, t1grain, t1scale, t1angle, t1alpha, t1color, t1burn, t1blendMode);\n    rgb = layerOver(rgb, coord, edge, t2active, t2region, t2grain, t2scale, t2angle, t2alpha, t2color, t2burn, t2blendMode);\n    return half4(half3(clamp(rgb, 0.0, 1.0)) * src.a, src.a);\n}\nfloat hash11(float p) {\n    p = fract(p * 0.1031);\n    p *= p + 33.33;\n    p *= p + p;\n    return fract(p);\n}\nfloat hash21(float2 p) {\n    float3 q = fract(float3(p.xyx) * 0.1031);\n    q += dot(q, q.yzx + 33.33);\n    return fract((q.x + q.y) * q.z);\n}\nfloat vnoise(float2 p) {\n    float2 i = floor(p);\n    float2 f = fract(p);\n    f = f * f * (3.0 - 2.0 * f);\n    return mix(mix(hash21(i), hash21(i + float2(1, 0)), f.x), mix(hash21(i + float2(0, 1)), hash21(i + float2(1, 1)), f.x), f.y);\n}\nfloat fbm(float2 p) {\n    float s = 0.0;\n    float a = 0.5;\n    for (int i = 0; i < 5; i++) {\n        s += a * vnoise(p);\n        p = p * 2.03 + float2(17.1, 9.7);\n        a *= 0.5;\n    }\n    return s / 0.96875;\n}\nhalf4 main(float2 coord) {\n    if (legacy > 0.5) return legacyGrunge(coord);\n    half4 c = image.eval(coord);\n    if (c.a <= 0.0) return c;\n    float3 base = float3(unpremul(c).rgb);\n    float3 rgb = base;\n    float sc = max(scale, 4.0);\n    float blot = fbm(coord / sc + seed * 17.0);\n    float fine = fbm(coord / (sc * 0.3) + seed * 5.0 + 31.0);\n    float noise = hash21(floor(coord) + seed * 3.0);\n    float haze = smoothstep(0.3, 0.8, blot) * blotches * 0.6 + grain * (noise - 0.2) * 0.55;\n    rgb = 1.0 - (1.0 - rgb) * (1.0 - float3(1.0, 0.72, 0.66) * clamp(haze, 0.0, 1.0));\n    rgb *= 1.0 - blotches * 0.12 * smoothstep(0.55, 0.2, fine);\n    float2 e = min(coord, size - coord);\n    float reach = 0.12 * min(size.x, size.y);\n    float wall = min(e.x, e.y) + (fine - 0.5) * 0.5 * reach;\n    rgb = mix(rgb, rgb * float3(0.3, 0.2, 0.12), burn * (1.0 - smoothstep(0.0, reach, wall)));\n    rgb = mix(rgb, float3(color.rgb), tint * float(color.a));\n    rgb = mix(base, clamp(rgb, 0.0, 1.0), clamp(strength, 0.0, 1.0));\n    return half4(half3(rgb) * c.a, c.a);\n}\n"
 }

@@ -12,6 +12,16 @@ internal object DeskTourSteps {
 
     private val needsPicture: (TourFacts) -> List<TourAction> = { if (it.visual == 0) listOf(TourAction.SamplePicture) else emptyList() }
 
+    val shake = TourStep(
+        "shake", R.string.tutorial_shake_title, R.string.desk_tour_shake_body, 20,
+        targets = { _, n -> if (n.animating) listOf("animation_shake", "animation_choices") else if (n.visualSelected && n.panel == TourFacts.TOOLS) listOf("animate") else if (n.visualSelected) listOf("back") else listOf("clip") },
+        extra = { _, n -> if (n.animating) listOf("animation_tabs") else emptyList() },
+        hint = { _, n -> if (n.animating) null else selectHint(n) },
+        done = { s, n -> n.shakes > s.shakes },
+        doIt = listOf(TourAction.Shake),
+        needs = needsPicture,
+    )
+
     val all: List<TourStep> = listOf(
         TourStep("welcome", R.string.tutorial_welcome_title, R.string.tutorial_welcome_body, 10, centred = true),
         TourStep("screen", R.string.tutorial_screen_title, R.string.desk_tour_screen_body, 10, targets = { _, _ -> listOf("lib_rail", "inspector", "timeline") }, look = true),

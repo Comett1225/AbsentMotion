@@ -1,0 +1,6 @@
+Tiles fill the whole frame on cropped clips and groups, like Alight Motion.
+More effects match Alight Motion: Zoom Blur, Electric Edges, Copy Background, Motion Blur, Wave Warp.
+Remove All Bookmarks, and dim diamonds show other keyframes while Move, Rotate or Scale is open.
+Toji Motion has its own tile in More Effects.
+Computers: drag past the screen edge and type any number with one click.
+Fixes for Ungroup, Freeze Frame, colours and exports.

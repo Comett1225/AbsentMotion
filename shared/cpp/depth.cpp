@@ -619,35 +619,37 @@ void Pass::draw(SkCanvas* canvas) {
             const bool textured = !s.uvs.empty();
             SkVertices::Builder builder(SkVertices::kTriangles_VertexMode, n * 3, 0,
                                         SkVertices::kHasColors_BuilderFlag | (textured ? SkVertices::kHasTexCoords_BuilderFlag : 0));
-            int out = 0;
-            for (size_t i = start; i < end; i++) {
-                const int k = itemAt(i).index * 3;
-                const Part* part = arranged && order.parts[i].vertices ? &order.parts[i] : nullptr;
-                if (!part) {
-                    std::copy_n(&s.positions[k], 3, builder.positions() + out);
-                    std::copy_n(&s.colors[k], 3, builder.colors() + out);
-                    if (textured) std::copy_n(&s.uvs[k], 3, builder.texCoords() + out);
-                    out += 3;
-                    continue;
-                }
-                const auto put = [&](SkV3 w) {
-                    const SkPoint* p = &s.positions[k];
-                    builder.positions()[out] = {p[0].fX * w.x + p[1].fX * w.y + p[2].fX * w.z, p[0].fY * w.x + p[1].fY * w.y + p[2].fY * w.z};
-                    builder.colors()[out] = Blend(&s.colors[k], w);
-                    if (textured) {
-                        const SkPoint* uv = &s.uvs[k];
-                        builder.texCoords()[out] = {uv[0].fX * w.x + uv[1].fX * w.y + uv[2].fX * w.z, uv[0].fY * w.x + uv[1].fY * w.y + uv[2].fY * w.z};
+            if (n > 0 && builder.isValid()) {
+                int out = 0;
+                for (size_t i = start; i < end; i++) {
+                    const int k = itemAt(i).index * 3;
+                    const Part* part = arranged && order.parts[i].vertices ? &order.parts[i] : nullptr;
+                    if (!part) {
+                        std::copy_n(&s.positions[k], 3, builder.positions() + out);
+                        std::copy_n(&s.colors[k], 3, builder.colors() + out);
+                        if (textured) std::copy_n(&s.uvs[k], 3, builder.texCoords() + out);
+                        out += 3;
+                        continue;
                     }
-                    out++;
-                };
-                const SkV3* w = &order.weights[part->vertex];
-                for (int j = 1; j + 1 < part->vertices; j++) {
-                    put(w[0]);
-                    put(w[j]);
-                    put(w[j + 1]);
+                    const auto put = [&](SkV3 w) {
+                        const SkPoint* p = &s.positions[k];
+                        builder.positions()[out] = {p[0].fX * w.x + p[1].fX * w.y + p[2].fX * w.z, p[0].fY * w.x + p[1].fY * w.y + p[2].fY * w.z};
+                        builder.colors()[out] = Blend(&s.colors[k], w);
+                        if (textured) {
+                            const SkPoint* uv = &s.uvs[k];
+                            builder.texCoords()[out] = {uv[0].fX * w.x + uv[1].fX * w.y + uv[2].fX * w.z, uv[0].fY * w.x + uv[1].fY * w.y + uv[2].fY * w.z};
+                        }
+                        out++;
+                    };
+                    const SkV3* w = &order.weights[part->vertex];
+                    for (int j = 1; j + 1 < part->vertices; j++) {
+                        put(w[0]);
+                        put(w[j]);
+                        put(w[j + 1]);
+                    }
                 }
+                canvas->drawVertices(builder.detach(), s.mode, s.paint);
             }
-            canvas->drawVertices(builder.detach(), s.mode, s.paint);
         }
         canvas->restore();
     }

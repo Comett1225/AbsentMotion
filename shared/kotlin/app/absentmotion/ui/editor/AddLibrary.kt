@@ -25,6 +25,7 @@ internal class AddLibrary {
     var audio by mutableStateOf(emptyList<DeviceAudio>())
     var mediaRevision by mutableIntStateOf(0)
     var audioRevision by mutableIntStateOf(0)
+    val picks = mutableStateListOf<DeviceMedia>()
 }
 
 @Composable

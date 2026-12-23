@@ -3,7 +3,9 @@
 What only Linux uses: the Skia build (`skia.sh` with `skia-args.gn`), the native build (`build.sh`, using
 `native/linux.cmake` and `native/glibc_compat.c`), the packages (`package.sh`, with `start.sh` and `install.sh`), the
 distribution check (`distro_check.sh`), the app icon and `Dockerfile`, an Ubuntu 24.04 build machine. The engine draws with Vulkan (`../pc/native/gpu_vulkan.cpp`, shared with Windows) when a graphics card has a Vulkan 1.1
-driver, else on the CPU (a software Vulkan driver such as lavapipe is only used with `AM_VULKAN_CPU=1`, which the tests in Docker need); decodes video with FFamp; and finds fallback fonts (Arabic, Hebrew, CJK) through fontconfig.
+driver, else with OpenGL 3.0 or newer through the system's `libEGL.so.1` (`../pc/native/gpu_gl.cpp`, loaded at run time, so a
+machine without it still starts), else on the CPU (a software Vulkan driver such as lavapipe is only used with `AM_VULKAN_CPU=1`,
+which the tests in Docker need; software OpenGL such as llvmpipe is never used); decodes video with FFamp; and finds fallback fonts (Arabic, Hebrew, CJK) through fontconfig.
 
 Build on Linux (arm64 or x64), or in the Docker image on a Mac (`docs/BUILD.md` section 9 has the full commands):
 
@@ -37,7 +39,7 @@ not set, `LC_CTYPE=C.UTF-8` when the locale is not UTF-8 (so file names with any
 the app folder is built (`createDistributable`, `pc/build.gradle.kts`).
 
 Video export tries each encoder FFamp has on a short test clip first, so one that does not work is skipped. `AM_SOFTWARE_RENDER=1` makes the engine draw on the CPU
-even when a Vulkan driver is present.
+even when a Vulkan driver is present; `AM_SKIP_VULKAN=1` skips Vulkan (OpenGL, else the CPU).
 
 `distro_check.sh [AbsentMotion-<version>-linux-<arch>.tar.gz] [distro ...]` unpacks the `.tar.gz` in Docker containers
 of Ubuntu 22.04 and 24.04, Debian 12, Linux Mint 22 (its Ubuntu 24.04 base on arm64), Fedora, Arch (x86_64 only) and

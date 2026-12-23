@@ -1,5 +1,7 @@
 package app.absentmotion.export
 
+import app.absentmotion.model.xmlBytes
+
 import androidx.annotation.StringRes
 import app.absentmotion.Feature
 import app.absentmotion.R
@@ -32,6 +34,7 @@ enum class Codec(val label: String, val mime: String, val bitsVsH264: Double) {
     Av1("AV1", "video/av01", 0.5),
     Vp9("VP9", "video/x-vnd.on2.vp9", 0.65),
     Apv("APV", "video/apv", 8.0),
+    ProRes("ProRes 4444", "video/prores", 56.0),
 }
 
 enum class Container(val label: String, val ext: String, val mime: String) {
@@ -44,6 +47,7 @@ enum class Container(val label: String, val ext: String, val mime: String) {
 enum class AudioCodec(val label: String, val mime: String) {
     Aac("AAC", "audio/mp4a-latm"),
     Opus("Opus", "audio/opus"),
+    Pcm("PCM", "audio/raw"),
 }
 
 data class AudioSettings(
@@ -69,13 +73,16 @@ enum class AudioFormat(@StringRes val label: Int, val ext: String, val mime: Str
 
 fun videoCodecsFor(container: Container): List<Codec> = when (container) {
     Container.Mp4 -> listOf(Codec.H264, Codec.Hevc, Codec.Av1, Codec.Apv)
-    Container.Mov -> listOf(Codec.H264, Codec.Hevc)
+    Container.Mov -> listOf(Codec.H264, Codec.Hevc, Codec.ProRes)
     Container.WebM -> listOf(Codec.Vp9, Codec.Av1)
     Container.Mkv -> listOf(Codec.H264, Codec.Hevc, Codec.Av1, Codec.Vp9)
 }
 
+fun canBeClear(container: Container, codec: Codec): Boolean = codec == Codec.ProRes || container == Container.WebM && codec == Codec.Vp9
+
 fun audioCodecsFor(container: Container): List<AudioCodec> = when (container) {
-    Container.Mp4, Container.Mov -> listOf(AudioCodec.Aac)
+    Container.Mp4 -> listOf(AudioCodec.Aac)
+    Container.Mov -> listOf(AudioCodec.Pcm, AudioCodec.Aac)
     Container.WebM -> listOf(AudioCodec.Opus)
     Container.Mkv -> listOf(AudioCodec.Aac, AudioCodec.Opus)
 }
@@ -177,8 +184,11 @@ data class ExportSettings(
     val interpolationLevel: SmoothLevel = SmoothLevel.Medium,
     val motionBlur: MotionBlur = MotionBlur.Off,
     val bitrate: Int = 0,
+    val hardwareInterpolation: Boolean = false,
+    val transparent: Boolean = false,
 ) {
     val smoothing: Smoothing get() = Smoothing(interpolation, interpolationLevel, motionBlur)
+    val clear: Boolean get() = transparent && canBeClear(container, codec)
 }
 
 fun defaultSettings(kind: ExportKind, scene: Scene): ExportSettings = when (kind) {
@@ -201,6 +211,8 @@ fun exportSize(scene: Scene, shortSide: Int, even: Boolean): Pair<Int, Int> {
 
 fun frameCount(scene: Scene, fps: Int): Int =
     if (fps == scene.fps) scene.lastFrame + 1 else (((scene.totalTime + 1L) * fps + 999) / 1000).toInt().coerceAtLeast(1)
+
+fun gifFrameCount(scene: Scene, fps: Int): Int = gifFrameCount(frameCount(scene, fps), fps)
 
 fun frameTimeMs(scene: Scene, fps: Int, index: Int): Int = if (fps == scene.fps) scene.frameStart(index) else (index * 1000L / fps).toInt()
 
@@ -254,18 +266,17 @@ fun estimateBytes(kind: ExportKind, scene: Scene, s: ExportSettings, hasAudio: B
     val frames = frameCount(scene, s.fps)
     return when (kind) {
         ExportKind.Video -> exportSize(scene, s.shortSide, true).let {
-            val video = videoBitrate(it.first, it.second, s, bitrates)
-            (video.toDouble() + if (hasAudio) s.audio.bitrateKbps * 1000 else 0) / 8 * seconds
-        }.toLong()
-        ExportKind.Gif -> exportSize(scene, s.shortSide, false).let { it.first.toLong() * it.second * frames * GifBytesPerPixel }.toLong()
+            (videoBitrate(it.first, it.second, s, bitrates) / 8.0 * seconds).toLong() + audioTrackBytes(scene, s, hasAudio)
+        }
+        ExportKind.Gif -> exportSize(scene, s.shortSide, false).let { it.first.toLong() * it.second * gifFrameCount(frames, s.fps) * GifBytesPerPixel }.toLong()
         ExportKind.Sequence -> exportSize(scene, s.shortSide, false).let {
             (it.first.toLong() * it.second * frames * s.image.bytesPerPixel)
         }.toLong()
         ExportKind.Frame -> (scene.width.toLong() * scene.height * ImageKind.Png.bytesPerPixel).toLong()
         ExportKind.FrameAs -> (scene.width.toLong() * scene.height * s.image.bytesPerPixel).toLong()
-        ExportKind.Xml -> scene.toXml().length.toLong()
+        ExportKind.Xml -> scene.savedNode().xmlBytes()
         ExportKind.Audio -> (audioBytesPerSecond(s) * seconds).toLong() + 4096
-        ExportKind.Package -> scene.toXml().length + scene.packageBytes()
+        ExportKind.Package -> scene.savedNode().xmlBytes() + scene.packageBytes()
     }
 }
 

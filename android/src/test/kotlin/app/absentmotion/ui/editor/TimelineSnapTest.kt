@@ -10,6 +10,15 @@ import org.junit.Test
 class TimelineSnapTest {
     private val fps = 30
 
+    @Test fun theBottomScrollbarMapsTheFingerToTheWholeTimeline() {
+        assertEquals(0f, TimelineMath.panFraction(100f, 100f, 400f, 120f, 0f))
+        assertEquals(0.5f, TimelineMath.panFraction(240f, 100f, 400f, 120f, 0f))
+        assertEquals(1f, TimelineMath.panFraction(380f, 100f, 400f, 120f, 0f))
+        assertEquals(0f, TimelineMath.panFraction(0f, 100f, 400f, 120f, 0f))
+        assertEquals(1f, TimelineMath.panFraction(1000f, 100f, 400f, 120f, 0f))
+        assertEquals(0f, TimelineMath.panFraction(160f, 100f, 400f, 120f, 60f))
+    }
+
     @Test fun snapsToTheNearestTargetInsideTheZone() {
         val targets = setOf(30, 45, 90)
         assertEquals(30, TimelineMath.snapFrame(1010f, targets, fps, 20f))
@@ -71,5 +80,13 @@ class TimelineSnapTest {
         assertEquals(MoveTarget(15, null), TimelineMath.scrubTarget(500f, marks, fps, zone, scene.lastFrame))
         assertEquals(MoveTarget(30, null), TimelineMath.scrubTarget(1000f, emptySet(), fps, zone, scene.lastFrame))
         assertEquals(MoveTarget(90, null), TimelineMath.scrubTarget(3000f, setOf(150), fps, 5000f, scene.lastFrame))
+    }
+
+    @Test fun phonesScrubFreelyUnlessTheBookmarkSnapSettingIsOn() {
+        val clip = XmlNode("shape", mapOf("id" to "1", "startTime" to "0", "endTime" to "2999"))
+        val scene = Scene.create("t", 1080, 1080, fps, 0).add(Layer(clip)).withBookmarks(listOf(1000, 2512, 5000))
+        assertEquals(emptySet<Int>(), TimelineMath.scrubSnapTargets(scene, desk = false, enabled = false))
+        assertEquals(setOf(30, 75, 150), TimelineMath.scrubSnapTargets(scene, desk = false, enabled = true))
+        assertEquals(emptySet<Int>(), TimelineMath.scrubSnapTargets(scene, desk = true, enabled = true))
     }
 }

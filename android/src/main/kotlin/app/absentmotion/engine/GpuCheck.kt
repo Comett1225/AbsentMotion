@@ -158,7 +158,7 @@ internal class GpuCheck(private val context: Context) {
         private const val URI = "absent-check://quad"
         private const val SIZE = 64
         private const val EMPTY = """<scene title="check" width="$SIZE" height="$SIZE" exportWidth="$SIZE" exportHeight="$SIZE" fps="30" totalTime="1000" bgcolor="#ff000000"></scene>"""
-        private const val SCENE = """<scene title="check" width="$SIZE" height="$SIZE" exportWidth="$SIZE" exportHeight="$SIZE" fps="30" totalTime="1000" bgcolor="#ff000000"><shape id="1" label="p" startTime="0" endTime="1000" fillType="media" mediaFillMode="fill" s=".rect" fillImage="$URI"><transform><location value="32,32,0"/></transform><property name="size" type="vec2" value="32,32"/></shape><shape id="2" label="c" startTime="0" endTime="1000" fillType="color" mediaFillMode="fill" s=".rect"><transform><location value="32,56,0"/><opacity value="0.5"/></transform><property name="size" type="vec2" value="32,8"/><fillColor value="#ffffffff"/></shape></scene>"""
+        private const val SCENE = """<scene title="check" width="$SIZE" height="$SIZE" exportWidth="$SIZE" exportHeight="$SIZE" fps="30" totalTime="1000" bgcolor="#ff000000"><shape id="1" label="p" startTime="0" endTime="1000" fillType="media" mediaFillMode="fill" s=".rect" fillImage="$URI"><transform><location value="32,32,0"/></transform><property name="size" type="vec2" value="32,32"/></shape><shape id="2" label="c" startTime="0" endTime="1000" fillType="color" mediaFillMode="fill" s=".rect"><transform><location value="32,56,0"/><opacity value="0.5"/></transform><property name="size" type="vec2" value="32,8"/><fillColor value="#ffffffff"/></shape><shape id="3" label="s" startTime="0" endTime="1000" fillType="none" s=".rect"><transform><location value="32,4,0"/></transform><property name="size" type="vec2" value="14,3"/><stroke enabled="true" color="#ffffff00" size="4" endType="inside"/></shape></scene>"""
 
         private fun quad(): Bitmap {
             val colors = IntArray(SIZE * SIZE) { i ->
@@ -177,7 +177,7 @@ internal class GpuCheck(private val context: Context) {
         private const val ARM = 0x13B5
         private const val IMAGINATION = 0x1010
         private const val QUALCOMM = 0x5143
-        private val GlitchyAdreno = Regex("""^Adreno \(TM\) 735\b""")
+        private val GlitchyAdreno = Regex("""Adreno\s*(?:\(TM\)\s*)?735\b""")
         private val SlowMali = Regex("""^Mali-(G31|G51|G52|T\d+)\b""")
         private val NewPowerVr = Regex("""^PowerVR [D-Z]-Series""")
 
@@ -199,7 +199,7 @@ internal class GpuCheck(private val context: Context) {
             val lo = 0..55
             val mid = 90..215
             return near(16, 16, hi, lo, lo) && near(48, 16, lo, hi, lo) && near(16, 40, lo, lo, hi) && near(48, 40, lo, lo, lo) &&
-                near(16, 58, mid, mid, hi) && near(48, 58, mid, mid, mid)
+                near(16, 58, mid, mid, hi) && near(48, 58, mid, mid, mid) && near(32, 3, hi, hi, lo)
         }
     }
 }

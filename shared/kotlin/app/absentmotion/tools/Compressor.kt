@@ -98,19 +98,19 @@ suspend fun readPicked(context: Context, uri: Uri): PickedMedia? = withContext(D
 fun compressFolder(context: Context): File = File(context.getExternalFilesDir(null) ?: throw ExportError(txt(R.string.compress_no_storage)), "compress")
 
 fun clearCompressed(context: Context) {
-    runCatching { compressFolder(context).listFiles()?.forEach { it.delete() } }
+    runCatching { compressFolder(context).listFiles()?.forEach { it.deleteRecursively() } }
 }
 
 internal fun outputName(picked: PickedMedia, extension: String, tag: String = "compressed"): String =
-    picked.name.substringBeforeLast('.').ifBlank { "media" }.replace('/', '_') + (if (tag.isEmpty()) "" else "-$tag") + "." + extension
+    picked.name.substringBeforeLast('.').replace(Regex("[\\\\/:*?\"<>|\\p{Cntrl}]"), "_").trim().trim('.').ifBlank { "media" } + (if (tag.isEmpty()) "" else "-$tag") + "." + extension
 
 fun limitText(bytes: Long): String = if (bytes >= 1_000_000_000L) "${bytes / 1_000_000_000L} GB" else "${bytes / 1_000_000L} MB"
 
 suspend fun compressVideo(context: Context, picked: PickedMedia, job: VideoJob, progress: (Float, Boolean) -> Unit): Compressed = withContext(Dispatchers.IO) {
     val app = context.applicationContext
     val folder = compressFolder(app).apply { mkdirs() }
-    val out = File(folder, outputName(picked, "mp4"))
-    val sound = File(folder, "sound.m4a")
+    val out = File(File(folder, java.util.UUID.randomUUID().toString()).apply { mkdirs() }, outputName(picked, "mp4"))
+    val sound = File.createTempFile("sound-", ".m4a", folder)
     val uri = picked.uri.toString()
     val durationUs = picked.source.durationUs
     var finished = false
@@ -131,7 +131,7 @@ suspend fun compressVideo(context: Context, picked: PickedMedia, job: VideoJob, 
         throw ExportError(txt(R.string.compress_over_limit, limitText(job.limitBytes)))
     } finally {
         sound.delete()
-        if (!finished) out.delete()
+        if (!finished) { out.delete(); out.parentFile?.takeIf { it != folder }?.delete() }
     }
 }
 
@@ -187,7 +187,8 @@ internal suspend fun encodeSound(context: Context, uri: String, durationUs: Long
 suspend fun compressPicture(context: Context, picked: PickedMedia, job: PictureJob): Compressed = withContext(Dispatchers.IO) {
     val resolver = context.contentResolver
     val extension = if (job.webp) "webp" else "jpg"
-    val out = File(compressFolder(context).apply { mkdirs() }, outputName(picked, extension))
+    val folder = compressFolder(context).apply { mkdirs() }
+    val out = File(File(folder, java.util.UUID.randomUUID().toString()).apply { mkdirs() }, outputName(picked, extension))
     val side = pictureSide(job, picked.source.width, picked.source.height, memorySide())
     var picture = decodePicture(resolver, picked.uri, side) ?: throw ExportError(txt(R.string.compress_unreadable))
     var finished = false
@@ -212,7 +213,7 @@ suspend fun compressPicture(context: Context, picked: PickedMedia, job: PictureJ
         throw ExportError(txt(R.string.compress_over_limit, limitText(job.limitBytes)))
     } finally {
         picture.recycle()
-        if (!finished) out.delete()
+        if (!finished) { out.delete(); out.parentFile?.takeIf { it != folder }?.delete() }
     }
 }
 

@@ -61,43 +61,101 @@ class AudioEngine(context: Context) {
     }
 
     private fun listen(on: Boolean) {
-        if (on == listening) return
-        listening = on
-        runCatching {
-            if (on) context.registerReceiver(noisy, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY), Context.RECEIVER_NOT_EXPORTED)
-            else { context.unregisterReceiver(noisy); manager?.abandonAudioFocusRequest(focus) }
+        if (on) {
+            if (!listening) listening = runCatching {
+                androidx.core.content.ContextCompat.registerReceiver(context, noisy, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY), androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED)
+            }.isSuccess
+        } else {
+            if (listening) runCatching { context.unregisterReceiver(noisy) }
+            listening = false
+            runCatching { manager?.abandonAudioFocusRequest(focus) }
         }
     }
 
     @Volatile private var lastScene: Scene? = null
+    private val rebuild = java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "am-audio-scene").apply { isDaemon = true } }
+    private val rebuildLock = Any()
+    private var pendingScene: Scene? = null
+    private var builtScene: Scene? = null
+    private var sceneGeneration = 0L
     private val blipsReady: () -> Unit = { main.post { lastScene?.let(::setScene) } }
+    private val mixFor: (Scene, Int) -> app.absentmotion.export.AudioMix? = { scene, rate -> OfflineMix.of(this.context, scene, Resampler.ULTRA, rate) }
 
     init {
         TextBlips.dir = java.io.File(this.context.cacheDir, "text-blips")
         TextBlips.context = this.context
         TextBlips.listeners += blipsReady
-        ExportAudio.mixFor = { scene, rate -> OfflineMix.of(this.context, scene, Resampler.ULTRA, rate) }
+        ExportAudio.mixFor = mixFor
     }
 
     fun setScene(scene: Scene) {
         if (closed) return
         lastScene = scene
-        val next = AudioClip.of(scene, wait = false)
-        clips = next
-        for (clip in next) if (sounds.putIfAbsent(clip.uri, true) == null) probe.execute { sounds[clip.uri] = OfflineMix.hasSoundTrack(context, clip.uri) }
+        synchronized(rebuildLock) {
+            pendingScene = scene
+            sceneGeneration++
+        }
+        if (!rebuild.isShutdown) runCatching { rebuild.execute { drainScene() } }
     }
 
-    fun play(startMs: Double): Boolean {
+    private fun drainScene() {
+        while (!closed) {
+            val (scene, generation) = synchronized(rebuildLock) {
+                val next = pendingScene ?: return
+                pendingScene = null
+                next to sceneGeneration
+            }
+            val prepared = AudioClip.of(scene, wait = false)
+            if (closed) return
+            val publish = synchronized(rebuildLock) {
+                if (generation != sceneGeneration) false
+                else {
+                    clips = prepared
+                    builtScene = scene
+                    true
+                }
+            }
+            if (publish) installSounds(prepared)
+        }
+    }
+
+    private fun installSounds(next: List<AudioClip>) {
+        for (clip in next) if (sounds.putIfAbsent(clip.uri, true) == null) {
+            if (sounds.size > 256) sounds.clear()
+            probe.execute { sounds[clip.uri] = OfflineMix.hasSoundTrack(context, clip.uri) }
+        }
+    }
+
+    private fun ensureLatestClips() {
+        val scene = synchronized(rebuildLock) {
+            pendingScene ?: lastScene?.takeIf { it.node !== builtScene?.node }
+        } ?: return
+        val generation = synchronized(rebuildLock) { sceneGeneration }
+        val prepared = AudioClip.of(scene, wait = false)
+        val publish = synchronized(rebuildLock) {
+            if (generation != sceneGeneration) false
+            else {
+                pendingScene = null
+                clips = prepared
+                builtScene = scene
+                true
+            }
+        }
+        if (publish) installSounds(prepared)
+    }
+
+    fun play(startMs: Double, speed: Double = 1.0): Boolean {
+        ensureLatestClips()
         val previous = session
         previous?.halt()
-        if (closed || !clips.audibleAfter(startMs, sounds::get)) { session = null; return false }
-        if (manager?.requestAudioFocus(focus) == AudioManager.AUDIOFOCUS_REQUEST_FAILED) { session = null; return false }
+        if (closed || !clips.audibleAfter(startMs, sounds::get)) { session = null; listen(false); return false }
+        if (manager?.requestAudioFocus(focus) == AudioManager.AUDIOFOCUS_REQUEST_FAILED) { session = null; listen(false); return false }
         interrupted = false
         listen(true)
         main.removeCallbacks(releaseIdle)
         releasing = false
         synchronized(streams) { streams.dropFailed() }
-        session = Session(startMs, previous).also { it.start() }
+        session = Session(startMs, speed, previous).also { it.start() }
         return true
     }
 
@@ -111,20 +169,26 @@ class AudioEngine(context: Context) {
 
     fun frameShown(frame: Int, ms: Int) { shownFrame = frame; shownMs = ms }
 
-    fun positionMs(): Double? = session?.clock?.positionMs()
+    fun positionMs(): Double? = session?.let { s -> s.clock.positionMs()?.let(s.pace::projectMs) }
+
+    fun changeSpeed(speed: Double) { session?.pace?.wanted = speed }
 
     fun release() {
         releasing = true
-        session?.halt()
+        val running = session
+        running?.halt()
         listen(false)
         mix.master(0f, 0f)
         mix.restart()
         main.removeCallbacks(releaseIdle)
-        closeStreams()
+        if (running == null || !running.isAlive) closeStreams()
     }
 
     fun close() {
         closed = true
+        if (ExportAudio.mixFor === mixFor) ExportAudio.mixFor = null
+        rebuild.shutdownNow()
+        synchronized(rebuildLock) { pendingScene = null }
         TextBlips.listeners -= blipsReady
         lastScene = null
         clips = emptyList()
@@ -136,12 +200,13 @@ class AudioEngine(context: Context) {
         streams.clear()
     }
 
-    private inner class Session(val startMs: Double, @Volatile private var previous: Session?) : Thread("am-audio-mixer") {
+    private inner class Session(val startMs: Double, speed: Double, @Volatile private var previous: Session?) : Thread("am-audio-mixer") {
         @Volatile var stopRequested = false
+        val pace = PlaySpeed(startMs, speed)
         val rate = AudioTrack.getNativeOutputSampleRate(AudioManager.STREAM_MUSIC).takeIf { it > 0 } ?: 48_000
         val clock = AudioClock(startMs, rate).apply { submittedFrames = 0 }
         private val rack = FxRack(rate)
-        private val limiter = SafeLimiter(rate)
+        private val limiter = FullScale
         private val outputLock = Any()
         private var output: AudioTrack? = null
 
@@ -178,7 +243,7 @@ class AudioEngine(context: Context) {
                 var written = 0L
                 repeat(3) {
                     if (stopRequested) return
-                    mixBlock(out, startMs + written * 1000.0 / rate)
+                    mixBlock(out, pace.block(written, rate, BLOCK))
                     if (!writeAll(track, out)) return
                     written += BLOCK
                     clock.submittedFrames = written
@@ -194,8 +259,8 @@ class AudioEngine(context: Context) {
                 val pending = ArrayDeque<Pair<Long, Double>>()
                 val stamp = AudioTimestamp()
                 while (!stopRequested) {
-                    val t0 = startMs + written * 1000.0 / rate
-                    keepStreams(t0)
+                    keepStreams(pace.next)
+                    val t0 = pace.block(written, rate, BLOCK)
                     mixBlock(out, t0)
                     if (!writeAll(track, out)) break
                     if (log) pending.addLast(written to t0)
@@ -260,7 +325,7 @@ class AudioEngine(context: Context) {
         }
 
         private fun mixBlock(out: FloatArray, t0: Double) {
-            mixStreams(clips, out, BLOCK, t0, rate, quality, rack, ::stream)
+            mixStreams(clips, out, BLOCK, t0, rate, quality, rack, pace.speed, ::stream)
             limiter.process(out, BLOCK)
             mix.measure(out, BLOCK)
             if (muted) out.fill(0f, 0, 2 * BLOCK)

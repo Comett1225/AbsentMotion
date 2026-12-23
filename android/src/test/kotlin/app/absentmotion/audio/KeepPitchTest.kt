@@ -81,27 +81,36 @@ class KeepPitchTest {
         assertEquals(220.0, hz(render("0.5", false), 0.5, 3.5), 6.0)
     }
 
-    @Test fun thePreviewKeepsThePitchToo() {
-        val clip = AudioClip.of(sceneXml("""<audio id="1" src="tone" startTime="0" endTime="7999" speed="2" keepPitch="true"/>""")).single()
+    private fun previewHz(layer: String, playback: Double = 1.0): Double {
+        val clip = AudioClip.of(sceneXml(layer)).single()
         val live = 48_000
         val block = 1024
         val dt = 1000.0 / live
-        val first = Math.round(1000.0 / dt)
         val stream = LayerStream("tone", clip.mediaAt(1000.0) - LayerStream.LEAD_MS) { ToneSource(440.0) }
         val rack = FxRack(live) { _, _ -> null }
         val out = FloatArray(2 * block)
         val all = FloatArray(2 * block * 24)
         try {
             for (b in 0 until 24) {
-                val t0 = (first + b * block) * dt
+                val t0 = 1000.0 + b * block * dt * playback
                 awaitCondition("sound at ${t0.toInt()} ms") { stream.prepare(clip.wrap(clip.mediaAt(t0)), 600.0) }
-                mixStreams(listOf(clip), out, block, t0, live, Resampler.ULTRA, rack) { stream }
+                mixStreams(listOf(clip), out, block, t0, live, Resampler.ULTRA, rack, playback) { stream }
                 System.arraycopy(out, 0, all, 2 * block * b, 2 * block)
             }
         } finally { stream.close() }
         var rising = 0
         for (i in block + 1 until 24 * block) if (all[2 * (i - 1)] < 0f && all[2 * i] >= 0f) rising++
-        assertEquals(440.0, rising / (23.0 * block / live), 8.0)
+        return rising / (23.0 * block / live)
+    }
+
+    @Test fun thePreviewKeepsThePitchToo() =
+        assertEquals(440.0, previewHz("""<audio id="1" src="tone" startTime="0" endTime="7999" speed="2" keepPitch="true"/>"""), 8.0)
+
+    @Test fun slowPlaybackLowersThePitchLikeTheExportUnlessTheClipKeepsIt() {
+        assertEquals(220.0, previewHz("""<audio id="1" src="tone" startTime="0" endTime="7999"/>""", 0.5), 6.0)
+        assertEquals(110.0, previewHz("""<audio id="1" src="tone" startTime="0" endTime="7999"/>""", 0.25), 4.0)
+        assertEquals(440.0, previewHz("""<audio id="1" src="tone" startTime="0" endTime="7999" keepPitch="true"/>""", 0.5), 8.0)
+        assertEquals(440.0, previewHz("""<audio id="1" src="tone" startTime="0" endTime="7999" speed="0.5" keepPitch="true"/>""", 0.25), 8.0)
     }
 
     @Test fun keepPitchStaysSteadyAndMatchesNormalSpeed() {

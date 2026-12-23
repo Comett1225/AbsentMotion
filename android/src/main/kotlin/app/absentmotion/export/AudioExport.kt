@@ -19,7 +19,6 @@ import java.io.FileOutputStream
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.concurrent.atomic.AtomicBoolean
-import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.concurrent.thread
@@ -204,7 +203,11 @@ private suspend fun writeMp3(rate: Int, channels: Int, kbps: Int, totalFrames: L
         out.write(encoder.flush())
         out.flush()
         val tag = encoder.tag()
-        if (tag.isNotEmpty()) Os.pwrite(fd, tag, 0, tag.size, 0)
+        if (tag.isNotEmpty()) try {
+            Os.pwrite(fd, tag, 0, tag.size, 0)
+        } catch (e: android.system.ErrnoException) {
+            if (e.errno != android.system.OsConstants.ESPIPE) throw e
+        }
     }
 }
 
@@ -219,7 +222,7 @@ private suspend fun encodeAudio(
     val failure = AtomicReference<Throwable>()
     fun fail(t: Throwable) { failure.compareAndSet(null, t); stop.set(true) }
     val mux = Mux(sink, 1, onError = ::fail)
-    val extra = AtomicInteger(primingFrames ?: if (zeroStart) 312 else 0)
+    val extra = EncoderDelay(primingFrames ?: if (zeroStart) 312 else 0, settled = primingFrames == null)
     val fed = AtomicLong()
     val total = aacInputFrames(totalUs, extra.get(), rate).coerceAtLeast(1)
     val workers = listOf(
@@ -253,10 +256,33 @@ private suspend fun encodeAudio(
     } finally {
         withContext(NonCancellable) {
             stop.set(true)
-            workers.forEach { it.join() }
-            runCatching { codec.stop() }
-            codec.release()
-            mux.release()
+            val joined = if (!joinBounded(workers, 1_500L)) {
+                runCatching { codec.stop() }
+                joinBounded(workers, 1_000L)
+            } else {
+                runCatching { codec.stop() }
+                true
+            }
+            if (joined) {
+                codec.release()
+                mux.release()
+            } else {
+                thread(isDaemon = true, name = "am-audio-reap") {
+                    workers.forEach { runCatching { it.join() } }
+                    runCatching { codec.release() }
+                    mux.release()
+                }
+            }
         }
     }
+}
+
+internal fun joinBounded(threads: List<Thread>, totalMs: Long): Boolean {
+    val deadline = System.nanoTime() + totalMs * 1_000_000L
+    for (thread in threads) {
+        val leftMs = (deadline - System.nanoTime()) / 1_000_000L
+        if (leftMs <= 0) break
+        runCatching { thread.join(leftMs) }
+    }
+    return threads.none { it.isAlive }
 }

@@ -7,8 +7,5 @@
     <pe-file path="AbsentMotion-${version}-windows-x64-setup.exe" product-name="AbsentMotion" product-version="${version}">
       <authenticode-sign />
     </pe-file>
-    <msi-file path="AbsentMotion-${version}-windows-x64.msi" subject="AbsentMotion" author="AbsentMotion">
-      <authenticode-sign />
-    </msi-file>
   </zip-file>
 </artifact-configuration>

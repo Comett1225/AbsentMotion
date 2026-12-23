@@ -1,6 +1,7 @@
 package app.absentmotion.desk
 
 import app.absentmotion.i18n.AppText
+import app.absentmotion.globalState
 import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -44,6 +45,7 @@ import app.absentmotion.platform.Hint
 import app.absentmotion.ui.editor.ChromeIcons
 import app.absentmotion.ui.home.DeskModals
 import app.absentmotion.ui.home.SettingsPage
+import app.absentmotion.ui.home.Updates
 import app.absentmotion.ui.home.handCursor
 import app.absentmotion.ui.home.hoverFill
 import app.absentmotion.ui.theme.Am
@@ -76,8 +78,8 @@ object DeskWindow {
 
     data class Chrome(val start: Float = 0f, val end: Float = 0f, val strip: Float = 0f, val drawn: List<WindowButton> = emptyList(), val drawnLeft: Boolean = false)
 
-    var chrome by mutableStateOf(Chrome())
-    var maximized by mutableStateOf(false)
+    var chrome by globalState { mutableStateOf(Chrome()) }
+    var maximized by globalState { mutableStateOf(false) }
         private set
     internal var hit: Boolean? = null
     internal var bar: WindowDecorations.CustomTitleBar? = null
@@ -85,6 +87,7 @@ object DeskWindow {
     private var window: Frame? = null
     private var height = BAR.toFloat()
     private var dark = true
+    @Volatile private var buttons: Pair<List<WindowButton>, Boolean>? = null
 
     private val prefs get() = android.content.SharedPreferences.named("desk")
     var systemBarChosen: Boolean
@@ -115,18 +118,27 @@ object DeskWindow {
     fun secondary(window: androidx.compose.ui.awt.ComposeWindow) {
         decorate(window)
         followTheme(window)
+        suppressKeyMenu(window)
+    }
+
+    private fun suppressKeyMenu(window: androidx.compose.ui.awt.ComposeWindow) {
+        if (DeskOs.windows) opened(window) { runCatching { app.absentmotion.pc.engine.DesktopNative.suppressKeyMenu(window.windowHandle) } }
     }
 
     fun attach(window: androidx.compose.ui.awt.ComposeWindow) {
         this.window = window
         decorate(window)
+        suppressKeyMenu(window)
         window.addWindowStateListener { maximized = it.newState and Frame.MAXIMIZED_BOTH == Frame.MAXIMIZED_BOTH }
         val decorations = runCatching { JBR.isWindowDecorationsSupported() }.getOrDefault(false)
         when (mode(DeskOs.mac, systemBarChosen, decorations)) {
             Mode.Custom -> {
                 bar = runCatching { JBR.getWindowDecorations().createCustomTitleBar() }.getOrNull()
                 if (DeskOs.mac) window.rootPane.putClientProperty("apple.awt.windowTitleVisible", false)
-                if (DeskOs.linux) thread(isDaemon = true) { DeskOs.windowButtons }
+                if (DeskOs.linux) thread(isDaemon = true) {
+                    buttons = DeskOs.windowButtons
+                    javax.swing.SwingUtilities.invokeLater { apply() }
+                }
                 apply()
                 opened(window) { apply() }
             }
@@ -151,7 +163,7 @@ object DeskWindow {
             JBR.getWindowDecorations().setCustomTitleBar(window, bar)
             val start = bar.leftInset
             val end = bar.rightInset
-            val (buttons, left) = if (DeskOs.linux && start == 0f && end == 0f) DeskOs.windowButtons else emptyList<WindowButton>() to false
+            val (buttons, left) = if (DeskOs.linux && start == 0f && end == 0f) (this.buttons ?: (emptyList<WindowButton>() to false)) else emptyList<WindowButton>() to false
             chrome = Chrome(start, end, drawn = buttons, drawnLeft = left)
         }.onFailure {
             if (window.isDisplayable) {
@@ -309,6 +321,7 @@ private class DeskAppMenus(private val app: DeskAppState, private val scope: kot
     override fun importLink() { app.importLinkOpen = true }
     override fun closeProject() = app.closeSoon()
     override fun openHelp() = app.openSettings(SettingsPage.Help)
+    override fun checkForUpdate() = Updates.check(app.context, app.settings, manual = true)
     override fun openShortcuts() = app.openSettings(SettingsPage.Help, "keyboard-shortcuts.html")
     override fun openAbout() = app.openSettings(SettingsPage.About)
     override fun openCrashLogs() = app.openSettings(SettingsPage.Crash)

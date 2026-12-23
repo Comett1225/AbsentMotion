@@ -23,5 +23,5 @@ function Place($from, $name) {
     $old = Get-Item $to -ErrorAction SilentlyContinue
     if (-not $old -or $old.Length -ne $from.Length -or $old.LastWriteTimeUtc -ne $from.LastWriteTimeUtc) { Copy-Item $from.FullName $to -Force }
 }
-Place (Get-Item (Join-Path $env:SKIA_DIR 'out/win-ft-x64/icudtl.dat')) 'icudtl.dat'
+Place (Get-Item ('out/win-x64', 'out/win-ft-x64' | ForEach-Object { Join-Path $env:SKIA_DIR "$_/icudtl.dat" } | Where-Object { Test-Path $_ } | Select-Object -First 1)) 'icudtl.dat'
 exit 0
