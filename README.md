@@ -292,7 +292,10 @@ source. See [`docs/BUILD.md`](docs/BUILD.md).
 Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by
 [SignPath Foundation](https://signpath.org/).
 
-- **What is signed:** the Windows files built from this repository by its GitHub Actions workflow: the app launcher
+- **Status:** releases are not signed yet. Signing starts with the first release after SignPath Foundation has issued the
+  project's certificate.
+- **What is signed:** the Windows files built from this repository by its
+  [GitHub Actions workflow](.github/workflows/windows.yml): the app launcher
   `AbsentMotion.exe`, the engine `amdesktop.dll`, the updater `AbsentMotionSetup.exe` and the setup program
   (`-windows-x64-setup.exe`). Files made by other projects that ship inside the app are not signed with this certificate:
   the Java runtime's files are signed by JetBrains and Microsoft, and Skiko's `skiko-windows-x64.dll` (JetBrains) comes

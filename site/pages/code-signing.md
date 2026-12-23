@@ -5,6 +5,8 @@ summary: Who signs the Windows version of AbsentMotion, what is signed, and what
 ---
 Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
 
+Releases are not signed yet. Signing starts with the first release after SignPath Foundation has issued the project's certificate.
+
 ## What is signed
 
 The Windows files built from the [source code](@repo) by its GitHub Actions workflow: the app launcher `AbsentMotion.exe`, the engine `amdesktop.dll`, the updater `AbsentMotionSetup.exe` and the setup program (`-windows-x64-setup.exe`). Files made by other projects that ship inside the app are not signed with this certificate: the Java runtime's files are signed by JetBrains and Microsoft, and Skiko's `skiko-windows-x64.dll` (JetBrains) comes unsigned from its project. Windows shows SignPath Foundation as the publisher of the signed files.

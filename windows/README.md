@@ -6,7 +6,8 @@ What only Windows uses: the native build (`build.ps1`, using `native/windows.cma
 without a Vulkan driver), else on the CPU; `AM_SKIP_VULKAN=1` skips Vulkan (OpenGL, else the CPU).
 
 Needs Visual Studio Build Tools with clang-cl (C and C++ both go through clang-cl) and Skia built for Windows (`SKIA_DIR`:
-the libraries come from `out/win-ft-x64`, `icudtl.dat` from `out/win-x64`). `out/win-ft-x64/args.gn` is `target_cpu = "x64"`,
+the libraries come from `out/win-ft-x64`, `icudtl.dat` from `out/win-x64` or, without that folder, from
+`out/win-ft-x64`). `out/win-ft-x64/args.gn` is `target_cpu = "x64"`,
 `clang_win` and `win_vc` (the LLVM and Visual C++ folders) followed by `skia-args.gn`. Before building Skia, apply the patches in
 `../tools/skia-patches` to `SKIA_DIR` the way `tools/build_skia.sh` does: `git apply` each one, unless
 `git apply --reverse --check` shows it is already applied. Then
@@ -37,6 +38,37 @@ names in any language reach the app intact. Before Java starts, the launcher ope
 config, the class path, `jli.dll`, `java.dll`, `jvm.dll`, `jvm.cfg`, `modules`) and loads `jli.dll` and `jvm.dll`; when one
 is missing or Windows refuses it (an antivirus, Smart App Control) it names the file in a message instead of closing without
 a word. It carries the app icon and the same version information as the setup program, so it can be signed with it.
+
+## One command
+
+`ci_build.ps1` builds everything above from a clean checkout (`git clone --recurse-submodules`), and the GitHub Actions workflow
+`../.github/workflows/windows.yml` runs it. It needs Visual Studio or its Build Tools with the C++ x64 tools, CMake, Git for
+Windows and Python 3; everything else is downloaded at pinned versions and checked against SHA-256 sums written in the script:
+LLVM (clang-cl, used instead of `C:\Program Files\LLVM` through `AM_LLVM`, so a newer Visual Studio library never meets an older
+clang), NASM, Ninja, the JetBrains Runtime (JDK 21; Gradle runs on it, so the app's runtime gets its JetBrains-signed
+DLLs), Android's `android.jar` (only to compile against), Meson, Skia at the commit in `../tools/build_skia.sh` with
+`../tools/skia-patches` and the args in `skia-args.gn` (gn built from source at the commit in `../tools/build_gn.sh`), and
+FFamp's libraries through FFamp's `build_windows.sh`. Downloads, tools, Skia and the libraries go to `-Work` (default
+`build/windows`) and are reused by later runs while their pins stay the same.
+
+`.\windows\ci_build.ps1` makes the app folder (`pc/build/compose/binaries/main/app/AbsentMotion`, with the launcher and the
+setup program from `setup/`) and, in `pc/build/compose/binaries/main/windows`, `AbsentMotion-<version>-windows-x64-setup.exe`
+and `-windows-x64.ampack`. The app step stops when the folder has an unsigned program other
+than `AbsentMotion.exe`, `AbsentMotionSetup.exe`, `app/resources/amdesktop.dll` and Skiko's `app/skiko-windows-x64.dll`.
+`-Step skia` builds only Skia, `-Step libraries` only FFamp's libraries (their quiet commands' output goes to `ffamp-libraries.log` in
+`-Work`, and its end is printed if one fails), `-Step app` stops after the app folder, and `-Step installers` packs the
+setup and the `.ampack` from an existing app folder (`-App`), so signed programs can be put into the folder first. Both carry the
+folder's own `AbsentMotionSetup.exe` (`-SetupFromApp`), so the signed one is installed.
+
+## Signing
+
+The workflow signs through SignPath (`signpath/`): first the programs built from this repository in the app folder
+(`AbsentMotion.exe`, `AbsentMotionSetup.exe` and `app/resources/amdesktop.dll`, artifact configuration `windows-app`), then it
+packs the setup and the `.ampack` from the signed folder and signs the setup program (`windows-installers`). Programs made by
+other projects are not signed with the project's certificate: the Java runtime's come signed by JetBrains and Microsoft, Skiko's
+DLL stays unsigned. A push to the `win-sign` branch signs with the `test-signing` policy. A release is signed by starting the
+workflow by hand on the release's tag with `release-signing`, which waits for an approval in SignPath. The API token is the
+repository secret `SIGNPATH_API_TOKEN`. The signed files are the workflow's artifact.
 
 ## setup
 

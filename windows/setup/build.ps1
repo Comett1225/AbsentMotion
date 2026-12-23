@@ -1,4 +1,4 @@
-param([string]$App = '', [string]$Version = '', [string]$Out = '', [switch]$Xpress, [switch]$StubOnly, [string]$UpgradeCode = '{5B0E7A52-3C1F-4D8E-9A6B-2F4C8D1E7A30}', [string]$DefaultName = 'AbsentMotion', [string]$Build = '')
+param([string]$App = '', [string]$Version = '', [string]$Out = '', [switch]$Xpress, [switch]$StubOnly, [switch]$SetupFromApp, [string]$UpgradeCode = '{5B0E7A52-3C1F-4D8E-9A6B-2F4C8D1E7A30}', [string]$DefaultName = 'AbsentMotion', [string]$Build = '')
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 if (-not $Version) { $Version = ((Get-Content (Join-Path $root 'version.properties')) | Where-Object { $_ -like 'versionName=*' } | Select-Object -First 1).Split('=')[1].Trim() }
@@ -14,7 +14,7 @@ $vcvars = Join-Path $vs 'VC/Auxiliary/Build/vcvars64.bat'
 cmd /c "`"$vcvars`" >nul && set" | ForEach-Object {
     if ($_ -match '^([^=]+)=(.*)$') { [Environment]::SetEnvironmentVariable($matches[1], $matches[2], 'Process') }
 }
-$clang = Join-Path $env:ProgramFiles 'LLVM/bin/clang-cl.exe'
+$clang = Join-Path $(if ($env:AM_LLVM) { $env:AM_LLVM } else { Join-Path $env:ProgramFiles 'LLVM' }) 'bin/clang-cl.exe'
 cmake -S $PSScriptRoot -B $Build -G Ninja "-DCMAKE_CXX_COMPILER=$clang" -DCMAKE_BUILD_TYPE=Release "-DAM_VERSION=$Version" "-DAM_UPGRADE_CODE=$UpgradeCode" "-DAM_DEFAULT_NAME=$DefaultName"
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 cmake --build $Build --parallel 6
@@ -28,6 +28,7 @@ if ($StubOnly) {
 $exe = Join-Path $Out "AbsentMotion-$Version-windows-x64-setup.exe"
 $extra = @()
 if ($Xpress) { $extra += '--xpress' }
+if ($SetupFromApp) { $extra += '--setup-from-app' }
 & (Join-Path $Build 'ampack.exe') $App $Version (Join-Path $Build 'AbsentMotionSetup.exe') $exe @extra
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 $pack = Join-Path $Out "AbsentMotion-$Version-windows-x64.ampack"
