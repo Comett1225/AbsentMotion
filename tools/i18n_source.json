@@ -3718,6 +3718,8 @@
  "fx:mirror:blend:option0": "Normal",
  "fx:mirror:blend:option1": "Multiply",
  "fx:mirror:blend:option2": "Screen",
+ "fx:mirror:blend:option3": "Over",
+ "fx:mirror:blend:option4": "Under",
  "fx:mirror:center:label": "Center",
  "fx:mirror:description": "Reflects one half of the image across a mirror line defined by an angle and a center point.",
  "fx:mirror:name": "Mirror",

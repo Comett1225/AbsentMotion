@@ -5452,7 +5452,9 @@
      "options": [
       "Normale",
       "Moltiplica",
-      "Scolora"
+      "Scolora",
+      "Sopra",
+      "Sotto"
      ]
     },
     "center": {

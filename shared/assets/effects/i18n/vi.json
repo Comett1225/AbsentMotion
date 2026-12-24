@@ -5452,7 +5452,9 @@
      "options": [
       "Bình thường",
       "Nhân",
-      "Màn hình"
+      "Màn hình",
+      "Ở trên",
+      "Ở dưới"
      ]
     },
     "center": {

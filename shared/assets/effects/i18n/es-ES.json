@@ -5452,7 +5452,9 @@
      "options": [
       "Normal",
       "Multiplicar",
-      "Trama"
+      "Trama",
+      "Encima",
+      "Debajo"
      ]
     },
     "center": {
