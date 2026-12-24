@@ -608,9 +608,9 @@
     <string name="home_sort_name">名称</string>
     <string name="home_sort_date">日期</string>
     <string name="home_more">更多</string>
-    <string name="home_duplicate_asset">复制素材</string>
-    <string name="home_duplicate">复制</string>
-    <string name="home_duplicating">正在复制项目…</string>
+    <string name="home_duplicate_asset">创建素材副本</string>
+    <string name="home_duplicate">创建副本</string>
+    <string name="home_duplicating">正在创建副本…</string>
     <string name="home_collect_media">将媒体收集到项目</string>
     <string name="home_delete_asset">删除素材</string>
     <string name="home_empty_assets">尚未保存素材</string>
@@ -1323,7 +1323,7 @@
     <string name="transform_advanced_controls">高级控制</string>
     <string name="menu_select_all_layers">选择所有图层</string>
     <plurals name="menu_duplicate_layers">
-        <item quantity="other">复制%1$s 个图层</item>
+        <item quantity="other">为 %1$s 个图层创建副本</item>
     </plurals>
     <string name="menu_save_preset">保存预设</string>
     <plurals name="menu_copy_layers">
@@ -1737,7 +1737,7 @@
     <string name="effects_more">更多</string>
     <string name="effects_effect_info">特效信息</string>
     <string name="effects_reset_defaults">恢复默认值</string>
-    <string name="effects_duplicate">复制</string>
+    <string name="effects_duplicate">创建副本</string>
     <string name="effects_copy_effect">复制特效</string>
     <string name="effects_paste_values">粘贴特效数值</string>
     <string name="effects_visibility">可见性</string>
@@ -2583,7 +2583,7 @@
     <string name="palette_locked_note">已锁定：解锁后可添加或删除颜色。</string>
     <string name="palette_lock">锁定</string>
     <string name="palette_add">添加</string>
-    <string name="palette_duplicate">复制</string>
+    <string name="palette_duplicate">创建色块副本</string>
     <string name="palette_sort">排序</string>
     <string name="palette_sort_hue">色相</string>
     <string name="palette_sort_lightness">明度</string>
