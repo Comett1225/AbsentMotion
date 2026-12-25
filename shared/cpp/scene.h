@@ -208,6 +208,8 @@ struct Layer {
     int startTime = 0, endTime = 0;
     bool hidden = false, video = false, force3d = false, mixPieces = true, alight = false;
     Anim location, pivot, scale, rotation, skew, opacity, fillColor, tilt;
+    Anim locationX, locationY, locationZ, tiltX, tiltY;
+    bool hasLocationX = false, hasLocationY = false, hasLocationZ = false, hasTiltX = false, hasTiltY = false;
     std::vector<Property> props;
     std::shared_ptr<const LiveBoneDynamics> liveBones;
     std::shared_ptr<const SpriteController> sprite;
@@ -267,6 +269,17 @@ struct Layer {
     }
     float localTime(double timeMs) const {
         return endTime > startTime ? (float)((steppedMs(timeMs) - startTime) / (endTime - startTime)) : 0.0f;
+    }
+    float locationAxis(int axis, float t) const {
+        if (axis == 0 && hasLocationX) return locationX.get(0, t, 0);
+        if (axis == 1 && hasLocationY) return locationY.get(0, t, 0);
+        if (axis == 2 && hasLocationZ) return locationZ.get(0, t, 0);
+        return location.get(axis, t, 0);
+    }
+    float tiltAxis(int axis, float t) const {
+        if (axis == 0 && hasTiltX) return tiltX.get(0, t, 0);
+        if (axis == 1 && hasTiltY) return tiltY.get(0, t, 0);
+        return tilt.get(axis, t, 0);
     }
 };
 
