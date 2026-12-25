@@ -3618,4 +3618,13 @@
     <string name="style_options">Opciones de pegar estilo</string>
     <string name="style_locked">Las capas de destino están bloqueadas</string>
     <string name="settings_computer_layout">Diseño de ordenador con teclado o ratón</string>
+    <string name="easing_save_preset">Save curve preset</string>
+    <string name="easing_save_preset_hint">Preset name</string>
+    <string name="easing_saved_presets">My curve presets</string>
+    <string name="easing_saved_empty">No saved curve presets yet. Open Easing overflow menu to save a favorite curve.</string>
+    <string name="curve_editor_title">Value Curve Editor</string>
+    <string name="curve_editor_add_key">+ Keyframe</string>
+    <string name="curve_mode_value">VALUE</string>
+    <string name="curve_mode_speed">SPEED</string>
+    <string name="curve_open_easing">Easing</string>
 </resources>

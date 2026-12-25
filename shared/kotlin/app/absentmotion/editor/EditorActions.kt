@@ -74,6 +74,7 @@ fun EditorState.stepBack(): Boolean {
     when {
         quickEffectsOpen -> quickEffectsOpen = false
         easingOpen -> easingOpen = false
+        valueCurveOpen -> valueCurveOpen = false
         drawing is PointMode -> leaveDrawing()
         MultiSelect.active -> MultiSelect.clear()
         selectedId == null -> if (inGroup) exitGroup() else return false
@@ -93,6 +94,7 @@ fun EditorState.openTransformTab(tab: Int): Boolean {
     if (layer.kind == "audio") return false
     if (layer.kind == "camera" && tab > 2 && !(tab == 3 && scene.depthOrder)) return false
     easingOpen = false
+    valueCurveOpen = false
     volumeOpen = false
     transformTab = tab.coerceIn(0, 5)
     panel = EditorPanel.MoveTransform
@@ -108,6 +110,7 @@ fun EditorState.deselectLayer() {
     quickEffectsOpen = false
     volumeOpen = false
     easingOpen = false
+    valueCurveOpen = false
     beatMarkersOpen = false
     beatLinkOpen = false
     keypad = null
@@ -288,6 +291,7 @@ fun EditorState.setEasing(easing: Easing, key: Any? = null) {
 }
 
 fun EditorState.openEasing(layer: Layer, ref: PropRef, elsewhere: Int? = null) {
+    valueCurveOpen = false
     val current = keyLayer?.takeIf { it.id == layer.id && (keyTarget?.ref == SpeedRef) == (ref == SpeedRef) }
         ?: if (ref == SpeedRef) layer.atVideoTime(sampleMs, scene.fps) else layer.at(sampleMs, scene.fps, drawn = true)
     if (current.easing(ref) != null) { easingOpen = true; return }

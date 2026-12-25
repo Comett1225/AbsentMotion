@@ -3528,4 +3528,13 @@
     <string name="style_options">ตัวเลือกการวางสไตล์</string>
     <string name="style_locked">เลเยอร์เป้าหมายถูกล็อก</string>
     <string name="settings_computer_layout">เลย์เอาต์คอมพิวเตอร์เมื่อใช้คีย์บอร์ดหรือเมาส์</string>
+    <string name="easing_save_preset">Save curve preset</string>
+    <string name="easing_save_preset_hint">Preset name</string>
+    <string name="easing_saved_presets">My curve presets</string>
+    <string name="easing_saved_empty">No saved curve presets yet. Open Easing overflow menu to save a favorite curve.</string>
+    <string name="curve_editor_title">Value Curve Editor</string>
+    <string name="curve_editor_add_key">+ Keyframe</string>
+    <string name="curve_mode_value">VALUE</string>
+    <string name="curve_mode_speed">SPEED</string>
+    <string name="curve_open_easing">Easing</string>
 </resources>

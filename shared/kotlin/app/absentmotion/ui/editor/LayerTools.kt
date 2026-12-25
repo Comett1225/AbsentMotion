@@ -525,12 +525,16 @@ fun LayerPanel(state: EditorState, modifier: Modifier = Modifier) {
         panel == EditorPanel.SpriteController -> KeyTarget(app.absentmotion.model.SpriteStateRef, "0")
         else -> null
     }
-    if (named) SideEffect { if (state.keyTarget != known) state.keyTarget = known }
+    if (named && !state.valueCurveOpen) SideEffect { if (state.keyTarget != known) state.keyTarget = known }
     if (state.easingOpen && !LocalRail.current) {
         EasingPanel(state, modifier)
         return
     }
     val target = if (named) known else state.keyTarget
+    if (state.valueCurveOpen && !LocalRail.current) {
+        app.absentmotion.ui.editor.panels.ValueCurvePanel(state, layer, state.keyTarget?.ref ?: target?.ref, modifier)
+        return
+    }
     val menuTab = if (moveXyz && movePad.group == MovePadGroup.Rotation) {
         if ((moveTurn?.effect ?: -1) >= 0 || movePad.z) ROTATE_TAB else TILT_TAB
     } else shown
@@ -544,6 +548,14 @@ fun LayerPanel(state: EditorState, modifier: Modifier = Modifier) {
                 if (next && shown == PIVOT_TAB) state.transformTab = 0
                 close()
             }
+        }
+        MenuRow(
+            stringResource(R.string.curve_editor_title),
+            divider = true,
+        ) {
+            state.easingOpen = false
+            state.valueCurveOpen = true
+            close()
         }
         if (!desk && shown == ROTATE_TAB && (selected.kind != "camera" || state.scene.depthOrder)) {
             MenuRow(stringResource(R.string.transform_3d_rotation), enabled = !layer.hasTilt() && (turn?.effect ?: -1) < 0, trailing = if (state.settings.rotate3d || turn != null) PanelIcons.Check else null, divider = turn == null) { state.settings.rotate3d = !state.settings.rotate3d; close() }

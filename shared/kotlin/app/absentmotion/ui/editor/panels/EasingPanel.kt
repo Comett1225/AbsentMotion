@@ -29,8 +29,17 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.ui.text.style.TextOverflow
+import app.absentmotion.ui.AppDialog
+import app.absentmotion.ui.editor.ChromeIcons
+import app.absentmotion.ui.home.DialogPill
+import app.absentmotion.ui.home.SizeNameDialog
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -115,18 +124,42 @@ internal fun EasingPanel(state: EditorState, modifier: Modifier = Modifier) {
     var lockOvershoot by remember { mutableStateOf(false) }
     var disableOvershoot by remember(easing.type) { mutableStateOf(false) }
     var loopControls by remember(easing.type) { mutableStateOf(false) }
+    var savingPreset by remember { mutableStateOf(false) }
+    var presetsOpen by remember { mutableStateOf(false) }
     val requiresOvershoot = easing.type == "cubicBezier" && easing.p.any { it < 0f || it > 1f }
     val overshoot = state.panel != EditorPanel.Speed && basic && !disableOvershoot && (state.overshoot || requiresOvershoot || lockOvershoot)
     LaunchedEffect(overshoot) { lockOvershoot = overshoot }
     Row(modifier.background(Am.Field)) {
-        LeftColumn(state, easing, basic, overshoot, loopControls, { loopControls = !loopControls }, {
-            state.overshoot = !overshoot
-            disableOvershoot = overshoot
-            lockOvershoot = !overshoot
-        }, Modifier.weight(168f).fillMaxHeight())
+        LeftColumn(
+            state, easing, basic, overshoot, loopControls,
+            { loopControls = !loopControls },
+            {
+                state.overshoot = !overshoot
+                disableOvershoot = overshoot
+                lockOvershoot = !overshoot
+            },
+            onSavePreset = { savingPreset = true },
+            onOpenPresets = { presetsOpen = true },
+            Modifier.weight(168f).fillMaxHeight(),
+        )
         Graph(state, easing, overshoot, loopControls, { loopControls = true }, Modifier.weight(575f).fillMaxHeight().tutorialTarget("easing_graph".takeIf { deskLayout }))
         Presets(state, easing, family, Modifier.weight(169f).fillMaxHeight())
         Families(state, family, Modifier.weight(168f).fillMaxHeight())
+    }
+    if (savingPreset) {
+        SizeNameDialog(
+            stringResource(R.string.easing_save_preset),
+            "",
+            dark = true,
+            onDismiss = { savingPreset = false },
+            hint = stringResource(R.string.easing_save_preset_hint),
+        ) { name ->
+            savingPreset = false
+            state.settings.saveEasingPreset(name, easing)
+        }
+    }
+    if (presetsOpen) {
+        SavedEasingPresetsDialog(state) { presetsOpen = false }
     }
 }
 
@@ -139,7 +172,18 @@ private fun ColumnScope.Cell(enabled: Boolean = true, modifier: Modifier = Modif
 }
 
 @Composable
-private fun LeftColumn(state: EditorState, easing: Easing, basic: Boolean, overshoot: Boolean, loopControls: Boolean, toggleLoopControls: () -> Unit, toggleOvershoot: () -> Unit, modifier: Modifier) {
+private fun LeftColumn(
+    state: EditorState,
+    easing: Easing,
+    basic: Boolean,
+    overshoot: Boolean,
+    loopControls: Boolean,
+    toggleLoopControls: () -> Unit,
+    toggleOvershoot: () -> Unit,
+    onSavePreset: () -> Unit,
+    onOpenPresets: () -> Unit,
+    modifier: Modifier,
+) {
     var menu by remember { mutableStateOf(false) }
     Column(modifier) {
         Cell(modifier = Modifier.tutorialTarget("back".takeIf { deskLayout }), onClick = { state.easingOpen = false }) { PanelIcon(PanelIcons.Back, Am.OnDark, size = 26.dp, description = stringResource(R.string.topbar_back)); HoldName(stringResource(R.string.topbar_back)) }
@@ -161,7 +205,7 @@ private fun LeftColumn(state: EditorState, easing: Easing, basic: Boolean, overs
         Cell(onClick = { menu = true }) {
             PanelIcon(PanelIcons.More, Am.OnDark, size = 26.dp, description = stringResource(R.string.effects_more))
             HoldName(stringResource(R.string.effects_more))
-            Presence(menu) { OverflowMenu(state, basic, overshoot, toggleOvershoot) { menu = false } }
+            Presence(menu) { OverflowMenu(state, basic, overshoot, toggleOvershoot, onSavePreset, onOpenPresets) { menu = false } }
         }
     }
 }
@@ -474,13 +518,24 @@ private object AboveAnchor : PopupPositionProvider {
 }
 
 @Composable
-private fun OverflowMenu(state: EditorState, bezier: Boolean, overshoot: Boolean, toggleOvershoot: () -> Unit, onDismiss: () -> Unit) {
+private fun OverflowMenu(
+    state: EditorState,
+    bezier: Boolean,
+    overshoot: Boolean,
+    toggleOvershoot: () -> Unit,
+    onSavePreset: () -> Unit,
+    onOpenPresets: () -> Unit,
+    onDismiss: () -> Unit,
+) {
     Popup(AboveAnchor, onDismiss, PopupProperties(focusable = true)) {
         NativeOverlayLayer {
             Column(Modifier.presence(scaleFrom = 0.92f, origin = TransformOrigin(0f, 1f)).width(250.dp).clip(RoundedCornerShape(8.dp)).background(MenuBg)) {
                 MenuRow(stringResource(R.string.easing_copy_curve), true, false) { state.copyCurve(); onDismiss() }
                 MenuRow(stringResource(R.string.easing_paste_curve), state.canPasteCurve, true) { state.pasteCurve(); onDismiss() }
                 MenuRow(stringResource(R.string.easing_apply_to_all), state.canPasteCurve, true) { state.pasteCurveToAll(); onDismiss() }
+                MenuRow(stringResource(R.string.easing_save_preset), true, true) { onSavePreset(); onDismiss() }
+                MenuRow(stringResource(R.string.easing_saved_presets), true, true) { onOpenPresets(); onDismiss() }
+                MenuRow(stringResource(R.string.curve_editor_title), true, true) { state.easingOpen = false; state.valueCurveOpen = true; onDismiss() }
                 if (bezier && state.panel != EditorPanel.Speed) MenuRow(stringResource(if (overshoot) R.string.easing_disable_overshoot else R.string.easing_enable_overshoot), true, true) {
                     toggleOvershoot()
                     onDismiss()
@@ -488,6 +543,50 @@ private fun OverflowMenu(state: EditorState, bezier: Boolean, overshoot: Boolean
             }
         }
     }
+}
+
+@Composable
+private fun SavedEasingPresetsDialog(state: EditorState, onDismiss: () -> Unit) {
+    val presets = state.settings.savedEasingPresets
+    AppDialog(
+        onDismissRequest = onDismiss,
+        onClose = onDismiss,
+        title = { Text(stringResource(R.string.easing_saved_presets)) },
+        containerColor = Am.Field,
+        titleContentColor = Am.OnDark,
+        textContentColor = Am.OnDark,
+        text = {
+            if (presets.isEmpty()) {
+                Text(stringResource(R.string.easing_saved_empty), color = Am.Caption, fontSize = 13.sp, lineHeight = 18.sp)
+            } else {
+                Column(Modifier.fillMaxWidth().heightIn(max = 280.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    for (preset in presets) {
+                        val parsed = remember(preset.easing) { Easing.parse(preset.easing) }
+                        Row(
+                            Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(Am.PanelInset)
+                                .clickable {
+                                    state.setEasing(parsed)
+                                    onDismiss()
+                                }
+                                .padding(horizontal = 10.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            CurveThumb(parsed, Am.Accent, Modifier.size(34.dp))
+                            Text(preset.name, Modifier.weight(1f), color = Am.OnDark, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Icon(
+                                ChromeIcons.Trash,
+                                stringResource(R.string.topbar_delete_layer),
+                                Modifier.size(20.dp).clickable { state.settings.deleteEasingPreset(preset.name) },
+                                tint = Am.Caption,
+                            )
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = { DialogPill(stringResource(R.string.action_close), editor = true) { onDismiss() } },
+    )
 }
 
 @Composable
