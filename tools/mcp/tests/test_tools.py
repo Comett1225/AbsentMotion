@@ -1,0 +1,2652 @@
+import json
+import os
+import shutil
+import sys
+import tempfile
+import threading
+import time
+import builtins
+import traceback
+import xml.etree.ElementTree as ET
+import unittest
+import urllib.request
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+MCP_DIR = HERE.parent
+REPO = MCP_DIR.parents[1]
+if str(MCP_DIR) not in sys.path:
+    sys.path.insert(0, str(MCP_DIR))
+
+from amcp import REGISTRY, VERSION
+from amcp.core import ToolError
+from amcp.server import Server, make_handler, serve_http
+
+ROOT = REPO
+WORK = ROOT / "build" / "mcp" / "test" / "work"
+BACKUPS = {}
+
+
+def call(tool, /, **args):
+    response = REGISTRY.call(tool, args, ROOT)
+    if not response.get("ok"):
+        raise AssertionError(f"{name} failed: {response}")
+    return response["result"]
+
+
+def raw_call(name, args):
+    return REGISTRY.call(name, args, ROOT)
+
+
+def fresh_scene(name="audit", target=None):
+    source = ROOT / "testdata" / "scenes" / f"{name}.xml"
+    if target is None:
+        target = WORK / "scenes" / f"{name}_{time.time_ns()}.xml"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(source, target)
+    return target.relative_to(ROOT).as_posix()
+
+
+def make_image(path, color=(220, 80, 60), size=(96, 96), shape=True):
+    from PIL import Image, ImageDraw
+    path = ROOT / path
+    path.parent.mkdir(parents=True, exist_ok=True)
+    image = Image.new("RGBA", size, color + (255,))
+    if shape:
+        draw = ImageDraw.Draw(image)
+        draw.rectangle([size[0] // 4, size[1] // 4, size[0] * 3 // 4, size[1] * 3 // 4], fill=(40, 120, 220, 255))
+    image.save(path)
+    return path.relative_to(ROOT).as_posix()
+
+
+def setUpModule():
+    WORK.mkdir(parents=True, exist_ok=True)
+    (WORK / "scenes").mkdir(parents=True, exist_ok=True)
+    for name in ("version.properties", "CHANGELOG.md", "shared/res/values/strings.xml"):
+        BACKUPS[name] = (ROOT / name).read_bytes()
+    for fixture in ("audit", "easing", "media", "shapes", "styles", "text"):
+        shutil.copyfile(ROOT / "testdata" / "scenes" / f"{fixture}.xml", WORK / "scenes" / f"{fixture}.xml")
+    make_image("build/mcp/test/work/img_a.png", (200, 60, 60))
+    make_image("build/mcp/test/work/img_b.png", (60, 160, 90))
+    make_image("build/mcp/test/work/img_solid.png", (120, 120, 120), shape=False)
+
+
+def tearDownModule():
+    for name, data in BACKUPS.items():
+        (ROOT / name).write_bytes(data)
+
+
+class RepoToolsTest(unittest.TestCase):
+    def test_repo_root(self):
+        result = call("repo.root", verbose=True)
+        self.assertIn("root", result)
+
+    def test_repo_list_files(self):
+        result = call("repo.list_files", base="shared/kotlin", pattern="*.kt", recursive=True, limit=5)
+        self.assertGreater(result["count"], 0)
+
+    def test_repo_read_text(self):
+        result = call("repo.read_text", path="version.properties", offset=1, limit=5)
+        self.assertIn("versionName", json.dumps(result))
+
+    def test_repo_write_text(self):
+        path = f"build/mcp/test/work/note_{time.time_ns()}.txt"
+        result = call("repo.write_text", path=path, content="hello\n")
+        self.assertTrue(result["changed"])
+
+    def test_repo_apply_patch(self):
+        path = "build/mcp/test/work/patch.txt"
+        call("repo.write_text", path=path, content="alpha beta gamma\n")
+        result = call("repo.apply_patch", path=path, edits=[{"old": "beta", "new": "delta"}])
+        self.assertEqual(result["applied"], 1)
+        self.assertIn("delta", call("repo.read_text", path=path)["text"])
+
+    def test_repo_search_text(self):
+        result = call("repo.search_text", query="AbsentMotion", path="version.properties", limit=5)
+        self.assertIn("count", result)
+
+    def test_repo_search_symbol(self):
+        result = call("repo.search_symbol", query="Scene", limit=5)
+        self.assertIn("count", result)
+
+    def test_repo_index_build(self):
+        result = call("repo.index_build", force=False)
+        self.assertGreater(result["files"], 10)
+
+    def test_repo_index_status(self):
+        call("repo.index_build")
+        result = call("repo.index_status")
+        self.assertTrue(result["exists"])
+
+    def test_repo_symbol_index(self):
+        call("repo.index_build")
+        result = call("repo.symbol_index", language="kotlin", kind="class", prefix="shared/kotlin", limit=5)
+        self.assertIn("count", result)
+
+    def test_repo_definitions(self):
+        result = call("repo.definitions", name="Scene")
+        self.assertGreater(result["count"], 0)
+
+    def test_repo_references(self):
+        result = call("repo.references", name="Scene", limit=5)
+        self.assertIn("count", result)
+
+    def test_repo_call_graph(self):
+        result = call("repo.call_graph", name="main", direction="both", limit=5)
+        self.assertIn("callers", result)
+
+    def test_repo_module_of(self):
+        result = call("repo.module_of", path="shared/kotlin/app/absentmotion/model/Scene.kt")
+        self.assertEqual(result["module"], "shared/kotlin")
+
+    def test_repo_modules(self):
+        result = call("repo.modules")
+        self.assertGreater(len(result["modules"]), 3)
+
+    def test_repo_owners(self):
+        result = call("repo.owners", paths=["shared/kotlin/app/absentmotion/model/Scene.kt"])
+        self.assertEqual(result["paths"][0]["module"], "shared/kotlin")
+
+    def test_repo_tree(self):
+        result = call("repo.tree", base="tools/mcp", depth=2, limit=50)
+        self.assertGreater(len(result["entries"]), 3)
+
+    def test_repo_file_info(self):
+        result = call("repo.file_info", path="version.properties")
+        self.assertGreater(result["size"], 0)
+
+    def test_repo_diff(self):
+        result = call("repo.diff", stat_only=True)
+        self.assertIn("status", result)
+
+    def test_repo_log(self):
+        result = call("repo.log", count=3)
+        self.assertIn("commits", result)
+
+    def test_repo_status(self):
+        result = call("repo.status")
+        self.assertIn("changes", result)
+
+    def test_repo_dependencies(self):
+        result = call("repo.dependencies", path="tools/mcp/amcp/server.py", group=False)
+        self.assertIn("imports", result)
+
+    def test_repo_markers(self):
+        result = call("repo.markers", path="tools/mcp", limit=5)
+        self.assertIn("hits", result)
+
+    def test_repo_capabilities_summary(self):
+        result = call("repo.capabilities_summary", refresh=False)
+        self.assertIn("languages", result)
+
+    def test_repo_checksum(self):
+        result = call("repo.checksum", path="version.properties", pattern="")
+        self.assertIn("files", result)
+
+    def test_repo_symbol_at(self):
+        result = call("repo.symbol_at", path="tools/mcp/amcp/server.py", line=40)
+        self.assertIn("symbol", result)
+
+
+class BuildToolsTest(unittest.TestCase):
+    def test_build_workflows(self):
+        result = call("build.workflows")
+        self.assertGreater(result["count"], 0)
+
+    def test_build_workflow_jobs(self):
+        result = call("build.workflow_jobs", workflow="build.yml")
+        self.assertIn("jobs", result)
+
+    def test_build_plan(self):
+        result = call("build.plan", target="foss-apk", platform="linux")
+        self.assertIn("command", result)
+
+    def test_build_run_check(self):
+        result = call("build.run_check", check="comment_check", timeout=120)
+        self.assertEqual(result["returncode"], 0)
+
+    def test_build_parse_gradle_log(self):
+        result = call("build.parse_gradle_log", path="build/mcp/test/work/gradle.log", text="FAILURE: Build failed\n> Task :app:test FAILED\n3 tests completed, 1 failed\n")
+        self.assertEqual(result["result"], "failed")
+
+    def test_build_parse_cmake_log(self):
+        result = call("build.parse_cmake_log", path="build/mcp/test/work/cmake.log", text="src/a.cpp:5:3: error: expected ';' before '}' token\nsrc/b.cpp:7:1: warning: unused\n")
+        self.assertGreaterEqual(result["error_count"], 1)
+
+    def test_build_parse_junit(self):
+        path = "build/mcp/test/work/junit.xml"
+        (ROOT / path).write_text('<testsuites><testsuite name="s" tests="2" failures="1"><testcase name="a"/><testcase name="b"><failure message="boom"/></testcase></testsuite></testsuites>', encoding="utf-8")
+        result = call("build.parse_junit", path=path)
+        self.assertEqual(result["failed"], 1)
+
+    def test_build_tool_checks(self):
+        result = call("build.tool_checks", filter="comment")
+        self.assertGreater(result["count"], 0)
+
+    def test_build_cpp_sources(self):
+        result = call("build.cpp_sources", filter="shared/cpp")
+        self.assertGreater(result["count"], 0)
+
+    def test_build_cmake_targets(self):
+        result = call("build.cmake_targets", path=".")
+        self.assertIn("targets", result)
+
+    def test_build_kt_sources(self):
+        result = call("build.kt_sources", tests=False, limit=10)
+        self.assertIn("files", result)
+
+    def test_build_dependency_versions(self):
+        result = call("build.dependency_versions")
+        self.assertIn("versions", result)
+
+    def test_build_sdk_versions(self):
+        result = call("build.sdk_versions")
+        self.assertIn("compileSdk", result)
+
+    def test_build_artifacts(self):
+        result = call("build.artifacts", limit=10)
+        self.assertIn("artifacts", result)
+
+    def test_build_log_tail(self):
+        path = "build/mcp/test/work/tail.log"
+        (ROOT / path).write_text("\n".join(f"line {i}" for i in range(20)), encoding="utf-8")
+        result = call("build.log_tail", path=path, lines=5)
+        self.assertEqual(len(result["lines"]), 5)
+
+    def test_build_error_summary(self):
+        path = "build/mcp/test/work/tail_summary.log"
+        (ROOT / path).parent.mkdir(parents=True, exist_ok=True)
+        (ROOT / path).write_text("line 1\nerror: boom\nwarning: hiss\nBUILD FAILED\n", encoding="utf-8")
+        result = call("build.error_summary", path=path, limit=5)
+        self.assertIn("groups", result)
+
+    def test_build_test_count(self):
+        result = call("build.test_count", filter="kotlin")
+        self.assertGreater(result["tests"], 0)
+
+    def test_build_windows_steps(self):
+        result = call("build.windows_steps")
+        self.assertIn("steps", result)
+
+    def test_build_check_suite(self):
+        result = call("build.check_suite", checks=["comment_check"], store=True)
+        self.assertIn("passed", result)
+
+    def test_build_gradle_modules(self):
+        result = call("build.gradle_modules")
+        self.assertIn("modules", result)
+
+    def test_build_native_libs(self):
+        result = call("build.native_libs")
+        self.assertIn("cmake_files", result)
+
+    def test_build_python_env(self):
+        result = call("build.python_env")
+        self.assertIn("python", result)
+
+
+class EffectsToolsTest(unittest.TestCase):
+    def test_effects_list(self):
+        result = call("effects.list", limit=5)
+        self.assertEqual(len(result["effects"]), 5)
+
+    def test_effects_get(self):
+        result = call("effects.get", key="offset")
+        self.assertEqual(result["id"], "offset")
+
+    def test_effects_search(self):
+        result = call("effects.search", query="shake", limit=5)
+        self.assertGreater(result["count"], 0)
+
+    def test_effects_categories(self):
+        result = call("effects.categories")
+        self.assertIn("categories", result)
+
+    def test_effects_params(self):
+        result = call("effects.params", key="offset")
+        self.assertGreater(len(result["params"]), 0)
+
+    def test_effects_param_schema(self):
+        result = call("effects.param_schema", key="offset")
+        self.assertIn("schema", result)
+
+    def test_effects_validate(self):
+        result = call("effects.validate", key="offset", compile_shader=True)
+        self.assertTrue(result["valid"])
+
+    def test_effects_registry(self):
+        result = call("effects.registry", limit=10)
+        self.assertEqual(len(result["registry"]), 10)
+
+    def test_effects_compat_matrix(self):
+        result = call("effects.compat_matrix", limit=10)
+        self.assertIn("rows", result)
+
+    def test_effects_compat_missing(self):
+        result = call("effects.compat_missing", limit=10)
+        self.assertIn("missing", result)
+
+    def test_effects_vendor_summary(self):
+        result = call("effects.vendor_summary")
+        self.assertIn("vendors", result)
+
+    def test_effects_shader_stats(self):
+        result = call("effects.shader_stats", check_unique=False)
+        self.assertGreater(result["shader_effects"], 150)
+
+    def test_effects_shader_compile(self):
+        result = call("effects.shader_compile", key="offset")
+        self.assertTrue(result["compiled"])
+
+    def test_effects_set_param(self):
+        result = call("effects.set_param", key="offset", param="style", value=0, dry_run=True)
+        self.assertTrue(result["changed"])
+
+    def test_effects_find_by_param(self):
+        result = call("effects.find_by_param", param="amount", min=1, limit=5)
+        self.assertGreater(result["count"], 0)
+
+    def test_effects_alias_lookup(self):
+        result = call("effects.alias_lookup", query="hue")
+        self.assertIn("matches", result)
+
+    def test_effects_new_template(self):
+        result = call("effects.new_template", key="demo_custom", name="Demo Custom")
+        self.assertEqual(result["definition"]["id"], "demo_custom")
+
+    def test_effects_lint(self):
+        result = call("effects.lint", limit=5)
+        self.assertEqual(result["errors"], 0)
+        self.assertTrue(result["valid"])
+
+    def test_effects_thumb_info(self):
+        result = call("effects.thumb_info", key="offset")
+        self.assertTrue(result["exists"])
+
+    def test_effects_groups(self):
+        result = call("effects.groups")
+        self.assertIn("groups", result)
+
+    def test_effects_index_check(self):
+        result = call("effects.index_check")
+        self.assertTrue(result["consistent"])
+
+    def test_effects_similar(self):
+        result = call("effects.similar", key="offset", limit=5)
+        self.assertIn("similar", result)
+
+    def test_effects_schema_bundle(self):
+        result = call("effects.schema_bundle", keys=["offset"], limit=2)
+        self.assertIn("schemas", result)
+
+
+class SceneToolsTest(unittest.TestCase):
+    def test_scene_parse(self):
+        result = call("scene.parse", path="testdata/scenes/audit.xml")
+        self.assertGreater(result["layer_count"], 0)
+
+    def test_scene_validate(self):
+        result = call("scene.validate", path="testdata/scenes/audit.xml")
+        self.assertIn("valid", result)
+
+    def test_scene_emit(self):
+        path = fresh_scene("shapes")
+        result = call("scene.emit", path=path)
+        self.assertIn("bytes", result)
+
+    def test_scene_to_json(self):
+        path = fresh_scene("text")
+        result = call("scene.to_json", path=path, out="build/mcp/test/work/scene.json")
+        self.assertGreater(result["bytes"], 0)
+
+    def test_scene_from_json(self):
+        model = call("scene.to_json", path="testdata/scenes/text.xml")
+        result = call("scene.from_json", inline=model, out="build/mcp/test/work/from_json.xml")
+        self.assertTrue(result["layers"] > 0)
+
+    def test_scene_metadata(self):
+        result = call("scene.metadata", path="testdata/scenes/audit.xml")
+        self.assertIn("width", result)
+
+    def test_scene_set_metadata(self):
+        path = fresh_scene("audit")
+        result = call("scene.set_metadata", path=path, title="Renamed", width=1280)
+        self.assertEqual(result["updated"]["title"], "Renamed")
+
+    def test_scene_layers(self):
+        result = call("scene.layers", path="testdata/scenes/audit.xml")
+        self.assertEqual(result["count"], 9)
+
+    def test_scene_layer(self):
+        result = call("scene.layer", path="testdata/scenes/audit.xml", layer="4002")
+        self.assertEqual(result["id"], "4002")
+
+    def test_scene_add_shape(self):
+        path = fresh_scene("shapes")
+        result = call("scene.add_shape", path=path, kind="circle", label="New circle")
+        self.assertIn("layer_id", result)
+
+    def test_scene_add_text(self):
+        path = fresh_scene("text")
+        result = call("scene.add_text", path=path, content="Hello")
+        self.assertIn("layer_id", result)
+
+    def test_scene_add_media(self):
+        path = fresh_scene("media")
+        result = call("scene.add_media", path=path, uri="testdata/media/test-image.jpg")
+        self.assertIn("layer_id", result)
+
+    def test_scene_remove_layer(self):
+        path = fresh_scene("shapes")
+        result = call("scene.remove_layer", path=path, layer="1001")
+        self.assertEqual(result["removed"], "1001")
+
+    def test_scene_duplicate_layer(self):
+        path = fresh_scene("audit")
+        result = call("scene.duplicate_layer", path=path, layer="4002")
+        self.assertNotEqual(result["layer_id"], "4002")
+
+    def test_scene_trim_layer(self):
+        path = fresh_scene("audit")
+        result = call("scene.trim_layer", path=path, layer="4002", start_ms=500, end_ms=2500)
+        self.assertEqual(result["start_ms"], 500)
+        self.assertEqual(result["end_ms"], 2500)
+        self.assertEqual(result["duration_ms"], 2000)
+
+    def test_scene_trim_layer_clamps_end(self):
+        path = fresh_scene("audit")
+        result = call("scene.trim_layer", path=path, layer="4001", start_ms=-100, end_ms=999999)
+        self.assertGreaterEqual(result["start_ms"], 0)
+        self.assertEqual(result["end_ms"], 3015)
+
+    def test_scene_trim_layer_rejects_empty_range(self):
+        path = fresh_scene("audit")
+        with self.assertRaises(ToolError):
+            call("scene.trim_layer", path=path, layer="4002", start_ms=1000, end_ms=1000)
+
+    def test_scene_split_layer(self):
+        path = fresh_scene("audit")
+        result = call("scene.split_layer", path=path, layer="4002", time_ms=1500)
+        self.assertNotEqual(result["right_id"], "4002")
+        self.assertEqual(result["left_range"], [0, 1500])
+        self.assertEqual(result["right_range"], [1500, 3015])
+        left = call("scene.layer", path=result["path"], layer="4002")
+        self.assertEqual(int(left["start"]), 0)
+        self.assertEqual(int(left["end"]), 1500)
+
+    def test_scene_split_layer_rejects_outside_range(self):
+        path = fresh_scene("audit")
+        with self.assertRaises(ToolError):
+            call("scene.split_layer", path=path, layer="4002", time_ms=5000)
+
+    def test_scene_reorder_layer(self):
+        path = fresh_scene("audit")
+        result = call("scene.reorder_layer", path=path, layer="4002", index=0)
+        self.assertEqual(result["index"], 0)
+
+    def test_scene_rename_layer(self):
+        path = fresh_scene("audit")
+        result = call("scene.rename_layer", path=path, layer="4002", label="Renamed layer")
+        self.assertEqual(result["label"], "Renamed layer")
+
+    def test_scene_set_transform(self):
+        path = fresh_scene("audit")
+        result = call("scene.set_transform", path=path, layer="4001", property="location", value=[10, 20])
+        self.assertEqual(result["property"], "location")
+
+    def test_scene_transform(self):
+        result = call("scene.transform", path="testdata/scenes/audit.xml", layer="4002")
+        self.assertGreater(len(result["transform"]), 0)
+
+    def test_scene_keyframes(self):
+        result = call("scene.keyframes", path="testdata/scenes/easing.xml")
+        self.assertGreater(result["count"], 0)
+
+    def test_scene_add_keyframe(self):
+        path = fresh_scene("audit")
+        result = call("scene.add_keyframe", path=path, layer="4001", target="opacity", t=0.5, value=0.5, ease="linear()")
+        self.assertAlmostEqual(result["t"], 0.5)
+
+    def test_scene_remove_keyframe(self):
+        path = fresh_scene("audit")
+        call("scene.add_keyframe", path=path, layer="4001", target="opacity", t=0.25, value=0.7)
+        result = call("scene.remove_keyframe", path=path, layer="4001", target="opacity", t=0.25)
+        self.assertEqual(result["removed"], 1)
+
+    def test_scene_easing(self):
+        result = call("scene.easing", path="testdata/scenes/easing.xml")
+        self.assertGreater(result["count"], 0)
+
+    def test_scene_set_easing(self):
+        path = fresh_scene("audit")
+        call("scene.add_keyframe", path=path, layer="4001", target="opacity", t=0.4, value=0.6)
+        result = call("scene.set_easing", path=path, layer="4001", target="opacity", t=0.4, ease="easeInOut")
+        self.assertEqual(result["ease"], "easeInOut")
+
+    def test_scene_effects(self):
+        path = fresh_scene("audit")
+        call("scene.add_effect", path=path, layer="4001", key="offset")
+        result = call("scene.effects", path=path)
+        self.assertEqual(result["count"], 1)
+
+    def test_scene_add_effect(self):
+        path = fresh_scene("audit")
+        result = call("scene.add_effect", path=path, layer="4001", key="offset", overrides={"offset": [20, 30]})
+        self.assertEqual(result["effect_id"], "absent.offset")
+
+    def test_scene_remove_effect(self):
+        path = fresh_scene("audit")
+        call("scene.add_effect", path=path, layer="4001", key="offset")
+        result = call("scene.remove_effect", path=path, layer="4001", index=0)
+        self.assertEqual(result["removed"], "absent.offset")
+
+    def test_scene_set_effect_property(self):
+        path = fresh_scene("audit")
+        call("scene.add_effect", path=path, layer="4001", key="offset")
+        result = call("scene.set_effect_property", path=path, layer="4001", effect="offset", property="offset", value=[15, 25])
+        self.assertEqual(result["property"], "offset")
+
+    def test_scene_effect_properties(self):
+        path = fresh_scene("audit")
+        call("scene.add_effect", path=path, layer="4001", key="offset")
+        result = call("scene.effect_properties", path=path, layer="4001", index=0)
+        self.assertGreater(len(result["properties"]), 0)
+
+    def test_scene_blend_modes(self):
+        result = call("scene.blend_modes")
+        self.assertIn("multiply", result["modes"])
+
+    def test_scene_set_blend_mode(self):
+        path = fresh_scene("audit")
+        result = call("scene.set_blend_mode", path=path, layer="4001", mode="screen")
+        self.assertEqual(result["mode"], "screen")
+
+    def test_scene_find(self):
+        path = fresh_scene("audit")
+        result = call("scene.find", path=path, tag="shape")
+        self.assertGreater(result["count"], 0)
+
+    def test_scene_stats(self):
+        result = call("scene.stats", path="testdata/scenes/shapes.xml")
+        self.assertGreater(result["layer_count"], 0)
+
+    def test_scene_media_refs(self):
+        result = call("scene.media_refs", path="testdata/scenes/media.xml")
+        self.assertIn("references", result)
+
+    def test_scene_remap_media(self):
+        path = fresh_scene("media")
+        refs = call("scene.media_refs", path=path)["declarations"]
+        uri = refs[0]["uri"]
+        result = call("scene.remap_media", path=path, uri=uri, new_uri=uri + ".new")
+        self.assertGreater(result["changes"], 0)
+
+    def test_scene_timeline_range(self):
+        result = call("scene.timeline_range", path="testdata/scenes/audit.xml")
+        self.assertIn("frames", result)
+
+    def test_scene_merge(self):
+        path = fresh_scene("audit")
+        result = call("scene.merge", path=path, other="testdata/scenes/text.xml")
+        self.assertGreater(len(result["added_layers"]), 0)
+
+    def test_scene_check_effects(self):
+        path = fresh_scene("audit")
+        call("scene.add_effect", path=path, layer="4001", key="offset")
+        result = call("scene.check_effects", path=path)
+        self.assertEqual(result["total"], 1)
+
+    def test_scene_registry_lookup(self):
+        result = call("scene.registry_lookup", query="offset")
+        self.assertEqual(result["resolved"], "offset")
+
+    def test_scene_compat_report(self):
+        path = fresh_scene("audit")
+        call("scene.add_effect", path=path, layer="4001", key="offset")
+        result = call("scene.compat_report", path=path)
+        self.assertGreater(result["total"], 0)
+
+    def test_scene_sanitize(self):
+        path = fresh_scene("easing")
+        result = call("scene.sanitize", path=path)
+        self.assertIn("changes", result)
+
+    def test_scene_create(self):
+        result = call("scene.create", out=f"build/mcp/test/work/new_scene_{time.time_ns()}.xml", title="New")
+        self.assertTrue(result["changed"])
+
+    def test_scene_add_bookmark(self):
+        path = fresh_scene("audit")
+        result = call("scene.add_bookmark", path=path, t=12345)
+        self.assertTrue(result["added"])
+
+    def test_scene_parent_children(self):
+        result = call("scene.parent_children", path="testdata/scenes/audit.xml")
+        self.assertIn("roots", result)
+
+
+class ReferenceToolsTest(unittest.TestCase):
+    def test_reference_video_info(self):
+        result = call("reference.video_info", path="testdata/media/test-video.mp4")
+        self.assertGreater(result["frames"], 0)
+
+    def test_reference_stills(self):
+        result = call("reference.stills", path="testdata/media/test-video.mp4", out="build/mcp/test/work/stills", count=3)
+        self.assertEqual(result["count"], 3)
+
+    def test_reference_contact_sheet(self):
+        call("reference.stills", path="testdata/media/test-video.mp4", out="build/mcp/test/work/sheet_src", count=3)
+        result = call("reference.contact_sheet", path="build/mcp/test/work/sheet_src", out="build/mcp/test/work/sheet.png", count=3, columns=2)
+        self.assertEqual(result["tiles"], 3)
+
+    def test_reference_shot_list(self):
+        result = call("reference.shot_list", path="testdata/media/test-video.mp4")
+        self.assertGreaterEqual(result["shot_count"], 1)
+
+    def test_reference_keyframes(self):
+        result = call("reference.keyframes", path="testdata/media/test-video.mp4", out="build/mcp/test/work/keyframes")
+        self.assertGreaterEqual(result["shots"], 1)
+
+    def test_reference_frame_at(self):
+        result = call("reference.frame_at", path="testdata/media/test-video.mp4", out="build/mcp/test/work/frame0.png", ms=100)
+        self.assertGreaterEqual(result["frame"], 0)
+
+    def test_reference_scene_score(self):
+        result = call("reference.scene_score", path="testdata/media/test-video.mp4", limit=5)
+        self.assertGreater(result["samples"], 0)
+
+    def test_reference_image_info(self):
+        result = call("reference.image_info", path="build/mcp/test/work/img_a.png")
+        self.assertEqual(result["width"], 96)
+
+    def test_reference_image_diff(self):
+        result = call("reference.image_diff", a="build/mcp/test/work/img_a.png", b="build/mcp/test/work/img_a.png", threshold=0.9)
+        self.assertTrue(result["passed"])
+
+    def test_reference_ssim(self):
+        result = call("reference.ssim", a="build/mcp/test/work/img_a.png", b="build/mcp/test/work/img_b.png", threshold=0.5)
+        self.assertIn("ssim", result)
+
+    def test_reference_psnr(self):
+        result = call("reference.psnr", a="build/mcp/test/work/img_a.png", b="build/mcp/test/work/img_b.png")
+        self.assertIn("psnr", result)
+
+    def test_reference_diff_heatmap(self):
+        result = call("reference.diff_heatmap", a="build/mcp/test/work/img_a.png", b="build/mcp/test/work/img_b.png", out="build/mcp/test/work/heat.png")
+        self.assertGreater(result["mean_delta"], 0)
+
+    def test_reference_crop(self):
+        result = call("reference.crop", path="build/mcp/test/work/img_a.png", out="build/mcp/test/work/crop.png", width=32, height=32)
+        self.assertEqual(result["width"], 32)
+
+    def test_reference_resize(self):
+        result = call("reference.resize", path="build/mcp/test/work/img_a.png", out="build/mcp/test/work/resize.png", width=48)
+        self.assertEqual(result["width"], 48)
+
+    def test_reference_palette(self):
+        result = call("reference.palette", path="build/mcp/test/work/img_a.png", count=4)
+        self.assertGreater(len(result["palette"]), 0)
+
+    def test_reference_histogram(self):
+        result = call("reference.histogram", path="build/mcp/test/work/img_a.png", buckets=8)
+        self.assertEqual(len(result["histogram"]), 8)
+
+    def test_reference_compare_dirs(self):
+        call("reference.resize", path="build/mcp/test/work/img_a.png", out="build/mcp/test/work/dir_a/frame.png", width=64)
+        call("reference.resize", path="build/mcp/test/work/img_b.png", out="build/mcp/test/work/dir_b/frame.png", width=64)
+        result = call("reference.compare_dirs", a="build/mcp/test/work/dir_a", b="build/mcp/test/work/dir_b")
+        self.assertEqual(result["frames"], 1)
+
+    def test_reference_edges(self):
+        result = call("reference.edges", path="build/mcp/test/work/img_a.png", out="build/mcp/test/work/edges.png")
+        self.assertIn("mean_edge", result)
+
+
+class RenderToolsTest(unittest.TestCase):
+    def test_render_effect_frame(self):
+        result = call("render.effect_frame", key="offset", out="build/mcp/test/work/r_frame.png", size=96)
+        self.assertEqual(result["width"], 96)
+
+    def test_render_effect_sheet(self):
+        result = call("render.effect_sheet", keys=["offset", "vignette"], out="build/mcp/test/work/r_sheet.png", size=64)
+        self.assertEqual(result["tiles"], 2)
+
+    def test_render_effect_compare(self):
+        result = call("render.effect_compare", key="vignette", out="build/mcp/test/work/r_compare.png", size=64)
+        self.assertGreater(result["width"], 128)
+
+    def test_render_effect_thumb(self):
+        result = call("render.effect_thumb", key="offset", out="build/mcp/test/work/r_thumb.webp", size=64)
+        self.assertEqual(result["size"], 64)
+
+    def test_render_scene_frame(self):
+        result = call("render.scene_frame", path="testdata/scenes/shapes.xml", out="build/mcp/test/work/r_scene.png", max_side=160)
+        self.assertGreater(result["width"], 0)
+
+    def test_render_scene_frames(self):
+        result = call("render.scene_frames", path="testdata/scenes/audit.xml", out="build/mcp/test/work/r_frames", count=3, max_side=96, sheet="build/mcp/test/work/r_frames_sheet.png")
+        self.assertEqual(result["count"], 3)
+
+    def test_render_export_mp4(self):
+        call("render.scene_frames", path="testdata/scenes/audit.xml", out="build/mcp/test/work/r_frames", count=3, max_side=96)
+        result = call("render.export_mp4", frames="build/mcp/test/work/r_frames", out="build/mcp/test/work/r_out.mp4", fps=6)
+        self.assertEqual(result["frames"], 3)
+
+    def test_render_export_gif(self):
+        call("render.scene_frames", path="testdata/scenes/audit.xml", out="build/mcp/test/work/r_frames", count=3, max_side=96)
+        result = call("render.export_gif", frames="build/mcp/test/work/r_frames", out="build/mcp/test/work/r_out.gif", width=64)
+        self.assertEqual(result["frames"], 3)
+
+    def test_render_montage(self):
+        result = call("render.montage", images=["build/mcp/test/work/img_a.png", "build/mcp/test/work/img_b.png"], out="build/mcp/test/work/r_montage.png", columns=2)
+        self.assertEqual(result["tiles"], 2)
+
+    def test_render_side_by_side(self):
+        result = call("render.side_by_side", a="build/mcp/test/work/img_a.png", b="build/mcp/test/work/img_b.png", out="build/mcp/test/work/r_side.png")
+        self.assertGreater(result["width"], 96)
+
+    def test_render_text_card(self):
+        result = call("render.text_card", out="build/mcp/test/work/r_card.png", text="AbsentMotion", width=200, height=100)
+        self.assertEqual(result["width"], 200)
+
+    def test_render_grid_overlay(self):
+        result = call("render.grid_overlay", path="build/mcp/test/work/img_a.png", out="build/mcp/test/work/r_grid.png", spacing=24)
+        self.assertEqual(result["spacing"], 24)
+
+    def test_render_color_frame(self):
+        result = call("render.color_frame", out="build/mcp/test/work/r_color.png", width=120, height=80, title="Hi")
+        self.assertEqual(result["height"], 80)
+
+    def test_render_param_sweep(self):
+        result = call("render.param_sweep", key="vignette", param="strength", out="build/mcp/test/work/r_sweep.png", count=3, size=64)
+        self.assertEqual(len(result["values"]), 3)
+
+
+class CodegenToolsTest(unittest.TestCase):
+    def test_codegen_effect_scaffold(self):
+        result = call("codegen.effect_scaffold", key="demo_glow", name="Demo Glow", family="glow", workspace="build/mcp/test/work/ws")
+        self.assertTrue(any(name.endswith("demo_glow.json") for name in result["files"]))
+        definition = json.loads((ROOT / "build/mcp/test/work/ws/shared/assets/effects/demo_glow.json").read_text(encoding="utf-8"))
+        self.assertTrue(definition["sksl"].startswith("uniform shader image;"))
+        import skia
+        self.assertIsNotNone(skia.RuntimeEffect.MakeForShader(definition["sksl"]))
+        self.assertEqual(result["preview"], "rendered")
+        self.assertTrue((ROOT / "build/mcp/test/work/ws/shared/assets/effects/thumb/demo_glow.webp").exists())
+
+    def test_codegen_amtool_scaffold(self):
+        result = call("codegen.amtool_scaffold", id="demo-tool", name="Demo Tool", out_dir="build/mcp/test/work/amtool")
+        self.assertIn("package", result)
+        self.assertTrue((ROOT / result["package"]).exists())
+
+    def test_codegen_amtool_manifest(self):
+        result = call("codegen.amtool_manifest", id="demo", name="Demo")
+        self.assertEqual(result["manifest"]["id"], "demo")
+
+    def test_codegen_amtool_zip(self):
+        call("codegen.amtool_scaffold", id="zip-tool", name="Zip Tool", out_dir="build/mcp/test/work/amtool_zip", pack=False)
+        result = call("codegen.amtool_zip", folder="build/mcp/test/work/amtool_zip/zip-tool", out="build/mcp/test/work/zip-tool.amtool")
+        self.assertGreater(result["bytes"], 0)
+
+    def test_codegen_sksl_effect(self):
+        result = call("codegen.sksl_effect", family="distort")
+        self.assertIn("half4 main", result["sksl"])
+
+    def test_codegen_shader_variant(self):
+        result = call("codegen.shader_variant", base="half4 main(float2 coord) {\n    return half4(1.0);\n}", seed=3)
+        self.assertTrue(result["changed"])
+
+    def test_codegen_scene_from_spec(self):
+        spec = {"title": "Spec Scene", "width": 480, "height": 480, "totalTime": 1000, "layers": [{"type": "shape", "x": 240, "y": 240, "width": 120, "height": 120, "effects": [{"key": "vignette"}]}]}
+        result = call("codegen.scene_from_spec", spec=spec, out="build/mcp/test/work/spec_scene.xml")
+        self.assertEqual(result["count"], 1)
+
+    def test_codegen_kotlin_test(self):
+        result = call("codegen.kotlin_test", out="build/mcp/test/work/DemoTest.kt", class_name="DemoTest", tests=["works once", "works twice"])
+        self.assertEqual(result["tests"], 2)
+
+    def test_codegen_kotlin_data_class(self):
+        result = call("codegen.kotlin_data_class", out="build/mcp/test/work/DemoData.kt", class_name="DemoData", fields=["id: String", "count: Int"])
+        self.assertEqual(result["fields"], 2)
+
+    def test_codegen_cpp_source(self):
+        result = call("codegen.cpp_source", out_dir="build/mcp/test/work/cpp", name="demo_class")
+        self.assertTrue((ROOT / result["header"]).exists())
+
+    def test_codegen_cmake_snippet(self):
+        result = call("codegen.cmake_snippet", target="demo", sources=["a.cpp", "b.cpp"])
+        self.assertIn("add_library(demo static", result["snippet"])
+
+    def test_codegen_i18n_add(self):
+        path = ROOT / "build/mcp/test/work/strings.xml"
+        path.write_text("<resources><string name=\"a\">A</string></resources>", encoding="utf-8")
+        result = call("codegen.i18n_add", name="demo_string", value="Demo & <value>", path="build/mcp/test/work/strings.xml")
+        self.assertTrue(result["added"])
+        repeat = call("codegen.i18n_add", name="demo_string", value="Demo & <value>", path="build/mcp/test/work/strings.xml")
+        self.assertFalse(repeat["added"])
+
+    def test_codegen_i18n_missing(self):
+        result = call("codegen.i18n_missing")
+        self.assertIn("locales", result)
+
+    def test_codegen_readme_effect(self):
+        result = call("codegen.readme_effect", key="offset")
+        self.assertIn("## Parameters", result["markdown"])
+
+    def test_codegen_fixture_scene(self):
+        result = call("codegen.fixture_scene", out="build/mcp/test/work/fixture_scene.xml", keys=["offset", "vignette"])
+        self.assertEqual(len(result["layers"]), 1)
+
+
+class ReleaseToolsTest(unittest.TestCase):
+    def test_release_version_info(self):
+        result = call("release.version_info")
+        self.assertIn("versionName", result)
+
+    def test_release_bump_version(self):
+        result = call("release.bump_version", part="patch", dry_run=True)
+        self.assertIn("new", result)
+
+    def test_release_changelog_head(self):
+        result = call("release.changelog_head", limit=2)
+        self.assertGreater(result["count"], 0)
+
+    def test_release_changelog_add(self):
+        result = call("release.changelog_add", text="MCP test bullet unique", group="Added")
+        self.assertTrue(result["added"])
+
+    def test_release_notes(self):
+        result = call("release.notes")
+        self.assertIn("markdown", result)
+
+    def test_release_manifest(self):
+        result = call("release.manifest", out="build/mcp/test/work/manifest.json", artifacts=["version.properties"])
+        self.assertEqual(len(result["artifacts"]), 1)
+
+    def test_release_checksums(self):
+        result = call("release.checksums", path="build/mcp/test/work/cpp", out="build/mcp/test/work/checksums.txt")
+        self.assertGreater(result["files"], 0)
+
+    def test_release_zip_dir(self):
+        result = call("release.zip_dir", path="build/mcp/test/work/cpp", out="build/mcp/test/work/cpp.zip")
+        self.assertGreater(result["bytes"], 0)
+
+    def test_release_package_windows(self):
+        app_dir = ROOT / "build/mcp/test/work/fake_app"
+        app_dir.mkdir(parents=True, exist_ok=True)
+        (app_dir / "AbsentMotion.exe").write_bytes(b"MZ")
+        result = call("release.package_windows", app_dir="build/mcp/test/work/fake_app", out="build/mcp/test/work/fake_app.zip")
+        self.assertTrue(result["exe"])
+
+    def test_release_apk_info(self):
+        import zipfile
+        path = ROOT / "build/mcp/test/work/fake.apk"
+        with zipfile.ZipFile(path, "w") as archive:
+            archive.writestr("AndroidManifest.xml", "x")
+            archive.writestr("classes.dex", "x")
+            archive.writestr("lib/arm64-v8a/libfoo.so", "x")
+        result = call("release.apk_info", path="build/mcp/test/work/fake.apk")
+        self.assertTrue(result["has_manifest"])
+
+    def test_release_publish_plan(self):
+        result = call("release.publish_plan", target="windows")
+        self.assertEqual(result["plans"][0]["target"], "windows")
+
+    def test_release_whats_new(self):
+        result = call("release.whats_new")
+        self.assertIn("pages", result)
+
+    def test_release_license_inventory(self):
+        result = call("release.license_inventory")
+        self.assertIn("files", result)
+
+    def test_release_preflight(self):
+        result = call("release.preflight", run_checks=False)
+        self.assertIn("problems", result)
+
+    def test_release_tag_plan(self):
+        result = call("release.tag_plan")
+        self.assertTrue(result["tag"].startswith("v"))
+
+    def test_release_preflight_checks(self):
+        result = call("release.preflight_checks")
+        self.assertGreater(result["available"], 0)
+
+    def test_release_store_result(self):
+        result = call("release.store_result", name="demo_result", result={"ok": True})
+        self.assertIn("path", result)
+
+
+class DiscoveryToolsTest(unittest.TestCase):
+    def test_recipe_list(self):
+        result = call("recipe.list")
+        self.assertGreater(result["count"], 0)
+
+    def test_recipe_get(self):
+        result = call("recipe.get", name="recreate_reference")
+        self.assertIn("stages", result)
+
+    def test_recipe_plan(self):
+        result = call("recipe.plan", name="recreate_reference", args={"key": "offset", "reference": "build/mcp/test/work/img_a.png"})
+        self.assertGreater(len(result["steps"]), 0)
+
+    def test_recipe_run_recreate(self):
+        source = make_image("build/mcp/test/work/rec_source.png", (180, 90, 60), (128, 128))
+        call("render.effect_frame", key="vignette", out="build/mcp/test/work/rec_ref.png", source=source, size=128, params={"strength": 0.35})
+        result = call("recipe.run", name="recreate_reference", args={"key": "vignette", "reference": "build/mcp/test/work/rec_ref.png", "source": source, "param": "strength", "threshold": 0.95, "budget": 8, "size": 64})
+        self.assertTrue(result["passed"], result)
+        self.assertGreaterEqual(result["final_ssim"], 0.95)
+        self.assertGreater(result["iterations"], 5)
+
+    def test_recipe_run_video(self):
+        result = call("recipe.run", name="video_storyboard", args={"path": "testdata/media/test-video.mp4", "out": "build/mcp/test/work/recipe_video", "count": 3})
+        self.assertEqual(result["shots"] >= 1, True)
+
+    def test_recipe_run_scene_preview(self):
+        result = call("recipe.run", name="scene_preview", args={"path": "testdata/scenes/audit.xml", "out": "build/mcp/test/work/recipe_scene", "count": 2})
+        self.assertEqual(result["frames"], 2)
+
+    def test_recipe_run_scene_effect(self):
+        path = fresh_scene("audit")
+        result = call("recipe.run", name="scene_effect_edit", args={"path": path, "layer": "4001", "key": "vignette", "overrides": {"strength": 0.5}, "out": "build/mcp/test/work/recipe_effect.png"})
+        self.assertEqual(result["overrides"], 1)
+
+    def test_recipe_run_scaffold(self):
+        result = call("recipe.run", name="effect_scaffold", args={"key": "recipe_demo", "name": "Recipe Demo", "workspace": "build/mcp/test/work/recipe_ws"})
+        self.assertTrue(result["valid"])
+
+    def test_recipe_run_compare(self):
+        result = call("recipe.run", name="reference_compare", args={"key": "offset", "reference": "build/mcp/test/work/img_a.png", "out": "build/mcp/test/work/recipe_compare", "size": 96})
+        self.assertIn("diff", result)
+
+    def test_capabilities_search(self):
+        result = call("capabilities.search", query="scene effect", limit=5)
+        self.assertGreater(result["count"], 0)
+
+    def test_capabilities_list(self):
+        result = call("capabilities.list", limit=10)
+        self.assertEqual(len(result["tools"]), 10)
+
+    def test_capabilities_groups(self):
+        result = call("capabilities.groups")
+        self.assertGreater(result["count"], 5)
+
+    def test_capabilities_describe(self):
+        result = call("capabilities.describe", name="scene.parse")
+        self.assertEqual(result["name"], "scene.parse")
+
+    def test_capabilities_manifest(self):
+        result = call("capabilities.manifest")
+        self.assertGreaterEqual(len(result["tools"]), 150)
+
+    def test_capabilities_for_task(self):
+        result = call("capabilities.for_task", task="recreate a reference effect with shader match")
+        self.assertIn("recipe.plan", result["tools"])
+
+    def test_capabilities_agents_configs(self):
+        result = call("capabilities.agents_configs")
+        for key in ("claude_code", "cursor", "opencode", "codex", "gemini_cli", "http"):
+            self.assertIn(key, result)
+
+    def test_runtime_ping(self):
+        result = call("runtime.ping")
+        self.assertTrue(result["pong"])
+
+    def test_runtime_info(self):
+        result = call("runtime.info")
+        self.assertIn("stdio", result["transports"])
+
+    def test_runtime_stats(self):
+        result = call("runtime.stats")
+        self.assertGreater(result["tools"], 0)
+
+    def test_runtime_audit_tail(self):
+        result = call("runtime.audit_tail", limit=3)
+        self.assertIn("entries", result)
+
+
+class ServerContractTest(unittest.TestCase):
+    def test_every_tool_has_one_test(self):
+        source = (HERE / "test_tools.py").read_text(encoding="utf-8")
+        missing = []
+        for tool in REGISTRY.list():
+            suffix = tool.name.replace(".", "_")
+            if f"def test_{suffix}(" not in source and f"def test_{suffix}_" not in source:
+                missing.append(tool.name)
+        self.assertEqual(missing, [])
+
+    def test_schema_contract(self):
+        self.assertGreaterEqual(len(REGISTRY.tools), 500)
+        for tool in REGISTRY.list():
+            self.assertEqual(tool.schema.get("type"), "object")
+            self.assertTrue(tool.summary)
+            self.assertTrue(callable(tool.handler))
+            self.assertTrue(tool.handler.__name__)
+        for name in ("scene.parse", "render.effect_frame", "recipe.run"):
+            tool = REGISTRY.get(name)
+            self.assertFalse(tool.schema.get("additionalProperties", True))
+
+    def test_path_escape_rejected(self):
+        with self.assertRaises(ToolError):
+            REGISTRY.call("repo.read_text", {"path": "../outside.txt"}, ROOT)
+
+    def test_unknown_tool_rejected(self):
+        with self.assertRaises(ToolError):
+            REGISTRY.call("missing.tool", {}, ROOT)
+
+    def test_stdio_protocol(self):
+        import subprocess
+        requests = [
+            {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "test", "version": "1"}}},
+            {"jsonrpc": "2.0", "method": "notifications/initialized"},
+            {"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}},
+            {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "runtime.ping", "arguments": {}}},
+            {"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "scene.validate", "arguments": {"path": "testdata/scenes/audit.xml"}}},
+        ]
+        payload = "\n".join(json.dumps(item) for item in requests) + "\n"
+        proc = subprocess.run([sys.executable, str(MCP_DIR / "server.py"), "--root", str(ROOT)], input=payload,
+                              capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        lines = [json.loads(line) for line in proc.stdout.splitlines() if line.strip()]
+        self.assertEqual(len(lines), 4)
+        self.assertEqual(lines[0]["result"]["serverInfo"]["name"], "absentmotion-mcp")
+        self.assertGreaterEqual(len(lines[1]["result"]["tools"]), 150)
+        self.assertFalse(lines[2]["result"]["isError"])
+        self.assertFalse(lines[3]["result"]["isError"])
+        self.assertIn("valid", lines[3]["result"]["structuredContent"])
+
+    def test_http_protocol(self):
+        port = 8799
+        server = Server(ROOT)
+        thread = threading.Thread(target=serve_http, args=(server, "127.0.0.1", port), daemon=True)
+        thread.start()
+        time.sleep(0.6)
+        base = f"http://127.0.0.1:{port}"
+
+        def post(payload):
+            request = urllib.request.Request(base + "/mcp", data=json.dumps(payload).encode("utf-8"),
+                                             headers={"Content-Type": "application/json", "Accept": "application/json, text/event-stream"})
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return json.loads(response.read().decode("utf-8")), dict(response.headers)
+
+        init, headers = post({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
+        self.assertIn("Mcp-Session-Id", headers)
+        self.assertIn("result", init)
+        listed, _ = post({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}})
+        self.assertGreaterEqual(len(listed["result"]["tools"]), 150)
+        called, _ = post({"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "runtime.ping", "arguments": {}}})
+        self.assertFalse(called["result"]["isError"])
+        with urllib.request.urlopen(base + "/health", timeout=10) as response:
+            health = json.loads(response.read().decode("utf-8"))
+        self.assertEqual(health["status"], "ok")
+
+
+class InstallContractTest(unittest.TestCase):
+    def test_install_configs(self):
+        import install
+        written = install.write_configs(ROOT)
+        paths = {item["path"] for item in written}
+        self.assertEqual(paths, {".mcp.json", ".cursor/mcp.json", "opencode.json", ".gemini/settings.json", ".codex/config.toml"})
+        report = install.verify(ROOT)
+        self.assertTrue(report["ok"], report["problems"])
+        self.assertGreaterEqual(report["tools"], 500)
+
+
+
+
+
+
+
+class NewToolsTest(unittest.TestCase):
+    maxDiff = None
+
+    def _probe(self, tool, args, expect):
+        if expect == "tolerant":
+            try:
+                raw_call(tool, args)
+            except ToolError:
+                pass
+        elif expect is False:
+            with self.assertRaises(ToolError):
+                raw_call(tool, args)
+        else:
+            raw_call(tool, args)
+
+
+
+    def setUp(self):
+        WORK.mkdir(parents=True, exist_ok=True)
+        make_image("build/mcp/test/work/img_probe.png")
+        doc = ROOT / "build/mcp/test/work/doc_probe.md"
+        doc.write_text("# Title\n\nbody line\n\nsecond line\n", encoding="utf-8")
+        cmake = ROOT / "build/mcp/test/work/CMakeLists.txt"
+        cmake.write_text("set(ENGINE_SOURCES a.cpp b.cpp)\n", encoding="utf-8")
+        for stale in ("ProbeScreen.kt", "Mode.kt", "Const.kt", "State.kt", "fixture.json",
+                      "test_install_probe.py", "licenses.md", "server_report.md", "schemas.json",
+                      "docs_probe.zip", "bars.png", "blank.png", "checker.png", "ramp.png",
+                      "grad.png", "lines.png", "noise.png", "hist.png", "bars.png"):
+            (ROOT / "build/mcp/test/work" / stale).unlink(missing_ok=True)
+        for stale in ("copy2.md", "copy3.md", "probe_tool.py", "test_install_probe.py"):
+            (ROOT / "build/mcp/test/work" / stale).unlink(missing_ok=True)
+        shutil.rmtree(ROOT / "shared/res/drawable", ignore_errors=True)
+        shutil.rmtree(ROOT / "build/mcp/test/work/sections", ignore_errors=True)
+        shutil.rmtree(ROOT / "build/mcp/test/work/cpp_probe", ignore_errors=True)
+        shutil.rmtree(ROOT / "build/mcp/test/work/shaders", ignore_errors=True)
+        if not (ROOT / "build/mcp/test/work/anim.gif").exists():
+            raw_call("render.frames_to_gif", {"paths": ["build/mcp/test/work/img_probe.png"], "out": "build/mcp/test/work/anim.gif"})
+        cmake = ROOT / "build/mcp/test/work/CMakeLists.txt"
+        if not cmake.exists():
+            cmake.write_text("set(ENGINE_SOURCES a.cpp b.cpp)\n", encoding="utf-8")
+        doc = ROOT / "build/mcp/test/work/doc_probe.md"
+        if not doc.exists():
+            doc.write_text("# Title\n\nbody line\n\nsecond line\n", encoding="utf-8")
+        if not (ROOT / "build/mcp/test/work/catalog.csv").exists():
+            raw_call("effects.catalog_csv", {"out": "build/mcp/test/work/catalog.csv"})
+        yml = ROOT / "build/mcp/test/work/probe.yml"
+        if not yml.exists():
+            yml.write_text("a:\n  b: 1\n", encoding="utf-8")
+        sksl = ROOT / "build/mcp/test/work/probe.sksl"
+        if not sksl.exists():
+            sksl.write_text("uniform float amount;\nhalf4 main(float2 pos) {\n    return half4(1);\n}\n", encoding="utf-8")
+        copy2 = ROOT / "build/mcp/test/work/copy2.md"
+        if not copy2.exists():
+            shutil.copyfile(ROOT / "docs/BUILD.md", copy2)
+        raw_call("json.write", {"path": "build/mcp/test/work/fmt.json", "data": {"k": 1}})
+        raw_call("json.write", {"path": "build/mcp/test/work/arr.json", "data": [3, 1, 2]})
+        raw_call("json.write", {"path": "build/mcp/test/work/rows.json", "data": [{"k": 1}, {"k": 2}]})
+        raw_call("json.write", {"path": "build/mcp/test/work/merge.json", "data": {"a": 1}})
+        raw_call("json.write", {"path": "build/mcp/test/work/merge2.json", "data": {"b": 2}})
+        raw_call("json.write", {"path": "build/mcp/test/work/del.json", "data": {"x": 1}})
+        if not (ROOT / "build/mcp/work/notes.jsonl").exists():
+            raw_call("repo.jsonl_append", {"record": {"seed": True}})
+
+        def guarded(path):
+            data = path.read_bytes()
+            self.addCleanup(lambda p=path, d=data: p.write_bytes(d))
+
+        guarded(ROOT / "android/src/main/AndroidManifest.xml")
+        guarded(ROOT / "version.properties")
+        guarded(ROOT / "CHANGELOG.md")
+        guarded(ROOT / "shared/assets/effects/beatflash.json")
+        guarded(ROOT / "shared/assets/effects/index.json")
+        guarded(ROOT / "shared/res/values/strings.xml")
+        self.addCleanup(lambda: (ROOT / "shared/assets/effects/mcp_probe_clone.json").unlink(missing_ok=True))
+
+    def test_build_abi_filters(self):
+        self._probe("build.abi_filters", {}, True)
+
+    def test_build_android_config(self):
+        self._probe("build.android_config", {}, True)
+
+    def test_build_apk_history(self):
+        self._probe("build.apk_history", {}, True)
+
+    def test_build_artifact_sizes(self):
+        self._probe("build.artifact_sizes", {}, True)
+
+    def test_build_clean_cache(self):
+        self._probe("build.clean_cache", {}, True)
+
+    def test_build_cmake_options(self):
+        self._probe("build.cmake_options", {}, True)
+
+    def test_build_flavors(self):
+        self._probe("build.flavors", {}, True)
+
+    def test_build_gradle_module_files(self):
+        self._probe("build.gradle_module_files", {}, True)
+
+    def test_build_gradle_root(self):
+        self._probe("build.gradle_root", {}, True)
+
+    def test_build_ios_plist(self):
+        self._probe("build.ios_plist", {"keys": ["CFBundleShortVersionString"]}, True)
+
+    def test_build_java_deps(self):
+        self._probe("build.java_deps", {}, True)
+
+    def test_build_loc_stats(self):
+        self._probe("build.loc_stats", {"path": "shared/kotlin/app/absentmotion/ui"}, True)
+
+    def test_build_manifest_read(self):
+        self._probe("build.manifest_read", {}, True)
+
+    def test_build_manifest_set_version(self):
+        self._probe("build.manifest_set_version", {"version_code": 999999}, True)
+
+    def test_build_modules_list(self):
+        self._probe("build.modules_list", {}, True)
+
+    def test_build_ndk_matrix(self):
+        self._probe("build.ndk_matrix", {}, True)
+
+    def test_build_proguard_read(self):
+        self._probe("build.proguard_read", {}, True)
+
+    def test_build_python_deps(self):
+        self._probe("build.python_deps", {}, True)
+
+    def test_build_todo_scan(self):
+        self._probe("build.todo_scan", {"path": "tools/mcp"}, True)
+
+    def test_build_version_catalog(self):
+        self._probe("build.version_catalog", {}, True)
+
+    def test_build_workflows_yaml(self):
+        self._probe("build.workflows_yaml", {}, True)
+
+    def test_capabilities_by_group(self):
+        self._probe("capabilities.by_group", {"group": "repo"}, True)
+
+    def test_capabilities_count(self):
+        self._probe("capabilities.count", {}, True)
+
+    def test_capabilities_examples(self):
+        self._probe("capabilities.examples", {}, True)
+
+    def test_codegen_cmake_add_source(self):
+        self._probe("codegen.cmake_add_source", {"cmake": "build/mcp/test/work/CMakeLists.txt", "target": "ENGINE_SOURCES", "source": "extra.cpp"}, True)
+
+    def test_codegen_compose_screen(self):
+        self._probe("codegen.compose_screen", {"package": "app.test", "name": "Probe", "out": "build/mcp/test/work/ProbeScreen.kt"}, True)
+
+    def test_codegen_cpp_class(self):
+        self._probe("codegen.cpp_class", {"name": "ProbeType", "out_dir": "build/mcp/test/work/cpp_probe"}, True)
+
+    def test_codegen_doc_from_code(self):
+        self._probe("codegen.doc_from_code", {"path": "tools/mcp/server.py"}, True)
+
+    def test_codegen_fixture_json(self):
+        self._probe("codegen.fixture_json", {"out": "build/mcp/test/work/fixture.json", "data": {"a": 1}}, True)
+
+    def test_codegen_gradle_module(self):
+        self._probe("codegen.gradle_module", {"dir": "android"}, True)
+
+    def test_codegen_kotlin_enum(self):
+        self._probe("codegen.kotlin_enum", {"package": "app.test", "name": "Mode", "out": "build/mcp/test/work/Mode.kt", "entries": ["On", "Off"]}, True)
+
+    def test_codegen_kotlin_object(self):
+        self._probe("codegen.kotlin_object", {"package": "app.test", "name": "Const", "out": "build/mcp/test/work/Const.kt", "constants": {"A": "x"}}, True)
+
+    def test_codegen_kotlin_sealed(self):
+        self._probe("codegen.kotlin_sealed", {"package": "app.test", "name": "State", "out": "build/mcp/test/work/State.kt", "children": ["Idle"]}, True)
+
+    def test_codegen_mcp_tool(self):
+        self._probe("codegen.mcp_tool", {"name": "repo.probe"}, True)
+
+    def test_codegen_py_test(self):
+        self._probe("codegen.py_test", {"module": "tools/mcp/install", "out": "build/mcp/test/work/test_install_probe.py"}, True)
+
+    def test_codegen_py_tool(self):
+        self._probe("codegen.py_tool", {"name": "probe_tool", "out_dir": "build/mcp/test/work"}, True)
+
+    def test_codegen_string_add(self):
+        self._probe("codegen.string_add", {"key": "mcp_probe_key", "value": "probe"}, True)
+
+    def test_codegen_string_remove(self):
+        self._probe("codegen.string_remove", {"key": "nonexistent_zz"}, False)
+
+    def test_codegen_strings_export_csv(self):
+        self._probe("codegen.strings_export_csv", {"out": "build/mcp/test/work/strings.csv"}, True)
+
+    def test_codegen_strings_report(self):
+        self._probe("codegen.strings_report", {}, True)
+
+    def test_codegen_vector_icon(self):
+        self._probe("codegen.vector_icon", {"name": "mcp_probe_icon"}, True)
+
+    def test_docs_checklist(self):
+        self._probe("docs.checklist", {"path": "docs"}, True)
+
+    def test_docs_code_blocks(self):
+        self._probe("docs.code_blocks", {"path": "tools/mcp/README.md"}, True)
+
+    def test_docs_concat(self):
+        self._probe("docs.concat", {"paths": ["docs/BUILD.md", "docs/TOOLS.md"], "out": "build/mcp/test/work/concat.md"}, True)
+
+    def test_docs_dead_files(self):
+        self._probe("docs.dead_files", {}, True)
+
+    def test_docs_frontmatter(self):
+        self._probe("docs.frontmatter", {"path": "docs/BUILD.md"}, True)
+
+    def test_docs_glossary(self):
+        self._probe("docs.glossary", {}, True)
+
+    def test_docs_index_build(self):
+        self._probe("docs.index_build", {"out": "build/mcp/test/work/docs_index.json"}, True)
+
+    def test_docs_links(self):
+        self._probe("docs.links", {"path": "docs/TOOLS.md"}, True)
+
+    def test_docs_list(self):
+        self._probe("docs.list", {}, True)
+
+    def test_docs_numbered(self):
+        self._probe("docs.numbered", {"path": "docs"}, True)
+
+    def test_docs_numbering_check(self):
+        self._probe("docs.numbering_check", {"path": "docs/RELEASE_PLAN.md"}, True)
+
+    def test_docs_outline(self):
+        self._probe("docs.outline", {"path": "docs/RELEASE_PLAN.md"}, True)
+
+    def test_docs_refs(self):
+        self._probe("docs.refs", {"path": "docs"}, True)
+
+    def test_docs_rename_heading(self):
+        self._probe("docs.rename_heading", {"path": "build/mcp/test/work/doc_probe.md", "old": "Title", "new": "Renamed"}, True)
+
+    def test_docs_search(self):
+        self._probe("docs.search", {"pattern": "gradle", "path": "docs"}, True)
+
+    def test_docs_split_sections(self):
+        self._probe("docs.split_sections", {"path": "build/mcp/test/work/doc_probe.md", "out_dir": "build/mcp/test/work/sections"}, True)
+
+    def test_docs_tables(self):
+        self._probe("docs.tables", {"path": "tools/mcp/README.md"}, True)
+
+    def test_docs_toc(self):
+        self._probe("docs.toc", {"path": "docs/RELEASE_PLAN.md"}, True)
+
+    def test_docs_word_freq(self):
+        self._probe("docs.word_freq", {"path": "docs/BUILD.md"}, True)
+
+    def test_effects_apply_csv(self):
+        self._probe("effects.apply_csv", {"path": "build/mcp/test/work/catalog.csv", "dry_run": True}, True)
+
+    def test_effects_catalog_csv(self):
+        self._probe("effects.catalog_csv", {"out": "build/mcp/test/work/catalog.csv"}, True)
+
+    def test_effects_copy_params_from(self):
+        self._probe("effects.copy_params_from", {"effect": "beatflash", "donor": "beatflash"}, True)
+
+    def test_effects_diff_params(self):
+        self._probe("effects.diff_params", {"a": "beatflash", "b": "beatflash"}, True)
+
+    def test_effects_duplicate(self):
+        self._probe("effects.duplicate", {"effect": "beatflash", "new_key": "mcp_probe_clone"}, True)
+
+    def test_effects_export_shaders(self):
+        self._probe("effects.export_shaders", {"out": "build/mcp/test/work/shaders", "filter": "zzz_none"}, True)
+
+    def test_effects_get_shader(self):
+        self._probe("effects.get_shader", {"effect": "beatflash"}, True)
+
+    def test_effects_import_shader(self):
+        self._probe("effects.import_shader", {"effect": "beatflash", "path": "build/mcp/test/work/probe.sksl"}, True)
+
+    def test_effects_pack_report(self):
+        self._probe("effects.pack_report", {}, True)
+
+    def test_effects_param_stats(self):
+        self._probe("effects.param_stats", {}, True)
+
+    def test_effects_params_uniform_check(self):
+        self._probe("effects.params_uniform_check", {"effect": "beatflash"}, True)
+
+    def test_effects_rename_uniform(self):
+        self._probe("effects.rename_uniform", {"effect": "beatflash", "old": "zzz_absent", "new": "yyy_absent"}, True)
+
+    def test_effects_set_default(self):
+        self._probe("effects.set_default", {"effect": "beatflash", "param": "zzz_absent", "value": "1"}, False)
+
+    def test_effects_set_meta(self):
+        self._probe("effects.set_meta", {"effect": "beatflash", "description": "probe"}, True)
+
+    def test_effects_set_range(self):
+        self._probe("effects.set_range", {"effect": "beatflash", "param": "zzz_absent"}, False)
+
+    def test_effects_set_shader(self):
+        self._probe("effects.set_shader", {"effect": "beatflash", "sksl": "bad"}, False)
+
+    def test_effects_shader_scan(self):
+        self._probe("effects.shader_scan", {}, True)
+
+    def test_effects_shader_stats_all(self):
+        self._probe("effects.shader_stats_all", {}, True)
+
+    def test_effects_since_report(self):
+        self._probe("effects.since_report", {}, True)
+
+    def test_effects_suggest(self):
+        self._probe("effects.suggest", {"intent": "glow blur"}, True)
+
+    def test_effects_uniform_list(self):
+        self._probe("effects.uniform_list", {"effect": "beatflash"}, True)
+
+    def test_effects_usage_in_scenes(self):
+        self._probe("effects.usage_in_scenes", {"effect": "beatflash"}, True)
+
+    def test_effects_validate_full(self):
+        self._probe("effects.validate_full", {}, True)
+
+    def test_image_adjust(self):
+        self._probe("image.adjust", {"path": "build/mcp/test/work/img_probe.png", "brightness": 1.2, "out": "build/mcp/test/work/adj.png"}, True)
+
+    def test_image_border(self):
+        self._probe("image.border", {"path": "build/mcp/test/work/img_probe.png", "out": "build/mcp/test/work/bordered.png"}, True)
+
+    def test_image_compare(self):
+        self._probe("image.compare", {"a": "build/mcp/test/work/img_probe.png", "b": "build/mcp/test/work/img_probe.png"}, True)
+
+    def test_image_composite(self):
+        self._probe("image.composite", {"base": "build/mcp/test/work/img_probe.png", "overlay": "build/mcp/test/work/img_probe.png", "out": "build/mcp/test/work/compos.png"}, True)
+
+    def test_image_convert(self):
+        self._probe("image.convert", {"path": "build/mcp/test/work/img_probe.png", "out": "build/mcp/test/work/conv.jpg"}, True)
+
+    def test_image_crop(self):
+        self._probe("image.crop", {"path": "build/mcp/test/work/img_probe.png", "left": 0, "top": 0, "width": 40, "height": 40, "out": "build/mcp/test/work/crop.png"}, True)
+
+    def test_image_dominant_colors(self):
+        self._probe("image.dominant_colors", {"path": "build/mcp/test/work/img_probe.png"}, True)
+
+    def test_image_filter(self):
+        self._probe("image.filter", {"path": "build/mcp/test/work/img_probe.png", "op": "grayscale", "out": "build/mcp/test/work/gray.png"}, True)
+
+    def test_image_gif_info(self):
+        self._probe("image.gif_info", {"path": "build/mcp/test/work/anim.gif"}, True)
+
+    def test_image_info(self):
+        self._probe("image.info", {"path": "build/mcp/test/work/img_probe.png"}, True)
+
+    def test_image_mirror_pack(self):
+        self._probe("image.mirror_pack", {"path": "build/mcp/test/work/img_probe.png", "name": "mirror.png"}, True)
+
+    def test_image_resize(self):
+        self._probe("image.resize", {"path": "build/mcp/test/work/img_probe.png", "scale": 0.5, "out": "build/mcp/test/work/small.png"}, True)
+
+    def test_image_rotate(self):
+        self._probe("image.rotate", {"path": "build/mcp/test/work/img_probe.png", "degrees": 10, "out": "build/mcp/test/work/rot.png"}, True)
+
+    def test_image_split_grid(self):
+        self._probe("image.split_grid", {"path": "build/mcp/test/work/img_probe.png", "cols": 2, "rows": 2, "out_dir": "build/mcp/test/work/grid"}, True)
+
+    def test_image_ssim(self):
+        self._probe("image.ssim", {"a": "build/mcp/test/work/img_probe.png", "b": "build/mcp/test/work/img_probe.png"}, True)
+
+    def test_image_stats(self):
+        self._probe("image.stats", {"path": "build/mcp/test/work/img_probe.png"}, True)
+
+    def test_image_thumbnail_grid(self):
+        self._probe("image.thumbnail_grid", {"paths": ["build/mcp/test/work/img_probe.png", "build/mcp/test/work/img_probe.png"], "out": "build/mcp/test/work/sheet.png"}, True)
+
+    def test_json_array_ops(self):
+        self._probe("json.array_ops", {"path": "build/mcp/test/work/arr.json", "op": "count"}, True)
+
+    def test_json_count_files(self):
+        self._probe("json.count_files", {"path": "tools/mcp"}, True)
+
+    def test_json_delete_key(self):
+        self._probe("json.delete_key", {"path": "build/mcp/test/work/del.json", "query": "gone"}, False)
+
+    def test_json_diff(self):
+        self._probe("json.diff", {"a": "shared/assets/effects/index.json", "b": "shared/assets/effects/index.json"}, True)
+
+    def test_json_find(self):
+        self._probe("json.find", {"path": "shared/assets/effects/index.json", "value": "blur"}, True)
+
+    def test_json_format(self):
+        self._probe("json.format", {"path": "build/mcp/test/work/fmt.json", "indent": 2}, True)
+
+    def test_json_from_csv(self):
+        self._probe("json.from_csv", {"path": "build/mcp/test/work/catalog.csv", "out": "build/mcp/test/work/fromcsv.json"}, True)
+
+    def test_json_from_yaml(self):
+        self._probe("json.from_yaml", {"path": "build/mcp/test/work/probe.yml", "out": "build/mcp/test/work/probe.json"}, True)
+
+    def test_json_merge(self):
+        self._probe("json.merge", {"target": "build/mcp/test/work/merge.json", "source": "build/mcp/test/work/merge2.json"}, True)
+
+    def test_json_paths(self):
+        self._probe("json.paths", {"path": "build/mcp/test/work/fmt.json"}, True)
+
+    def test_json_read(self):
+        self._probe("json.read", {"path": "shared/assets/effects/index.json"}, True)
+
+    def test_json_schema_infer(self):
+        self._probe("json.schema_infer", {"path": "build/mcp/test/work/rows.json"}, True)
+
+    def test_json_to_csv(self):
+        self._probe("json.to_csv", {"path": "build/mcp/test/work/rows.json", "out": "build/mcp/test/work/rows.csv"}, True)
+
+    def test_json_to_yaml(self):
+        self._probe("json.to_yaml", {"path": "build/mcp/test/work/fmt.json", "out": "build/mcp/test/work/fmt.yml"}, True)
+
+    def test_json_validate(self):
+        self._probe("json.validate", {"path": "shared/assets/effects/index.json"}, True)
+
+    def test_json_write(self):
+        self._probe("json.write", {"path": "build/mcp/test/work/wr.json", "data": {"k": [1, 2]}}, True)
+
+    def test_kotlin_fun_name_dupes(self):
+        self._probe("kotlin.fun_name_dupes", {}, True)
+
+    def test_project_api_usage_scan(self):
+        self._probe("project.api_usage_scan", {"symbol": "EditorState"}, True)
+
+    def test_project_colors(self):
+        self._probe("project.colors", {}, True)
+
+    def test_project_compose_screens(self):
+        self._probe("project.compose_screens", {"max": 20}, True)
+
+    def test_project_cpp_inventory(self):
+        self._probe("project.cpp_inventory", {}, True)
+
+    def test_project_desktop_entry(self):
+        self._probe("project.desktop_entry", {}, True)
+
+    def test_project_drawables(self):
+        self._probe("project.drawables", {}, True)
+
+    def test_project_enum_values(self):
+        self._probe("project.enum_values", {"name": "nonexistent_enum"}, False)
+
+    def test_project_function_signatures(self):
+        self._probe("project.function_signatures", {"path": "shared/kotlin/app/absentmotion/ui/editor/Preview.kt", "max": 20}, True)
+
+    def test_project_imports_map(self):
+        self._probe("project.imports_map", {"path": "shared/kotlin/app/absentmotion/ui/editor/Preview.kt"}, True)
+
+    def test_project_ios_targets(self):
+        self._probe("project.ios_targets", {}, True)
+
+    def test_project_kotlin_inventory(self):
+        self._probe("project.kotlin_inventory", {}, True)
+
+    def test_project_kotlin_packages(self):
+        self._probe("project.kotlin_packages", {}, True)
+
+    def test_project_kotlin_version_refs(self):
+        self._probe("project.kotlin_version_refs", {}, True)
+
+    def test_project_loc_by_package(self):
+        self._probe("project.loc_by_package", {}, True)
+
+    def test_project_manifest_tools_scan(self):
+        self._probe("project.manifest_tools_scan", {}, True)
+
+    def test_project_media_assets(self):
+        self._probe("project.media_assets", {}, True)
+
+    def test_project_sealed_children(self):
+        self._probe("project.sealed_children", {"name": "nonexistent_sealed"}, False)
+
+    def test_project_string_usages(self):
+        self._probe("project.string_usages", {"key": "app_name"}, True)
+
+    def test_project_tests_inventory(self):
+        self._probe("project.tests_inventory", {"base": "shared/kotlin"}, True)
+
+    def test_project_themes_scan(self):
+        self._probe("project.themes_scan", {}, True)
+
+    def test_project_unreferenced_funs(self):
+        self._probe("project.unreferenced_funs", {"max": 10}, True)
+
+    def test_recipe_run(self):
+        self._probe("recipe.run", {"name": "nonexistent_recipe"}, False)
+
+    def test_recipe_search(self):
+        self._probe("recipe.search", {"query": "reference"}, True)
+
+    def test_reference_brightness_transfer(self):
+        self._probe("reference.brightness_transfer", {"reference": "build/mcp/test/work/img_probe.png", "target": "build/mcp/test/work/img_probe.png", "out": "build/mcp/test/work/bright.png"}, True)
+
+    def test_reference_color_distance(self):
+        self._probe("reference.color_distance", {"a": "build/mcp/test/work/img_probe.png", "b": "build/mcp/test/work/img_probe.png"}, True)
+
+    def test_reference_crop_fraction(self):
+        self._probe("reference.crop_fraction", {"path": "build/mcp/test/work/img_probe.png", "right": 0.5, "bottom": 0.5, "out": "build/mcp/test/work/cropf.png"}, True)
+
+    def test_reference_edge_density(self):
+        self._probe("reference.edge_density", {"path": "build/mcp/test/work/img_probe.png"}, True)
+
+    def test_reference_frame_pair_score(self):
+        self._probe("reference.frame_pair_score", {"a": "build/mcp/test/work/img_probe.png", "b": "build/mcp/test/work/img_probe.png"}, True)
+
+    def test_reference_grid_stats(self):
+        self._probe("reference.grid_stats", {"path": "build/mcp/test/work/img_probe.png"}, True)
+
+    def test_reference_mean_color(self):
+        self._probe("reference.mean_color", {"path": "build/mcp/test/work/img_probe.png"}, True)
+
+    def test_reference_median_stack(self):
+        self._probe("reference.median_stack", {"paths": ["build/mcp/test/work/img_probe.png", "build/mcp/test/work/img_probe.png", "build/mcp/test/work/img_probe.png"], "out": "build/mcp/test/work/median.png"}, True)
+
+    def test_reference_mirror_pair(self):
+        self._probe("reference.mirror_pair", {"a": "build/mcp/test/work/img_probe.png", "b": "build/mcp/test/work/img_probe.png", "out_dir": "build/mcp/test/work/pair"}, True)
+
+    def test_reference_offset_find(self):
+        self._probe("reference.offset_find", {"a": "build/mcp/test/work/img_probe.png", "b": "build/mcp/test/work/img_probe.png"}, True)
+
+    def test_reference_palette_transfer(self):
+        self._probe("reference.palette_transfer", {"reference": "build/mcp/test/work/img_probe.png", "target": "build/mcp/test/work/img_probe.png", "out": "build/mcp/test/work/pal.png"}, True)
+
+    def test_reference_sequence_ssim(self):
+        self._probe("reference.sequence_ssim", {"paths": ["build/mcp/test/work/img_probe.png", "build/mcp/test/work/img_probe.png"], "max": 2}, True)
+
+    def test_reference_shot_boundaries(self):
+        self._probe("reference.shot_boundaries", {"paths": ["build/mcp/test/work/img_probe.png", "build/mcp/test/work/img_probe.png"], "threshold": 0.9}, True)
+
+    def test_reference_stills_report(self):
+        self._probe("reference.stills_report", {"dir": "build/mcp/test/work", "glob": "img_probe.png"}, True)
+
+    def test_reference_zoom_crop(self):
+        self._probe("reference.zoom_crop", {"path": "build/mcp/test/work/img_probe.png", "out": "build/mcp/test/work/zoom.png"}, True)
+
+    def test_release_branch_status(self):
+        self._probe("release.branch_status", {}, True)
+
+    def test_release_changelog_append(self):
+        self._probe("release.changelog_append", {"text": "probe bullet for tests", "version": "5.6.4"}, True)
+
+    def test_release_changelog_untagged(self):
+        self._probe("release.changelog_untagged", {}, True)
+
+    def test_release_changelog_versions(self):
+        self._probe("release.changelog_versions", {}, True)
+
+    def test_release_consistency_check(self):
+        self._probe("release.consistency_check", {}, True)
+
+    def test_release_hotfix_plan(self):
+        self._probe("release.hotfix_plan", {}, True)
+
+    def test_release_license_report_md(self):
+        self._probe("release.license_report_md", {"out": "build/mcp/test/work/licenses.md"}, True)
+
+    def test_release_notes_draft(self):
+        self._probe("release.notes_draft", {}, True)
+
+    def test_release_rollout_plan(self):
+        self._probe("release.rollout_plan", {}, True)
+
+    def test_release_store_assets_check(self):
+        self._probe("release.store_assets_check", {}, True)
+
+    def test_release_tag_preview(self):
+        self._probe("release.tag_preview", {}, True)
+
+    def test_release_version_set(self):
+        self._probe("release.version_set", {"version_name": "5.6.4", "version_code": 999998}, True)
+
+    def test_release_version_suggest(self):
+        self._probe("release.version_suggest", {}, True)
+
+    def test_release_whats_new_strings(self):
+        self._probe("release.whats_new_strings", {}, True)
+
+    def test_render_bar_chart(self):
+        self._probe("render.bar_chart", {"values": [1, 2, 3], "out": "build/mcp/test/work/bars.png"}, True)
+
+    def test_render_batch_convert(self):
+        self._probe("render.batch_convert", {"dir": "build/mcp/test/work", "glob": "img_probe.png", "out_dir": "build/mcp/test/work/conv", "format": "jpg"}, True)
+
+    def test_render_blank_frame(self):
+        self._probe("render.blank_frame", {"out": "build/mcp/test/work/blank.png"}, True)
+
+    def test_render_checker_frame(self):
+        self._probe("render.checker_frame", {"out": "build/mcp/test/work/checker.png"}, True)
+
+    def test_render_color_ramp(self):
+        self._probe("render.color_ramp", {"colors": ["#000000", "#ffffff"], "out": "build/mcp/test/work/ramp.png"}, True)
+
+    def test_render_filmstrip(self):
+        self._probe("render.filmstrip", {"paths": ["build/mcp/test/work/img_probe.png", "build/mcp/test/work/img_probe.png"], "out": "build/mcp/test/work/strip.png"}, True)
+
+    def test_render_frame_diff_series(self):
+        self._probe("render.frame_diff_series", {"dir": "build/mcp/test/work", "glob": "img_probe.png"}, True)
+
+    def test_render_frame_number_overlay(self):
+        self._probe("render.frame_number_overlay", {"dir": "build/mcp/test/work", "glob": "img_probe.png", "out_dir": "build/mcp/test/work/numbered"}, True)
+
+    def test_render_frame_stats_series(self):
+        self._probe("render.frame_stats_series", {"dir": "build/mcp/test/work", "glob": "img_probe.png"}, True)
+
+    def test_render_frames_to_gif(self):
+        self._probe("render.frames_to_gif", {"paths": ["build/mcp/test/work/img_probe.png", "build/mcp/test/work/img_probe.png"], "out": "build/mcp/test/work/anim.gif"}, True)
+
+    def test_render_gif_to_frames(self):
+        self._probe("render.gif_to_frames", {"path": "build/mcp/test/work/anim.gif", "out_dir": "build/mcp/test/work/gifframes"}, True)
+
+    def test_render_gradient_frame(self):
+        self._probe("render.gradient_frame", {"out": "build/mcp/test/work/grad.png"}, True)
+
+    def test_render_histogram_png(self):
+        self._probe("render.histogram_png", {"path": "build/mcp/test/work/img_probe.png", "out": "build/mcp/test/work/hist.png"}, True)
+
+    def test_render_letterbox(self):
+        self._probe("render.letterbox", {"path": "build/mcp/test/work/img_probe.png", "out": "build/mcp/test/work/lb.png"}, True)
+
+    def test_render_line_chart(self):
+        self._probe("render.line_chart", {"series": [[1, 2, 3], [3, 2, 1]], "out": "build/mcp/test/work/lines.png"}, True)
+
+    def test_render_noise_frame(self):
+        self._probe("render.noise_frame", {"out": "build/mcp/test/work/noise.png"}, True)
+
+    def test_render_safe_area(self):
+        self._probe("render.safe_area", {"path": "build/mcp/test/work/img_probe.png", "out": "build/mcp/test/work/safe.png"}, True)
+
+    def test_render_ssim_series(self):
+        self._probe("render.ssim_series", {"paths": ["build/mcp/test/work/img_probe.png"], "reference": "build/mcp/test/work/img_probe.png"}, True)
+
+    def test_render_text_watermark(self):
+        self._probe("render.text_watermark", {"path": "build/mcp/test/work/img_probe.png", "text": "probe", "out": "build/mcp/test/work/wm.png"}, True)
+
+    def test_render_vignette(self):
+        self._probe("render.vignette", {"path": "build/mcp/test/work/img_probe.png", "out": "build/mcp/test/work/vig.png"}, True)
+
+    def test_repo_authors_stats(self):
+        self._probe("repo.authors_stats", {}, True)
+
+    def test_repo_big_files(self):
+        self._probe("repo.big_files", {"min_kb": 1, "top": 5}, True)
+
+    def test_repo_blame(self):
+        self._probe("repo.blame", {"path": "docs/BUILD.md"}, True)
+
+    def test_repo_branch_create(self):
+        self._probe("repo.branch_create", {"name": "mcp-probe-branch"}, True)
+
+    def test_repo_branch_delete(self):
+        self._probe("repo.branch_delete", {"name": "mcp-probe-branch"}, True)
+
+    def test_repo_branch_list(self):
+        self._probe("repo.branch_list", {}, True)
+
+    def test_repo_cherry_pick(self):
+        self._probe("repo.cherry_pick", {"sha": "nonexistent0000"}, False)
+
+    def test_repo_commit(self):
+        tool = REGISTRY.get("repo.commit")
+        self.assertIn("message", tool.schema["required"])
+        self.assertIn("paths", tool.schema["properties"])
+
+    def test_repo_commit_frequency(self):
+        self._probe("repo.commit_frequency", {}, True)
+
+    def test_repo_commit_lint(self):
+        self._probe("repo.commit_lint", {"message": "MCP: probe message"}, True)
+
+    def test_repo_conflict_scan(self):
+        self._probe("repo.conflict_scan", {}, True)
+
+    def test_repo_copy_file(self):
+        self._probe("repo.copy_file", {"from": "docs/BUILD.md", "to": "build/mcp/test/work/copy.md"}, True)
+
+    def test_repo_count_pattern(self):
+        self._probe("repo.count_pattern", {"pattern": "gradle", "path": "docs", "glob": "*.md"}, True)
+
+    def test_repo_delete_file(self):
+        self._probe("repo.delete_file", {"path": "build/mcp/test/work/copy.md"}, True)
+
+    def test_repo_duplicate_files(self):
+        self._probe("repo.duplicate_files", {"path": "shared/assets", "min_kb": 1, "max": 5}, True)
+
+    def test_repo_empty_dirs(self):
+        self._probe("repo.empty_dirs", {}, True)
+
+    def test_repo_encoding_scan(self):
+        self._probe("repo.encoding_scan", {"path": "tools/mcp", "max": 5}, True)
+
+    def test_repo_ensure_dir(self):
+        self._probe("repo.ensure_dir", {"path": "build/mcp/test/work/ensure"}, True)
+
+    def test_repo_exists_at_ref(self):
+        self._probe("repo.exists_at_ref", {"path": "docs/BUILD.md"}, True)
+
+    def test_repo_file_history(self):
+        self._probe("repo.file_history", {"path": "docs/BUILD.md", "count": 3}, True)
+
+    def test_repo_git_checkout(self):
+        self._probe("repo.git_checkout", {"ref": "mcp-probe-missing"}, False)
+
+    def test_repo_git_clean_list(self):
+        self._probe("repo.git_clean_list", {}, True)
+
+    def test_repo_git_diff(self):
+        self._probe("repo.git_diff", {"base": "HEAD", "target": "HEAD"}, True)
+
+    def test_repo_git_fetch(self):
+        tool = REGISTRY.get("repo.git_fetch")
+        self.assertFalse(tool.read_only)
+        self.assertIn("remote", tool.schema["properties"])
+
+    def test_repo_git_grep(self):
+        self._probe("repo.git_grep", {"pattern": "gradle", "glob": "*.md", "max": 5}, True)
+
+    def test_repo_git_head(self):
+        self._probe("repo.git_head", {}, True)
+
+    def test_repo_git_log(self):
+        self._probe("repo.git_log", {"count": 2}, True)
+
+    def test_repo_git_pull(self):
+        tool = REGISTRY.get("repo.git_pull")
+        self.assertFalse(tool.read_only)
+
+    def test_repo_git_remote_list(self):
+        self._probe("repo.git_remote_list", {}, True)
+
+    def test_repo_git_restore(self):
+        tool = REGISTRY.get("repo.git_restore")
+        self.assertFalse(tool.read_only)
+
+    def test_repo_git_show(self):
+        self._probe("repo.git_show", {"sha": "HEAD"}, True)
+
+    def test_repo_git_stash(self):
+        self._probe("repo.git_stash", {"action": "list"}, True)
+
+    def test_repo_jsonl_append(self):
+        self._probe("repo.jsonl_append", {"record": {"probe": 1}}, True)
+
+    def test_repo_jsonl_tail(self):
+        self._probe("repo.jsonl_tail", {"path": "build/mcp/work/notes.jsonl", "count": 2}, True)
+
+    def test_repo_line_endings_scan(self):
+        self._probe("repo.line_endings_scan", {"path": "tools/mcp", "glob": "*.py"}, True)
+
+    def test_repo_long_files(self):
+        self._probe("repo.long_files", {"glob": "*.py", "path": "tools/mcp", "top": 5}, True)
+
+    def test_repo_merge_base(self):
+        self._probe("repo.merge_base", {"a": "HEAD", "b": "HEAD"}, True)
+
+    def test_repo_move_file(self):
+        self._probe("repo.move_file", {"from": "build/mcp/test/work/copy2.md", "to": "build/mcp/test/work/copy3.md"}, True)
+
+    def test_repo_path_exists(self):
+        self._probe("repo.path_exists", {"path": "docs"}, True)
+
+    def test_repo_pr_draft(self):
+        self._probe("repo.pr_draft", {}, True)
+
+    def test_repo_push(self):
+        tool = REGISTRY.get("repo.push")
+        self.assertFalse(tool.read_only)
+
+    def test_repo_read_at_ref(self):
+        self._probe("repo.read_at_ref", {"path": "docs/BUILD.md", "count": 2}, True)
+
+    def test_repo_ref_changed_files(self):
+        self._probe("repo.ref_changed_files", {}, True)
+
+    def test_repo_review_checklist(self):
+        self._probe("repo.review_checklist", {}, True)
+
+    def test_repo_snapshot_zip(self):
+        self._probe("repo.snapshot_zip", {"path": "docs", "name": "docs_probe.zip"}, True)
+
+    def test_repo_status_detail(self):
+        self._probe("repo.status_detail", {}, True)
+
+    def test_repo_tag_list(self):
+        self._probe("repo.tag_list", {}, True)
+
+    def test_repo_tree_ascii(self):
+        self._probe("repo.tree_ascii", {"depth": 2}, True)
+
+    def test_repo_worktrees(self):
+        self._probe("repo.worktrees", {}, True)
+
+    def test_runtime_audit_clear(self):
+        self._probe("runtime.audit_clear", {}, True)
+
+    def test_runtime_env_info(self):
+        self._probe("runtime.env_info", {}, True)
+
+    def test_runtime_gc_cache(self):
+        self._probe("runtime.gc_cache", {}, True)
+
+    def test_runtime_manifest_groups(self):
+        self._probe("runtime.manifest_groups", {}, True)
+
+    def test_runtime_report_md(self):
+        self._probe("runtime.report_md", {"out": "build/mcp/test/work/server_report.md"}, True)
+
+    def test_runtime_schema_dump(self):
+        self._probe("runtime.schema_dump", {"out": "build/mcp/test/work/schemas.json"}, True)
+
+    def test_runtime_self_test(self):
+        self._probe("runtime.self_test", {}, True)
+
+    def test_runtime_tool_floor(self):
+        self._probe("runtime.tool_floor", {}, True)
+
+    def test_runtime_tool_help(self):
+        self._probe("runtime.tool_help", {"name": "runtime.ping"}, True)
+
+    def test_runtime_uptime(self):
+        self._probe("runtime.uptime", {}, True)
+
+    def test_scene_add_audio(self):
+        self._probe("scene.add_audio", {"path": fresh_scene("audit"), "media": "media-1"}, True)
+
+    def test_scene_align_layers(self):
+        self._probe("scene.align_layers", {"path": fresh_scene("audit"), "layers": ["4001", "4002"], "axis": "x", "mode": "min"}, True)
+
+    def test_scene_audio_fade(self):
+        self._probe("scene.audio_fade", {"path": fresh_scene("audit"), "layer": "4001", "t1": 2}, True)
+
+    def test_scene_batch_effect_param(self):
+        self._probe("scene.batch_effect_param", {"path": fresh_scene("audit"), "effect": "zzz-none", "param": "p", "value": "1"}, False)
+
+    def test_scene_camera_set(self):
+        self._probe("scene.camera_set", {"path": fresh_scene("audit"), "layer": "4001"}, False)
+
+    def test_scene_camera_shake(self):
+        self._probe("scene.camera_shake", {"path": fresh_scene("audit"), "layer": "4001"}, False)
+
+    def test_scene_clear_parent(self):
+        self._probe("scene.clear_parent", {"path": fresh_scene("audit"), "layer": "4002"}, True)
+
+    def test_scene_clear_property(self):
+        self._probe("scene.clear_property", {"path": fresh_scene("audit"), "layer": "4001", "name": "opacity"}, False)
+
+    def test_scene_copy_layer_style(self):
+        self._probe("scene.copy_layer_style", {"path": fresh_scene("audit"), "from": "4001", "to": "4002"}, True)
+
+    def test_scene_distribute_layers(self):
+        self._probe("scene.distribute_layers", {"path": fresh_scene("audit"), "layers": ["4001", "4002"], "axis": "x", "end": 100}, True)
+
+    def test_scene_duration_from_layers(self):
+        self._probe("scene.duration_from_layers", {"path": fresh_scene("audit")}, True)
+
+    def test_scene_duration_info(self):
+        self._probe("scene.duration_info", {"path": "testdata/scenes/easing.xml"}, True)
+
+    def test_scene_effect_usage(self):
+        self._probe("scene.effect_usage", {"path": fresh_scene("audit")}, True)
+
+    def test_scene_export_keyframes_csv(self):
+        self._probe("scene.export_keyframes_csv", {"path": fresh_scene("audit"), "out": "build/mcp/test/work/kf.csv"}, True)
+
+    def test_scene_get_property(self):
+        self._probe("scene.get_property", {"path": fresh_scene("audit"), "layer": "4001", "name": "opacity"}, "tolerant")
+
+    def test_scene_hold_property(self):
+        self._probe("scene.hold_property", {"path": fresh_scene("audit"), "layer": "4001", "name": "opacity", "value": 0.5, "t1": 1}, True)
+
+    def test_scene_keyframe_times(self):
+        self._probe("scene.keyframe_times", {"path": "testdata/scenes/easing.xml", "layer": "1"}, "tolerant")
+
+    def test_scene_layer_tags_summary(self):
+        self._probe("scene.layer_tags_summary", {"path": fresh_scene("audit")}, True)
+
+    def test_scene_normalize_ids(self):
+        self._probe("scene.normalize_ids", {"path": fresh_scene("audit")}, True)
+
+    def test_scene_offset_layer(self):
+        self._probe("scene.offset_layer", {"path": fresh_scene("audit"), "layer": "4001", "dx": 5, "dy": 5}, True)
+
+    def test_scene_parent_chain(self):
+        self._probe("scene.parent_chain", {"path": fresh_scene("audit"), "layer": "4001"}, True)
+
+    def test_scene_ramp_property(self):
+        self._probe("scene.ramp_property", {"path": fresh_scene("audit"), "layer": "4001", "name": "opacity", "a": 0, "b": 1, "t1": 1}, True)
+
+    def test_scene_remove_effect_everywhere(self):
+        self._probe("scene.remove_effect_everywhere", {"path": fresh_scene("audit"), "effect": "zzz-none"}, True)
+
+    def test_scene_reverse_keyframes(self):
+        self._probe("scene.reverse_keyframes", {"path": "testdata/scenes/easing.xml", "layer": "1", "name": "opacity"}, "tolerant")
+
+    def test_scene_set_background(self):
+        self._probe("scene.set_background", {"path": fresh_scene("audit"), "color": "#101010"}, True)
+
+    def test_scene_set_font(self):
+        self._probe("scene.set_font", {"path": fresh_scene("audit"), "layer": "4001"}, False)
+
+    def test_scene_set_layer_range(self):
+        self._probe("scene.set_layer_range", {"path": fresh_scene("audit"), "layer": "4001", "start": 0, "end": 4000}, True)
+
+    def test_scene_set_parent(self):
+        self._probe("scene.set_parent", {"path": fresh_scene("audit"), "layer": "4002", "parent": "4001"}, True)
+
+    def test_scene_set_property(self):
+        self._probe("scene.set_property", {"path": fresh_scene("audit"), "layer": "4001", "name": "opacity", "value": "0.5"}, True)
+
+    def test_scene_set_text(self):
+        self._probe("scene.set_text", {"path": fresh_scene("audit"), "layer": "4001", "text": "x"}, False)
+
+    def test_scene_set_visibility(self):
+        self._probe("scene.set_visibility", {"path": fresh_scene("audit"), "layer": "4002", "hidden": True}, True)
+
+    def test_scene_snapshot(self):
+        self._probe("scene.snapshot", {"path": fresh_scene("audit")}, True)
+
+    def test_scene_sort_layers(self):
+        self._probe("scene.sort_layers", {"path": fresh_scene("audit"), "key": "id"}, True)
+
+    def test_scene_swap_layers(self):
+        self._probe("scene.swap_layers", {"path": fresh_scene("audit"), "a": "4001", "b": "4002"}, True)
+
+    def test_scene_time_shift_layer(self):
+        self._probe("scene.time_shift_layer", {"path": fresh_scene("audit"), "layer": "4001", "delta_ms": 100}, True)
+
+    def test_scene_wave_property(self):
+        self._probe("scene.wave_property", {"path": fresh_scene("audit"), "layer": "4001", "name": "opacity", "t1": 1}, True)
+
+    def test_search_everything(self):
+        self._probe("search.everything", {"query": "gradle"}, True)
+
+    def test_search_files_by_name(self):
+        self._probe("search.files_by_name", {"needle": "gradle"}, True)
+
+    def test_search_symbols(self):
+        self._probe("search.symbols", {"name": "EditorState"}, True)
+
+    def test_text_case(self):
+        self._probe("text.case", {"text": "HelloWorld", "style": "snake"}, True)
+
+    def test_text_columns(self):
+        self._probe("text.columns", {"path": "build/mcp/test/work/catalog.csv"}, True)
+
+    def test_text_count(self):
+        self._probe("text.count", {"path": "docs/BUILD.md", "needle": "gradle"}, True)
+
+    def test_text_decode(self):
+        self._probe("text.decode", {"encoded": "aGVsbG8="}, True)
+
+    def test_text_diff(self):
+        self._probe("text.diff", {"a": "docs/BUILD.md", "text": "x"}, True)
+
+    def test_text_edit_lines(self):
+        self._probe("text.edit_lines", {"path": "build/mcp/test/work/doc_probe.md", "start": 4, "text": "probe"}, True)
+
+    def test_text_encode(self):
+        self._probe("text.encode", {"text": "hello"}, True)
+
+    def test_text_escape(self):
+        self._probe("text.escape", {"text": "a<b>", "mode": "html"}, True)
+
+    def test_text_extract(self):
+        self._probe("text.extract", {"path": "docs/BUILD.md", "pattern": "gradle"}, True)
+
+    def test_text_hash(self):
+        self._probe("text.hash", {"text": "hello"}, True)
+
+    def test_text_long_lines(self):
+        self._probe("text.long_lines", {"path": "tools/mcp", "glob": "*.py", "max": 5}, True)
+
+    def test_text_prepend_append(self):
+        self._probe("text.prepend_append", {"path": "build/mcp/test/work/doc_probe.md", "text": "tail"}, True)
+
+    def test_text_replace(self):
+        self._probe("text.replace", {"path": "build/mcp/test/work/doc_probe.md", "pattern": "second line", "replacement": "renamed line"}, True)
+
+    def test_text_replace_many(self):
+        self._probe("text.replace_many", {"path": "build/mcp/test/work/doc_probe.md", "pairs": [{"old": "edited", "new": "final"}]}, True)
+
+    def test_text_search_files(self):
+        self._probe("text.search_files", {"pattern": "gradle", "path": "docs", "glob": "*.md", "max": 5}, True)
+
+    def test_text_slug(self):
+        self._probe("text.slug", {"text": "Hello World"}, True)
+
+    def test_text_stats(self):
+        self._probe("text.stats", {"text": "hello"}, True)
+
+    def test_text_template(self):
+        self._probe("text.template", {"template": "a {x}", "vars": {"x": 1}}, True)
+
+    def test_text_transform_lines(self):
+        self._probe("text.transform_lines", {"path": "build/mcp/test/work/doc_probe.md", "op": "trim"}, True)
+
+    def test_text_uuid(self):
+        self._probe("text.uuid", {}, True)
+
+    def test_text_whitespace_scan(self):
+        self._probe("text.whitespace_scan", {"path": "tools/mcp", "glob": "*.py", "max": 5}, True)
+
+    def test_text_wrap(self):
+        self._probe("text.wrap", {"text": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word "}, True)
+
+    def test_toml_parse_check(self):
+        self._probe("toml.parse_check", {"path": "tools"}, True)
+
+    def test_xml_parse_check(self):
+        self._probe("xml.parse_check", {"path": "shared/assets"}, True)
+
+    def test_yaml_parse_check(self):
+        self._probe("yaml.parse_check", {"path": ".github"}, True)
+
+    def test_benchmark_run(self):
+        res = call("benchmark.run", pipeline="baseline_bilinear", name="test_base", limit=4)
+        self.assertEqual(res["cases_count"], 4)
+        self.assertEqual(res["videos_count"], 5)
+        self.assertIn("sad", res["summary"])
+        self.assertIn("flicker_l1", res["summary"])
+
+    def test_benchmark_compare(self):
+        call("benchmark.run", pipeline="baseline_bilinear", name="test_cmp_a", limit=4)
+        call("benchmark.run", pipeline="guided_refine", name="test_cmp_b", limit=4)
+        cmp_res = call("benchmark.compare", before="test_cmp_a", after="test_cmp_b")
+        self.assertLess(cmp_res["deltas"]["sad"]["delta_pct"], 0.0)
+        self.assertIn("sad_reduced_25pct", cmp_res["gates"])
+
+    def test_benchmark_report(self):
+        call("benchmark.run", pipeline="baseline_bilinear", name="test_rep_a", limit=4)
+        call("benchmark.run", pipeline="guided_refine", name="test_rep_b", limit=4)
+        rep = call("benchmark.report", run="test_rep_b", compare_to="test_rep_a", output="test_report.md")
+        self.assertTrue((ROOT / rep["path"]).is_file())
+        text = (ROOT / rep["path"]).read_text(encoding="utf-8")
+        self.assertIn("Acceptance Gates", text)
+    def test_discord_config(self):
+        from unittest.mock import patch
+        with patch.dict(os.environ, {"DISCORD_BOT_TOKEN": ""}, clear=False):
+            result = call("discord.config")
+            self.assertEqual(result["guild_id"], "1566601705691549739")
+            self.assertEqual(result["channel_id"], "1583978551533895690")
+            self.assertFalse(result["has_token"])
+
+    def test_discord_clips_scan(self):
+        from io import BytesIO
+        from unittest.mock import patch
+        from amcp import discord_ops
+        messages = [
+            {
+                "id": "200",
+                "timestamp": "2026-12-20T10:00:00Z",
+                "author": {"username": "editor"},
+                "content": "pack https://mega.nz/file/abc#key and https://www.mediafire.com/file/xyz/clip.mp4/file",
+                "attachments": [
+                    {"filename": "clip.mp4", "url": "https://cdn.discordapp.com/attachments/1/2/clip.mp4", "size": 1234},
+                    {"filename": "thumb.png", "url": "https://cdn.discordapp.com/attachments/1/2/thumb.png", "content_type": "image/png"},
+                ],
+                "embeds": [{"description": "mirror https://gofile.io/d/abcd12"}],
+            }
+        ]
+        class FakeResp(BytesIO):
+            def __enter__(self):
+                return self
+            def __exit__(self, *exc):
+                return False
+        with patch.dict(os.environ, {"DISCORD_BOT_TOKEN": "fake-token"}, clear=False):
+            with patch.object(discord_ops, "_http_open", lambda req, timeout=30: FakeResp(json.dumps(messages).encode("utf-8"))):
+                result = call("discord.clips_scan", limit=10, max_pages=1)
+        self.assertEqual(result["messages_scanned"], 1)
+        self.assertEqual(result["count"], 4)
+        sources = {c["source"] for c in result["clips"]}
+        self.assertEqual(sources, {"attachment", "mega", "mediafire", "gofile"})
+
+    def _ai_rt_fixture(self, name, framework="onnx"):
+        import hashlib
+        from amcp import ai_runtime_ops
+        data = f"fake-{name}".encode("utf-8")
+        digest = hashlib.sha256(data).hexdigest()
+        call("ai_rt.models", action="register", name=name, task="test", url="https://example.invalid/m.bin", sha256=digest, size_bytes=len(data), framework=framework)
+        entry = ai_runtime_ops._find_model(ROOT, name)
+        target = ai_runtime_ops._model_file(ROOT, entry)
+        target.write_bytes(data)
+        sample = WORK / "ai_sample.png"
+        sample.parent.mkdir(parents=True, exist_ok=True)
+        sample.write_bytes(b"png")
+        return sample, digest
+
+    def test_ai_rt_models(self):
+        from io import BytesIO
+        from unittest.mock import patch
+        from amcp import ai_runtime_ops
+        import hashlib
+        body = b"model-payload-123"
+        digest = hashlib.sha256(body).hexdigest()
+        call("ai_rt.models", action="register", name="unit-model", task="cutout", url="https://example.invalid/unit.onnx", sha256=digest, size_bytes=len(body), framework="onnx")
+        class FakeResp(BytesIO):
+            def __enter__(self):
+                return self
+            def __exit__(self, *exc):
+                return False
+        with patch.object(ai_runtime_ops, "_http_open", lambda req, timeout=60: FakeResp(body)):
+            dl = call("ai_rt.models", action="download", name="unit-model")
+        self.assertEqual(dl["sha256"], digest)
+        ver = call("ai_rt.models", action="verify", name="unit-model")
+        self.assertTrue(ver["ok"])
+        listed = call("ai_rt.models", action="list")
+        self.assertGreaterEqual(listed["count"], 9)
+        rem = call("ai_rt.models", action="remove", name="unit-model")
+        self.assertTrue(rem["removed"])
+
+    def test_discord_clips_search(self):
+        from io import BytesIO
+        from unittest.mock import patch
+        from amcp import discord_ops
+        payload = {
+            "total_results": 1,
+            "messages": [
+                [
+                    {
+                        "id": "201",
+                        "hit": True,
+                        "timestamp": "2026-12-20T11:00:00Z",
+                        "author": {"username": "u"},
+                        "content": "https://drive.google.com/file/d/1A2b3C4d/view",
+                        "attachments": [],
+                        "embeds": [],
+                    }
+                ]
+            ],
+        }
+        class FakeResp(BytesIO):
+            def __enter__(self):
+                return self
+            def __exit__(self, *exc):
+                return False
+        with patch.dict(os.environ, {"DISCORD_BOT_TOKEN": "fake-token"}, clear=False):
+            with patch.object(discord_ops, "_http_open", lambda req, timeout=30: FakeResp(json.dumps(payload).encode("utf-8"))):
+                result = call("discord.clips_search", query="drive")
+        self.assertEqual(result["count"], 1)
+        self.assertEqual(result["clips"][0]["source"], "gdrive")
+
+    def test_discord_mediafire_direct(self):
+        from io import BytesIO
+        from unittest.mock import patch
+        from amcp import discord_ops
+        html = '<a class="input" href="https://download123.mediafire.com/tok/clip.mp4">Download</a>'
+        class FakeResp(BytesIO):
+            def __enter__(self):
+                return self
+            def __exit__(self, *exc):
+                return False
+        with patch.object(discord_ops, "_http_open", lambda req, timeout=30: FakeResp(html.encode("utf-8"))):
+            result = call("discord.mediafire_direct", url="https://www.mediafire.com/file/abc/clip.mp4/file")
+        self.assertEqual(result["direct_url"], "https://download123.mediafire.com/tok/clip.mp4")
+
+    def test_discord_clips_index(self):
+        call("discord.clips_index", action="reset")
+        merged = call("discord.clips_index", action="upsert", items=[
+            {"message_id": "10", "source": "mega", "url": "https://mega.nz/file/1#a", "title": "Alpha", "author": "a", "timestamp": "2026-12-19T00:00:00Z"},
+            {"message_id": "11", "source": "attachment", "url": "https://cdn.discordapp.com/11/b.mp4", "title": "Beta", "author": "b", "timestamp": "2026-12-20T00:00:00Z"},
+            {"message_id": "10", "source": "mega", "url": "https://mega.nz/file/1#a", "title": "Alpha", "author": "a", "timestamp": "2026-12-19T00:00:00Z"},
+        ])
+        self.assertEqual(merged["added"], 2)
+        self.assertEqual(merged["total"], 2)
+        listed = call("discord.clips_index", action="list", query="beta")
+        self.assertEqual(listed["count"], 1)
+        self.assertEqual(listed["items"][0]["message_id"], "11")
+        call("discord.clips_index", action="reset")
+
+    def test_discord_clip_download(self):
+        from io import BytesIO
+        from unittest.mock import patch
+        from amcp import discord_ops
+        class FakeResp(BytesIO):
+            def __enter__(self):
+                return self
+            def __exit__(self, *exc):
+                return False
+        with patch.object(discord_ops, "_http_open", lambda req, timeout=60: FakeResp(b"fake-video-bytes")):
+            result = call("discord.clip_download", url="https://cdn.discordapp.com/attachments/1/2/test_clip.mp4", filename="test_clip.mp4")
+        self.assertEqual(result["bytes"], 16)
+        self.assertTrue((ROOT / result["path"]).is_file())
+
+    def test_ai_rt_cutout(self):
+        from unittest.mock import patch
+        from amcp import ai_runtime_ops
+        sample, _ = self._ai_rt_fixture("cutout")
+        with patch.object(ai_runtime_ops, "_require_runtime", lambda fw: ["CPUExecutionProvider"]):
+            res = call("ai_rt.cutout", input=str(sample), model="cutout", quality="best", tiled=True)
+        self.assertEqual(res["task"], "cutout")
+        self.assertTrue(res["output"].endswith(".png"))
+
+    def test_ai_rt_enhance(self):
+        from unittest.mock import patch
+        from amcp import ai_runtime_ops
+        sample, _ = self._ai_rt_fixture("realesrgan-x2")
+        with patch.object(ai_runtime_ops, "_require_runtime", lambda fw: ["CPUExecutionProvider"]):
+            res = call("ai_rt.enhance", input=str(sample), scale=2)
+        self.assertEqual(res["task"], "enhance")
+
+    def test_ai_rt_denoise(self):
+        from unittest.mock import patch
+        from amcp import ai_runtime_ops
+        sample, _ = self._ai_rt_fixture("dpdfnet")
+        with patch.object(ai_runtime_ops, "_require_runtime", lambda fw: ["CPUExecutionProvider"]):
+            res = call("ai_rt.denoise", input=str(sample), strength=80)
+        self.assertEqual(res["task"], "denoise")
+
+    def test_ai_rt_interpolate(self):
+        from unittest.mock import patch
+        from amcp import ai_runtime_ops
+        sample, _ = self._ai_rt_fixture("rife")
+        with patch.object(ai_runtime_ops, "_require_runtime", lambda fw: ["CPUExecutionProvider"]):
+            res = call("ai_rt.interpolate", input=str(sample), times=2)
+        self.assertEqual(res["task"], "interpolate")
+
+    def test_ai_rt_remove_object(self):
+        from unittest.mock import patch
+        from amcp import ai_runtime_ops
+        sample, _ = self._ai_rt_fixture("migan-512")
+        with patch.object(ai_runtime_ops, "_require_runtime", lambda fw: ["CPUExecutionProvider"]):
+            res = call("ai_rt.remove_object", input=str(sample), mask=str(sample), model="migan-512")
+        self.assertEqual(res["task"], "remove_object")
+
+    def test_ai_rt_captions(self):
+        from unittest.mock import patch
+        from amcp import ai_runtime_ops
+        sample, _ = self._ai_rt_fixture("whisper-small", framework="faster-whisper")
+        with patch.object(ai_runtime_ops, "_require_runtime", lambda fw: ["CPUExecutionProvider"]):
+            res = call("ai_rt.captions", input=str(sample), language="ru")
+        self.assertEqual(res["task"], "captions")
+        self.assertTrue(res["output"].endswith(".srt"))
+    def _scene_fixture(self):
+        p = WORK / "ci_scene.xml"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text('<scene totalTime="5000"><shape id="1" label="Box" startTime="0" endTime="2500"/></scene>', encoding="utf-8")
+        return p
+
+    def test_ci_trigger(self):
+        from unittest.mock import patch
+        from amcp import ci_ops
+        with patch.object(ci_ops, "_run_gh", lambda args, cwd=None, timeout=60: "queued"):
+            res = call("ci.trigger", workflow="build.yml", ref="main")
+        self.assertEqual(res["output"], "queued")
+
+    def test_ci_status(self):
+        from unittest.mock import patch
+        from amcp import ci_ops
+        with patch.object(ci_ops, "_run_gh", lambda args, cwd=None, timeout=60: '[{"databaseId": 1, "status": "completed"}]'):
+            res = call("ci.status", limit=5)
+        self.assertEqual(res["count"], 1)
+
+    def test_ci_pr_checks(self):
+        from unittest.mock import patch
+        from amcp import ci_ops
+        with patch.object(ci_ops, "_run_gh", lambda args, cwd=None, timeout=60: '[{"name": "build", "state": "SUCCESS"}]'):
+            res = call("ci.pr_checks", pr="153")
+        self.assertEqual(res["count"], 1)
+
+    def test_ci_artifacts(self):
+        from unittest.mock import patch
+        from amcp import ci_ops
+        with patch.object(ci_ops, "_run_gh", lambda args, cwd=None, timeout=60: '{"artifacts": [{"id": 7, "name": "app.apk"}]}'):
+            res = call("ci.artifacts", run_id="123")
+        self.assertEqual(res["count"], 1)
+
+    def test_release_artifacts(self):
+        from unittest.mock import patch
+        from amcp import ci_ops
+        with patch.object(ci_ops, "_run_gh", lambda args, cwd=None, timeout=60: "downloaded"):
+            res = call("release.artifacts", pattern="*.apk")
+        self.assertEqual(res["output"], "downloaded")
+
+    def test_repo_git_pr(self):
+        from unittest.mock import patch
+        from amcp import ci_ops
+        with patch.object(ci_ops, "_run_gh", lambda args, cwd=None, timeout=60: "https://github.com/Comett1225/AbsentMotion/pull/999"):
+            res = call("repo.git_pr", action="create", base="main", title="Test PR")
+        self.assertIn("pull/999", res["url"])
+
+    def test_scene_preview(self):
+        p = self._scene_fixture()
+        res = call("scene.preview", path=str(p), output="unit_preview.html")
+        self.assertEqual(res["layers"], 1)
+        self.assertTrue((ROOT / res["output"]).is_file())
+
+    def test_scene_timeline_sheet(self):
+        p = self._scene_fixture()
+        res = call("scene.timeline_sheet", path=str(p), output="unit_timeline.svg")
+        self.assertEqual(res["layers"], 1)
+        self.assertTrue((ROOT / res["output"]).is_file())
+
+    def test_effects_preview_pack(self):
+        res = call("effects.preview_pack", effects=["blur", "glow"], output="unit_pack.html")
+        self.assertEqual(res["count"], 2)
+        self.assertTrue((ROOT / res["output"]).is_file())
+
+    def test_settings_schema(self):
+        res = call("settings.schema", max_files=50)
+        self.assertIn("keys", res)
+        self.assertIsInstance(res["keys"], dict)
+
+    def test_stress_gen(self):
+        res = call("stress.gen", preset="layers-8192", ci=True)
+        self.assertTrue((ROOT / res["path"]).is_file())
+
+    def test_stress_bench(self):
+        res = call("stress.bench", preset="layers-8192", frames=10, ci=True)
+        self.assertEqual(res["layers"], 512)
+        self.assertIn("culled_p50_ms", res)
+
+    def test_stress_report(self):
+        res = call("stress.report", ci=True, frames=6)
+        self.assertTrue((ROOT / res["json"]).is_file())
+        self.assertTrue((ROOT / res["markdown"]).is_file())
+
+    def test_stress_fuzz(self):
+        res = call("stress.fuzz", ci=True)
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["unhandled_count"], 0)
+        self.assertGreater(len(res["detected_issues"]), 0)
+
+    def test_director_plan(self):
+        edl = call("director.plan", clips=[{"path": "a.mp4", "duration_ms": 5000, "score": 0.9}], duration_ms=6000, bpm=120.0, style="dynamic", format="9:16")
+        self.assertEqual(edl["version"], 1)
+        self.assertGreater(len(edl["segments"]), 0)
+
+    def test_director_validate(self):
+        edl = call("director.plan", clips=[{"path": "a.mp4", "duration_ms": 5000, "score": 0.9}], duration_ms=6000, bpm=120.0, style="dynamic", format="9:16")
+        res = call("director.validate", edl=edl)
+        self.assertTrue(res["ok"])
+
+    def test_director_diff(self):
+        a = call("director.plan", clips=[{"path": "a.mp4", "duration_ms": 5000, "score": 0.9}], duration_ms=6000, bpm=120.0, style="dynamic", format="9:16")
+        b = call("director.plan", clips=[{"path": "a.mp4", "duration_ms": 5000, "score": 0.9}], duration_ms=6000, bpm=120.0, style="calm", format="9:16")
+        res = call("director.diff", before=a, after=b)
+        self.assertTrue(res["style_changed"])
+
+    def test_director_assemble(self):
+        edl = call("director.plan", clips=[{"path": "a.mp4", "duration_ms": 5000, "score": 0.9}], duration_ms=6000, bpm=120.0, style="dynamic", format="9:16")
+        res = call("director.assemble", edl=edl, output="unit_dir.xml")
+        self.assertTrue((ROOT / res["path"]).is_file())
+
+    def test_director_bench(self):
+        res = call("director.bench")
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["passed"], 3)
+    def test_device_install(self):
+        from unittest.mock import patch
+        from amcp import qa_ops
+        apk = WORK / "fake.apk"
+        apk.parent.mkdir(parents=True, exist_ok=True)
+        apk.write_bytes(b"apk")
+        with patch.object(qa_ops, "_run_adb", lambda args, timeout=60: "Success"):
+            res = call("device.install", apk=str(apk))
+        self.assertEqual(res["output"], "Success")
+
+    def test_device_screenshot(self):
+        from unittest.mock import patch
+        from amcp import qa_ops
+        with patch.object(qa_ops, "_run_adb", lambda args, timeout=60: ""):
+            res = call("device.screenshot", output="unit_screen.png")
+        self.assertTrue(res["path"].endswith("unit_screen.png"))
+
+    def test_device_logcat_tail(self):
+        from unittest.mock import patch
+        from amcp import qa_ops
+        with patch.object(qa_ops, "_run_adb", lambda args, timeout=60: "line1\nline2"):
+            res = call("device.logcat_tail", lines=2)
+        self.assertEqual(res["count"], 2)
+
+    def test_device_ui_dump(self):
+        from unittest.mock import patch
+        from amcp import qa_ops
+        with patch.object(qa_ops, "_run_adb", lambda args, timeout=60: ""):
+            res = call("device.ui_dump", output="unit_ui.xml")
+        self.assertTrue(res["path"].endswith("unit_ui.xml"))
+
+    def test_qa_visual_regression(self):
+        from unittest.mock import patch
+        from amcp import qa_ops
+        with patch.object(REGISTRY, "call", lambda name, args, root: {"result": {"ssim": 0.98}}):
+            res = qa_ops.qa_visual_regression(ROOT, {"actual": "a.png", "golden": "b.png", "threshold": 0.95})
+        self.assertTrue(res["ok"])
+
+    def test_crash_analyze(self):
+        trace = "java.lang.NullPointerException: boom\n    at app.absentmotion.ai.BestCutout.run(BestCutout.kt:95)"
+        res = call("crash.analyze", trace=trace, blame=False)
+        self.assertEqual(res["count"], 1)
+        self.assertIn("BestCutout.kt", str(res["suspects"][0]["repo_path"]))
+
+    def test_perf_track(self):
+        call("perf.track", action="reset")
+        r1 = call("perf.track", action="record", preset="layers-8192", p50_ms=10.0)
+        self.assertFalse(r1["regression_alert"])
+        r2 = call("perf.track", action="record", preset="layers-8192", p50_ms=12.0)
+        self.assertTrue(r2["regression_alert"])
+        chk = call("perf.track", action="check", preset="layers-8192")
+        self.assertTrue(chk["regression_alert"])
+        call("perf.track", action="reset")
+
+    def test_effects_autotest(self):
+        res = call("effects.autotest", effects=["missing_fx"])
+        self.assertEqual(res["checked"], 1)
+        self.assertEqual(res["failed"], 1)
+
+    def test_scene_diff(self):
+        a = WORK / "diff_a.xml"
+        b = WORK / "diff_b.xml"
+        a.parent.mkdir(parents=True, exist_ok=True)
+        a.write_text('<scene><shape id="1" label="A" startTime="0" endTime="100"/></scene>', encoding="utf-8")
+        b.write_text('<scene><shape id="1" label="B" startTime="0" endTime="100"/><shape id="2" label="New" startTime="0" endTime="50"/></scene>', encoding="utf-8")
+        res = call("scene.diff", before=str(a), after=str(b))
+        self.assertEqual(res["added"], ["2"])
+        self.assertEqual(len(res["changed"]), 1)
+
+    def test_scene_undo(self):
+        snap = WORK / "snap.xml"
+        tgt = WORK / "tgt.xml"
+        snap.parent.mkdir(parents=True, exist_ok=True)
+        snap.write_text("<scene/>", encoding="utf-8")
+        res = call("scene.undo", snapshot=str(snap), target=str(tgt))
+        self.assertTrue(tgt.is_file())
+        self.assertGreater(res["bytes"], 0)
+
+    def test_asset_iconset(self):
+        from PIL import Image
+        src = WORK / "icon_src.png"
+        src.parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGBA", (64, 64), (255, 0, 0, 255)).save(src)
+        res = call("asset.iconset", source=str(src))
+        self.assertEqual(res["count"], 6)
+
+    def test_runtime_onboarding(self):
+        res = call("runtime.onboarding")
+        self.assertTrue(res["ready"])
+        self.assertGreaterEqual(res["tools"], 550)
+
+    def test_changelog_check(self):
+        res = call("changelog.check", limit=5)
+        self.assertIn("missing_count", res)
+
+    def test_github_mirror_status(self):
+        from unittest.mock import patch, MagicMock
+        fake = MagicMock(returncode=0, stdout="[]")
+        with patch("subprocess.run", return_value=fake):
+            res = call("github.mirror_status")
+        self.assertEqual(res["upstream_open"], 0)
+
+    def _wav_fixture(self):
+        import struct, wave
+        p = WORK / "unit_audio.wav"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        with wave.open(str(p), "wb") as wf:
+            wf.setnchannels(1)
+            wf.setsampwidth(2)
+            wf.setframerate(8000)
+            samples = [0] * 2000 + [16000] * 2000 + [0] * 2000
+            wf.writeframes(struct.pack(f"<{len(samples)}h", *samples))
+        return p
+
+    def test_srt_parse(self):
+        raw = "1\n00:00:01,000 --> 00:00:03,000\nHello\n\n2\n00:00:04,000 --> 00:00:05,000\nWorld"
+        res = call("srt.parse", text=raw)
+        self.assertEqual(res["count"], 2)
+
+    def test_srt_validate(self):
+        raw = "1\n00:00:01,000 --> 00:00:03,000\nHello"
+        res = call("srt.validate", text=raw)
+        self.assertTrue(res["ok"])
+
+    def test_srt_shift(self):
+        raw = "1\n00:00:01,000 --> 00:00:03,000\nHello"
+        res = call("srt.shift", text=raw, offset_ms=500)
+        self.assertIn("00:00:01,500", res["srt"])
+
+    def test_srt_merge(self):
+        a = "1\n00:00:03,000 --> 00:00:04,000\nSecond"
+        b = "1\n00:00:01,000 --> 00:00:02,000\nFirst"
+        res = call("srt.merge", a=a, b=b)
+        self.assertEqual(res["count"], 2)
+        self.assertTrue(res["srt"].index("First") < res["srt"].index("Second"))
+
+    def test_srt_diff(self):
+        a = "1\n00:00:01,000 --> 00:00:02,000\nA"
+        b = "1\n00:00:01,000 --> 00:00:02,000\nB"
+        res = call("srt.diff", a=a, b=b)
+        self.assertEqual(res["diff_count"], 1)
+
+    def test_locale_placeholders(self):
+        res = call("locale.placeholders", limit=10)
+        self.assertIn("mismatches", res)
+
+    def test_locale_missing(self):
+        res = call("locale.missing", locale="values-ru")
+        self.assertIn("report", res)
+
+    def test_locale_summary(self):
+        res = call("locale.summary")
+        self.assertIn("summary", res)
+
+    def test_audio_stats(self):
+        p = self._wav_fixture()
+        res = call("audio.stats", path=str(p))
+        self.assertGreater(res["peak"], 0.4)
+
+    def test_audio_silence(self):
+        p = self._wav_fixture()
+        res = call("audio.silence", path=str(p), threshold=0.05, min_ms=100)
+        self.assertGreaterEqual(res["count"], 2)
+
+    def test_audio_peaks(self):
+        p = self._wav_fixture()
+        res = call("audio.peaks", path=str(p), buckets=12)
+        self.assertEqual(len(res["buckets"]), 12)
+
+    def test_model_probe(self):
+        p = self._wav_fixture()
+        res = call("model.probe", path=str(p))
+        self.assertEqual(len(res["sha256"]), 64)
+
+    def test_model_pins(self):
+        res = call("model.pins")
+        self.assertIn("pins", res)
+
+    def test_effects_sksl_lint(self):
+        from unittest.mock import patch
+        from amcp import tools2_ops
+        class P:
+            returncode = 0
+            stdout = "effect_lint: 251 effects, 0 errors, 37 warnings\n"
+            stderr = ""
+        with patch.object(tools2_ops.subprocess, "run", lambda *a, **k: P()):
+            res = call("effects.sksl_lint")
+        self.assertEqual(res["returncode"], 0)
+
+    def test_runtime_checks(self):
+        from unittest.mock import patch
+        from amcp import tools2_ops
+        class P:
+            returncode = 0
+            stdout = "OK\n"
+            stderr = ""
+        with patch.object(tools2_ops.subprocess, "run", lambda *a, **k: P()):
+            res = call("runtime.checks", checks=["comment_check.py"])
+        self.assertTrue(res["ok"])
+
+
+if __name__ == "__main__":
+    unittest.main()
