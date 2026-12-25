@@ -3618,4 +3618,10 @@
     <string name="style_options">Opciones de pegar estilo</string>
     <string name="style_locked">Las capas de destino están bloqueadas</string>
     <string name="settings_computer_layout">Diseño de ordenador con teclado o ratón</string>
+    <string name="preview_3d_space">Espacio 3D</string>
+    <string name="preview_3d_reset">Restablecer vista 3D</string>
+    <string name="preview_3d_iso">Iso</string>
+    <string name="preview_3d_front">Front</string>
+    <string name="preview_3d_top">Top</string>
+    <string name="preview_3d_side">Side</string>
 </resources>

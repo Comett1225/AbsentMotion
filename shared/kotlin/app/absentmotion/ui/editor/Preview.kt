@@ -14,14 +14,18 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.calculateCentroid
 import androidx.compose.foundation.gestures.calculatePan
 import androidx.compose.foundation.gestures.calculateRotation
 import androidx.compose.foundation.gestures.calculateZoom
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -236,9 +240,11 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
         pixels = state.pixelMode, divisor = divisor, gridSpacing = if (state.gridMode) state.gridSpacing.toFloat() else 0f,
         solo = state.soloMode, soloIds = selection, camera = state.cameraMode, guides = state.snapGuides, refPx = refPx * quality,
         accurateBlur = state.settings.fullMotionBlur || blurSettled, surfaceWidth = size.width,
+        space3d = state.space3dMode, spaceYaw = state.spaceYaw, spacePitch = state.spacePitch,
+        spaceDistance = state.spaceDistance, spacePanX = state.spacePanX, spacePanY = state.spacePanY, spacePanZ = state.spacePanZ,
     ) else null
     val cacheMatch by remember(state, mediaRevision) { derivedStateOf { cacheMatches(state, mediaRevision) } }
-    val cacheUsable = cacheMatch && app.absentmotion.editor.cacheFrameSize(scene.width, scene.height, scale, divisor).first <= (PreviewCache.player?.width ?: 0) * 1.25f
+    val cacheUsable = !state.space3dMode && cacheMatch && app.absentmotion.editor.cacheFrameSize(scene.width, scene.height, scale, divisor).first <= (PreviewCache.player?.width ?: 0) * 1.25f
     val usable = rememberUpdatedState(cacheUsable)
     val cachedPlaying = remember(state) { derivedStateOf { usable.value && state.playing && PreviewCache.covers(state.frame) } }
     val live = remember { LiveHandoff() }
@@ -271,7 +277,10 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
             world = null
         }
         if (cropping && shownChange == null && !realCropping) return@LaunchedEffect
-        snapshotFlow { state.timeMs.takeUnless { state.playing } }.collectLatest { timeMs ->
+        snapshotFlow {
+            state.space3dMode; state.spaceYaw; state.spacePitch; state.spaceDistance; state.spacePanX; state.spacePanY; state.spacePanZ
+            state.timeMs.takeUnless { state.playing }
+        }.collectLatest { timeMs ->
             if (timeMs == null) return@collectLatest
             quad = state.selectedId?.let { state.engine.layerQuad(it, timeMs) }
             val matrices = state.selectedId?.let { state.engine.layerMatrix(it, timeMs) }
@@ -330,7 +339,9 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
 
     var wheelEnd by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     val wheelView = if (!app.absentmotion.ui.adaptive.DeskLayout.pointer || fixedView) Modifier else app.absentmotion.platform.previewWheel { delta, at, zoom, alt, shift ->
-        if (alt && !zoom && state.selectedId != null && !state.playing) {
+        if (state.space3dMode) {
+            state.zoomSpace(kotlin.math.exp(-delta.y * 0.1f))
+        } else if (alt && !zoom && state.selectedId != null && !state.playing) {
             val amount = if (delta.y != 0f) delta.y else delta.x
             if (shift) state.editSelected(key = WHEEL_KEY) { it.withRotation(it.rotation + wheelTurn(amount)) }
             else wheelScaleLayer(state, at, wheelFactor(amount), plane, scale, Offset(dx, dy))
@@ -362,7 +373,9 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
                     last = change.position
                     state.zoomShown++
                 } else if (event.buttons.isTertiaryPressed) {
-                    state.canvasPan += (change.position - from) / panScale
+                    val d = change.position - from
+                    if (state.space3dMode) state.panSpace(d.x, d.y, panScale)
+                    else state.canvasPan += d / panScale
                     last = change.position
                 } else last = null
                 event.changes.forEach { it.consume() }
@@ -462,6 +475,15 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
                                 if (!moved) held += pan
                             }
                             if (moved && startLayer != null && state.selectedId != startLayer.id) {
+                                held = Offset.Zero
+                            } else if (moved && state.space3dMode && state.drawing == null) {
+                                gesture = HIDDEN
+                                if (fingers > 1 || (deskLayout && event.keyboardModifiers.isShiftPressed)) {
+                                    state.panSpace(pan.x + held.x, pan.y + held.y, currentScale)
+                                    if (zoom != 1f) state.zoomSpace(zoom)
+                                } else {
+                                    state.orbitSpace(pan.x + held.x, pan.y + held.y)
+                                }
                                 held = Offset.Zero
                             } else if (moved && multi != null && multiFrom != null) {
                                 multiMoving = true
@@ -617,9 +639,9 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
                         }
                     }
                     val farFromDots = gradientMode && gradientHandleDistance(startLayer, startQuad, down.position) > 24.dp.toPx()
-                    if (canvasGesture && maxFingers == 2 && !drifted) {
+                    if ((canvasGesture || state.space3dMode) && maxFingers == 2 && !drifted) {
                         if (down.uptimeMillis - lastTwoFingerTap < viewConfiguration.doubleTapTimeoutMillis) {
-                            state.resetCanvasView()
+                            if (state.space3dMode) state.resetSpaceView() else state.resetCanvasView()
                             lastTwoFingerTap = -1_000_000L
                         } else if (SystemClock.uptimeMillis() - down.uptimeMillis < viewConfiguration.doubleTapTimeoutMillis) {
                             lastTwoFingerTap = SystemClock.uptimeMillis()
@@ -661,7 +683,10 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
             MultiSelectionBox(b, scale, Offset(dx, dy), if (refPx > 0f) refPx else size.width / 1080f)
         }
         Presence(hint) { SwipeHint(hintLabel, Modifier.align(Alignment.Center).presence()) }
-        if (state.drawing == null) CanvasZoomHud(state, Modifier.align(Alignment.TopStart))
+        if (state.drawing == null) {
+            if (state.space3dMode) Space3dHud(state, Modifier.align(Alignment.TopStart))
+            else CanvasZoomHud(state, Modifier.align(Alignment.TopStart))
+        }
         if (state.drawing == null && !editingText) {
             RenderPreviewNotes(state, cachedPlaying, Modifier.align(Alignment.TopCenter))
             PreRenderBadge(cachedPlaying, Modifier.align(Alignment.TopEnd))
@@ -684,6 +709,53 @@ fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 
             drawCircle(Am.Accent, 7.dp.toPx(), handle)
         }
     }
+}
+
+@Composable
+private fun Space3dHud(state: EditorState, modifier: Modifier) {
+    val resetLabel = stringResource(R.string.preview_3d_reset)
+    val closeLabel = stringResource(R.string.preview_3d_space)
+    Row(
+        modifier.padding(start = 10.dp, top = 10.dp, end = 10.dp)
+            .clip(RoundedCornerShape(6.dp))
+            .background(Color(0xCC1C2030))
+            .border(1.dp, Color.White.copy(alpha = 0.14f), RoundedCornerShape(6.dp))
+            .horizontalScroll(rememberScrollState())
+            .padding(horizontal = 8.dp, vertical = 5.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Text("3D", color = Am.Accent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+        SpaceAngleChip(stringResource(R.string.preview_3d_iso)) { state.setSpacePreset(32f, 22f, 1.6f) }
+        SpaceAngleChip(stringResource(R.string.preview_3d_front)) { state.setSpacePreset(0f, 0f, 1.6f) }
+        SpaceAngleChip(stringResource(R.string.preview_3d_top)) { state.setSpacePreset(0f, 84f, 1.85f) }
+        SpaceAngleChip(stringResource(R.string.preview_3d_side)) { state.setSpacePreset(90f, 0f, 1.6f) }
+        SpaceAngleChip(resetLabel) { state.resetSpaceView() }
+        Text(
+            "×",
+            Modifier.clip(RoundedCornerShape(4.dp))
+                .semantics { contentDescription = closeLabel }
+                .clickable { state.toggleSpace3d() }
+                .padding(horizontal = 4.dp, vertical = 2.dp),
+            color = Color.White.copy(alpha = 0.75f),
+            fontSize = 13.sp,
+            fontWeight = FontWeight.Bold,
+        )
+    }
+}
+
+@Composable
+private fun SpaceAngleChip(label: String, onClick: () -> Unit) {
+    Text(
+        label,
+        Modifier.clip(RoundedCornerShape(4.dp))
+            .background(Color.White.copy(alpha = 0.08f))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 6.dp, vertical = 2.dp),
+        color = Color.White,
+        fontSize = 11.sp,
+        fontWeight = FontWeight.Medium,
+    )
 }
 
 @Composable

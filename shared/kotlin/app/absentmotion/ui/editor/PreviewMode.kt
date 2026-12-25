@@ -58,7 +58,7 @@ internal fun PreviewModePanel(state: EditorState, modifier: Modifier = Modifier)
     val hasCamera = remember(state.scene) { state.scene.layers.any { it.kind == "camera" } }
     val cameraToggle = state.cameraMode || hasCamera
     BoxWithConstraints(modifier.width(55.dp).fillMaxHeight().background(Am.TopBar).pointerInput(Unit) {}) {
-    val tight = maxHeight < 127.dp + 36.dp * 8
+    val tight = maxHeight < 127.dp + 36.dp * 9
     Column(Modifier.fillMaxSize().then(if (tight) Modifier.verticalScroll(rememberScrollState()) else Modifier)) {
         val cell = if (tight) Modifier.height(36.dp) else Modifier.weight(1f)
         ModeCell(cell, true, { state.pixelMode = !state.pixelMode }, stringResource(R.string.a11y_pixel_preview)) { PixelIcon(state.pixelMode) }
@@ -66,6 +66,7 @@ internal fun PreviewModePanel(state: EditorState, modifier: Modifier = Modifier)
         val solo = selected || state.soloMode != 0
         ModeCell(cell, solo, { state.soloMode = (state.soloMode + 1) % 3 }, stringResource(R.string.a11y_solo)) { SoloIcon(state.soloMode, solo) }
         ModeCell(cell, cameraToggle, { state.cameraMode = !state.cameraMode }, stringResource(R.string.camerapanel_tab_camera_view)) { CameraIcon(state.cameraMode, cameraToggle) }
+        ModeCell(cell, true, { state.toggleSpace3d() }, stringResource(R.string.preview_3d_space)) { Space3dIcon(state.space3dMode) }
         val quality = state.settings.previewQuality
         ModeCell(cell, true, { state.settings.previewQuality = PreviewQuality.entries[(quality.ordinal + 1) % PreviewQuality.entries.size] }) {
             Text(stringResource(quality.label), color = if (quality == PreviewQuality.Full) Color.White else Am.Accent, fontSize = deskSp(10f), maxLines = 1)
@@ -126,6 +127,7 @@ private const val VIDEO_GLYPH = "M16 13L21.223 16.482A0.5 0.5 0 0 0 22 16.066L22
 private const val VIDEO_OFF_GLYPH = "M10.66 6L14 6A2 2 0 0 1 16 8L16 10.5L21.248 7.438A0.5 0.5 0 0 1 22 7.87L22 16.066M16 16A2 2 0 0 1 14 18L4 18A2 2 0 0 1 2 16L2 8A2 2 0 0 1 4 6L6 6M2 2" +
             "L22 22"
 private const val ZOOM_GLYPH = "M3 11A8 8 0 1 0 19 11A8 8 0 1 0 3 11ZM21 21L16.65 16.65M11 8L11 14M8 11L14 11"
+private const val CUBE_GLYPH = "M12 2L21 7L21 17L12 22L3 17L3 7Z M12 12L21 7 M12 12L3 7 M12 12L12 22"
 
 private fun round(width: Float) = Stroke(width, cap = StrokeCap.Round, join = StrokeJoin.Round)
 
@@ -169,6 +171,12 @@ private fun CameraIcon(on: Boolean, enabled: Boolean) {
             drawPath(glyph, colour, style = round(1.5f))
         }
     } }
+}
+
+@Composable
+private fun Space3dIcon(on: Boolean) {
+    val colour = if (on) Am.Accent else Color.White
+    Canvas(Modifier.size(24.dp)) { units(24f) { drawPath(svg(CUBE_GLYPH), colour, style = round(1.5f)) } }
 }
 
 @Composable

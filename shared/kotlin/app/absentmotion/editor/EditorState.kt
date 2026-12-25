@@ -353,6 +353,7 @@ class EditorState(
         set(on) {
             if (on == cameraView) return
             if (on) {
+                space3dMode = false
                 viewBeforeCamera = canvasZoom to canvasPan
                 canvasZoom = 1f
                 canvasPan = Offset.Zero
@@ -360,6 +361,60 @@ class EditorState(
             cameraTip = false
             cameraView = on
         }
+
+    var space3dMode by mutableStateOf(false)
+    var spaceYaw by mutableFloatStateOf(32f)
+    var spacePitch by mutableFloatStateOf(22f)
+    var spaceDistance by mutableFloatStateOf(1.6f)
+    var spacePanX by mutableFloatStateOf(0f)
+    var spacePanY by mutableFloatStateOf(0f)
+    var spacePanZ by mutableFloatStateOf(0f)
+
+    fun resetSpaceView() {
+        setSpacePreset(32f, 22f, 1.6f)
+    }
+
+    fun setSpacePreset(yaw: Float, pitch: Float, distance: Float = 1.6f) {
+        spaceYaw = yaw
+        spacePitch = pitch
+        spaceDistance = distance
+        spacePanX = 0f
+        spacePanY = 0f
+        spacePanZ = 0f
+    }
+
+    fun toggleSpace3d() {
+        val next = !space3dMode
+        if (next) {
+            cameraMode = false
+            canvasZoom = 1f
+            canvasPan = Offset.Zero
+        }
+        space3dMode = next
+    }
+
+    fun orbitSpace(dx: Float, dy: Float) {
+        spaceYaw = (spaceYaw - dx * 0.35f) % 360f
+        spacePitch = (spacePitch + dy * 0.35f).coerceIn(-85f, 85f)
+    }
+
+    fun zoomSpace(factor: Float) {
+        if (factor > 0f) spaceDistance = (spaceDistance / factor).coerceIn(0.15f, 12f)
+    }
+
+    fun panSpace(dx: Float, dy: Float, scale: Float) {
+        val step = spaceDistance / scale.coerceAtLeast(1e-3f)
+        val yaw = Math.toRadians(spaceYaw.toDouble())
+        val pitch = Math.toRadians(spacePitch.toDouble())
+        val rx = kotlin.math.cos(yaw).toFloat()
+        val rz = kotlin.math.sin(yaw).toFloat()
+        val ux = (kotlin.math.sin(yaw) * kotlin.math.sin(pitch)).toFloat()
+        val uy = kotlin.math.cos(pitch).toFloat()
+        val uz = (-kotlin.math.cos(yaw) * kotlin.math.sin(pitch)).toFloat()
+        spacePanX -= (dx * rx + dy * ux) * step
+        spacePanY -= (dy * uy) * step
+        spacePanZ -= (dx * rz + dy * uz) * step
+    }
 
     var cameraTip by mutableStateOf(false)
 

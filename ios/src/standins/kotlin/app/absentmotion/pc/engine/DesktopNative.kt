@@ -49,6 +49,7 @@ object DesktopNative {
     fun setModel(uri: String, positions: FloatArray?, normals: FloatArray?, uvs: FloatArray?, colors: IntArray?, triangles: IntArray?, slots: IntArray?, twoSided: Boolean, parts: IntArray?, skinInts: IntArray?, skinFloats: FloatArray?): Boolean = jni { Java_app_absentmotion_pc_engine_DesktopNative_setModel(jniEnv, null, s(uri), f(positions), f(normals), f(uvs), i(colors), i(triangles), i(slots), twoSided.jni(), i(parts), i(skinInts), f(skinFloats)).jni() }
     fun dropPicture(handle: Long, uri: String): Unit = jni { Java_app_absentmotion_pc_engine_DesktopNative_dropPicture(jniEnv, null, handle, s(uri)) }
     fun setCameraView(handle: Long, on: Boolean): Unit = Java_app_absentmotion_pc_engine_DesktopNative_setCameraView(jniEnv, null, handle, on.jni())
+    fun setSpaceView(handle: Long, on: Boolean, yaw: Float, pitch: Float, distance: Float, panX: Float, panY: Float, panZ: Float): Unit = Java_app_absentmotion_pc_engine_DesktopNative_setSpaceView(jniEnv, null, handle, on.jni(), yaw, pitch, distance, panX, panY, panZ)
     fun setAccurateBlur(handle: Long, on: Boolean): Unit = Java_app_absentmotion_pc_engine_DesktopNative_setAccurateBlur(jniEnv, null, handle, on.jni())
     fun stopPreview(): Unit = Java_app_absentmotion_pc_engine_DesktopNative_stopPreview(jniEnv, null)
     fun propertyNumbers(handle: Long, layerId: Long, effect: Int, name: String, timeMs: Double): FloatArray? = jni { jniFloats(Java_app_absentmotion_pc_engine_DesktopNative_propertyNumbers(jniEnv, null, handle, layerId, effect, s(name), timeMs)) }

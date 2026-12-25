@@ -640,6 +640,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
                 if (!sceneChanged && unshown && shownTarget != null && (playing && unseen || System.nanoTime() - unshownSince < UNSHOWN_HOLD_MS * 1_000_000L)) return@withAutoReleasePool
                 val native = engine()
                 native.setCameraView(v.camera)
+                native.setSpaceView(v.space3d, v.spaceYaw, v.spacePitch, v.spaceDistance, v.spacePanX, v.spacePanY, v.spacePanZ)
                 native.setAccurateBlur(v.accurateBlur)
                 val target = org.jetbrains.skia.Bitmap()
                 target.allocPixels(org.jetbrains.skia.ImageInfo(w, h, org.jetbrains.skia.ColorType.BGRA_8888, org.jetbrains.skia.ColorAlphaType.PREMUL, org.jetbrains.skia.ColorSpace.sRGB))

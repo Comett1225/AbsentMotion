@@ -101,6 +101,8 @@ public:
 
     virtual void setCameraView(bool on) = 0;
 
+    virtual void setSpaceView(bool on, float yaw, float pitch, float distance, float panX, float panY, float panZ) = 0;
+
     virtual void setAccurateBlur(bool on) = 0;
 
     virtual int renderFrame(Target* target, double timeMs, uint32_t background, int64_t presentTimeNs) = 0;

@@ -41,6 +41,7 @@ jboolean Java_app_absentmotion_pc_engine_DesktopNative_setPixels(JNIEnv* e, jobj
 jboolean Java_app_absentmotion_pc_engine_DesktopNative_setModel(JNIEnv* e, jobject a1, jstring uri, jfloatArray positions, jfloatArray normals, jfloatArray uvs, jintArray colors, jintArray triangles, jintArray slots, jboolean twoSided, jintArray parts, jintArray skinInts, jfloatArray skinFloats);
 void Java_app_absentmotion_pc_engine_DesktopNative_dropPicture(JNIEnv* e, jobject a1, jlong h, jstring uri);
 void Java_app_absentmotion_pc_engine_DesktopNative_setCameraView(JNIEnv* a0, jobject a1, jlong h, jboolean on);
+void Java_app_absentmotion_pc_engine_DesktopNative_setSpaceView(JNIEnv* a0, jobject a1, jlong h, jboolean on, jfloat yaw, jfloat pitch, jfloat distance, jfloat panX, jfloat panY, jfloat panZ);
 void Java_app_absentmotion_pc_engine_DesktopNative_setAccurateBlur(JNIEnv* a0, jobject a1, jlong h, jboolean on);
 void Java_app_absentmotion_pc_engine_DesktopNative_stopPreview(JNIEnv* a0, jobject a1);
 jfloatArray Java_app_absentmotion_pc_engine_DesktopNative_propertyNumbers(JNIEnv* e, jobject a1, jlong h, jlong id, jint effect, jstring name, jdouble t);

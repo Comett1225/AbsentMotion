@@ -693,7 +693,11 @@ class EngineThread(private val background: Int, context: Context? = null, privat
         if (closed || capturing) return
         pendingView.getAndSet(null)?.let { (next, serial) -> view = next; shownSerial = serial }
         try {
-            view?.let { engine().setCameraView(it.camera); engine().setAccurateBlur(it.accurateBlur) }
+            view?.let {
+                engine().setCameraView(it.camera)
+                engine().setSpaceView(it.space3d, it.spaceYaw, it.spacePitch, it.spaceDistance, it.spacePanX, it.spacePanY, it.spacePanZ)
+                engine().setAccurateBlur(it.accurateBlur)
+            }
             pendingScene.take(scene)?.let { setEngineScene(it) }
             prepareTextTime(view?.timeMs ?: 0)
         } catch (e: IllegalArgumentException) {

@@ -89,6 +89,7 @@ object DesktopNative {
                           parts: IntArray?, skinInts: IntArray?, skinFloats: FloatArray?): Boolean
     external fun dropPicture(handle: Long, uri: String)
     external fun setCameraView(handle: Long, on: Boolean)
+    external fun setSpaceView(handle: Long, on: Boolean, yaw: Float, pitch: Float, distance: Float, panX: Float, panY: Float, panZ: Float)
     external fun setAccurateBlur(handle: Long, on: Boolean)
     external fun stopPreview()
     external fun propertyNumbers(handle: Long, layerId: Long, effect: Int, name: String, timeMs: Double): FloatArray?

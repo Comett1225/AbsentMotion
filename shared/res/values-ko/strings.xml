@@ -3528,4 +3528,10 @@
     <string name="style_options">스타일 붙여넣기 옵션</string>
     <string name="style_locked">대상 레이어가 잠겨 있습니다</string>
     <string name="settings_computer_layout">키보드 또는 마우스 사용 시 컴퓨터 레이아웃</string>
+    <string name="preview_3d_space">3D 공간</string>
+    <string name="preview_3d_reset">3D 보기 초기화</string>
+    <string name="preview_3d_iso">Iso</string>
+    <string name="preview_3d_front">Front</string>
+    <string name="preview_3d_top">Top</string>
+    <string name="preview_3d_side">Side</string>
 </resources>

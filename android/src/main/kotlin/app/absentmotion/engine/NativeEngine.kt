@@ -76,6 +76,9 @@ class NativeEngine(internal val backend: Backend) : AutoCloseable {
 
     fun setCameraView(on: Boolean) = nativeSetCameraView(handle, on)
 
+    fun setSpaceView(on: Boolean, yaw: Float, pitch: Float, distance: Float, panX: Float, panY: Float, panZ: Float) =
+        nativeSetSpaceView(handle, on, yaw, pitch, distance, panX, panY, panZ)
+
     fun setAccurateBlur(on: Boolean) = nativeSetAccurateBlur(handle, on)
 
     fun renderFrame(target: Long, timeMs: Double, background: Int, presentTimeNs: Long): Int =
@@ -200,6 +203,9 @@ class NativeEngine(internal val backend: Backend) : AutoCloseable {
             guides: FloatArray, refPx: Float,
         ): Int
         @JvmStatic private external fun nativeSetCameraView(engine: Long, on: Boolean)
+        @JvmStatic private external fun nativeSetSpaceView(
+            engine: Long, on: Boolean, yaw: Float, pitch: Float, distance: Float, panX: Float, panY: Float, panZ: Float,
+        )
         @JvmStatic private external fun nativeSetAccurateBlur(engine: Long, on: Boolean)
         @JvmStatic external fun nativeStopPreview()
         @JvmStatic private external fun nativeRenderFrame(
