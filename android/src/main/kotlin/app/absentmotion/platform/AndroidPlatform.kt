@@ -88,6 +88,8 @@ fun SceneSurface(engine: app.absentmotion.engine.EngineThread, divisor: Int, siz
         val mine = surfaceView?.holder?.surface
         SceneStillCapture(engine, surfaceView, mine, presented, stillKey)
         SceneStillOverlay(engine, mine, presented, divisor, stillKey, createdAt)
+        val hasStill = engine.still?.let { stillKey != null && it.owner == stillKey } == true
+        SceneLoadingOverlay(waiting = !hasStill && (mine == null || presented !== mine), key = stillKey)
     }
 }
 
