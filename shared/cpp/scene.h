@@ -25,6 +25,9 @@ class SkCanvas;
 class SkImageFilter;
 
 namespace am {
+namespace gpu3d {
+struct Pass;
+}
 
 using MediaPictures = std::function<sk_sp<SkImage>(const std::string&, int64_t)>;
 
@@ -299,6 +302,19 @@ struct PieceView {
     bool tilted = false;
 };
 
+struct SeenWorld {
+    SkM44 eye = SkM44();
+    SkM44 lens = SkM44();
+    SkM44 worldRot = SkM44();
+    SkV3 origin{0, 0, 0};
+    SkPoint pivot{0, 0};
+    SkPoint scale{1, 1};
+    float focal = 1;
+    float orthoDepth = 1;
+    int width = 0, height = 0;
+    bool orthographic = false;
+};
+
 LightSet SceneLights(const std::vector<Layer>& layers, double timeMs);
 SkV3 Illuminate(const LightSet& lights, SkV3 normal, SkV3 position);
 
@@ -444,10 +460,12 @@ struct Model {
 bool SetModelParts(Model* model, std::vector<int> parts, std::vector<int> skinInts, std::vector<float> skinFloats);
 void SetModel(const std::string& uri, std::shared_ptr<const Model> model);
 void DrawModel(SkCanvas* canvas, const Layer& layer, double timeMs, float alpha, const MediaPictures& pictures);
+bool CollectModelGpu3d(const Layer& layer, double timeMs, float alpha, const MediaPictures& pictures, gpu3d::Pass* outPass);
 SkRect ModelBounds(const Layer& layer, double timeMs);
 size_t ModelFaces(const Layer& layer);
 std::vector<float> ModelJoints(const std::vector<Layer>& layers, const Layer& layer, int width, int height, double timeMs, bool depthOrder);
 Layer Sighted(const std::vector<Layer>& layers, const Layer& layer, int width, int height, double timeMs, bool depthOrder);
+bool SeenWorldView(const Layer& layer, const std::vector<Layer>& siblings, int width, int height, double timeMs, SeenWorld* out);
 struct LayerEffects {
     std::function<bool(const Layer&)> active;
     std::function<bool(const Layer&)> lifted;
@@ -461,6 +479,7 @@ struct LayerEffects {
     std::function<sk_sp<SkImage>(const sk_sp<SkImage>&, bool)> upload;
     std::function<sk_sp<SkImage>(const std::string&, int64_t, int, float)> past;
     std::function<sk_sp<SkImage>(const std::string&, int64_t, int, int)> slice;
+    std::function<bool(int, int, const std::function<void(SkCanvas*)>&, std::vector<uint8_t>*)> grabPremul;
     std::function<bool(const Layer&, double, SkPoint*)> turn;
 };
 void DrawScene(SkCanvas* canvas, const Scene& scene, double timeMs, const MediaPictures& pictures,
