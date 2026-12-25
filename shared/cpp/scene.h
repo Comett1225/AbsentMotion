@@ -91,12 +91,22 @@ struct Gradient {
 
 struct TextLayout;
 
+struct CameraOrbit {
+    int64_t target = 0;
+    bool px = true, py = true, pz = true;
+    bool rx = false, ry = false, rz = false;
+    float anchorPos[3] = {0, 0, 0};
+    float anchorRot[3] = {0, 0, 0};
+};
+
 struct Camera {
     bool orthographic = false;
     bool focusBlur = false, fog = false;
     Anim fov;
     Anim focusStrength, focusDepth, focusDistance;
     Anim fogColor, fogNear, fogFar;
+    CameraOrbit orbit;
+    int64_t lookAtTarget = 0;
 };
 
 struct LayerEffect {

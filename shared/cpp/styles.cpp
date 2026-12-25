@@ -297,11 +297,24 @@ const Layer* PathSource(const std::vector<Layer>& siblings, const Layer& l) {
     return nullptr;
 }
 
+SkV3 EffectiveEuler(const std::vector<Layer>& siblings, const Layer& l, double timeMs, int depth) {
+    const float t = l.localTime(timeMs);
+    SkV3 e = {l.tilt.get(0, t, 0), l.tilt.get(1, t, 0), l.rotation.get(0, t, 0)};
+    if (depth >= kMaxParentDepth || l.parent == 0) return e;
+    for (const Layer& s : siblings) {
+        if (s.id == l.parent && &s != &l) {
+            const SkV3 p = EffectiveEuler(siblings, s, timeMs, depth + 1);
+            return {e.x + p.x, e.y + p.y, e.z + p.z};
+        }
+    }
+    return e;
+}
+
 Placement Effective(const std::vector<Layer>& siblings, const Layer& l, double timeMs, int depth, bool followPath = true) {
     Placement own = Own(l, timeMs);
     if (depth >= kMaxParentDepth) return own;
     const Layer* parent = nullptr;
-    if (l.parent != 0) {
+    if (l.parent != 0 && !(l.kind == "camera" && l.camera.orbit.target != 0)) {
         for (const Layer& s : siblings) {
             if (s.id == l.parent && &s != &l) { parent = &s; break; }
         }
@@ -319,6 +332,52 @@ Placement Effective(const std::vector<Layer>& siblings, const Layer& l, double t
         own.rotation += followRotation;
         own.z = p.z + offset.z;
         ParentRoll(l, timeMs, &own);
+    }
+    if (l.kind == "camera" && l.camera.orbit.target != 0 && depth < kMaxParentDepth) {
+        const CameraOrbit& orb = l.camera.orbit;
+        for (const Layer& s : siblings) {
+            if (s.id != orb.target || &s == &l) continue;
+            const Placement tp = Effective(siblings, s, timeMs, depth + 1);
+            const SkV3 te = EffectiveEuler(siblings, s, timeMs, depth + 1);
+            const float tx = orb.px ? tp.location.fX : orb.anchorPos[0];
+            const float ty = orb.py ? tp.location.fY : orb.anchorPos[1];
+            const float tz = orb.pz ? tp.z : orb.anchorPos[2];
+            const float drx = orb.rx ? (te.x - orb.anchorRot[0]) : 0.0f;
+            const float dry = orb.ry ? (te.y - orb.anchorRot[1]) : 0.0f;
+            const float drz = orb.rz ? (te.z - orb.anchorRot[2]) : 0.0f;
+            const float az = own.location.fX + dry;
+            const float el = own.location.fY + drx;
+            const float dist = std::max(1.0f, std::fabs(own.z));
+            const float azRad = az * kRadians;
+            const float elRad = el * kRadians;
+            const float ce = cosf(elRad);
+            own.location = {tx + dist * ce * sinf(azRad), ty - dist * sinf(elRad)};
+            own.z = tz - dist * ce * cosf(azRad);
+            const float t = l.localTime(timeMs);
+            const float finalTx = el + l.tilt.get(0, t, 0);
+            const float finalTy = az + l.tilt.get(1, t, 0);
+            own.tilt = SkM44::Rotate({0, 1, 0}, -finalTy * kRadians) * SkM44::Rotate({1, 0, 0}, -finalTx * kRadians);
+            own.rotation = own.rotation + drz;
+            break;
+        }
+    } else if (l.kind == "camera" && l.camera.lookAtTarget != 0 && depth < kMaxParentDepth) {
+        for (const Layer& s : siblings) {
+            if (s.id != l.camera.lookAtTarget || &s == &l) continue;
+            const Placement tp = Effective(siblings, s, timeMs, depth + 1);
+            const float vx = tp.location.fX - own.location.fX;
+            const float vy = tp.location.fY - own.location.fY;
+            const float vz = tp.z - own.z;
+            const float horiz = hypotf(vx, vz);
+            if (hypotf(horiz, vy) > 1e-4f) {
+                const float lookTy = atan2f(-vx, vz) / kRadians;
+                const float lookTx = atan2f(vy, horiz) / kRadians;
+                const float t = l.localTime(timeMs);
+                const float finalTx = lookTx + l.tilt.get(0, t, 0);
+                const float finalTy = lookTy + l.tilt.get(1, t, 0);
+                own.tilt = SkM44::Rotate({0, 1, 0}, -finalTy * kRadians) * SkM44::Rotate({1, 0, 0}, -finalTx * kRadians);
+            }
+            break;
+        }
     }
     if (!followPath || !FollowsPath(l)) return own;
     const Layer* source = PathSource(siblings, l);

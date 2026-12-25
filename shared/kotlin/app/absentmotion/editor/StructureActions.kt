@@ -45,6 +45,7 @@ import kotlin.math.abs
 import kotlin.math.asin
 import kotlin.math.atan2
 import kotlin.math.cos
+import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -52,7 +53,10 @@ import kotlin.math.tan
 import kotlin.math.sin
 import app.absentmotion.model.remapped
 import app.absentmotion.model.cameraFov
+import app.absentmotion.model.cameraLookAt
+import app.absentmotion.model.cameraOrbit
 import app.absentmotion.model.cameraZoomOf
+import app.absentmotion.model.effectiveEuler
 import app.absentmotion.model.withCameraFrameScaled
 import app.absentmotion.model.effectProperty
 import app.absentmotion.model.effects
@@ -327,12 +331,71 @@ private fun euler(m: DoubleArray, near: Float): Pair<Float, FloatArray> {
 private fun Scene.parentOf(layer: Layer): Layer? =
     layer.node["parent"]?.toLongOrNull()?.takeIf { it != layer.id }?.let { id -> layers.firstOrNull { it.id == id } }
 
+private fun Scene.effectiveCameraPose(layer: Layer, timeMs: Int, depth: Int): Pose? {
+    if (layer.kind != "camera" || depth >= 16) return null
+    val own = ownPlace(layer, timeMs, fps)
+    val at = layer.at(timeMs, fps)
+    val tilt = at.tilt
+    val orb = layer.cameraOrbit()
+    if (orb != null) {
+        val target = layer(orb.targetId)?.takeIf { it.id != layer.id } ?: return null
+        val tp = place(target, timeMs, depth + 1)
+        val te = effectiveEuler(target, timeMs, depth + 1)
+        val loc = at.location
+        val rotZ = own.rot
+        val tx = if (orb.px) tp.x else orb.anchorPos[0]
+        val ty = if (orb.py) tp.y else orb.anchorPos[1]
+        val tz = if (orb.pz) tp.z else orb.anchorPos[2]
+        val drx = if (orb.rx) te[0] - orb.anchorRot[0] else 0f
+        val dry = if (orb.ry) te[1] - orb.anchorRot[1] else 0f
+        val drz = if (orb.rz) te[2] - orb.anchorRot[2] else 0f
+        val az = loc[0] + dry
+        val el = loc[1] + drx
+        val dist = max(1f, abs(loc[2]))
+        val azRad = Math.toRadians(az.toDouble())
+        val elRad = Math.toRadians(el.toDouble())
+        val ce = cos(elRad)
+        val effX = (tx + dist * ce * sin(azRad)).toFloat()
+        val effY = (ty - dist * sin(elRad)).toFloat()
+        val effZ = (tz - dist * ce * cos(azRad)).toFloat()
+        val effTx = el + tilt[0]
+        val effTy = az + tilt[1]
+        val effRz = rotZ + drz
+        return Pose(own.copy(x = effX, y = effY, z = effZ, rot = effRz), turnOf(effRz, floatArrayOf(effTx, effTy)))
+    }
+    val lookTargetId = layer.cameraLookAt() ?: return null
+    val target = layer(lookTargetId)?.takeIf { it.id != layer.id } ?: return Pose(own, turnOf(own.rot, tilt))
+    val parent = parentOf(layer)?.takeIf { depth < 16 }?.let { pose(it, timeMs, depth + 1) }
+    val pull = layer.pull(timeMs, fps)
+    val base = if (parent != null) lifted(own, parent, pull) else own
+    val tp = place(target, timeMs, depth + 1)
+    val vx = tp.x - base.x
+    val vy = tp.y - base.y
+    val vz = tp.z - base.z
+    val horiz = hypot(vx.toDouble(), vz.toDouble())
+    if (hypot(horiz, vy.toDouble()) > 1e-4) {
+        val lookTy = Math.toDegrees(atan2(-vx.toDouble(), vz.toDouble())).toFloat()
+        val lookTx = Math.toDegrees(atan2(vy.toDouble(), horiz)).toFloat()
+        val effTilt = floatArrayOf(lookTx + tilt[0], lookTy + tilt[1])
+        val baseTurn = turnOf(base.rot, effTilt)
+        return Pose(base, if (parent != null) mul(parent.pulled(pull), turnOf(own.rot, effTilt)) else baseTurn)
+    }
+    return Pose(base, if (parent != null) mul(parent.pulled(pull), turnOf(own.rot, tilt)) else turnOf(own.rot, tilt))
+}
+
 internal fun Scene.place(layer: Layer, timeMs: Int, depth: Int = 0): Place {
+    if (layer.kind == "camera" && layer.cameraOrbit() != null) {
+        return effectiveCameraPose(layer, timeMs, depth)?.place ?: ownPlace(layer, timeMs, fps)
+    }
     val parent = parentOf(layer)?.takeIf { depth < 16 } ?: return ownPlace(layer, timeMs, fps)
+    if (parent.kind == "camera" && (parent.cameraOrbit() != null || parent.cameraLookAt() != null)) {
+        return lifted(ownPlace(layer, timeMs, fps), pose(parent, timeMs, depth + 1), layer.pull(timeMs, fps))
+    }
     return compose(ownPlace(layer, timeMs, fps), place(parent, timeMs, depth + 1), layer.pull(timeMs, fps))
 }
 
 private fun Scene.pose(layer: Layer, timeMs: Int, depth: Int = 0): Pose {
+    effectiveCameraPose(layer, timeMs, depth)?.let { return it }
     val own = ownPlace(layer, timeMs, fps)
     val turn = turnOf(own.rot, layer.at(timeMs, fps).tilt)
     val parent = parentOf(layer)?.takeIf { depth < 16 }?.let { pose(it, timeMs, depth + 1) } ?: return Pose(own, turn)

@@ -52,7 +52,7 @@ View LayerView(const std::vector<Layer>& layers, const Layer& camera, int width,
     v.eye = p.location;
     v.eyeZ = p.z;
     v.rotation = p.rotation;
-    if (depthOrder) v.tilt = p.tilt.transpose();
+    if (depthOrder || camera.camera.orbit.target != 0 || camera.camera.lookAtTarget != 0) v.tilt = p.tilt.transpose();
     v.focal = FocalLength(width, height, camera.camera.fov.get(0, camera.localTime(timeMs), kDefaultFov));
     v.orthographic = camera.camera.orthographic;
     return v;
