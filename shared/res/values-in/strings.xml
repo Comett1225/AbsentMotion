@@ -2561,6 +2561,12 @@
     <string name="effect_section_back">Bagian Belakang Lapisan</string>
     <string name="effect_section_colorblend">Warna &amp; Pembauran</string>
     <string name="effect_section_randomization">Pengacakan</string>
+    <string name="effect_section_emitter">Pemancar</string>
+    <string name="effect_section_velocity">Kecepatan</string>
+    <string name="effect_section_physics">Fisika</string>
+    <string name="effect_section_particle">Partikel</string>
+    <string name="effect_section_shape">Bentuk Partikel</string>
+    <string name="effect_section_render">Render</string>
     <string name="palettes">Palet</string>
     <string name="palette_untitled">Tanpa judul</string>
     <string name="palette_new">Baru</string>

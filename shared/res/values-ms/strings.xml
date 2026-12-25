@@ -2561,6 +2561,12 @@
     <string name="effect_section_back">Belakang Lapisan</string>
     <string name="effect_section_colorblend">Warna &amp; Adunan</string>
     <string name="effect_section_randomization">Perawakan</string>
+    <string name="effect_section_emitter">Pemancar</string>
+    <string name="effect_section_velocity">Halaju</string>
+    <string name="effect_section_physics">Fizik</string>
+    <string name="effect_section_particle">Zarah</string>
+    <string name="effect_section_shape">Bentuk Zarah</string>
+    <string name="effect_section_render">Render</string>
     <string name="palettes">Palet</string>
     <string name="palette_untitled">Tanpa tajuk</string>
     <string name="palette_new">Baharu</string>

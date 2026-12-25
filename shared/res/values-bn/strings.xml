@@ -2593,6 +2593,12 @@
     <string name="effect_section_back">লেয়ারের পেছন</string>
     <string name="effect_section_colorblend">রং ও ব্লেন্ডিং</string>
     <string name="effect_section_randomization">এলোমেলোকরণ</string>
+    <string name="effect_section_emitter">এমিটার</string>
+    <string name="effect_section_velocity">বেগ</string>
+    <string name="effect_section_physics">পদার্থবিদ্যা</string>
+    <string name="effect_section_particle">কণা</string>
+    <string name="effect_section_shape">কণার আকৃতি</string>
+    <string name="effect_section_render">রেন্ডার</string>
     <string name="palettes">প্যালেট</string>
     <string name="palette_untitled">নামহীন</string>
     <string name="palette_new">নতুন</string>

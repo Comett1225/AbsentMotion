@@ -2593,6 +2593,12 @@
     <string name="effect_section_back">Likod ng Layer</string>
     <string name="effect_section_colorblend">Kulay at Blending</string>
     <string name="effect_section_randomization">Randomization</string>
+    <string name="effect_section_emitter">Emitter</string>
+    <string name="effect_section_velocity">Bilis</string>
+    <string name="effect_section_physics">Pisika</string>
+    <string name="effect_section_particle">Partikulo</string>
+    <string name="effect_section_shape">Hugis ng Partikulo</string>
+    <string name="effect_section_render">Render</string>
     <string name="palettes">Mga palette</string>
     <string name="palette_untitled">Walang pamagat</string>
     <string name="palette_new">Bago</string>

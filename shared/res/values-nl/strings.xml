@@ -2593,6 +2593,12 @@
     <string name="effect_section_back">Achterkant van laag</string>
     <string name="effect_section_colorblend">Kleur en overvloeien</string>
     <string name="effect_section_randomization">Willekeur</string>
+    <string name="effect_section_emitter">Zender</string>
+    <string name="effect_section_velocity">Snelheid</string>
+    <string name="effect_section_physics">Fysica</string>
+    <string name="effect_section_particle">Deeltje</string>
+    <string name="effect_section_shape">Deeltjesvorm</string>
+    <string name="effect_section_render">Renderen</string>
     <string name="palettes">Paletten</string>
     <string name="palette_untitled">Naamloos</string>
     <string name="palette_new">Nieuw</string>

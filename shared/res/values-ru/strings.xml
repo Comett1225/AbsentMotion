@@ -2657,6 +2657,12 @@
     <string name="effect_section_back">Обратная сторона слоя</string>
     <string name="effect_section_colorblend">Цвет и смешивание</string>
     <string name="effect_section_randomization">Случайность</string>
+    <string name="effect_section_emitter">Эмиттер</string>
+    <string name="effect_section_velocity">Скорость</string>
+    <string name="effect_section_physics">Физика</string>
+    <string name="effect_section_particle">Частица</string>
+    <string name="effect_section_shape">Форма частицы</string>
+    <string name="effect_section_render">Рендер</string>
     <string name="palettes">Палитры</string>
     <string name="palette_untitled">Без названия</string>
     <string name="palette_new">Новая</string>
