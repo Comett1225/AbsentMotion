@@ -31,7 +31,7 @@ internal class CutoutChoice(private val read: () -> String?, private val write: 
 
     fun asks(offered: Boolean): Boolean = offered && saved == null
 
-    fun quality(offered: Boolean): CutoutQuality = if (offered) saved ?: CutoutQuality.Standard else CutoutQuality.Standard
+    fun quality(offered: Boolean): CutoutQuality = if (offered) saved ?: CutoutQuality.Best else CutoutQuality.Standard
 
     fun choose(quality: CutoutQuality) = write(quality.name)
 
