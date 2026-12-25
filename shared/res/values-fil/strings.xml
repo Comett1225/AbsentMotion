@@ -2593,6 +2593,8 @@
     <string name="effect_section_back">Likod ng Layer</string>
     <string name="effect_section_colorblend">Kulay at Blending</string>
     <string name="effect_section_randomization">Randomization</string>
+    <string name="effect_section_style">Estilo</string>
+    <string name="effect_section_colors">Mga Kulay</string>
     <string name="palettes">Mga palette</string>
     <string name="palette_untitled">Walang pamagat</string>
     <string name="palette_new">Bago</string>

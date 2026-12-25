@@ -38,6 +38,8 @@ class NativeEngine(backend: Backend = Backend.GANESH, processor: Boolean = false
     fun setModel(uri: String, mesh: app.absentmotion.media.Mesh?): Boolean = DesktopNative.setModel(uri, mesh?.positions, mesh?.normals, mesh?.uvs, mesh?.colors, mesh?.triangles, mesh?.slots,
         mesh?.twoSided == true, mesh?.parts, mesh?.skin?.ints(), mesh?.skin?.floats())
 
+    fun setAudioPcm(uri: String, sampleRate: Int, mono: FloatArray?): Boolean = DesktopNative.setAudioPcm(uri, sampleRate, mono)
+
     fun setPictureFile(uri: String, path: String, raw: Boolean = false): Boolean = DesktopNative.setPicture(handle, uri, path, raw)
 
     fun setFrame(uri: String, width: Int, height: Int, rgba: ByteArray): Boolean = DesktopNative.setFrame(handle, uri, width, height, rgba)

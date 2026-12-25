@@ -94,7 +94,7 @@ bool OpaqueFullCover(const Layer& layer, float t, const SkMatrix& placed, const 
     if (std::any_of(layer.borders.begin(), layer.borders.end(), [](const Edge& e) { return e.enabled; })) return false;
     for (const LayerEffect& e : layer.effects) {
         if (e.hidden) continue;
-        if (RepeatEffect(e.id) || e.id == "absent.crop" || ParticleEffect(e.id) || DrawingEffect(e.id)) return false;
+        if (RepeatEffect(e.id) || e.id == "absent.crop" || ParticleEffect(e.id) || AudioSpectrumEffect(e.id) || DrawingEffect(e.id)) return false;
     }
     return true;
 }
@@ -1926,7 +1926,7 @@ std::string EffectRuntime::load(const std::string& xml) {
     }
     const char* sksl = root->attr("sksl");
     if (!sksl || !*sksl) {
-        if (!BuiltIn(id) && !pieces3d::IsEffect(id) && !MotionEffect(id) && !RepeatEffect(id) && !TextEffect(id) && !DrawingEffect(id) && !ParticleEffect(id)) return "shader error: no shader and no built-in called " + id;
+        if (!BuiltIn(id) && !pieces3d::IsEffect(id) && !MotionEffect(id) && !RepeatEffect(id) && !TextEffect(id) && !DrawingEffect(id) && !ParticleEffect(id) && !AudioSpectrumEffect(id)) return "shader error: no shader and no built-in called " + id;
         d.backdrop = id == "absent.glow";
         d.timed = id == "absent.volumetricclouds";
         if (pieces3d::IsEffect(id)) NoteOrientedEffect(id);
@@ -2206,6 +2206,7 @@ bool EffectRuntime::steady(const Layer& layer, float from, float to) const {
     const auto still = [&](const Anim& a) { return a.steady(from, to); };
     return std::all_of(layer.effects.begin(), layer.effects.end(), [&](const LayerEffect& e) {
         if (e.hidden) return true;
+        if (AudioSpectrumEffect(e.id)) return false;
         if (e.id == kPuppet) {
             const Property* sway = e.prop("sway");
             if (sway && (!still(sway->anim) || sway->anim.get(0, from, 0) >= 0.5f)) return false;

@@ -2593,6 +2593,8 @@
     <string name="effect_section_back">Achterkant van laag</string>
     <string name="effect_section_colorblend">Kleur en overvloeien</string>
     <string name="effect_section_randomization">Willekeur</string>
+    <string name="effect_section_style">Stijl</string>
+    <string name="effect_section_colors">Kleuren</string>
     <string name="palettes">Paletten</string>
     <string name="palette_untitled">Naamloos</string>
     <string name="palette_new">Nieuw</string>

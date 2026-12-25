@@ -39,6 +39,7 @@ jlong Java_app_absentmotion_pc_engine_DesktopNative_worked(JNIEnv* a0, jobject a
 jint Java_app_absentmotion_pc_engine_DesktopNative_exportFlush(JNIEnv* e, jobject a1, jlong h, jbyteArray out);
 jboolean Java_app_absentmotion_pc_engine_DesktopNative_setPixels(JNIEnv* e, jobject a1, jlong h, jstring uri, jint w, jint height, jintArray argb);
 jboolean Java_app_absentmotion_pc_engine_DesktopNative_setModel(JNIEnv* e, jobject a1, jstring uri, jfloatArray positions, jfloatArray normals, jfloatArray uvs, jintArray colors, jintArray triangles, jintArray slots, jboolean twoSided, jintArray parts, jintArray skinInts, jfloatArray skinFloats);
+jboolean Java_app_absentmotion_pc_engine_DesktopNative_setAudioPcm(JNIEnv* e, jobject a1, jstring uri, jint sampleRate, jfloatArray mono);
 void Java_app_absentmotion_pc_engine_DesktopNative_dropPicture(JNIEnv* e, jobject a1, jlong h, jstring uri);
 void Java_app_absentmotion_pc_engine_DesktopNative_setCameraView(JNIEnv* a0, jobject a1, jlong h, jboolean on);
 void Java_app_absentmotion_pc_engine_DesktopNative_setAccurateBlur(JNIEnv* a0, jobject a1, jlong h, jboolean on);

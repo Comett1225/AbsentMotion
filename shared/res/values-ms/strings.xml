@@ -2561,6 +2561,8 @@
     <string name="effect_section_back">Belakang Lapisan</string>
     <string name="effect_section_colorblend">Warna &amp; Adunan</string>
     <string name="effect_section_randomization">Perawakan</string>
+    <string name="effect_section_style">Gaya</string>
+    <string name="effect_section_colors">Warna</string>
     <string name="palettes">Palet</string>
     <string name="palette_untitled">Tanpa tajuk</string>
     <string name="palette_new">Baharu</string>

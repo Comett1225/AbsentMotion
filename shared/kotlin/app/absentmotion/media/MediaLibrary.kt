@@ -14,6 +14,8 @@ import android.provider.MediaStore
 import android.provider.OpenableColumns
 import android.system.Os
 import android.util.Size
+import app.absentmotion.audio.decodeMonoPcm
+import app.absentmotion.audio.spectrumAudioUris
 import app.absentmotion.engine.EngineThread
 import app.absentmotion.model.MediaDeclaration
 import app.absentmotion.model.Scene
@@ -35,6 +37,7 @@ class MediaLibrary(context: Context, private val engine: EngineThread) {
     private val lock = Mutex()
     private val loaded = mutableMapOf<String, Triple<MediaDeclaration?, String?, Pair<Int, Int>>>()
     private val models = mutableMapOf<String, Triple<String?, Pair<Pair<Int, Int>, Int>, Int>>()
+    private val audioPcm = mutableMapOf<String, String?>()
     private val versions = VersionCache()
     private val pictureBudget = runCatching { android.app.ActivityManager.MemoryInfo().also { appContext.getSystemService(android.app.ActivityManager::class.java).getMemoryInfo(it) }.totalMem / 8 }.getOrDefault(0L)
     @Volatile var pinned: Scene? = null
@@ -54,6 +57,13 @@ class MediaLibrary(context: Context, private val engine: EngineThread) {
             withContext(NonCancellable) {
                 engine.setModel(uri, null, List(models.getValue(uri).third) { null })
                 models.remove(uri)
+            }
+        }
+        val wantedAudio = kept.flatMapTo(HashSet()) { spectrumAudioUris(it) }
+        for (uri in audioPcm.keys - wantedAudio) {
+            withContext(NonCancellable) {
+                engine.setAudioPcm(uri, 0, null)
+                audioPcm.remove(uri)
             }
         }
         prepareLocked(scene)
@@ -94,6 +104,18 @@ class MediaLibrary(context: Context, private val engine: EngineThread) {
                 try {
                     if (engine.setModel(uri, mesh, textures)) models[uri] = Triple(version, generation to budget, textures.size)
                 } finally { textures.forEach { it?.recycle() } }
+            }
+        }
+        for (uri in spectrumAudioUris(scene)) {
+            val version = versionOf(uri)
+            if (audioPcm.containsKey(uri) && audioPcm[uri] == version) continue
+            val decoded = withContext(Dispatchers.IO) { decodeMonoPcm(appContext, uri) }
+            if (decoded == null) {
+                audioPcm[uri] = version
+                continue
+            }
+            withContext(NonCancellable) {
+                if (engine.setAudioPcm(uri, decoded.first, decoded.second)) audioPcm[uri] = version
             }
         }
     }

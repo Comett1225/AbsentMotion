@@ -596,6 +596,16 @@ bool ParseLayer(const XmlNode& node, int fps, Layer* out) {
         if (!looks.empty()) l.mediaUri += "\x1e" + looks;
     }
     l.video = l.fillType == "media" && StrAttr(*n, "fillImage").empty() && !l.mediaUri.empty();
+    l.mediaInTime = std::max(0, IntAttr(*n, "inTime", 0));
+    l.mediaLoop = StrAttr(*n, "loop") == "true";
+    {
+        const float sp = n->attr("speed") ? strtof(n->attr("speed"), nullptr) : 1.0f;
+        const float mapSp = n->child("speedMap") ? ParseAnim(n->child("speedMap")).get(0, 0, sp) : sp;
+        l.mediaSpeed = std::isfinite(mapSp) && mapSp > 0.0f ? mapSp : 1.0f;
+        const XmlNode* gNode = n->child("gain");
+        const float gVal = gNode ? ParseAnim(gNode).get(0, 0, 1.0f) : 1.0f;
+        l.mediaGain = std::isfinite(gVal) ? std::clamp(gVal, 0.0f, 5.0f) : 1.0f;
+    }
     l.mediaFillMode = StrAttr(*n, "mediaFillMode");
     if (const auto crop = ParseValue(n->attr("mediaCrop")); crop.size() == 4) {
         const float left = std::clamp(crop[0], 0.0f, 0.999f);
@@ -762,11 +772,52 @@ static void MarkAlight(std::vector<Layer>* layers) {
     }
 }
 
+static void CollectVideoAudioTracks(const std::vector<Layer>& layers, std::vector<AudioTrack>* out) {
+    for (const Layer& l : layers) {
+        if (l.video && !l.mediaUri.empty()) {
+            AudioTrack tr;
+            tr.layerId = l.id;
+            tr.uri = l.mediaUri;
+            tr.startTime = l.startTime;
+            tr.endTime = l.endTime;
+            tr.inTime = l.mediaInTime;
+            tr.speed = l.mediaSpeed;
+            tr.gain = l.mediaGain;
+            tr.loop = l.mediaLoop;
+            tr.hidden = l.hidden;
+            tr.isVideo = true;
+            out->push_back(std::move(tr));
+        }
+        if (l.children) CollectVideoAudioTracks(*l.children, out);
+    }
+}
+
 static void ReadSceneChild(const XmlNode& node, Scene& scene) {
     if (node.name == "media") {
         scene.mediaOrientation[StrAttr(node, "uri")] = IntAttr(node, "orientation", 0);
     } else if (node.name == "bookmark") {
         scene.beats.push_back(IntAttr(node, "t", 0) / 1000.0);
+    } else if (node.name == "audio") {
+        const std::string uri = StrAttr(node, "src");
+        if (!uri.empty()) {
+            AudioTrack tr;
+            const char* idAttr = node.attr("id");
+            tr.layerId = idAttr ? strtoll(idAttr, nullptr, 10) : 0;
+            tr.uri = uri;
+            tr.startTime = IntAttr(node, "startTime", 0);
+            tr.endTime = std::max(tr.startTime, IntAttr(node, "endTime", 0));
+            tr.inTime = std::max(0, IntAttr(node, "inTime", 0));
+            const float sp = node.attr("speed") ? strtof(node.attr("speed"), nullptr) : 1.0f;
+            const float mapSp = node.child("speedMap") ? ParseAnim(node.child("speedMap")).get(0, 0, sp) : sp;
+            tr.speed = std::isfinite(mapSp) && mapSp > 0.0f ? mapSp : 1.0f;
+            const XmlNode* gNode = node.child("gain");
+            const float gVal = gNode ? ParseAnim(gNode).get(0, 0, 1.0f) : 1.0f;
+            tr.gain = std::isfinite(gVal) ? std::clamp(gVal, 0.0f, 5.0f) : 1.0f;
+            tr.loop = StrAttr(node, "loop") == "true";
+            tr.hidden = StrAttr(node, "hidden") == "true";
+            tr.isVideo = false;
+            scene.audioTracks.push_back(std::move(tr));
+        }
     } else {
         Layer layer;
         if (ParseLayer(node, scene.fps, &layer)) scene.layers.push_back(std::move(layer));
@@ -794,6 +845,7 @@ static bool SetSceneRoot(const XmlNode& root, Scene& scene, std::string* error) 
 static bool FinishScene(const XmlNode& root, Scene&& next, Scene* scene) {
     if (StrAttr(root, "alightImport") == "true") MarkAlight(&next.layers);
     BindLinks(next.layers);
+    CollectVideoAudioTracks(next.layers, &next.audioTracks);
     std::sort(next.beats.begin(), next.beats.end());
     next.beats.erase(std::unique(next.beats.begin(), next.beats.end()), next.beats.end());
     *scene = std::move(next);

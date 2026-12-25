@@ -131,6 +131,9 @@ class NativeEngine(internal val backend: Backend) : AutoCloseable {
         nativeSetModel(uri.toByteArray(), mesh?.positions, mesh?.normals, mesh?.uvs, mesh?.colors, mesh?.triangles, mesh?.slots, mesh?.twoSided == true,
             mesh?.parts, mesh?.skin?.ints(), mesh?.skin?.floats())
 
+    fun setAudioPcm(uri: String, sampleRate: Int, mono: FloatArray?): Boolean =
+        nativeSetAudioPcm(uri.toByteArray(), sampleRate, mono)
+
     override fun close() {
         nativeDestroy(handle)
         handle = 0
@@ -228,6 +231,7 @@ class NativeEngine(internal val backend: Backend) : AutoCloseable {
         @JvmStatic private external fun nativeSetModel(uri: ByteArray, positions: FloatArray?, normals: FloatArray?, uvs: FloatArray?,
                                                       colors: IntArray?, triangles: IntArray?, slots: IntArray?, twoSided: Boolean,
                                                       parts: IntArray?, skinInts: IntArray?, skinFloats: FloatArray?): Boolean
+        @JvmStatic private external fun nativeSetAudioPcm(uri: ByteArray, sampleRate: Int, mono: FloatArray?): Boolean
         @JvmStatic private external fun nativeModelJoints(engine: Long, layerId: Long, timeMs: Double): FloatArray?
     }
 }

@@ -2593,6 +2593,8 @@
     <string name="effect_section_back">لیئر کا پچھلا حصہ</string>
     <string name="effect_section_colorblend">رنگ اور بلینڈنگ</string>
     <string name="effect_section_randomization">بے ترتیبی</string>
+    <string name="effect_section_style">انداز</string>
+    <string name="effect_section_colors">رنگ</string>
     <string name="palettes">پیلیٹس</string>
     <string name="palette_untitled">بے نام</string>
     <string name="palette_new">نیا</string>

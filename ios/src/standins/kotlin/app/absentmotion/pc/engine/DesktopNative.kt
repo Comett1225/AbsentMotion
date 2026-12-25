@@ -47,6 +47,7 @@ object DesktopNative {
     fun worked(): Long = Java_app_absentmotion_pc_engine_DesktopNative_worked(jniEnv, null)
     fun setPixels(handle: Long, uri: String, width: Int, height: Int, argb: IntArray): Boolean = jni { Java_app_absentmotion_pc_engine_DesktopNative_setPixels(jniEnv, null, handle, s(uri), width, height, i(argb)).jni() }
     fun setModel(uri: String, positions: FloatArray?, normals: FloatArray?, uvs: FloatArray?, colors: IntArray?, triangles: IntArray?, slots: IntArray?, twoSided: Boolean, parts: IntArray?, skinInts: IntArray?, skinFloats: FloatArray?): Boolean = jni { Java_app_absentmotion_pc_engine_DesktopNative_setModel(jniEnv, null, s(uri), f(positions), f(normals), f(uvs), i(colors), i(triangles), i(slots), twoSided.jni(), i(parts), i(skinInts), f(skinFloats)).jni() }
+    fun setAudioPcm(uri: String, sampleRate: Int, mono: FloatArray?): Boolean = jni { Java_app_absentmotion_pc_engine_DesktopNative_setAudioPcm(jniEnv, null, s(uri), sampleRate, f(mono)).jni() }
     fun dropPicture(handle: Long, uri: String): Unit = jni { Java_app_absentmotion_pc_engine_DesktopNative_dropPicture(jniEnv, null, handle, s(uri)) }
     fun setCameraView(handle: Long, on: Boolean): Unit = Java_app_absentmotion_pc_engine_DesktopNative_setCameraView(jniEnv, null, handle, on.jni())
     fun setAccurateBlur(handle: Long, on: Boolean): Unit = Java_app_absentmotion_pc_engine_DesktopNative_setAccurateBlur(jniEnv, null, handle, on.jni())

@@ -37,6 +37,7 @@
 #include "src/core/SkDevice.h"
 #include "src/core/SkSpecialImage.h"
 #include "include/pathops/SkPathOps.h"
+#include "audiospectrum.h"
 #include "depth.h"
 #include "drawing.h"
 #include "particles.h"
@@ -945,8 +946,9 @@ void ReleaseLayers(SkCanvas* canvas) {
 }
 
 const char* const kParticles = "absent.particles";
+const char* const kAudioSpectrum = "absent.audiospectrum";
 
-bool Emits(const LayerEffect& e) { return !e.hidden && e.id == kParticles; }
+bool Emits(const LayerEffect& e) { return !e.hidden && (e.id == kParticles || e.id == kAudioSpectrum); }
 
 float Setting(const LayerEffect& e, const char* name, float t, float fallback, int i = 0) {
     const Property* p = e.prop(name);
@@ -1317,7 +1319,12 @@ void DrawContent(SkCanvas* canvas, const std::vector<Layer>& siblings, const Lay
             if (!l.effects[i].hidden && l.effects[i].id == "absent.backdrop") lift = (int)i;
         }
     }
-    const bool alone = emits && std::any_of(l.effects.begin(), l.effects.end(), [&](const LayerEffect& e) { return Emits(e) && order(e) == 2; });
+    const bool alone = emits && std::any_of(l.effects.begin(), l.effects.end(), [&](const LayerEffect& e) {
+        if (!Emits(e)) return false;
+        if (e.id == kParticles) return order(e) == 2;
+        if (e.id == kAudioSpectrum) return !audiospectrum::Composite(e, t);
+        return false;
+    });
     SkMatrix flat, projection, unproject;
     Placement facing;
     const bool onPlane = effects && l.projected && l.kind != "model" && !copies && !emits && !gEffects->lifted(l) && !gEffects->behind(l) &&
@@ -1434,10 +1441,19 @@ void DrawContent(SkCanvas* canvas, const std::vector<Layer>& siblings, const Lay
             own(c);
             collector->picture(recorder.finishRecordingAsPicture(), SkMatrix::I(), collector->depth);
         };
+        const auto drawEmitter = [&](const LayerEffect& e) {
+            if (e.id == kParticles) {
+                DrawParticles(canvas, siblings, l, e, timeMs, t, m, path, alpha, pictures);
+            } else if (e.id == kAudioSpectrum) {
+                audiospectrum::Draw(canvas, gScene, l, e, timeMs, t, m, path.getBounds(), alpha);
+            }
+        };
         const auto pass = [&](bool behind) {
             for (size_t i = 0; i < l.effects.size(); i++) {
                 const LayerEffect& e = l.effects[i];
-                if (Emits(e) && (lift < 0 || (int)i < lift) && (order(e) == 1) == behind) DrawParticles(canvas, siblings, l, e, timeMs, t, m, path, alpha, pictures);
+                if (!Emits(e) || !(lift < 0 || (int)i < lift)) continue;
+                const bool eBehind = e.id == kParticles && order(e) == 1;
+                if (eBehind == behind) drawEmitter(e);
             }
         };
         pass(true);
@@ -1459,9 +1475,13 @@ void DrawContent(SkCanvas* canvas, const std::vector<Layer>& siblings, const Lay
         for (size_t i = (size_t)lift + 1; i < l.effects.size(); i++) {
             const LayerEffect& e = l.effects[i];
             if (!Emits(e)) continue;
-            const bool behind = order(e) == 1;
+            const bool behind = e.id == kParticles && order(e) == 1;
             if (behind) canvas->saveLayer(nullptr, &beneath);
-            DrawParticles(canvas, siblings, l, e, timeMs, t, m, path, alpha, pictures);
+            if (e.id == kParticles) {
+                DrawParticles(canvas, siblings, l, e, timeMs, t, m, path, alpha, pictures);
+            } else if (e.id == kAudioSpectrum) {
+                audiospectrum::Draw(canvas, gScene, l, e, timeMs, t, m, path.getBounds(), alpha);
+            }
             if (behind) canvas->restore();
         }
     };
@@ -1617,7 +1637,7 @@ float Reach(const std::vector<Layer>& siblings, const Layer& l, double timeMs, d
 bool Changing(const LayerEffect& e) {
     if (e.hidden) return false;
     if (e.id == "absent.shutterblur" || e.id == "absent.motionblur" || e.id == "absent.echo" || e.id == "absent.videofeedback") return false;
-    return MotionEffect(e.id) || RepeatEffect(e.id) || TextEffect(e.id) || DrawingEffect(e.id) || e.id == kParticles;
+    return MotionEffect(e.id) || RepeatEffect(e.id) || TextEffect(e.id) || DrawingEffect(e.id) || e.id == kParticles || e.id == kAudioSpectrum;
 }
 
 bool SteadyPlacement(const std::vector<Layer>& siblings, const Layer& l, double from, double to, int depth) {
@@ -2224,6 +2244,7 @@ int64_t LayerWork() { return gWork.load(std::memory_order_relaxed); }
 void NoteWork() { gWork.fetch_add(1, std::memory_order_relaxed); }
 
 bool ParticleEffect(const std::string& id) { return id == kParticles; }
+bool AudioSpectrumEffect(const std::string& id) { return id == kAudioSpectrum; }
 
 void SetLayerEffects(const LayerEffects* effects, const Scene* scene, bool world) {
     gEffects = effects;

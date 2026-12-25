@@ -2593,6 +2593,8 @@
     <string name="effect_section_back">Rückseite der Ebene</string>
     <string name="effect_section_colorblend">Farbe &amp; Mischen</string>
     <string name="effect_section_randomization">Zufall</string>
+    <string name="effect_section_style">Stil</string>
+    <string name="effect_section_colors">Farben</string>
     <string name="palettes">Paletten</string>
     <string name="palette_untitled">Unbenannt</string>
     <string name="palette_new">Neu</string>

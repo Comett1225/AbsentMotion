@@ -2721,6 +2721,8 @@
     <string name="effect_section_back">خلف الطبقة</string>
     <string name="effect_section_colorblend">اللون والمزج</string>
     <string name="effect_section_randomization">العشوائية</string>
+    <string name="effect_section_style">النمط</string>
+    <string name="effect_section_colors">الألوان</string>
     <string name="palettes">لوحات الألوان</string>
     <string name="palette_untitled">بلا عنوان</string>
     <string name="palette_new">جديدة</string>

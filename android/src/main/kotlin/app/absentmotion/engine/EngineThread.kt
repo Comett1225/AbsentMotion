@@ -27,6 +27,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import app.absentmotion.R
 import app.absentmotion.audio.AudioEngine
+import app.absentmotion.audio.spectrumAudioUris
 import app.absentmotion.export.exportCheck
 import app.absentmotion.i18n.AppText
 import app.absentmotion.i18n.txt
@@ -499,7 +500,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
             walkBudget = budget
             walkFonts = scan.fonts
             walkImages = scan.images
-            walkKey = listOf(scan.images, scan.models, scan.media, budget)
+            walkKey = listOf(scan.images, scan.models, scan.media, budget, spectrumAudioUris(next))
         }
         fonts?.let { library ->
             if (walkFonts != fontNames) {
@@ -651,6 +652,18 @@ class EngineThread(private val background: Int, context: Context? = null, privat
         val engine = engine()
         textures.forEachIndexed { k, bitmap -> engine.setPicture("$uri#$k", bitmap) }
         engine.setModel(uri, mesh).also { if (mesh != null) { engine.forgetHeld(); pictureRevision.update { it + 1 } }; renderNow() }
+    }
+
+    suspend fun setAudioPcm(uri: String, sampleRate: Int, mono: FloatArray?): Boolean = withContext(dispatcher) {
+        if (closed) return@withContext false
+        val engine = engine()
+        engine.setAudioPcm(uri, sampleRate, mono).also {
+            if (mono != null) {
+                engine.forgetHeld()
+                pictureRevision.update { it + 1 }
+            }
+            renderNow()
+        }
     }
 
     suspend fun setPicture(uri: String, buffer: HardwareBuffer, layerId: Long = 0, opaque: Boolean = true): Boolean = withContext(dispatcher) {

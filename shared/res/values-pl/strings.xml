@@ -2657,6 +2657,8 @@
     <string name="effect_section_back">Tył warstwy</string>
     <string name="effect_section_colorblend">Kolor i mieszanie</string>
     <string name="effect_section_randomization">Losowość</string>
+    <string name="effect_section_style">Styl</string>
+    <string name="effect_section_colors">Kolory</string>
     <string name="palettes">Palety</string>
     <string name="palette_untitled">Bez nazwy</string>
     <string name="palette_new">Nowa</string>

@@ -2561,6 +2561,8 @@
     <string name="effect_section_back">Bagian Belakang Lapisan</string>
     <string name="effect_section_colorblend">Warna &amp; Pembauran</string>
     <string name="effect_section_randomization">Pengacakan</string>
+    <string name="effect_section_style">Gaya</string>
+    <string name="effect_section_colors">Warna</string>
     <string name="palettes">Palet</string>
     <string name="palette_untitled">Tanpa judul</string>
     <string name="palette_new">Baru</string>

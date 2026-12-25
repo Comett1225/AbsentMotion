@@ -2593,6 +2593,8 @@
     <string name="effect_section_back">लेयर का पिछला भाग</string>
     <string name="effect_section_colorblend">रंग और ब्लेंडिंग</string>
     <string name="effect_section_randomization">रैंडमाइज़ेशन</string>
+    <string name="effect_section_style">शैली</string>
+    <string name="effect_section_colors">रंग</string>
     <string name="palettes">पैलेट</string>
     <string name="palette_untitled">बिना नाम</string>
     <string name="palette_new">नया</string>

@@ -2561,6 +2561,8 @@
     <string name="effect_section_back">Mặt sau của lớp</string>
     <string name="effect_section_colorblend">Màu và hòa trộn</string>
     <string name="effect_section_randomization">Ngẫu nhiên hóa</string>
+    <string name="effect_section_style">Kiểu</string>
+    <string name="effect_section_colors">Màu sắc</string>
     <string name="palettes">Bảng màu</string>
     <string name="palette_untitled">Chưa đặt tên</string>
     <string name="palette_new">Mới</string>

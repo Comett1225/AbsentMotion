@@ -2593,6 +2593,8 @@
     <string name="effect_section_back">Katmanın Arkası</string>
     <string name="effect_section_colorblend">Renk ve Karıştırma</string>
     <string name="effect_section_randomization">Rastgelelik</string>
+    <string name="effect_section_style">Stil</string>
+    <string name="effect_section_colors">Renkler</string>
     <string name="palettes">Paletler</string>
     <string name="palette_untitled">Adsız</string>
     <string name="palette_new">Yeni</string>

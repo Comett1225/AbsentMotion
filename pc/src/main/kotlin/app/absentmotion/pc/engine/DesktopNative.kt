@@ -87,6 +87,7 @@ object DesktopNative {
     external fun setPixels(handle: Long, uri: String, width: Int, height: Int, argb: IntArray): Boolean
     external fun setModel(uri: String, positions: FloatArray?, normals: FloatArray?, uvs: FloatArray?, colors: IntArray?, triangles: IntArray?, slots: IntArray?, twoSided: Boolean,
                           parts: IntArray?, skinInts: IntArray?, skinFloats: FloatArray?): Boolean
+    external fun setAudioPcm(uri: String, sampleRate: Int, mono: FloatArray?): Boolean
     external fun dropPicture(handle: Long, uri: String)
     external fun setCameraView(handle: Long, on: Boolean)
     external fun setAccurateBlur(handle: Long, on: Boolean)

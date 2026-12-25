@@ -12,6 +12,7 @@
 #include <mutex>
 #include <string>
 #include <vector>
+#include "audiospectrum.h"
 #include "effects.h"
 #include "interpolation.h"
 #include "scene.h"
@@ -759,6 +760,16 @@ JNIEXPORT jboolean JNICALL JNI(setModel)(JNIEnv* e, jobject, jstring uri, jfloat
         am::SetModelParts(model.get(), ints(parts), ints(skinInts), floats(skinFloats));
     if (ok) am::SetModel(key, std::move(model));
     return ok;
+}
+JNIEXPORT jboolean JNICALL JNI(setAudioPcm)(JNIEnv* e, jobject, jstring uri, jint sampleRate, jfloatArray mono) {
+    const auto key = str(e, uri);
+    if (!mono) { am::audiospectrum::ClearPcm(key); return true; }
+    const jsize len = e->GetArrayLength(mono);
+    if (sampleRate <= 0 || len <= 0) { am::audiospectrum::ClearPcm(key); return false; }
+    auto data = std::make_shared<std::vector<float>>((size_t)len);
+    e->GetFloatArrayRegion(mono, 0, len, data->data());
+    am::audiospectrum::SetPcm(key, sampleRate, std::move(data));
+    return true;
 }
 JNIEXPORT void JNICALL JNI(dropPicture)(JNIEnv* e, jobject, jlong h, jstring uri) {
     const auto key = str(e, uri);

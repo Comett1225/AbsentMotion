@@ -175,6 +175,103 @@
     "terminal": "Terminal"
    }
   },
+  "audiospectrum": {
+   "aliases": [
+    "spektrum",
+    "visualizer",
+    "equalizer",
+    "eq",
+    "fft",
+    "audio",
+    "gelombang suara",
+    "batang"
+   ],
+   "description": "Menampilkan visualisasi spektrum frekuensi audio reaktif (Batang, Garis, Titik, atau Cincin Melingkar) menggunakan FFT 2048-titik berjendela Hann dari trek audio atau video proyek Anda.",
+   "name": "Audio Spectrum",
+   "params": {
+    "bands": {
+     "label": "Jumlah Band"
+    },
+    "composite": {
+     "label": "Gabung dengan Layer Asli"
+    },
+    "display": {
+     "label": "Tampilan",
+     "options": [
+      "Batang",
+      "Garis",
+      "Titik"
+     ]
+    },
+    "endX": {
+     "label": "Titik Akhir X"
+    },
+    "endY": {
+     "label": "Titik Akhir Y"
+    },
+    "height": {
+     "label": "Tinggi Maksimal"
+    },
+    "hueInterp": {
+     "label": "Putaran Hue"
+    },
+    "insideColor": {
+     "label": "Warna Dalam"
+    },
+    "outsideColor": {
+     "label": "Warna Luar"
+    },
+    "polar": {
+     "label": "Melingkar (Polar)"
+    },
+    "sensitivity": {
+     "label": "Sensitivitas"
+    },
+    "side": {
+     "label": "Sisi",
+     "options": [
+      "Sisi A",
+      "Sisi B",
+      "Kedua Sisi"
+     ]
+    },
+    "smoothing": {
+     "label": "Penghalusan"
+    },
+    "softness": {
+     "label": "Kelembutan"
+    },
+    "source": {
+     "label": "Sumber Suara",
+     "options": [
+      "Otomatis",
+      "Layer Ini",
+      "Pertama dengan Audio"
+     ]
+    },
+    "startX": {
+     "label": "Titik Awal X"
+    },
+    "startY": {
+     "label": "Titik Awal Y"
+    },
+    "thickness": {
+     "label": "Ketebalan"
+    }
+   },
+   "presets": {
+    "chunky": "Tebal",
+    "classic-bars": "Batang Klasik",
+    "dense": "Rapat",
+    "dots": "Titik",
+    "double-line": "Garis Ganda",
+    "inner-ring": "Cincin Dalam",
+    "line-wave": "Gelombang Garis",
+    "mirror": "Simetris",
+    "polar-ring": "Cincin Polar",
+    "soft-glow": "Glow Lembut"
+   }
+  },
   "autoshake": {
    "description": "Menggerakkan lapisan secara acak seiring waktu dalam batas yang ditentukan.",
    "name": "Goyang otomatis",

@@ -1,0 +1,385 @@
+{
+ "id": "audiospectrum",
+ "name": "Audio Spectrum",
+ "category": "procedural",
+ "since": "5.7.0",
+ "native": true,
+ "aliases": [
+  "spectrum",
+  "visualizer",
+  "equalizer",
+  "eq",
+  "fft",
+  "audio",
+  "waveform",
+  "bars"
+ ],
+ "description": "Renders an audio-reactive frequency spectrum (Bars, Line Wave, Dots, or Circular Polar Ring) using a 2048-point Hann-windowed FFT driven by your project audio or video tracks.",
+ "params": [
+  {
+   "id": "source",
+   "label": "Audio Source",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Auto",
+    "This Layer",
+    "First with Audio"
+   ],
+   "section": "audio"
+  },
+  {
+   "id": "bands",
+   "label": "Bands",
+   "type": "float",
+   "default": 32,
+   "min": 1,
+   "max": 128,
+   "step": 1,
+   "section": "audio"
+  },
+  {
+   "id": "sensitivity",
+   "label": "Sensitivity",
+   "type": "float",
+   "default": 100,
+   "min": 0,
+   "max": 1000,
+   "step": 1,
+   "unit": "%",
+   "section": "audio"
+  },
+  {
+   "id": "smoothing",
+   "label": "Smoothing",
+   "type": "float",
+   "default": 25,
+   "min": 0,
+   "max": 95,
+   "step": 1,
+   "unit": "%",
+   "section": "audio"
+  },
+  {
+   "id": "startX",
+   "label": "Start X",
+   "type": "float",
+   "default": 0.1,
+   "min": -10,
+   "max": 10,
+   "step": 0.01,
+   "percent": true,
+   "section": "path"
+  },
+  {
+   "id": "startY",
+   "label": "Start Y",
+   "type": "float",
+   "default": 0.5,
+   "min": -10,
+   "max": 10,
+   "step": 0.01,
+   "percent": true,
+   "section": "path"
+  },
+  {
+   "id": "endX",
+   "label": "End X",
+   "type": "float",
+   "default": 0.9,
+   "min": -10,
+   "max": 10,
+   "step": 0.01,
+   "percent": true,
+   "section": "path"
+  },
+  {
+   "id": "endY",
+   "label": "End Y",
+   "type": "float",
+   "default": 0.5,
+   "min": -10,
+   "max": 10,
+   "step": 0.01,
+   "percent": true,
+   "section": "path"
+  },
+  {
+   "id": "polar",
+   "label": "Circular (Polar)",
+   "type": "switch",
+   "default": false,
+   "section": "path"
+  },
+  {
+   "id": "display",
+   "label": "Display",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Bars",
+    "Line",
+    "Dots"
+   ],
+   "section": "style"
+  },
+  {
+   "id": "side",
+   "label": "Side",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Side A",
+    "Side B",
+    "Both Sides"
+   ],
+   "section": "style"
+  },
+  {
+   "id": "height",
+   "label": "Max Height",
+   "type": "float",
+   "default": 200,
+   "min": 0,
+   "max": 2000,
+   "step": 1,
+   "pixels": true,
+   "section": "style"
+  },
+  {
+   "id": "thickness",
+   "label": "Thickness",
+   "type": "float",
+   "default": 6,
+   "min": 0.5,
+   "max": 400,
+   "step": 0.5,
+   "pixels": true,
+   "section": "style"
+  },
+  {
+   "id": "softness",
+   "label": "Softness",
+   "type": "float",
+   "default": 20,
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "unit": "%",
+   "section": "style"
+  },
+  {
+   "id": "composite",
+   "label": "Composite on Original",
+   "type": "switch",
+   "default": false,
+   "section": "style"
+  },
+  {
+   "id": "insideColor",
+   "label": "Inside Color",
+   "type": "color",
+   "default": "#ff1ae6ff",
+   "section": "colors"
+  },
+  {
+   "id": "outsideColor",
+   "label": "Outside Color",
+   "type": "color",
+   "default": "#ffff1a99",
+   "section": "colors"
+  },
+  {
+   "id": "hueInterp",
+   "label": "Hue Cycle",
+   "type": "angle",
+   "default": 0,
+   "min": -3600,
+   "max": 3600,
+   "step": 5,
+   "section": "colors"
+  }
+ ],
+ "presets": [
+  {
+   "name": "Classic Bars",
+   "params": {
+    "display": 0,
+    "polar": false,
+    "side": 0,
+    "startX": 0.08,
+    "startY": 0.72,
+    "endX": 0.92,
+    "endY": 0.72,
+    "height": 140,
+    "thickness": 7,
+    "softness": 12,
+    "bands": 48,
+    "insideColor": "#ff24e8ff",
+    "outsideColor": "#ffff3999"
+   }
+  },
+  {
+   "name": "Mirror",
+   "params": {
+    "display": 0,
+    "polar": false,
+    "side": 2,
+    "startX": 0.08,
+    "startY": 0.5,
+    "endX": 0.92,
+    "endY": 0.5,
+    "height": 90,
+    "thickness": 7,
+    "softness": 12,
+    "bands": 48,
+    "insideColor": "#ff38f5d0",
+    "outsideColor": "#ff367cff"
+   }
+  },
+  {
+   "name": "Dense",
+   "params": {
+    "display": 0,
+    "polar": false,
+    "side": 0,
+    "startX": 0.08,
+    "startY": 0.72,
+    "endX": 0.92,
+    "endY": 0.72,
+    "height": 110,
+    "thickness": 2.5,
+    "softness": 8,
+    "bands": 128,
+    "insideColor": "#ffffe17a",
+    "outsideColor": "#ffff482e"
+   }
+  },
+  {
+   "name": "Chunky",
+   "params": {
+    "display": 0,
+    "polar": false,
+    "side": 0,
+    "startX": 0.08,
+    "startY": 0.72,
+    "endX": 0.92,
+    "endY": 0.72,
+    "height": 160,
+    "thickness": 15,
+    "softness": 10,
+    "bands": 16,
+    "insideColor": "#ffc9ff54",
+    "outsideColor": "#ff26d8a1"
+   }
+  },
+  {
+   "name": "Soft Glow",
+   "params": {
+    "display": 0,
+    "polar": false,
+    "side": 2,
+    "startX": 0.08,
+    "startY": 0.5,
+    "endX": 0.92,
+    "endY": 0.5,
+    "height": 120,
+    "thickness": 12,
+    "softness": 70,
+    "bands": 24,
+    "insideColor": "#ffffb1e2",
+    "outsideColor": "#ff9870ff"
+   }
+  },
+  {
+   "name": "Line Wave",
+   "params": {
+    "display": 1,
+    "polar": false,
+    "side": 0,
+    "startX": 0.08,
+    "startY": 0.65,
+    "endX": 0.92,
+    "endY": 0.65,
+    "height": 105,
+    "thickness": 3,
+    "softness": 8,
+    "bands": 64,
+    "insideColor": "#ff56ffb1",
+    "outsideColor": "#ffb64fff"
+   }
+  },
+  {
+   "name": "Double Line",
+   "params": {
+    "display": 1,
+    "polar": false,
+    "side": 2,
+    "startX": 0.08,
+    "startY": 0.5,
+    "endX": 0.92,
+    "endY": 0.5,
+    "height": 75,
+    "thickness": 3,
+    "softness": 8,
+    "bands": 64,
+    "insideColor": "#ffffffff",
+    "outsideColor": "#ffa6b9d3"
+   }
+  },
+  {
+   "name": "Dots",
+   "params": {
+    "display": 2,
+    "polar": false,
+    "side": 0,
+    "startX": 0.08,
+    "startY": 0.72,
+    "endX": 0.92,
+    "endY": 0.72,
+    "height": 110,
+    "thickness": 6,
+    "softness": 10,
+    "bands": 32,
+    "insideColor": "#fffff2c2",
+    "outsideColor": "#ffe5a42d"
+   }
+  },
+  {
+   "name": "Polar Ring",
+   "params": {
+    "display": 0,
+    "polar": true,
+    "side": 0,
+    "startX": 0.34,
+    "startY": 0.5,
+    "endX": 0.66,
+    "endY": 0.5,
+    "height": 65,
+    "thickness": 3.5,
+    "softness": 12,
+    "bands": 64,
+    "insideColor": "#ff24e8ff",
+    "outsideColor": "#ffff3999"
+   }
+  },
+  {
+   "name": "Inner Ring",
+   "params": {
+    "display": 0,
+    "polar": true,
+    "side": 1,
+    "startX": 0.34,
+    "startY": 0.5,
+    "endX": 0.66,
+    "endY": 0.5,
+    "height": 45,
+    "thickness": 3.5,
+    "softness": 12,
+    "bands": 48,
+    "insideColor": "#ff56ffb1",
+    "outsideColor": "#ff367cff"
+   }
+  }
+ ]
+}

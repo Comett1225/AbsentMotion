@@ -2657,6 +2657,8 @@
     <string name="effect_section_back">Зворотний бік шару</string>
     <string name="effect_section_colorblend">Колір і змішування</string>
     <string name="effect_section_randomization">Випадковість</string>
+    <string name="effect_section_style">Стиль</string>
+    <string name="effect_section_colors">Кольори</string>
     <string name="palettes">Палітри</string>
     <string name="palette_untitled">Без назви</string>
     <string name="palette_new">Нова</string>

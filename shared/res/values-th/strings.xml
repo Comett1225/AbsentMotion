@@ -2561,6 +2561,8 @@
     <string name="effect_section_back">ด้านหลังของเลเยอร์</string>
     <string name="effect_section_colorblend">สีและการผสม</string>
     <string name="effect_section_randomization">การสุ่ม</string>
+    <string name="effect_section_style">สไตล์</string>
+    <string name="effect_section_colors">สี</string>
     <string name="palettes">จานสี</string>
     <string name="palette_untitled">ไม่มีชื่อ</string>
     <string name="palette_new">ใหม่</string>
