@@ -12802,6 +12802,9 @@ class NewToolsTest(unittest.TestCase):
     def test_scene_bg_white(self):
         self._probe("scene.bg_white", {}, "tolerant")
 
+    def test_export_bench_render(self):
+        self._probe("export.bench_render", {}, "tolerant")
+
     def _probe(self, tool, args, expect):
         if expect == "tolerant":
             try:

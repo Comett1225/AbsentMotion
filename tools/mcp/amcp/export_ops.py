@@ -1,11 +1,12 @@
 import os
 import shutil
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from .core import REGISTRY, ToolError, rel, resolve, run_process, s_bool, s_int, s_string
 from .imaging import cv2, np, pil
-from .render_tools import render_scene
+from .render_tools import build_plate, render_scene
 from .scene_lib import parse_scene
 
 
@@ -142,10 +143,11 @@ def export_scene_frames(root, args):
     max_side = int(args.get("max_side", 720))
     workers = int(args.get("workers", 0)) or min(4, os.cpu_count() or 1)
     times = [start + round(i * 1000.0 / fps) for i in range(count)]
+    plate = build_plate(root, scene, start, end, max_side=max_side)
 
     def paint(item):
         index, when = item
-        image = render_scene(root, scene, when, max_side=max_side)
+        image = render_scene(root, scene, when, max_side=max_side, plate=plate)
         frame_path = target / f"frame_{index:05d}.png"
         image.save(frame_path, compress_level=1)
         return index, image.width, image.height
@@ -180,8 +182,10 @@ def export_scene_video(root, args):
     workers = int(args.get("workers", 0)) or min(4, os.cpu_count() or 1)
     times = [start + round(i * 1000.0 / fps) for i in range(count)]
 
+    plate = build_plate(root, scene, start, end, max_side=max_side)
+
     def paint(when):
-        return render_scene(root, scene, when, max_side=max_side)
+        return render_scene(root, scene, when, max_side=max_side, plate=plate, keep_alpha=(fmt != "gif"))
 
     target = resolve(root, args["out"])
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -205,7 +209,7 @@ def export_scene_video(root, args):
         written = 0
         try:
             def emit(image):
-                writer.write(engine.cvtColor(np().asarray(image), engine.COLOR_RGB2BGR))
+                writer.write(engine.cvtColor(np().asarray(image), engine.COLOR_RGBA2BGR))
 
             emit(first)
             written = 1
@@ -232,3 +236,28 @@ def export_scene_video(root, args):
         frame_count = written
     return {"path": rel(root, target), "format": fmt, "frames": frame_count, "fps": fps, "width": width, "height": height,
             "start_ms": start, "end_ms": end, "workers": workers, "bytes": target.stat().st_size}
+
+
+@REGISTRY.register("export.bench_render", "export", "Benchmark the headless renderer on a scene: renders evenly spaced frames serially and reports milliseconds per frame.",
+                   properties={"path": s_string("Scene XML file"),
+                               "frames": s_int("Frames to render", minimum=1, maximum=240, default=30),
+                               "max_side": s_int("Longest output side in pixels", minimum=32, maximum=4096, default=720)},
+                   required=["path"], read_only=True, tags=["export", "bench", "render"], idempotent=True)
+def export_bench_render(root, args):
+    source = resolve(root, args["path"], must_exist=True, allow_dir=False)
+    scene = parse_scene(source).getroot()
+    total = int(float(scene.get("totalTime", "2000") or 2000))
+    count = int(args.get("frames", 30))
+    max_side = int(args.get("max_side", 720))
+    render_scene(root, scene, 0, max_side=max_side)
+    started = time.perf_counter()
+    width = height = 0
+    for i in range(count):
+        t_ms = int(round((total - 1) * i / max(1, count - 1))) if count > 1 else 0
+        image = render_scene(root, scene, t_ms, max_side=max_side)
+        width, height = image.width, image.height
+    seconds = time.perf_counter() - started
+    return {"frames": count, "seconds": round(seconds, 4), "ms_per_frame": round(seconds * 1000 / count, 2),
+            "width": width, "height": height, "max_side": max_side}
+
+

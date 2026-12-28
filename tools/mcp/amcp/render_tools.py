@@ -167,11 +167,18 @@ def as_numbers(text, count=3, default=None):
     if text is None:
         return default
     values = []
-    for chunk in str(text).replace(",", " ").split():
-        try:
-            values.append(float(chunk))
-        except ValueError:
-            pass
+    if isinstance(text, (list, tuple)):
+        for chunk in text:
+            try:
+                values.append(float(chunk))
+            except (TypeError, ValueError):
+                pass
+    else:
+        for chunk in str(text).replace(",", " ").split():
+            try:
+                values.append(float(chunk))
+            except ValueError:
+                pass
     while len(values) < count:
         values.append(0.0)
     return values[:count]
@@ -195,15 +202,23 @@ def _pil_classes():
     return _PIL_CLASSES
 
 
+_MEDIA_PIXELS = [0]
+
+
 def _media_image(path):
+    global _MEDIA_PIXELS
     stamp = path.stat()
     key = (str(path), stamp.st_mtime_ns, stamp.st_size)
     image = _MEDIA_CACHE.get(key)
-    if image is None:
-        if len(_MEDIA_CACHE) >= 32:
-            _MEDIA_CACHE.clear()
-        image = open_image(path).convert("RGBA")
-        _MEDIA_CACHE[key] = image
+    if image is not None:
+        return image
+    image = open_image(path).convert("RGBA")
+    pixels = image.width * image.height
+    if _MEDIA_PIXELS[0] + pixels > 64_000_000 or len(_MEDIA_CACHE) >= 64:
+        _MEDIA_CACHE.clear()
+        _MEDIA_PIXELS[0] = 0
+    _MEDIA_CACHE[key] = image
+    _MEDIA_PIXELS[0] += pixels
     return image
 
 
@@ -378,8 +393,7 @@ def _shape_on(draw, kind, box, color, w, h):
         draw.rectangle(box, fill=color)
 
 
-def render_scene(root, scene, t_ms, scale=1.0, max_side=None):
-    Image, ImageDraw, _, _, _ = pil()
+def _canvas_size(scene, scale, max_side):
     orig_w = int(float(scene.get("width", "1080") or 1080))
     orig_h = int(float(scene.get("height", "1920") or 1920))
     width, height = orig_w, orig_h
@@ -388,12 +402,60 @@ def render_scene(root, scene, t_ms, scale=1.0, max_side=None):
         width = max(32, int(width * factor))
         height = max(32, int(height * factor))
         scale *= factor
+    return orig_w, orig_h, width, height, scale
+
+
+def _is_static_layer(layer):
+    transform_el = layer.find("transform")
+    if transform_el is not None:
+        for child in transform_el:
+            if child.findall("kf"):
+                return False
+    if layer.tag == "embedScene":
+        inner = layer.find("scene")
+        return all(_is_static_layer(child) for child in layers(inner if inner is not None else layer))
+    return True
+
+
+def _active_throughout(layer, t0, t1):
+    start = float(layer.get("startTime", "0") or 0)
+    end = float(layer.get("endTime", "0") or 0)
+    return start <= t0 and (end == 0 or end >= t1)
+
+
+def build_plate(root, scene, t0, t1, scale=1.0, max_side=None):
+    top = layers(scene)
+    count = 0
+    for layer in top:
+        if not _is_static_layer(layer) or not _active_throughout(layer, t0, t1):
+            break
+        count += 1
+    if count == 0:
+        return None
+    Image, ImageDraw, _, _, _ = pil()
+    orig_w, orig_h, width, height, scale = _canvas_size(scene, scale, max_side)
     canvas = Image.new("RGBA", (width, height), hex_color(scene.get("bgcolor", "#ff000000")))
     draw = ImageDraw.Draw(canvas, "RGBA")
     fps = float(scene.get("fps", "30") or 30)
-    for layer in layers(scene):
+    for layer in top[:count]:
+        _paint_layer(root, canvas, draw, layer, t0, fps, 0.0, 0.0, scale, 1.0, (orig_w / 2, orig_h / 2))
+    return canvas, count
+
+
+def render_scene(root, scene, t_ms, scale=1.0, max_side=None, plate=None, keep_alpha=False):
+    Image, ImageDraw, _, _, _ = pil()
+    orig_w, orig_h, width, height, scale = _canvas_size(scene, scale, max_side)
+    fps = float(scene.get("fps", "30") or 30)
+    if plate is not None and plate[0].size == (width, height):
+        canvas = plate[0].copy()
+        skip = plate[1]
+    else:
+        canvas = Image.new("RGBA", (width, height), hex_color(scene.get("bgcolor", "#ff000000")))
+        skip = 0
+    draw = ImageDraw.Draw(canvas, "RGBA")
+    for layer in layers(scene)[skip:]:
         _paint_layer(root, canvas, draw, layer, t_ms, fps, 0.0, 0.0, scale, 1.0, (orig_w / 2, orig_h / 2))
-    return canvas.convert("RGB")
+    return canvas if keep_alpha else canvas.convert("RGB")
 
 
 @REGISTRY.register("render.scene_frame", "render", "Render an approximate headless frame of a scene XML at a given time.",
@@ -425,10 +487,11 @@ def render_scene_frames(root, args):
     target_dir = resolve(root, args["out"])
     target_dir.mkdir(parents=True, exist_ok=True)
     workers = int(args.get("workers", 0)) or min(4, os.cpu_count() or 1)
+    plate = build_plate(root, scene, 0, max(0, total - 1), max_side=args.get("max_side", 360))
 
     def paint(item):
         index, t_ms = item
-        image = render_scene(root, scene, t_ms, max_side=args.get("max_side", 360))
+        image = render_scene(root, scene, t_ms, max_side=args.get("max_side", 360), plate=plate)
         path = target_dir / f"scene_{index:03d}.png"
         image.save(path, compress_level=1)
         return {"path": rel(root, path), "time_ms": t_ms}
