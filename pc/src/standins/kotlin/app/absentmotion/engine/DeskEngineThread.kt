@@ -11,6 +11,7 @@ import app.absentmotion.R
 import app.absentmotion.audio.AudioEngine
 import app.absentmotion.effects.AddedEffect
 import app.absentmotion.effects.AddedEffectPreview
+import app.absentmotion.effects.AddedEffectPrefix
 import app.absentmotion.effects.AddedEffectStore
 import app.absentmotion.effects.addedEffectSample
 import app.absentmotion.effects.changeAddedEffects
@@ -153,10 +154,18 @@ class EngineThread(private val background: Int, private val context: Context? = 
         effectJob = mediaScope.launch {
             try {
                 val catalog = EffectCatalog.read(app).also { it.givePictures(NativeEngine::effectPicture) }
+                val store = AddedEffectStore(app)
+                val good = store.goodEffects().toMutableSet()
                 val used = (synchronized(this@EngineThread) { pendingScene } ?: mediaScene)?.node?.let(::usedEffectIds).orEmpty()
                 val (first, rest) = catalog.definitions.partition { it.id in used }
                 val status = java.util.concurrent.ConcurrentHashMap<String, String>()
-                suspend fun load(effect: EffectDefinition) = withContext(dispatcher) { if (!closed) status[effect.id] = runCatching { engine().loadEffect(effect.runtimeXml()) }.getOrElse { e -> "shader error: ${e.message}" } }
+                suspend fun load(effect: EffectDefinition) = withContext(dispatcher) {
+                    if (closed) return@withContext
+                    val key = if (effect.id.startsWith(AddedEffectPrefix)) effect.id.removePrefix(AddedEffectPrefix) else null
+                    if (key != null && key !in good) store.markPending(key)
+                    status[effect.id] = runCatching { engine().loadEffect(effect.runtimeXml()) }.getOrElse { e -> "shader error: ${e.message}" }
+                    if (key != null && key !in good) { store.markGood(key); good += key }
+                }
                 first.forEach { load(it) }
                 effectsReady = true
                 withContext(dispatcher) { renderNow() }
@@ -257,7 +266,14 @@ class EngineThread(private val background: Int, private val context: Context? = 
         }
         return engine ?: NativeEngine(processor = processor).also { next ->
             engine = next
-            effectCatalog.value.loadInto(next::loadEffect)
+            val store = context?.let { AddedEffectStore(it) }
+            val good = store?.goodEffects().orEmpty().toMutableSet()
+            for (definition in effectCatalog.value.definitions) {
+                val key = if (definition.id.startsWith(AddedEffectPrefix)) definition.id.removePrefix(AddedEffectPrefix) else null
+                if (key != null && key !in good) store?.markPending(key)
+                next.loadEffect(definition.runtimeXml())
+                if (key != null && key !in good) { store?.markGood(key); good += key }
+            }
         }
     }
 

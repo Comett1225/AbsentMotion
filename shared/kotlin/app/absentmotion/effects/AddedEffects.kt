@@ -263,15 +263,56 @@ internal class AddedEffectStore(private val filesDir: File, private val preferen
     fun hero(key: String) = File(directory, "$key.hero.webp")
 
     fun definitions(): List<EffectDefinition> = synchronized(lock) {
-        directory.listFiles().orEmpty().filter {
+        val files = directory.listFiles().orEmpty().filter {
             it.extension == "json" && addedEffectKey.matches(it.nameWithoutExtension)
-        }.sortedBy { it.name }.mapNotNull { file ->
+        }.sortedBy { it.name }
+        val signature = files.map { it.name to (runCatching { Files.getLastModifiedTime(it.toPath()).to(TimeUnit.NANOSECONDS) }.getOrDefault(0L) to it.length()) }
+        cachedDefinitions?.takeIf { it.first == signature }?.second?.let { return@synchronized it }
+        val parsed = files.mapNotNull { file ->
             runCatching {
                 file.inputStream().use { parseAddedEffect(it.effectBytes(AddedEffectStoredBytes), keepSource = true).definition }
                     .takeIf { it.key == file.nameWithoutExtension }
                     ?.copy(addedModified = Files.getLastModifiedTime(file.toPath()).to(TimeUnit.NANOSECONDS))
             }.getOrNull()
         }
+        cachedDefinitions = signature to parsed
+        parsed
+    }
+
+    fun pendingEffect(): String? = preferences?.getString(PendingKey, null)
+
+    fun goodEffects(): Set<String> = preferences?.getStringSet(GoodKey, emptySet()).orEmpty().toSet()
+
+    fun markPending(key: String) {
+        preferences?.edit()?.putString(PendingKey, key)?.commit()
+    }
+
+    fun clearPendingIf(key: String) {
+        if (pendingEffect() == key) preferences?.edit()?.remove(PendingKey)?.commit()
+    }
+
+    fun markGood(key: String) {
+        val prefs = preferences ?: return
+        prefs.edit().putStringSet(GoodKey, prefs.getStringSet(GoodKey, emptySet()).orEmpty() + key).remove(PendingKey).commit()
+    }
+
+    fun quarantinePending(): String? = synchronized(lock) {
+        val key = pendingEffect() ?: return null
+        if (addedEffectKey.matches(key)) {
+            runCatching {
+                val file = definition(key)
+                if (file.isFile) Files.move(file.toPath(), File(directory, "$key.json.quarantined").toPath(), REPLACE_EXISTING)
+                picture(key).delete()
+                hero(key).delete()
+                android.util.Log.w("AMEffects", "quarantined added effect $key after a crash while loading it")
+            }
+            cachedDefinitions = null
+        }
+        preferences?.edit()?.remove(PendingKey)?.apply()
+        preferences?.let { prefs ->
+            prefs.edit().putStringSet(GoodKey, prefs.getStringSet(GoodKey, emptySet()).orEmpty() - key).apply()
+        }
+        key
     }
 
     fun bundleBytes(scene: Scene): Long = synchronized(lock) {
@@ -319,6 +360,7 @@ internal class AddedEffectStore(private val filesDir: File, private val preferen
                 if (staged == null) Files.deleteIfExists(file.toPath()) else move(staged, file)
                 applied += file
             }
+            cachedDefinitions = null
         } catch (failure: Exception) {
             for (file in applied.asReversed()) {
                 val original = File(originals, file.name)
@@ -337,6 +379,7 @@ internal class AddedEffectStore(private val filesDir: File, private val preferen
         Files.deleteIfExists(definition(key).toPath())
         picture(key).delete()
         hero(key).delete()
+        cachedDefinitions = null
         Unit
     }
 
@@ -346,6 +389,9 @@ internal class AddedEffectStore(private val filesDir: File, private val preferen
 
     private companion object {
         val lock = Any()
+        const val PendingKey = "added_effect_pending"
+        const val GoodKey = "added_effect_good"
+        var cachedDefinitions: Pair<List<Pair<String, Pair<Long, Long>>>, List<EffectDefinition>>? = null
     }
 }
 
@@ -366,13 +412,16 @@ internal fun EffectCatalog.changeAddedEffects(
         for (preview in working) {
             val effect = preview.effect.definition
             loaded += effect
+            store.markPending(effect.key)
             check(load(effect.runtimeXml()).substringBefore('\n') == "ok")
+            store.markGood(effect.key)
         }
         store.putAll(working)
         loaded.forEach { statuses[it.id] = "ok" }
     }
-    if (saved.isFailure) for (effect in loaded.asReversed()) {
-        load(find(effect.id)?.runtimeXml() ?: removeEffectXml(effect.id))
+    if (saved.isFailure) {
+        for (effect in loaded.asReversed()) load(find(effect.id)?.runtimeXml() ?: removeEffectXml(effect.id))
+        for (effect in loaded) store.clearPendingIf(effect.key)
     }
     val removed = remove == null || runCatching {
         store.remove(remove.key)
