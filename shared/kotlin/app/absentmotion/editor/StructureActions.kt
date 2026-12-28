@@ -57,6 +57,7 @@ import app.absentmotion.model.lookAt
 import app.absentmotion.model.orbitPlace
 import app.absentmotion.model.orbitTurns
 import app.absentmotion.model.orbits
+import app.absentmotion.model.oscillates
 import app.absentmotion.model.withOrbit
 import app.absentmotion.model.withOrbitTurns
 import app.absentmotion.model.withSpot

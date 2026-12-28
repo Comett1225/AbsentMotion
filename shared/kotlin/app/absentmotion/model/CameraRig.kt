@@ -45,6 +45,8 @@ fun Layer.withOrbit(on: Boolean): Layer = copy(node = node.withChild("orbit", (n
 
 fun Layer.withOrbitTurns(on: Boolean): Layer = copy(node = node.withChild("orbit", (node.child("orbit") ?: XmlNode("orbit")).with("turn", if (on) "true" else null)))
 
+fun Layer.withOscillate(on: Boolean): Layer = copy(node = node.withChild("orbit", (node.child("orbit") ?: XmlNode("orbit")).with("oscillate", if (on) "true" else null)))
+
 fun Layer.withCameraFov(fov: Float): Layer = withValue(CameraFov, formatFloats(floatArrayOf(fov.coerceIn(CAMERA_FOV_MIN, CAMERA_FOV_MAX))))
 
 fun Layer.cameraFrame(width: Int, height: Int): Pair<Float, Float> {

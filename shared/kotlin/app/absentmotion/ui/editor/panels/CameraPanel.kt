@@ -58,7 +58,9 @@ import app.absentmotion.model.formatFloats
 import app.absentmotion.model.orbitPlace
 import app.absentmotion.model.orbitTurns
 import app.absentmotion.model.orbits
+import app.absentmotion.model.oscillates
 import app.absentmotion.model.withOrbit
+import app.absentmotion.model.withOscillate
 import app.absentmotion.model.withSpot
 import app.absentmotion.model.cameraFov
 import app.absentmotion.model.cameraFovOf
