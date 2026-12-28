@@ -81,6 +81,7 @@ void Java_app_absentmotion_pc_engine_DesktopNative_ffampVideoClose(JNIEnv* a0, j
 jboolean Java_app_absentmotion_pc_engine_DesktopNative_ffampVideoFlat(JNIEnv* a0, jobject a1, jlong v, jlong layer);
 jint Java_app_absentmotion_pc_engine_DesktopNative_ffampVideoRest(JNIEnv* a0, jobject a1, jlong v);
 void Java_app_absentmotion_pc_engine_DesktopNative_ffampFullFrames(JNIEnv* a0, jobject a1, jboolean on);
+void Java_app_absentmotion_pc_engine_DesktopNative_ffampBackwards(JNIEnv* a0, jobject a1, jboolean on);
 void Java_app_absentmotion_pc_engine_DesktopNative_ffampFewerFrames(JNIEnv* a0, jobject a1, jboolean on);
 jfloatArray Java_app_absentmotion_pc_engine_DesktopNative_detectFaces(JNIEnv * env, jobject a1, jintArray pixels, jint width, jint height);
 jbyteArray Java_app_absentmotion_pc_engine_DesktopNative_subjectLabels(JNIEnv * env, jobject a1, jintArray pixels, jint width, jint height);

@@ -105,7 +105,7 @@ class GroupMotionBlurTest {
         }
     }
 
-    @Test fun aGlowingLayerIsMotionBlurredWhenPausedAndDrawnOnceWhilePlaying() {
+    @Test fun aGlowingLayerIsMotionBlurredWhenPausedAndWhilePlaying() {
         val glow = """<effect id="absent.glow" hidden="false"><property name="alpha" type="float" value="0"/></effect>"""
         val scene = Scene.parse(
             """<scene width="720" height="720" fps="30" totalTime="1000" bgcolor="#ff000000"><shape id="1" startTime="0" endTime="1000" fillType="color" s=".rect">
@@ -119,7 +119,7 @@ class GroupMotionBlurTest {
                 val image = engine.render(500, 720, 720)
                 (0 until 720).count { (image.getRGB(it, 360) shr 8 and 255) > 6 }
             }
-            assertTrue("paused $paused playing $playing", paused > playing + 8)
+            assertTrue("paused $paused playing $playing", paused > 38 && playing > 38 && kotlin.math.abs(paused - playing) <= 12)
         }
     }
 

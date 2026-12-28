@@ -1711,6 +1711,8 @@
     <string name="structure_align_starts">Begin van clips uitlijnen</string>
     <string name="structure_distribute_starts">Begin van clips verdelen</string>
     <string name="structure_align_ends">Einde van clips uitlijnen</string>
+    <string name="structure_in_a_row">Na elkaar</string>
+    <string name="structure_same_time">Tegelijk</string>
     <string name="structure_cancel_selection">Selectie annuleren</string>
     <plurals name="structure_layers_selected">
         <item quantity="one">%1$s laag geselecteerd</item>
@@ -2981,6 +2983,7 @@
     <string name="desk_export_hide_note">De export loopt op de achtergrond door. Als je het venster sluit, vraagt AbsentMotion of het exporteren moet doorgaan.</string>
     <string name="desk_export_progress">%1$s %2$d%%</string>
     <string name="desk_export_show_file">Bestand tonen</string>
+    <string name="desk_export_drag">Houd ingedrukt en sleep dit bestand naar een andere app</string>
     <string name="desk_quit_title">Er loopt een export</string>
     <string name="desk_quit_body">Als je AbsentMotion nu sluit, stopt de export. Je kunt ook verder exporteren in een klein venster en afsluiten als het klaar is.</string>
     <string name="desk_quit_keep">Verder exporteren</string>
@@ -3577,6 +3580,8 @@
     <string name="ctool_write_failed">De tool kon niet worden opgeslagen.</string>
     <string name="timing_length_frames">%1$s (%2$d frames)</string>
     <string name="settings_length_in_frames">Cliplengte in frames tonen</string>
+    <string name="settings_center_position">Positie vanaf het midden</string>
+    <string name="settings_center_position_note">X 0, Y 0 is het midden van het canvas en omhoog is positief</string>
     <string name="settings_audio_names">Namen op audioclips</string>
     <string name="timing_start">Start</string>
     <string name="timing_end">Einde</string>
@@ -3854,6 +3859,12 @@
     <string name="frame_labels_hint">Geef markeringen in deze groep een naam om de delen vanaf hier af te spelen</string>
     <string name="frame_label_loop">Lus</string>
     <string name="frame_label_once">Eén keer afspelen</string>
+    <string name="frame_all">Alle frames</string>
+    <string name="frame_named">Benoemde delen</string>
+    <string name="frame_changes">Alleen wijzigingen</string>
+    <string name="frame_single">Eén frame</string>
+    <string name="frame_create_key">Keyframe maken</string>
+    <string name="frame_number">Frame %1$s</string>
     <string name="structure_group_frames">Groeperen als frames</string>
     <string name="preview_3d_space">3D-weergave</string>
     <string name="preview_3d_front">Voor</string>

@@ -117,9 +117,30 @@ internal object Updates {
         }
     }
 
-    private fun fetchLatest(from: UpdateSource, quiet: Boolean, cache: java.io.File): Release? =
-        HttpCache(cache).get(TrustedHttp(from, TIMEOUT_MS, TIMEOUT_MS, quiet), from.releases, MAX_BYTES, mapOf("Accept" to "application/vnd.github+json"))
-            ?.let { parseReleases(it.decodeToString(), source = from) }
+    internal fun fetchLatest(from: UpdateSource, quiet: Boolean, cache: java.io.File): Release? {
+        val http = TrustedHttp(from, TIMEOUT_MS, TIMEOUT_MS, quiet)
+        val listed = try {
+            HttpCache(cache).get(http, from.releases, MAX_BYTES, mapOf("Accept" to "application/vnd.github+json"))
+                ?.let { parseReleases(it.decodeToString(), source = from) }
+        } catch (e: app.absentmotion.platform.MobileDataRefused) {
+            throw e
+        } catch (e: Exception) {
+            Log.i("AMUpdate", "the release list failed: $e")
+            null
+        }
+        if (listed != null) return listed
+        val latest = from.latest ?: return null
+        return runCatching { Updater.signedLatest(from, http, latest) }.getOrNull() ?: newestByRedirect(http, latest)
+    }
+
+    private fun newestByRedirect(http: TrustedHttp, latest: String): Release? = http.get(latest, follow = false) { connection ->
+        val location = connection.getHeaderField("Location")?.takeIf { connection.responseCode in 300..399 } ?: return@get null
+        val page = latest.removeSuffix("latest") + "tag/"
+        val link = java.net.URI(latest).resolve(location).toString()
+        if (!link.startsWith(page, ignoreCase = true)) return@get null
+        val version = link.substring(page.length).removePrefix("v").removePrefix("V")
+        Release(version, link).takeIf { SAFE_VERSION.matches(version) && Version.parse(version) != null }
+    }
 
     private const val TIMEOUT_MS = 5_000
     private const val MAX_BYTES = 4 shl 20

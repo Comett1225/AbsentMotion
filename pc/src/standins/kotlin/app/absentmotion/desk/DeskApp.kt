@@ -1,5 +1,6 @@
 package app.absentmotion.desk
 
+import app.absentmotion.ui.export.DeskFileDrag
 import app.absentmotion.ui.home.DeviceSend
 import app.absentmotion.ui.home.ToolHost
 import app.absentmotion.ui.home.DeviceSendHost
@@ -879,6 +880,7 @@ private class DeskDrop(private val app: DeskAppState, private val run: (suspend 
         val frame = if (toLibrary) null else zone.frameAt(at)
         val slot = if (frame == null) null else zone.slotAt(at)
         val dropped = event.droppedFiles()
+        if (DeskFileDrag.own(dropped)) return false
         if (dropped.isEmpty()) {
             val editor = app.editor ?: return false
             val incoming = DeskTransfer.read(event.fileTransfer(), mediaInbox(app.context))?.takeIf { !it.empty } ?: return false

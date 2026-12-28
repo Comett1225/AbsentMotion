@@ -1711,6 +1711,8 @@
     <string name="structure_align_starts">Ihanay ang simula ng clip</string>
     <string name="structure_distribute_starts">Ipamahagi ang simula ng clip</string>
     <string name="structure_align_ends">Ihanay ang dulo ng clip</string>
+    <string name="structure_in_a_row">Sunud-sunod</string>
+    <string name="structure_same_time">Sabay-sabay</string>
     <string name="structure_cancel_selection">Kanselahin ang pagpili</string>
     <plurals name="structure_layers_selected">
         <item quantity="one">Napili ang %1$s layer</item>
@@ -2981,6 +2983,7 @@
     <string name="desk_export_hide_note">Magpapatuloy ang export sa background. Kapag isinara mo ang window, itatanong ng AbsentMotion kung ipagpapatuloy ang pag-export.</string>
     <string name="desk_export_progress">%1$s %2$d%%</string>
     <string name="desk_export_show_file">Ipakita ang file</string>
+    <string name="desk_export_drag">Pindutin nang matagal at i-drag ang file na ito sa ibang app</string>
     <string name="desk_quit_title">May export na tumatakbo</string>
     <string name="desk_quit_body">Ihihinto ang export kapag isinara mo na ang AbsentMotion. Puwede ka ring magpatuloy sa pag-export sa maliit na window at lumabas kapag tapos na ito.</string>
     <string name="desk_quit_keep">Ituloy ang pag-export</string>
@@ -3577,6 +3580,8 @@
     <string name="ctool_write_failed">Hindi ma-save ang tool.</string>
     <string name="timing_length_frames">%1$s (%2$d frame)</string>
     <string name="settings_length_in_frames">Ipakita ang haba ng clip sa frame</string>
+    <string name="settings_center_position">Posisyon mula sa gitna</string>
+    <string name="settings_center_position_note">Ang X 0, Y 0 ay ang gitna ng canvas at positibo ang pataas</string>
     <string name="settings_audio_names">Pangalan sa audio clip</string>
     <string name="timing_start">Simula</string>
     <string name="timing_end">Tapos</string>
@@ -3854,6 +3859,12 @@
     <string name="frame_labels_hint">Pangalanan ang mga marker sa loob ng grupong ito para ma-play mula rito ang mga bahagi nito</string>
     <string name="frame_label_loop">I-loop</string>
     <string name="frame_label_once">I-play nang isang beses</string>
+    <string name="frame_all">Lahat ng frame</string>
+    <string name="frame_named">Mga may pangalang bahagi</string>
+    <string name="frame_changes">Mga pagbabago lang</string>
+    <string name="frame_single">Isang frame lang</string>
+    <string name="frame_create_key">Gumawa ng keyframe</string>
+    <string name="frame_number">Frame %1$s</string>
     <string name="structure_group_frames">Igrupo bilang mga frame</string>
     <string name="preview_3d_space">3D view</string>
     <string name="preview_3d_front">Harap</string>

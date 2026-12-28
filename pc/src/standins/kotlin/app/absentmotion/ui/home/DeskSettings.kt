@@ -156,6 +156,8 @@ internal fun DeskSettings(settings: AppSettings, initial: SettingsPage, onClose:
                                             Divider(16.dp)
                                             SwitchRow(stringResource(R.string.settings_timeline_picture), settings.timelinePicture, enabled = true) { settings.timelinePicture = it }
                                         }
+                                        Divider(16.dp)
+                                        CenterPositionRow(settings)
                                     }
                                     SettingsPage.Playback -> {
                                         PlaybackSettings(settings)

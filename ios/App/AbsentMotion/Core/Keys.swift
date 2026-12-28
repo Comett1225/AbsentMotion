@@ -74,7 +74,12 @@ final class KeyView: UIView {
             chords = IosKeys.shared.chords()
             commands = chords.enumerated().compactMap { index, chord in command(chord, index) }
         }
-        return editor != nil ? commands : commands.filter { chords[$0.propertyList as? Int ?? 0].action.global }
+        return editor != nil ? commands.filter { !single(chords[$0.propertyList as? Int ?? 0]) } : commands.filter { chords[$0.propertyList as? Int ?? 0].action.global }
+    }
+
+    private func single(_ chord: KeyChord) -> Bool {
+        guard let editor, chord.action.repeats else { return false }
+        return !IosKeys.shared.repeats(state: editor, action: chord.action)
     }
 
     private func command(_ chord: KeyChord, _ index: Int) -> UIKeyCommand? {
@@ -133,6 +138,10 @@ final class KeyView: UIView {
         if let taker = Self.takers.last { return down && typed(key, taker) }
         let flags = key.modifierFlags
         if BackStack.shared.empty, let editor, IosKeys.shared.draw(state: editor, code: Self.code(key), down: down, command: flags.contains(.command), alt: flags.contains(.alternate), shift: flags.contains(.shift), ctrl: flags.contains(.control)) { return true }
+        if down, BackStack.shared.empty, let editor, IosKeys.shared.open(state: editor), let chord = chords.first(where: { single($0) && $0.code == Self.code(key) && $0.command == flags.contains(.command) && $0.alt == flags.contains(.alternate) && $0.shift == flags.contains(.shift) && $0.ctrl == flags.contains(.control) }) {
+            IosKeys.shared.run(state: editor, action: chord.action, close: close)
+            return true
+        }
         return down && key.keyCode == .keyboardEscape && (BackStack.shared.back() || app?.editor != nil && Self.escape())
     }
 

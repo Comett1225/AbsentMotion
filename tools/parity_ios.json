@@ -83,7 +83,7 @@
     },
     "ui/editor/EditorScreen.kt": {
       "swift": ["Editor/EditorScreen.swift"],
-      "hash": "eafd4381db1c"
+      "hash": "11a99f1a5dab"
     },
     "ui/editor/EditorTopBar.kt": {
       "swift": ["Editor/EditorTopBar.swift"],
@@ -111,11 +111,11 @@
     },
     "ui/editor/HistoryNotes.kt": {
       "swift": ["Editor/HistoryNotes.swift"],
-      "hash": "eda2324ed48b"
+      "hash": "c815e11501ea"
     },
     "ui/editor/LayerTools.kt": {
       "swift": ["Panels/LayerTools.swift", "Panels/LayerPanel.swift"],
-      "hash": "b4eb28b2b364"
+      "hash": "c467ecb6b156"
     },
     "ui/editor/LevelMeter.kt": {
       "swift": ["Editor/PlayBar.swift"],
@@ -131,7 +131,7 @@
     },
     "ui/editor/MediaBrowser.kt": {
       "swift": ["Editor/MediaBrowser.swift"],
-      "hash": "aeff880240ad"
+      "hash": "b1d1d0726a32"
     },
     "ui/editor/MediaIcons.kt": {
       "swift": ["Editor/MediaParts.swift"],
@@ -143,7 +143,7 @@
     },
     "ui/editor/MediaTab.kt": {
       "swift": ["Editor/MediaTab.swift"],
-      "hash": "6b087ed523c9"
+      "hash": "606bf748077d"
     },
     "ui/editor/Meters.kt": {
       "swift": ["Editor/WideEditor.swift"],
@@ -171,7 +171,7 @@
     },
     "ui/editor/PlaybackControl.kt": {
       "swift": ["Editor/PlayBar.swift"],
-      "hash": "ac8f400e6bf3"
+      "hash": "47edba0deaf4"
     },
     "ui/editor/PointEditor.kt": {
       "swift": ["Editor/PointEditor.swift"],
@@ -183,7 +183,7 @@
     },
     "ui/editor/Preview.kt": {
       "swift": ["Editor/Preview.swift"],
-      "hash": "7decb3abc592"
+      "hash": "2fc3efba3402"
     },
     "ui/editor/PreviewMode.kt": {
       "swift": ["Editor/PlayBar.swift", "Editor/Preview.swift"],
@@ -215,7 +215,7 @@
     },
     "ui/editor/ShapeThumbnail.kt": {
       "swift": ["Editor/AddPopup.swift", "Panels/EditShapePanel.swift"],
-      "hash": "8f488e34fd3b"
+      "hash": "670b3fd9d4bf"
     },
     "ui/editor/SoundShelfGrid.kt": {
       "swift": ["Editor/AudioTab.swift"],
@@ -231,7 +231,7 @@
     },
     "ui/editor/StructureUi.kt": {
       "swift": ["Editor/StructureUi.swift"],
-      "hash": "dabf28ec5a13"
+      "hash": "6bae4e298136"
     },
     "ui/editor/TextEditor.kt": {
       "swift": ["Editor/TextEditor.swift"],
@@ -239,7 +239,7 @@
     },
     "ui/editor/Timeline.kt": {
       "swift": ["Editor/Timeline.swift", "Editor/TimelineMenu.swift"],
-      "hash": "da8eaae094e1"
+      "hash": "c242b773abc4"
     },
     "ui/editor/ToolEditor.kt": {
       "swift": ["Editor/ToolBadges.swift"],
@@ -285,7 +285,7 @@
     },
     "ui/editor/desk/DeskMulti.kt": {
       "swift": ["Editor/StructureUi.swift"],
-      "hash": "e9936939469d"
+      "hash": "0ca70a99cacb"
     },
     "ui/editor/desk/DeskProject.kt": {
       "swift": ["Editor/DeskEditor.swift", "Editor/ProjectSettings.swift"],
@@ -298,7 +298,7 @@
     },
     "ui/editor/desk/DeskWorkspace.kt": {
       "swift": ["Editor/DeskEditor.swift"],
-      "hash": "004876a38bc8"
+      "hash": "6e24672fd576"
     },
     "ui/editor/desk/ShortcutMenu.kt": {
       "swift": ["Core/DeskMenu.swift"],
@@ -310,7 +310,7 @@
     },
     "ui/editor/effects/AiBrowser.kt": {
       "swift": ["Effects/AiBrowser.swift", "Effects/AiSetupDialogs.swift"],
-      "hash": "3c351a5b3d16"
+      "hash": "a596e0f5096a"
     },
     "ui/editor/effects/AiMarkRow.kt": {
       "swift": ["Panels/EffectsPanel.swift"],
@@ -404,9 +404,13 @@
       "swift": ["Panels/EffectsPanel.swift"],
       "hash": "0ecda8c3c31f"
     },
+    "ui/editor/panels/FrameGrid.kt": {
+      "swift": ["Panels/FramePanel.swift"],
+      "hash": "85e9940aa98f"
+    },
     "ui/editor/panels/FramePanel.kt": {
       "swift": ["Panels/FramePanel.swift"],
-      "hash": "92b20d0986d8"
+      "hash": "c92f75a30eb6"
     },
     "ui/editor/panels/FullColorPicker.kt": {
       "swift": ["Panels/FullColorPicker.swift"],
@@ -438,7 +442,7 @@
     },
     "ui/editor/panels/MoveTransformPanel.kt": {
       "swift": ["Panels/MovePanel.swift"],
-      "hash": "a262897f7c1f"
+      "hash": "0177d67baf35"
     },
     "ui/editor/panels/PaletteSheet.kt": {
       "swift": ["Panels/ColorKit.swift"],
@@ -474,7 +478,7 @@
     },
     "ui/export/ExportDone.kt": {
       "swift": ["Export/ExportScreen.swift"],
-      "hash": "8c137d9f2088"
+      "hash": "7a0f3e60eea3"
     },
     "ui/export/ExportPreview.kt": {
       "swift": ["Export/ResultPreview.swift"],
@@ -482,7 +486,7 @@
     },
     "ui/export/ExportScreen.kt": {
       "swift": ["Export/ExportScreen.swift"],
-      "hash": "f452596b7c46"
+      "hash": "412121f3e02a"
     },
     "ui/export/SmoothingHelp.kt": {
       "swift": ["Export/ExportScreen.swift"],
@@ -511,7 +515,7 @@
     },
     "ui/home/CompressScreen.kt": {
       "swift": ["Tools/CompressScreen.swift"],
-      "hash": "0c346797f7b8"
+      "hash": "b1b175d6de1a"
     },
     "ui/home/ConvertImageScreen.kt": {
       "swift": ["Tools/ConvertImageScreen.swift"],
@@ -545,7 +549,7 @@
     },
     "ui/home/EnhanceImageScreen.kt": {
       "swift": ["Tools/EnhanceImageScreen.swift"],
-      "hash": "deda8d9d0735"
+      "hash": "b1c3125ab20c"
     },
     "ui/home/ExtractAudioScreen.kt": {
       "swift": ["Tools/ExtractAudioScreen.swift"],
@@ -557,7 +561,7 @@
     },
     "ui/home/FrameGrabScreen.kt": {
       "swift": ["Tools/FrameGrabScreen.swift"],
-      "hash": "9714af798174"
+      "hash": "510a3368d01f"
     },
     "ui/home/GifScreen.kt": {
       "swift": ["Tools/GifScreen.swift"],
@@ -613,15 +617,15 @@
     },
     "ui/home/SettingsDrawer.kt": {
       "swift": ["Home/SettingsDrawer.swift", "Home/SettingsRows.swift"],
-      "hash": "a8389c158896"
+      "hash": "cdb93bf8342e"
     },
     "ui/home/SettingsPage.kt": {
       "swift": ["Home/SettingsPage.swift"],
-      "hash": "24a5bb4f4673"
+      "hash": "ddf81c6b0aac"
     },
     "ui/home/SmoothSlowmoScreen.kt": {
       "swift": ["Tools/SmoothSlowmo.swift"],
-      "hash": "85636209d241"
+      "hash": "d3c2a78640c6"
     },
     "ui/home/SplitLayersScreen.kt": {
       "swift": ["Tools/SplitLayers.swift"],
@@ -645,7 +649,7 @@
     },
     "ui/home/ToolKit.kt": {
       "swift": ["Tools/ToolKit.swift"],
-      "hash": "eb967672764c"
+      "hash": "6ed508d5da92"
     },
     "ui/home/ToolRange.kt": {
       "swift": ["Tools/ToolKit.swift"],
@@ -670,7 +674,7 @@
     },
     "ui/home/UserTools.kt": {
       "swift": ["Tools/UserTools.swift"],
-      "hash": "25db3864707f"
+      "hash": "43bde7b4c86e"
     },
     "ui/home/WhatsNew.kt": {
       "swift": ["Home/WhatsNew.swift"],
@@ -739,6 +743,7 @@
     "weakComputer": "measures weak Android graphics chips; every iPhone with iOS 17 is above that line"
   },
   "unread": {
+    "shuttle": "read by the shared playback loop; the play button shows it through shuttleLabel",
     "acknowledged": "read by the shared export state",
     "cursor": "the brush ring, drawn by the shared drawing code",
     "eyedropperDone": "called by the shared colour picker when the finger lifts",

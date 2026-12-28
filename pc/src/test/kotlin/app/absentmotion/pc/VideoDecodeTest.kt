@@ -83,6 +83,67 @@ class VideoDecodeTest {
         }
     }
 
+    @Test fun aClipPlayedBackwardsShowsItsOwnPicturesInOrderAndKeepsMoving() {
+        for (gop in listOf(60, 250)) {
+            val clip = out.resolve("usual-gop$gop.mp4")
+            if (!clip.isFile) check(ProcessBuilder(app.absentmotion.Judge.ffmpeg, "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=size=1920x1080:rate=30:duration=10",
+                "-c:v", "libx264", "-g", "$gop", "-pix_fmt", "yuv420p", clip.path).start().waitFor() == 0)
+            val uri = clip.absolutePath
+            val handle = DesktopNative.create()
+            try {
+                assertEquals(null, DesktopNative.setScene(handle, sceneXml(clip, 1920, 1080)))
+                fun still() = checkNotNull(DesktopNative.still(handle, 0.0, 320, 180, true))
+                NativeVideoSource(clip).use { source ->
+                    val frames = HashMap<Int, Int>()
+                    for (i in 0 until 300) {
+                        assertEquals(1, source.showLayer(handle, uri, 1, frameUs(i), true))
+                        frames[still().contentHashCode()] = i
+                    }
+                    fun play(rate: Int, from: Int, seconds: Int): Pair<Int, Int> {
+                        assertEquals(1, source.showLayer(handle, uri, 1, frameUs(from), true))
+                        DesktopNative.setPlaying(handle, true)
+                        DesktopNative.ffampBackwards(rate < 0)
+                        val start = System.nanoTime()
+                        var shown = from
+                        var pictures = 0
+                        var behind = 0
+                        var wrong = 0
+                        for (tick in 1..seconds * 60) {
+                            while (System.nanoTime() < start + tick * 1_000_000_000L / 60) Thread.sleep(0, 200_000)
+                            val want = from + tick * rate / 2
+                            source.showLayer(handle, uri, 1, frameUs(want), false, 30)
+                            val seen = frames[still().contentHashCode()]
+                            if (seen == null || (if (rate < 0) seen > shown else seen < shown)) wrong++
+                            else if (seen != shown) { shown = seen; pictures++ }
+                            behind = maxOf(behind, kotlin.math.abs(shown - want))
+                        }
+                        val took = (System.nanoTime() - start) / 1e9
+                        println("[backwards] 1080p keyframe every $gop, rate $rate: ${"%.1f".format(pictures / took)} pictures/s, ${"%.1f".format(took)} s for $seconds s, at most $behind frames behind, $wrong wrong")
+                        DesktopNative.ffampBackwards(false)
+                        DesktopNative.setPlaying(handle, false)
+                        assertEquals(0, wrong)
+                        assertTrue("$took s", took < seconds * 1.2)
+                        return pictures to behind
+                    }
+                    val back = play(-1, 285, 4)
+                    val fast = play(-2, 285, 4)
+                    val forwards = play(2, 30, 4)
+                    if (gop == 60) {
+                        assertTrue("$back", back.first > 80 && back.second < 45)
+                        assertTrue("$fast", fast.first > 80 && fast.second < 60)
+                        assertTrue("$forwards", forwards.first > 160)
+                    }
+                    assertTrue("$back $fast", back.first > 20 && fast.first > 20)
+                    assertEquals(1, source.showLayer(handle, uri, 1, frameUs(100), true))
+                    assertEquals(100, frames[still().contentHashCode()])
+                }
+            } finally {
+                DesktopNative.ffampBackwards(false)
+                DesktopNative.destroy(handle)
+            }
+        }
+    }
+
     @Test fun aClipPlayedFasterThanNormalKeepsMoving() {
         val clip = out.resolve("one-key.mp4")
         if (!clip.isFile) check(ProcessBuilder(app.absentmotion.Judge.ffmpeg, "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=size=1280x720:rate=60:duration=12",

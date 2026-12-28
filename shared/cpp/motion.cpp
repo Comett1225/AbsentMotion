@@ -644,7 +644,10 @@ void ApplyMotion(const Layer& l, double timeMs, Placement* p, size_t from) {
             const float kind = Param(e, "wave", t, 0), m = Param(e, "magnitude", t, 25), angle = Param(e, "angle", t, 45);
             const long direction = std::lround(Param(e, "direction", t, 0));
             if (direction == 1) p->z += (float)(m * Wave(c, kind));
-            else if (direction == 2) p->location += Toward(angle, m * Wave(c + 0.25, kind)) + Toward(angle + 90, m * Wave(c, kind));
+            else if (direction == 3) {
+                p->location += Toward(angle, m * Wave(c + 0.25, kind));
+                p->z += (float)(m * Wave(c, kind));
+            } else if (direction == 2) p->location += Toward(angle, m * Wave(c + 0.25, kind)) + Toward(angle + 90, m * Wave(c, kind));
             else p->location += Toward(angle, m * Wave(c, kind));
         } else if (id == "swing") {
             const double cycles = Param(e, "style", t, 0) > 0.5f ? Param(e, "freq", t, 2) * s : Sum120(e, "freq", l, s, 2);
@@ -898,8 +901,20 @@ sk_sp<SkImageFilter> SweepFilter(const SkMatrix& drawn, const SkMatrix& from, co
 
 sk_sp<SkImageFilter> SweepFilter(const SkMatrix& drawn, const SkMatrix& from, const SkMatrix& to, const SkRect& box, const SkRect& seen, float pixels, bool always, bool behind) {
     SkMatrix undoFrom, undoTo;
-    if (!gSweep || drawn.hasPerspective() || from.hasPerspective() || to.hasPerspective() || !from.invert(&undoFrom) || !to.invert(&undoTo)) return nullptr;
+    if (!gSweep || !from.invert(&undoFrom) || !to.invert(&undoTo)) return nullptr;
+    const bool deep = drawn.hasPerspective() || from.hasPerspective() || to.hasPerspective();
     SkMatrix a = SkMatrix::Concat(drawn, undoFrom), b = SkMatrix::Concat(drawn, undoTo);
+    if (deep) {
+        SkPoint corners[4];
+        box.toQuad(corners);
+        for (const SkMatrix* m : {&drawn, &from, &to}) for (const SkPoint& p : corners) if (!(m->mapPointToHomogeneous(p).fZ > 0.05f)) return nullptr;
+        const SkPoint middle = drawn.mapPoint(box.center());
+        for (SkMatrix* m : {&a, &b}) {
+            const float w = m->mapPointToHomogeneous(middle).fZ;
+            if (!std::isfinite(w) || std::abs(w) < 1e-6f) return nullptr;
+            for (int i = 0; i < 9; i++) m->set(i, m->get(i) / w);
+        }
+    }
     const auto moved = [&](const SkRect& r) {
         SkPoint corners[4];
         r.toQuad(corners);
@@ -907,7 +922,7 @@ sk_sp<SkImageFilter> SweepFilter(const SkMatrix& drawn, const SkMatrix& from, co
         for (const SkPoint& p : corners) most = std::max({most, (a.mapPoint(p) - p).length(), (b.mapPoint(p) - p).length()});
         return most;
     };
-    float reach = std::min(moved(drawn.mapRect(box)), moved(seen));
+    float reach = deep ? moved(drawn.mapRect(box)) : std::min(moved(drawn.mapRect(box)), moved(seen));
     if (!(pixels > 0)) pixels = 1;
     if (!std::isfinite(reach) || reach < 0.5f || reach * pixels < 0.5f) {
         if (!always) return nullptr;
@@ -917,11 +932,11 @@ sk_sp<SkImageFilter> SweepFilter(const SkMatrix& drawn, const SkMatrix& from, co
     static const sk_sp<SkRuntimeEffect> effect = [] {
         auto result = SkRuntimeEffect::MakeForShader(SkString(R"(
 uniform shader image;
-uniform float3 ax, ay, bx, by;
+uniform float3 ax, ay, az, bx, by, bz;
 uniform float density, behind;
 half4 main(float2 p) {
     float3 h = float3(p, 1);
-    float2 a = float2(dot(ax, h), dot(ay, h)), b = float2(dot(bx, h), dot(by, h));
+    float2 a = float2(dot(ax, h), dot(ay, h)) / max(dot(az, h), 0.05), b = float2(dot(bx, h), dot(by, h)) / max(dot(bz, h), 0.05);
     float n = clamp(ceil(distance(a, b) * density), 1.0, 16.0);
     half4 sum = half4(0);
     for (int i = 0; i < 16; i++) {
@@ -939,8 +954,10 @@ half4 main(float2 p) {
     const auto row = [&](const char* name, const SkMatrix& m, int first) { builder.uniform(name) = SkV3{m.get(first), m.get(first + 1), m.get(first + 2)}; };
     row("ax", a, 0);
     row("ay", a, 3);
+    row("az", a, 6);
     row("bx", b, 0);
     row("by", b, 3);
+    row("bz", b, 6);
     builder.uniform("density") = pixels / 2;
     builder.uniform("behind") = behind ? 1.0f : 0.0f;
     gSwept = true;

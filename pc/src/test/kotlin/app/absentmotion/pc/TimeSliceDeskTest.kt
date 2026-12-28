@@ -73,6 +73,37 @@ class TimeSliceDeskTest {
         assertTrue("rings cut the bar", centre(rings, 320, 0 until 10, white) != centre(rings, 320, 55 until 65, white))
     }
 
+    @Test fun aSoftSliceStillSeesThePictureBelow() = runBlocking {
+        out.mkdirs()
+        System.setProperty("am.data", out.resolve("data-soft").path)
+        fun scene(feather: Float, direction: Int, blending: String) = Scene.parse("""<scene title="soft" width="320" height="120" fps="30" totalTime="2000" bgcolor="#ff204060">
+<shape id="1" startTime="0" endTime="2000" fillType="color" s=".rect"><transform><location value="80,60,0"/></transform>
+<property name="size" type="vec2" value="40,40"/><fillColor value="#ffffffff"/></shape>
+<shape id="2" startTime="0" endTime="2000" fillType="color" s=".rect" blending="$blending"><transform><location value="160,60,0"/></transform>
+<property name="size" type="vec2" value="160,60"/><fillColor value="#ffffffff"/>
+<effect id="absent.backdrop"/><effect id="absent.invert"/><effect id="absent.timeslice"><property name="direction" type="float" value="$direction"/><property name="slices" type="float" value="4"/>
+<property name="frames" type="float" value="-2"/><property name="feather" type="float" value="$feather"/></effect></shape></scene>""")
+        val engine = EngineThread(0xff000000.toInt(), Desk.context)
+        try {
+            engine.effects.first { it.definitions.isNotEmpty() }
+            for ((direction, blending) in listOf(0 to "normal", 4 to "normal", 0 to "screen")) {
+                suspend fun render(feather: Float): ByteArray {
+                    val s = scene(feather, direction, blending)
+                    return engine.exportSession(s.toXml()) { checkNotNull(still(s.frameStart(30), 320, 120)) }
+                }
+                val hard = render(0f)
+                val soft = render(0.5f)
+                assertTrue("the hard slices invert the picture below", (hard[(60 * 320 + 160) * 4].toInt() and 255) > 180)
+                if (direction == 0 && blending == "normal") stack(IntArray(38400) { ((hard[it * 4].toInt() and 255) shl 16) or ((hard[it * 4 + 1].toInt() and 255) shl 8) or (hard[it * 4 + 2].toInt() and 255) },
+                    IntArray(38400) { ((soft[it * 4].toInt() and 255) shl 16) or ((soft[it * 4 + 1].toInt() and 255) shl 8) or (soft[it * 4 + 2].toInt() and 255) }, 320, 120, out.resolve("soft-backdrop.png"))
+                val off = hard.indices.count { kotlin.math.abs((hard[it].toInt() and 255) - (soft[it].toInt() and 255)) > 3 }
+                assertEquals("direction $direction, $blending: a still picture looks the same with feather", 0, off)
+            }
+        } finally {
+            engine.close()
+        }
+    }
+
     @Test fun videoSlicesShowEarlierFramesInExportAndAfterAJump() = runBlocking {
         out.mkdirs()
         val clip = out.resolve("bar.mp4")

@@ -6844,7 +6844,7 @@
    }
   },
   "oscillate": {
-   "description": "Sposta il livello avanti e indietro lungo un angolo, in profondità o su un’orbita.",
+   "description": "Sposta il livello avanti e indietro lungo un angolo, in profondità, su un’orbita o tutt’intorno in 3D.",
    "name": "Oscillazione",
    "params": {
     "alight": {
@@ -6862,7 +6862,8 @@
      "options": [
       "Angolo",
       "Profondità",
-      "Orbita"
+      "Orbita",
+      "Orbita 3D"
      ]
     },
     "frequency": {

@@ -1733,6 +1733,8 @@
     <string name="structure_align_starts">Aligner les débuts des clips</string>
     <string name="structure_distribute_starts">Répartir les débuts des clips</string>
     <string name="structure_align_ends">Aligner les fins des clips</string>
+    <string name="structure_in_a_row">L’un après l’autre</string>
+    <string name="structure_same_time">En même temps</string>
     <string name="structure_cancel_selection">Annuler la sélection</string>
     <plurals name="structure_layers_selected">
         <item quantity="one">%1$s calque sélectionné</item>
@@ -3020,6 +3022,7 @@
     <string name="desk_export_hide_note">L’export se poursuit en arrière-plan. Si vous fermez la fenêtre, AbsentMotion vous demandera s’il faut poursuivre l’export.</string>
     <string name="desk_export_progress">%1$s %2$d %%</string>
     <string name="desk_export_show_file">Afficher le fichier</string>
+    <string name="desk_export_drag">Maintenez puis faites glisser ce fichier dans une autre application</string>
     <string name="desk_quit_title">Un export est en cours</string>
     <string name="desk_quit_body">Fermer AbsentMotion maintenant arrêtera l’export. Vous pouvez aussi poursuivre l’export dans une petite fenêtre et quitter une fois terminé.</string>
     <string name="desk_quit_keep">Poursuivre l’export</string>
@@ -3623,6 +3626,8 @@
     <string name="ctool_write_failed">Impossible d\'enregistrer l\'outil.</string>
     <string name="timing_length_frames">%1$s (%2$d img)</string>
     <string name="settings_length_in_frames">Afficher la durée des clips en images</string>
+    <string name="settings_center_position">Position depuis le centre</string>
+    <string name="settings_center_position_note">X 0, Y 0 est le milieu du canevas et le haut est positif</string>
     <string name="settings_audio_names">Noms sur les clips audio</string>
     <string name="timing_start">Début</string>
     <string name="timing_end">Fin</string>
@@ -3901,6 +3906,12 @@
     <string name="frame_labels_hint">Nommez des repères dans ce groupe pour lire ses parties d’ici</string>
     <string name="frame_label_loop">Boucle</string>
     <string name="frame_label_once">Lire une fois</string>
+    <string name="frame_all">Toutes les images</string>
+    <string name="frame_named">Parties nommées</string>
+    <string name="frame_changes">Changements seuls</string>
+    <string name="frame_single">Image seule</string>
+    <string name="frame_create_key">Créer une image clé</string>
+    <string name="frame_number">Image %1$s</string>
     <string name="structure_group_frames">Grouper en images</string>
     <string name="preview_3d_space">Vue 3D</string>
     <string name="preview_3d_front">Face</string>

@@ -252,7 +252,10 @@ internal fun ToolProgress(work: ToolWork, text: String, percent: Int) {
 internal fun ToolResult(result: Compressed, kind: ExportKind) {
     SectionTitle(stringResource(R.string.compress_result))
     Box(Modifier.fillMaxWidth().height(260.dp).clip(RoundedCornerShape(12.dp)).background(Am.Scrim)) {
-        androidx.compose.runtime.key(result) { app.absentmotion.platform.ExportMediaPreview(kind, listOf(android.net.Uri.fromFile(result.file))) }
+        androidx.compose.runtime.key(result) {
+            val uris = listOf(android.net.Uri.fromFile(result.file))
+            app.absentmotion.platform.FileDragOut(uris) { app.absentmotion.platform.ExportMediaPreview(kind, uris) }
+        }
     }
 }
 
@@ -260,15 +263,17 @@ internal fun ToolResult(result: Compressed, kind: ExportKind) {
 internal fun SoundResult(result: Compressed, length: String) {
     SectionTitle(stringResource(R.string.compress_result))
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        for (file in result.files) Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Am.Card).padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(48.dp).background(Am.Navy, CircleShape), contentAlignment = Alignment.Center) {
-                Icon(HomeIcons.Audio, null, Modifier.size(24.dp), tint = Am.OnNavy)
-            }
-            Spacer(Modifier.size(14.dp))
-            Column(Modifier.weight(1f)) {
-                val size = remember(result, file) { formatBytes(file.length()) }
-                Text(file.name, color = Am.Navy, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(stringResource(R.string.tools_facts, size, length), color = Am.HomeDim, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        for (file in result.files) app.absentmotion.platform.FileDragOut(listOf(Uri.fromFile(file))) {
+            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Am.Card).padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(48.dp).background(Am.Navy, CircleShape), contentAlignment = Alignment.Center) {
+                    Icon(HomeIcons.Audio, null, Modifier.size(24.dp), tint = Am.OnNavy)
+                }
+                Spacer(Modifier.size(14.dp))
+                Column(Modifier.weight(1f)) {
+                    val size = remember(result, file) { formatBytes(file.length()) }
+                    Text(file.name, color = Am.Navy, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.tools_facts, size, length), color = Am.HomeDim, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
             }
         }
     }

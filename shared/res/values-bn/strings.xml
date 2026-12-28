@@ -1711,6 +1711,8 @@
     <string name="structure_align_starts">ক্লিপের শুরু সারিবদ্ধ করুন</string>
     <string name="structure_distribute_starts">ক্লিপের শুরু সমানভাবে ছড়িয়ে দিন</string>
     <string name="structure_align_ends">ক্লিপের শেষ সারিবদ্ধ করুন</string>
+    <string name="structure_in_a_row">একটির পর একটি</string>
+    <string name="structure_same_time">একই সময়ে</string>
     <string name="structure_cancel_selection">নির্বাচন বাতিল করুন</string>
     <plurals name="structure_layers_selected">
         <item quantity="one">%1$sটি লেয়ার নির্বাচিত</item>
@@ -2981,6 +2983,7 @@
     <string name="desk_export_hide_note">এক্সপোর্ট ব্যাকগ্রাউন্ডে চলতে থাকে। উইন্ডো বন্ধ করলে AbsentMotion জিজ্ঞেস করবে এক্সপোর্ট চালিয়ে যাবে কি না।</string>
     <string name="desk_export_progress">%1$s %2$d%%</string>
     <string name="desk_export_show_file">ফাইলটি দেখান</string>
+    <string name="desk_export_drag">ফাইলটি চেপে ধরে অন্য অ্যাপে টেনে আনুন</string>
     <string name="desk_quit_title">একটি এক্সপোর্ট চলছে</string>
     <string name="desk_quit_body">এখন AbsentMotion বন্ধ করলে এক্সপোর্ট থেমে যাবে। আপনি ছোট উইন্ডোতে এক্সপোর্ট চালিয়ে যেতে পারেন এবং শেষ হলে বন্ধ করতে পারেন।</string>
     <string name="desk_quit_keep">এক্সপোর্ট চালিয়ে যান</string>
@@ -3577,6 +3580,8 @@
     <string name="ctool_write_failed">টুলটি সংরক্ষণ করা যায়নি।</string>
     <string name="timing_length_frames">%1$s (%2$d ফ্রেম)</string>
     <string name="settings_length_in_frames">ক্লিপের দৈর্ঘ্য ফ্রেমে দেখান</string>
+    <string name="settings_center_position">কেন্দ্র থেকে পজিশন</string>
+    <string name="settings_center_position_note">X 0, Y 0 হলো ক্যানভাসের মাঝখান এবং উপরের দিক ধনাত্মক</string>
     <string name="settings_audio_names">অডিও ক্লিপে নাম</string>
     <string name="timing_start">শুরু</string>
     <string name="timing_end">শেষ</string>
@@ -3854,6 +3859,12 @@
     <string name="frame_labels_hint">এখান থেকে অংশগুলো চালাতে গ্রুপের ভেতরের মার্কারের নাম দিন</string>
     <string name="frame_label_loop">লুপ</string>
     <string name="frame_label_once">একবার চালান</string>
+    <string name="frame_all">সব ফ্রেম</string>
+    <string name="frame_named">নাম দেওয়া অংশ</string>
+    <string name="frame_changes">শুধু পরিবর্তন</string>
+    <string name="frame_single">একটি ফ্রেম</string>
+    <string name="frame_create_key">কীফ্রেম তৈরি করুন</string>
+    <string name="frame_number">ফ্রেম %1$s</string>
     <string name="structure_group_frames">ফ্রেম হিসেবে গ্রুপ</string>
     <string name="preview_3d_space">3D ভিউ</string>
     <string name="preview_3d_front">সামনে</string>

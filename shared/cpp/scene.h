@@ -523,6 +523,7 @@ SkRect SelectionBounds(const Layer& layer, double timeMs, const SkMatrix& matrix
 SkRect SeenBounds(const Scene& scene, const Layer& layer, double timeMs);
 SkRect DrawnBounds(const Layer& layer, double timeMs, const SkMatrix& matrix, size_t before = SIZE_MAX);
 int64_t TiltedDraws();
+SkRect ShownHere(SkCanvas* canvas);
 
 struct Shifted {
     const SkCanvas* canvas;
@@ -593,6 +594,7 @@ struct LayerEffects {
     std::function<bool(const Layer&, double)> spills;
     std::function<bool(const Layer&)> behind;
     std::function<int(const Layer&, double)> glow;
+    std::function<bool(const Layer&)> onlyGlows;
     std::function<float(const Layer&, double)> reach;
     std::function<float(const Layer&, double)> overhang;
     std::function<bool(const Layer&)> wraps;

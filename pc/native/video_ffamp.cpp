@@ -81,6 +81,7 @@ std::atomic<bool> FewerFrames{false};
 constexpr int kPreviewSide = 0;
 #endif
 std::atomic<int> WantedSide{kPreviewSide};
+std::atomic<bool> Backwards{false};
 
 int64_t Ahead() { return FewerFrames ? 1 : kAhead; }
 
@@ -149,7 +150,8 @@ struct Lane {
     std::shared_ptr<Buffers> buffers = std::make_shared<Buffers>();
     std::set<int64_t> failed;
     int64_t want = -1, stride = 1, from = -1, target = -1, wantedBy = INT64_MIN, targetBy = INT64_MIN;
-    bool quit = false, cut = false, dead = false, live = false;
+    bool quit = false, cut = false, dead = false, live = false, backward = false;
+    int64_t cursor = -1, top = -1, spacing = 1, began = -1, moved = 0;
     double pace = 0;
     std::thread worker;
     int64_t at = -1, shownIndex = -1, owner = INT64_MIN;
@@ -246,6 +248,27 @@ struct Lane {
         return next <= end ? next : -1;
     }
 
+    int64_t nextBack() {
+        const auto open = [&] {
+            const int64_t limit = std::min(top, want);
+            while (cursor <= limit && (failed.count(cursor) || frames.count(cursor))) cursor += spacing;
+            return cursor <= limit;
+        };
+        if (cursor >= 0) {
+            if (open()) return cursor;
+            moved = std::max<int64_t>(0, began - want);
+            cursor = -1;
+        }
+        const int64_t room = (int64_t)track->width * track->height > 2304 * 1296 ? 4 : FewerFrames ? 8 : 16;
+        const int64_t held = std::distance(frames.begin(), frames.upper_bound(want));
+        if (held > room / 2 || (held && frames.begin()->first == 0)) return -1;
+        spacing = std::max<int64_t>(1, (2 * moved + room - 1) / room);
+        top = std::max<int64_t>(0, held ? std::min(frames.begin()->first - spacing, want - moved) : want - moved);
+        began = want;
+        cursor = std::max(top % spacing, top - (room - 1) * spacing);
+        return open() ? cursor : -1;
+    }
+
     void run() {
         std::unique_lock<std::mutex> hold(lock);
         while (!quit) {
@@ -253,7 +276,8 @@ struct Lane {
             bool convert = false;
             const int64_t step = std::max<int64_t>(1, stride);
             const int64_t ahead = step > kNearStride ? 1 : Ahead();
-            if (want >= 0) {
+            if (want >= 0 && backward) next = nextBack();
+            else if (want >= 0) {
                 const int64_t end = std::min(want + ahead * step, total - 1);
                 const bool behind = live && !frames.empty() && (step > 1 || frames.rbegin()->first < want);
                 for (auto it = frames.begin(); behind && next < 0 && it != frames.end() && it->first <= want + step; ++it)
@@ -291,7 +315,7 @@ struct Lane {
                 picture = nullptr;
             }
             hold.lock();
-            if (spent > 0) pace = pace > 0 ? pace * 0.8 + spent * 0.2 : spent;
+            if (spent > 0 && !backward) pace = pace > 0 ? pace * 0.8 + spent * 0.2 : spent;
             target = -1;
             if (cut) {
                 cut = false;
@@ -309,6 +333,12 @@ struct Lane {
             } catch (...) {
                 frames.clear();
                 pictures.clear();
+            }
+            if (backward) {
+                if (const auto keep = frames.lower_bound(want); keep != frames.end()) frames.erase(std::next(keep), frames.end());
+                pictures.clear();
+                ready.notify_all();
+                continue;
             }
             const int64_t reach = want + ahead * std::max(step, std::max<int64_t>(1, stride));
             const auto below = frames.lower_bound(want);
@@ -333,13 +363,22 @@ struct Lane {
         int64_t nearest = -1;
         {
             std::unique_lock<std::mutex> hold(lock);
+            live = waitMs < kLiveWaitMs && DesktopPlaying(desktop);
+            const bool back = live && Backwards && (want < 0 || index < want || index - want > kMostStride || (index == want && backward));
+            if (back != backward || (back && index > want)) {
+                frames.clear();
+                pictures.clear();
+                failed.clear();
+                cursor = -1;
+                moved = 0;
+                backward = back;
+            }
             if (from < 0 || want < 0 || index < want || index - want > kMostStride) from = index;
             if (want >= 0 && index > want && index - want <= kMostStride) stride = index - want;
             else if (want >= 0 && index != want) stride = 1;
             want = index;
             wantedBy = layer;
-            live = waitMs < kLiveWaitMs && DesktopPlaying(desktop);
-            if (target >= 0 && !cut && (targetBy == layer || waitMs < 0) && std::abs(index - target) > kMostStride && (!live || index < target || keyWithin(target, index) >= 0)) {
+            if (!back && target >= 0 && !cut && (targetBy == layer || waitMs < 0) && std::abs(index - target) > kMostStride && (!live || index < target || keyWithin(target, index) >= 0)) {
                 cut = true;
                 decoder->interrupt(true);
             }
@@ -349,14 +388,21 @@ struct Lane {
                 return frames.count(index) ? 1 : 0;
             }
             ready.wait_for(hold, std::chrono::milliseconds(std::max(waitMs, 0)), [&] {
+                if (back) return dead || shown || failed.count(index) || frames.lower_bound(index) != frames.end();
                 const int64_t near = shownFor(index);
                 const auto found = frames.find(near);
                 return dead || failed.count(near) || pictures.count(near) || (found != frames.end() && !Converted(found->second));
             });
             if (waitMs >= kLiveWaitMs) DesktopWorked(1);
-            index = shownFor(index);
+            if (!back) index = shownFor(index);
             auto found = frames.find(index);
-            if (found != frames.end()) {
+            if (back) {
+                found = frames.lower_bound(index);
+                if (found != frames.end()) {
+                    have = found->first == index;
+                    if (found->first != shownIndex || !shown) pick = found->second, nearest = found->first;
+                } else gone = !shown && failed.count(index) != 0;
+            } else if (found != frames.end()) {
                 have = true;
                 if (shownIndex != index || !shown) {
                     pick = found->second;
@@ -433,6 +479,7 @@ struct Video {
 
     Lane* route(int64_t index, int64_t layer, bool warm = false) {
         const auto now = std::chrono::steady_clock::now();
+        const bool backwards = Backwards;
         const int side = WantedSide.load();
         if (now - limitedAt > kForgotten) limit = kLanes;
         for (auto it = lanes.begin(); it != lanes.end();) {
@@ -451,7 +498,7 @@ struct Video {
             if (busy(*lane)) continue;
             const int64_t d = index - lane->at;
             const int64_t score = lane->owner == layer ? -1 : d;
-            if (lane->at >= 0 && d >= 0 && d <= 60 && score < gap) gap = score, best = lane.get();
+            if (lane->at >= 0 && (d >= 0 || (backwards && lane->owner == layer)) && d <= 60 && score < gap) gap = score, best = lane.get();
         }
         for (auto& lane : lanes) if (!best && lane->owner == layer) best = lane.get();
         for (auto& lane : lanes) if (!best && lane->at < 0) best = lane.get();
@@ -495,6 +542,7 @@ struct Video {
     }
 
     int show(jlong desktop, const std::string& uri, int64_t t, int waitMs, int64_t layer) {
+        if (waitMs < 0 && Backwards) return 0;
         auto it = std::upper_bound(times.begin(), times.end(), t);
         const int64_t index = it == times.begin() ? 0 : (it - times.begin()) - 1;
         for (;;) {
@@ -556,6 +604,7 @@ JNIEXPORT jint JNICALL JNI(ffampVideoRest)(JNIEnv*, jobject, jlong v) {
     return rested;
 }
 JNIEXPORT void JNICALL JNI(ffampFullFrames)(JNIEnv*, jobject, jboolean on) { WantedSide = on == JNI_TRUE ? 0 : kPreviewSide; }
+JNIEXPORT void JNICALL JNI(ffampBackwards)(JNIEnv*, jobject, jboolean on) { Backwards = on == JNI_TRUE; }
 JNIEXPORT void JNICALL JNI(ffampFewerFrames)(JNIEnv*, jobject, jboolean on) {
 #if defined(__APPLE__) && TARGET_OS_IPHONE
     on = JNI_TRUE;

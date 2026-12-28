@@ -1036,6 +1036,17 @@
       "note": ""
     },
     {
+      "id": "tl.shuttle_keys",
+      "name": "Comma and period with nothing selected play backwards and forwards at 1x, 1.5x and 2x; B with nothing selected splits every layer at the playhead",
+      "where": "desk/DeskShortcuts.kt, editor/EditorState.kt, EditorScreen.kt, editor/EditorActions.kt, pc/native/video_ffamp.cpp, media/VideoLibrary.kt",
+      "android": "untested",
+      "macos": "untested",
+      "windows": "untested",
+      "linux": "untested",
+      "ios": "untested",
+      "note": "needs a keyboard"
+    },
+    {
       "id": "tl.bookmark_jump",
       "name": "Alt+Left / Alt+Right jump to the previous or next bookmark, then the start or end; comma and period nudge clips",
       "where": "desk/DeskKeys.kt (pc), desk/DeskJump.kt (shared)",
@@ -1283,6 +1294,17 @@
       "linux": "untested",
       "ios": "untested",
       "note": "reveals the file in the file manager instead of an OS share sheet"
+    },
+    {
+      "id": "export.drag_out",
+      "name": "Hold an exported file and drag it into another app",
+      "where": "ui/export/DeskFileDrag.kt, ExportScreen.kt, ExportDone.kt, the Tools results",
+      "android": "missing",
+      "macos": "untested",
+      "windows": "untested",
+      "linux": "untested",
+      "ios": "missing",
+      "note": "computers only by design (phones use Share); ExportDragTest covers the hold, the files and copy only, a real drop into another app was not tried"
     },
     {
       "id": "export.background_service",

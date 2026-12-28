@@ -238,11 +238,16 @@ struct EditorBehaviorRows: View {
 
 struct EditorNewRows: View {
     let settings: AppSettings
+    @Environment(\.bubble) private var bubble
 
     var body: some View {
         PrefSwitch(tr(R.settings_length_in_frames), settings.lengthInFrames) { settings.lengthInFrames = $0 }
         PrefDivider()
         PrefSwitch(tr(R.settings_audio_names), settings.audioClipNames) { settings.audioClipNames = $0 }
+        PrefDivider()
+        PrefSwitch(tr(R.settings_center_position), settings.centerPosition) { settings.centerPosition = $0 }
+        label(tr(R.settings_center_position_note), 12, Am.HomeMid).multilineTextAlignment(.leading).wide(.leading)
+            .padding(.horizontal, bubble ? 18 : 15).padding(.bottom, 8)
     }
 }
 

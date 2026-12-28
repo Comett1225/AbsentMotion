@@ -67,7 +67,7 @@ object DeskKeys {
         if (modal(state) || !bindable(event) || DeskTyping.active > 0) return false
         val action = DeskShortcuts.find(DeskShortcuts.chord(event)) { !it.global } ?: return false
         if (state.drawing is PointMode && action !in pointModeKeys) return false
-        if (!first && !action.repeats) return true
+        if (!first && !DeskShortcuts.repeats(state, action)) return true
         return run(app, state, action)
     }
 

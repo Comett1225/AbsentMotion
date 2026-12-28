@@ -1689,6 +1689,8 @@
     <string name="structure_align_starts">对齐片段开头</string>
     <string name="structure_distribute_starts">分布片段开头</string>
     <string name="structure_align_ends">对齐片段结尾</string>
+    <string name="structure_in_a_row">依次衔接</string>
+    <string name="structure_same_time">同时开始</string>
     <string name="structure_cancel_selection">取消选择</string>
     <plurals name="structure_layers_selected">
         <item quantity="other">已选择%1$s 个图层</item>
@@ -2942,6 +2944,7 @@
     <string name="desk_export_hide_note">导出会在后台继续进行。如果关闭窗口，AbsentMotion会询问是否继续导出。</string>
     <string name="desk_export_progress">%1$s %2$d%%</string>
     <string name="desk_export_show_file">显示文件</string>
+    <string name="desk_export_drag">按住此文件并拖到其他应用</string>
     <string name="desk_quit_title">正在导出</string>
     <string name="desk_quit_body">现在关闭AbsentMotion会停止导出。你也可以在小窗口中继续导出，完成后再退出。</string>
     <string name="desk_quit_keep">继续导出</string>
@@ -3531,6 +3534,8 @@
     <string name="ctool_write_failed">无法保存此工具。</string>
     <string name="timing_length_frames">%1$s（%2$d帧）</string>
     <string name="settings_length_in_frames">以帧数显示片段时长</string>
+    <string name="settings_center_position">以中心为基准的位置</string>
+    <string name="settings_center_position_note">X 0、Y 0 是画布正中央，向上为正值</string>
     <string name="settings_audio_names">音频片段显示名称</string>
     <string name="timing_start">开始</string>
     <string name="timing_end">结束</string>
@@ -3807,6 +3812,12 @@
     <string name="frame_labels_hint">在这个组里给标记命名，即可从这里播放它的各个部分</string>
     <string name="frame_label_loop">循环</string>
     <string name="frame_label_once">播放一次</string>
+    <string name="frame_all">所有帧</string>
+    <string name="frame_named">命名段落</string>
+    <string name="frame_changes">仅变化处</string>
+    <string name="frame_single">单帧</string>
+    <string name="frame_create_key">创建关键帧</string>
+    <string name="frame_number">第 %1$s 帧</string>
     <string name="structure_group_frames">编组为帧</string>
     <string name="preview_3d_space">3D视图</string>
     <string name="preview_3d_front">正面</string>

@@ -198,6 +198,28 @@ final class AppTests: XCTestCase {
         host.stop()
     }
 
+    func testDroppedPicturesStartTogetherAndCanFollowEachOther() async throws {
+        let state = try await open("shapes"), host = EditorHost(state: state), before = state.scene.layers.count
+        let pictures = try (0..<2).map { i in
+            let file = FileManager.default.temporaryDirectory.appending(path: "row-\(i)-\(UUID().uuidString).png")
+            try XCTUnwrap(UIGraphicsImageRenderer(size: CGSize(width: 40, height: 30)).image { UIColor.blue.setFill(); $0.fill(CGRect(x: 0, y: 0, width: 40, height: 30)) }.pngData()).write(to: file)
+            return file
+        }
+        addTeardownBlock { for file in pictures { try? FileManager.default.removeItem(at: file) } }
+        host.dropped(paths: pictures.map(\.path), link: nil)
+        try await until("two new layers and the choice") { state.scene.layers.count == before + 2 && (state.historyNotes as? [HistoryNote])?.last?.added.count == 2 }
+        let added = { Array(state.scene.layers.suffix(2)) }
+        XCTAssertEqual(added()[0].startTime, added()[1].startTime)
+        MultiSelect.shared.active = true
+        MultiSelect.shared.ids = Set(added().map { KotlinLong(value: $0.id) })
+        state.putInARow()
+        MultiSelect.shared.clear()
+        XCTAssertEqual(added()[0].endTime + 1, added()[1].startTime)
+        state.undo()
+        XCTAssertEqual(added()[0].startTime, added()[1].startTime)
+        host.stop()
+    }
+
     func testDroppedAndPastedFilesDoNotStayASecondTimeForGood() async throws {
         let host = EditorHost(state: try await open("shapes")), inbox = URL(filePath: host.dropFolder())
         let old = inbox.appending(path: "old-\(UUID().uuidString).png"), new = inbox.appending(path: "new-\(UUID().uuidString).png")
@@ -429,6 +451,58 @@ final class AppTests: XCTestCase {
         XCTAssertFalse(first.isEmpty)
         XCTAssertTrue(first.elementsEqual(second) { $0 === $1 })
         XCTAssertTrue(first.contains { $0.accessibilityTraits.contains(.selected) }, "the chosen layer is out of view")
+    }
+
+    private func frames() throws -> AmApp.Scene {
+        let colours = ["ff0000", "00ff00", "0000ff", "ffff00", "ff00ff", "00ffff"]
+        let shapes = colours.enumerated().map { i, c in "<shape id=\"\(i + 10)\" startTime=\"\(i * 100)\" endTime=\"\(i * 100 + 99)\" s=\".rect\" fillType=\"color\"><transform><location value=\"100,100,0\"/></transform><fillColor value=\"#ff\(c)\"/><property name=\"size\" type=\"vec2\" value=\"90,90\"/></shape>" }
+        return AmApp.Scene.companion.parse(xml: "<scene title=\"Frames\" width=\"200\" height=\"200\" fps=\"10\" totalTime=\"1999\" bgcolor=\"#ff000000\"><embedScene id=\"1\" label=\"Hero\" startTime=\"0\" endTime=\"1999\"><transform><location value=\"100,100,0\"/></transform><scene width=\"200\" height=\"200\" fps=\"10\" totalTime=\"599\" retime=\"freeze\"><bookmark t=\"200\" name=\"Walk\"/>\(shapes.joined())</scene></embedScene></scene>")
+    }
+
+    func testAPickInTheFrameGridKeepsThePictureBeforeIt() async throws {
+        let id = app.store.create(scene: try frames())
+        made.append(id)
+        try await app.open(id: id)
+        let state = try XCTUnwrap(app.editor), before = state.scene
+        state.selectedId = 1
+        state.frame = 4
+        state.panel = .frame
+        state.frameGrid = true
+        XCTAssertTrue(state.frameGridShown)
+        try await Task.sleep(for: .seconds(1))
+        state.edit { $0.withGridPick(frame: 0, play: .single, key: true, timeMs: state.sampleMs, hostFps: state.scene.fps) }
+        for (frame, colour) in [(1, [0, 255, 0]), (3, [255, 255, 0]), (4, [255, 0, 0]), (15, [255, 0, 0])] {
+            let file = try await export(.frame, state.scene, frame: Int32(frame))
+            let picture = pixels(try XCTUnwrap(UIImage(contentsOfFile: file.path)?.cgImage), 20, 20)
+            for i in 0..<3 { XCTAssertEqual(Int(picture[(10 * 20 + 10) * 4 + i]), colour[i], accuracy: 3, "frame \(frame)") }
+        }
+        state.undo()
+        XCTAssertEqual(state.scene, before)
+        XCTAssertTrue(state.stepBack())
+        XCTAssertFalse(state.frameGridShown)
+        XCTAssertEqual(state.panel, .frame)
+    }
+
+    func testTheSoundOfAGroupPlaysUntilTheFirstPick() async throws {
+        let sound = try XCTUnwrap(Bundle.main.resourceURL).appending(path: "samples/media/test-audio.m4a").absoluteString
+        let scene = AmApp.Scene.companion.parse(xml: "<scene title=\"Sound\" width=\"200\" height=\"200\" fps=\"10\" totalTime=\"1999\"><embedScene id=\"1\" startTime=\"0\" endTime=\"1999\"><scene width=\"200\" height=\"200\" fps=\"10\" totalTime=\"1999\"><audio id=\"2\" src=\"\(sound)\" startTime=\"0\" endTime=\"1999\"/></scene></embedScene></scene>")
+        let picked = scene.update(id: 1, timeMs: KotlinInt(int: scene.frameTime(frame: 10)), drawn: true) { $0.withGridPick(frame: 3, play: .single, key: true, timeMs: scene.frameTime(frame: 10), hostFps: 10) }
+        var loud: [[Float]] = []
+        for now in [scene, picked] {
+            let file = try AVAudioFile(forReading: try await export(.audio, now)), rate = file.processingFormat.sampleRate
+            let buffer = try XCTUnwrap(AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: AVAudioFrameCount(file.length)))
+            try file.read(into: buffer)
+            let samples = UnsafeBufferPointer<Float>(start: buffer.floatChannelData?[0], count: Int(buffer.frameLength))
+            func peak(_ from: Double, _ until: Double) -> Float {
+                var top: Float = 0
+                for i in Int(from * rate)..<min(Int(until * rate), samples.count) { top = max(top, abs(samples[i])) }
+                return top
+            }
+            loud.append([peak(0.1, 0.9), peak(1.2, 1.8)])
+        }
+        XCTAssertGreaterThan(loud[0][1], 0.01)
+        XCTAssertEqual(loud[1][0], loud[0][0], accuracy: 0.03)
+        XCTAssertLessThan(loud[1][1], 0.002)
     }
 
     func testARealLinkIsSavedWithPictureAndSound() async throws {

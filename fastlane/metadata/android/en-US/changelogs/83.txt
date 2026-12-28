@@ -1,0 +1,7 @@
+All frames of a group in one grid, clips one after another, Orbit 3D for Oscillate, and fixes for Motion Blur, crashes and sound.
+
+- Frame panel of a group: every frame as a picture, tap one to use it
+- Several clips or files line up without gaps
+- Motion Blur works on tilted layers and with Glow while playing
+- Fixed crashes after adding effect packs and with very long clips
+- Loud sound no longer crackles

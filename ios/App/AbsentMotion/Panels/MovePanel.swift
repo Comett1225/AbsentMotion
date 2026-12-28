@@ -37,9 +37,10 @@ private struct PositionTab: View {
 
     private var plain: Bool { turn == nil ? !depth : pad.group == .position && pad.x && pad.y }
     private var canTilt: Bool { layer.kind != "camera" || state.scene.depthOrder }
+    private var places: PositionFrame { MoveTransformPanelKt.positionFrame(scene: state.scene, layer: layer, centred: state.settings.centerPosition) }
 
     var body: some View {
-        let at = layer.spot, sign = layer.orbits ? "\u{BA}" : ""
+        let at = places.shown(at: layer.spot), sign = layer.orbits ? "\u{BA}" : ""
         ZStack(alignment: .top) {
             PadSurface(make: { PositionPad(state: state, layer: layer, density: $0) }) { p in
                 p.drag.padNow = pad
@@ -111,8 +112,11 @@ private struct PositionTab: View {
     private func toggle(_ group: MovePadGroup, _ axis: Int) { pad = MoveTransformPanelKt.toggleMovePadAxis(current: pad, group: group, axis: Int32(axis)) }
 
     private func typePlace(_ active: Int) {
-        let at = layer.spot, sign = layer.orbits ? "\u{BA}" : ""
-        state.type([field("X", at[0], sign), field("Y", at[1], sign), field("Z", at[2])], active) { v in state.edit { $0.withSpot(x: v[0], y: v[1], z: v[2]) } }
+        let was = layer.spot, places = places, at = places.shown(at: was), sign = layer.orbits ? "\u{BA}" : ""
+        state.type([field("X", at[0], sign), field("Y", at[1], sign), field("Z", at[2])], active) { v in
+            let to = places.stored(typedX: v[0], typedY: v[1], typedZ: v[2], was: was)
+            state.edit { $0.withSpot(x: to[0], y: to[1], z: to[2]) }
+        }
     }
 
     private func typeTurn(_ active: Int) {

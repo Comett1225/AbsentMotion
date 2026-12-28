@@ -42,6 +42,9 @@ class AppSettings(internal val context: Context) {
     private var xmlUploadState by mutableStateOf(prefs.getBoolean("xmlUpload", true))
     private var vibrationState by mutableStateOf(prefs.getBoolean("trimLimitVibration", true))
     private var basicTransformState by mutableStateOf(prefs.getBoolean("basicTransform", true))
+    private var frameKeysState by mutableStateOf(prefs.getBoolean("frameGridKeys", true))
+    private var frameListState by mutableStateOf(prefs.getBoolean("frameGridList", false))
+    private var frameSizeState by mutableIntStateOf(prefs.getInt("frameGridSize", 96))
     private var rotate3dState by mutableStateOf(prefs.getBoolean("rotate3d", false))
     private var rotateFreeState by mutableStateOf(prefs.getBoolean("rotateFree", false))
     private var moveXyzRotationState by mutableStateOf(prefs.getBoolean("moveXyzRotation", false))
@@ -51,6 +54,7 @@ class AppSettings(internal val context: Context) {
     private var moveOwnAxesState by mutableStateOf(prefs.getBoolean("moveOwnAxes", false))
     private var lengthInFramesState by mutableStateOf(prefs.getBoolean("lengthInFrames", false))
     private var legacyRotationDialState by mutableStateOf(prefs.getBoolean("legacyRotationDial", false))
+    private var centerPositionState by mutableStateOf(prefs.getBoolean("centerPosition", false))
     private var openGlState by mutableStateOf(prefs.getBoolean("graphicsOpenGl", false))
     private var ffampState by mutableStateOf(app.absentmotion.media.ffampChosen(prefs))
 
@@ -209,6 +213,18 @@ class AppSettings(internal val context: Context) {
         get() = basicTransformState
         set(value) { basicTransformState = value; prefs.edit().putBoolean("basicTransform", value).apply() }
 
+    var frameKeys: Boolean
+        get() = frameKeysState
+        set(value) { frameKeysState = value; prefs.edit().putBoolean("frameGridKeys", value).apply() }
+
+    var frameList: Boolean
+        get() = frameListState
+        set(value) { frameListState = value; prefs.edit().putBoolean("frameGridList", value).apply() }
+
+    var frameSize: Int
+        get() = frameSizeState.coerceIn(48, 200)
+        set(value) { frameSizeState = value; prefs.edit().putInt("frameGridSize", value).apply() }
+
     var rotate3d: Boolean
         get() = rotate3dState
         set(value) { rotate3dState = value; prefs.edit().putBoolean("rotate3d", value).apply() }
@@ -249,6 +265,10 @@ class AppSettings(internal val context: Context) {
         get() = legacyRotationDialState
         set(value) { legacyRotationDialState = value; prefs.edit().putBoolean("legacyRotationDial", value).apply() }
 
+    var centerPosition: Boolean
+        get() = centerPositionState
+        set(value) { centerPositionState = value; prefs.edit().putBoolean("centerPosition", value).apply() }
+
     var openGl: Boolean
         get() = openGlState
         set(value) { openGlState = value; prefs.edit().putBoolean("graphicsOpenGl", value).apply() }
@@ -284,6 +304,17 @@ class AppSettings(internal val context: Context) {
     var discordStatus: Boolean
         get() = discordStatusState
         set(value) { discordStatusState = value; prefs.edit().putBoolean("discordStatus", value).apply() }
+
+    private val addInRowKeys = listOf("addInRowLayers", "addInRowTracks")
+    private var addInRowState by mutableStateOf(addInRowKeys.map { if (prefs.contains(it)) prefs.getBoolean(it, false) else null })
+
+    fun addInRow(tracks: Boolean): Boolean? = addInRowState[if (tracks) 1 else 0]
+
+    fun chooseAddInRow(tracks: Boolean, row: Boolean) {
+        val at = if (tracks) 1 else 0
+        addInRowState = addInRowState.mapIndexed { i, old -> if (i == at) row else old }
+        prefs.edit().putBoolean(addInRowKeys[at], row).apply()
+    }
 
     private var liveLinkOnState by mutableStateOf(prefs.getBoolean("liveLinkOn", false))
 

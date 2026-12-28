@@ -1689,6 +1689,8 @@
     <string name="structure_align_starts">Ratakan awal klip</string>
     <string name="structure_distribute_starts">Distribusikan awal klip</string>
     <string name="structure_align_ends">Ratakan ujung klip</string>
+    <string name="structure_in_a_row">Berurutan</string>
+    <string name="structure_same_time">Bersamaan</string>
     <string name="structure_cancel_selection">Batalkan pilihan</string>
     <plurals name="structure_layers_selected">
         <item quantity="other">%1$s lapisan dipilih</item>
@@ -2942,6 +2944,7 @@
     <string name="desk_export_hide_note">Ekspor tetap berjalan di latar belakang. Jika Anda menutup jendela, AbsentMotion akan bertanya apakah ekspor dilanjutkan.</string>
     <string name="desk_export_progress">%1$s %2$d%%</string>
     <string name="desk_export_show_file">Tampilkan file</string>
+    <string name="desk_export_drag">Tahan lalu seret file ini ke aplikasi lain</string>
     <string name="desk_quit_title">Ekspor sedang berjalan</string>
     <string name="desk_quit_body">Menutup AbsentMotion sekarang akan menghentikan ekspor. Anda juga dapat terus mengekspor di jendela kecil dan keluar setelah selesai.</string>
     <string name="desk_quit_keep">Lanjutkan ekspor</string>
@@ -3531,6 +3534,8 @@
     <string name="ctool_write_failed">Alat tidak dapat disimpan.</string>
     <string name="timing_length_frames">%1$s (%2$d frame)</string>
     <string name="settings_length_in_frames">Tampilkan panjang klip dalam frame</string>
+    <string name="settings_center_position">Posisi dari tengah</string>
+    <string name="settings_center_position_note">X 0, Y 0 adalah tengah kanvas dan arah ke atas bernilai positif</string>
     <string name="settings_audio_names">Nama di klip audio</string>
     <string name="timing_start">Mulai</string>
     <string name="timing_end">Akhir</string>
@@ -3807,6 +3812,12 @@
     <string name="frame_labels_hint">Beri nama penanda di dalam grup ini untuk memutar bagiannya dari sini</string>
     <string name="frame_label_loop">Loop</string>
     <string name="frame_label_once">Putar sekali</string>
+    <string name="frame_all">Semua frame</string>
+    <string name="frame_named">Bagian bernama</string>
+    <string name="frame_changes">Hanya perubahan</string>
+    <string name="frame_single">Satu frame</string>
+    <string name="frame_create_key">Buat keyframe</string>
+    <string name="frame_number">Frame %1$s</string>
     <string name="structure_group_frames">Grupkan sebagai frame</string>
     <string name="preview_3d_space">Tampilan 3D</string>
     <string name="preview_3d_front">Depan</string>

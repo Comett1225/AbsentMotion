@@ -27,6 +27,15 @@
       ],
       "versions": [
         {
+          "version": "6.1.1",
+          "buildVersion": "1",
+          "date": "2026-12-28",
+          "localizedDescription": "All frames of a group at a glance, clips one after another, Orbit 3D for Oscillate, and fixes for Motion Blur, crashes and sound.",
+          "downloadURL": "https://github.com/Comett1225/AbsentMotion/releases/download/v6.1.1/AbsentMotion-6.1.1-ios.ipa",
+          "size": 136233560,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "6.1.0",
           "buildVersion": "1",
           "date": "2026-12-28",

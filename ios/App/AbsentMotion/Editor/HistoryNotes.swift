@@ -58,16 +58,14 @@ private struct HistoryNoteRow: View {
     }
 
     var body: some View {
-        let undo = note.back != nil || note.text.id == R.history_undid
-        HStack(spacing: 0) {
-            if !note.faint { Icon(undo ? ChromeIcons.shared.Undo : ChromeIcons.shared.Redo, 16) }
-            label(note.text.resolve(context: nil), 13, note.faint ? Am.OnDarkDim : Am.OnDark).lineLimit(note.faint ? 2 : 1).padding(.leading, note.faint ? 0 : 8)
+        let undo = note.back != nil || note.text.id == R.history_undid, added = !note.added.isEmpty
+        let gone = added && note.added.filter { state.scene.layer(id: $0.int64Value) != nil }.count < 2
+        Group {
+            if added { AddOrderNames(row: !state.scene.startsTogether(ids: note.added)) { state.orderAdded(ids: note.added, row: $0) }.frame(maxWidth: 340).padding(.bottom, DeskLayoutKt.deskLayout ? 0 : 54) } else { words(undo) }
         }
-        .padding(.horizontal, 14).padding(.vertical, 8).frame(maxWidth: 280)
-        .background(Color(argb: Int32(bitPattern: note.faint ? 0x99222222 : 0xE6222222)), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         .offset(y: pull).opacity(shown ? 1 - min(max(pull / 120, 0), 1) : 0).offset(y: shown ? 0 : 8)
         .contentShape(Rectangle())
-        .gesture(DragGesture(minimumDistance: 0)
+        .gesture(DragGesture(minimumDistance: added ? 10 : 0)
             .onChanged { value in
                 if began == nil { began = Date() }
                 held = true
@@ -76,7 +74,7 @@ private struct HistoryNoteRow: View {
             .onEnded { value in
                 let tap = hypot(value.translation.width, value.translation.height) < 10 && Date().timeIntervalSince(began ?? Date()) < 0.5
                 began = nil
-                if tap && !note.faint { go() }
+                if tap && !note.faint && !added { go() }
                 else if pull >= 40 || value.predictedEndTranslation.height - value.translation.height > 350 {
                     withAnimation(.timingCurve(0, 0, 0.2, 1, duration: 0.3)) { pull += 80 }
                     close()
@@ -87,15 +85,25 @@ private struct HistoryNoteRow: View {
         .task(id: held) {
             shown = true
             if held { return }
-            try? await Task.sleep(nanoseconds: note.back != nil ? 5_000_000_000 : 2_200_000_000)
+            try? await Task.sleep(nanoseconds: note.back != nil || added ? 5_000_000_000 : 2_200_000_000)
             if Task.isCancelled { return }
             shown = false
             try? await Task.sleep(nanoseconds: 300_000_000)
             if !Task.isCancelled { close() }
         }
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(note.faint ? [] : .isButton)
+        .onChange(of: gone) { _, now in if now { close() } }
+        .accessibilityElement(children: added ? .contain : .combine)
+        .accessibilityAddTraits(note.faint || added ? [] : .isButton)
         .accessibilityAction(named: tr(R.action_close)) { close() }
-        .accessibilityAction(named: tr(R.history_go_to_change)) { if !note.faint { go() } }
+        .accessibilityAction(named: tr(R.history_go_to_change)) { if !note.faint && !added { go() } }
+    }
+
+    private func words(_ undo: Bool) -> some View {
+        HStack(spacing: 0) {
+            if !note.faint { Icon(undo ? ChromeIcons.shared.Undo : ChromeIcons.shared.Redo, 16) }
+            label(note.text.resolve(context: nil), 13, note.faint ? Am.OnDarkDim : Am.OnDark).lineLimit(note.faint ? 2 : 1).padding(.leading, note.faint ? 0 : 8)
+        }
+        .padding(.horizontal, 14).padding(.vertical, 8).frame(maxWidth: 280)
+        .background(Color(argb: Int32(bitPattern: note.faint ? 0x99222222 : 0xE6222222)), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 }

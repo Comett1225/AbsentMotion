@@ -78,6 +78,7 @@ These are different from the **Presets** tool of a layer, which keeps your own l
 ## Special kinds of effects
 
 - **Move/Transform** effects (Auto-Shake, Oscillate, Swing, Spin, Random Displacement, Random Jitter, Pulse Size, Offset, Move Along Path) animate a layer by themselves. **Scale Assist** is also here and **Parenting Helper** is in **Other**: see below.
+- **Oscillate** has a **Direction** called **Orbit 3D**. The layer circles in depth: it goes behind the layers it passes and comes back in front of them, larger. **Orbit** stays a flat circle.
 - **Repeat** effects make copies in a line, a circle, a grid, along a path or scattered. See **Repeat: delay and random per copy** below.
 - **3D** effects turn a layer into a cube, sphere, torus and other solids, or show it in a book or on the screen of a phone, tablet or monitor. The Rotate tab then controls the effect's rotation.
 - The **Beat** effects (Beat Blur, Beat Flash, Beat Glitch, Beat Glow, Beat Pulse, Beat RGB Split, Beat Rotate, Beat Shake and Beat Zoom) hit on every beat of the music. Each one is in the category of the look it makes, such as Beat Shake in Move/Transform, and searching for "beat" finds them all. Select the music clip and tap **Mark Beats** in its tools or its layer menu first; without beat marks they follow the **BPM** setting. See [Audio](@audio).

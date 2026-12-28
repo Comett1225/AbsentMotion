@@ -6844,7 +6844,7 @@
    }
   },
   "oscillate": {
-   "description": "Menggerakkan lapisan ke depan dan belakang mengikut sudut, dalam kedalaman atau mengelilingi orbit.",
+   "description": "Menggerakkan lapisan ke depan dan belakang mengikut sudut, dalam kedalaman, mengelilingi orbit atau berkeliling dalam 3D.",
    "name": "Ayunan",
    "params": {
     "alight": {
@@ -6862,7 +6862,8 @@
      "options": [
       "Sudut",
       "Kedalaman",
-      "Orbit"
+      "Orbit",
+      "Orbit 3D"
      ]
     },
     "frequency": {

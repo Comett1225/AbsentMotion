@@ -454,7 +454,9 @@ private fun SmoothSlowmoCompare(
     SectionTitle(stringResource(R.string.ai_compare))
     Box(Modifier.fillMaxWidth().height(260.dp).clip(RoundedCornerShape(12.dp)).background(Am.Scrim)) {
         val currentUri = if (showAfter) afterUri else beforeUri
-        key(showAfter, currentUri) { ExportMediaPreview(ExportKind.Video, listOf(currentUri), window = beforeWindow.takeUnless { showAfter }) }
+        key(showAfter, currentUri) {
+            app.absentmotion.platform.FileDragOut(if (showAfter) listOf(currentUri) else emptyList()) { ExportMediaPreview(ExportKind.Video, listOf(currentUri), window = beforeWindow.takeUnless { showAfter }) }
+        }
         val badge = if (showAfter) {
             val fps = plan?.fps ?: options.fps
             "${stringResource(R.string.ai_compare_after)} · ${speedTag(options.speed)} · ${fps}fps"

@@ -398,7 +398,7 @@ internal fun toolRows(state: EditorState, still: app.absentmotion.model.Layer?, 
             }
             listOf(
                 listOfNotNull(Tile(ColorFill) { state.panel = EditorPanel.ColorFill }, Tile(BorderShadow) { state.panel = EditorPanel.BorderShadow }, blending,
-                    if (still?.picksFrames == true) Tile(FramePick, active = still.element(FrameRef) != null) { state.panel = EditorPanel.Frame } else null),
+                    if (still?.picksFrames == true) Tile(FramePick, active = still.element(FrameRef) != null) { state.frameGrid = false; state.panel = EditorPanel.Frame } else null),
                 listOfNotNull(transform, edit, presets, effects),
             )
         }
@@ -587,6 +587,8 @@ fun LayerPanel(state: EditorState, modifier: Modifier = Modifier) {
                     TransformMenu(state, menuTab, menuTurn, extra = menuExtra) { menuOpen = false }
                 }
             }
+        } else if (panel == EditorPanel.Frame) {
+            FrameButton(app.absentmotion.ui.home.HomeIcons.Squares, stringResource(R.string.frame_all), cell, active = state.frameGrid) { state.frameGrid = !state.frameGrid }
         } else {
             Spacer(cell)
         }
@@ -770,9 +772,9 @@ internal const val SKEW_TAB = 4
 internal const val PIVOT_TAB = 5
 
 @Composable
-private fun FrameButton(icon: ImageVector, description: String, modifier: Modifier, enabled: Boolean = true, onClick: () -> Unit = {}) {
+private fun FrameButton(icon: ImageVector, description: String, modifier: Modifier, enabled: Boolean = true, active: Boolean = false, onClick: () -> Unit = {}) {
     Box(modifier.tutorialGuard().then(if (enabled) Modifier.clickable(onClick = onClick) else Modifier), contentAlignment = Alignment.Center) {
-        PanelIcon(icon, Am.OnDark, description = description)
+        PanelIcon(icon, if (active) Am.Accent else Am.OnDark, description = description)
         HoldName(description)
     }
 }

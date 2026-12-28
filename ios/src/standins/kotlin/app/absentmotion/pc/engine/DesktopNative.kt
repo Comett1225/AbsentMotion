@@ -84,6 +84,7 @@ object DesktopNative {
     fun ffampVideoRest(video: Long): Int = Java_app_absentmotion_pc_engine_DesktopNative_ffampVideoRest(jniEnv, null, video)
     fun ffampVideoFlat(video: Long, layer: Long): Boolean = Java_app_absentmotion_pc_engine_DesktopNative_ffampVideoFlat(jniEnv, null, video, layer).jni()
     fun ffampFewerFrames(on: Boolean): Unit = Java_app_absentmotion_pc_engine_DesktopNative_ffampFewerFrames(jniEnv, null, on.jni())
+    fun ffampBackwards(on: Boolean): Unit = Java_app_absentmotion_pc_engine_DesktopNative_ffampBackwards(jniEnv, null, on.jni())
     fun ffampFullFrames(on: Boolean): Unit = Java_app_absentmotion_pc_engine_DesktopNative_ffampFullFrames(jniEnv, null, on.jni())
     fun blipTimes(text: String, speed: Float, pause: Float, every: Int): FloatArray = jni { jniFloats(Java_app_absentmotion_pc_engine_DesktopNative_blipTimes(jniEnv, null, s(text), speed, pause, every)) ?: FloatArray(0) }
     fun pickFiles(owner: Long, mode: Int, multiple: Boolean, title: String, name: String, filters: Array<String>): Array<String>? = null

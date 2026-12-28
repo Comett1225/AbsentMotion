@@ -44,7 +44,12 @@ struct MediaBrowser: View {
                                     if !wide, let id { DispatchQueue.main.async { withAnimation { grid.scrollTo(id) } } }
                                 }
                             }
+                            .contentMargins(.bottom, chosen.count > 1 ? 58 : 0, for: .scrollContent)
                             .padding(.top, 6).frame(maxHeight: .infinity)
+                            .overlay(alignment: .bottom) {
+                                if chosen.count > 1 { AddOrderNames(row: state.addsInRow(sounds: false)) { state.chooseOrder(row: $0) }.padding(8).transition(.opacity) }
+                            }
+                            .animation(.fast, value: chosen.count > 1)
                             if files.isEmpty && !query.trimmingCharacters(in: .whitespaces).isEmpty { NoMatches(query, R.search_no_photos_or_videos).frame(height: 96) }
                             if !wide, let shown { stage(shown).frame(height: space.size.height * 0.4) }
                         }

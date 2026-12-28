@@ -139,7 +139,7 @@ class AudioEngine(context: Context) {
         val rate = DeskOutput.nativeRate
         val clock = DeskClock(startMs, rate).apply { submittedFrames = 0 }
         private val rack = FxRack(rate)
-        private val limiter = FullScale
+        private val limiter = FullScale(rate)
 
         init { priority = MAX_PRIORITY; isDaemon = true }
 

@@ -22,7 +22,7 @@ internal class OfflineMix(
     private val bounded: Boolean = false,
     private val fromUs: Long = 0,
 ) : AudioMix, FloatMix, Closeable {
-    private val limiter: ClipFx = master ?: FullScale
+    private val limiter: ClipFx = master ?: FullScale(rate)
     private val sources = HashMap<Long, OfflineSource>()
     val unreadable: MutableSet<String> = java.util.Collections.synchronizedSet(LinkedHashSet())
     private val voices = HashMap<Long, Voice>()

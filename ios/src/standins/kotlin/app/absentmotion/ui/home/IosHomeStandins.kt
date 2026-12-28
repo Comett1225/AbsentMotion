@@ -24,4 +24,5 @@ fun openSendSettings() {}
 object Updater {
     fun inApp(context: Context, source: UpdateSource): Boolean = false
     fun reveal(): Boolean = false
+    fun signedLatest(source: UpdateSource, http: TrustedHttp, latest: String): Release? = null
 }

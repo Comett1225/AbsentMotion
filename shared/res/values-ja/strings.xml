@@ -1689,6 +1689,8 @@
     <string name="structure_align_starts">クリップの開始を揃える</string>
     <string name="structure_distribute_starts">クリップの開始を分散</string>
     <string name="structure_align_ends">クリップの終了を揃える</string>
+    <string name="structure_in_a_row">順番に並べる</string>
+    <string name="structure_same_time">同時に開始</string>
     <string name="structure_cancel_selection">選択を解除</string>
     <plurals name="structure_layers_selected">
         <item quantity="other">%1$s個のレイヤーを選択中</item>
@@ -2942,6 +2944,7 @@
     <string name="desk_export_hide_note">書き出しはバックグラウンドで続行されます。ウィンドウを閉じると、AbsentMotionが書き出しを続けるかどうかを確認します。</string>
     <string name="desk_export_progress">%1$s %2$d%%</string>
     <string name="desk_export_show_file">ファイルを表示</string>
+    <string name="desk_export_drag">このファイルを長押しして別のアプリにドラッグ</string>
     <string name="desk_quit_title">書き出し中です</string>
     <string name="desk_quit_body">今AbsentMotionを終了すると、書き出しが停止します。小さなウィンドウで書き出しを続け、完了してから終了することもできます。</string>
     <string name="desk_quit_keep">書き出しを続ける</string>
@@ -3531,6 +3534,8 @@
     <string name="ctool_write_failed">ツールを保存できませんでした。</string>
     <string name="timing_length_frames">%1$s（%2$dフレーム）</string>
     <string name="settings_length_in_frames">クリップの長さをフレーム数で表示</string>
+    <string name="settings_center_position">中心を基準にした位置</string>
+    <string name="settings_center_position_note">X 0、Y 0はキャンバスの中央で、上がプラスです</string>
     <string name="settings_audio_names">音声クリップに名前を表示</string>
     <string name="timing_start">開始</string>
     <string name="timing_end">終了</string>
@@ -3807,6 +3812,12 @@
     <string name="frame_labels_hint">このグループ内のマーカーに名前を付けると、ここからその部分を再生できます</string>
     <string name="frame_label_loop">ループ</string>
     <string name="frame_label_once">1回再生</string>
+    <string name="frame_all">すべてのフレーム</string>
+    <string name="frame_named">名前付き区間</string>
+    <string name="frame_changes">変化のみ</string>
+    <string name="frame_single">1フレーム固定</string>
+    <string name="frame_create_key">キーフレームを作成</string>
+    <string name="frame_number">フレーム %1$s</string>
     <string name="structure_group_frames">フレームとしてグループ化</string>
     <string name="preview_3d_space">3Dビュー</string>
     <string name="preview_3d_front">正面</string>

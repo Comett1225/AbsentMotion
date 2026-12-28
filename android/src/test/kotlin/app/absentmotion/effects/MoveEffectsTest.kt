@@ -60,7 +60,7 @@ class MoveEffectsTest {
         assertEquals(listOf(row("Angle", "angle", "45.000000", "-3600.0..3600.0"), row("Frequency", "float", "30.000000", "1.0..60.0"),
             row("Magnitude", "float", "25.000000", "1.0..2000.0"), row("Seed", "float", "0.000000", "0.0..1.0"), row("Slack", "float", "0.000000", "0.0..1.0", "%"),
             row("Z Jitter", "float", "0.000000", "0.0..2000.0")), params("randomjitter"))
-        assertEquals(listOf(row("Direction", "choice", "0.000000", "Angle/Depth/Orbit"), row("Angle", "angle", "45.000000", "-3600.0..3600.0"),
+        assertEquals(listOf(row("Direction", "choice", "0.000000", "Angle/Depth/Orbit/Orbit 3D"), row("Angle", "angle", "45.000000", "-3600.0..3600.0"),
             row("Frequency", "float", "2.000000", "0.0..16.0", "Hz"), row("Magnitude", "float", "25.000000", "0.0..4000.0"), wave,
             row("Phase", "float", "0.000000", "0.0..1000.0"), row("Style", "choice", "0.000000", "Classic/Standard"), row("Style", "choice", "0.000000", "Classic/Standard")), params("oscillate"))
         assertEquals(listOf(row("Frequency", "float", "2.000000", "0.1..16.0", "Hz"), row("Angle 1", "angle", "-30.000000", "-3600.0..3600.0"),

@@ -34,6 +34,8 @@ object IosKeys {
 
     fun open(state: EditorState): Boolean = DeskTyping.active == 0 && !DeskShortcuts.blocked(state)
 
+    fun repeats(state: EditorState, action: Shortcut): Boolean = DeskShortcuts.repeats(state, action)
+
     fun run(state: EditorState, action: Shortcut, close: () -> Unit) = Reads.together { DeskShortcuts.run(state, action, close) }
 }
 

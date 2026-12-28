@@ -1689,6 +1689,8 @@
     <string name="structure_align_starts">對齊片段開頭</string>
     <string name="structure_distribute_starts">平均分布片段開頭</string>
     <string name="structure_align_ends">對齊片段結尾</string>
+    <string name="structure_in_a_row">依序接續</string>
+    <string name="structure_same_time">同時開始</string>
     <string name="structure_cancel_selection">取消選取</string>
     <plurals name="structure_layers_selected">
         <item quantity="other">已選取 %1$s 個圖層</item>
@@ -2942,6 +2944,7 @@
     <string name="desk_export_hide_note">匯出會在背景繼續進行。如果關閉視窗，AbsentMotion會詢問是否繼續匯出。</string>
     <string name="desk_export_progress">%1$s %2$d%%</string>
     <string name="desk_export_show_file">顯示檔案</string>
+    <string name="desk_export_drag">按住此檔案並拖曳到其他應用程式</string>
     <string name="desk_quit_title">正在匯出</string>
     <string name="desk_quit_body">現在關閉AbsentMotion會停止匯出。你也可以在小視窗中繼續匯出，完成後再結束。</string>
     <string name="desk_quit_keep">繼續匯出</string>
@@ -3531,6 +3534,8 @@
     <string name="ctool_write_failed">無法儲存此工具。</string>
     <string name="timing_length_frames">%1$s（%2$d影格）</string>
     <string name="settings_length_in_frames">以影格顯示片段時長</string>
+    <string name="settings_center_position">以中心為基準的位置</string>
+    <string name="settings_center_position_note">X 0、Y 0 是畫布正中央，向上為正值</string>
     <string name="settings_audio_names">音訊片段上的名稱</string>
     <string name="timing_start">開始</string>
     <string name="timing_end">結束</string>
@@ -3807,6 +3812,12 @@
     <string name="frame_labels_hint">在此群組內為標記命名，即可從這裡播放各段落</string>
     <string name="frame_label_loop">循環</string>
     <string name="frame_label_once">播放一次</string>
+    <string name="frame_all">所有影格</string>
+    <string name="frame_named">具名段落</string>
+    <string name="frame_changes">僅變化處</string>
+    <string name="frame_single">單一影格</string>
+    <string name="frame_create_key">建立關鍵影格</string>
+    <string name="frame_number">影格 %1$s</string>
     <string name="structure_group_frames">群組為影格</string>
     <string name="preview_3d_space">3D檢視</string>
     <string name="preview_3d_front">正面</string>

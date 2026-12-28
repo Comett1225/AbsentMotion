@@ -8,6 +8,7 @@ import javax.net.ssl.HttpsURLConnection
 
 internal interface UpdateSource {
     val releases: String
+    val latest: String? get() = null
     val https: Boolean get() = true
     val label: String? get() = null
     val signers: Set<String>? get() = null
@@ -20,6 +21,7 @@ internal val GitHubReleaseAssetHosts = setOf("objects.githubusercontent.com", "r
 internal object GitHubSource : UpdateSource {
     private val repository = UPDATE_HOME.removePrefix("https://github.com/").lowercase(Locale.ROOT)
     override val releases = "https://api.github.com/repos/" + UPDATE_HOME.removePrefix("https://github.com/") + "/releases?per_page=10"
+    override val latest = "$UPDATE_HOME/releases/latest"
     override val signers = setOf(RELEASE_SIGNER)
 
     override fun asset(tag: String, name: String) = "$UPDATE_HOME/releases/download/$tag/$name"
@@ -32,9 +34,12 @@ internal object GitHubSource : UpdateSource {
         if (path.split('/').any { it == ".." || it == "." } || path.contains('\\')) return false
         val releaseFile = host == "github.com" && path.startsWith("/$repository/releases/download/")
         val listing = host == "api.github.com" && (path == "/repos/$repository/releases" || (!first && path.matches(Regex("/repositories/[0-9]+/releases"))))
-        return releaseFile || listing || (!first && host in GitHubReleaseAssetHosts)
+        val newest = host == "github.com" && path.removePrefix("/$repository/releases/latest") in NEWEST
+        return releaseFile || listing || newest || (!first && host in GitHubReleaseAssetHosts)
     }
 }
+
+private val NEWEST = setOf("", "/download/update-manifest.json", "/download/update-manifest.json.sig")
 
 internal const val RELEASE_SIGNER = "5faf34792b681e8806a143e8a71c3cc550b4e5edd388ba292a46dc09cdb7e964"
 
@@ -66,7 +71,7 @@ internal class TrustedHttp(private val source: UpdateSource, private val connect
         current?.let { runCatching { it.disconnect() } }
     }
 
-    fun <T> get(url: String, headers: Map<String, String> = emptyMap(), read: (HttpURLConnection) -> T): T {
+    fun <T> get(url: String, headers: Map<String, String> = emptyMap(), follow: Boolean = true, read: (HttpURLConnection) -> T): T {
         var target = runCatching { URI(url) }.getOrNull() ?: throw UpdateProblem(UpdateFailure.Untrusted)
         if (!source.allows(target, first = true)) throw UpdateProblem(UpdateFailure.Untrusted)
         app.absentmotion.platform.MobileData.check(quiet)
@@ -85,7 +90,7 @@ internal class TrustedHttp(private val source: UpdateSource, private val connect
                 connection.setRequestProperty("Accept-Encoding", "identity")
                 headers.forEach { (key, value) -> connection.setRequestProperty(key, value) }
                 val code = connection.responseCode
-                if (code in REDIRECTS) {
+                if (follow && code in REDIRECTS) {
                     target = redirectTarget(target, connection.getHeaderField("Location"), source) ?: throw UpdateProblem(UpdateFailure.Untrusted)
                 } else {
                     return read(connection)

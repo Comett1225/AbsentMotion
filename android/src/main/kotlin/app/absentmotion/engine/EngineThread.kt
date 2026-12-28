@@ -93,6 +93,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
     @Volatile private var requestedView: PreviewView? = null
     @Volatile private var drawing: PreviewView? = null
     @Volatile private var playing = false
+    @Volatile var backwards = false
     private val effectCatalog = MutableStateFlow(EffectCatalog(message = AppText.get(R.string.engine_loading_effects)))
     private val effectsFlow = effectCatalog.asStateFlow()
     val effects: StateFlow<EffectCatalog> get() { ensureEffects(); return effectsFlow }
@@ -380,6 +381,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
         } catch (t: Throwable) {
             val reason = t.message ?: t.toString()
             Log.e("AMEngine", "the engine cannot start", t)
+            gpuCheck?.forgive()
             if (generation == 0 && !lost) startFailure = reason
             throw t as? Exception ?: IllegalStateException(reason, t)
         }
@@ -461,7 +463,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
             }
             target = engine().attach(surface, forEncoder = false)
             this.surface = surface
-            mediaScene?.let { videos?.update(it, requestedView?.timeMs ?: 0, playing) }
+            mediaScene?.let { videos?.update(it, requestedView?.timeMs ?: 0, playing, backwards) }
             val own = synchronized(shown) { shown.lastOrNull { it.surface === surface }?.view } ?: return
             if (own !== view) pendingView.set(own to viewSerial.incrementAndGet())
             renderNow()
@@ -527,7 +529,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
             val previous = mediaScene
             mediaScene = next
             audio?.setScene(next)
-            videos?.update(next, timeMs ?: requestedView?.timeMs ?: 0, playing)
+            videos?.update(next, timeMs ?: requestedView?.timeMs ?: 0, playing, backwards)
             val key = walkKey
             if (previous == null || key != mediaKey) {
                 mediaKey = key
@@ -650,7 +652,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
         playing = value
         if (paused) requestRender()
         app.absentmotion.media.VideoProxies.playing = value
-        mediaScene?.let { videos?.update(it, requestedView?.timeMs ?: 0, value) }
+        mediaScene?.let { videos?.update(it, requestedView?.timeMs ?: 0, value, backwards) }
     }
 
     internal suspend fun setVideoPicture(uri: String, buffer: HardwareBuffer, layerId: Long,
@@ -720,7 +722,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
         drawing?.let { if (it != view) NativeEngine.nativeStopPreview() }
         requestedView = view
         synchronized(shown) { shown.lastOrNull()?.view = view }
-        mediaScene?.let { videos?.update(it, view.timeMs, playing) }
+        mediaScene?.let { videos?.update(it, view.timeMs, playing, backwards) }
         followPictures()
         val serial = viewSerial.incrementAndGet()
         pendingView.set(view to serial)
@@ -1142,7 +1144,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
                 }
             } finally {
                 if (noPreview) videos?.suspendPreview()
-                else mediaScene?.let { videos?.update(it, requestedView?.timeMs ?: 0, playing) }
+                else mediaScene?.let { videos?.update(it, requestedView?.timeMs ?: 0, playing, backwards) }
                 withContext(NonCancellable) { videos?.settle()?.join() }
                 followPictures()
                 requestRender()

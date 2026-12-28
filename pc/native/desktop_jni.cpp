@@ -244,6 +244,7 @@ struct Desktop {
         fx.wraps = [this](const am::Layer& l) { return runtime.wraps(l); };
         fx.overhang = [this](const am::Layer& l, double timeMs) { return runtime.overhang(l, timeMs); };
         fx.glow = [this](const am::Layer& l, double timeMs) { return runtime.glow(l, timeMs); };
+        fx.onlyGlows = [this](const am::Layer& l) { return runtime.onlyGlows(l); };
         fx.steady = [this](const am::Layer& l, float a, float b) { return runtime.steady(l, a, b); };
         fx.clocked = [this](const am::Layer& l, float t) { return runtime.clocked(l, t); };
         fx.turn = [this](const am::Layer& l, double t, SkPoint* c) { return runtime.turnCorners(l, t, c); };

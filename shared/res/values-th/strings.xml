@@ -1689,6 +1689,8 @@
     <string name="structure_align_starts">จัดจุดเริ่มคลิปให้ตรงกัน</string>
     <string name="structure_distribute_starts">กระจายจุดเริ่มคลิป</string>
     <string name="structure_align_ends">จัดปลายคลิปให้ตรงกัน</string>
+    <string name="structure_in_a_row">ต่อกันตามลำดับ</string>
+    <string name="structure_same_time">พร้อมกัน</string>
     <string name="structure_cancel_selection">ยกเลิกการเลือก</string>
     <plurals name="structure_layers_selected">
         <item quantity="other">เลือก %1$s เลเยอร์</item>
@@ -2942,6 +2944,7 @@
     <string name="desk_export_hide_note">การส่งออกยังทำงานต่อในเบื้องหลัง หากคุณปิดหน้าต่าง AbsentMotion จะถามว่าจะส่งออกต่อหรือไม่</string>
     <string name="desk_export_progress">%1$s %2$d%%</string>
     <string name="desk_export_show_file">แสดงไฟล์</string>
+    <string name="desk_export_drag">กดค้างแล้วลากไฟล์นี้ไปยังแอปอื่น</string>
     <string name="desk_quit_title">มีการส่งออกกำลังทำงานอยู่</string>
     <string name="desk_quit_body">การปิด AbsentMotion ตอนนี้จะหยุดการส่งออก หรือจะส่งออกต่อในหน้าต่างเล็ก ๆ แล้วออกเมื่อเสร็จก็ได้</string>
     <string name="desk_quit_keep">ส่งออกต่อ</string>
@@ -3531,6 +3534,8 @@
     <string name="ctool_write_failed">บันทึกเครื่องมือไม่ได้</string>
     <string name="timing_length_frames">%1$s (%2$d เฟรม)</string>
     <string name="settings_length_in_frames">แสดงความยาวคลิปเป็นเฟรม</string>
+    <string name="settings_center_position">ตำแหน่งจากจุดกึ่งกลาง</string>
+    <string name="settings_center_position_note">X 0, Y 0 คือกึ่งกลางแคนวาส และทิศขึ้นเป็นค่าบวก</string>
     <string name="settings_audio_names">ชื่อบนคลิปเสียง</string>
     <string name="timing_start">เริ่ม</string>
     <string name="timing_end">สิ้นสุด</string>
@@ -3807,6 +3812,12 @@
     <string name="frame_labels_hint">ตั้งชื่อมาร์กเกอร์ในกลุ่มนี้เพื่อเล่นแต่ละช่วงจากตรงนี้</string>
     <string name="frame_label_loop">วนซ้ำ</string>
     <string name="frame_label_once">เล่นครั้งเดียว</string>
+    <string name="frame_all">ทุกเฟรม</string>
+    <string name="frame_named">ช่วงที่ตั้งชื่อ</string>
+    <string name="frame_changes">เฉพาะที่เปลี่ยน</string>
+    <string name="frame_single">เฟรมเดียว</string>
+    <string name="frame_create_key">สร้างคีย์เฟรม</string>
+    <string name="frame_number">เฟรม %1$s</string>
     <string name="structure_group_frames">จัดกลุ่มเป็นเฟรม</string>
     <string name="preview_3d_space">มุมมอง 3D</string>
     <string name="preview_3d_front">หน้า</string>

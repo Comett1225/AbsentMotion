@@ -1711,6 +1711,8 @@
     <string name="structure_align_starts">தொடக்கம் சீராக்கு</string>
     <string name="structure_distribute_starts">தொடக்கம் பரப்பு</string>
     <string name="structure_align_ends">முடிவு சீராக்கு</string>
+    <string name="structure_in_a_row">ஒன்றன்பின் ஒன்று</string>
+    <string name="structure_same_time">ஒரே நேரத்தில்</string>
     <string name="structure_cancel_selection">தேர்வை ரத்துசெய்</string>
     <plurals name="structure_layers_selected">
         <item quantity="one">%1$s லேயர் தேர்வு</item>
@@ -2981,6 +2983,7 @@
     <string name="desk_export_hide_note">எக்ஸ்போர்ட் பின்னணியில் ஓடும். சாளரத்தை மூடினால், எக்ஸ்போர்ட்டைத் தொடரவா என AbsentMotion கேட்கும்.</string>
     <string name="desk_export_progress">%1$s %2$d%%</string>
     <string name="desk_export_show_file">ஃபைலைக் காட்டு</string>
+    <string name="desk_export_drag">இந்த ஃபைலை அழுத்திப் பிடித்து வேறொரு ஆப்புக்குள் இழுங்கள்</string>
     <string name="desk_quit_title">எக்ஸ்போர்ட் ஓடுகிறது</string>
     <string name="desk_quit_body">இப்போது AbsentMotion-ஐ மூடினால் எக்ஸ்போர்ட் நிற்கும். சிறு சாளரத்தில் தொடர்ந்து, முடிந்ததும் வெளியேறலாம்.</string>
     <string name="desk_quit_keep">எக்ஸ்போர்ட் தொடர்</string>
@@ -3577,6 +3580,8 @@
     <string name="ctool_write_failed">டூலைச் சேமிக்க முடியவில்லை.</string>
     <string name="timing_length_frames">%1$s (%2$d ஃப்ரேம்)</string>
     <string name="settings_length_in_frames">கிளிப் நீளத்தை ஃப்ரேமில் காட்டு</string>
+    <string name="settings_center_position">மையத்திலிருந்து பொசிஷன்</string>
+    <string name="settings_center_position_note">X 0, Y 0 என்பது கேன்வாஸின் நடுப்பகுதி; மேல்நோக்கிய திசை நேர்மறை</string>
     <string name="settings_audio_names">ஆடியோ கிளிப்களில் பெயர்</string>
     <string name="timing_start">தொடக்கம்</string>
     <string name="timing_end">முடிவு</string>
@@ -3854,6 +3859,12 @@
     <string name="frame_labels_hint">இந்தக் குரூப்பின் பகுதிகளை இங்கிருந்து பிளே செய்ய அதனுள் உள்ள மார்க்கர்களுக்குப் பெயரிடவும்</string>
     <string name="frame_label_loop">லூப்</string>
     <string name="frame_label_once">ஒருமுறை பிளே</string>
+    <string name="frame_all">எல்லா ஃப்ரேம்களும்</string>
+    <string name="frame_named">பெயரிட்ட பகுதிகள்</string>
+    <string name="frame_changes">மாற்றங்கள் மட்டும்</string>
+    <string name="frame_single">ஒற்றை ஃப்ரேம்</string>
+    <string name="frame_create_key">கீஃப்ரேம் உருவாக்கு</string>
+    <string name="frame_number">ஃப்ரேம் %1$s</string>
     <string name="structure_group_frames">ஃப்ரேம்களாக குரூப்</string>
     <string name="preview_3d_space">3D பார்வை</string>
     <string name="preview_3d_front">முன்</string>

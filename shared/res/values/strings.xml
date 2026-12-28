@@ -1736,6 +1736,8 @@
     <string name="structure_align_starts">Align clip starts</string>
     <string name="structure_distribute_starts">Distribute clip starts</string>
     <string name="structure_align_ends">Align clip ends</string>
+    <string name="structure_in_a_row">One after another</string>
+    <string name="structure_same_time">At the same time</string>
     <string name="structure_cancel_selection">Cancel selection</string>
     <plurals name="structure_layers_selected">
         <item quantity="one">%1$s layer selected</item>
@@ -3018,6 +3020,7 @@
     <string name="desk_export_hide_note">The export keeps running in the background. If you close the window, AbsentMotion asks whether to keep exporting.</string>
     <string name="desk_export_progress">%1$s %2$d%%</string>
     <string name="desk_export_show_file">Show the file</string>
+    <string name="desk_export_drag">Hold and drag this file into another app</string>
     <string name="desk_quit_title">An export is running</string>
     <string name="desk_quit_body">Closing AbsentMotion now stops the export. You can also keep exporting in a small window and quit when it is done.</string>
     <string name="desk_quit_keep">Keep exporting</string>
@@ -3614,6 +3617,8 @@
     <string name="ctool_write_failed">The tool could not be saved.</string>
     <string name="timing_length_frames">%1$s (%2$d frames)</string>
     <string name="settings_length_in_frames">Show clip length in frames</string>
+    <string name="settings_center_position">Position from the center</string>
+    <string name="settings_center_position_note">X 0, Y 0 is the middle of the canvas and up is positive</string>
     <string name="timing_start">Start</string>
     <string name="timing_end">End</string>
     <string name="timing_in">In</string>
@@ -3890,6 +3895,12 @@
     <string name="frame_labels_hint">Name markers inside this group to play its parts from here</string>
     <string name="frame_label_loop">Loop</string>
     <string name="frame_label_once">Play once</string>
+    <string name="frame_all">All frames</string>
+    <string name="frame_named">Named parts</string>
+    <string name="frame_changes">Only changes</string>
+    <string name="frame_single">Single frame</string>
+    <string name="frame_create_key">Create keyframe</string>
+    <string name="frame_number">Frame %1$s</string>
     <string name="structure_group_frames">Group as frames</string>
     <string name="preview_3d_space">3D view</string>
     <string name="preview_3d_front">Front</string>

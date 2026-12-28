@@ -1733,6 +1733,8 @@
     <string name="structure_align_starts">Aliniază începuturile</string>
     <string name="structure_distribute_starts">Distribuie începuturile</string>
     <string name="structure_align_ends">Aliniază finalurile</string>
+    <string name="structure_in_a_row">Unul după altul</string>
+    <string name="structure_same_time">În același timp</string>
     <string name="structure_cancel_selection">Anulează selecția</string>
     <plurals name="structure_layers_selected">
         <item quantity="one">%1$s strat selectat</item>
@@ -3020,6 +3022,7 @@
     <string name="desk_export_hide_note">Exportul continuă în fundal. Dacă închizi fereastra, AbsentMotion întreabă dacă să exporte în continuare.</string>
     <string name="desk_export_progress">%1$s %2$d%%</string>
     <string name="desk_export_show_file">Arată fișierul</string>
+    <string name="desk_export_drag">Ține apăsat și trage acest fișier într-o altă aplicație</string>
     <string name="desk_quit_title">Rulează un export</string>
     <string name="desk_quit_body">Dacă închizi AbsentMotion acum, exportul se oprește. Poți exporta mai departe într-o fereastră mică și să ieși când e gata.</string>
     <string name="desk_quit_keep">Exportă în continuare</string>
@@ -3623,6 +3626,8 @@
     <string name="ctool_write_failed">Unealta nu a putut fi salvată.</string>
     <string name="timing_length_frames">%1$s (%2$d cadre)</string>
     <string name="settings_length_in_frames">Arată durata clipurilor în cadre</string>
+    <string name="settings_center_position">Poziție de la centru</string>
+    <string name="settings_center_position_note">X 0, Y 0 este mijlocul pânzei, iar în sus este pozitiv</string>
     <string name="settings_audio_names">Nume pe clipurile audio</string>
     <string name="timing_start">Început</string>
     <string name="timing_end">Final</string>
@@ -3901,6 +3906,12 @@
     <string name="frame_labels_hint">Numește marcajele din grup ca să-i redai părțile de aici</string>
     <string name="frame_label_loop">Buclă</string>
     <string name="frame_label_once">Redă o dată</string>
+    <string name="frame_all">Toate cadrele</string>
+    <string name="frame_named">Părți cu nume</string>
+    <string name="frame_changes">Doar schimbările</string>
+    <string name="frame_single">Un singur cadru</string>
+    <string name="frame_create_key">Creează cadru cheie</string>
+    <string name="frame_number">Cadrul %1$s</string>
     <string name="structure_group_frames">Grupează ca cadre</string>
     <string name="preview_3d_space">Vedere 3D</string>
     <string name="preview_3d_front">Față</string>

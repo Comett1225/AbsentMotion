@@ -6844,7 +6844,7 @@
    }
   },
   "oscillate": {
-   "description": "Porusza warstwą tam i z powrotem wzdłuż kąta, w głąb lub po orbicie.",
+   "description": "Porusza warstwą tam i z powrotem wzdłuż kąta, w głąb, po orbicie lub dookoła w 3D.",
    "name": "Oscylacja",
    "params": {
     "alight": {
@@ -6862,7 +6862,8 @@
      "options": [
       "Kąt",
       "Głębia",
-      "Orbita"
+      "Orbita",
+      "Orbita 3D"
      ]
     },
     "frequency": {

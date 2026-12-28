@@ -61,8 +61,10 @@ struct PhoneEditor: View {
         GeometryReader { space in
             let size = space.size
             let beside = Self.beside(size)
-            let wanted = beside && !tablet ? max(280, size.height) : Self.wanted(tablet)
-            let lower = beside ? size.height : lowerHeight(size.height, space.safeAreaInsets.bottom)
+            let grid = state.frameGridShown && !state.easingOpen, room = grid && !beside ? max(Self.wanted(tablet), min(size.height / 2, size.height - 88 - 120)) : nil
+            let wanted = room ?? (beside && !tablet ? max(280, size.height) : Self.wanted(tablet))
+            let lower = beside ? size.height : room.map { min($0, max(size.height - 88 - 120, 140)) } ?? lowerHeight(size.height, space.safeAreaInsets.bottom)
+            let covered = grid ? max(wanted - LowerPanels.strip, LowerPanels.height) : LowerPanels.height
             let layout = beside ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
             layout {
                 VStack(spacing: 0) {
@@ -75,7 +77,7 @@ struct PhoneEditor: View {
                 }
                 ScrollView(showsIndicators: false) {
                     ZStack {
-                        Timeline(state: state, covered: LowerPanels.filled(state) ? LowerPanels.height : 0).unread(state.addOpen)
+                        Timeline(state: state, covered: LowerPanels.filled(state) ? covered : 0).unread(state.addOpen)
                         LowerPanels(state: state, library: host.library)
                     }
                     .frame(height: wanted).environment(\.isScrollEnabled, true)
@@ -85,7 +87,7 @@ struct PhoneEditor: View {
                 .background {
                     ZStack(alignment: .bottom) {
                         TimelineBack(settings: state.settings)
-                        if LowerPanels.filled(state) { Am.Panel.frame(height: beside ? (state.addOpen ? 244 : LowerPanels.height) + space.safeAreaInsets.bottom : 60).transition(.opacity) }
+                        if LowerPanels.filled(state) { Am.Panel.frame(height: beside ? (state.addOpen ? 244 : covered) + space.safeAreaInsets.bottom : 60).transition(.opacity) }
                     }
                     .animation(.enter, value: LowerPanels.filled(state)).ignoresSafeArea(edges: [.bottom, .trailing])
                 }
@@ -132,6 +134,7 @@ struct LowerPanels: View {
     var top = false
     var transitionHere = true
     static let height: CGFloat = 200
+    static let strip: CGFloat = 80
     private static let lists: [EditorPanel] = [.camera, .light, .model, .pose, .textures, .adjusttext, .edge]
     @Environment(\.rail) private var rail
 
@@ -183,8 +186,13 @@ struct LowerPanels: View {
         case .volume: PhoneFit { VolumePanel(state: state) }.frame(height: Self.height).background(Am.Panel).tutorialSpot("panel")
         case .tools: LayerTools(state: state, side: top).frame(height: top ? nil : Self.height).background(Am.Panel).tutorialSpot("tools")
         case .panel(let panel):
-            Group { if rail && [.effects, .bordershadow, .blending].contains(panel) { LayerPanel(state: state) } else { PhoneFit { LayerPanel(state: state) } } }
-                .frame(height: tall(panel) ? nil : Self.height).background(Am.Panel).tutorialSpot("panel")
+            let grid = panel == .frame && state.frameGridShown && (rail || !state.easingOpen)
+            VStack(alignment: .leading, spacing: 0) {
+                Group { if rail && [.effects, .bordershadow, .blending].contains(panel) { LayerPanel(state: state) } else { PhoneFit { LayerPanel(state: state) } } }
+                    .frame(height: tall(panel) || grid ? nil : Self.height).background(Am.Panel).tutorialSpot("panel")
+                if rail && !grid && panel == .frame { FrameGridButton(state: state).wide() }
+            }
+            .padding(.top, grid && !top ? Self.strip : 0)
         }
     }
 

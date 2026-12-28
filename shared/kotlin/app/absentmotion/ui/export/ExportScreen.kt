@@ -1226,7 +1226,7 @@ private fun DeskExport(
                     Column(Modifier.width(side).fillMaxHeight().padding(20.dp)) {
                         Box(Modifier.weight(1f).fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Am.PreviewBg)) {
                             val done = phase as? Phase.Done
-                            if (done != null) app.absentmotion.platform.ExportMediaPreview(done.kind, done.result.uris)
+                            if (done != null) app.absentmotion.platform.FileDragOut(done.result.uris) { app.absentmotion.platform.ExportMediaPreview(done.kind, done.result.uris) }
                             else if (still != null) still(Modifier.fillMaxSize())
                             else DeskStill(scene, if (fromList && kind != ExportKind.Frame && kind != ExportKind.FrameAs) (scene.exportFrom + scene.exportUntil) / 2 else scene.frameStart(frame), engine, Modifier.fillMaxSize())
                         }

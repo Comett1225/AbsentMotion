@@ -373,6 +373,13 @@ internal fun EditorNewRows(settings: AppSettings) {
 }
 
 @Composable
+internal fun CenterPositionRow(settings: AppSettings) {
+    val side = if (LocalSettingsBubble.current) 18.dp else 15.dp
+    SwitchRow(stringResource(R.string.settings_center_position), settings.centerPosition, enabled = true) { settings.centerPosition = it }
+    Text(stringResource(R.string.settings_center_position_note), Modifier.padding(start = side, end = side, bottom = 8.dp), color = Am.HomeMid, fontSize = 12.sp, lineHeight = 16.sp)
+}
+
+@Composable
 internal fun EditorEmojiRow(settings: AppSettings) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()

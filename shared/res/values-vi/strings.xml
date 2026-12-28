@@ -1689,6 +1689,8 @@
     <string name="structure_align_starts">Căn điểm đầu clip</string>
     <string name="structure_distribute_starts">Phân bố điểm đầu clip</string>
     <string name="structure_align_ends">Căn điểm cuối clip</string>
+    <string name="structure_in_a_row">Lần lượt nối tiếp</string>
+    <string name="structure_same_time">Cùng một lúc</string>
     <string name="structure_cancel_selection">Hủy chọn</string>
     <plurals name="structure_layers_selected">
         <item quantity="other">Đã chọn %1$s lớp</item>
@@ -2942,6 +2944,7 @@
     <string name="desk_export_hide_note">Quá trình xuất vẫn chạy nền. Nếu bạn đóng cửa sổ, AbsentMotion sẽ hỏi có tiếp tục xuất hay không.</string>
     <string name="desk_export_progress">%1$s %2$d%%</string>
     <string name="desk_export_show_file">Hiện tệp</string>
+    <string name="desk_export_drag">Giữ rồi kéo tệp này sang ứng dụng khác</string>
     <string name="desk_quit_title">Một lần xuất đang chạy</string>
     <string name="desk_quit_body">Đóng AbsentMotion lúc này sẽ dừng quá trình xuất. Bạn cũng có thể tiếp tục xuất trong một cửa sổ nhỏ và thoát khi xong.</string>
     <string name="desk_quit_keep">Tiếp tục xuất</string>
@@ -3531,6 +3534,8 @@
     <string name="ctool_write_failed">Không thể lưu công cụ.</string>
     <string name="timing_length_frames">%1$s (%2$d khung)</string>
     <string name="settings_length_in_frames">Hiện độ dài clip theo số khung hình</string>
+    <string name="settings_center_position">Vị trí tính từ tâm</string>
+    <string name="settings_center_position_note">X 0, Y 0 là điểm giữa khung vẽ và hướng lên là số dương</string>
     <string name="settings_audio_names">Tên trên clip âm thanh</string>
     <string name="timing_start">Bắt đầu</string>
     <string name="timing_end">Kết thúc</string>
@@ -3807,6 +3812,12 @@
     <string name="frame_labels_hint">Đặt tên dấu mốc trong nhóm này để phát từng phần của nó từ đây</string>
     <string name="frame_label_loop">Lặp</string>
     <string name="frame_label_once">Phát một lần</string>
+    <string name="frame_all">Tất cả khung hình</string>
+    <string name="frame_named">Phần có tên</string>
+    <string name="frame_changes">Chỉ thay đổi</string>
+    <string name="frame_single">Một khung hình</string>
+    <string name="frame_create_key">Tạo keyframe</string>
+    <string name="frame_number">Khung hình %1$s</string>
     <string name="structure_group_frames">Nhóm thành khung hình</string>
     <string name="preview_3d_space">Xem 3D</string>
     <string name="preview_3d_front">Trước</string>

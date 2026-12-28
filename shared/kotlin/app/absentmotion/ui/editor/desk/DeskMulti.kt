@@ -44,6 +44,7 @@ import app.absentmotion.editor.openStylePaste
 import app.absentmotion.editor.pasteStyleOnChosen
 import app.absentmotion.editor.MultiSelect
 import app.absentmotion.editor.alignClipTimes
+import app.absentmotion.editor.putInARow
 import app.absentmotion.editor.alignSelection
 import app.absentmotion.editor.chosenLayers
 import app.absentmotion.editor.deleteChosen
@@ -167,6 +168,7 @@ internal fun DeskMulti(state: EditorState, modifier: Modifier) {
         MultiTile(SelectionIcons.Align[2], R.string.structure_align_ends, layers.size > 1, needsTwo) { state.alignClipTimes(2) },
         MultiTile(if (state.chosenMuted) AudioIcons.Speaker else PanelIcons.AudioMuted, if (state.chosenMuted) R.string.structure_unmute_all else R.string.structure_mute_all, state.chosenHasSound, noSound) { state.muteChosen(!state.chosenMuted) },
         MultiTile(app.absentmotion.ui.home.HomeIcons.FrameRate, R.string.structure_group_frames, layers.count { it.canAnimate } > 1, needsTwo) { scope.launch { state.groupAsFrames(chosen) } },
+        MultiTile(SelectionIcons.InARow, R.string.structure_in_a_row, layers.size > 1, needsTwo) { state.putInARow() },
     )
     Column(modifier.deskVerticalScroll().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         tiles.chunked(2).forEach { pair ->

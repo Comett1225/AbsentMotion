@@ -662,8 +662,12 @@ private fun OutputRow(output: ToolOutput, saved: Boolean, inProject: Boolean, on
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     Column(Modifier.fillMaxWidth().padding(bottom = 8.dp).clip(RoundedCornerShape(12.dp)).background(Am.Card).padding(12.dp)) {
-        Text(output.file.name, color = Am.Navy, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Text(formatBytes(output.file.length()), color = Am.HomeDim, fontSize = 13.sp)
+        app.absentmotion.platform.FileDragOut(listOf(android.net.Uri.fromFile(output.file))) {
+            Column(Modifier.fillMaxWidth()) {
+                Text(output.file.name, color = Am.Navy, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(formatBytes(output.file.length()), color = Am.HomeDim, fontSize = 13.sp)
+            }
+        }
         Spacer(Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             BigButton(stringResource(if (saved) R.string.compress_saved else R.string.tools_save), Modifier.weight(1f), HomeIcons.Download, enabled = !saved, primary = !inProject) {

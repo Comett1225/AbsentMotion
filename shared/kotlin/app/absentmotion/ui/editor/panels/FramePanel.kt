@@ -53,6 +53,7 @@ import app.absentmotion.ui.HoldName
 @Composable
 internal fun FramePanel(state: EditorState, layer: Layer, modifier: Modifier = Modifier) {
     val scene = layer.nested ?: return
+    if (state.frameGridShown) return FrameGrid(state, layer, scene, modifier)
     val count = scene.frameCount
     val picking = layer.element(FrameRef) != null
     val now = state.sampleMs.toDouble()

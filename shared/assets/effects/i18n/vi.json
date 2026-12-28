@@ -6844,7 +6844,7 @@
    }
   },
   "oscillate": {
-   "description": "Di chuyển lớp qua lại theo một góc, theo chiều sâu hoặc xoay theo quỹ đạo.",
+   "description": "Di chuyển lớp qua lại theo một góc, theo chiều sâu, xoay theo quỹ đạo hoặc xoay vòng trong không gian 3D.",
    "name": "Dao động",
    "params": {
     "alight": {
@@ -6862,7 +6862,8 @@
      "options": [
       "Góc",
       "Chiều sâu",
-      "Quỹ đạo"
+      "Quỹ đạo",
+      "Quỹ đạo 3D"
      ]
     },
     "frequency": {

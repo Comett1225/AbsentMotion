@@ -6844,7 +6844,7 @@
    }
   },
   "oscillate": {
-   "description": "Katmanı bir açı boyunca, derinlikte veya yörüngede ileri geri hareket ettirir.",
+   "description": "Katmanı bir açı boyunca veya derinlikte ileri geri, yörüngede ya da 3B olarak çevrede hareket ettirir.",
    "name": "Salınım",
    "params": {
     "alight": {
@@ -6862,7 +6862,8 @@
      "options": [
       "Açı",
       "Derinlik",
-      "Yörünge"
+      "Yörünge",
+      "Yörünge 3D"
      ]
     },
     "frequency": {

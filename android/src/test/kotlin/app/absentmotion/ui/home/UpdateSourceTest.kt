@@ -21,6 +21,10 @@ class UpdateSourceTest {
         assertFalse(GitHubSource.allows(URI("https://objects.githubusercontent.com/github-production-release-asset/1/a"), first = true))
         assertFalse(GitHubSource.allows(URI("https://api.github.com/repositories/1/releases"), first = true))
         assertFalse(GitHubSource.allows(URI("https://example.com/AbsentMotion.apk"), first = true))
+        assertTrue(GitHubSource.allows(URI(GitHubSource.latest), first = true))
+        assertTrue(GitHubSource.allows(URI("${GitHubSource.latest}/download/update-manifest.json.sig"), first = true))
+        assertFalse(GitHubSource.allows(URI("${GitHubSource.latest}/download/AbsentMotion-4.1.3-foss.apk"), first = true))
+        assertFalse(GitHubSource.allows(URI("https://github.com/someone/AbsentMotion/releases/latest"), first = true))
     }
 
     @Test fun redirectsMayOnlyGoToGitHubReleaseStorage() {

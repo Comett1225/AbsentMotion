@@ -6,6 +6,32 @@ All notable changes to AbsentMotion are listed here, newest first. The format fo
 Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stands for the feature set as it stood on
 2026-10-12.
 
+## [6.1.1]
+
+### Added
+- Groups, Frame: All frames, a new button that shows every frame of a group as a grid or list. Tap a frame to show it. Create keyframe, on at first, changes the group only from the playhead on; until then it keeps its own time and its sound. Choose Single frame, Play once or Loop, and show all frames, named parts or only changes. The row, the arrows and the named parts work as before.
+- Several selected layers: One after another lines the clips up without gaps.
+- Adding several files: Choose At the same time or One after another. Without a choice everything is as before.
+- Oscillate: Orbit 3D, a new Direction. The layer circles in depth, goes behind the layers it passes and comes back larger in front of them, like Orbit in Alight Motion. The flat Orbit stays as it is.
+- Settings, Editor: Position from the center, off at first. Position numbers are then shown and typed with X 0, Y 0 in the middle of the canvas and up as positive. Projects and exports are the same either way.
+- Computers: Hold an exported file for about a second, then drag it into a browser, another app or a folder, like a file from Finder or Explorer. It works on the export screen, the large view, the small export window and the results of the Tools page, and always copies. Clicks work as before.
+- Keyboard: With nothing selected, comma plays backwards and period forwards. Press again for 1.5× and 2×. Forwards has sound, backwards is silent. With a layer selected the keys move it, as before.
+- Keyboard: B splits the selected clips. With nothing selected, B and Cmd/Ctrl+B split every layer at the playhead that is not locked, as one undo step.
+
+### Fixed
+- Android: 6.1.0 could close when a graphics engine was closed, for example at the end of adding an effect pack such as Gold Motion. Memory was given back after the connection to the graphics chip had been closed.
+- Android: A phone on which both Vulkan and OpenGL had closed the app once could not draw anymore until the next version. The app now tries again at the next start.
+- Motion Blur while playing: Layers tilted in 3D and layers with Glow, also together with Tiles, other effects or an outline, are blurred now, as in the export. They were sharp until you stopped.
+- Motion Blur while playing: A tilted layer with Tiles and Auto Shake no longer disappears.
+- Groups turned in 3D: A layer inside with Motion Blur and several effects, such as Oscillate and Circular Ripple, was cut off, faded or gone, while playing and partly in the export.
+- Timeline with tracks: The app no longer closes when a very long clip is shown at a strong timeline zoom, for example right after importing a long audio file.
+- Time Slice: Setting Feather no longer makes a layer invisible that shows what is below it, for example with Copy Background, Glass or Displacement Map.
+- Sound that gets louder than the loudest possible level, for example at a high Volume, is turned down smoothly instead of being cut off, which crackled. Preview and export. Sound below that level is as before.
+- Computers: Zooming in Freehand Brush, mask brush and the tracking screens no longer flickers and stutters. The preview behind the window no longer draws with its own size in between.
+- Computers: The names on the cards of the AI page have the size of the other effect cards. They were tiny.
+- Check for updates: When the release list cannot be read, for example because too many people share one network address with GitHub, the app now finds the newest version another way. Computers can still download and check it in the app. Android shows the version and opens the release page, iPhone and iPad the website.
+- Android: After a system update of the phone, the app builds its graphics cache anew instead of using the one made with the old software.
+
 ## [6.1.0]
 
 ### Added

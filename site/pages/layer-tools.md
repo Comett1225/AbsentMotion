@@ -122,6 +122,13 @@ Under the strip are the **parts** of the group. A part is a named marker (bookma
 
 Until you choose a frame, the box shows in a dimmer color the frame that plays at the playhead.
 
+**All frames** shows every frame of the group at once, as small pictures. Tap a picture to show that frame.
+
+- **Create keyframe** is on at first. A tap then changes the group only from the playhead on. Before that, the group plays as before, with its sound. With the switch off, a tap changes the whole clip.
+- **Single frame** holds the frame you tap. **Play once** plays on from it one time. **Loop** repeats it.
+- Show the pictures as cards or as a list, and drag the slider to change their size.
+- The filter shows **All frames**, **Named parts** or **Only changes**.
+
 ### Camera Options, Light options and Model Options
 
 See [Camera layers and 3D](@camera-3d).

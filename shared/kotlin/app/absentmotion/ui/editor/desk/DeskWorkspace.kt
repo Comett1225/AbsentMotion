@@ -163,7 +163,7 @@ private fun DeskWorkspaceBody(state: EditorState, onExit: () -> Unit, library: A
                 Column(Modifier.weight(1f).fillMaxHeight()) {
                     Box(Modifier.fillMaxWidth().weight(1f).tutorialTarget("preview").onGloballyPositioned { val p = it.positionInWindow(); previewBounds = Rect(p, androidx.compose.ui.geometry.Size(it.size.width.toFloat(), it.size.height.toFloat())) }
                         .drawWithContent { drawContent(); if (DeskDrop.outside && previewBounds.contains(DeskDrop.at)) dropOutline() }) {
-                        Preview(state, Modifier.fillMaxSize())
+                        Preview(state, Modifier.fillMaxSize(), covered = state.drawing != null && state.drawing !is PointMode)
                         (state.drawing as? PointMode)?.let { PointOverlay(state, it, Modifier.fillMaxSize()) }
                         Presence(state.previewPanelOpen) { PreviewModePanel(state, Modifier.align(Alignment.CenterEnd)) }
                         HistoryNotes(state, Modifier.align(Alignment.BottomCenter))
@@ -385,7 +385,7 @@ private fun DeskLayerArea(state: EditorState, modifier: Modifier) {
                 state.drawing is PointMode -> "points" to state.easingOpen
                 state.volumeOpen && state.panel == EditorPanel.Tools -> "volume" to state.easingOpen
                 state.panel == EditorPanel.Tools -> "tools"
-                else -> state.panel to state.easingOpen
+                else -> Triple(state.panel, state.easingOpen, state.frameGridShown)
             },
             Modifier.fillMaxSize(),
         ) {

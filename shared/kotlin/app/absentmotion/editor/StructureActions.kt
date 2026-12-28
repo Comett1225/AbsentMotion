@@ -21,6 +21,7 @@ import app.absentmotion.model.motion
 import app.absentmotion.model.retimedVideo
 import app.absentmotion.model.canAnimate
 import app.absentmotion.model.cutBetween
+import app.absentmotion.model.tracksTimeline
 import app.absentmotion.model.withAnimation
 import app.absentmotion.model.withEdgeMotions
 import app.absentmotion.model.withTransition
@@ -216,6 +217,7 @@ suspend fun EditorState.groupAsFrames(ids: Set<Long>) {
     if (scene.layer(id) == null) return
     MultiSelect.clear()
     selectedId = id
+    frameGrid = false
     panel = EditorPanel.Frame
 }
 
@@ -871,14 +873,60 @@ internal fun Scene.withoutGaps(): Scene? {
     return next.takeIf { moved }
 }
 
+private fun Scene.blendsInto(a: Layer, b: Layer): Boolean =
+    a.motion(MotionSlot.Out)?.let { it.transition && it.partner == b.id } == true && b.motion(MotionSlot.In)?.let { it.transition && it.partner == a.id } == true &&
+        b.startTime <= a.endTime && cutBetween(a.id, b.id)?.first?.id == a.id
+
 internal fun Scene.inARow(ids: List<Long>): Scene {
     var cursor = ids.firstNotNullOfOrNull { layer(it) }?.startTime ?: return this
+    var last: Layer? = null
     return ids.fold(this) { acc, id ->
-        val layer = acc.layer(id) ?: return@fold acc
-        val next = if (layer.startTime == cursor) acc else acc.update(id) { acc.movedClip(it, cursor) }
-        cursor = (next.layer(id) ?: layer).endTime + 1
+        val layer = layer(id) ?: return@fold acc
+        val before = last
+        val start = when {
+            layer.timingLocked -> layer.startTime
+            before != null && blendsInto(before, layer) -> acc.layer(before.id)!!.startTime + layer.startTime - before.startTime
+            else -> cursor
+        }
+        val next = if (layer.startTime == start) acc else acc.update(id) { acc.movedClip(it, start) }
+        cursor = maxOf(cursor, (next.layer(id) ?: layer).endTime + 1)
+        last = layer
         next
     }
+}
+
+internal fun Scene.rowOrder(ids: Set<Long>): List<Long> {
+    val chosen = layers.filter { it.id in ids }.sortedBy { it.startTime }
+    val order = LinkedHashSet<Long>()
+    fun put(layer: Layer) {
+        if (order.add(layer.id)) chosen.firstOrNull { it.id !in order && blendsInto(layer, it) }?.let(::put)
+    }
+    chosen.forEach(::put)
+    return order.toList()
+}
+
+fun EditorState.putInARow() {
+    val layers = chosenLayers
+    if (layers.size < 2) return
+    val row = scene.inARow(scene.rowOrder(layers.mapTo(HashSet()) { it.id }))
+    if (row == scene && layers.any { it.timingLocked }) return hint(R.string.layer_timing_locked_hint)
+    edit { row }
+}
+
+internal fun Scene.atSameTime(ids: List<Long>): Scene {
+    val start = ids.firstNotNullOfOrNull { layer(it) }?.startTime ?: return this
+    return ids.fold(this) { acc, id -> if (acc.layer(id)?.timingLocked != false) acc else acc.update(id) { acc.movedClip(it, start) } }
+}
+
+internal fun Scene.startsTogether(ids: List<Long>): Boolean = ids.mapNotNull { layer(it)?.startTime }.distinct().size < 2
+
+internal fun EditorState.addsInRow(sounds: Boolean = false): Boolean = settings.addInRow(project.tracksTimeline) ?: (project.tracksTimeline && !sounds)
+
+internal fun EditorState.chooseOrder(row: Boolean) = settings.chooseAddInRow(project.tracksTimeline, row)
+
+internal fun EditorState.orderAdded(ids: List<Long>, row: Boolean) {
+    chooseOrder(row)
+    edit { if (row) it.inARow(ids) else it.atSameTime(ids) }
 }
 
 fun EditorState.removeEmptyGaps(): Boolean {

@@ -1733,6 +1733,8 @@
     <string name="structure_align_starts">Allinea gli inizi delle clip</string>
     <string name="structure_distribute_starts">Distribuisci gli inizi delle clip</string>
     <string name="structure_align_ends">Allinea le estremità delle clip</string>
+    <string name="structure_in_a_row">Uno dopo l’altro</string>
+    <string name="structure_same_time">Allo stesso tempo</string>
     <string name="structure_cancel_selection">Annulla selezione</string>
     <plurals name="structure_layers_selected">
         <item quantity="one">%1$s livello selezionato</item>
@@ -3020,6 +3022,7 @@
     <string name="desk_export_hide_note">L\'esportazione continua in background. Se chiudi la finestra, AbsentMotion ti chiederà se vuoi continuare a esportare.</string>
     <string name="desk_export_progress">%1$s %2$d%%</string>
     <string name="desk_export_show_file">Mostra il file</string>
+    <string name="desk_export_drag">Tieni premuto e trascina questo file in un’altra app</string>
     <string name="desk_quit_title">Esportazione in corso</string>
     <string name="desk_quit_body">Se chiudi AbsentMotion ora, l\'esportazione si interrompe. Puoi anche continuare a esportare in una piccola finestra e uscire al termine.</string>
     <string name="desk_quit_keep">Continua a esportare</string>
@@ -3623,6 +3626,8 @@
     <string name="ctool_write_failed">Impossibile salvare lo strumento.</string>
     <string name="timing_length_frames">%1$s (%2$d fot.)</string>
     <string name="settings_length_in_frames">Mostra la durata delle clip in fotogrammi</string>
+    <string name="settings_center_position">Posizione dal centro</string>
+    <string name="settings_center_position_note">X 0, Y 0 è il centro della tela e verso l’alto è positivo</string>
     <string name="settings_audio_names">Nomi sulle clip audio</string>
     <string name="timing_start">Inizio</string>
     <string name="timing_end">Fine</string>
@@ -3901,6 +3906,12 @@
     <string name="frame_labels_hint">Dai un nome ai marcatori in questo gruppo per riprodurne le parti da qui</string>
     <string name="frame_label_loop">Loop</string>
     <string name="frame_label_once">Riproduci una volta</string>
+    <string name="frame_all">Tutti i fotogrammi</string>
+    <string name="frame_named">Parti con nome</string>
+    <string name="frame_changes">Solo cambiamenti</string>
+    <string name="frame_single">Fotogramma singolo</string>
+    <string name="frame_create_key">Crea keyframe</string>
+    <string name="frame_number">Fotogramma %1$s</string>
     <string name="structure_group_frames">Raggruppa come fotogrammi</string>
     <string name="preview_3d_space">Vista 3D</string>
     <string name="preview_3d_front">Fronte</string>
