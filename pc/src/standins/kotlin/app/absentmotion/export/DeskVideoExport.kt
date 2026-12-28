@@ -248,19 +248,35 @@ internal suspend fun writePcm(mix: AudioMix, totalUs: Long, rate: Int, file: Fil
     val totalFrames = totalUs * rate / 1_000_000
     val space = tempExportSpace(file)
     if (space.availableBytes?.let { it < totalFrames * 4 + MinFreeBytes } == true) throw StorageFullException(space)
-    file.outputStream().buffered(1 shl 16).use { out ->
+    val chunks = kotlinx.coroutines.channels.Channel<ByteArray>(3)
+    val producing = async {
         var frame = 0L
-        while (frame < totalFrames) {
-            currentCoroutineContext().ensureActive()
-            val next = minOf(totalFrames, frame + rate / 2)
-            val pcm = mix(frame * 1_000_000 / rate, next * 1_000_000 / rate)
-            val wanted = ((next - frame) * 2).toInt()
-            val bytes = ByteBuffer.allocate(wanted * 2).order(ByteOrder.LITTLE_ENDIAN)
-            bytes.asShortBuffer().put(pcm, 0, minOf(pcm.size, wanted))
-            out.write(bytes.array())
-            frame = next
-            progress(frame.toFloat() / totalFrames)
+        try {
+            while (frame < totalFrames) {
+                currentCoroutineContext().ensureActive()
+                val next = minOf(totalFrames, frame + rate / 2)
+                val pcm = mix(frame * 1_000_000 / rate, next * 1_000_000 / rate)
+                val wanted = ((next - frame) * 2).toInt()
+                val bytes = ByteBuffer.allocate(wanted * 2).order(ByteOrder.LITTLE_ENDIAN)
+                bytes.asShortBuffer().put(pcm, 0, minOf(pcm.size, wanted))
+                chunks.send(bytes.array())
+                frame = next
+                progress(frame.toFloat() / totalFrames)
+            }
+            chunks.close()
+        } catch (t: Throwable) {
+            chunks.close(t)
+            throw t
         }
+    }
+    try {
+        file.outputStream().buffered(1 shl 16).use { out ->
+            for (bytes in chunks) out.write(bytes)
+        }
+        producing.await()
+    } catch (t: Throwable) {
+        producing.cancel()
+        throw t
     }
 }
 
