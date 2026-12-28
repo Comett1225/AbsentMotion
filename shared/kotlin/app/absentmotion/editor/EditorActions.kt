@@ -459,6 +459,26 @@ val EditorState.chosenLayers: List<Layer>
     get() = if (MultiSelect.active) scene.layers.filter { it.id in MultiSelect.ids }
     else listOfNotNull(selectedId?.let { scene.layer(it) })
 
+fun EditorState.stackChosen(sideBySide: Boolean): Boolean {
+    val layers = chosenLayers.filter { it.kind != "audio" && !it.locked }
+    if (layers.size < 2) return false
+    val ms = sampleMs
+    val current = layers.map { it.at(ms, scene.fps) }
+    val canvasW = scene.width.toFloat()
+    val canvasH = scene.height.toFloat()
+    val n = layers.size
+    edit { scene -> layers.foldIndexed(scene) { index, acc, layer ->
+        val at = current[index]
+        val (targetX, targetY) = if (sideBySide) {
+            (canvasW / n) * index + (canvasW / n) / 2f to at.y
+        } else {
+            at.x to (canvasH / n) * index + (canvasH / n) / 2f
+        }
+        acc.update(layer.id, ms, drawn = true) { acc.withWorldLocation(it, ms) { x, y -> targetX - (x - at.x) to targetY - (y - at.y) } }
+    } }
+    return true
+}
+
 fun EditorState.moveChosen(dx: Float, dy: Float): Boolean {
     val layers = chosenLayers.filter { it.kind != "audio" && !it.locked }
     if (layers.isEmpty()) return false

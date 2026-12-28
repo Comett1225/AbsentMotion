@@ -123,6 +123,9 @@
         "Editor/TimelineMenu.swift"
       ],
       "hash": "3b42aa11ae35"
+      "swift": ["Editor/EditorMenus.swift", "Editor/ProjectSettings.swift", "Editor/TimelineMenu.swift"],
+      "hash": "18205a7f02ba"
+
     },
     "ui/editor/EditorScreen.kt": {
       "swift": [
@@ -1254,6 +1257,9 @@
     "Android-only camera panel toggle; the iPhone orbit controls ship in a later release": [
       "camera_orbit_oscillate"
     ]
+    "the iPhone camera is the system camera with its own texts, flash and switch; the self-timer is added to it in Core/Native.swift": ["camera_access", "camera_allow", "camera_auto", "camera_close", "camera_discard_text", "camera_discard_title", "camera_error_photo", "camera_error_save_photo", "camera_error_save_video", "camera_error_start_recording", "camera_flash", "camera_keep_recording", "camera_off", "camera_on", "camera_permission_explain", "camera_photo", "camera_switch", "camera_take_photo", "camera_video", "no_camera_was_found_on_this", "no_sound_microphone_access_is_off"],
+    "Android-only layer menu actions; the iPhone layer menu ships its own flow": ["menu_stack_side_by_side", "menu_stack_on_top"]
+
   },
   "empty": {
     "captionCpuLevel": "picks an ARM instruction level for Android; iPhones use one build",

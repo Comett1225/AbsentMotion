@@ -1417,6 +1417,10 @@
     <string name="loop_live_off">Mati</string>
     <string name="menu_remove_all_bookmarks">Alih Keluar Semua Penanda Buku</string>
     <string name="menu_extend_end_to_playhead">Lanjutkan hujung ke pemutar</string>
+  <string name="menu_stack_side_by_side">Tindih sebelah menyebelah</string>
+  <string name="menu_stack_on_top">Tindih bertindih</string>
+  <string name="menu_extend_end_to_playhead">Lanjutkan hujung ke pemutar</string>
+
     <string name="menu_no_new_beats">Tiada rentak baharu ditemui</string>
     <string name="menu_beats_not_found">Rentak tidak ditemui</string>
     <plurals name="menu_beats_marked">
