@@ -66,11 +66,11 @@ object ExportAudio {
 
 internal const val PrimingKey = "absentmotion-priming-frames"
 
-private const val FrameBuffers = 4
+private const val FrameBuffers = 8
 private const val WriterGraceMs = 5_000L
 
 internal fun frameBufferCount(width: Int, height: Int): Int {
-    val cap = if (app.absentmotion.platform.PlatformFeatures.desktop) 192L shl 20 else 48L shl 20
+    val cap = if (app.absentmotion.platform.PlatformFeatures.desktop) 256L shl 20 else 48L shl 20
     val minBuffers = if (app.absentmotion.platform.PlatformFeatures.desktop) 2 else 1
     return (cap / (width.toLong() * height * 4)).toInt().coerceIn(minBuffers, FrameBuffers)
 }
