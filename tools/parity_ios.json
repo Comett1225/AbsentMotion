@@ -231,7 +231,7 @@
     },
     "ui/editor/StructureUi.kt": {
       "swift": ["Editor/StructureUi.swift"],
-      "hash": "bcc4e5c42e09"
+      "hash": "dabf28ec5a13"
     },
     "ui/editor/TextEditor.kt": {
       "swift": ["Editor/TextEditor.swift"],
@@ -239,7 +239,7 @@
     },
     "ui/editor/Timeline.kt": {
       "swift": ["Editor/Timeline.swift", "Editor/TimelineMenu.swift"],
-      "hash": "a4f80c204766"
+      "hash": "da8eaae094e1"
     },
     "ui/editor/ToolEditor.kt": {
       "swift": ["Editor/ToolBadges.swift"],
@@ -277,7 +277,7 @@
     },
     "ui/editor/desk/DeskLibrary.kt": {
       "swift": ["Editor/DeskEditor.swift"],
-      "hash": "9a8b1f42f622"
+      "hash": "ac6c3a4b026c"
     },
     "ui/editor/desk/DeskMedia.kt": {
       "swift": ["Editor/MediaTab.swift", "Editor/AudioTab.swift"],

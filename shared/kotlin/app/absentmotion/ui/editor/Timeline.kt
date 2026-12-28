@@ -768,10 +768,22 @@ private fun TrackSemantics(view: TimelineView) {
     val locked = stringResource(R.string.a11y_layer_locked)
     val timingLocked = stringResource(R.string.a11y_layer_timing_locked)
     val still = app.absentmotion.ui.tutorial.Tutorial.running || view.state.lookOnly
-    fun place(bounds: () -> Rect) = Modifier.layout { measurable, _ ->
+    fun place(bounds: () -> Rect) = Modifier.layout { measurable, constraints ->
         val at = if (view.state.playing) Snapshot.withoutReadObservation(bounds) else bounds()
-        val placeable = measurable.measure(Constraints.fixed(at.width.roundToInt().coerceAtLeast(0), at.height.roundToInt()))
-        layout(0, 0) { placeable.place(at.left.roundToInt(), (at.top - view.rulerH).roundToInt()) }
+        val maxW = constraints.maxWidth.coerceAtLeast(0)
+        val maxH = constraints.maxHeight.coerceAtLeast(0)
+        val shown = if (at.width.roundToInt() > maxW || at.height.roundToInt() > maxH) {
+            val left = at.left.coerceIn(0f, maxW.toFloat())
+            val top = at.top.coerceIn(0f, maxH.toFloat())
+            Rect(left, top, minOf(at.right, maxW.toFloat()), minOf(at.bottom, maxH.toFloat()))
+        } else at
+        val placeable = measurable.measure(
+            Constraints.fixed(
+                shown.width.roundToInt().coerceIn(0, Constraints.Infinity),
+                shown.height.roundToInt().coerceIn(0, Constraints.Infinity),
+            )
+        )
+        layout(0, 0) { placeable.place(shown.left.roundToInt(), (shown.top - view.rulerH).roundToInt()) }
     }
     Box(Modifier.fillMaxSize().padding(top = RulerHeight).clipToBounds()) {
         for (row in rows) {

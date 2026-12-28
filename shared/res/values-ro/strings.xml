@@ -1717,6 +1717,7 @@
     <string name="a11y_backspace">Șterge înapoi</string>
     <string name="structure_null">Obiect nul</string>
     <string name="structure_empty_group">Grup gol</string>
+  <string name="adjustment_block">Bloc de ajustare</string>
     <string name="structure_asset_project">Resursă / Proiect</string>
     <string name="structure_import_svg">Importă SVG</string>
     <string name="structure_svg_unreadable">Nu am putut citi fișierul SVG.</string>

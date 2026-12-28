@@ -1738,6 +1738,7 @@
     <string name="a11y_backspace">Backspace</string>
     <string name="structure_null">Нуль</string>
     <string name="structure_empty_group">Порожня група</string>
+  <string name="adjustment_block">Блок корекції</string>
     <string name="structure_asset_project">Ресурс / проєкт</string>
     <string name="structure_import_svg">Імпортувати SVG</string>
     <string name="structure_svg_unreadable">Не вдалося прочитати цей файл SVG.</string>

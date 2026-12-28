@@ -76,6 +76,7 @@ import app.absentmotion.editor.muteChosen
 import app.absentmotion.editor.addCamera
 import app.absentmotion.editor.addLight
 import app.absentmotion.editor.addEmptyGroup
+import app.absentmotion.editor.addAdjustmentBlock
 import app.absentmotion.editor.addModel
 import app.absentmotion.editor.addNull
 import app.absentmotion.editor.alignSelection
@@ -208,6 +209,7 @@ private fun ObjectTiles(state: EditorState, reading: Boolean, pick: () -> Unit, 
             ObjectTile(stringResource(R.string.light_layer), PanelIcons.Brightness, tile) { state.addLight() }
             ObjectTile(stringResource(R.string.structure_null), ChromeIcons.NullObject, tile) { state.addNull(); app.absentmotion.ui.editor.panels.nullTip(context) }
             ObjectTile(stringResource(R.string.structure_empty_group), SelectionIcons.Group, tile) { state.addEmptyGroup() }
+            ObjectTile(stringResource(R.string.adjustment_block), SelectionIcons.Group, tile) { state.addAdjustmentBlock() }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             ObjectTile(stringResource(R.string.structure_asset_project), ChromeIcons.AssetProject, tile, onClick = pick)

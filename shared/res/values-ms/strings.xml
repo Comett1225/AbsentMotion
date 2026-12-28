@@ -1675,6 +1675,7 @@
     <string name="a11y_backspace">Undur</string>
     <string name="structure_null">Nol</string>
     <string name="structure_empty_group">Kumpulan kosong</string>
+  <string name="adjustment_block">Blok pelarasan</string>
     <string name="structure_asset_project">Aset / Projek</string>
     <string name="structure_import_svg">Import SVG</string>
     <string name="structure_svg_unreadable">Fail SVG ini tidak dapat dibaca.</string>

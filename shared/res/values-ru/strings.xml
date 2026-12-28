@@ -1738,6 +1738,7 @@
     <string name="a11y_backspace">Стереть</string>
     <string name="structure_null">Нулевой</string>
     <string name="structure_empty_group">Пустая группа</string>
+  <string name="adjustment_block">Блок коррекции</string>
     <string name="structure_asset_project">Ресурс / проект</string>
     <string name="structure_import_svg">Импорт SVG</string>
     <string name="structure_svg_unreadable">Не удалось прочитать файл SVG.</string>

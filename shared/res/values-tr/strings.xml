@@ -1696,6 +1696,7 @@
     <string name="a11y_backspace">Geri silme</string>
     <string name="structure_null">Boş</string>
     <string name="structure_empty_group">Boş grup</string>
+  <string name="adjustment_block">Ayar bloğu</string>
     <string name="structure_asset_project">Varlık / Proje</string>
     <string name="structure_import_svg">SVG içe aktar</string>
     <string name="structure_svg_unreadable">Bu SVG dosyası okunamadı.</string>

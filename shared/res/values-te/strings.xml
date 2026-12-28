@@ -1696,6 +1696,7 @@
     <string name="a11y_backspace">బ్యాక్‌స్పేస్</string>
     <string name="structure_null">నల్</string>
     <string name="structure_empty_group">ఖాళీ గ్రూప్</string>
+  <string name="adjustment_block">సర్దుబాటు బ్లాక్</string>
     <string name="structure_asset_project">అసెట్ / ప్రాజెక్ట్</string>
     <string name="structure_import_svg">SVG ఇంపోర్ట్</string>
     <string name="structure_svg_unreadable">ఈ SVG ఫైల్ చదవలేకపోయాం.</string>

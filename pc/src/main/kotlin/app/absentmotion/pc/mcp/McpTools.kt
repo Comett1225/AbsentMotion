@@ -19,7 +19,6 @@ import app.absentmotion.export.Container
 import app.absentmotion.export.ExportKind
 import app.absentmotion.export.Exporter
 import app.absentmotion.export.MediaStoreExport
-import app.absentmotion.export.VideoFrameRates
 import app.absentmotion.export.VideoResolutions
 import app.absentmotion.export.defaultSettings
 import app.absentmotion.export.exportRange
@@ -136,7 +135,7 @@ class McpTools(private val p: McpProjects) {
             Tool("add_marker", "Add a marker to the timeline.", schema(listOf("project", "time"), "project" to project(), "time" to ms("The time in milliseconds."), "beat" to flag("Make it a beat marker.")), false, false) { a, _ -> marker(a) },
             Tool("export_video", "Export the project as a video (or GIF) with the real engine. Optionally only a time range, and optionally to a chosen file path.", schema(listOf("project"), "project" to project(),
                 "name" to str("The file name without the ending.", max = 80), "resolution" to int("Short side in pixels, one of ${VideoResolutions.joinToString { "${it.shortSide}" }}.", 100, 4320),
-                "fps" to int("Frames per second, one of ${VideoFrameRates.joinToString()}.", 1, 120), "format" to str("The file type.", listOf("mp4", "mov", "webm", "gif")),
+                "fps" to int("Frames per second, from 1 to 240 (custom values allowed).", 1, 240), "format" to str("The file type.", listOf("mp4", "mov", "webm", "gif")),
                 "start_ms" to ms("Export only from this time in milliseconds. Default the project start."), "end_ms" to ms("Export only up to this time in milliseconds. Default the project end."),
                 "quality" to num("Encoding quality from 0 to 1. Default is the app default.", 0.01, 1.0),
                 "path" to str("The full path of the output file. Default: the AbsentMotion export folder.", max = 1000)), false, false, slow = true) { a, c -> export(a, c) },
@@ -581,7 +580,7 @@ class McpTools(private val p: McpProjects) {
         val resolution = a.int("resolution")
         if (resolution != null && VideoResolutions.none { it.shortSide == resolution }) throw ToolError("resolution must be one of ${VideoResolutions.joinToString { "${it.shortSide}" }}.")
         val fps = a.int("fps")
-        if (fps != null && fps !in VideoFrameRates) throw ToolError("fps must be one of ${VideoFrameRates.joinToString()}.")
+        if (fps != null && fps !in 1..240) throw ToolError("fps must be between 1 and 240.")
         val startMs = a.int("start_ms") ?: 0
         val endMs = a.int("end_ms") ?: 0
         if (endMs != 0 && endMs <= startMs) throw ToolError("end_ms must be after start_ms.")

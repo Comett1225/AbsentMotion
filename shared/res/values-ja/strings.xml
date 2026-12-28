@@ -1675,6 +1675,7 @@
     <string name="a11y_backspace">バックスペース</string>
     <string name="structure_null">ヌル</string>
     <string name="structure_empty_group">空のグループ</string>
+  <string name="adjustment_block">調整ブロック</string>
     <string name="structure_asset_project">アセット/プロジェクト</string>
     <string name="structure_import_svg">SVGを読み込み</string>
     <string name="structure_svg_unreadable">このSVGファイルを読み込めませんでした。</string>

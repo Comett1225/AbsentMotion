@@ -1780,6 +1780,7 @@
     <string name="a11y_backspace">مسافة للخلف</string>
     <string name="structure_null">فارغ</string>
     <string name="structure_empty_group">مجموعة فارغة</string>
+  <string name="adjustment_block">‏كتلة الضبط</string>
     <string name="structure_asset_project">أصل / مشروع</string>
     <string name="structure_import_svg">استيراد SVG</string>
     <string name="structure_svg_unreadable">تعذّرت قراءة ملف SVG هذا.</string>

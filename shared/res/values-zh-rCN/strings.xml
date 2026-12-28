@@ -1675,6 +1675,7 @@
     <string name="a11y_backspace">退格</string>
     <string name="structure_null">空对象</string>
     <string name="structure_empty_group">空组</string>
+  <string name="adjustment_block">调整图层块</string>
     <string name="structure_asset_project">素材／项目</string>
     <string name="structure_import_svg">导入SVG</string>
     <string name="structure_svg_unreadable">无法读取此SVG文件。</string>
