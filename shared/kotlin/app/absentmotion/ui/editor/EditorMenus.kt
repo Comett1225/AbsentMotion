@@ -309,6 +309,8 @@ internal fun LayerMenu(state: EditorState, position: PopupPositionProvider = Rig
             state.removeAllBookmarks()
             onDismiss()
         }
+        if (MultiSelect.active && state.stackChosen(true)) MenuRow(stringResource(R.string.menu_stack_side_by_side)) { onDismiss() }
+        if (MultiSelect.active && state.stackChosen(false)) MenuRow(stringResource(R.string.menu_stack_on_top)) { onDismiss() }
         if (state.chosenLayers.isNotEmpty() && state.chosenLayers.all { state.sampleMs > it.endTime && state.sampleMs > it.startTime }) MenuRow(stringResource(R.string.menu_extend_end_to_playhead)) {
             state.moveClipEdges(end = true, extend = true)
             onDismiss()
