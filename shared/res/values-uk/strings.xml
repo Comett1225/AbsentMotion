@@ -1464,6 +1464,8 @@
     <string name="loop_live">Жива</string>
     <string name="loop_live_off">Вимк.</string>
     <string name="menu_remove_all_bookmarks">Видалити всі закладки</string>
+  <string name="menu_stack_side_by_side">Розставити поруч</string>
+  <string name="menu_stack_on_top">Складені один на одному</string>
   <string name="menu_extend_end_to_playhead">Продовжити кінець до курсора</string>
     <string name="menu_no_new_beats">Нових ударів не знайдено</string>
     <string name="menu_beats_not_found">Не вдалося знайти удари</string>

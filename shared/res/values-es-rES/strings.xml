@@ -1448,6 +1448,8 @@
     <string name="loop_live">En vivo</string>
     <string name="loop_live_off">Ninguna</string>
     <string name="menu_remove_all_bookmarks">Quitar todos los marcadores</string>
+  <string name="menu_stack_side_by_side">Apilar en fila</string>
+  <string name="menu_stack_on_top">Apilar uno sobre otro</string>
   <string name="menu_extend_end_to_playhead">Extender el final hasta el cursor</string>
     <string name="menu_no_new_beats">No se encontraron pulsos nuevos</string>
     <string name="menu_beats_not_found">No se pudieron encontrar los pulsos</string>
