@@ -3871,7 +3871,7 @@
     <string name="camera_orbit_height">اونچائی</string>
     <string name="camera_orbit_distance">فاصلہ</string>
     <string name="camera_orbit_turn">لیئر کے ساتھ مڑیں</string>
-  <string name="camera_orbit_oscillate">oscilating مدار</string>
+  <string name="camera_orbit_oscillate">‏مدار نوسان</string>
     <string name="split_sound_title">آواز اور موسیقی الگ کریں</string>
     <string name="split_sound_about">دو نئی آڈیو لیئرز بناتا ہے، ایک آواز والی اور دوسری باقی سب والی، اور اس لیئر کو میوٹ کر دیتا ہے۔</string>
     <string name="split_sound_voice">آواز</string>
