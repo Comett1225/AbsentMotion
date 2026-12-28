@@ -1449,6 +1449,9 @@
     <string name="loop_live_off">Oprit</string>
     <string name="menu_remove_all_bookmarks">Șterge toate reperele</string>
     <string name="menu_extend_end_to_playhead">Extinde finalul până la cursorul de redare</string>
+  <string name="menu_stack_side_by_side">Stack side by side</string>
+  <string name="menu_stack_on_top">Stack side by side</string>
+
     <string name="menu_no_new_beats">Nu am găsit bătăi noi</string>
     <string name="menu_beats_not_found">Nu am putut găsi bătăile</string>
     <plurals name="menu_beats_marked">
@@ -3915,6 +3918,7 @@
     <string name="camera_orbit_height">Înălțime</string>
     <string name="camera_orbit_distance">Distanță</string>
     <string name="camera_orbit_turn">Se rotește cu stratul</string>
+  <string name="camera_orbit_oscillate">Orbită oscilantă</string>
     <string name="split_sound_title">Separă voce și muzică</string>
     <string name="split_sound_about">Face două straturi audio noi, unul cu vocea și unul cu restul, și oprește sunetul acestui strat.</string>
     <string name="split_sound_voice">Voce</string>

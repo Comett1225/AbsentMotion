@@ -31,6 +31,8 @@ val Layer.orbits: Boolean get() = lookAt != null && node.child("orbit")?.let { i
 
 val Layer.orbitTurns: Boolean get() = node.child("orbit")?.get("turn") == "true"
 
+val Layer.oscillates: Boolean get() = node.child("orbit")?.get("oscillate") == "true"
+
 val Layer.orbitPlace: FloatArray get() = floats(element(CameraOrbit)?.valueAt(t), floatArrayOf(0f, 0f, 1000f)).also { it[2] = max(it[2], 1f) }
 
 val Layer.spotRef: PropRef get() = if (orbits) CameraOrbit else PropRef.Location
@@ -42,6 +44,8 @@ fun Layer.withSpot(x: Float, y: Float, z: Float): Layer = withValue(spotRef, for
 fun Layer.withOrbit(on: Boolean): Layer = copy(node = node.withChild("orbit", (node.child("orbit") ?: XmlNode("orbit")).with("enabled", if (on) null else "false")))
 
 fun Layer.withOrbitTurns(on: Boolean): Layer = copy(node = node.withChild("orbit", (node.child("orbit") ?: XmlNode("orbit")).with("turn", if (on) "true" else null)))
+
+fun Layer.withOscillate(on: Boolean): Layer = copy(node = node.withChild("orbit", (node.child("orbit") ?: XmlNode("orbit")).with("oscillate", if (on) "true" else null)))
 
 fun Layer.withCameraFov(fov: Float): Layer = withValue(CameraFov, formatFloats(floatArrayOf(fov.coerceIn(CAMERA_FOV_MIN, CAMERA_FOV_MAX))))
 

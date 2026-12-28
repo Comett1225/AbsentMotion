@@ -136,6 +136,7 @@ import app.absentmotion.library.SavedPreset
 import app.absentmotion.editor.changeSettings
 import app.absentmotion.editor.chosenLayers
 import app.absentmotion.editor.moveClipEdges
+import app.absentmotion.editor.stackChosen
 import app.absentmotion.editor.duplicateChosen
 import app.absentmotion.editor.pasteCount
 import app.absentmotion.editor.copySelected
@@ -309,6 +310,19 @@ internal fun LayerMenu(state: EditorState, position: PopupPositionProvider = Rig
             state.removeAllBookmarks()
             onDismiss()
         }
+        if (MultiSelect.active && state.chosenLayers.size > 1) MenuRow(stringResource(R.string.menu_stack_side_by_side)) {
+            state.stackChosen(true)
+            onDismiss()
+        }
+        if (MultiSelect.active && state.chosenLayers.size > 1) MenuRow(stringResource(R.string.menu_stack_on_top)) {
+            state.stackChosen(false)
+            onDismiss()
+        }
+        if (state.chosenLayers.isNotEmpty() && state.chosenLayers.all { state.sampleMs > it.endTime && state.sampleMs > it.startTime }) MenuRow(stringResource(R.string.menu_extend_end_to_playhead)) {
+            state.moveClipEdges(end = true, extend = true)
+            onDismiss()
+        }
+
         if (mediaRecord != null) MenuRow(stringResource(R.string.media_info)) { mediaInfo = true }
         LabelColours(state, onDismiss)
         if (!MultiSelect.active && state.hasEmptyGaps) MenuRow(stringResource(R.string.menu_remove_empty_gaps)) {

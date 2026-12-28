@@ -58,7 +58,9 @@ import app.absentmotion.model.formatFloats
 import app.absentmotion.model.orbitPlace
 import app.absentmotion.model.orbitTurns
 import app.absentmotion.model.orbits
+import app.absentmotion.model.oscillates
 import app.absentmotion.model.withOrbit
+import app.absentmotion.model.withOscillate
 import app.absentmotion.model.withSpot
 import app.absentmotion.model.cameraFov
 import app.absentmotion.model.cameraFovOf
@@ -244,6 +246,7 @@ private fun LookAtRows(state: EditorState, layer: Layer, active: Boolean, choose
             { choose(true); state.askNumber(name, at[part], unit, if (part == 2) 1f else -36000f, if (part == 2) 100000f else 36000f) { v -> write(false, part) { v } } })
     }
     SwitchRow(stringResource(R.string.camera_orbit_turn), layer.orbitTurns) { on -> state.edit { scene -> scene.withOrbitTurning(layer.id, on, state.sampleMs) } }
+                    SwitchRow(stringResource(R.string.camera_orbit_oscillate), layer.oscillates) { on -> state.edit { scene -> scene.update(layer.id) { it.withOscillate(on) } } }
 }
 
 @Composable

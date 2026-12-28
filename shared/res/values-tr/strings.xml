@@ -1433,6 +1433,9 @@
     <string name="loop_live_off">Kapalı</string>
     <string name="menu_remove_all_bookmarks">Tüm yer imlerini kaldır</string>
     <string name="menu_extend_end_to_playhead">Sonu oynatma imlecine uzat</string>
+  <string name="menu_stack_side_by_side">Yan yana istiflə</string>
+  <string name="menu_stack_on_top">Üst üste istiflə</string>
+
     <string name="menu_no_new_beats">Yeni vuruş bulunamadı</string>
     <string name="menu_beats_not_found">Vuruşlar bulunamadı</string>
     <plurals name="menu_beats_marked">
@@ -3868,6 +3871,7 @@
     <string name="camera_orbit_height">Yükseklik</string>
     <string name="camera_orbit_distance">Uzaklık</string>
     <string name="camera_orbit_turn">Katmanla birlikte dön</string>
+  <string name="camera_orbit_oscillate">Salınımlı yörünge</string>
     <string name="split_sound_title">Sesi ve Müziği Ayır</string>
     <string name="split_sound_about">Biri sesi, diğeri geri kalan her şeyi içeren iki yeni ses katmanı oluşturur ve bu katmanın sesini kapatır.</string>
     <string name="split_sound_voice">Konuşma</string>

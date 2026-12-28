@@ -1417,6 +1417,9 @@
     <string name="loop_live_off">Tắt</string>
     <string name="menu_remove_all_bookmarks">Xóa tất cả dấu trang</string>
     <string name="menu_extend_end_to_playhead">Kéo dài kết thúc đến con trỏ phát</string>
+  <string name="menu_stack_side_by_side">Xếp ngang hàng</string>
+  <string name="menu_stack_on_top">Xếp chồng lên</string>
+
     <string name="menu_no_new_beats">Không tìm thấy nhịp mới</string>
     <string name="menu_beats_not_found">Không thể tìm thấy nhịp</string>
     <plurals name="menu_beats_marked">
@@ -3821,6 +3824,7 @@
     <string name="camera_orbit_height">Độ cao</string>
     <string name="camera_orbit_distance">Khoảng cách</string>
     <string name="camera_orbit_turn">Xoay theo lớp</string>
+  <string name="camera_orbit_oscillate">Quỹ đạo dao động</string>
     <string name="split_sound_title">Tách giọng và nhạc</string>
     <string name="split_sound_about">Tạo hai lớp âm thanh mới, một lớp giọng nói và một lớp mọi âm thanh còn lại, rồi tắt tiếng lớp này.</string>
     <string name="split_sound_voice">Giọng</string>

@@ -1433,6 +1433,9 @@
     <string name="loop_live_off">बंद</string>
     <string name="menu_remove_all_bookmarks">सभी बुकमार्क हटाएं</string>
     <string name="menu_extend_end_to_playhead">प्लेहेड तक अंत बढ़ाएँ</string>
+  <string name="menu_stack_side_by_side">साथ में स्टैक करें</string>
+  <string name="menu_stack_on_top">ऊपर स्टैक करें</string>
+
     <string name="menu_no_new_beats">कोई नई बीट नहीं मिली</string>
     <string name="menu_beats_not_found">बीट्स नहीं मिलीं</string>
     <plurals name="menu_beats_marked">
@@ -3868,6 +3871,7 @@
     <string name="camera_orbit_height">ऊँचाई</string>
     <string name="camera_orbit_distance">दूरी</string>
     <string name="camera_orbit_turn">लेयर के साथ घूमें</string>
+  <string name="camera_orbit_oscillate">ऑसिलेट ऑर्बिट</string>
     <string name="split_sound_title">आवाज़ और म्यूज़िक अलग करें</string>
     <string name="split_sound_about">दो नई ऑडियो लेयर बनाता है, एक में आवाज़ और दूसरी में बाकी सब, और इस लेयर को म्यूट कर देता है।</string>
     <string name="split_sound_voice">आवाज़</string>

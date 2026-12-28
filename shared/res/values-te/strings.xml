@@ -1433,6 +1433,9 @@
     <string name="loop_live_off">ఆఫ్</string>
     <string name="menu_remove_all_bookmarks">అన్ని బుక్‌మార్క్‌లు తీసేయి</string>
     <string name="menu_extend_end_to_playhead">చివరను ప్లేహెడ్ వరకు పొడిగించు</string>
+  <string name="menu_stack_side_by_side">Stack side by side</string>
+  <string name="menu_stack_on_top">Stack side by side</string>
+
     <string name="menu_no_new_beats">కొత్త బీట్‌లు లేవు</string>
     <string name="menu_beats_not_found">బీట్‌లు దొరకలేదు</string>
     <plurals name="menu_beats_marked">
@@ -3868,6 +3871,7 @@
     <string name="camera_orbit_height">ఎత్తు</string>
     <string name="camera_orbit_distance">దూరం</string>
     <string name="camera_orbit_turn">లేయర్‌తో తిరుగు</string>
+  <string name="camera_orbit_oscillate">ఆసిలేటింగ్ ఆర్బిట్</string>
     <string name="split_sound_title">వాయిస్, సంగీతం విడదీయి</string>
     <string name="split_sound_about">వాయిస్‌తో ఒకటి, మిగతావాటితో ఒకటి, రెండు కొత్త ఆడియో లేయర్‌లు చేసి, ఈ లేయర్‌ను మ్యూట్ చేస్తుంది.</string>
     <string name="split_sound_voice">వాయిస్</string>

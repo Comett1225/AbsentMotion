@@ -1433,6 +1433,9 @@
     <string name="loop_live_off">بند</string>
     <string name="menu_remove_all_bookmarks">تمام بک مارک ہٹائیں</string>
     <string name="menu_extend_end_to_playhead">پلے ہیڈ تک اختتام بڑھائیں</string>
+  <string name="menu_stack_side_by_side">ساتھ میں ترتیب دیں</string>
+  <string name="menu_stack_on_top">اوپر ترتیب دیں</string>
+
     <string name="menu_no_new_beats">کوئی نئے بیٹس نہیں ملے</string>
     <string name="menu_beats_not_found">بیٹس نہیں مل سکے</string>
     <plurals name="menu_beats_marked">
@@ -3868,6 +3871,7 @@
     <string name="camera_orbit_height">اونچائی</string>
     <string name="camera_orbit_distance">فاصلہ</string>
     <string name="camera_orbit_turn">لیئر کے ساتھ مڑیں</string>
+  <string name="camera_orbit_oscillate">‏مدار نوسان</string>
     <string name="split_sound_title">آواز اور موسیقی الگ کریں</string>
     <string name="split_sound_about">دو نئی آڈیو لیئرز بناتا ہے، ایک آواز والی اور دوسری باقی سب والی، اور اس لیئر کو میوٹ کر دیتا ہے۔</string>
     <string name="split_sound_voice">آواز</string>

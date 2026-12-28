@@ -1497,6 +1497,9 @@
     <string name="loop_live_off">إيقاف</string>
     <string name="menu_remove_all_bookmarks">إزالة كل الإشارات المرجعية</string>
     <string name="menu_extend_end_to_playhead">مدّد النهاية إلى المؤشر</string>
+  <string name="menu_stack_side_by_side">صف العناصر بجانب بعضها</string>
+  <string name="menu_stack_on_top">ضع العناصر فوق بعضها</string>
+
     <string name="menu_no_new_beats">لم يتم العثور على إيقاعات جديدة</string>
     <string name="menu_beats_not_found">تعذّر العثور على الإيقاعات</string>
     <plurals name="menu_beats_marked">
@@ -4056,6 +4059,7 @@
     <string name="camera_orbit_height">الارتفاع</string>
     <string name="camera_orbit_distance">المسافة</string>
     <string name="camera_orbit_turn">الدوران مع الطبقة</string>
+  <string name="camera_orbit_oscillate">مدّ المدار</string>
     <string name="split_sound_title">فصل الصوت والموسيقى</string>
     <string name="split_sound_about">ينشئ طبقتي صوت جديدتين، واحدة للكلام وأخرى لكل ما عداه، ويكتم هذه الطبقة.</string>
     <string name="split_sound_voice">الكلام</string>

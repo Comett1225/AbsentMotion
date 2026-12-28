@@ -1433,6 +1433,9 @@
     <string name="loop_live_off">বন্ধ</string>
     <string name="menu_remove_all_bookmarks">সব বুকমার্ক সরান</string>
     <string name="menu_extend_end_to_playhead">প্লেহেড পর্যন্ত প্রসারিত করুন</string>
+  <string name="menu_stack_side_by_side">পাশাপাশি সাজান</string>
+  <string name="menu_stack_on_top">একটার উপরে আরেকটা সাজান</string>
+
     <string name="menu_no_new_beats">নতুন কোনো বিট পাওয়া যায়নি</string>
     <string name="menu_beats_not_found">বিট খুঁজে পাওয়া যায়নি</string>
     <plurals name="menu_beats_marked">
@@ -3868,6 +3871,7 @@
     <string name="camera_orbit_height">উচ্চতা</string>
     <string name="camera_orbit_distance">দূরত্ব</string>
     <string name="camera_orbit_turn">লেয়ারের সাথে ঘুরবে</string>
+  <string name="camera_orbit_oscillate">অসিলেট অরবিট</string>
     <string name="split_sound_title">ভয়েস ও মিউজিক আলাদা</string>
     <string name="split_sound_about">দুটি নতুন অডিও লেয়ার বানায়, একটিতে ভয়েস আর অন্যটিতে বাকি সব, আর এই লেয়ার মিউট করে।</string>
     <string name="split_sound_voice">ভয়েস</string>
