@@ -3705,7 +3705,7 @@
  "fx:hollowbox:bottomSide:option4": "Square",
  "fx:hollowbox:bottomSide:option5": "Circle",
  "fx:hollowbox:depth:label": "Depth",
- "fx:hollowbox:description": "A hollow box with the layer on every side, inside and out. Hide sides, cut holes into them or move them outwards.",
+ "fx:hollowbox:description": "A box whose sides you can open, cut holes into or move outwards: the layer covers the outside and the inside takes the interior color.",
  "fx:hollowbox:frontAmount:label": "Size",
  "fx:hollowbox:frontOutset:label": "Outset",
  "fx:hollowbox:frontSide:label": "Shape",
