@@ -382,4 +382,48 @@ class AddedEffectsTest {
         store.remove(first.definition.key)
         assertEquals(listOf(second.definition.id), store.definitions().map { it.id })
     }
+
+    @Test fun aPendingEffectThatWasGoodBeforeIsQuarantinedAfterACrash() {
+        val fake = FakePrefs()
+        val store = AddedEffectStore(temp.root, fake.prefs)
+        val effect = read(effect().put("author", "A Painter"))
+        store.put(effect, byteArrayOf(1))
+        store.markGood(effect.definition.key)
+        store.markPending(effect.definition.key)
+        val next = AddedEffectStore(temp.root, fake.prefs)
+        assertEquals(effect.definition.key, next.quarantinePending())
+        assertTrue(next.definitions().isEmpty())
+        assertFalse(effect.definition.key in next.goodEffects())
+        assertTrue(File(temp.root, "effects-added/a-painter.colour.json.quarantined").isFile)
+        assertNull(next.pendingEffect())
+    }
+
+    @Test fun corruptedAndOversizedStoredEffectsAreSetAsideWhileTheRestStillLoad() {
+        val store = AddedEffectStore(temp.root)
+        val good = read(effect().put("author", "A Painter"))
+        store.put(good, byteArrayOf(1))
+        val dir = File(temp.root, "effects-added")
+        File(dir, "half.json").writeText("{\"id\":\"half\",\"name\":")
+        File(dir, "huge.json").writeBytes(ByteArray(AddedEffectStoredBytes + 64) { '{'.code.toByte() })
+        assertEquals(listOf(good.definition.id), store.definitions().map { it.id })
+        assertTrue(File(dir, "half.json.quarantined").isFile)
+        assertTrue(File(dir, "huge.json.quarantined").isFile)
+        assertFalse(File(dir, "half.json").exists())
+        assertEquals(listOf(good.definition.id), store.definitions().map { it.id })
+    }
+
+    @Test fun aBrokenEntryInsideAPackIsReportedWhileTheOthersRead() {
+        val pack = pack("good.json" to effect().put("author", "A Painter").toString(), "broken.json" to "{\"id\":")
+        val entries = readAddedEffectEntries("pack.abmfx", pack.inputStream(), temp.root, official = true)
+        assertEquals(2, entries.size)
+        assertEquals(listOf(true, false), entries.map { it.second.isSuccess })
+        assertEquals("Test Colour", entries[0].first)
+    }
+
+    @Test fun anOfficialPackOverItsEntryLimitIsRefused() {
+        val many = pack(*Array(501) { "$it.json" to effect("e$it").toString() })
+        assertThrows(IllegalArgumentException::class.java) {
+            readAddedEffectEntries("pack.abmfx", many.inputStream(), temp.root, official = true)
+        }
+    }
 }

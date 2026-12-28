@@ -156,16 +156,15 @@ class EngineThread(private val background: Int, private val context: Context? = 
             try {
                 val catalog = EffectCatalog.read(app).also { it.givePictures(NativeEngine::effectPicture) }
                 val store = AddedEffectStore(app)
-                val good = store.goodEffects().toMutableSet()
                 val used = (synchronized(this@EngineThread) { pendingScene } ?: mediaScene)?.node?.let(::usedEffectIds).orEmpty()
                 val (first, rest) = catalog.definitions.partition { it.id in used }
                 val status = java.util.concurrent.ConcurrentHashMap<String, String>()
                 suspend fun load(effect: EffectDefinition) = withContext(dispatcher) {
                     if (closed) return@withContext
                     val key = if (effect.id.startsWith(AddedEffectPrefix)) effect.id.removePrefix(AddedEffectPrefix) else null
-                    if (key != null && key !in good) store.markPending(key)
+                    if (key != null) store.markPending(key)
                     status[effect.id] = runCatching { engine().loadEffect(effect.runtimeXml()) }.getOrElse { e -> "shader error: ${e.message}" }
-                    if (key != null && key !in good) { store.markGood(key); good += key }
+                    if (key != null) if (status[effect.id].orEmpty().startsWith("ok")) store.markGood(key) else store.clearPendingIf(key)
                 }
                 first.forEach { load(it) }
                 effectsReady = true
@@ -189,9 +188,10 @@ class EngineThread(private val background: Int, private val context: Context? = 
             withContext(dispatcher) {
                 check(!closed)
                 NativeEngine().use { preview ->
-                    added.map {
+                    added.mapIndexed { index, effect ->
                         coroutineContext.ensureActive()
-                        previewAddedEffect(preview, it, sample.takeIf { _ -> it.definition.key !in pictured })
+                        val withPicture = index < MAX_PREVIEW_PICTURES && effect.definition.key !in pictured
+                        previewAddedEffect(preview, effect, sample.takeIf { _ -> withPicture })
                     }
                 }
             }
@@ -268,12 +268,11 @@ class EngineThread(private val background: Int, private val context: Context? = 
         return engine ?: NativeEngine(processor = processor).also { next ->
             engine = next
             val store = context?.let { AddedEffectStore(it) }
-            val good = store?.goodEffects().orEmpty().toMutableSet()
             for (definition in effectCatalog.value.definitions) {
                 val key = if (definition.id.startsWith(AddedEffectPrefix)) definition.id.removePrefix(AddedEffectPrefix) else null
-                if (key != null && key !in good) store?.markPending(key)
-                next.loadEffect(definition.runtimeXml())
-                if (key != null && key !in good) { store?.markGood(key); good += key }
+                if (key != null) store?.markPending(key)
+                val result = runCatching { next.loadEffect(definition.runtimeXml()) }.getOrElse { "engine error" }
+                if (key != null) if (result.startsWith("ok")) store?.markGood(key) else store?.clearPendingIf(key)
             }
         }
     }
@@ -1101,3 +1100,4 @@ private const val WARM_VIDEO = -1
 private const val UNSHOWN_HOLD_MS = 1000
 private const val TRAIL_BATCH = 6
 private const val SHARP_AFTER_MS = 350L
+private const val MAX_PREVIEW_PICTURES = 16

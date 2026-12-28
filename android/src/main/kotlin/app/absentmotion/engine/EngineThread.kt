@@ -107,9 +107,10 @@ class EngineThread(private val background: Int, context: Context? = null, privat
             withContext(dispatcher) {
                 check(!closed)
                 NativeEngine(engine().backend).use { preview ->
-                    added.map {
+                    added.mapIndexed { index, effect ->
                         coroutineContext.ensureActive()
-                        previewAddedEffect(preview, it, sample.takeIf { _ -> it.definition.key !in pictured })
+                        val withPicture = index < MaxPreviewPictures && effect.definition.key !in pictured
+                        previewAddedEffect(preview, effect, sample.takeIf { _ -> withPicture })
                     }
                 }
             }
@@ -241,7 +242,6 @@ class EngineThread(private val background: Int, context: Context? = null, privat
         effectJob = mediaScope.launch {
             val catalog = EffectCatalog.read(app).also { it.givePictures(NativeEngine::effectPicture) }
             val store = AddedEffectStore(app)
-            val good = store.goodEffects().toMutableSet()
             val used = (mediaScene ?: scene)?.node?.let(::usedEffectIds).orEmpty()
             val ordered = catalog.definitions.sortedBy { if (it.id in used) 0 else 1 }
             val sources = ordered.map { it.runtimeXml() }
@@ -266,12 +266,12 @@ class EngineThread(private val background: Int, context: Context? = null, privat
                     if (made != generation) { made = generation; at = 0 }
                     val effectId = ids[at]
                     val key = if (effectId.startsWith(AddedEffectPrefix)) effectId.removePrefix(AddedEffectPrefix) else null
-                    if (key != null && key !in good) store.markPending(key)
+                    if (key != null) store.markPending(key)
                     val result = runCatching {
                         if (mediaJob?.isActive == true) pauseWatch() else gpuCheck?.keep(native.openGl)
                         native.loadEffect(sources[at])
                     }.getOrElse { e -> "shader error: ${e.message}" }
-                    if (key != null && key !in good) { store.markGood(key); good += key }
+                    if (key != null) if (result.startsWith("ok")) store.markGood(key) else store.clearPendingIf(key)
                     status[sources[at]] = result
                     at++
                 }
@@ -311,12 +311,11 @@ class EngineThread(private val background: Int, context: Context? = null, privat
                 if (physicsTextActive) next.applyTextPhysics(physicsText, document, textTime)
             }
             val store = appContext?.let { AddedEffectStore(it) }
-            val good = store?.goodEffects().orEmpty().toMutableSet()
             for (definition in effectCatalog.value.definitions) {
                 val key = if (definition.id.startsWith(AddedEffectPrefix)) definition.id.removePrefix(AddedEffectPrefix) else null
-                if (key != null && key !in good) store?.markPending(key)
-                next.loadEffect(definition.runtimeXml())
-                if (key != null && key !in good) { store?.markGood(key); good += key }
+                if (key != null) store?.markPending(key)
+                val result = runCatching { next.loadEffect(definition.runtimeXml()) }.getOrElse { "engine error" }
+                if (key != null) if (result.startsWith("ok")) store?.markGood(key) else store?.clearPendingIf(key)
             }
         }
     }
@@ -1223,6 +1222,7 @@ internal fun memoryStep(step: Int, state: Int, sinceMs: Long): Int = when {
 }
 private const val GOOD_FRAMES = 3
 private const val SAME_PICTURE = 100
+private const val MaxPreviewPictures = 16
 
 internal class PendingScene<T> {
     private val next = AtomicReference<T?>(null)
