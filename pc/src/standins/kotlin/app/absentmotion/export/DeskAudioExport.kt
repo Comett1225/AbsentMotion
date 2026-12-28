@@ -31,25 +31,40 @@ internal suspend fun exportAudio(s: ExportSettings, totalUs: Long, mix: AudioMix
     val watcher = launch(start = CoroutineStart.UNDISPATCHED) { try { awaitCancellation() } finally { sink.close() } }
     try {
         val stdin = sink.output.buffered(1 shl 16)
-        var frame = 0L
-        try {
-            while (frame < totalFrames) {
-                currentCoroutineContext().ensureActive()
-                val next = minOf(totalFrames, frame + rate / 2)
-                val from = frame * 1_000_000 / rate
-                val to = next * 1_000_000 / rate
-                val wanted = ((next - frame) * 2).toInt()
-                val bytes = if (floats) ByteBuffer.allocate(wanted * 4).order(ByteOrder.LITTLE_ENDIAN).also { it.asFloatBuffer().put((mix as FloatMix).floats(from, to).let { f -> f.copyOf(wanted) }) }
-                    else ByteBuffer.allocate(wanted * 2).order(ByteOrder.LITTLE_ENDIAN).also { it.asShortBuffer().put(mix(from, to).copyOf(wanted)) }
-                stdin.write(bytes.array())
-                frame = next
-                tempExportSpace(result).requireStorage()
-                progress(frame.toFloat() / totalFrames * 0.99f)
+        val chunks = kotlinx.coroutines.channels.Channel<ByteArray>(3)
+        val producing = launch {
+            var frame = 0L
+            try {
+                while (frame < totalFrames) {
+                    currentCoroutineContext().ensureActive()
+                    val next = minOf(totalFrames, frame + rate / 2)
+                    val from = frame * 1_000_000 / rate
+                    val to = next * 1_000_000 / rate
+                    val wanted = ((next - frame) * 2).toInt()
+                    val bytes = if (floats) ByteBuffer.allocate(wanted * 4).order(ByteOrder.LITTLE_ENDIAN).also { it.asFloatBuffer().put((mix as FloatMix).floats(from, to).let { f -> f.copyOf(wanted) }) }
+                        else ByteBuffer.allocate(wanted * 2).order(ByteOrder.LITTLE_ENDIAN).also { it.asShortBuffer().put(mix(from, to).copyOf(wanted)) }
+                    chunks.send(bytes.array())
+                    frame = next
+                    progress(frame.toFloat() / totalFrames * 0.99f)
+                }
+                chunks.close()
+            } catch (t: Throwable) {
+                chunks.close(t)
+                throw t
             }
+        }
+        try {
+            for (bytes in chunks) {
+                stdin.write(bytes)
+                tempExportSpace(result).requireStorage()
+            }
+            producing.join()
             stdin.flush()
         } catch (e: java.io.IOException) {
             val problem = ExportError(txt(R.string.library_text_value, sink.problem()), e)
             throw storageFailure(problem) { tempExportSpace(result) } ?: problem
+        } finally {
+            producing.cancel()
         }
         if (!runInterruptible { sink.finish() }) {
             val problem = ExportError(txt(R.string.library_text_value, sink.problem()))
