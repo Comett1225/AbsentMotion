@@ -31,6 +31,8 @@ import app.absentmotion.desk.DeskTyping
 import app.absentmotion.desk.DeskWindow
 import app.absentmotion.export.DeskExports
 import app.absentmotion.export.ExportRun
+import app.absentmotion.export.exportRange
+import kotlinx.coroutines.runBlocking
 import app.absentmotion.desk.DeskKeys
 import app.absentmotion.desk.DeskMenus
 import androidx.compose.ui.input.key.Key
@@ -60,9 +62,47 @@ fun main(args: Array<String>) {
             DesktopEngine(DesktopPlatform.assets(), System.getProperty("am.repo")?.let(::File)).use { engine ->
                 val scene = Scene.parse(source.readText())
                 engine.setScene(scene, source.parentFile)
-                val scale = minOf(1.0, 1200.0 / maxOf(scene.width, scene.height))
+                val cap = args.getOrNull(4)?.toIntOrNull()?.takeIf { it > 0 } ?: 1200
+                val scale = minOf(1.0, cap.toDouble() / maxOf(scene.width, scene.height))
                 ImageIO.write(engine.render(args.getOrNull(3)?.toIntOrNull() ?: 0, (scene.width * scale).roundToInt(), (scene.height * scale).roundToInt()), "png", File(args[2]))
                 println("Effects loaded: ${engine.definitions.size - engine.loadErrors.size}; failures: ${engine.loadErrors}")
+            }
+            return
+        }
+        "--export-video" -> {
+            val source = File(args[1])
+            val target = File(args[2])
+            val startMs = args.getOrNull(3)?.toIntOrNull() ?: 0
+            val endMs = args.getOrNull(4)?.toIntOrNull() ?: 0
+            val fps = args.getOrNull(5)?.toIntOrNull() ?: 0
+            val shortSide = args.getOrNull(6)?.toIntOrNull() ?: 0
+            val context = android.content.Desk.context
+            val engine = app.absentmotion.engine.EngineThread(background = 0xFF000000.toInt(), context = context)
+            try {
+                val parsed = Scene.parse(source.readText())
+                val scene = if (startMs > 0 || endMs != 0) parsed.exportRange(startMs, if (endMs == 0) parsed.totalTime else endMs) else parsed
+                val base = app.absentmotion.export.defaultSettings(app.absentmotion.export.ExportKind.Video, scene)
+                val settings = base.copy(
+                    fps = if (fps > 0) fps else base.fps,
+                    shortSide = if (shortSide > 0) shortSide else base.shortSide,
+                )
+                var lastPercent = -1
+                val result = runBlocking {
+                    app.absentmotion.export.Exporter(context, engine, app.absentmotion.export.MediaStoreExport(context))
+                        .export(app.absentmotion.export.ExportKind.Video, scene, settings, 0, target.nameWithoutExtension) { p ->
+                            val pct = (p * 100).roundToInt()
+                            if (pct != lastPercent) {
+                                lastPercent = pct
+                                println("AMExport $pct%")
+                            }
+                        }
+                }
+                val produced = result.uris.firstOrNull()?.toFile() ?: error("export produced no file")
+                target.parentFile?.mkdirs()
+                produced.copyTo(target, overwrite = true)
+                println("AMExport done: ${target.absolutePath}")
+            } finally {
+                engine.close()
             }
             return
         }
