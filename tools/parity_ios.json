@@ -231,7 +231,7 @@
     },
     "ui/editor/StructureUi.kt": {
       "swift": ["Editor/StructureUi.swift"],
-      "hash": "0c3dbe381f2f"
+      "hash": "6bae4e298136"
     },
     "ui/editor/TextEditor.kt": {
       "swift": ["Editor/TextEditor.swift"],
@@ -239,7 +239,7 @@
     },
     "ui/editor/Timeline.kt": {
       "swift": ["Editor/Timeline.swift", "Editor/TimelineMenu.swift"],
-      "hash": "d1d2c6e123da"
+      "hash": "c242b773abc4"
     },
     "ui/editor/ToolEditor.kt": {
       "swift": ["Editor/ToolBadges.swift"],
