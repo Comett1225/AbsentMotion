@@ -17,6 +17,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
@@ -193,8 +194,22 @@ internal object DeskEncoders {
         return ok
     }
 
-    suspend fun pick(names: List<String>, s: ExportSettings, width: Int, height: Int): String? =
-        pickEncoder(names, ::hardware, { name, fresh -> works(name, s, width, height, fresh) }) { kotlinx.coroutines.delay(HardwareRetryMs) }
+    suspend fun pick(names: List<String>, s: ExportSettings, width: Int, height: Int): String? {
+        val gates = java.util.concurrent.Semaphore(3)
+        val probed = coroutineScope {
+            names.map { name ->
+                async(Dispatchers.IO) {
+                    gates.acquire()
+                    try {
+                        name to runCatching { works(name, s, width, height, false) }.getOrDefault(false)
+                    } finally {
+                        gates.release()
+                    }
+                }
+            }.awaitAll().toMap()
+        }
+        return pickEncoder(names, ::hardware, { name, fresh -> if (!fresh && name in probed) probed.getValue(name) else works(name, s, width, height, fresh) }) { kotlinx.coroutines.delay(HardwareRetryMs) }
+    }
 
     private val seeded = AtomicBoolean()
 
