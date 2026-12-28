@@ -36,6 +36,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import app.absentmotion.effects.AddedEffect
 import app.absentmotion.effects.AddedEffectPreview
+import app.absentmotion.effects.AddedEffectPrefix
 import app.absentmotion.effects.AddedEffectStore
 import app.absentmotion.effects.addedEffectSample
 import app.absentmotion.effects.changeAddedEffects
@@ -239,6 +240,8 @@ class EngineThread(private val background: Int, context: Context? = null, privat
         val app = appContext ?: return
         effectJob = mediaScope.launch {
             val catalog = EffectCatalog.read(app).also { it.givePictures(NativeEngine::effectPicture) }
+            val store = AddedEffectStore(app)
+            val good = store.goodEffects().toMutableSet()
             val used = (mediaScene ?: scene)?.node?.let(::usedEffectIds).orEmpty()
             val ordered = catalog.definitions.sortedBy { if (it.id in used) 0 else 1 }
             val sources = ordered.map { it.runtimeXml() }
@@ -259,12 +262,16 @@ class EngineThread(private val background: Int, context: Context? = null, privat
                 }
                 withContext(dispatcher) {
                     if (closed) return@withContext
+                    val native = engine()
+                    if (made != generation) { made = generation; at = 0 }
+                    val effectId = ids[at]
+                    val key = if (effectId.startsWith(AddedEffectPrefix)) effectId.removePrefix(AddedEffectPrefix) else null
+                    if (key != null && key !in good) store.markPending(key)
                     val result = runCatching {
-                        val native = engine()
-                        if (made != generation) { made = generation; at = 0 }
                         if (mediaJob?.isActive == true) pauseWatch() else gpuCheck?.keep(native.openGl)
                         native.loadEffect(sources[at])
                     }.getOrElse { e -> "shader error: ${e.message}" }
+                    if (key != null && key !in good) { store.markGood(key); good += key }
                     status[sources[at]] = result
                     at++
                 }
@@ -303,7 +310,14 @@ class EngineThread(private val background: Int, context: Context? = null, privat
                 installed = prepared
                 if (physicsTextActive) next.applyTextPhysics(physicsText, document, textTime)
             }
-            effectCatalog.value.loadInto(next::loadEffect)
+            val store = appContext?.let { AddedEffectStore(it) }
+            val good = store?.goodEffects().orEmpty().toMutableSet()
+            for (definition in effectCatalog.value.definitions) {
+                val key = if (definition.id.startsWith(AddedEffectPrefix)) definition.id.removePrefix(AddedEffectPrefix) else null
+                if (key != null && key !in good) store?.markPending(key)
+                next.loadEffect(definition.runtimeXml())
+                if (key != null && key !in good) { store?.markGood(key); good += key }
+            }
         }
     }
 

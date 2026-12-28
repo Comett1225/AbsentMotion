@@ -145,10 +145,13 @@ data class EffectCatalog(
             }
         }
 
-        fun read(context: Context): EffectCatalog =
-            own(context.applicationContext, currentLanguage(context).tag)
+        fun read(context: Context): EffectCatalog {
+            val store = AddedEffectStore(context)
+            store.quarantinePending()
+            return own(context.applicationContext, currentLanguage(context).tag)
                 .let { if (it.message != null) it.copy(message = context.getString(R.string.effects_not_loaded)) else it }
-                .withAdded(AddedEffectStore(context))
+                .withAdded(store)
+        }
 
         fun parse(language: String = "en", open: (String) -> InputStream): EffectCatalog = runCatching {
             fun text(path: String) = open(path).bufferedReader().use { it.readText() }
