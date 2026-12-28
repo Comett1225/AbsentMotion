@@ -22,6 +22,7 @@ import app.absentmotion.export.MediaStoreExport
 import app.absentmotion.export.VideoFrameRates
 import app.absentmotion.export.VideoResolutions
 import app.absentmotion.export.defaultSettings
+import app.absentmotion.export.exportRange
 import app.absentmotion.i18n.AppText
 import app.absentmotion.library.AppSettings
 import app.absentmotion.library.ProjectId
@@ -108,6 +109,7 @@ class McpTools(private val p: McpProjects) {
                 "position" to pair("Centre as x and y in project pixels."), "scale" to field(listOf("number", "array"), "Scale, 1 is 100 percent. One number or x and y.").put("minimum", -1000).put("maximum", 1000).put("items", JSONObject().put("type", "number").put("minimum", -1000).put("maximum", 1000)).put("minItems", 1).put("maxItems", 2),
                 "rotation" to num("Rotation in degrees."), "opacity" to num("Opacity from 0 to 1.", 0.0, 1.0), "text" to str("The words, for a text layer.", max = 20000), "color" to colour("The fill colour."),
                 "hidden" to flag("Hide or show the layer."), "parent" to int("The layer id of the parent, or 0 for none.", 0, Long.MAX_VALUE / 2), "order" to int("Place in the stack. 0 is the bottom.", 0, 100_000)), false, false) { a, _ -> change(a) },
+            Tool("set_layer_visible", "Show or hide one layer. Without visible, the current state is flipped.", schema(listOf("project", "layer"), "project" to project(), "layer" to layerId(), "visible" to flag("True shows the layer, false hides it. Omit to flip it.")), false, false) { a, _ -> setVisible(a) },
             Tool("delete_layer", "Delete a layer. Its children keep their place on screen. Use undo to bring it back.", schema(listOf("project", "layer"), "project" to project(), "layer" to layerId()), false, true) { a, _ -> delete(a) },
             Tool("duplicate_layer", "Copy a layer and put the copy above it.", schema(listOf("project", "layer"), "project" to project(), "layer" to layerId()), false, false) { a, _ -> duplicate(a) },
             Tool("split_layer", "Cut a layer in two at a time.", schema(listOf("project", "layer", "time"), "project" to project(), "layer" to layerId(), "time" to ms("The cut in milliseconds.")), false, false) { a, _ -> split(a) },
@@ -127,13 +129,17 @@ class McpTools(private val p: McpProjects) {
                 "index" to int("The effect number on the layer, starting at 0.", 0, 10_000), "values" to field("object", "Setting values by setting id.").put("additionalProperties", true),
                 "order" to int("The new effect number.", 0, 10_000), "hidden" to flag("Hide or show the effect.")), false, false) { a, _ -> setEffect(a) },
             Tool("remove_effect", "Take an effect off a layer.", schema(listOf("project", "layer", "index"), "project" to project(), "layer" to layerId(), "index" to int("The effect number on the layer, starting at 0.", 0, 10_000)), false, true) { a, _ -> detachEffect(a) },
-            Tool("render_frame", "Draw one frame with the real engine and return it as a picture.", schema(listOf("project", "time"), "project" to project(), "time" to ms("The time in milliseconds."),
+            Tool("render_frame", "Draw one frame with the real engine and return it as a picture, or save it to path. Give time in milliseconds or a frame number.", schema(listOf("project"), "project" to project(), "time" to ms("The time in milliseconds."),
+                "frame" to int("The frame number, counting from 0. Alternative to time.", 0, 10_000_000), "path" to str("Save the PNG to this file path instead of returning the picture inline.", max = 1000),
                 "max_side" to int("The longest side in pixels. Default 960.", 16, 1280)), true, false) { a, _ -> render(a) },
             Tool("undo", "Undo the last change this server made to a project. Up to 50 steps are kept while the server runs.", schema(listOf("project"), "project" to project()), false, true) { a, _ -> undo(a) },
             Tool("add_marker", "Add a marker to the timeline.", schema(listOf("project", "time"), "project" to project(), "time" to ms("The time in milliseconds."), "beat" to flag("Make it a beat marker.")), false, false) { a, _ -> marker(a) },
-            Tool("export_video", "Export the project as a video into the AbsentMotion export folder and return the path.", schema(listOf("project"), "project" to project(),
+            Tool("export_video", "Export the project as a video (or GIF) with the real engine. Optionally only a time range, and optionally to a chosen file path.", schema(listOf("project"), "project" to project(),
                 "name" to str("The file name without the ending.", max = 80), "resolution" to int("Short side in pixels, one of ${VideoResolutions.joinToString { "${it.shortSide}" }}.", 100, 4320),
-                "fps" to int("Frames per second, one of ${VideoFrameRates.joinToString()}.", 1, 120), "format" to str("The file type.", listOf("mp4", "mov", "webm"))), false, false, slow = true) { a, c -> export(a, c) },
+                "fps" to int("Frames per second, one of ${VideoFrameRates.joinToString()}.", 1, 120), "format" to str("The file type.", listOf("mp4", "mov", "webm", "gif")),
+                "start_ms" to ms("Export only from this time in milliseconds. Default the project start."), "end_ms" to ms("Export only up to this time in milliseconds. Default the project end."),
+                "quality" to num("Encoding quality from 0 to 1. Default is the app default.", 0.01, 1.0),
+                "path" to str("The full path of the output file. Default: the AbsentMotion export folder.", max = 1000)), false, false, slow = true) { a, c -> export(a, c) },
         )
     }
 
@@ -527,7 +533,7 @@ class McpTools(private val p: McpProjects) {
 
     private fun render(a: JSONObject): JSONArray {
         val scene = p.scene(a.getString("project"))
-        val time = a.getInt("time")
+        val time = a.int("frame")?.let { scene.frameStart(it) } ?: a.int("time") ?: throw ToolError("Pass either time (milliseconds) or frame (frame number).")
         if (time > scene.totalTime) throw ToolError("The project is only ${scene.totalTime} ms long.")
         val side = (a.int("max_side") ?: 960).coerceAtMost(1280)
         val scale = minOf(1.0, side.toDouble() / maxOf(scene.width, scene.height, 1))
@@ -536,9 +542,29 @@ class McpTools(private val p: McpProjects) {
         val file = File.createTempFile("mcp-frame", ".png", p.context.cacheDir)
         try {
             if (!runBlocking { p.engine.stillPng(scene, time, w, h, file) }) throw ToolError("The frame could not be drawn.")
+            val requested = a.string("path")
+            if (requested != null) {
+                val target = File(requested)
+                target.parentFile?.mkdirs()
+                file.copyTo(target, overwrite = true)
+                return text(JSONObject().put("path", target.absolutePath).put("time", time).put("width", w).put("height", h))
+            }
             return JSONArray().put(JSONObject().put("type", "image").put("data", Base64.getEncoder().encodeToString(file.readBytes())).put("mimeType", "image/png"))
                 .put(JSONObject().put("type", "text").put("text", "Frame at $time ms, ${w}x$h."))
         } finally { file.delete() }
+    }
+
+    private fun setVisible(a: JSONObject): JSONArray {
+        val id = a.getString("project")
+        val layerId = a.getLong("layer")
+        var hiddenNow = false
+        p.edit(id) { scene ->
+            val l = layer(scene, a)
+            val target = if (a.has("visible")) !a.getBoolean("visible") else !l.hidden
+            hiddenNow = target
+            scene.update(layerId) { it.withHidden(target) }
+        }
+        return text(JSONObject().put("layer", layerId).put("hidden", hiddenNow).put("visible", !hiddenNow))
     }
 
     private fun undo(a: JSONObject): JSONArray = text(JSONObject().put("left", p.undo(a.getString("project"))))
@@ -556,21 +582,37 @@ class McpTools(private val p: McpProjects) {
         if (resolution != null && VideoResolutions.none { it.shortSide == resolution }) throw ToolError("resolution must be one of ${VideoResolutions.joinToString { "${it.shortSide}" }}.")
         val fps = a.int("fps")
         if (fps != null && fps !in VideoFrameRates) throw ToolError("fps must be one of ${VideoFrameRates.joinToString()}.")
+        val startMs = a.int("start_ms") ?: 0
+        val endMs = a.int("end_ms") ?: 0
+        if (endMs != 0 && endMs <= startMs) throw ToolError("end_ms must be after start_ms.")
+        if (startMs > scene.totalTime) throw ToolError("start_ms is past the end of the project.")
         val name = (a.string("name") ?: scene.title.replace(Regex("[^A-Za-z0-9 _.-]"), "").trim()).ifBlank { "Project" }
         if (!named.matches(name)) throw ToolError("The name may only have letters, numbers, spaces and _ . - and at most 80 characters.")
+        val gif = a.string("format") == "gif"
         val (codec, container) = when (a.string("format")) { "mov" -> Codec.H264 to Container.Mov; "webm" -> Codec.Vp9 to Container.WebM; else -> Codec.H264 to Container.Mp4 }
-        val base = defaultSettings(ExportKind.Video, scene)
-        val settings = base.copy(shortSide = resolution ?: base.shortSide, fps = fps ?: base.fps, codec = codec, container = container)
+        val kind = if (gif) ExportKind.Gif else ExportKind.Video
+        val ranged = if (startMs > 0 || endMs != 0) scene.exportRange(startMs, if (endMs == 0) scene.totalTime else endMs) else scene
+        val base = defaultSettings(kind, ranged)
+        val quality = a.double("quality")?.toFloat()
+        val settings = base.copy(shortSide = resolution ?: base.shortSide, fps = fps ?: base.fps, codec = codec, container = container, quality = quality ?: base.quality)
         val result = try {
             runBlocking {
                 val job = coroutineContext[Job]
                 call.onCancel = { job?.cancel() }
-                Exporter(p.context, p.engine, MediaStoreExport(p.context)).export(ExportKind.Video, scene, settings, 0, name) { call.report(it) }
+                Exporter(p.context, p.engine, MediaStoreExport(p.context)).export(kind, ranged, settings, 0, name) { call.report(it) }
             }
         } catch (e: app.absentmotion.export.ExportError) {
             throw ToolError("The export failed: ${e.message}")
         }
-        return text(JSONObject().put("path", result.uris.firstOrNull()?.toFile()?.absolutePath ?: result.where))
+        val produced = result.uris.firstOrNull()?.toFile()
+        val requested = a.string("path")
+        if (requested != null && produced != null) {
+            val target = File(requested)
+            target.parentFile?.mkdirs()
+            produced.copyTo(target, overwrite = true)
+            return text(JSONObject().put("path", target.absolutePath).put("bytes", target.length()))
+        }
+        return text(JSONObject().put("path", produced?.absolutePath ?: result.where))
     }
 
     private companion object {
