@@ -458,7 +458,7 @@
     },
     "ui/editor/panels/SpeedPanel.kt": {
       "swift": ["Panels/SpeedPanel.swift"],
-      "hash": "dcd05240bf6a"
+      "hash": "8d1387b1e3e0"
     },
     "ui/editor/panels/SpriteControllerPanel.kt": {
       "swift": ["Panels/SpritePanel.swift"],
