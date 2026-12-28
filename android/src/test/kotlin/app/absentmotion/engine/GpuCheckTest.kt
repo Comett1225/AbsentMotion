@@ -121,4 +121,20 @@ class GpuCheckTest {
     @Test fun aBrokenRecordIsIgnored() {
         listOf("x:vk", "41", "41:", "").forEach { assertEquals(it, GpuCheck.Judged(null, null), GpuCheck.judge(it, ApplicationExitInfo.REASON_CRASH_NATIVE, null)) }
     }
+
+    @Test fun repeatedNativeCrashesWalkThroughBothBackendsAndThenExplain() {
+        var gl: String? = null
+        var vk: String? = null
+        var strike: String? = null
+        fun crashed(record: String): List<Boolean> {
+            val judged = GpuCheck.judge(record, ApplicationExitInfo.REASON_CRASH_NATIVE, strike) { false }
+            strike = judged.strike
+            judged.badGl?.let { if (it) gl = GpuCheck.CRASHED else vk = GpuCheck.CRASHED }
+            return GpuCheck.startOrder(false, gl, vk) { false }
+        }
+        assertEquals(listOf(false, true), GpuCheck.startOrder(false, gl, vk) { false })
+        assertEquals(listOf(true), crashed("41:vk"))
+        assertEquals(emptyList<Boolean>(), crashed("42:gl"))
+        assertEquals(R.string.unsupported_unknown, engineProblemText(GpuCheck.BOTH_CLOSED))
+    }
 }
