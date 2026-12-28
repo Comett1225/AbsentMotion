@@ -1419,7 +1419,6 @@
     <string name="menu_extend_end_to_playhead">結束延長至播放頭</string>
   <string name="menu_stack_side_by_side">橫向排列</string>
   <string name="menu_stack_on_top">縱向堆疊</string>
-  <string name="menu_extend_end_to_playhead">結束延長至播放頭</string>
 
     <string name="menu_no_new_beats">找不到新的節拍</string>
     <string name="menu_beats_not_found">找不到節拍</string>
@@ -3825,6 +3824,7 @@
     <string name="camera_orbit_height">高度</string>
     <string name="camera_orbit_distance">距離</string>
     <string name="camera_orbit_turn">隨圖層一起轉</string>
+  <string name="camera_orbit_oscillate">擺動軌道</string>
     <string name="split_sound_title">分離人聲和音樂</string>
     <string name="split_sound_about">建立兩個新的音訊圖層，一個是人聲，另一個是其他聲音，並將此圖層靜音。</string>
     <string name="split_sound_voice">人聲</string>

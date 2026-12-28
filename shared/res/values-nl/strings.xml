@@ -1435,7 +1435,6 @@
     <string name="menu_extend_end_to_playhead">Einde verlengen tot de afspeelkop</string>
   <string name="menu_stack_side_by_side">Naast elkaar stapelen</string>
   <string name="menu_stack_on_top">Boven op elkaar stapelen</string>
-  <string name="menu_extend_end_to_playhead">Einde verlengen tot de afspeelkop</string>
 
     <string name="menu_no_new_beats">Geen nieuwe beats gevonden</string>
     <string name="menu_beats_not_found">Kan geen beats vinden</string>
@@ -3872,6 +3871,7 @@
     <string name="camera_orbit_height">Hoogte</string>
     <string name="camera_orbit_distance">Afstand</string>
     <string name="camera_orbit_turn">Meedraaien met de laag</string>
+  <string name="camera_orbit_oscillate">Oscillerende baan</string>
     <string name="split_sound_title">Stem en muziek splitsen</string>
     <string name="split_sound_about">Maakt twee nieuwe audiolagen, een met de stem en een met al het andere, en dempt deze laag.</string>
     <string name="split_sound_voice">Stem</string>

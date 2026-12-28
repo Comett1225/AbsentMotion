@@ -1435,7 +1435,6 @@
     <string name="menu_extend_end_to_playhead">I-extend ang dulo hanggang playhead</string>
   <string name="menu_stack_side_by_side">Istack na magkatabi</string>
   <string name="menu_stack_on_top">Istack nang patong</string>
-  <string name="menu_extend_end_to_playhead">I-extend ang dulo hanggang playhead</string>
 
     <string name="menu_no_new_beats">Walang bagong beat na nakita</string>
     <string name="menu_beats_not_found">Hindi mahanap ang mga beat</string>
@@ -3872,6 +3871,7 @@
     <string name="camera_orbit_height">Taas</string>
     <string name="camera_orbit_distance">Distansya</string>
     <string name="camera_orbit_turn">Sumabay sa ikot ng layer</string>
+  <string name="camera_orbit_oscillate">Oscillating orbit</string>
     <string name="split_sound_title">Hatiin ang Boses at Musika</string>
     <string name="split_sound_about">Gumagawa ng dalawang bagong audio layer, isa para sa boses at isa para sa lahat ng iba pa, at minu-mute ang layer na ito.</string>
     <string name="split_sound_voice">Boses</string>

@@ -1419,7 +1419,6 @@
     <string name="menu_extend_end_to_playhead">再生位置まで終端を延長</string>
   <string name="menu_stack_side_by_side">横に並べて重ねる</string>
   <string name="menu_stack_on_top">上に重ねて配置</string>
-  <string name="menu_extend_end_to_playhead">再生位置まで終端を延長</string>
 
     <string name="menu_no_new_beats">新しいビートは見つかりませんでした</string>
     <string name="menu_beats_not_found">ビートを見つけられませんでした</string>
@@ -3825,6 +3824,7 @@
     <string name="camera_orbit_height">高さ</string>
     <string name="camera_orbit_distance">距離</string>
     <string name="camera_orbit_turn">レイヤーに合わせて回転</string>
+  <string name="camera_orbit_oscillate">振動オービット</string>
     <string name="split_sound_title">声と音楽を分離</string>
     <string name="split_sound_about">声だけと、それ以外の2つの音声レイヤーを新しく作り、このレイヤーをミュートします。</string>
     <string name="split_sound_voice">声</string>

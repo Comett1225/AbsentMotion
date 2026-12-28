@@ -1435,7 +1435,6 @@
     <string name="menu_extend_end_to_playhead">முடிவைப் பிளேஹெட் வரை நீட்டு</string>
   <string name="menu_stack_side_by_side">Stack side by side</string>
   <string name="menu_stack_on_top">Stack side by side</string>
-  <string name="menu_extend_end_to_playhead">Extend end to playhead</string>
 
     <string name="menu_no_new_beats">புதிய பீட் இல்லை</string>
     <string name="menu_beats_not_found">பீட் கண்டுபிடிக்க முடியவில்லை</string>
@@ -3872,6 +3871,7 @@
     <string name="camera_orbit_height">உயரம்</string>
     <string name="camera_orbit_distance">தூரம்</string>
     <string name="camera_orbit_turn">லேயருடன் திரும்பு</string>
+  <string name="camera_orbit_oscillate">அசையும் சுற்றுப்பாதை</string>
     <string name="split_sound_title">குரல், இசை பிரி</string>
     <string name="split_sound_about">குரல் ஒன்றும் மற்றவை ஒன்றுமாக இரு புது ஆடியோ லேயர்கள் உருவாக்கி, இந்த லேயரை மியூட் செய்யும்.</string>
     <string name="split_sound_voice">குரல்</string>

@@ -1451,7 +1451,6 @@
     <string name="menu_extend_end_to_playhead">Estender o final até o cursor</string>
   <string name="menu_stack_side_by_side">Empilhar lado a lado</string>
   <string name="menu_stack_on_top">Empilhar uns sobre outros</string>
-  <string name="menu_extend_end_to_playhead">Estender o final até o cursor</string>
 
     <string name="menu_no_new_beats">Nenhuma nova batida encontrada</string>
     <string name="menu_beats_not_found">Não foi possível encontrar as batidas</string>
@@ -3919,6 +3918,7 @@
     <string name="camera_orbit_height">Altura</string>
     <string name="camera_orbit_distance">Distância</string>
     <string name="camera_orbit_turn">Girar junto com a camada</string>
+  <string name="camera_orbit_oscillate">Órbita oscilante</string>
     <string name="split_sound_title">Separar voz e música</string>
     <string name="split_sound_about">Cria duas camadas de áudio novas, uma com a voz e outra com todo o resto, e silencia esta camada.</string>
     <string name="split_sound_voice">Voz</string>

@@ -1419,7 +1419,6 @@
     <string name="menu_extend_end_to_playhead">재생 헤드까지 끝 연장</string>
   <string name="menu_stack_side_by_side">가로로 쌓기</string>
   <string name="menu_stack_on_top">위로 쌓기</string>
-  <string name="menu_extend_end_to_playhead">재생 헤드까지 끝 연장</string>
 
     <string name="menu_no_new_beats">새 비트를 찾을 수 없습니다</string>
     <string name="menu_beats_not_found">비트를 찾을 수 없습니다</string>
@@ -3825,6 +3824,7 @@
     <string name="camera_orbit_height">높이</string>
     <string name="camera_orbit_distance">거리</string>
     <string name="camera_orbit_turn">레이어와 함께 회전</string>
+  <string name="camera_orbit_oscillate">흔들리는 궤도</string>
     <string name="split_sound_title">목소리와 음악 분리</string>
     <string name="split_sound_about">목소리만 담은 오디오 레이어와 나머지 소리를 담은 레이어를 새로 만들고, 이 레이어는 음소거합니다.</string>
     <string name="split_sound_voice">목소리</string>

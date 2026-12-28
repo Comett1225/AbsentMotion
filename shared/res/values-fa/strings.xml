@@ -1435,7 +1435,6 @@
     <string name="menu_extend_end_to_playhead">افزایش انتها تا نشانگر</string>
   <string name="menu_stack_side_by_side">چیدن کنار هم</string>
   <string name="menu_stack_on_top">چیدن روی هم</string>
-  <string name="menu_extend_end_to_playhead">افزایش انتها تا نشانگر</string>
 
     <string name="menu_no_new_beats">بیت جدیدی پیدا نشد</string>
     <string name="menu_beats_not_found">بیت‌ها پیدا نشدند</string>
@@ -3872,6 +3871,7 @@
     <string name="camera_orbit_height">ارتفاع</string>
     <string name="camera_orbit_distance">فاصله</string>
     <string name="camera_orbit_turn">چرخیدن همراه لایه</string>
+  <string name="camera_orbit_oscillate">مدار نوسانی</string>
     <string name="split_sound_title">جدا کردن صدا و موسیقی</string>
     <string name="split_sound_about">دو لایهٔ صدای جدید می‌سازد، یکی با صدای گفتار و یکی با بقیهٔ صداها، و این لایه را بی‌صدا می‌کند.</string>
     <string name="split_sound_voice">گفتار</string>

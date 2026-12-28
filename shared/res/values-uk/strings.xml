@@ -1467,7 +1467,6 @@
     <string name="menu_extend_end_to_playhead">Продовжити кінець до курсора</string>
   <string name="menu_stack_side_by_side">Розставити поруч</string>
   <string name="menu_stack_on_top">Складені один на одному</string>
-  <string name="menu_extend_end_to_playhead">Продовжити кінець до курсора</string>
 
     <string name="menu_no_new_beats">Нових ударів не знайдено</string>
     <string name="menu_beats_not_found">Не вдалося знайти удари</string>
@@ -3966,6 +3965,7 @@
     <string name="camera_orbit_height">Висота</string>
     <string name="camera_orbit_distance">Відстань</string>
     <string name="camera_orbit_turn">Обертатися разом із шаром</string>
+  <string name="camera_orbit_oscillate">Коливальна орбіта</string>
     <string name="split_sound_title">Розділити голос і музику</string>
     <string name="split_sound_about">Створює два нові аудіошари (один із голосом, другий з усім іншим) і вимикає звук цього шару.</string>
     <string name="split_sound_voice">Голос</string>
