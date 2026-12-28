@@ -4957,6 +4957,150 @@ class NewToolsTest(unittest.TestCase):
     def test_text_add_top_title_white(self):
         self._probe("text.add_top_title_white", {}, "tolerant")
 
+    def test_fx_apply_audioreact(self):
+        self._probe("fx.apply_audioreact", {}, "tolerant")
+
+    def test_fx_apply_audiospectrum(self):
+        self._probe("fx.apply_audiospectrum", {}, "tolerant")
+
+    def test_fx_apply_bones(self):
+        self._probe("fx.apply_bones", {}, "tolerant")
+
+    def test_fx_apply_book3d(self):
+        self._probe("fx.apply_book3d", {}, "tolerant")
+
+    def test_fx_apply_copies3d(self):
+        self._probe("fx.apply_copies3d", {}, "tolerant")
+
+    def test_fx_apply_directionalecho(self):
+        self._probe("fx.apply_directionalecho", {}, "tolerant")
+
+    def test_fx_apply_fisheye(self):
+        self._probe("fx.apply_fisheye", {}, "tolerant")
+
+    def test_fx_apply_flagwave(self):
+        self._probe("fx.apply_flagwave", {}, "tolerant")
+
+    def test_fx_apply_lightshadow(self):
+        self._probe("fx.apply_lightshadow", {}, "tolerant")
+
+    def test_fx_apply_metaballs(self):
+        self._probe("fx.apply_metaballs", {}, "tolerant")
+
+    def test_fx_apply_monitor3d(self):
+        self._probe("fx.apply_monitor3d", {}, "tolerant")
+
+    def test_fx_apply_newsprint(self):
+        self._probe("fx.apply_newsprint", {}, "tolerant")
+
+    def test_fx_apply_phone3d(self):
+        self._probe("fx.apply_phone3d", {}, "tolerant")
+
+    def test_fx_apply_popcorn(self):
+        self._probe("fx.apply_popcorn", {}, "tolerant")
+
+    def test_fx_apply_quickshake(self):
+        self._probe("fx.apply_quickshake", {}, "tolerant")
+
+    def test_fx_apply_tablet3d(self):
+        self._probe("fx.apply_tablet3d", {}, "tolerant")
+
+    def test_fx_soft_audioreact(self):
+        self._probe("fx.soft_audioreact", {}, "tolerant")
+
+    def test_fx_soft_audiospectrum(self):
+        self._probe("fx.soft_audiospectrum", {}, "tolerant")
+
+    def test_fx_soft_bones(self):
+        self._probe("fx.soft_bones", {}, "tolerant")
+
+    def test_fx_soft_book3d(self):
+        self._probe("fx.soft_book3d", {}, "tolerant")
+
+    def test_fx_soft_copies3d(self):
+        self._probe("fx.soft_copies3d", {}, "tolerant")
+
+    def test_fx_soft_directionalecho(self):
+        self._probe("fx.soft_directionalecho", {}, "tolerant")
+
+    def test_fx_soft_fisheye(self):
+        self._probe("fx.soft_fisheye", {}, "tolerant")
+
+    def test_fx_soft_flagwave(self):
+        self._probe("fx.soft_flagwave", {}, "tolerant")
+
+    def test_fx_soft_lightshadow(self):
+        self._probe("fx.soft_lightshadow", {}, "tolerant")
+
+    def test_fx_soft_metaballs(self):
+        self._probe("fx.soft_metaballs", {}, "tolerant")
+
+    def test_fx_soft_monitor3d(self):
+        self._probe("fx.soft_monitor3d", {}, "tolerant")
+
+    def test_fx_soft_newsprint(self):
+        self._probe("fx.soft_newsprint", {}, "tolerant")
+
+    def test_fx_soft_phone3d(self):
+        self._probe("fx.soft_phone3d", {}, "tolerant")
+
+    def test_fx_soft_popcorn(self):
+        self._probe("fx.soft_popcorn", {}, "tolerant")
+
+    def test_fx_soft_quickshake(self):
+        self._probe("fx.soft_quickshake", {}, "tolerant")
+
+    def test_fx_soft_tablet3d(self):
+        self._probe("fx.soft_tablet3d", {}, "tolerant")
+
+    def test_fx_strong_audioreact(self):
+        self._probe("fx.strong_audioreact", {}, "tolerant")
+
+    def test_fx_strong_audiospectrum(self):
+        self._probe("fx.strong_audiospectrum", {}, "tolerant")
+
+    def test_fx_strong_bones(self):
+        self._probe("fx.strong_bones", {}, "tolerant")
+
+    def test_fx_strong_book3d(self):
+        self._probe("fx.strong_book3d", {}, "tolerant")
+
+    def test_fx_strong_copies3d(self):
+        self._probe("fx.strong_copies3d", {}, "tolerant")
+
+    def test_fx_strong_directionalecho(self):
+        self._probe("fx.strong_directionalecho", {}, "tolerant")
+
+    def test_fx_strong_fisheye(self):
+        self._probe("fx.strong_fisheye", {}, "tolerant")
+
+    def test_fx_strong_flagwave(self):
+        self._probe("fx.strong_flagwave", {}, "tolerant")
+
+    def test_fx_strong_lightshadow(self):
+        self._probe("fx.strong_lightshadow", {}, "tolerant")
+
+    def test_fx_strong_metaballs(self):
+        self._probe("fx.strong_metaballs", {}, "tolerant")
+
+    def test_fx_strong_monitor3d(self):
+        self._probe("fx.strong_monitor3d", {}, "tolerant")
+
+    def test_fx_strong_newsprint(self):
+        self._probe("fx.strong_newsprint", {}, "tolerant")
+
+    def test_fx_strong_phone3d(self):
+        self._probe("fx.strong_phone3d", {}, "tolerant")
+
+    def test_fx_strong_popcorn(self):
+        self._probe("fx.strong_popcorn", {}, "tolerant")
+
+    def test_fx_strong_quickshake(self):
+        self._probe("fx.strong_quickshake", {}, "tolerant")
+
+    def test_fx_strong_tablet3d(self):
+        self._probe("fx.strong_tablet3d", {}, "tolerant")
+
     def _probe(self, tool, args, expect):
         if expect == "tolerant":
             try:
