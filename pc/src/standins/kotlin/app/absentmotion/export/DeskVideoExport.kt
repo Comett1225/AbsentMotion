@@ -16,6 +16,7 @@ import app.absentmotion.pc.engine.DesktopNative
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
@@ -278,10 +279,16 @@ internal suspend fun exportVideo(
     var sink: MediaSink? = null
     ExportPriority.enter()
     try {
-        var firstEncoder: String? = withContext(Dispatchers.IO) { DeskEncoders.pick(names, s, width, height) }
-            ?: throw ExportError(txt(R.string.desk_export_no_encoder, s.codec.label, "${width}x$height"))
         val mixed = if (pcm != null) 0.05f else 0f
-        if (audio != null && pcm != null) writePcm(audio, scene.exportMs * 1000L, s.audio.effectiveRate, pcm) { progress(it * mixed) }
+        var firstEncoder: String? = null
+        coroutineScope {
+            val mixing = async(Dispatchers.IO) {
+                if (audio != null && pcm != null) writePcm(audio, scene.exportMs * 1000L, s.audio.effectiveRate, pcm) { progress(it * mixed) }
+            }
+            firstEncoder = withContext(Dispatchers.IO) { DeskEncoders.pick(names, s, width, height) }
+                ?: throw ExportError(txt(R.string.desk_export_no_encoder, s.codec.label, "${width}x$height"))
+            mixing.await()
+        }
         var trouble: Throwable? = null
         var readBack = true
         while (true) {
