@@ -269,48 +269,68 @@ internal class AddedEffectStore(private val filesDir: File, private val preferen
         val signature = files.map { it.name to (runCatching { Files.getLastModifiedTime(it.toPath()).to(TimeUnit.NANOSECONDS) }.getOrDefault(0L) to it.length()) }
         cachedDefinitions?.takeIf { it.first == signature }?.second?.let { return@synchronized it }
         val parsed = files.mapNotNull { file ->
-            runCatching {
+            val key = file.nameWithoutExtension
+            val definition = runCatching {
                 file.inputStream().use { parseAddedEffect(it.effectBytes(AddedEffectStoredBytes), keepSource = true).definition }
-                    .takeIf { it.key == file.nameWithoutExtension }
+                    .takeIf { it.key == key }
                     ?.copy(addedModified = Files.getLastModifiedTime(file.toPath()).to(TimeUnit.NANOSECONDS))
             }.getOrNull()
+            if (definition == null) {
+                runCatching { setAside(key) }
+                null
+            } else definition
         }
         cachedDefinitions = signature to parsed
         parsed
     }
 
-    fun pendingEffect(): String? = preferences?.getString(PendingKey, null)
+    private fun pendingFile() = File(directory, ".pending")
+
+    fun pendingEffect(): String? = pendingFile().takeIf { it.isFile }?.let { file ->
+        runCatching { file.readText().trim().takeIf { it.isNotEmpty() } }.getOrNull()
+    }
 
     fun goodEffects(): Set<String> = preferences?.getStringSet(GoodKey, emptySet()).orEmpty().toSet()
 
     fun markPending(key: String) {
-        preferences?.edit()?.putString(PendingKey, key)?.commit()
+        if (!addedEffectKey.matches(key)) return
+        runCatching {
+            if (directory.isDirectory || directory.mkdirs()) pendingFile().writeText(key)
+        }
     }
 
     fun clearPendingIf(key: String) {
-        if (pendingEffect() == key) preferences?.edit()?.remove(PendingKey)?.commit()
+        if (pendingEffect() == key) pendingFile().delete()
     }
 
     fun markGood(key: String) {
+        pendingFile().delete()
         val prefs = preferences ?: return
-        prefs.edit().putStringSet(GoodKey, prefs.getStringSet(GoodKey, emptySet()).orEmpty() + key).remove(PendingKey).commit()
+        val good = prefs.getStringSet(GoodKey, emptySet()).orEmpty()
+        if (key in good) return
+        prefs.edit().putStringSet(GoodKey, good + key).commit()
+    }
+
+    private fun setAside(key: String) {
+        val file = definition(key)
+        if (file.isFile) Files.move(file.toPath(), File(directory, "$key.json.quarantined").toPath(), REPLACE_EXISTING)
+        picture(key).delete()
+        hero(key).delete()
     }
 
     fun quarantinePending(): String? = synchronized(lock) {
-        val key = pendingEffect() ?: return null
-        if (addedEffectKey.matches(key)) {
+        val key = pendingEffect()
+        pendingFile().delete()
+        if (key != null && addedEffectKey.matches(key)) {
             runCatching {
-                val file = definition(key)
-                if (file.isFile) Files.move(file.toPath(), File(directory, "$key.json.quarantined").toPath(), REPLACE_EXISTING)
-                picture(key).delete()
-                hero(key).delete()
+                setAside(key)
                 android.util.Log.w("AMEffects", "quarantined added effect $key after a crash while loading it")
             }
             cachedDefinitions = null
-        }
-        preferences?.edit()?.remove(PendingKey)?.apply()
-        preferences?.let { prefs ->
-            prefs.edit().putStringSet(GoodKey, prefs.getStringSet(GoodKey, emptySet()).orEmpty() - key).apply()
+            preferences?.let { prefs ->
+                val good = prefs.getStringSet(GoodKey, emptySet()).orEmpty()
+                if (key in good) prefs.edit().putStringSet(GoodKey, good - key).commit()
+            }
         }
         key
     }
@@ -437,17 +457,17 @@ private fun removeEffectXml(id: String) = XmlNode("effect", mapOf("id" to id, "r
 internal fun addedEffectSample(context: Context): Bitmap? =
     context.assets.open("effects/sample.webp").use { BitmapFactory.decodeStream(it) }
 
-internal fun previewAddedEffect(native: NativeEngine, effect: AddedEffect, sample: Bitmap?): AddedEffectPreview {
-    val definition = effect.definition.copy(id = "${AddedEffectPrefix}-preview.shader")
-    val works = runCatching { native.loadEffect(definition.runtimeXml()).substringBefore('\n') == "ok" }.getOrDefault(false)
-    if (!works) return AddedEffectPreview(effect, false, null)
-    val picture = try {
-        sample?.let { renderAddedEffectPicture(native, definition, it) }
-    } finally {
-        native.loadEffect(removeEffectXml(definition.id))
-    }
-    return AddedEffectPreview(effect, true, picture)
-}
+internal fun previewAddedEffect(native: NativeEngine, effect: AddedEffect, sample: Bitmap?): AddedEffectPreview =
+    runCatching {
+        val definition = effect.definition.copy(id = "${AddedEffectPrefix}-preview.shader")
+        val works = native.loadEffect(definition.runtimeXml()).substringBefore('\n') == "ok"
+        val picture = if (works) try {
+            sample?.let { renderAddedEffectPicture(native, definition, it) }
+        } finally {
+            native.loadEffect(removeEffectXml(definition.id))
+        } else null
+        AddedEffectPreview(effect, works, picture)
+    }.getOrDefault(AddedEffectPreview(effect, false, null))
 
 private fun renderAddedEffectPicture(native: NativeEngine, definition: EffectDefinition, sample: Bitmap): ByteArray? =
     runCatching {
