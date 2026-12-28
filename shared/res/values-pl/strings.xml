@@ -1738,6 +1738,7 @@
     <string name="a11y_backspace">Usuń poprzedni znak</string>
     <string name="structure_null">Obiekt zerowy</string>
     <string name="structure_empty_group">Pusta grupa</string>
+  <string name="adjustment_block">Blok regulacji</string>
     <string name="structure_asset_project">Zasób / projekt</string>
     <string name="structure_import_svg">Importuj SVG</string>
     <string name="structure_svg_unreadable">Nie udało się odczytać tego pliku SVG.</string>

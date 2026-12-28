@@ -1696,6 +1696,7 @@
     <string name="a11y_backspace">بک‌اسپیس</string>
     <string name="structure_null">پوچ</string>
     <string name="structure_empty_group">گروه خالی</string>
+  <string name="adjustment_block">‏بلوک تنظیم</string>
     <string name="structure_asset_project">دارایی / پروژه</string>
     <string name="structure_import_svg">واردکردن SVG</string>
     <string name="structure_svg_unreadable">این فایل SVG خوانده نشد.</string>

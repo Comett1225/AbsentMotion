@@ -1696,6 +1696,7 @@
     <string name="a11y_backspace">بیک اسپیس</string>
     <string name="structure_null">نل</string>
     <string name="structure_empty_group">خالی گروپ</string>
+  <string name="adjustment_block">‏ایڈجسٹمنٹ بلاک</string>
     <string name="structure_asset_project">ایسیٹ / پروجیکٹ</string>
     <string name="structure_import_svg">‏SVG درآمد کریں</string>
     <string name="structure_svg_unreadable">یہ SVG فائل پڑھی نہیں جا سکی۔</string>

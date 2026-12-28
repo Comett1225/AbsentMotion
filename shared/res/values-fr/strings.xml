@@ -1717,6 +1717,7 @@
     <string name="a11y_backspace">Retour arrière</string>
     <string name="structure_null">Objet nul</string>
     <string name="structure_empty_group">Groupe vide</string>
+  <string name="adjustment_block">Bloc de réglage</string>
     <string name="structure_asset_project">Ressource / Projet</string>
     <string name="structure_import_svg">Importer un SVG</string>
     <string name="structure_svg_unreadable">Impossible de lire ce fichier SVG.</string>

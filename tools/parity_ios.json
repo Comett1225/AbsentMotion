@@ -277,7 +277,7 @@
     },
     "ui/editor/desk/DeskLibrary.kt": {
       "swift": ["Editor/DeskEditor.swift"],
-      "hash": "9a8b1f42f622"
+      "hash": "ac6c3a4b026c"
     },
     "ui/editor/desk/DeskMedia.kt": {
       "swift": ["Editor/MediaTab.swift", "Editor/AudioTab.swift"],

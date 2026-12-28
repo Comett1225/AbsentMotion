@@ -1675,6 +1675,7 @@
     <string name="a11y_backspace">Xóa lùi</string>
     <string name="structure_null">Rỗng</string>
     <string name="structure_empty_group">Nhóm rỗng</string>
+  <string name="adjustment_block">Khối điều chỉnh</string>
     <string name="structure_asset_project">Tài nguyên / Dự án</string>
     <string name="structure_import_svg">Nhập SVG</string>
     <string name="structure_svg_unreadable">Không thể đọc tệp SVG này.</string>

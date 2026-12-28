@@ -1721,6 +1721,7 @@
     <string name="a11y_backspace">Backspace</string>
     <string name="structure_null">Null</string>
     <string name="structure_empty_group">Empty Group</string>
+  <string name="adjustment_block">Adjustment block</string>
     <string name="structure_asset_project">Asset / Project</string>
     <string name="structure_import_svg">Import SVG</string>
     <string name="structure_svg_unreadable">Could not read this SVG file.</string>

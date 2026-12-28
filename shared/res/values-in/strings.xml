@@ -1675,6 +1675,7 @@
     <string name="a11y_backspace">Hapus ke belakang</string>
     <string name="structure_null">Null</string>
     <string name="structure_empty_group">Grup kosong</string>
+  <string name="adjustment_block">Blok penyesuaian</string>
     <string name="structure_asset_project">Aset / Proyek</string>
     <string name="structure_import_svg">Impor SVG</string>
     <string name="structure_svg_unreadable">Tidak dapat membaca file SVG ini.</string>

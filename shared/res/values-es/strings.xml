@@ -1717,6 +1717,7 @@
     <string name="a11y_backspace">Retroceso</string>
     <string name="structure_null">Nulo</string>
     <string name="structure_empty_group">Grupo vacío</string>
+  <string name="adjustment_block">Bloque de ajuste</string>
     <string name="structure_asset_project">Recurso / Proyecto</string>
     <string name="structure_import_svg">Importar SVG</string>
     <string name="structure_svg_unreadable">No se pudo leer este archivo SVG.</string>

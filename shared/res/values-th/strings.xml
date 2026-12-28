@@ -1675,6 +1675,7 @@
     <string name="a11y_backspace">แบ็กสเปซ</string>
     <string name="structure_null">ว่าง</string>
     <string name="structure_empty_group">กลุ่มว่าง</string>
+  <string name="adjustment_block">บล็อกการปรับ</string>
     <string name="structure_asset_project">แอสเซท / โปรเจกต์</string>
     <string name="structure_import_svg">นำเข้า SVG</string>
     <string name="structure_svg_unreadable">ไม่สามารถอ่านไฟล์ SVG นี้ได้</string>

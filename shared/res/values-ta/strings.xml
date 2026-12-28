@@ -1696,6 +1696,7 @@
     <string name="a11y_backspace">பேக்ஸ்பேஸ்</string>
     <string name="structure_null">நல்</string>
     <string name="structure_empty_group">காலி குரூப்</string>
+  <string name="adjustment_block">சரிசெய்தல் தொகுதி</string>
     <string name="structure_asset_project">அசெட் / ப்ராஜெக்ட்</string>
     <string name="structure_import_svg">SVG இம்போர்ட்</string>
     <string name="structure_svg_unreadable">SVG ஃபைலைப் படிக்க முடியவில்லை.</string>
