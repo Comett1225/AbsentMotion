@@ -182,6 +182,30 @@ def scene_color(element, attr="value", default=None):
     return hex_color(element.get(attr, default or "#ffffffff"))
 
 
+_TILE_CACHE = {}
+_MEDIA_CACHE = {}
+_PIL_CLASSES = None
+
+
+def _pil_classes():
+    global _PIL_CLASSES
+    if _PIL_CLASSES is None:
+        _PIL_CLASSES = pil()
+    return _PIL_CLASSES
+
+
+def _media_image(path):
+    stamp = path.stat()
+    key = (str(path), stamp.st_mtime_ns, stamp.st_size)
+    image = _MEDIA_CACHE.get(key)
+    if image is None:
+        if len(_MEDIA_CACHE) >= 32:
+            _MEDIA_CACHE.clear()
+        image = open_image(path).convert("RGBA")
+        _MEDIA_CACHE[key] = image
+    return image
+
+
 _FONT_CACHE = {}
 
 
@@ -206,7 +230,7 @@ def _layer_active(layer, t_ms):
 def _paint_layer(root, canvas, draw, layer, t_ms, fps, ox, oy, s, alpha_mul, center):
     if layer.get("hidden") == "true" or not _layer_active(layer, t_ms):
         return
-    Image, ImageDraw, ImageFont, _, _ = pil()
+    Image, ImageDraw, ImageFont, _, _ = _pil_classes()
     attrs = transform_at(layer, t_ms, fps)
     loc = as_numbers(attrs.get("location"), 3, [center[0], center[1], 0])
     sc = as_numbers(attrs.get("scale"), 2, [1.0, 1.0])
@@ -279,7 +303,7 @@ def _paint_layer(root, canvas, draw, layer, t_ms, fps, ox, oy, s, alpha_mul, cen
         local = root / uri if uri else None
         if local and local.exists():
             try:
-                media_image = open_image(local).convert("RGBA")
+                media_image = _media_image(local)
                 size_prop = next((prop for prop in layer.findall("property") if prop.get("name") == "size"), None)
                 size_numbers = as_numbers(size_prop.get("value") if size_prop is not None else None, 2, [200, 200])
                 target_w = max(1, int(size_numbers[0] * ks))
@@ -307,17 +331,23 @@ def _paint_layer(root, canvas, draw, layer, t_ms, fps, ox, oy, s, alpha_mul, cen
             return
         tile_w = int(math.ceil(w)) + 4
         tile_h = int(math.ceil(h)) + 4
-        tile = Image.new("RGBA", (tile_w, tile_h), (0, 0, 0, 0))
-        tdraw = ImageDraw.Draw(tile)
-        _shape_on(tdraw, kind, [tile_w / 2 - w / 2, tile_h / 2 - h / 2, tile_w / 2 + w / 2, tile_h / 2 + h / 2], color, w, h)
-        if rot:
-            angle = rot % 360.0
-            if angle == int(angle) and int(angle) % 90 == 0:
-                turns = {0.0: None, 90.0: Image.ROTATE_90_COUNTERCLOCKWISE, 180.0: Image.ROTATE_180, 270.0: Image.ROTATE_90_CLOCKWISE}[angle]
-                if turns is not None:
-                    tile = tile.transpose(turns)
-            else:
-                tile = tile.rotate(rot, expand=True, resample=Image.BILINEAR)
+        cache_key = (kind, round(w, 2), round(h, 2), color, round(float(rot), 3), tile_w, tile_h)
+        tile = _TILE_CACHE.get(cache_key)
+        if tile is None:
+            tile = Image.new("RGBA", (tile_w, tile_h), (0, 0, 0, 0))
+            tdraw = ImageDraw.Draw(tile)
+            _shape_on(tdraw, kind, [tile_w / 2 - w / 2, tile_h / 2 - h / 2, tile_w / 2 + w / 2, tile_h / 2 + h / 2], color, w, h)
+            if rot:
+                angle = rot % 360.0
+                if angle == int(angle) and int(angle) % 90 == 0:
+                    turns = {0.0: None, 90.0: Image.ROTATE_90_COUNTERCLOCKWISE, 180.0: Image.ROTATE_180, 270.0: Image.ROTATE_90_CLOCKWISE}[angle]
+                    if turns is not None:
+                        tile = tile.transpose(turns)
+                else:
+                    tile = tile.rotate(rot, expand=True, resample=Image.BILINEAR)
+            if len(_TILE_CACHE) >= 512:
+                _TILE_CACHE.clear()
+            _TILE_CACHE[cache_key] = tile
         canvas.alpha_composite(tile, (int(cx - tile.width / 2), int(cy - tile.height / 2)))
     else:
         if cx + w / 2 < 0 or cy + h / 2 < 0 or cx - w / 2 > canvas.width or cy - h / 2 > canvas.height:

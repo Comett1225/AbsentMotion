@@ -147,7 +147,7 @@ def export_scene_frames(root, args):
         index, when = item
         image = render_scene(root, scene, when, max_side=max_side)
         frame_path = target / f"frame_{index:05d}.png"
-        image.save(frame_path)
+        image.save(frame_path, compress_level=1)
         return index, image.width, image.height
 
     done = []
