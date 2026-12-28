@@ -468,7 +468,7 @@ internal class AddedEffectImport(private val context: Context, private val getEn
     } catch (e: CancellationException) {
         throw e
     } catch (_: Exception) {
-        effects.map { AddedEffectPreview(it, false, null) }
+        effects.map { AddedEffectPreview(it, true, null) }
     }
 
     private suspend fun installWorking(working: List<AddedEffectPreview>, newerOnly: Boolean = false): Boolean = try {

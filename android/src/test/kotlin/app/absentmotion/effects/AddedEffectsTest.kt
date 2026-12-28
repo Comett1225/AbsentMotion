@@ -426,4 +426,44 @@ class AddedEffectsTest {
             readAddedEffectEntries("pack.abmfx", many.inputStream(), temp.root, official = true)
         }
     }
+
+    @Test fun aBrokenShaderInTheMiddleDoesNotStopTheRestOfThePack() {
+        val store = AddedEffectStore(temp.root)
+        val first = read(effect("first").put("author", "A Painter"))
+        val bad = read(effect("bad").put("author", "A Painter"))
+        val last = read(effect("last").put("author", "A Painter"))
+        val (result, saved) = EffectCatalog().changeAddedEffects(store, listOf(
+            AddedEffectPreview(first, true, null),
+            AddedEffectPreview(bad, true, null),
+            AddedEffectPreview(last, true, null),
+        ), null, load = { xml -> if ("user.a-painter.bad" in xml) "shader error: bad" else "ok" })
+        assertTrue(saved)
+        assertEquals(setOf(first.definition.id, last.definition.id), result.definitions.map { it.id }.toSet())
+        assertEquals(setOf(first.definition.id, last.definition.id), store.definitions().map { it.id }.toSet())
+        assertNull(store.pendingEffect())
+    }
+
+    @Test fun aPackWithACrashingEffectStillOpensAfterRestart() {
+        val fake = FakePrefs()
+        val store = AddedEffectStore(temp.root, fake.prefs)
+        val effects = List(24) { i -> read(effect("e$i").put("author", "A Painter")) }
+        store.putAll(effects.map { AddedEffectPreview(it, true, null) })
+        effects.forEach { store.markGood(it.definition.key) }
+        val crashAt = effects[7].definition.key
+        store.markPending(crashAt)
+        val next = AddedEffectStore(temp.root, fake.prefs)
+        assertEquals(crashAt, next.quarantinePending())
+        val remaining = next.definitions().map { it.id }
+        assertEquals(23, remaining.size)
+        assertFalse(effects[7].definition.id in remaining)
+        assertFalse(crashAt in next.goodEffects())
+        assertNull(next.pendingEffect())
+        remaining.forEachIndexed { i, id ->
+            val key = id.removePrefix(AddedEffectPrefix)
+            next.markPending(key)
+            next.markGood(key)
+        }
+        assertNull(next.pendingEffect())
+        assertEquals(remaining, next.definitions().map { it.id })
+    }
 }

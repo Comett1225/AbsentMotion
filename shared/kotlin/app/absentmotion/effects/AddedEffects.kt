@@ -428,15 +428,21 @@ internal fun EffectCatalog.changeAddedEffects(
         preview.works && (!newerOnly || (effect.addedVersion > (find(effect.id)?.addedVersion ?: 0L) && sameAddedAuthor(effect)))
     }.associateBy { it.effect.definition.id }.values.toList()
     val loaded = mutableListOf<EffectDefinition>()
+    val accepted = mutableListOf<AddedEffectPreview>()
     val saved = runCatching {
         for (preview in working) {
             val effect = preview.effect.definition
-            loaded += effect
             store.markPending(effect.key)
-            check(load(effect.runtimeXml()).substringBefore('\n') == "ok")
+            if (load(effect.runtimeXml()).substringBefore('\n') != "ok") {
+                store.clearPendingIf(effect.key)
+                continue
+            }
+            loaded += effect
+            accepted += preview
             store.markGood(effect.key)
         }
-        store.putAll(working)
+        require(accepted.isNotEmpty() || working.isEmpty())
+        store.putAll(accepted)
         loaded.forEach { statuses[it.id] = "ok" }
     }
     if (saved.isFailure) {
