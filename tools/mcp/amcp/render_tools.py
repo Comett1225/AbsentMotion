@@ -302,14 +302,23 @@ def _paint_layer(root, canvas, draw, layer, t_ms, fps, ox, oy, s, alpha_mul, cen
     color = (fill[0], fill[1], fill[2], int(fill[3] * alpha))
     kind = (layer.get("s") or ".rect").lstrip(".")
     if rot or alpha < 1.0:
-        side = int(math.ceil(math.hypot(w, h))) + 4
-        if cx + side / 2 < 0 or cy + side / 2 < 0 or cx - side / 2 > canvas.width or cy - side / 2 > canvas.height:
+        reach = math.hypot(w, h) / 2 if rot else max(w, h) / 2
+        if cx + reach < 0 or cy + reach < 0 or cx - reach > canvas.width or cy - reach > canvas.height:
             return
-        tile = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+        tile_w = int(math.ceil(w)) + 4
+        tile_h = int(math.ceil(h)) + 4
+        tile = Image.new("RGBA", (tile_w, tile_h), (0, 0, 0, 0))
         tdraw = ImageDraw.Draw(tile)
-        _shape_on(tdraw, kind, [side / 2 - w / 2, side / 2 - h / 2, side / 2 + w / 2, side / 2 + h / 2], color, w, h)
-        tile = tile.rotate(rot, resample=Image.BICUBIC)
-        canvas.alpha_composite(tile, (int(cx - side / 2), int(cy - side / 2)))
+        _shape_on(tdraw, kind, [tile_w / 2 - w / 2, tile_h / 2 - h / 2, tile_w / 2 + w / 2, tile_h / 2 + h / 2], color, w, h)
+        if rot:
+            angle = rot % 360.0
+            if angle == int(angle) and int(angle) % 90 == 0:
+                turns = {0.0: None, 90.0: Image.ROTATE_90_COUNTERCLOCKWISE, 180.0: Image.ROTATE_180, 270.0: Image.ROTATE_90_CLOCKWISE}[angle]
+                if turns is not None:
+                    tile = tile.transpose(turns)
+            else:
+                tile = tile.rotate(rot, expand=True, resample=Image.BILINEAR)
+        canvas.alpha_composite(tile, (int(cx - tile.width / 2), int(cy - tile.height / 2)))
     else:
         if cx + w / 2 < 0 or cy + h / 2 < 0 or cx - w / 2 > canvas.width or cy - h / 2 > canvas.height:
             return
