@@ -5101,6 +5101,7707 @@ class NewToolsTest(unittest.TestCase):
     def test_fx_strong_tablet3d(self):
         self._probe("fx.strong_tablet3d", {}, "tolerant")
 
+    def test_audio_wav_fade_in(self):
+        self._probe("audio.wav_fade_in", {}, "tolerant")
+
+    def test_audio_wav_fade_out(self):
+        self._probe("audio.wav_fade_out", {}, "tolerant")
+
+    def test_audio_wav_gain_150(self):
+        self._probe("audio.wav_gain_150", {}, "tolerant")
+
+    def test_audio_wav_gain_200(self):
+        self._probe("audio.wav_gain_200", {}, "tolerant")
+
+    def test_audio_wav_gain_50(self):
+        self._probe("audio.wav_gain_50", {}, "tolerant")
+
+    def test_audio_wav_mono(self):
+        self._probe("audio.wav_mono", {}, "tolerant")
+
+    def test_audio_wav_normalize(self):
+        self._probe("audio.wav_normalize", {}, "tolerant")
+
+    def test_audio_wav_reverse(self):
+        self._probe("audio.wav_reverse", {}, "tolerant")
+
+    def test_audio_wav_speed_200(self):
+        self._probe("audio.wav_speed_200", {}, "tolerant")
+
+    def test_audio_wav_speed_50(self):
+        self._probe("audio.wav_speed_50", {}, "tolerant")
+
+    def test_fxp_advancedchromakey_c1color(self):
+        self._probe("fxp.advancedchromakey_c1color", {}, "tolerant")
+
+    def test_fxp_advancedchromakey_c1feather(self):
+        self._probe("fxp.advancedchromakey_c1feather", {}, "tolerant")
+
+    def test_fxp_advancedchromakey_c1luma(self):
+        self._probe("fxp.advancedchromakey_c1luma", {}, "tolerant")
+
+    def test_fxp_advancedchromakey_c1mode(self):
+        self._probe("fxp.advancedchromakey_c1mode", {}, "tolerant")
+
+    def test_fxp_advancedchromakey_c1threshold(self):
+        self._probe("fxp.advancedchromakey_c1threshold", {}, "tolerant")
+
+    def test_fxp_advancedchromakey_c2color(self):
+        self._probe("fxp.advancedchromakey_c2color", {}, "tolerant")
+
+    def test_fxp_advancedchromakey_c2feather(self):
+        self._probe("fxp.advancedchromakey_c2feather", {}, "tolerant")
+
+    def test_fxp_advancedchromakey_c2luma(self):
+        self._probe("fxp.advancedchromakey_c2luma", {}, "tolerant")
+
+    def test_fxp_advancedchromakey_c2mode(self):
+        self._probe("fxp.advancedchromakey_c2mode", {}, "tolerant")
+
+    def test_fxp_advancedchromakey_c2threshold(self):
+        self._probe("fxp.advancedchromakey_c2threshold", {}, "tolerant")
+
+    def test_fxp_advancedchromakey_c3active(self):
+        self._probe("fxp.advancedchromakey_c3active", {}, "tolerant")
+
+    def test_fxp_advancedchromakey_c3color(self):
+        self._probe("fxp.advancedchromakey_c3color", {}, "tolerant")
+
+    def test_fxp_advancedchromakey_c3feather(self):
+        self._probe("fxp.advancedchromakey_c3feather", {}, "tolerant")
+
+    def test_fxp_advancedchromakey_c3luma(self):
+        self._probe("fxp.advancedchromakey_c3luma", {}, "tolerant")
+
+    def test_fxp_advancedchromakey_c3mode(self):
+        self._probe("fxp.advancedchromakey_c3mode", {}, "tolerant")
+
+    def test_fxp_advancedchromakey_c3threshold(self):
+        self._probe("fxp.advancedchromakey_c3threshold", {}, "tolerant")
+
+    def test_fxp_advancedchromakey_c4active(self):
+        self._probe("fxp.advancedchromakey_c4active", {}, "tolerant")
+
+    def test_fxp_advancedchromakey_c4color(self):
+        self._probe("fxp.advancedchromakey_c4color", {}, "tolerant")
+
+    def test_fxp_advancedchromakey_c4feather(self):
+        self._probe("fxp.advancedchromakey_c4feather", {}, "tolerant")
+
+    def test_fxp_advancedchromakey_c4luma(self):
+        self._probe("fxp.advancedchromakey_c4luma", {}, "tolerant")
+
+    def test_fxp_advancedchromakey_c4mode(self):
+        self._probe("fxp.advancedchromakey_c4mode", {}, "tolerant")
+
+    def test_fxp_advancedchromakey_c4threshold(self):
+        self._probe("fxp.advancedchromakey_c4threshold", {}, "tolerant")
+
+    def test_fxp_advancedchromakey_showmask(self):
+        self._probe("fxp.advancedchromakey_showmask", {}, "tolerant")
+
+    def test_fxp_ascii_background(self):
+        self._probe("fxp.ascii_background", {}, "tolerant")
+
+    def test_fxp_ascii_brightness(self):
+        self._probe("fxp.ascii_brightness", {}, "tolerant")
+
+    def test_fxp_ascii_cell(self):
+        self._probe("fxp.ascii_cell", {}, "tolerant")
+
+    def test_fxp_ascii_charset(self):
+        self._probe("fxp.ascii_charset", {}, "tolerant")
+
+    def test_fxp_ascii_colormode(self):
+        self._probe("fxp.ascii_colormode", {}, "tolerant")
+
+    def test_fxp_ascii_contrast(self):
+        self._probe("fxp.ascii_contrast", {}, "tolerant")
+
+    def test_fxp_ascii_edges(self):
+        self._probe("fxp.ascii_edges", {}, "tolerant")
+
+    def test_fxp_ascii_invert(self):
+        self._probe("fxp.ascii_invert", {}, "tolerant")
+
+    def test_fxp_ascii_textcolor(self):
+        self._probe("fxp.ascii_textcolor", {}, "tolerant")
+
+    def test_fxp_audioreact_attack(self):
+        self._probe("fxp.audioreact_attack", {}, "tolerant")
+
+    def test_fxp_audioreact_band(self):
+        self._probe("fxp.audioreact_band", {}, "tolerant")
+
+    def test_fxp_audioreact_fade(self):
+        self._probe("fxp.audioreact_fade", {}, "tolerant")
+
+    def test_fxp_audioreact_move(self):
+        self._probe("fxp.audioreact_move", {}, "tolerant")
+
+    def test_fxp_audioreact_release(self):
+        self._probe("fxp.audioreact_release", {}, "tolerant")
+
+    def test_fxp_audioreact_rotation(self):
+        self._probe("fxp.audioreact_rotation", {}, "tolerant")
+
+    def test_fxp_audioreact_scale(self):
+        self._probe("fxp.audioreact_scale", {}, "tolerant")
+
+    def test_fxp_audioreact_shake(self):
+        self._probe("fxp.audioreact_shake", {}, "tolerant")
+
+    def test_fxp_audioreact_threshold(self):
+        self._probe("fxp.audioreact_threshold", {}, "tolerant")
+
+    def test_fxp_audiospectrum_across(self):
+        self._probe("fxp.audiospectrum_across", {}, "tolerant")
+
+    def test_fxp_audiospectrum_color1(self):
+        self._probe("fxp.audiospectrum_color1", {}, "tolerant")
+
+    def test_fxp_audiospectrum_color2(self):
+        self._probe("fxp.audiospectrum_color2", {}, "tolerant")
+
+    def test_fxp_audiospectrum_count(self):
+        self._probe("fxp.audiospectrum_count", {}, "tolerant")
+
+    def test_fxp_audiospectrum_gap(self):
+        self._probe("fxp.audiospectrum_gap", {}, "tolerant")
+
+    def test_fxp_audiospectrum_height(self):
+        self._probe("fxp.audiospectrum_height", {}, "tolerant")
+
+    def test_fxp_audiospectrum_keep(self):
+        self._probe("fxp.audiospectrum_keep", {}, "tolerant")
+
+    def test_fxp_audiospectrum_radius(self):
+        self._probe("fxp.audiospectrum_radius", {}, "tolerant")
+
+    def test_fxp_audiospectrum_rest(self):
+        self._probe("fxp.audiospectrum_rest", {}, "tolerant")
+
+    def test_fxp_audiospectrum_sensitivity(self):
+        self._probe("fxp.audiospectrum_sensitivity", {}, "tolerant")
+
+    def test_fxp_audiospectrum_smoothing(self):
+        self._probe("fxp.audiospectrum_smoothing", {}, "tolerant")
+
+    def test_fxp_audiospectrum_style(self):
+        self._probe("fxp.audiospectrum_style", {}, "tolerant")
+
+    def test_fxp_autoshake_alight(self):
+        self._probe("fxp.autoshake_alight", {}, "tolerant")
+
+    def test_fxp_autoshake_angle(self):
+        self._probe("fxp.autoshake_angle", {}, "tolerant")
+
+    def test_fxp_autoshake_evolution(self):
+        self._probe("fxp.autoshake_evolution", {}, "tolerant")
+
+    def test_fxp_autoshake_frequency(self):
+        self._probe("fxp.autoshake_frequency", {}, "tolerant")
+
+    def test_fxp_autoshake_magnitude(self):
+        self._probe("fxp.autoshake_magnitude", {}, "tolerant")
+
+    def test_fxp_autoshake_seed(self):
+        self._probe("fxp.autoshake_seed", {}, "tolerant")
+
+    def test_fxp_autoshake_slack(self):
+        self._probe("fxp.autoshake_slack", {}, "tolerant")
+
+    def test_fxp_autoshake_style(self):
+        self._probe("fxp.autoshake_style", {}, "tolerant")
+
+    def test_fxp_autoshake_zshake(self):
+        self._probe("fxp.autoshake_zshake", {}, "tolerant")
+
+    def test_fxp_backdrop_mix(self):
+        self._probe("fxp.backdrop_mix", {}, "tolerant")
+
+    def test_fxp_backdrop_spill(self):
+        self._probe("fxp.backdrop_spill", {}, "tolerant")
+
+    def test_fxp_beatblur_beats(self):
+        self._probe("fxp.beatblur_beats", {}, "tolerant")
+
+    def test_fxp_beatblur_bpm(self):
+        self._probe("fxp.beatblur_bpm", {}, "tolerant")
+
+    def test_fxp_beatblur_decay(self):
+        self._probe("fxp.beatblur_decay", {}, "tolerant")
+
+    def test_fxp_beatblur_offset(self):
+        self._probe("fxp.beatblur_offset", {}, "tolerant")
+
+    def test_fxp_beatblur_strength(self):
+        self._probe("fxp.beatblur_strength", {}, "tolerant")
+
+    def test_fxp_beatflash_beats(self):
+        self._probe("fxp.beatflash_beats", {}, "tolerant")
+
+    def test_fxp_beatflash_bpm(self):
+        self._probe("fxp.beatflash_bpm", {}, "tolerant")
+
+    def test_fxp_beatflash_color(self):
+        self._probe("fxp.beatflash_color", {}, "tolerant")
+
+    def test_fxp_beatflash_decay(self):
+        self._probe("fxp.beatflash_decay", {}, "tolerant")
+
+    def test_fxp_beatflash_offset(self):
+        self._probe("fxp.beatflash_offset", {}, "tolerant")
+
+    def test_fxp_beatflash_strength(self):
+        self._probe("fxp.beatflash_strength", {}, "tolerant")
+
+    def test_fxp_beatglitch_beats(self):
+        self._probe("fxp.beatglitch_beats", {}, "tolerant")
+
+    def test_fxp_beatglitch_bpm(self):
+        self._probe("fxp.beatglitch_bpm", {}, "tolerant")
+
+    def test_fxp_beatglitch_decay(self):
+        self._probe("fxp.beatglitch_decay", {}, "tolerant")
+
+    def test_fxp_beatglitch_offset(self):
+        self._probe("fxp.beatglitch_offset", {}, "tolerant")
+
+    def test_fxp_beatglitch_slices(self):
+        self._probe("fxp.beatglitch_slices", {}, "tolerant")
+
+    def test_fxp_beatglitch_strength(self):
+        self._probe("fxp.beatglitch_strength", {}, "tolerant")
+
+    def test_fxp_beatglow_beats(self):
+        self._probe("fxp.beatglow_beats", {}, "tolerant")
+
+    def test_fxp_beatglow_blur(self):
+        self._probe("fxp.beatglow_blur", {}, "tolerant")
+
+    def test_fxp_beatglow_bpm(self):
+        self._probe("fxp.beatglow_bpm", {}, "tolerant")
+
+    def test_fxp_beatglow_color(self):
+        self._probe("fxp.beatglow_color", {}, "tolerant")
+
+    def test_fxp_beatglow_decay(self):
+        self._probe("fxp.beatglow_decay", {}, "tolerant")
+
+    def test_fxp_beatglow_offset(self):
+        self._probe("fxp.beatglow_offset", {}, "tolerant")
+
+    def test_fxp_beatglow_strength(self):
+        self._probe("fxp.beatglow_strength", {}, "tolerant")
+
+    def test_fxp_beatglow_threshold(self):
+        self._probe("fxp.beatglow_threshold", {}, "tolerant")
+
+    def test_fxp_beatpulse_beats(self):
+        self._probe("fxp.beatpulse_beats", {}, "tolerant")
+
+    def test_fxp_beatpulse_bpm(self):
+        self._probe("fxp.beatpulse_bpm", {}, "tolerant")
+
+    def test_fxp_beatpulse_decay(self):
+        self._probe("fxp.beatpulse_decay", {}, "tolerant")
+
+    def test_fxp_beatpulse_offset(self):
+        self._probe("fxp.beatpulse_offset", {}, "tolerant")
+
+    def test_fxp_beatpulse_strength(self):
+        self._probe("fxp.beatpulse_strength", {}, "tolerant")
+
+    def test_fxp_beatrgbsplit_angle(self):
+        self._probe("fxp.beatrgbsplit_angle", {}, "tolerant")
+
+    def test_fxp_beatrgbsplit_beats(self):
+        self._probe("fxp.beatrgbsplit_beats", {}, "tolerant")
+
+    def test_fxp_beatrgbsplit_bpm(self):
+        self._probe("fxp.beatrgbsplit_bpm", {}, "tolerant")
+
+    def test_fxp_beatrgbsplit_decay(self):
+        self._probe("fxp.beatrgbsplit_decay", {}, "tolerant")
+
+    def test_fxp_beatrgbsplit_offset(self):
+        self._probe("fxp.beatrgbsplit_offset", {}, "tolerant")
+
+    def test_fxp_beatrgbsplit_strength(self):
+        self._probe("fxp.beatrgbsplit_strength", {}, "tolerant")
+
+    def test_fxp_beatrotate_beats(self):
+        self._probe("fxp.beatrotate_beats", {}, "tolerant")
+
+    def test_fxp_beatrotate_bpm(self):
+        self._probe("fxp.beatrotate_bpm", {}, "tolerant")
+
+    def test_fxp_beatrotate_decay(self):
+        self._probe("fxp.beatrotate_decay", {}, "tolerant")
+
+    def test_fxp_beatrotate_offset(self):
+        self._probe("fxp.beatrotate_offset", {}, "tolerant")
+
+    def test_fxp_beatrotate_strength(self):
+        self._probe("fxp.beatrotate_strength", {}, "tolerant")
+
+    def test_fxp_beatshake_beats(self):
+        self._probe("fxp.beatshake_beats", {}, "tolerant")
+
+    def test_fxp_beatshake_bpm(self):
+        self._probe("fxp.beatshake_bpm", {}, "tolerant")
+
+    def test_fxp_beatshake_decay(self):
+        self._probe("fxp.beatshake_decay", {}, "tolerant")
+
+    def test_fxp_beatshake_frequency(self):
+        self._probe("fxp.beatshake_frequency", {}, "tolerant")
+
+    def test_fxp_beatshake_offset(self):
+        self._probe("fxp.beatshake_offset", {}, "tolerant")
+
+    def test_fxp_beatshake_strength(self):
+        self._probe("fxp.beatshake_strength", {}, "tolerant")
+
+    def test_fxp_beatzoom_beats(self):
+        self._probe("fxp.beatzoom_beats", {}, "tolerant")
+
+    def test_fxp_beatzoom_bpm(self):
+        self._probe("fxp.beatzoom_bpm", {}, "tolerant")
+
+    def test_fxp_beatzoom_decay(self):
+        self._probe("fxp.beatzoom_decay", {}, "tolerant")
+
+    def test_fxp_beatzoom_offset(self):
+        self._probe("fxp.beatzoom_offset", {}, "tolerant")
+
+    def test_fxp_beatzoom_strength(self):
+        self._probe("fxp.beatzoom_strength", {}, "tolerant")
+
+    def test_fxp_bend_amount(self):
+        self._probe("fxp.bend_amount", {}, "tolerant")
+
+    def test_fxp_bend_before(self):
+        self._probe("fxp.bend_before", {}, "tolerant")
+
+    def test_fxp_bend_start(self):
+        self._probe("fxp.bend_start", {}, "tolerant")
+
+    def test_fxp_bend_tunehead(self):
+        self._probe("fxp.bend_tunehead", {}, "tolerant")
+
+    def test_fxp_bend_tunetail(self):
+        self._probe("fxp.bend_tunetail", {}, "tolerant")
+
+    def test_fxp_bitwisecorruption_amount(self):
+        self._probe("fxp.bitwisecorruption_amount", {}, "tolerant")
+
+    def test_fxp_bitwisecorruption_bits(self):
+        self._probe("fxp.bitwisecorruption_bits", {}, "tolerant")
+
+    def test_fxp_bitwisecorruption_blocksize(self):
+        self._probe("fxp.bitwisecorruption_blocksize", {}, "tolerant")
+
+    def test_fxp_bitwisecorruption_chromashift(self):
+        self._probe("fxp.bitwisecorruption_chromashift", {}, "tolerant")
+
+    def test_fxp_bitwisecorruption_coordxor(self):
+        self._probe("fxp.bitwisecorruption_coordxor", {}, "tolerant")
+
+    def test_fxp_bitwisecorruption_operation(self):
+        self._probe("fxp.bitwisecorruption_operation", {}, "tolerant")
+
+    def test_fxp_bitwisecorruption_quantize(self):
+        self._probe("fxp.bitwisecorruption_quantize", {}, "tolerant")
+
+    def test_fxp_bitwisecorruption_rate(self):
+        self._probe("fxp.bitwisecorruption_rate", {}, "tolerant")
+
+    def test_fxp_bitwisecorruption_seed(self):
+        self._probe("fxp.bitwisecorruption_seed", {}, "tolerant")
+
+    def test_fxp_blink_frequency(self):
+        self._probe("fxp.blink_frequency", {}, "tolerant")
+
+    def test_fxp_blink_style(self):
+        self._probe("fxp.blink_style", {}, "tolerant")
+
+    def test_fxp_blockdissolve_blocksize(self):
+        self._probe("fxp.blockdissolve_blocksize", {}, "tolerant")
+
+    def test_fxp_blockdissolve_fade(self):
+        self._probe("fxp.blockdissolve_fade", {}, "tolerant")
+
+    def test_fxp_blockdissolve_offset(self):
+        self._probe("fxp.blockdissolve_offset", {}, "tolerant")
+
+    def test_fxp_blockdissolve_seed(self):
+        self._probe("fxp.blockdissolve_seed", {}, "tolerant")
+
+    def test_fxp_blockdissolve_strength(self):
+        self._probe("fxp.blockdissolve_strength", {}, "tolerant")
+
+    def test_fxp_blockdissolve_stretch(self):
+        self._probe("fxp.blockdissolve_stretch", {}, "tolerant")
+
+    def test_fxp_blocknoise_blocksize(self):
+        self._probe("fxp.blocknoise_blocksize", {}, "tolerant")
+
+    def test_fxp_blocknoise_extremes(self):
+        self._probe("fxp.blocknoise_extremes", {}, "tolerant")
+
+    def test_fxp_blocknoise_freeze(self):
+        self._probe("fxp.blocknoise_freeze", {}, "tolerant")
+
+    def test_fxp_blocknoise_mono(self):
+        self._probe("fxp.blocknoise_mono", {}, "tolerant")
+
+    def test_fxp_blocknoise_offset(self):
+        self._probe("fxp.blocknoise_offset", {}, "tolerant")
+
+    def test_fxp_blocknoise_seed(self):
+        self._probe("fxp.blocknoise_seed", {}, "tolerant")
+
+    def test_fxp_blocknoise_strength(self):
+        self._probe("fxp.blocknoise_strength", {}, "tolerant")
+
+    def test_fxp_blocknoise_stretch(self):
+        self._probe("fxp.blocknoise_stretch", {}, "tolerant")
+
+    def test_fxp_blur_iterations(self):
+        self._probe("fxp.blur_iterations", {}, "tolerant")
+
+    def test_fxp_blur_shape(self):
+        self._probe("fxp.blur_shape", {}, "tolerant")
+
+    def test_fxp_blur_strength(self):
+        self._probe("fxp.blur_strength", {}, "tolerant")
+
+    def test_fxp_blur_style(self):
+        self._probe("fxp.blur_style", {}, "tolerant")
+
+    def test_fxp_bones_damping(self):
+        self._probe("fxp.bones_damping", {}, "tolerant")
+
+    def test_fxp_bones_detail(self):
+        self._probe("fxp.bones_detail", {}, "tolerant")
+
+    def test_fxp_bones_drag(self):
+        self._probe("fxp.bones_drag", {}, "tolerant")
+
+    def test_fxp_bones_gravity(self):
+        self._probe("fxp.bones_gravity", {}, "tolerant")
+
+    def test_fxp_bones_limit(self):
+        self._probe("fxp.bones_limit", {}, "tolerant")
+
+    def test_fxp_bones_physics(self):
+        self._probe("fxp.bones_physics", {}, "tolerant")
+
+    def test_fxp_bones_reach(self):
+        self._probe("fxp.bones_reach", {}, "tolerant")
+
+    def test_fxp_bones_softness(self):
+        self._probe("fxp.bones_softness", {}, "tolerant")
+
+    def test_fxp_bones_stiffness(self):
+        self._probe("fxp.bones_stiffness", {}, "tolerant")
+
+    def test_fxp_bones_wind(self):
+        self._probe("fxp.bones_wind", {}, "tolerant")
+
+    def test_fxp_book3d_bend(self):
+        self._probe("fxp.book3d_bend", {}, "tolerant")
+
+    def test_fxp_book3d_closes(self):
+        self._probe("fxp.book3d_closes", {}, "tolerant")
+
+    def test_fxp_book3d_color(self):
+        self._probe("fxp.book3d_color", {}, "tolerant")
+
+    def test_fxp_book3d_fit(self):
+        self._probe("fxp.book3d_fit", {}, "tolerant")
+
+    def test_fxp_book3d_light(self):
+        self._probe("fxp.book3d_light", {}, "tolerant")
+
+    def test_fxp_book3d_margin(self):
+        self._probe("fxp.book3d_margin", {}, "tolerant")
+
+    def test_fxp_book3d_order(self):
+        self._probe("fxp.book3d_order", {}, "tolerant")
+
+    def test_fxp_book3d_page(self):
+        self._probe("fxp.book3d_page", {}, "tolerant")
+
+    def test_fxp_book3d_paper(self):
+        self._probe("fxp.book3d_paper", {}, "tolerant")
+
+    def test_fxp_book3d_perspective(self):
+        self._probe("fxp.book3d_perspective", {}, "tolerant")
+
+    def test_fxp_book3d_position(self):
+        self._probe("fxp.book3d_position", {}, "tolerant")
+
+    def test_fxp_book3d_ratio(self):
+        self._probe("fxp.book3d_ratio", {}, "tolerant")
+
+    def test_fxp_book3d_rotx(self):
+        self._probe("fxp.book3d_rotx", {}, "tolerant")
+
+    def test_fxp_book3d_roty(self):
+        self._probe("fxp.book3d_roty", {}, "tolerant")
+
+    def test_fxp_book3d_rotz(self):
+        self._probe("fxp.book3d_rotz", {}, "tolerant")
+
+    def test_fxp_book3d_scale(self):
+        self._probe("fxp.book3d_scale", {}, "tolerant")
+
+    def test_fxp_book3d_shading(self):
+        self._probe("fxp.book3d_shading", {}, "tolerant")
+
+    def test_fxp_book3d_shadow(self):
+        self._probe("fxp.book3d_shadow", {}, "tolerant")
+
+    def test_fxp_book3d_shape(self):
+        self._probe("fxp.book3d_shape", {}, "tolerant")
+
+    def test_fxp_book3d_shine(self):
+        self._probe("fxp.book3d_shine", {}, "tolerant")
+
+    def test_fxp_book3d_softness(self):
+        self._probe("fxp.book3d_softness", {}, "tolerant")
+
+    def test_fxp_book3d_spread(self):
+        self._probe("fxp.book3d_spread", {}, "tolerant")
+
+    def test_fxp_book3d_thickness(self):
+        self._probe("fxp.book3d_thickness", {}, "tolerant")
+
+    def test_fxp_box_alelev(self):
+        self._probe("fxp.box_alelev", {}, "tolerant")
+
+    def test_fxp_box_alight(self):
+        self._probe("fxp.box_alight", {}, "tolerant")
+
+    def test_fxp_box_allight(self):
+        self._probe("fxp.box_allight", {}, "tolerant")
+
+    def test_fxp_box_alz(self):
+        self._probe("fxp.box_alz", {}, "tolerant")
+
+    def test_fxp_box_ambient(self):
+        self._probe("fxp.box_ambient", {}, "tolerant")
+
+    def test_fxp_box_depth(self):
+        self._probe("fxp.box_depth", {}, "tolerant")
+
+    def test_fxp_box_facestyle(self):
+        self._probe("fxp.box_facestyle", {}, "tolerant")
+
+    def test_fxp_box_glossiness(self):
+        self._probe("fxp.box_glossiness", {}, "tolerant")
+
+    def test_fxp_box_height(self):
+        self._probe("fxp.box_height", {}, "tolerant")
+
+    def test_fxp_box_light(self):
+        self._probe("fxp.box_light", {}, "tolerant")
+
+    def test_fxp_box_lightcolor(self):
+        self._probe("fxp.box_lightcolor", {}, "tolerant")
+
+    def test_fxp_box_lightheight(self):
+        self._probe("fxp.box_lightheight", {}, "tolerant")
+
+    def test_fxp_box_lighting(self):
+        self._probe("fxp.box_lighting", {}, "tolerant")
+
+    def test_fxp_box_lightstyle(self):
+        self._probe("fxp.box_lightstyle", {}, "tolerant")
+
+    def test_fxp_box_orienta(self):
+        self._probe("fxp.box_orienta", {}, "tolerant")
+
+    def test_fxp_box_orientb(self):
+        self._probe("fxp.box_orientb", {}, "tolerant")
+
+    def test_fxp_box_orientg(self):
+        self._probe("fxp.box_orientg", {}, "tolerant")
+
+    def test_fxp_box_perspective(self):
+        self._probe("fxp.box_perspective", {}, "tolerant")
+
+    def test_fxp_box_position(self):
+        self._probe("fxp.box_position", {}, "tolerant")
+
+    def test_fxp_box_rotx(self):
+        self._probe("fxp.box_rotx", {}, "tolerant")
+
+    def test_fxp_box_roty(self):
+        self._probe("fxp.box_roty", {}, "tolerant")
+
+    def test_fxp_box_rotz(self):
+        self._probe("fxp.box_rotz", {}, "tolerant")
+
+    def test_fxp_box_scale(self):
+        self._probe("fxp.box_scale", {}, "tolerant")
+
+    def test_fxp_box_shading(self):
+        self._probe("fxp.box_shading", {}, "tolerant")
+
+    def test_fxp_box_shine(self):
+        self._probe("fxp.box_shine", {}, "tolerant")
+
+    def test_fxp_box_smoothing(self):
+        self._probe("fxp.box_smoothing", {}, "tolerant")
+
+    def test_fxp_box_texanchor(self):
+        self._probe("fxp.box_texanchor", {}, "tolerant")
+
+    def test_fxp_box_texangle(self):
+        self._probe("fxp.box_texangle", {}, "tolerant")
+
+    def test_fxp_box_texcrop(self):
+        self._probe("fxp.box_texcrop", {}, "tolerant")
+
+    def test_fxp_box_texmirror(self):
+        self._probe("fxp.box_texmirror", {}, "tolerant")
+
+    def test_fxp_box_texmode(self):
+        self._probe("fxp.box_texmode", {}, "tolerant")
+
+    def test_fxp_box_texoffset(self):
+        self._probe("fxp.box_texoffset", {}, "tolerant")
+
+    def test_fxp_box_texrepeatx(self):
+        self._probe("fxp.box_texrepeatx", {}, "tolerant")
+
+    def test_fxp_box_texrepeaty(self):
+        self._probe("fxp.box_texrepeaty", {}, "tolerant")
+
+    def test_fxp_box_textwirl(self):
+        self._probe("fxp.box_textwirl", {}, "tolerant")
+
+    def test_fxp_box_width(self):
+        self._probe("fxp.box_width", {}, "tolerant")
+
+    def test_fxp_boxblur_iterations(self):
+        self._probe("fxp.boxblur_iterations", {}, "tolerant")
+
+    def test_fxp_boxblur_scale(self):
+        self._probe("fxp.boxblur_scale", {}, "tolerant")
+
+    def test_fxp_boxblur_shape(self):
+        self._probe("fxp.boxblur_shape", {}, "tolerant")
+
+    def test_fxp_boxblur_strength(self):
+        self._probe("fxp.boxblur_strength", {}, "tolerant")
+
+    def test_fxp_boxblur_style(self):
+        self._probe("fxp.boxblur_style", {}, "tolerant")
+
+    def test_fxp_brightnesscontrast_brightness(self):
+        self._probe("fxp.brightnesscontrast_brightness", {}, "tolerant")
+
+    def test_fxp_brightnesscontrast_contrast(self):
+        self._probe("fxp.brightnesscontrast_contrast", {}, "tolerant")
+
+    def test_fxp_brightnesscontrast_style(self):
+        self._probe("fxp.brightnesscontrast_style", {}, "tolerant")
+
+    def test_fxp_brokenglass_crackbright(self):
+        self._probe("fxp.brokenglass_crackbright", {}, "tolerant")
+
+    def test_fxp_brokenglass_crackwidth(self):
+        self._probe("fxp.brokenglass_crackwidth", {}, "tolerant")
+
+    def test_fxp_brokenglass_debris(self):
+        self._probe("fxp.brokenglass_debris", {}, "tolerant")
+
+    def test_fxp_brokenglass_edges(self):
+        self._probe("fxp.brokenglass_edges", {}, "tolerant")
+
+    def test_fxp_brokenglass_force(self):
+        self._probe("fxp.brokenglass_force", {}, "tolerant")
+
+    def test_fxp_brokenglass_gravity(self):
+        self._probe("fxp.brokenglass_gravity", {}, "tolerant")
+
+    def test_fxp_brokenglass_impact(self):
+        self._probe("fxp.brokenglass_impact", {}, "tolerant")
+
+    def test_fxp_brokenglass_pieces(self):
+        self._probe("fxp.brokenglass_pieces", {}, "tolerant")
+
+    def test_fxp_brokenglass_progress(self):
+        self._probe("fxp.brokenglass_progress", {}, "tolerant")
+
+    def test_fxp_brokenglass_seed(self):
+        self._probe("fxp.brokenglass_seed", {}, "tolerant")
+
+    def test_fxp_brokenglass_spin(self):
+        self._probe("fxp.brokenglass_spin", {}, "tolerant")
+
+    def test_fxp_brokenglass_tilt(self):
+        self._probe("fxp.brokenglass_tilt", {}, "tolerant")
+
+    def test_fxp_bulge_amount(self):
+        self._probe("fxp.bulge_amount", {}, "tolerant")
+
+    def test_fxp_bulge_center(self):
+        self._probe("fxp.bulge_center", {}, "tolerant")
+
+    def test_fxp_bulge_curve(self):
+        self._probe("fxp.bulge_curve", {}, "tolerant")
+
+    def test_fxp_bulge_radius(self):
+        self._probe("fxp.bulge_radius", {}, "tolerant")
+
+    def test_fxp_bulge_reach(self):
+        self._probe("fxp.bulge_reach", {}, "tolerant")
+
+    def test_fxp_bumpmap2_ambient(self):
+        self._probe("fxp.bumpmap2_ambient", {}, "tolerant")
+
+    def test_fxp_bumpmap2_coloring(self):
+        self._probe("fxp.bumpmap2_coloring", {}, "tolerant")
+
+    def test_fxp_bumpmap2_height(self):
+        self._probe("fxp.bumpmap2_height", {}, "tolerant")
+
+    def test_fxp_bumpmap2_legacy(self):
+        self._probe("fxp.bumpmap2_legacy", {}, "tolerant")
+
+    def test_fxp_bumpmap2_lightcolor(self):
+        self._probe("fxp.bumpmap2_lightcolor", {}, "tolerant")
+
+    def test_fxp_bumpmap2_lightdepth(self):
+        self._probe("fxp.bumpmap2_lightdepth", {}, "tolerant")
+
+    def test_fxp_bumpmap2_lightdirection(self):
+        self._probe("fxp.bumpmap2_lightdirection", {}, "tolerant")
+
+    def test_fxp_bumpmap2_lightintensity(self):
+        self._probe("fxp.bumpmap2_lightintensity", {}, "tolerant")
+
+    def test_fxp_bumpmap2_mirror(self):
+        self._probe("fxp.bumpmap2_mirror", {}, "tolerant")
+
+    def test_fxp_bumpmap2_shine(self):
+        self._probe("fxp.bumpmap2_shine", {}, "tolerant")
+
+    def test_fxp_bumpmap2_shinecolor(self):
+        self._probe("fxp.bumpmap2_shinecolor", {}, "tolerant")
+
+    def test_fxp_bumpmap2_smoothing(self):
+        self._probe("fxp.bumpmap2_smoothing", {}, "tolerant")
+
+    def test_fxp_bumpmap2_spec(self):
+        self._probe("fxp.bumpmap2_spec", {}, "tolerant")
+
+    def test_fxp_bumpmap2_texture(self):
+        self._probe("fxp.bumpmap2_texture", {}, "tolerant")
+
+    def test_fxp_bumpmap2_textureangle(self):
+        self._probe("fxp.bumpmap2_textureangle", {}, "tolerant")
+
+    def test_fxp_bumpmap2_texturecolor(self):
+        self._probe("fxp.bumpmap2_texturecolor", {}, "tolerant")
+
+    def test_fxp_bumpmap2_texturecrop(self):
+        self._probe("fxp.bumpmap2_texturecrop", {}, "tolerant")
+
+    def test_fxp_bumpmap2_texturescale(self):
+        self._probe("fxp.bumpmap2_texturescale", {}, "tolerant")
+
+    def test_fxp_bumpmap2_texturestretch(self):
+        self._probe("fxp.bumpmap2_texturestretch", {}, "tolerant")
+
+    def test_fxp_bumpmap_ambient(self):
+        self._probe("fxp.bumpmap_ambient", {}, "tolerant")
+
+    def test_fxp_bumpmap_angle(self):
+        self._probe("fxp.bumpmap_angle", {}, "tolerant")
+
+    def test_fxp_bumpmap_height(self):
+        self._probe("fxp.bumpmap_height", {}, "tolerant")
+
+    def test_fxp_bumpmap_light(self):
+        self._probe("fxp.bumpmap_light", {}, "tolerant")
+
+    def test_fxp_bumpmap_shine(self):
+        self._probe("fxp.bumpmap_shine", {}, "tolerant")
+
+    def test_fxp_cartoon_color(self):
+        self._probe("fxp.cartoon_color", {}, "tolerant")
+
+    def test_fxp_cartoon_strength(self):
+        self._probe("fxp.cartoon_strength", {}, "tolerant")
+
+    def test_fxp_channelmixer_blue(self):
+        self._probe("fxp.channelmixer_blue", {}, "tolerant")
+
+    def test_fxp_channelmixer_gammablue(self):
+        self._probe("fxp.channelmixer_gammablue", {}, "tolerant")
+
+    def test_fxp_channelmixer_gammagreen(self):
+        self._probe("fxp.channelmixer_gammagreen", {}, "tolerant")
+
+    def test_fxp_channelmixer_gammared(self):
+        self._probe("fxp.channelmixer_gammared", {}, "tolerant")
+
+    def test_fxp_channelmixer_green(self):
+        self._probe("fxp.channelmixer_green", {}, "tolerant")
+
+    def test_fxp_channelmixer_offset(self):
+        self._probe("fxp.channelmixer_offset", {}, "tolerant")
+
+    def test_fxp_channelmixer_red(self):
+        self._probe("fxp.channelmixer_red", {}, "tolerant")
+
+    def test_fxp_channelremap_a(self):
+        self._probe("fxp.channelremap_a", {}, "tolerant")
+
+    def test_fxp_channelremap_b(self):
+        self._probe("fxp.channelremap_b", {}, "tolerant")
+
+    def test_fxp_channelremap_g(self):
+        self._probe("fxp.channelremap_g", {}, "tolerant")
+
+    def test_fxp_channelremap_r(self):
+        self._probe("fxp.channelremap_r", {}, "tolerant")
+
+    def test_fxp_channelremaphsv_a(self):
+        self._probe("fxp.channelremaphsv_a", {}, "tolerant")
+
+    def test_fxp_channelremaphsv_h(self):
+        self._probe("fxp.channelremaphsv_h", {}, "tolerant")
+
+    def test_fxp_channelremaphsv_s(self):
+        self._probe("fxp.channelremaphsv_s", {}, "tolerant")
+
+    def test_fxp_channelremaphsv_v(self):
+        self._probe("fxp.channelremaphsv_v", {}, "tolerant")
+
+    def test_fxp_checker_angle(self):
+        self._probe("fxp.checker_angle", {}, "tolerant")
+
+    def test_fxp_checker_cells(self):
+        self._probe("fxp.checker_cells", {}, "tolerant")
+
+    def test_fxp_checker_color(self):
+        self._probe("fxp.checker_color", {}, "tolerant")
+
+    def test_fxp_checker_offset(self):
+        self._probe("fxp.checker_offset", {}, "tolerant")
+
+    def test_fxp_checker_punch(self):
+        self._probe("fxp.checker_punch", {}, "tolerant")
+
+    def test_fxp_checker_screenspace(self):
+        self._probe("fxp.checker_screenspace", {}, "tolerant")
+
+    def test_fxp_checker_stretch(self):
+        self._probe("fxp.checker_stretch", {}, "tolerant")
+
+    def test_fxp_chromakey_defringe(self):
+        self._probe("fxp.chromakey_defringe", {}, "tolerant")
+
+    def test_fxp_chromakey_invert(self):
+        self._probe("fxp.chromakey_invert", {}, "tolerant")
+
+    def test_fxp_chromakey_key(self):
+        self._probe("fxp.chromakey_key", {}, "tolerant")
+
+    def test_fxp_chromakey_luma(self):
+        self._probe("fxp.chromakey_luma", {}, "tolerant")
+
+    def test_fxp_chromakey_softness(self):
+        self._probe("fxp.chromakey_softness", {}, "tolerant")
+
+    def test_fxp_chromakey_style(self):
+        self._probe("fxp.chromakey_style", {}, "tolerant")
+
+    def test_fxp_chromakey_tolerance(self):
+        self._probe("fxp.chromakey_tolerance", {}, "tolerant")
+
+    def test_fxp_chromaticzoomblur_amount(self):
+        self._probe("fxp.chromaticzoomblur_amount", {}, "tolerant")
+
+    def test_fxp_chromaticzoomblur_center(self):
+        self._probe("fxp.chromaticzoomblur_center", {}, "tolerant")
+
+    def test_fxp_chromaticzoomblur_sampling(self):
+        self._probe("fxp.chromaticzoomblur_sampling", {}, "tolerant")
+
+    def test_fxp_circularripple_center(self):
+        self._probe("fxp.circularripple_center", {}, "tolerant")
+
+    def test_fxp_circularripple_feather(self):
+        self._probe("fxp.circularripple_feather", {}, "tolerant")
+
+    def test_fxp_circularripple_frequency(self):
+        self._probe("fxp.circularripple_frequency", {}, "tolerant")
+
+    def test_fxp_circularripple_phase(self):
+        self._probe("fxp.circularripple_phase", {}, "tolerant")
+
+    def test_fxp_circularripple_radius(self):
+        self._probe("fxp.circularripple_radius", {}, "tolerant")
+
+    def test_fxp_circularripple_reach(self):
+        self._probe("fxp.circularripple_reach", {}, "tolerant")
+
+    def test_fxp_circularripple_strength(self):
+        self._probe("fxp.circularripple_strength", {}, "tolerant")
+
+    def test_fxp_clouds_color1(self):
+        self._probe("fxp.clouds_color1", {}, "tolerant")
+
+    def test_fxp_clouds_color2(self):
+        self._probe("fxp.clouds_color2", {}, "tolerant")
+
+    def test_fxp_clouds_contrast(self):
+        self._probe("fxp.clouds_contrast", {}, "tolerant")
+
+    def test_fxp_clouds_gain(self):
+        self._probe("fxp.clouds_gain", {}, "tolerant")
+
+    def test_fxp_clouds_intensity(self):
+        self._probe("fxp.clouds_intensity", {}, "tolerant")
+
+    def test_fxp_clouds_legacy(self):
+        self._probe("fxp.clouds_legacy", {}, "tolerant")
+
+    def test_fxp_clouds_octaves(self):
+        self._probe("fxp.clouds_octaves", {}, "tolerant")
+
+    def test_fxp_clouds_offset(self):
+        self._probe("fxp.clouds_offset", {}, "tolerant")
+
+    def test_fxp_clouds_parallax(self):
+        self._probe("fxp.clouds_parallax", {}, "tolerant")
+
+    def test_fxp_clouds_scale(self):
+        self._probe("fxp.clouds_scale", {}, "tolerant")
+
+    def test_fxp_clouds_seed(self):
+        self._probe("fxp.clouds_seed", {}, "tolerant")
+
+    def test_fxp_clouds_stretch(self):
+        self._probe("fxp.clouds_stretch", {}, "tolerant")
+
+    def test_fxp_cmykhalftone_alight(self):
+        self._probe("fxp.cmykhalftone_alight", {}, "tolerant")
+
+    def test_fxp_cmykhalftone_amount(self):
+        self._probe("fxp.cmykhalftone_amount", {}, "tolerant")
+
+    def test_fxp_cmykhalftone_angle(self):
+        self._probe("fxp.cmykhalftone_angle", {}, "tolerant")
+
+    def test_fxp_cmykhalftone_black(self):
+        self._probe("fxp.cmykhalftone_black", {}, "tolerant")
+
+    def test_fxp_cmykhalftone_phase(self):
+        self._probe("fxp.cmykhalftone_phase", {}, "tolerant")
+
+    def test_fxp_cmykhalftone_strength(self):
+        self._probe("fxp.cmykhalftone_strength", {}, "tolerant")
+
+    def test_fxp_cmykhalftone_style(self):
+        self._probe("fxp.cmykhalftone_style", {}, "tolerant")
+
+    def test_fxp_codedisintegration_background(self):
+        self._probe("fxp.codedisintegration_background", {}, "tolerant")
+
+    def test_fxp_codedisintegration_bandwidth(self):
+        self._probe("fxp.codedisintegration_bandwidth", {}, "tolerant")
+
+    def test_fxp_codedisintegration_cellsize(self):
+        self._probe("fxp.codedisintegration_cellsize", {}, "tolerant")
+
+    def test_fxp_codedisintegration_changerate(self):
+        self._probe("fxp.codedisintegration_changerate", {}, "tolerant")
+
+    def test_fxp_codedisintegration_codecolor(self):
+        self._probe("fxp.codedisintegration_codecolor", {}, "tolerant")
+
+    def test_fxp_codedisintegration_direction(self):
+        self._probe("fxp.codedisintegration_direction", {}, "tolerant")
+
+    def test_fxp_codedisintegration_fallspeed(self):
+        self._probe("fxp.codedisintegration_fallspeed", {}, "tolerant")
+
+    def test_fxp_codedisintegration_headglow(self):
+        self._probe("fxp.codedisintegration_headglow", {}, "tolerant")
+
+    def test_fxp_codedisintegration_keepcolor(self):
+        self._probe("fxp.codedisintegration_keepcolor", {}, "tolerant")
+
+    def test_fxp_codedisintegration_progress(self):
+        self._probe("fxp.codedisintegration_progress", {}, "tolerant")
+
+    def test_fxp_codedisintegration_seed(self):
+        self._probe("fxp.codedisintegration_seed", {}, "tolerant")
+
+    def test_fxp_codedisintegration_traillength(self):
+        self._probe("fxp.codedisintegration_traillength", {}, "tolerant")
+
+    def test_fxp_collider2d_fit(self):
+        self._probe("fxp.collider2d_fit", {}, "tolerant")
+
+    def test_fxp_collider2d_height(self):
+        self._probe("fxp.collider2d_height", {}, "tolerant")
+
+    def test_fxp_collider2d_shape(self):
+        self._probe("fxp.collider2d_shape", {}, "tolerant")
+
+    def test_fxp_collider2d_width(self):
+        self._probe("fxp.collider2d_width", {}, "tolerant")
+
+    def test_fxp_coloradjust_brightness(self):
+        self._probe("fxp.coloradjust_brightness", {}, "tolerant")
+
+    def test_fxp_coloradjust_contrast(self):
+        self._probe("fxp.coloradjust_contrast", {}, "tolerant")
+
+    def test_fxp_coloradjust_saturation(self):
+        self._probe("fxp.coloradjust_saturation", {}, "tolerant")
+
+    def test_fxp_coloradjust_vibrance(self):
+        self._probe("fxp.coloradjust_vibrance", {}, "tolerant")
+
+    def test_fxp_colorbalance_amount(self):
+        self._probe("fxp.colorbalance_amount", {}, "tolerant")
+
+    def test_fxp_colorbalance_highlights(self):
+        self._probe("fxp.colorbalance_highlights", {}, "tolerant")
+
+    def test_fxp_colorbalance_midtones(self):
+        self._probe("fxp.colorbalance_midtones", {}, "tolerant")
+
+    def test_fxp_colorbalance_shadows(self):
+        self._probe("fxp.colorbalance_shadows", {}, "tolerant")
+
+    def test_fxp_colorize_amount(self):
+        self._probe("fxp.colorize_amount", {}, "tolerant")
+
+    def test_fxp_colorize_hue(self):
+        self._probe("fxp.colorize_hue", {}, "tolerant")
+
+    def test_fxp_colorize_style(self):
+        self._probe("fxp.colorize_style", {}, "tolerant")
+
+    def test_fxp_colorwheels_gainamount(self):
+        self._probe("fxp.colorwheels_gainamount", {}, "tolerant")
+
+    def test_fxp_colorwheels_gainhue(self):
+        self._probe("fxp.colorwheels_gainhue", {}, "tolerant")
+
+    def test_fxp_colorwheels_gainlevel(self):
+        self._probe("fxp.colorwheels_gainlevel", {}, "tolerant")
+
+    def test_fxp_colorwheels_gammaamount(self):
+        self._probe("fxp.colorwheels_gammaamount", {}, "tolerant")
+
+    def test_fxp_colorwheels_gammahue(self):
+        self._probe("fxp.colorwheels_gammahue", {}, "tolerant")
+
+    def test_fxp_colorwheels_gammalevel(self):
+        self._probe("fxp.colorwheels_gammalevel", {}, "tolerant")
+
+    def test_fxp_colorwheels_liftamount(self):
+        self._probe("fxp.colorwheels_liftamount", {}, "tolerant")
+
+    def test_fxp_colorwheels_lifthue(self):
+        self._probe("fxp.colorwheels_lifthue", {}, "tolerant")
+
+    def test_fxp_colorwheels_liftlevel(self):
+        self._probe("fxp.colorwheels_liftlevel", {}, "tolerant")
+
+    def test_fxp_colorwheels_offsetamount(self):
+        self._probe("fxp.colorwheels_offsetamount", {}, "tolerant")
+
+    def test_fxp_colorwheels_offsethue(self):
+        self._probe("fxp.colorwheels_offsethue", {}, "tolerant")
+
+    def test_fxp_colorwheels_offsetlevel(self):
+        self._probe("fxp.colorwheels_offsetlevel", {}, "tolerant")
+
+    def test_fxp_colorwheels_style(self):
+        self._probe("fxp.colorwheels_style", {}, "tolerant")
+
+    def test_fxp_contourgradient_blur(self):
+        self._probe("fxp.contourgradient_blur", {}, "tolerant")
+
+    def test_fxp_contourgradient_color1(self):
+        self._probe("fxp.contourgradient_color1", {}, "tolerant")
+
+    def test_fxp_contourgradient_color2(self):
+        self._probe("fxp.contourgradient_color2", {}, "tolerant")
+
+    def test_fxp_contourgradient_fade(self):
+        self._probe("fxp.contourgradient_fade", {}, "tolerant")
+
+    def test_fxp_contourgradient_offset(self):
+        self._probe("fxp.contourgradient_offset", {}, "tolerant")
+
+    def test_fxp_contourgradient_spread(self):
+        self._probe("fxp.contourgradient_spread", {}, "tolerant")
+
+    def test_fxp_contourlines_blur(self):
+        self._probe("fxp.contourlines_blur", {}, "tolerant")
+
+    def test_fxp_contourlines_color(self):
+        self._probe("fxp.contourlines_color", {}, "tolerant")
+
+    def test_fxp_contourlines_count(self):
+        self._probe("fxp.contourlines_count", {}, "tolerant")
+
+    def test_fxp_contourlines_offset(self):
+        self._probe("fxp.contourlines_offset", {}, "tolerant")
+
+    def test_fxp_contourlines_phase(self):
+        self._probe("fxp.contourlines_phase", {}, "tolerant")
+
+    def test_fxp_contourlines_spread(self):
+        self._probe("fxp.contourlines_spread", {}, "tolerant")
+
+    def test_fxp_contourlines_width(self):
+        self._probe("fxp.contourlines_width", {}, "tolerant")
+
+    def test_fxp_contourstrips_alight(self):
+        self._probe("fxp.contourstrips_alight", {}, "tolerant")
+
+    def test_fxp_contourstrips_angle(self):
+        self._probe("fxp.contourstrips_angle", {}, "tolerant")
+
+    def test_fxp_contourstrips_color1(self):
+        self._probe("fxp.contourstrips_color1", {}, "tolerant")
+
+    def test_fxp_contourstrips_color2(self):
+        self._probe("fxp.contourstrips_color2", {}, "tolerant")
+
+    def test_fxp_contourstrips_count(self):
+        self._probe("fxp.contourstrips_count", {}, "tolerant")
+
+    def test_fxp_contourstrips_edgecolor(self):
+        self._probe("fxp.contourstrips_edgecolor", {}, "tolerant")
+
+    def test_fxp_contourstrips_height(self):
+        self._probe("fxp.contourstrips_height", {}, "tolerant")
+
+    def test_fxp_contourstrips_invert(self):
+        self._probe("fxp.contourstrips_invert", {}, "tolerant")
+
+    def test_fxp_contourstrips_light(self):
+        self._probe("fxp.contourstrips_light", {}, "tolerant")
+
+    def test_fxp_contourstrips_lightangle(self):
+        self._probe("fxp.contourstrips_lightangle", {}, "tolerant")
+
+    def test_fxp_contourstrips_phase(self):
+        self._probe("fxp.contourstrips_phase", {}, "tolerant")
+
+    def test_fxp_contourstrips_style(self):
+        self._probe("fxp.contourstrips_style", {}, "tolerant")
+
+    def test_fxp_contourstrips_thickness(self):
+        self._probe("fxp.contourstrips_thickness", {}, "tolerant")
+
+    def test_fxp_copies3d_countx(self):
+        self._probe("fxp.copies3d_countx", {}, "tolerant")
+
+    def test_fxp_copies3d_county(self):
+        self._probe("fxp.copies3d_county", {}, "tolerant")
+
+    def test_fxp_copies3d_countz(self):
+        self._probe("fxp.copies3d_countz", {}, "tolerant")
+
+    def test_fxp_copies3d_distancex(self):
+        self._probe("fxp.copies3d_distancex", {}, "tolerant")
+
+    def test_fxp_copies3d_distancey(self):
+        self._probe("fxp.copies3d_distancey", {}, "tolerant")
+
+    def test_fxp_copies3d_distancez(self):
+        self._probe("fxp.copies3d_distancez", {}, "tolerant")
+
+    def test_fxp_copies3d_mirrorx(self):
+        self._probe("fxp.copies3d_mirrorx", {}, "tolerant")
+
+    def test_fxp_copies3d_mirrory(self):
+        self._probe("fxp.copies3d_mirrory", {}, "tolerant")
+
+    def test_fxp_copies3d_mirrorz(self):
+        self._probe("fxp.copies3d_mirrorz", {}, "tolerant")
+
+    def test_fxp_copies3d_turnx(self):
+        self._probe("fxp.copies3d_turnx", {}, "tolerant")
+
+    def test_fxp_copies3d_turny(self):
+        self._probe("fxp.copies3d_turny", {}, "tolerant")
+
+    def test_fxp_copies3d_turnz(self):
+        self._probe("fxp.copies3d_turnz", {}, "tolerant")
+
+    def test_fxp_countupdown_add(self):
+        self._probe("fxp.countupdown_add", {}, "tolerant")
+
+    def test_fxp_countupdown_decimals(self):
+        self._probe("fxp.countupdown_decimals", {}, "tolerant")
+
+    def test_fxp_countupdown_multiply(self):
+        self._probe("fxp.countupdown_multiply", {}, "tolerant")
+
+    def test_fxp_countupdown_separator(self):
+        self._probe("fxp.countupdown_separator", {}, "tolerant")
+
+    def test_fxp_crop_bottom(self):
+        self._probe("fxp.crop_bottom", {}, "tolerant")
+
+    def test_fxp_crop_feather(self):
+        self._probe("fxp.crop_feather", {}, "tolerant")
+
+    def test_fxp_crop_left(self):
+        self._probe("fxp.crop_left", {}, "tolerant")
+
+    def test_fxp_crop_radius(self):
+        self._probe("fxp.crop_radius", {}, "tolerant")
+
+    def test_fxp_crop_right(self):
+        self._probe("fxp.crop_right", {}, "tolerant")
+
+    def test_fxp_crop_top(self):
+        self._probe("fxp.crop_top", {}, "tolerant")
+
+    def test_fxp_cross_alelev(self):
+        self._probe("fxp.cross_alelev", {}, "tolerant")
+
+    def test_fxp_cross_alight(self):
+        self._probe("fxp.cross_alight", {}, "tolerant")
+
+    def test_fxp_cross_allight(self):
+        self._probe("fxp.cross_allight", {}, "tolerant")
+
+    def test_fxp_cross_alz(self):
+        self._probe("fxp.cross_alz", {}, "tolerant")
+
+    def test_fxp_cross_ambient(self):
+        self._probe("fxp.cross_ambient", {}, "tolerant")
+
+    def test_fxp_cross_glossiness(self):
+        self._probe("fxp.cross_glossiness", {}, "tolerant")
+
+    def test_fxp_cross_keep(self):
+        self._probe("fxp.cross_keep", {}, "tolerant")
+
+    def test_fxp_cross_light(self):
+        self._probe("fxp.cross_light", {}, "tolerant")
+
+    def test_fxp_cross_lightcolor(self):
+        self._probe("fxp.cross_lightcolor", {}, "tolerant")
+
+    def test_fxp_cross_lightheight(self):
+        self._probe("fxp.cross_lightheight", {}, "tolerant")
+
+    def test_fxp_cross_lighting(self):
+        self._probe("fxp.cross_lighting", {}, "tolerant")
+
+    def test_fxp_cross_orienta(self):
+        self._probe("fxp.cross_orienta", {}, "tolerant")
+
+    def test_fxp_cross_orientb(self):
+        self._probe("fxp.cross_orientb", {}, "tolerant")
+
+    def test_fxp_cross_orientg(self):
+        self._probe("fxp.cross_orientg", {}, "tolerant")
+
+    def test_fxp_cross_perspective(self):
+        self._probe("fxp.cross_perspective", {}, "tolerant")
+
+    def test_fxp_cross_position(self):
+        self._probe("fxp.cross_position", {}, "tolerant")
+
+    def test_fxp_cross_reach(self):
+        self._probe("fxp.cross_reach", {}, "tolerant")
+
+    def test_fxp_cross_rotx(self):
+        self._probe("fxp.cross_rotx", {}, "tolerant")
+
+    def test_fxp_cross_roty(self):
+        self._probe("fxp.cross_roty", {}, "tolerant")
+
+    def test_fxp_cross_rotz(self):
+        self._probe("fxp.cross_rotz", {}, "tolerant")
+
+    def test_fxp_cross_scale(self):
+        self._probe("fxp.cross_scale", {}, "tolerant")
+
+    def test_fxp_cross_shading(self):
+        self._probe("fxp.cross_shading", {}, "tolerant")
+
+    def test_fxp_cross_shine(self):
+        self._probe("fxp.cross_shine", {}, "tolerant")
+
+    def test_fxp_cross_smoothing(self):
+        self._probe("fxp.cross_smoothing", {}, "tolerant")
+
+    def test_fxp_cross_style(self):
+        self._probe("fxp.cross_style", {}, "tolerant")
+
+    def test_fxp_cross_texanchor(self):
+        self._probe("fxp.cross_texanchor", {}, "tolerant")
+
+    def test_fxp_cross_texangle(self):
+        self._probe("fxp.cross_texangle", {}, "tolerant")
+
+    def test_fxp_cross_texcrop(self):
+        self._probe("fxp.cross_texcrop", {}, "tolerant")
+
+    def test_fxp_cross_texmirror(self):
+        self._probe("fxp.cross_texmirror", {}, "tolerant")
+
+    def test_fxp_cross_texmode(self):
+        self._probe("fxp.cross_texmode", {}, "tolerant")
+
+    def test_fxp_cross_texoffset(self):
+        self._probe("fxp.cross_texoffset", {}, "tolerant")
+
+    def test_fxp_cross_texrepeatx(self):
+        self._probe("fxp.cross_texrepeatx", {}, "tolerant")
+
+    def test_fxp_cross_texrepeaty(self):
+        self._probe("fxp.cross_texrepeaty", {}, "tolerant")
+
+    def test_fxp_cross_textwirl(self):
+        self._probe("fxp.cross_textwirl", {}, "tolerant")
+
+    def test_fxp_cross_thickness(self):
+        self._probe("fxp.cross_thickness", {}, "tolerant")
+
+    def test_fxp_cube_aldepth(self):
+        self._probe("fxp.cube_aldepth", {}, "tolerant")
+
+    def test_fxp_cube_alelev(self):
+        self._probe("fxp.cube_alelev", {}, "tolerant")
+
+    def test_fxp_cube_alheight(self):
+        self._probe("fxp.cube_alheight", {}, "tolerant")
+
+    def test_fxp_cube_allight(self):
+        self._probe("fxp.cube_allight", {}, "tolerant")
+
+    def test_fxp_cube_alshading(self):
+        self._probe("fxp.cube_alshading", {}, "tolerant")
+
+    def test_fxp_cube_alz(self):
+        self._probe("fxp.cube_alz", {}, "tolerant")
+
+    def test_fxp_cube_ambient(self):
+        self._probe("fxp.cube_ambient", {}, "tolerant")
+
+    def test_fxp_cube_edge(self):
+        self._probe("fxp.cube_edge", {}, "tolerant")
+
+    def test_fxp_cube_glossiness(self):
+        self._probe("fxp.cube_glossiness", {}, "tolerant")
+
+    def test_fxp_cube_light(self):
+        self._probe("fxp.cube_light", {}, "tolerant")
+
+    def test_fxp_cube_lightcolor(self):
+        self._probe("fxp.cube_lightcolor", {}, "tolerant")
+
+    def test_fxp_cube_lightheight(self):
+        self._probe("fxp.cube_lightheight", {}, "tolerant")
+
+    def test_fxp_cube_lighting(self):
+        self._probe("fxp.cube_lighting", {}, "tolerant")
+
+    def test_fxp_cube_orienta(self):
+        self._probe("fxp.cube_orienta", {}, "tolerant")
+
+    def test_fxp_cube_orientb(self):
+        self._probe("fxp.cube_orientb", {}, "tolerant")
+
+    def test_fxp_cube_orientg(self):
+        self._probe("fxp.cube_orientg", {}, "tolerant")
+
+    def test_fxp_cube_perspective(self):
+        self._probe("fxp.cube_perspective", {}, "tolerant")
+
+    def test_fxp_cube_position(self):
+        self._probe("fxp.cube_position", {}, "tolerant")
+
+    def test_fxp_cube_rotx(self):
+        self._probe("fxp.cube_rotx", {}, "tolerant")
+
+    def test_fxp_cube_roty(self):
+        self._probe("fxp.cube_roty", {}, "tolerant")
+
+    def test_fxp_cube_rotz(self):
+        self._probe("fxp.cube_rotz", {}, "tolerant")
+
+    def test_fxp_cube_rounded(self):
+        self._probe("fxp.cube_rounded", {}, "tolerant")
+
+    def test_fxp_cube_scale(self):
+        self._probe("fxp.cube_scale", {}, "tolerant")
+
+    def test_fxp_cube_shading(self):
+        self._probe("fxp.cube_shading", {}, "tolerant")
+
+    def test_fxp_cube_shine(self):
+        self._probe("fxp.cube_shine", {}, "tolerant")
+
+    def test_fxp_cube_smoothing(self):
+        self._probe("fxp.cube_smoothing", {}, "tolerant")
+
+    def test_fxp_cube_texanchor(self):
+        self._probe("fxp.cube_texanchor", {}, "tolerant")
+
+    def test_fxp_cube_texangle(self):
+        self._probe("fxp.cube_texangle", {}, "tolerant")
+
+    def test_fxp_cube_texcrop(self):
+        self._probe("fxp.cube_texcrop", {}, "tolerant")
+
+    def test_fxp_cube_texmirror(self):
+        self._probe("fxp.cube_texmirror", {}, "tolerant")
+
+    def test_fxp_cube_texmode(self):
+        self._probe("fxp.cube_texmode", {}, "tolerant")
+
+    def test_fxp_cube_texoffset(self):
+        self._probe("fxp.cube_texoffset", {}, "tolerant")
+
+    def test_fxp_cube_texrepeatx(self):
+        self._probe("fxp.cube_texrepeatx", {}, "tolerant")
+
+    def test_fxp_cube_texrepeaty(self):
+        self._probe("fxp.cube_texrepeaty", {}, "tolerant")
+
+    def test_fxp_cube_textwirl(self):
+        self._probe("fxp.cube_textwirl", {}, "tolerant")
+
+    def test_fxp_curl_direction(self):
+        self._probe("fxp.curl_direction", {}, "tolerant")
+
+    def test_fxp_curl_edgestyle(self):
+        self._probe("fxp.curl_edgestyle", {}, "tolerant")
+
+    def test_fxp_curl_offset(self):
+        self._probe("fxp.curl_offset", {}, "tolerant")
+
+    def test_fxp_curl_radius(self):
+        self._probe("fxp.curl_radius", {}, "tolerant")
+
+    def test_fxp_curl_stretch(self):
+        self._probe("fxp.curl_stretch", {}, "tolerant")
+
+    def test_fxp_cylinder_alelev(self):
+        self._probe("fxp.cylinder_alelev", {}, "tolerant")
+
+    def test_fxp_cylinder_alight(self):
+        self._probe("fxp.cylinder_alight", {}, "tolerant")
+
+    def test_fxp_cylinder_allight(self):
+        self._probe("fxp.cylinder_allight", {}, "tolerant")
+
+    def test_fxp_cylinder_alz(self):
+        self._probe("fxp.cylinder_alz", {}, "tolerant")
+
+    def test_fxp_cylinder_ambient(self):
+        self._probe("fxp.cylinder_ambient", {}, "tolerant")
+
+    def test_fxp_cylinder_glossiness(self):
+        self._probe("fxp.cylinder_glossiness", {}, "tolerant")
+
+    def test_fxp_cylinder_height(self):
+        self._probe("fxp.cylinder_height", {}, "tolerant")
+
+    def test_fxp_cylinder_light(self):
+        self._probe("fxp.cylinder_light", {}, "tolerant")
+
+    def test_fxp_cylinder_lightcolor(self):
+        self._probe("fxp.cylinder_lightcolor", {}, "tolerant")
+
+    def test_fxp_cylinder_lightheight(self):
+        self._probe("fxp.cylinder_lightheight", {}, "tolerant")
+
+    def test_fxp_cylinder_lighting(self):
+        self._probe("fxp.cylinder_lighting", {}, "tolerant")
+
+    def test_fxp_cylinder_orienta(self):
+        self._probe("fxp.cylinder_orienta", {}, "tolerant")
+
+    def test_fxp_cylinder_orientb(self):
+        self._probe("fxp.cylinder_orientb", {}, "tolerant")
+
+    def test_fxp_cylinder_orientg(self):
+        self._probe("fxp.cylinder_orientg", {}, "tolerant")
+
+    def test_fxp_cylinder_perspective(self):
+        self._probe("fxp.cylinder_perspective", {}, "tolerant")
+
+    def test_fxp_cylinder_position(self):
+        self._probe("fxp.cylinder_position", {}, "tolerant")
+
+    def test_fxp_cylinder_radius(self):
+        self._probe("fxp.cylinder_radius", {}, "tolerant")
+
+    def test_fxp_cylinder_rotx(self):
+        self._probe("fxp.cylinder_rotx", {}, "tolerant")
+
+    def test_fxp_cylinder_roty(self):
+        self._probe("fxp.cylinder_roty", {}, "tolerant")
+
+    def test_fxp_cylinder_rotz(self):
+        self._probe("fxp.cylinder_rotz", {}, "tolerant")
+
+    def test_fxp_cylinder_scale(self):
+        self._probe("fxp.cylinder_scale", {}, "tolerant")
+
+    def test_fxp_cylinder_shading(self):
+        self._probe("fxp.cylinder_shading", {}, "tolerant")
+
+    def test_fxp_cylinder_shine(self):
+        self._probe("fxp.cylinder_shine", {}, "tolerant")
+
+    def test_fxp_cylinder_smoothing(self):
+        self._probe("fxp.cylinder_smoothing", {}, "tolerant")
+
+    def test_fxp_cylinder_texanchor(self):
+        self._probe("fxp.cylinder_texanchor", {}, "tolerant")
+
+    def test_fxp_cylinder_texangle(self):
+        self._probe("fxp.cylinder_texangle", {}, "tolerant")
+
+    def test_fxp_cylinder_texcrop(self):
+        self._probe("fxp.cylinder_texcrop", {}, "tolerant")
+
+    def test_fxp_cylinder_texmirror(self):
+        self._probe("fxp.cylinder_texmirror", {}, "tolerant")
+
+    def test_fxp_cylinder_texmode(self):
+        self._probe("fxp.cylinder_texmode", {}, "tolerant")
+
+    def test_fxp_cylinder_texoffset(self):
+        self._probe("fxp.cylinder_texoffset", {}, "tolerant")
+
+    def test_fxp_cylinder_texrepeatx(self):
+        self._probe("fxp.cylinder_texrepeatx", {}, "tolerant")
+
+    def test_fxp_cylinder_texrepeaty(self):
+        self._probe("fxp.cylinder_texrepeaty", {}, "tolerant")
+
+    def test_fxp_cylinder_textwirl(self):
+        self._probe("fxp.cylinder_textwirl", {}, "tolerant")
+
+    def test_fxp_darkglow_alpha(self):
+        self._probe("fxp.darkglow_alpha", {}, "tolerant")
+
+    def test_fxp_darkglow_blend(self):
+        self._probe("fxp.darkglow_blend", {}, "tolerant")
+
+    def test_fxp_darkglow_blur(self):
+        self._probe("fxp.darkglow_blur", {}, "tolerant")
+
+    def test_fxp_darkglow_color(self):
+        self._probe("fxp.darkglow_color", {}, "tolerant")
+
+    def test_fxp_darkglow_style(self):
+        self._probe("fxp.darkglow_style", {}, "tolerant")
+
+    def test_fxp_darkglow_threshold(self):
+        self._probe("fxp.darkglow_threshold", {}, "tolerant")
+
+    def test_fxp_datamosh_block(self):
+        self._probe("fxp.datamosh_block", {}, "tolerant")
+
+    def test_fxp_datamosh_bloom(self):
+        self._probe("fxp.datamosh_bloom", {}, "tolerant")
+
+    def test_fxp_datamosh_decay(self):
+        self._probe("fxp.datamosh_decay", {}, "tolerant")
+
+    def test_fxp_datamosh_end(self):
+        self._probe("fxp.datamosh_end", {}, "tolerant")
+
+    def test_fxp_datamosh_glitch(self):
+        self._probe("fxp.datamosh_glitch", {}, "tolerant")
+
+    def test_fxp_datamosh_intensity(self):
+        self._probe("fxp.datamosh_intensity", {}, "tolerant")
+
+    def test_fxp_datamosh_start(self):
+        self._probe("fxp.datamosh_start", {}, "tolerant")
+
+    def test_fxp_deepglow_blur(self):
+        self._probe("fxp.deepglow_blur", {}, "tolerant")
+
+    def test_fxp_deepglow_exposure(self):
+        self._probe("fxp.deepglow_exposure", {}, "tolerant")
+
+    def test_fxp_deepglow_falloff(self):
+        self._probe("fxp.deepglow_falloff", {}, "tolerant")
+
+    def test_fxp_deepglow_hue(self):
+        self._probe("fxp.deepglow_hue", {}, "tolerant")
+
+    def test_fxp_deepglow_intensity(self):
+        self._probe("fxp.deepglow_intensity", {}, "tolerant")
+
+    def test_fxp_deepglow_knee(self):
+        self._probe("fxp.deepglow_knee", {}, "tolerant")
+
+    def test_fxp_deepglow_limit(self):
+        self._probe("fxp.deepglow_limit", {}, "tolerant")
+
+    def test_fxp_deepglow_low(self):
+        self._probe("fxp.deepglow_low", {}, "tolerant")
+
+    def test_fxp_deepglow_saturation(self):
+        self._probe("fxp.deepglow_saturation", {}, "tolerant")
+
+    def test_fxp_deepglow_softness(self):
+        self._probe("fxp.deepglow_softness", {}, "tolerant")
+
+    def test_fxp_deepglow_threshold(self):
+        self._probe("fxp.deepglow_threshold", {}, "tolerant")
+
+    def test_fxp_deepglow_tint(self):
+        self._probe("fxp.deepglow_tint", {}, "tolerant")
+
+    def test_fxp_deepglow_tintamount(self):
+        self._probe("fxp.deepglow_tintamount", {}, "tolerant")
+
+    def test_fxp_deepglow_vibrance(self):
+        self._probe("fxp.deepglow_vibrance", {}, "tolerant")
+
+    def test_fxp_denoise_detail(self):
+        self._probe("fxp.denoise_detail", {}, "tolerant")
+
+    def test_fxp_denoise_radius(self):
+        self._probe("fxp.denoise_radius", {}, "tolerant")
+
+    def test_fxp_denoise_strength(self):
+        self._probe("fxp.denoise_strength", {}, "tolerant")
+
+    def test_fxp_differencematte_feather(self):
+        self._probe("fxp.differencematte_feather", {}, "tolerant")
+
+    def test_fxp_differencematte_threshold(self):
+        self._probe("fxp.differencematte_threshold", {}, "tolerant")
+
+    def test_fxp_directionalblur_angle(self):
+        self._probe("fxp.directionalblur_angle", {}, "tolerant")
+
+    def test_fxp_directionalblur_blurlength(self):
+        self._probe("fxp.directionalblur_blurlength", {}, "tolerant")
+
+    def test_fxp_directionalblur_spread(self):
+        self._probe("fxp.directionalblur_spread", {}, "tolerant")
+
+    def test_fxp_directionalecho_angle(self):
+        self._probe("fxp.directionalecho_angle", {}, "tolerant")
+
+    def test_fxp_directionalecho_count(self):
+        self._probe("fxp.directionalecho_count", {}, "tolerant")
+
+    def test_fxp_directionalecho_fade(self):
+        self._probe("fxp.directionalecho_fade", {}, "tolerant")
+
+    def test_fxp_directionalecho_place(self):
+        self._probe("fxp.directionalecho_place", {}, "tolerant")
+
+    def test_fxp_directionalecho_scalestep(self):
+        self._probe("fxp.directionalecho_scalestep", {}, "tolerant")
+
+    def test_fxp_directionalecho_spacing(self):
+        self._probe("fxp.directionalecho_spacing", {}, "tolerant")
+
+    def test_fxp_displacementmap_edges(self):
+        self._probe("fxp.displacementmap_edges", {}, "tolerant")
+
+    def test_fxp_displacementmap_fromcenter(self):
+        self._probe("fxp.displacementmap_fromcenter", {}, "tolerant")
+
+    def test_fxp_displacementmap_invert(self):
+        self._probe("fxp.displacementmap_invert", {}, "tolerant")
+
+    def test_fxp_displacementmap_map(self):
+        self._probe("fxp.displacementmap_map", {}, "tolerant")
+
+    def test_fxp_displacementmap_offset(self):
+        self._probe("fxp.displacementmap_offset", {}, "tolerant")
+
+    def test_fxp_displacementmap_style(self):
+        self._probe("fxp.displacementmap_style", {}, "tolerant")
+
+    def test_fxp_displacementmap_xchannel(self):
+        self._probe("fxp.displacementmap_xchannel", {}, "tolerant")
+
+    def test_fxp_displacementmap_ychannel(self):
+        self._probe("fxp.displacementmap_ychannel", {}, "tolerant")
+
+    def test_fxp_dissolve_grain(self):
+        self._probe("fxp.dissolve_grain", {}, "tolerant")
+
+    def test_fxp_dissolve_progress(self):
+        self._probe("fxp.dissolve_progress", {}, "tolerant")
+
+    def test_fxp_dissolve_seed(self):
+        self._probe("fxp.dissolve_seed", {}, "tolerant")
+
+    def test_fxp_dots_blend(self):
+        self._probe("fxp.dots_blend", {}, "tolerant")
+
+    def test_fxp_dots_color1(self):
+        self._probe("fxp.dots_color1", {}, "tolerant")
+
+    def test_fxp_dots_color2(self):
+        self._probe("fxp.dots_color2", {}, "tolerant")
+
+    def test_fxp_dots_density(self):
+        self._probe("fxp.dots_density", {}, "tolerant")
+
+    def test_fxp_dots_dotradius(self):
+        self._probe("fxp.dots_dotradius", {}, "tolerant")
+
+    def test_fxp_dots_feather(self):
+        self._probe("fxp.dots_feather", {}, "tolerant")
+
+    def test_fxp_dots_offset(self):
+        self._probe("fxp.dots_offset", {}, "tolerant")
+
+    def test_fxp_dots_phase(self):
+        self._probe("fxp.dots_phase", {}, "tolerant")
+
+    def test_fxp_dots_seed(self):
+        self._probe("fxp.dots_seed", {}, "tolerant")
+
+    def test_fxp_dots_style(self):
+        self._probe("fxp.dots_style", {}, "tolerant")
+
+    def test_fxp_dots_zoom(self):
+        self._probe("fxp.dots_zoom", {}, "tolerant")
+
+    def test_fxp_drawingprogress_start(self):
+        self._probe("fxp.drawingprogress_start", {}, "tolerant")
+
+    def test_fxp_dropshadow_blur(self):
+        self._probe("fxp.dropshadow_blur", {}, "tolerant")
+
+    def test_fxp_dropshadow_color(self):
+        self._probe("fxp.dropshadow_color", {}, "tolerant")
+
+    def test_fxp_dropshadow_opacity(self):
+        self._probe("fxp.dropshadow_opacity", {}, "tolerant")
+
+    def test_fxp_dropshadow_spread(self):
+        self._probe("fxp.dropshadow_spread", {}, "tolerant")
+
+    def test_fxp_dropshadow_x(self):
+        self._probe("fxp.dropshadow_x", {}, "tolerant")
+
+    def test_fxp_dropshadow_y(self):
+        self._probe("fxp.dropshadow_y", {}, "tolerant")
+
+    def test_fxp_duotone_color1(self):
+        self._probe("fxp.duotone_color1", {}, "tolerant")
+
+    def test_fxp_duotone_color2(self):
+        self._probe("fxp.duotone_color2", {}, "tolerant")
+
+    def test_fxp_duotone_contrast(self):
+        self._probe("fxp.duotone_contrast", {}, "tolerant")
+
+    def test_fxp_echo_count(self):
+        self._probe("fxp.echo_count", {}, "tolerant")
+
+    def test_fxp_echo_seconds(self):
+        self._probe("fxp.echo_seconds", {}, "tolerant")
+
+    def test_fxp_edgedetect_invert(self):
+        self._probe("fxp.edgedetect_invert", {}, "tolerant")
+
+    def test_fxp_edgedetect_spacing(self):
+        self._probe("fxp.edgedetect_spacing", {}, "tolerant")
+
+    def test_fxp_edgedetect_strength(self):
+        self._probe("fxp.edgedetect_strength", {}, "tolerant")
+
+    def test_fxp_edgedetect_style(self):
+        self._probe("fxp.edgedetect_style", {}, "tolerant")
+
+    def test_fxp_edgedetect_threshold(self):
+        self._probe("fxp.edgedetect_threshold", {}, "tolerant")
+
+    def test_fxp_edgeglow_blend(self):
+        self._probe("fxp.edgeglow_blend", {}, "tolerant")
+
+    def test_fxp_edgeglow_blur(self):
+        self._probe("fxp.edgeglow_blur", {}, "tolerant")
+
+    def test_fxp_edgeglow_brightness(self):
+        self._probe("fxp.edgeglow_brightness", {}, "tolerant")
+
+    def test_fxp_edgeglow_color(self):
+        self._probe("fxp.edgeglow_color", {}, "tolerant")
+
+    def test_fxp_edgeglow_edges(self):
+        self._probe("fxp.edgeglow_edges", {}, "tolerant")
+
+    def test_fxp_edgeglow_gamma(self):
+        self._probe("fxp.edgeglow_gamma", {}, "tolerant")
+
+    def test_fxp_edgeglow_hardedges(self):
+        self._probe("fxp.edgeglow_hardedges", {}, "tolerant")
+
+    def test_fxp_edgeglow_invert(self):
+        self._probe("fxp.edgeglow_invert", {}, "tolerant")
+
+    def test_fxp_edgeglow_mask(self):
+        self._probe("fxp.edgeglow_mask", {}, "tolerant")
+
+    def test_fxp_edgeglow_own(self):
+        self._probe("fxp.edgeglow_own", {}, "tolerant")
+
+    def test_fxp_edgeglow_smoothing(self):
+        self._probe("fxp.edgeglow_smoothing", {}, "tolerant")
+
+    def test_fxp_edgeglow_spread(self):
+        self._probe("fxp.edgeglow_spread", {}, "tolerant")
+
+    def test_fxp_edgeglow_strength(self):
+        self._probe("fxp.edgeglow_strength", {}, "tolerant")
+
+    def test_fxp_edgeglow_threshold(self):
+        self._probe("fxp.edgeglow_threshold", {}, "tolerant")
+
+    def test_fxp_edgeglow_tint(self):
+        self._probe("fxp.edgeglow_tint", {}, "tolerant")
+
+    def test_fxp_edgeglow_tintcolor(self):
+        self._probe("fxp.edgeglow_tintcolor", {}, "tolerant")
+
+    def test_fxp_electricedges_alight(self):
+        self._probe("fxp.electricedges_alight", {}, "tolerant")
+
+    def test_fxp_electricedges_blur(self):
+        self._probe("fxp.electricedges_blur", {}, "tolerant")
+
+    def test_fxp_electricedges_color(self):
+        self._probe("fxp.electricedges_color", {}, "tolerant")
+
+    def test_fxp_electricedges_contourangle(self):
+        self._probe("fxp.electricedges_contourangle", {}, "tolerant")
+
+    def test_fxp_electricedges_contours(self):
+        self._probe("fxp.electricedges_contours", {}, "tolerant")
+
+    def test_fxp_electricedges_contourstyle(self):
+        self._probe("fxp.electricedges_contourstyle", {}, "tolerant")
+
+    def test_fxp_electricedges_count(self):
+        self._probe("fxp.electricedges_count", {}, "tolerant")
+
+    def test_fxp_electricedges_detail(self):
+        self._probe("fxp.electricedges_detail", {}, "tolerant")
+
+    def test_fxp_electricedges_distortion(self):
+        self._probe("fxp.electricedges_distortion", {}, "tolerant")
+
+    def test_fxp_electricedges_evolution(self):
+        self._probe("fxp.electricedges_evolution", {}, "tolerant")
+
+    def test_fxp_electricedges_glow(self):
+        self._probe("fxp.electricedges_glow", {}, "tolerant")
+
+    def test_fxp_electricedges_glowcolor(self):
+        self._probe("fxp.electricedges_glowcolor", {}, "tolerant")
+
+    def test_fxp_electricedges_maskcolor(self):
+        self._probe("fxp.electricedges_maskcolor", {}, "tolerant")
+
+    def test_fxp_electricedges_maskevolution(self):
+        self._probe("fxp.electricedges_maskevolution", {}, "tolerant")
+
+    def test_fxp_electricedges_maskscale(self):
+        self._probe("fxp.electricedges_maskscale", {}, "tolerant")
+
+    def test_fxp_electricedges_maskseed(self):
+        self._probe("fxp.electricedges_maskseed", {}, "tolerant")
+
+    def test_fxp_electricedges_maskstrength(self):
+        self._probe("fxp.electricedges_maskstrength", {}, "tolerant")
+
+    def test_fxp_electricedges_phase(self):
+        self._probe("fxp.electricedges_phase", {}, "tolerant")
+
+    def test_fxp_electricedges_seed(self):
+        self._probe("fxp.electricedges_seed", {}, "tolerant")
+
+    def test_fxp_electricedges_strength(self):
+        self._probe("fxp.electricedges_strength", {}, "tolerant")
+
+    def test_fxp_electricedges_thickness(self):
+        self._probe("fxp.electricedges_thickness", {}, "tolerant")
+
+    def test_fxp_ellipsoid_alelev(self):
+        self._probe("fxp.ellipsoid_alelev", {}, "tolerant")
+
+    def test_fxp_ellipsoid_alight(self):
+        self._probe("fxp.ellipsoid_alight", {}, "tolerant")
+
+    def test_fxp_ellipsoid_allight(self):
+        self._probe("fxp.ellipsoid_allight", {}, "tolerant")
+
+    def test_fxp_ellipsoid_alz(self):
+        self._probe("fxp.ellipsoid_alz", {}, "tolerant")
+
+    def test_fxp_ellipsoid_ambient(self):
+        self._probe("fxp.ellipsoid_ambient", {}, "tolerant")
+
+    def test_fxp_ellipsoid_glossiness(self):
+        self._probe("fxp.ellipsoid_glossiness", {}, "tolerant")
+
+    def test_fxp_ellipsoid_light(self):
+        self._probe("fxp.ellipsoid_light", {}, "tolerant")
+
+    def test_fxp_ellipsoid_lightcolor(self):
+        self._probe("fxp.ellipsoid_lightcolor", {}, "tolerant")
+
+    def test_fxp_ellipsoid_lightheight(self):
+        self._probe("fxp.ellipsoid_lightheight", {}, "tolerant")
+
+    def test_fxp_ellipsoid_lighting(self):
+        self._probe("fxp.ellipsoid_lighting", {}, "tolerant")
+
+    def test_fxp_ellipsoid_orienta(self):
+        self._probe("fxp.ellipsoid_orienta", {}, "tolerant")
+
+    def test_fxp_ellipsoid_orientb(self):
+        self._probe("fxp.ellipsoid_orientb", {}, "tolerant")
+
+    def test_fxp_ellipsoid_orientg(self):
+        self._probe("fxp.ellipsoid_orientg", {}, "tolerant")
+
+    def test_fxp_ellipsoid_perspective(self):
+        self._probe("fxp.ellipsoid_perspective", {}, "tolerant")
+
+    def test_fxp_ellipsoid_position(self):
+        self._probe("fxp.ellipsoid_position", {}, "tolerant")
+
+    def test_fxp_ellipsoid_radius(self):
+        self._probe("fxp.ellipsoid_radius", {}, "tolerant")
+
+    def test_fxp_ellipsoid_rotx(self):
+        self._probe("fxp.ellipsoid_rotx", {}, "tolerant")
+
+    def test_fxp_ellipsoid_roty(self):
+        self._probe("fxp.ellipsoid_roty", {}, "tolerant")
+
+    def test_fxp_ellipsoid_rotz(self):
+        self._probe("fxp.ellipsoid_rotz", {}, "tolerant")
+
+    def test_fxp_ellipsoid_scale(self):
+        self._probe("fxp.ellipsoid_scale", {}, "tolerant")
+
+    def test_fxp_ellipsoid_shading(self):
+        self._probe("fxp.ellipsoid_shading", {}, "tolerant")
+
+    def test_fxp_ellipsoid_shine(self):
+        self._probe("fxp.ellipsoid_shine", {}, "tolerant")
+
+    def test_fxp_ellipsoid_squeezeratio(self):
+        self._probe("fxp.ellipsoid_squeezeratio", {}, "tolerant")
+
+    def test_fxp_ellipsoid_texanchor(self):
+        self._probe("fxp.ellipsoid_texanchor", {}, "tolerant")
+
+    def test_fxp_ellipsoid_texangle(self):
+        self._probe("fxp.ellipsoid_texangle", {}, "tolerant")
+
+    def test_fxp_ellipsoid_texcrop(self):
+        self._probe("fxp.ellipsoid_texcrop", {}, "tolerant")
+
+    def test_fxp_ellipsoid_texmirror(self):
+        self._probe("fxp.ellipsoid_texmirror", {}, "tolerant")
+
+    def test_fxp_ellipsoid_texmode(self):
+        self._probe("fxp.ellipsoid_texmode", {}, "tolerant")
+
+    def test_fxp_ellipsoid_texoffset(self):
+        self._probe("fxp.ellipsoid_texoffset", {}, "tolerant")
+
+    def test_fxp_ellipsoid_texrepeatx(self):
+        self._probe("fxp.ellipsoid_texrepeatx", {}, "tolerant")
+
+    def test_fxp_ellipsoid_texrepeaty(self):
+        self._probe("fxp.ellipsoid_texrepeaty", {}, "tolerant")
+
+    def test_fxp_ellipsoid_textwirl(self):
+        self._probe("fxp.ellipsoid_textwirl", {}, "tolerant")
+
+    def test_fxp_emboss_angle(self):
+        self._probe("fxp.emboss_angle", {}, "tolerant")
+
+    def test_fxp_emboss_strength(self):
+        self._probe("fxp.emboss_strength", {}, "tolerant")
+
+    def test_fxp_energybeam_blend(self):
+        self._probe("fxp.energybeam_blend", {}, "tolerant")
+
+    def test_fxp_energybeam_color(self):
+        self._probe("fxp.energybeam_color", {}, "tolerant")
+
+    def test_fxp_energybeam_dim(self):
+        self._probe("fxp.energybeam_dim", {}, "tolerant")
+
+    def test_fxp_energybeam_evolution(self):
+        self._probe("fxp.energybeam_evolution", {}, "tolerant")
+
+    def test_fxp_energybeam_frequency(self):
+        self._probe("fxp.energybeam_frequency", {}, "tolerant")
+
+    def test_fxp_energybeam_from(self):
+        self._probe("fxp.energybeam_from", {}, "tolerant")
+
+    def test_fxp_energybeam_glow(self):
+        self._probe("fxp.energybeam_glow", {}, "tolerant")
+
+    def test_fxp_energybeam_halo(self):
+        self._probe("fxp.energybeam_halo", {}, "tolerant")
+
+    def test_fxp_energybeam_halocolor(self):
+        self._probe("fxp.energybeam_halocolor", {}, "tolerant")
+
+    def test_fxp_energybeam_halowidth(self):
+        self._probe("fxp.energybeam_halowidth", {}, "tolerant")
+
+    def test_fxp_energybeam_style(self):
+        self._probe("fxp.energybeam_style", {}, "tolerant")
+
+    def test_fxp_energybeam_to(self):
+        self._probe("fxp.energybeam_to", {}, "tolerant")
+
+    def test_fxp_energybeam_width(self):
+        self._probe("fxp.energybeam_width", {}, "tolerant")
+
+    def test_fxp_energybeam_wiggle(self):
+        self._probe("fxp.energybeam_wiggle", {}, "tolerant")
+
+    def test_fxp_exposure_gamma(self):
+        self._probe("fxp.exposure_gamma", {}, "tolerant")
+
+    def test_fxp_exposure_offset(self):
+        self._probe("fxp.exposure_offset", {}, "tolerant")
+
+    def test_fxp_exposure_soft(self):
+        self._probe("fxp.exposure_soft", {}, "tolerant")
+
+    def test_fxp_exposure_stops(self):
+        self._probe("fxp.exposure_stops", {}, "tolerant")
+
+    def test_fxp_facetrack_position(self):
+        self._probe("fxp.facetrack_position", {}, "tolerant")
+
+    def test_fxp_facetrack_smoothing(self):
+        self._probe("fxp.facetrack_smoothing", {}, "tolerant")
+
+    def test_fxp_facetrack_zoom(self):
+        self._probe("fxp.facetrack_zoom", {}, "tolerant")
+
+    def test_fxp_fade_fadein(self):
+        self._probe("fxp.fade_fadein", {}, "tolerant")
+
+    def test_fxp_fade_fadeout(self):
+        self._probe("fxp.fade_fadeout", {}, "tolerant")
+
+    def test_fxp_feather_iter(self):
+        self._probe("fxp.feather_iter", {}, "tolerant")
+
+    def test_fxp_feather_strength(self):
+        self._probe("fxp.feather_strength", {}, "tolerant")
+
+    def test_fxp_fillbehind_bgoffset(self):
+        self._probe("fxp.fillbehind_bgoffset", {}, "tolerant")
+
+    def test_fxp_fillbehind_bgscale(self):
+        self._probe("fxp.fillbehind_bgscale", {}, "tolerant")
+
+    def test_fxp_fillbehind_blur(self):
+        self._probe("fxp.fillbehind_blur", {}, "tolerant")
+
+    def test_fxp_fillbehind_brightness(self):
+        self._probe("fxp.fillbehind_brightness", {}, "tolerant")
+
+    def test_fxp_fillbehind_edgecolor(self):
+        self._probe("fxp.fillbehind_edgecolor", {}, "tolerant")
+
+    def test_fxp_fillbehind_edgestrength(self):
+        self._probe("fxp.fillbehind_edgestrength", {}, "tolerant")
+
+    def test_fxp_fillbehind_edgestyle(self):
+        self._probe("fxp.fillbehind_edgestyle", {}, "tolerant")
+
+    def test_fxp_fillbehind_feather(self):
+        self._probe("fxp.fillbehind_feather", {}, "tolerant")
+
+    def test_fxp_fillbehind_fgoffset(self):
+        self._probe("fxp.fillbehind_fgoffset", {}, "tolerant")
+
+    def test_fxp_fillbehind_fgscale(self):
+        self._probe("fxp.fillbehind_fgscale", {}, "tolerant")
+
+    def test_fxp_fillbehind_gamma(self):
+        self._probe("fxp.fillbehind_gamma", {}, "tolerant")
+
+    def test_fxp_fillbehind_saturation(self):
+        self._probe("fxp.fillbehind_saturation", {}, "tolerant")
+
+    def test_fxp_fillbehind_scancount(self):
+        self._probe("fxp.fillbehind_scancount", {}, "tolerant")
+
+    def test_fxp_fillbehind_scanstrength(self):
+        self._probe("fxp.fillbehind_scanstrength", {}, "tolerant")
+
+    def test_fxp_fillbehind_style(self):
+        self._probe("fxp.fillbehind_style", {}, "tolerant")
+
+    def test_fxp_fillbehind_tint(self):
+        self._probe("fxp.fillbehind_tint", {}, "tolerant")
+
+    def test_fxp_fillbehind_tintcolor(self):
+        self._probe("fxp.fillbehind_tintcolor", {}, "tolerant")
+
+    def test_fxp_filmgrain_amount(self):
+        self._probe("fxp.filmgrain_amount", {}, "tolerant")
+
+    def test_fxp_filmgrain_grainsize(self):
+        self._probe("fxp.filmgrain_grainsize", {}, "tolerant")
+
+    def test_fxp_filmgrain_speed(self):
+        self._probe("fxp.filmgrain_speed", {}, "tolerant")
+
+    def test_fxp_fisheye_amount(self):
+        self._probe("fxp.fisheye_amount", {}, "tolerant")
+
+    def test_fxp_fisheye_center(self):
+        self._probe("fxp.fisheye_center", {}, "tolerant")
+
+    def test_fxp_flagwave_amount(self):
+        self._probe("fxp.flagwave_amount", {}, "tolerant")
+
+    def test_fxp_flagwave_angle(self):
+        self._probe("fxp.flagwave_angle", {}, "tolerant")
+
+    def test_fxp_flagwave_pin(self):
+        self._probe("fxp.flagwave_pin", {}, "tolerant")
+
+    def test_fxp_flagwave_shading(self):
+        self._probe("fxp.flagwave_shading", {}, "tolerant")
+
+    def test_fxp_flagwave_speed(self):
+        self._probe("fxp.flagwave_speed", {}, "tolerant")
+
+    def test_fxp_flagwave_waves(self):
+        self._probe("fxp.flagwave_waves", {}, "tolerant")
+
+    def test_fxp_flicker_intensity(self):
+        self._probe("fxp.flicker_intensity", {}, "tolerant")
+
+    def test_fxp_flicker_seed(self):
+        self._probe("fxp.flicker_seed", {}, "tolerant")
+
+    def test_fxp_flicker_speed(self):
+        self._probe("fxp.flicker_speed", {}, "tolerant")
+
+    def test_fxp_flicker_style(self):
+        self._probe("fxp.flicker_style", {}, "tolerant")
+
+    def test_fxp_flicker_wave(self):
+        self._probe("fxp.flicker_wave", {}, "tolerant")
+
+    def test_fxp_flip_alz(self):
+        self._probe("fxp.flip_alz", {}, "tolerant")
+
+    def test_fxp_flip_ambient(self):
+        self._probe("fxp.flip_ambient", {}, "tolerant")
+
+    def test_fxp_flip_axis(self):
+        self._probe("fxp.flip_axis", {}, "tolerant")
+
+    def test_fxp_flip_back(self):
+        self._probe("fxp.flip_back", {}, "tolerant")
+
+    def test_fxp_flip_backcolor(self):
+        self._probe("fxp.flip_backcolor", {}, "tolerant")
+
+    def test_fxp_flip_depthtravel(self):
+        self._probe("fxp.flip_depthtravel", {}, "tolerant")
+
+    def test_fxp_flip_glossiness(self):
+        self._probe("fxp.flip_glossiness", {}, "tolerant")
+
+    def test_fxp_flip_light(self):
+        self._probe("fxp.flip_light", {}, "tolerant")
+
+    def test_fxp_flip_lightcolor(self):
+        self._probe("fxp.flip_lightcolor", {}, "tolerant")
+
+    def test_fxp_flip_lightheight(self):
+        self._probe("fxp.flip_lightheight", {}, "tolerant")
+
+    def test_fxp_flip_lighting(self):
+        self._probe("fxp.flip_lighting", {}, "tolerant")
+
+    def test_fxp_flip_perspective(self):
+        self._probe("fxp.flip_perspective", {}, "tolerant")
+
+    def test_fxp_flip_pivot(self):
+        self._probe("fxp.flip_pivot", {}, "tolerant")
+
+    def test_fxp_flip_pivotdepth(self):
+        self._probe("fxp.flip_pivotdepth", {}, "tolerant")
+
+    def test_fxp_flip_position(self):
+        self._probe("fxp.flip_position", {}, "tolerant")
+
+    def test_fxp_flip_rotx(self):
+        self._probe("fxp.flip_rotx", {}, "tolerant")
+
+    def test_fxp_flip_roty(self):
+        self._probe("fxp.flip_roty", {}, "tolerant")
+
+    def test_fxp_flip_rotz(self):
+        self._probe("fxp.flip_rotz", {}, "tolerant")
+
+    def test_fxp_flip_scale(self):
+        self._probe("fxp.flip_scale", {}, "tolerant")
+
+    def test_fxp_flip_shading(self):
+        self._probe("fxp.flip_shading", {}, "tolerant")
+
+    def test_fxp_flip_shine(self):
+        self._probe("fxp.flip_shine", {}, "tolerant")
+
+    def test_fxp_flip_style(self):
+        self._probe("fxp.flip_style", {}, "tolerant")
+
+    def test_fxp_flip_texanchor(self):
+        self._probe("fxp.flip_texanchor", {}, "tolerant")
+
+    def test_fxp_flip_texangle(self):
+        self._probe("fxp.flip_texangle", {}, "tolerant")
+
+    def test_fxp_flip_texcrop(self):
+        self._probe("fxp.flip_texcrop", {}, "tolerant")
+
+    def test_fxp_flip_texmirror(self):
+        self._probe("fxp.flip_texmirror", {}, "tolerant")
+
+    def test_fxp_flip_texmode(self):
+        self._probe("fxp.flip_texmode", {}, "tolerant")
+
+    def test_fxp_flip_texoffset(self):
+        self._probe("fxp.flip_texoffset", {}, "tolerant")
+
+    def test_fxp_flip_texrepeatx(self):
+        self._probe("fxp.flip_texrepeatx", {}, "tolerant")
+
+    def test_fxp_flip_texrepeaty(self):
+        self._probe("fxp.flip_texrepeaty", {}, "tolerant")
+
+    def test_fxp_flip_textwirl(self):
+        self._probe("fxp.flip_textwirl", {}, "tolerant")
+
+    def test_fxp_fontweight_weight(self):
+        self._probe("fxp.fontweight_weight", {}, "tolerant")
+
+    def test_fxp_fourcolor_blend(self):
+        self._probe("fxp.fourcolor_blend", {}, "tolerant")
+
+    def test_fxp_fourcolor_color1(self):
+        self._probe("fxp.fourcolor_color1", {}, "tolerant")
+
+    def test_fxp_fourcolor_color2(self):
+        self._probe("fxp.fourcolor_color2", {}, "tolerant")
+
+    def test_fxp_fourcolor_color3(self):
+        self._probe("fxp.fourcolor_color3", {}, "tolerant")
+
+    def test_fxp_fourcolor_color4(self):
+        self._probe("fxp.fourcolor_color4", {}, "tolerant")
+
+    def test_fxp_fourcolor_corner(self):
+        self._probe("fxp.fourcolor_corner", {}, "tolerant")
+
+    def test_fxp_fourcolor_falloff(self):
+        self._probe("fxp.fourcolor_falloff", {}, "tolerant")
+
+    def test_fxp_fourcolor_opacity(self):
+        self._probe("fxp.fourcolor_opacity", {}, "tolerant")
+
+    def test_fxp_fourcolor_point1(self):
+        self._probe("fxp.fourcolor_point1", {}, "tolerant")
+
+    def test_fxp_fourcolor_point2(self):
+        self._probe("fxp.fourcolor_point2", {}, "tolerant")
+
+    def test_fxp_fourcolor_point3(self):
+        self._probe("fxp.fourcolor_point3", {}, "tolerant")
+
+    def test_fxp_fourcolor_point4(self):
+        self._probe("fxp.fourcolor_point4", {}, "tolerant")
+
+    def test_fxp_fourcolor_style(self):
+        self._probe("fxp.fourcolor_style", {}, "tolerant")
+
+    def test_fxp_fourcolor_wideblend(self):
+        self._probe("fxp.fourcolor_wideblend", {}, "tolerant")
+
+    def test_fxp_fractalridges_color1(self):
+        self._probe("fxp.fractalridges_color1", {}, "tolerant")
+
+    def test_fxp_fractalridges_color2(self):
+        self._probe("fxp.fractalridges_color2", {}, "tolerant")
+
+    def test_fxp_fractalridges_evolution(self):
+        self._probe("fxp.fractalridges_evolution", {}, "tolerant")
+
+    def test_fxp_fractalridges_intensity(self):
+        self._probe("fxp.fractalridges_intensity", {}, "tolerant")
+
+    def test_fxp_fractalridges_octaves(self):
+        self._probe("fxp.fractalridges_octaves", {}, "tolerant")
+
+    def test_fxp_fractalridges_offset(self):
+        self._probe("fxp.fractalridges_offset", {}, "tolerant")
+
+    def test_fxp_fractalridges_parallax(self):
+        self._probe("fxp.fractalridges_parallax", {}, "tolerant")
+
+    def test_fxp_fractalridges_scale(self):
+        self._probe("fxp.fractalridges_scale", {}, "tolerant")
+
+    def test_fxp_fractalridges_seed(self):
+        self._probe("fxp.fractalridges_seed", {}, "tolerant")
+
+    def test_fxp_fractalridges_stretch(self):
+        self._probe("fxp.fractalridges_stretch", {}, "tolerant")
+
+    def test_fxp_fractalridges_style(self):
+        self._probe("fxp.fractalridges_style", {}, "tolerant")
+
+    def test_fxp_fractalwarp_complexity(self):
+        self._probe("fxp.fractalwarp_complexity", {}, "tolerant")
+
+    def test_fxp_fractalwarp_evolution(self):
+        self._probe("fxp.fractalwarp_evolution", {}, "tolerant")
+
+    def test_fxp_fractalwarp_intensity(self):
+        self._probe("fxp.fractalwarp_intensity", {}, "tolerant")
+
+    def test_fxp_fractalwarp_offset(self):
+        self._probe("fxp.fractalwarp_offset", {}, "tolerant")
+
+    def test_fxp_fractalwarp_parallax(self):
+        self._probe("fxp.fractalwarp_parallax", {}, "tolerant")
+
+    def test_fxp_fractalwarp_scale(self):
+        self._probe("fxp.fractalwarp_scale", {}, "tolerant")
+
+    def test_fxp_fractalwarp_screensize(self):
+        self._probe("fxp.fractalwarp_screensize", {}, "tolerant")
+
+    def test_fxp_fractalwarp_screenspace(self):
+        self._probe("fxp.fractalwarp_screenspace", {}, "tolerant")
+
+    def test_fxp_fractalwarp_seed(self):
+        self._probe("fxp.fractalwarp_seed", {}, "tolerant")
+
+    def test_fxp_fractalwarp_strength(self):
+        self._probe("fxp.fractalwarp_strength", {}, "tolerant")
+
+    def test_fxp_fracture3d_depthpush(self):
+        self._probe("fxp.fracture3d_depthpush", {}, "tolerant")
+
+    def test_fxp_fracture3d_direction(self):
+        self._probe("fxp.fracture3d_direction", {}, "tolerant")
+
+    def test_fxp_fracture3d_force(self):
+        self._probe("fxp.fracture3d_force", {}, "tolerant")
+
+    def test_fxp_fracture3d_gravity(self):
+        self._probe("fxp.fracture3d_gravity", {}, "tolerant")
+
+    def test_fxp_fracture3d_impact(self):
+        self._probe("fxp.fracture3d_impact", {}, "tolerant")
+
+    def test_fxp_fracture3d_intensity(self):
+        self._probe("fxp.fracture3d_intensity", {}, "tolerant")
+
+    def test_fxp_fracture3d_light(self):
+        self._probe("fxp.fracture3d_light", {}, "tolerant")
+
+    def test_fxp_fracture3d_pieces(self):
+        self._probe("fxp.fracture3d_pieces", {}, "tolerant")
+
+    def test_fxp_fracture3d_progress(self):
+        self._probe("fxp.fracture3d_progress", {}, "tolerant")
+
+    def test_fxp_fracture3d_seed(self):
+        self._probe("fxp.fracture3d_seed", {}, "tolerant")
+
+    def test_fxp_fracture3d_spin(self):
+        self._probe("fxp.fracture3d_spin", {}, "tolerant")
+
+    def test_fxp_fracture3d_thickness(self):
+        self._probe("fxp.fracture3d_thickness", {}, "tolerant")
+
+    def test_fxp_fringeclean_blur(self):
+        self._probe("fxp.fringeclean_blur", {}, "tolerant")
+
+    def test_fxp_fringeclean_color1(self):
+        self._probe("fxp.fringeclean_color1", {}, "tolerant")
+
+    def test_fxp_fringeclean_color2(self):
+        self._probe("fxp.fringeclean_color2", {}, "tolerant")
+
+    def test_fxp_fringeclean_color3(self):
+        self._probe("fxp.fringeclean_color3", {}, "tolerant")
+
+    def test_fxp_fringeclean_feather(self):
+        self._probe("fxp.fringeclean_feather", {}, "tolerant")
+
+    def test_fxp_fringeclean_style(self):
+        self._probe("fxp.fringeclean_style", {}, "tolerant")
+
+    def test_fxp_fringeclean_threshold1(self):
+        self._probe("fxp.fringeclean_threshold1", {}, "tolerant")
+
+    def test_fxp_fringeclean_threshold2(self):
+        self._probe("fxp.fringeclean_threshold2", {}, "tolerant")
+
+    def test_fxp_fringeclean_threshold3(self):
+        self._probe("fxp.fringeclean_threshold3", {}, "tolerant")
+
+    def test_fxp_gaussianblur_scale(self):
+        self._probe("fxp.gaussianblur_scale", {}, "tolerant")
+
+    def test_fxp_gaussianblur_strength(self):
+        self._probe("fxp.gaussianblur_strength", {}, "tolerant")
+
+    def test_fxp_glass_angle(self):
+        self._probe("fxp.glass_angle", {}, "tolerant")
+
+    def test_fxp_glass_blur(self):
+        self._probe("fxp.glass_blur", {}, "tolerant")
+
+    def test_fxp_glass_color(self):
+        self._probe("fxp.glass_color", {}, "tolerant")
+
+    def test_fxp_glass_fill(self):
+        self._probe("fxp.glass_fill", {}, "tolerant")
+
+    def test_fxp_glass_highlight(self):
+        self._probe("fxp.glass_highlight", {}, "tolerant")
+
+    def test_fxp_glass_light(self):
+        self._probe("fxp.glass_light", {}, "tolerant")
+
+    def test_fxp_glass_refraction(self):
+        self._probe("fxp.glass_refraction", {}, "tolerant")
+
+    def test_fxp_glass_style(self):
+        self._probe("fxp.glass_style", {}, "tolerant")
+
+    def test_fxp_glass_tint(self):
+        self._probe("fxp.glass_tint", {}, "tolerant")
+
+    def test_fxp_glitch_blockheight(self):
+        self._probe("fxp.glitch_blockheight", {}, "tolerant")
+
+    def test_fxp_glitch_intensity(self):
+        self._probe("fxp.glitch_intensity", {}, "tolerant")
+
+    def test_fxp_glitch_seed(self):
+        self._probe("fxp.glitch_seed", {}, "tolerant")
+
+    def test_fxp_glow_alpha(self):
+        self._probe("fxp.glow_alpha", {}, "tolerant")
+
+    def test_fxp_glow_color(self):
+        self._probe("fxp.glow_color", {}, "tolerant")
+
+    def test_fxp_glow_hardness(self):
+        self._probe("fxp.glow_hardness", {}, "tolerant")
+
+    def test_fxp_glow_radius(self):
+        self._probe("fxp.glow_radius", {}, "tolerant")
+
+    def test_fxp_glow_spread(self):
+        self._probe("fxp.glow_spread", {}, "tolerant")
+
+    def test_fxp_glowscan_blend(self):
+        self._probe("fxp.glowscan_blend", {}, "tolerant")
+
+    def test_fxp_glowscan_blur(self):
+        self._probe("fxp.glowscan_blur", {}, "tolerant")
+
+    def test_fxp_glowscan_color(self):
+        self._probe("fxp.glowscan_color", {}, "tolerant")
+
+    def test_fxp_glowscan_feather(self):
+        self._probe("fxp.glowscan_feather", {}, "tolerant")
+
+    def test_fxp_glowscan_intensity(self):
+        self._probe("fxp.glowscan_intensity", {}, "tolerant")
+
+    def test_fxp_glowscan_position(self):
+        self._probe("fxp.glowscan_position", {}, "tolerant")
+
+    def test_fxp_glowscan_radius(self):
+        self._probe("fxp.glowscan_radius", {}, "tolerant")
+
+    def test_fxp_glowscan_show(self):
+        self._probe("fxp.glowscan_show", {}, "tolerant")
+
+    def test_fxp_glowscan_smoothing(self):
+        self._probe("fxp.glowscan_smoothing", {}, "tolerant")
+
+    def test_fxp_glowscan_softness(self):
+        self._probe("fxp.glowscan_softness", {}, "tolerant")
+
+    def test_fxp_glowscan_threshold(self):
+        self._probe("fxp.glowscan_threshold", {}, "tolerant")
+
+    def test_fxp_glowscan_tint(self):
+        self._probe("fxp.glowscan_tint", {}, "tolerant")
+
+    def test_fxp_glowscan_width(self):
+        self._probe("fxp.glowscan_width", {}, "tolerant")
+
+    def test_fxp_gradientmap_color1(self):
+        self._probe("fxp.gradientmap_color1", {}, "tolerant")
+
+    def test_fxp_gradientmap_color2(self):
+        self._probe("fxp.gradientmap_color2", {}, "tolerant")
+
+    def test_fxp_gradientmap_color3(self):
+        self._probe("fxp.gradientmap_color3", {}, "tolerant")
+
+    def test_fxp_gradientmap_phase(self):
+        self._probe("fxp.gradientmap_phase", {}, "tolerant")
+
+    def test_fxp_gradientmap_repeat(self):
+        self._probe("fxp.gradientmap_repeat", {}, "tolerant")
+
+    def test_fxp_gradientmap_reverse(self):
+        self._probe("fxp.gradientmap_reverse", {}, "tolerant")
+
+    def test_fxp_gradientmap_saturation(self):
+        self._probe("fxp.gradientmap_saturation", {}, "tolerant")
+
+    def test_fxp_gradientmap_scalebrightness(self):
+        self._probe("fxp.gradientmap_scalebrightness", {}, "tolerant")
+
+    def test_fxp_gradientmap_squeeze(self):
+        self._probe("fxp.gradientmap_squeeze", {}, "tolerant")
+
+    def test_fxp_gradientmap_style(self):
+        self._probe("fxp.gradientmap_style", {}, "tolerant")
+
+    def test_fxp_gradientoverlay_angle(self):
+        self._probe("fxp.gradientoverlay_angle", {}, "tolerant")
+
+    def test_fxp_gradientoverlay_blend(self):
+        self._probe("fxp.gradientoverlay_blend", {}, "tolerant")
+
+    def test_fxp_gradientoverlay_color1(self):
+        self._probe("fxp.gradientoverlay_color1", {}, "tolerant")
+
+    def test_fxp_gradientoverlay_color2(self):
+        self._probe("fxp.gradientoverlay_color2", {}, "tolerant")
+
+    def test_fxp_gradientoverlay_look(self):
+        self._probe("fxp.gradientoverlay_look", {}, "tolerant")
+
+    def test_fxp_gradientoverlay_offset(self):
+        self._probe("fxp.gradientoverlay_offset", {}, "tolerant")
+
+    def test_fxp_gradientoverlay_opacity(self):
+        self._probe("fxp.gradientoverlay_opacity", {}, "tolerant")
+
+    def test_fxp_gradientoverlay_scale(self):
+        self._probe("fxp.gradientoverlay_scale", {}, "tolerant")
+
+    def test_fxp_gradientoverlay_shape(self):
+        self._probe("fxp.gradientoverlay_shape", {}, "tolerant")
+
+    def test_fxp_gradientoverlay_style(self):
+        self._probe("fxp.gradientoverlay_style", {}, "tolerant")
+
+    def test_fxp_grid_angle(self):
+        self._probe("fxp.grid_angle", {}, "tolerant")
+
+    def test_fxp_grid_color(self):
+        self._probe("fxp.grid_color", {}, "tolerant")
+
+    def test_fxp_grid_count(self):
+        self._probe("fxp.grid_count", {}, "tolerant")
+
+    def test_fxp_grid_offset(self):
+        self._probe("fxp.grid_offset", {}, "tolerant")
+
+    def test_fxp_grid_origin(self):
+        self._probe("fxp.grid_origin", {}, "tolerant")
+
+    def test_fxp_grid_punch(self):
+        self._probe("fxp.grid_punch", {}, "tolerant")
+
+    def test_fxp_grid_smoothing(self):
+        self._probe("fxp.grid_smoothing", {}, "tolerant")
+
+    def test_fxp_grid_spacing(self):
+        self._probe("fxp.grid_spacing", {}, "tolerant")
+
+    def test_fxp_grid_stretch(self):
+        self._probe("fxp.grid_stretch", {}, "tolerant")
+
+    def test_fxp_grid_style(self):
+        self._probe("fxp.grid_style", {}, "tolerant")
+
+    def test_fxp_grid_width(self):
+        self._probe("fxp.grid_width", {}, "tolerant")
+
+    def test_fxp_gridrepeat_alight(self):
+        self._probe("fxp.gridrepeat_alight", {}, "tolerant")
+
+    def test_fxp_gridrepeat_copydelay(self):
+        self._probe("fxp.gridrepeat_copydelay", {}, "tolerant")
+
+    def test_fxp_gridrepeat_count(self):
+        self._probe("fxp.gridrepeat_count", {}, "tolerant")
+
+    def test_fxp_gridrepeat_easing(self):
+        self._probe("fxp.gridrepeat_easing", {}, "tolerant")
+
+    def test_fxp_gridrepeat_fillamount(self):
+        self._probe("fxp.gridrepeat_fillamount", {}, "tolerant")
+
+    def test_fxp_gridrepeat_fillcolor(self):
+        self._probe("fxp.gridrepeat_fillcolor", {}, "tolerant")
+
+    def test_fxp_gridrepeat_position(self):
+        self._probe("fxp.gridrepeat_position", {}, "tolerant")
+
+    def test_fxp_gridrepeat_randomopacity(self):
+        self._probe("fxp.gridrepeat_randomopacity", {}, "tolerant")
+
+    def test_fxp_gridrepeat_randomorder(self):
+        self._probe("fxp.gridrepeat_randomorder", {}, "tolerant")
+
+    def test_fxp_gridrepeat_randomposition(self):
+        self._probe("fxp.gridrepeat_randomposition", {}, "tolerant")
+
+    def test_fxp_gridrepeat_randomrotation(self):
+        self._probe("fxp.gridrepeat_randomrotation", {}, "tolerant")
+
+    def test_fxp_gridrepeat_randomscale(self):
+        self._probe("fxp.gridrepeat_randomscale", {}, "tolerant")
+
+    def test_fxp_gridrepeat_rangeoffset(self):
+        self._probe("fxp.gridrepeat_rangeoffset", {}, "tolerant")
+
+    def test_fxp_gridrepeat_rangeposition(self):
+        self._probe("fxp.gridrepeat_rangeposition", {}, "tolerant")
+
+    def test_fxp_gridrepeat_rangerotation(self):
+        self._probe("fxp.gridrepeat_rangerotation", {}, "tolerant")
+
+    def test_fxp_gridrepeat_rangescale(self):
+        self._probe("fxp.gridrepeat_rangescale", {}, "tolerant")
+
+    def test_fxp_gridrepeat_rangestart(self):
+        self._probe("fxp.gridrepeat_rangestart", {}, "tolerant")
+
+    def test_fxp_gridrepeat_seed(self):
+        self._probe("fxp.gridrepeat_seed", {}, "tolerant")
+
+    def test_fxp_gridrepeat_stagger(self):
+        self._probe("fxp.gridrepeat_stagger", {}, "tolerant")
+
+    def test_fxp_grunge_blotches(self):
+        self._probe("fxp.grunge_blotches", {}, "tolerant")
+
+    def test_fxp_grunge_burn(self):
+        self._probe("fxp.grunge_burn", {}, "tolerant")
+
+    def test_fxp_grunge_color(self):
+        self._probe("fxp.grunge_color", {}, "tolerant")
+
+    def test_fxp_grunge_grain(self):
+        self._probe("fxp.grunge_grain", {}, "tolerant")
+
+    def test_fxp_grunge_legacy(self):
+        self._probe("fxp.grunge_legacy", {}, "tolerant")
+
+    def test_fxp_grunge_scale(self):
+        self._probe("fxp.grunge_scale", {}, "tolerant")
+
+    def test_fxp_grunge_seed(self):
+        self._probe("fxp.grunge_seed", {}, "tolerant")
+
+    def test_fxp_grunge_t1active(self):
+        self._probe("fxp.grunge_t1active", {}, "tolerant")
+
+    def test_fxp_grunge_t1angle(self):
+        self._probe("fxp.grunge_t1angle", {}, "tolerant")
+
+    def test_fxp_grunge_t1blendmode(self):
+        self._probe("fxp.grunge_t1blendmode", {}, "tolerant")
+
+    def test_fxp_grunge_t1burn(self):
+        self._probe("fxp.grunge_t1burn", {}, "tolerant")
+
+    def test_fxp_grunge_t1color(self):
+        self._probe("fxp.grunge_t1color", {}, "tolerant")
+
+    def test_fxp_grunge_t1grain(self):
+        self._probe("fxp.grunge_t1grain", {}, "tolerant")
+
+    def test_fxp_grunge_t1scale(self):
+        self._probe("fxp.grunge_t1scale", {}, "tolerant")
+
+    def test_fxp_grunge_t2active(self):
+        self._probe("fxp.grunge_t2active", {}, "tolerant")
+
+    def test_fxp_grunge_t2angle(self):
+        self._probe("fxp.grunge_t2angle", {}, "tolerant")
+
+    def test_fxp_grunge_t2blendmode(self):
+        self._probe("fxp.grunge_t2blendmode", {}, "tolerant")
+
+    def test_fxp_grunge_t2burn(self):
+        self._probe("fxp.grunge_t2burn", {}, "tolerant")
+
+    def test_fxp_grunge_t2color(self):
+        self._probe("fxp.grunge_t2color", {}, "tolerant")
+
+    def test_fxp_grunge_t2grain(self):
+        self._probe("fxp.grunge_t2grain", {}, "tolerant")
+
+    def test_fxp_grunge_t2scale(self):
+        self._probe("fxp.grunge_t2scale", {}, "tolerant")
+
+    def test_fxp_grunge_tint(self):
+        self._probe("fxp.grunge_tint", {}, "tolerant")
+
+    def test_fxp_halftone_angle(self):
+        self._probe("fxp.halftone_angle", {}, "tolerant")
+
+    def test_fxp_halftone_cell(self):
+        self._probe("fxp.halftone_cell", {}, "tolerant")
+
+    def test_fxp_halftone_edgestyle(self):
+        self._probe("fxp.halftone_edgestyle", {}, "tolerant")
+
+    def test_fxp_halftone_ink(self):
+        self._probe("fxp.halftone_ink", {}, "tolerant")
+
+    def test_fxp_halftone_paper(self):
+        self._probe("fxp.halftone_paper", {}, "tolerant")
+
+    def test_fxp_halftone_phase(self):
+        self._probe("fxp.halftone_phase", {}, "tolerant")
+
+    def test_fxp_halftone_strength(self):
+        self._probe("fxp.halftone_strength", {}, "tolerant")
+
+    def test_fxp_halftone_style(self):
+        self._probe("fxp.halftone_style", {}, "tolerant")
+
+    def test_fxp_halftonelines_amount(self):
+        self._probe("fxp.halftonelines_amount", {}, "tolerant")
+
+    def test_fxp_halftonelines_angle(self):
+        self._probe("fxp.halftonelines_angle", {}, "tolerant")
+
+    def test_fxp_halftonelines_color1(self):
+        self._probe("fxp.halftonelines_color1", {}, "tolerant")
+
+    def test_fxp_halftonelines_color2(self):
+        self._probe("fxp.halftonelines_color2", {}, "tolerant")
+
+    def test_fxp_halftonelines_edgestyle(self):
+        self._probe("fxp.halftonelines_edgestyle", {}, "tolerant")
+
+    def test_fxp_halftonelines_phase(self):
+        self._probe("fxp.halftonelines_phase", {}, "tolerant")
+
+    def test_fxp_halftonelines_strength(self):
+        self._probe("fxp.halftonelines_strength", {}, "tolerant")
+
+    def test_fxp_halftonelines_style(self):
+        self._probe("fxp.halftonelines_style", {}, "tolerant")
+
+    def test_fxp_heart_alelev(self):
+        self._probe("fxp.heart_alelev", {}, "tolerant")
+
+    def test_fxp_heart_alight(self):
+        self._probe("fxp.heart_alight", {}, "tolerant")
+
+    def test_fxp_heart_allight(self):
+        self._probe("fxp.heart_allight", {}, "tolerant")
+
+    def test_fxp_heart_alz(self):
+        self._probe("fxp.heart_alz", {}, "tolerant")
+
+    def test_fxp_heart_ambient(self):
+        self._probe("fxp.heart_ambient", {}, "tolerant")
+
+    def test_fxp_heart_depth(self):
+        self._probe("fxp.heart_depth", {}, "tolerant")
+
+    def test_fxp_heart_glossiness(self):
+        self._probe("fxp.heart_glossiness", {}, "tolerant")
+
+    def test_fxp_heart_heartsize(self):
+        self._probe("fxp.heart_heartsize", {}, "tolerant")
+
+    def test_fxp_heart_light(self):
+        self._probe("fxp.heart_light", {}, "tolerant")
+
+    def test_fxp_heart_lightcolor(self):
+        self._probe("fxp.heart_lightcolor", {}, "tolerant")
+
+    def test_fxp_heart_lightheight(self):
+        self._probe("fxp.heart_lightheight", {}, "tolerant")
+
+    def test_fxp_heart_lighting(self):
+        self._probe("fxp.heart_lighting", {}, "tolerant")
+
+    def test_fxp_heart_orienta(self):
+        self._probe("fxp.heart_orienta", {}, "tolerant")
+
+    def test_fxp_heart_orientb(self):
+        self._probe("fxp.heart_orientb", {}, "tolerant")
+
+    def test_fxp_heart_orientg(self):
+        self._probe("fxp.heart_orientg", {}, "tolerant")
+
+    def test_fxp_heart_perspective(self):
+        self._probe("fxp.heart_perspective", {}, "tolerant")
+
+    def test_fxp_heart_position(self):
+        self._probe("fxp.heart_position", {}, "tolerant")
+
+    def test_fxp_heart_rotx(self):
+        self._probe("fxp.heart_rotx", {}, "tolerant")
+
+    def test_fxp_heart_roty(self):
+        self._probe("fxp.heart_roty", {}, "tolerant")
+
+    def test_fxp_heart_rotz(self):
+        self._probe("fxp.heart_rotz", {}, "tolerant")
+
+    def test_fxp_heart_scale(self):
+        self._probe("fxp.heart_scale", {}, "tolerant")
+
+    def test_fxp_heart_shading(self):
+        self._probe("fxp.heart_shading", {}, "tolerant")
+
+    def test_fxp_heart_shine(self):
+        self._probe("fxp.heart_shine", {}, "tolerant")
+
+    def test_fxp_heart_smoothing(self):
+        self._probe("fxp.heart_smoothing", {}, "tolerant")
+
+    def test_fxp_heart_style(self):
+        self._probe("fxp.heart_style", {}, "tolerant")
+
+    def test_fxp_heart_texanchor(self):
+        self._probe("fxp.heart_texanchor", {}, "tolerant")
+
+    def test_fxp_heart_texangle(self):
+        self._probe("fxp.heart_texangle", {}, "tolerant")
+
+    def test_fxp_heart_texcrop(self):
+        self._probe("fxp.heart_texcrop", {}, "tolerant")
+
+    def test_fxp_heart_texmirror(self):
+        self._probe("fxp.heart_texmirror", {}, "tolerant")
+
+    def test_fxp_heart_texmode(self):
+        self._probe("fxp.heart_texmode", {}, "tolerant")
+
+    def test_fxp_heart_texoffset(self):
+        self._probe("fxp.heart_texoffset", {}, "tolerant")
+
+    def test_fxp_heart_texrepeatx(self):
+        self._probe("fxp.heart_texrepeatx", {}, "tolerant")
+
+    def test_fxp_heart_texrepeaty(self):
+        self._probe("fxp.heart_texrepeaty", {}, "tolerant")
+
+    def test_fxp_heart_textwirl(self):
+        self._probe("fxp.heart_textwirl", {}, "tolerant")
+
+    def test_fxp_hexagontilerotate_angle(self):
+        self._probe("fxp.hexagontilerotate_angle", {}, "tolerant")
+
+    def test_fxp_hexagontilerotate_cellsize(self):
+        self._probe("fxp.hexagontilerotate_cellsize", {}, "tolerant")
+
+    def test_fxp_hexagontilerotate_count(self):
+        self._probe("fxp.hexagontilerotate_count", {}, "tolerant")
+
+    def test_fxp_hexagontilerotate_edgestyle(self):
+        self._probe("fxp.hexagontilerotate_edgestyle", {}, "tolerant")
+
+    def test_fxp_hexagontilerotate_offset(self):
+        self._probe("fxp.hexagontilerotate_offset", {}, "tolerant")
+
+    def test_fxp_hexagontilerotate_random(self):
+        self._probe("fxp.hexagontilerotate_random", {}, "tolerant")
+
+    def test_fxp_hexagontilerotate_rotation(self):
+        self._probe("fxp.hexagontilerotate_rotation", {}, "tolerant")
+
+    def test_fxp_hexagontilerotate_seed(self):
+        self._probe("fxp.hexagontilerotate_seed", {}, "tolerant")
+
+    def test_fxp_hexagontilerotate_twirl(self):
+        self._probe("fxp.hexagontilerotate_twirl", {}, "tolerant")
+
+    def test_fxp_hexagontilerotate_warpangle(self):
+        self._probe("fxp.hexagontilerotate_warpangle", {}, "tolerant")
+
+    def test_fxp_hexagontileshift_angle(self):
+        self._probe("fxp.hexagontileshift_angle", {}, "tolerant")
+
+    def test_fxp_hexagontileshift_count(self):
+        self._probe("fxp.hexagontileshift_count", {}, "tolerant")
+
+    def test_fxp_hexagontileshift_offset(self):
+        self._probe("fxp.hexagontileshift_offset", {}, "tolerant")
+
+    def test_fxp_hexagontileshift_seed(self):
+        self._probe("fxp.hexagontileshift_seed", {}, "tolerant")
+
+    def test_fxp_hexagontileshift_strength(self):
+        self._probe("fxp.hexagontileshift_strength", {}, "tolerant")
+
+    def test_fxp_hexagontiling_alight(self):
+        self._probe("fxp.hexagontiling_alight", {}, "tolerant")
+
+    def test_fxp_hexagontiling_angle(self):
+        self._probe("fxp.hexagontiling_angle", {}, "tolerant")
+
+    def test_fxp_hexagontiling_crop(self):
+        self._probe("fxp.hexagontiling_crop", {}, "tolerant")
+
+    def test_fxp_hexagontiling_edgestyle(self):
+        self._probe("fxp.hexagontiling_edgestyle", {}, "tolerant")
+
+    def test_fxp_hexagontiling_feather(self):
+        self._probe("fxp.hexagontiling_feather", {}, "tolerant")
+
+    def test_fxp_hexagontiling_fit(self):
+        self._probe("fxp.hexagontiling_fit", {}, "tolerant")
+
+    def test_fxp_hexagontiling_linewidth(self):
+        self._probe("fxp.hexagontiling_linewidth", {}, "tolerant")
+
+    def test_fxp_hexagontiling_mask(self):
+        self._probe("fxp.hexagontiling_mask", {}, "tolerant")
+
+    def test_fxp_hexagontiling_mirror(self):
+        self._probe("fxp.hexagontiling_mirror", {}, "tolerant")
+
+    def test_fxp_hexagontiling_offset(self):
+        self._probe("fxp.hexagontiling_offset", {}, "tolerant")
+
+    def test_fxp_hexagontiling_scale(self):
+        self._probe("fxp.hexagontiling_scale", {}, "tolerant")
+
+    def test_fxp_hexagontiling_screenspace(self):
+        self._probe("fxp.hexagontiling_screenspace", {}, "tolerant")
+
+    def test_fxp_hexagontiling_stretch(self):
+        self._probe("fxp.hexagontiling_stretch", {}, "tolerant")
+
+    def test_fxp_hexagontiling_twirl(self):
+        self._probe("fxp.hexagontiling_twirl", {}, "tolerant")
+
+    def test_fxp_hexgrid_alight(self):
+        self._probe("fxp.hexgrid_alight", {}, "tolerant")
+
+    def test_fxp_hexgrid_angle(self):
+        self._probe("fxp.hexgrid_angle", {}, "tolerant")
+
+    def test_fxp_hexgrid_blend(self):
+        self._probe("fxp.hexgrid_blend", {}, "tolerant")
+
+    def test_fxp_hexgrid_cell(self):
+        self._probe("fxp.hexgrid_cell", {}, "tolerant")
+
+    def test_fxp_hexgrid_color1(self):
+        self._probe("fxp.hexgrid_color1", {}, "tolerant")
+
+    def test_fxp_hexgrid_color2(self):
+        self._probe("fxp.hexgrid_color2", {}, "tolerant")
+
+    def test_fxp_hexgrid_color3(self):
+        self._probe("fxp.hexgrid_color3", {}, "tolerant")
+
+    def test_fxp_hexgrid_feather(self):
+        self._probe("fxp.hexgrid_feather", {}, "tolerant")
+
+    def test_fxp_hexgrid_gap(self):
+        self._probe("fxp.hexgrid_gap", {}, "tolerant")
+
+    def test_fxp_hexgrid_offset(self):
+        self._probe("fxp.hexgrid_offset", {}, "tolerant")
+
+    def test_fxp_hexgrid_opacity(self):
+        self._probe("fxp.hexgrid_opacity", {}, "tolerant")
+
+    def test_fxp_hexgrid_stretch(self):
+        self._probe("fxp.hexgrid_stretch", {}, "tolerant")
+
+    def test_fxp_hexprism_alelev(self):
+        self._probe("fxp.hexprism_alelev", {}, "tolerant")
+
+    def test_fxp_hexprism_alight(self):
+        self._probe("fxp.hexprism_alight", {}, "tolerant")
+
+    def test_fxp_hexprism_allight(self):
+        self._probe("fxp.hexprism_allight", {}, "tolerant")
+
+    def test_fxp_hexprism_alz(self):
+        self._probe("fxp.hexprism_alz", {}, "tolerant")
+
+    def test_fxp_hexprism_ambient(self):
+        self._probe("fxp.hexprism_ambient", {}, "tolerant")
+
+    def test_fxp_hexprism_depth(self):
+        self._probe("fxp.hexprism_depth", {}, "tolerant")
+
+    def test_fxp_hexprism_glossiness(self):
+        self._probe("fxp.hexprism_glossiness", {}, "tolerant")
+
+    def test_fxp_hexprism_light(self):
+        self._probe("fxp.hexprism_light", {}, "tolerant")
+
+    def test_fxp_hexprism_lightcolor(self):
+        self._probe("fxp.hexprism_lightcolor", {}, "tolerant")
+
+    def test_fxp_hexprism_lightheight(self):
+        self._probe("fxp.hexprism_lightheight", {}, "tolerant")
+
+    def test_fxp_hexprism_lighting(self):
+        self._probe("fxp.hexprism_lighting", {}, "tolerant")
+
+    def test_fxp_hexprism_orienta(self):
+        self._probe("fxp.hexprism_orienta", {}, "tolerant")
+
+    def test_fxp_hexprism_orientb(self):
+        self._probe("fxp.hexprism_orientb", {}, "tolerant")
+
+    def test_fxp_hexprism_orientg(self):
+        self._probe("fxp.hexprism_orientg", {}, "tolerant")
+
+    def test_fxp_hexprism_perspective(self):
+        self._probe("fxp.hexprism_perspective", {}, "tolerant")
+
+    def test_fxp_hexprism_position(self):
+        self._probe("fxp.hexprism_position", {}, "tolerant")
+
+    def test_fxp_hexprism_radius(self):
+        self._probe("fxp.hexprism_radius", {}, "tolerant")
+
+    def test_fxp_hexprism_rotx(self):
+        self._probe("fxp.hexprism_rotx", {}, "tolerant")
+
+    def test_fxp_hexprism_roty(self):
+        self._probe("fxp.hexprism_roty", {}, "tolerant")
+
+    def test_fxp_hexprism_rotz(self):
+        self._probe("fxp.hexprism_rotz", {}, "tolerant")
+
+    def test_fxp_hexprism_scale(self):
+        self._probe("fxp.hexprism_scale", {}, "tolerant")
+
+    def test_fxp_hexprism_shading(self):
+        self._probe("fxp.hexprism_shading", {}, "tolerant")
+
+    def test_fxp_hexprism_shine(self):
+        self._probe("fxp.hexprism_shine", {}, "tolerant")
+
+    def test_fxp_hexprism_smoothing(self):
+        self._probe("fxp.hexprism_smoothing", {}, "tolerant")
+
+    def test_fxp_hexprism_texanchor(self):
+        self._probe("fxp.hexprism_texanchor", {}, "tolerant")
+
+    def test_fxp_hexprism_texangle(self):
+        self._probe("fxp.hexprism_texangle", {}, "tolerant")
+
+    def test_fxp_hexprism_texcrop(self):
+        self._probe("fxp.hexprism_texcrop", {}, "tolerant")
+
+    def test_fxp_hexprism_texmirror(self):
+        self._probe("fxp.hexprism_texmirror", {}, "tolerant")
+
+    def test_fxp_hexprism_texmode(self):
+        self._probe("fxp.hexprism_texmode", {}, "tolerant")
+
+    def test_fxp_hexprism_texoffset(self):
+        self._probe("fxp.hexprism_texoffset", {}, "tolerant")
+
+    def test_fxp_hexprism_texrepeatx(self):
+        self._probe("fxp.hexprism_texrepeatx", {}, "tolerant")
+
+    def test_fxp_hexprism_texrepeaty(self):
+        self._probe("fxp.hexprism_texrepeaty", {}, "tolerant")
+
+    def test_fxp_hexprism_textwirl(self):
+        self._probe("fxp.hexprism_textwirl", {}, "tolerant")
+
+    def test_fxp_highlightshadow_highlights(self):
+        self._probe("fxp.highlightshadow_highlights", {}, "tolerant")
+
+    def test_fxp_highlightshadow_shadows(self):
+        self._probe("fxp.highlightshadow_shadows", {}, "tolerant")
+
+    def test_fxp_highlightshadow_style(self):
+        self._probe("fxp.highlightshadow_style", {}, "tolerant")
+
+    def test_fxp_hollowbox_alelev(self):
+        self._probe("fxp.hollowbox_alelev", {}, "tolerant")
+
+    def test_fxp_hollowbox_allight(self):
+        self._probe("fxp.hollowbox_allight", {}, "tolerant")
+
+    def test_fxp_hollowbox_alz(self):
+        self._probe("fxp.hollowbox_alz", {}, "tolerant")
+
+    def test_fxp_hollowbox_ambient(self):
+        self._probe("fxp.hollowbox_ambient", {}, "tolerant")
+
+    def test_fxp_hollowbox_backamount(self):
+        self._probe("fxp.hollowbox_backamount", {}, "tolerant")
+
+    def test_fxp_hollowbox_backoutset(self):
+        self._probe("fxp.hollowbox_backoutset", {}, "tolerant")
+
+    def test_fxp_hollowbox_backside(self):
+        self._probe("fxp.hollowbox_backside", {}, "tolerant")
+
+    def test_fxp_hollowbox_bottomamount(self):
+        self._probe("fxp.hollowbox_bottomamount", {}, "tolerant")
+
+    def test_fxp_hollowbox_bottomoutset(self):
+        self._probe("fxp.hollowbox_bottomoutset", {}, "tolerant")
+
+    def test_fxp_hollowbox_bottomside(self):
+        self._probe("fxp.hollowbox_bottomside", {}, "tolerant")
+
+    def test_fxp_hollowbox_depth(self):
+        self._probe("fxp.hollowbox_depth", {}, "tolerant")
+
+    def test_fxp_hollowbox_frontamount(self):
+        self._probe("fxp.hollowbox_frontamount", {}, "tolerant")
+
+    def test_fxp_hollowbox_frontoutset(self):
+        self._probe("fxp.hollowbox_frontoutset", {}, "tolerant")
+
+    def test_fxp_hollowbox_frontside(self):
+        self._probe("fxp.hollowbox_frontside", {}, "tolerant")
+
+    def test_fxp_hollowbox_glossiness(self):
+        self._probe("fxp.hollowbox_glossiness", {}, "tolerant")
+
+    def test_fxp_hollowbox_height(self):
+        self._probe("fxp.hollowbox_height", {}, "tolerant")
+
+    def test_fxp_hollowbox_interior(self):
+        self._probe("fxp.hollowbox_interior", {}, "tolerant")
+
+    def test_fxp_hollowbox_leftamount(self):
+        self._probe("fxp.hollowbox_leftamount", {}, "tolerant")
+
+    def test_fxp_hollowbox_leftoutset(self):
+        self._probe("fxp.hollowbox_leftoutset", {}, "tolerant")
+
+    def test_fxp_hollowbox_leftside(self):
+        self._probe("fxp.hollowbox_leftside", {}, "tolerant")
+
+    def test_fxp_hollowbox_light(self):
+        self._probe("fxp.hollowbox_light", {}, "tolerant")
+
+    def test_fxp_hollowbox_lightcolor(self):
+        self._probe("fxp.hollowbox_lightcolor", {}, "tolerant")
+
+    def test_fxp_hollowbox_lightheight(self):
+        self._probe("fxp.hollowbox_lightheight", {}, "tolerant")
+
+    def test_fxp_hollowbox_orienta(self):
+        self._probe("fxp.hollowbox_orienta", {}, "tolerant")
+
+    def test_fxp_hollowbox_orientb(self):
+        self._probe("fxp.hollowbox_orientb", {}, "tolerant")
+
+    def test_fxp_hollowbox_orientg(self):
+        self._probe("fxp.hollowbox_orientg", {}, "tolerant")
+
+    def test_fxp_hollowbox_outset(self):
+        self._probe("fxp.hollowbox_outset", {}, "tolerant")
+
+    def test_fxp_hollowbox_perspective(self):
+        self._probe("fxp.hollowbox_perspective", {}, "tolerant")
+
+    def test_fxp_hollowbox_position(self):
+        self._probe("fxp.hollowbox_position", {}, "tolerant")
+
+    def test_fxp_hollowbox_rightamount(self):
+        self._probe("fxp.hollowbox_rightamount", {}, "tolerant")
+
+    def test_fxp_hollowbox_rightoutset(self):
+        self._probe("fxp.hollowbox_rightoutset", {}, "tolerant")
+
+    def test_fxp_hollowbox_rightside(self):
+        self._probe("fxp.hollowbox_rightside", {}, "tolerant")
+
+    def test_fxp_hollowbox_rotx(self):
+        self._probe("fxp.hollowbox_rotx", {}, "tolerant")
+
+    def test_fxp_hollowbox_roty(self):
+        self._probe("fxp.hollowbox_roty", {}, "tolerant")
+
+    def test_fxp_hollowbox_rotz(self):
+        self._probe("fxp.hollowbox_rotz", {}, "tolerant")
+
+    def test_fxp_hollowbox_scale(self):
+        self._probe("fxp.hollowbox_scale", {}, "tolerant")
+
+    def test_fxp_hollowbox_shine(self):
+        self._probe("fxp.hollowbox_shine", {}, "tolerant")
+
+    def test_fxp_hollowbox_smoothing(self):
+        self._probe("fxp.hollowbox_smoothing", {}, "tolerant")
+
+    def test_fxp_hollowbox_texanchor(self):
+        self._probe("fxp.hollowbox_texanchor", {}, "tolerant")
+
+    def test_fxp_hollowbox_texangle(self):
+        self._probe("fxp.hollowbox_texangle", {}, "tolerant")
+
+    def test_fxp_hollowbox_texcrop(self):
+        self._probe("fxp.hollowbox_texcrop", {}, "tolerant")
+
+    def test_fxp_hollowbox_texmirror(self):
+        self._probe("fxp.hollowbox_texmirror", {}, "tolerant")
+
+    def test_fxp_hollowbox_texmode(self):
+        self._probe("fxp.hollowbox_texmode", {}, "tolerant")
+
+    def test_fxp_hollowbox_texoffset(self):
+        self._probe("fxp.hollowbox_texoffset", {}, "tolerant")
+
+    def test_fxp_hollowbox_texrepeatx(self):
+        self._probe("fxp.hollowbox_texrepeatx", {}, "tolerant")
+
+    def test_fxp_hollowbox_texrepeaty(self):
+        self._probe("fxp.hollowbox_texrepeaty", {}, "tolerant")
+
+    def test_fxp_hollowbox_textwirl(self):
+        self._probe("fxp.hollowbox_textwirl", {}, "tolerant")
+
+    def test_fxp_hollowbox_thickness(self):
+        self._probe("fxp.hollowbox_thickness", {}, "tolerant")
+
+    def test_fxp_hollowbox_topamount(self):
+        self._probe("fxp.hollowbox_topamount", {}, "tolerant")
+
+    def test_fxp_hollowbox_topoutset(self):
+        self._probe("fxp.hollowbox_topoutset", {}, "tolerant")
+
+    def test_fxp_hollowbox_topside(self):
+        self._probe("fxp.hollowbox_topside", {}, "tolerant")
+
+    def test_fxp_hollowbox_width(self):
+        self._probe("fxp.hollowbox_width", {}, "tolerant")
+
+    def test_fxp_hsl_blend(self):
+        self._probe("fxp.hsl_blend", {}, "tolerant")
+
+    def test_fxp_hsl_bluehue(self):
+        self._probe("fxp.hsl_bluehue", {}, "tolerant")
+
+    def test_fxp_hsl_bluelightness(self):
+        self._probe("fxp.hsl_bluelightness", {}, "tolerant")
+
+    def test_fxp_hsl_bluesaturation(self):
+        self._probe("fxp.hsl_bluesaturation", {}, "tolerant")
+
+    def test_fxp_hsl_brightness(self):
+        self._probe("fxp.hsl_brightness", {}, "tolerant")
+
+    def test_fxp_hsl_cyanhue(self):
+        self._probe("fxp.hsl_cyanhue", {}, "tolerant")
+
+    def test_fxp_hsl_cyanlightness(self):
+        self._probe("fxp.hsl_cyanlightness", {}, "tolerant")
+
+    def test_fxp_hsl_cyansaturation(self):
+        self._probe("fxp.hsl_cyansaturation", {}, "tolerant")
+
+    def test_fxp_hsl_greenhue(self):
+        self._probe("fxp.hsl_greenhue", {}, "tolerant")
+
+    def test_fxp_hsl_greenlightness(self):
+        self._probe("fxp.hsl_greenlightness", {}, "tolerant")
+
+    def test_fxp_hsl_greensaturation(self):
+        self._probe("fxp.hsl_greensaturation", {}, "tolerant")
+
+    def test_fxp_hsl_magentahue(self):
+        self._probe("fxp.hsl_magentahue", {}, "tolerant")
+
+    def test_fxp_hsl_magentalightness(self):
+        self._probe("fxp.hsl_magentalightness", {}, "tolerant")
+
+    def test_fxp_hsl_magentasaturation(self):
+        self._probe("fxp.hsl_magentasaturation", {}, "tolerant")
+
+    def test_fxp_hsl_orangehue(self):
+        self._probe("fxp.hsl_orangehue", {}, "tolerant")
+
+    def test_fxp_hsl_orangelightness(self):
+        self._probe("fxp.hsl_orangelightness", {}, "tolerant")
+
+    def test_fxp_hsl_orangesaturation(self):
+        self._probe("fxp.hsl_orangesaturation", {}, "tolerant")
+
+    def test_fxp_hsl_purplehue(self):
+        self._probe("fxp.hsl_purplehue", {}, "tolerant")
+
+    def test_fxp_hsl_purplelightness(self):
+        self._probe("fxp.hsl_purplelightness", {}, "tolerant")
+
+    def test_fxp_hsl_purplesaturation(self):
+        self._probe("fxp.hsl_purplesaturation", {}, "tolerant")
+
+    def test_fxp_hsl_range(self):
+        self._probe("fxp.hsl_range", {}, "tolerant")
+
+    def test_fxp_hsl_redhue(self):
+        self._probe("fxp.hsl_redhue", {}, "tolerant")
+
+    def test_fxp_hsl_redlightness(self):
+        self._probe("fxp.hsl_redlightness", {}, "tolerant")
+
+    def test_fxp_hsl_redsaturation(self):
+        self._probe("fxp.hsl_redsaturation", {}, "tolerant")
+
+    def test_fxp_hsl_yellowhue(self):
+        self._probe("fxp.hsl_yellowhue", {}, "tolerant")
+
+    def test_fxp_hsl_yellowlightness(self):
+        self._probe("fxp.hsl_yellowlightness", {}, "tolerant")
+
+    def test_fxp_hsl_yellowsaturation(self):
+        self._probe("fxp.hsl_yellowsaturation", {}, "tolerant")
+
+    def test_fxp_huesaturation_hue(self):
+        self._probe("fxp.huesaturation_hue", {}, "tolerant")
+
+    def test_fxp_huesaturation_lightness(self):
+        self._probe("fxp.huesaturation_lightness", {}, "tolerant")
+
+    def test_fxp_huesaturation_saturation(self):
+        self._probe("fxp.huesaturation_saturation", {}, "tolerant")
+
+    def test_fxp_huesaturation_style(self):
+        self._probe("fxp.huesaturation_style", {}, "tolerant")
+
+    def test_fxp_huesaturation_vibrance(self):
+        self._probe("fxp.huesaturation_vibrance", {}, "tolerant")
+
+    def test_fxp_hueshift_hue(self):
+        self._probe("fxp.hueshift_hue", {}, "tolerant")
+
+    def test_fxp_innerblur_blur(self):
+        self._probe("fxp.innerblur_blur", {}, "tolerant")
+
+    def test_fxp_innerblur_iterations(self):
+        self._probe("fxp.innerblur_iterations", {}, "tolerant")
+
+    def test_fxp_innerblur_style(self):
+        self._probe("fxp.innerblur_style", {}, "tolerant")
+
+    def test_fxp_innerbulge_center(self):
+        self._probe("fxp.innerbulge_center", {}, "tolerant")
+
+    def test_fxp_innerbulge_feather(self):
+        self._probe("fxp.innerbulge_feather", {}, "tolerant")
+
+    def test_fxp_innerbulge_gaussian(self):
+        self._probe("fxp.innerbulge_gaussian", {}, "tolerant")
+
+    def test_fxp_innerbulge_radius(self):
+        self._probe("fxp.innerbulge_radius", {}, "tolerant")
+
+    def test_fxp_innerbulge_strength(self):
+        self._probe("fxp.innerbulge_strength", {}, "tolerant")
+
+    def test_fxp_innerglow_blend(self):
+        self._probe("fxp.innerglow_blend", {}, "tolerant")
+
+    def test_fxp_innerglow_blur(self):
+        self._probe("fxp.innerglow_blur", {}, "tolerant")
+
+    def test_fxp_innerglow_color(self):
+        self._probe("fxp.innerglow_color", {}, "tolerant")
+
+    def test_fxp_innerglow_corners(self):
+        self._probe("fxp.innerglow_corners", {}, "tolerant")
+
+    def test_fxp_innerglow_intensity(self):
+        self._probe("fxp.innerglow_intensity", {}, "tolerant")
+
+    def test_fxp_innerglow_style(self):
+        self._probe("fxp.innerglow_style", {}, "tolerant")
+
+    def test_fxp_invert_invert_alpha(self):
+        self._probe("fxp.invert_invert_alpha", {}, "tolerant")
+
+    def test_fxp_iridescence_alpha(self):
+        self._probe("fxp.iridescence_alpha", {}, "tolerant")
+
+    def test_fxp_iridescence_blend(self):
+        self._probe("fxp.iridescence_blend", {}, "tolerant")
+
+    def test_fxp_iridescence_evolution(self):
+        self._probe("fxp.iridescence_evolution", {}, "tolerant")
+
+    def test_fxp_iridescence_saturation(self):
+        self._probe("fxp.iridescence_saturation", {}, "tolerant")
+
+    def test_fxp_iridescence_scale(self):
+        self._probe("fxp.iridescence_scale", {}, "tolerant")
+
+    def test_fxp_iridescence_seed(self):
+        self._probe("fxp.iridescence_seed", {}, "tolerant")
+
+    def test_fxp_iridescence_shift(self):
+        self._probe("fxp.iridescence_shift", {}, "tolerant")
+
+    def test_fxp_kaleidoscope_angle(self):
+        self._probe("fxp.kaleidoscope_angle", {}, "tolerant")
+
+    def test_fxp_kaleidoscope_center(self):
+        self._probe("fxp.kaleidoscope_center", {}, "tolerant")
+
+    def test_fxp_kaleidoscope_direction(self):
+        self._probe("fxp.kaleidoscope_direction", {}, "tolerant")
+
+    def test_fxp_kaleidoscope_edgestyle(self):
+        self._probe("fxp.kaleidoscope_edgestyle", {}, "tolerant")
+
+    def test_fxp_kaleidoscope_segments(self):
+        self._probe("fxp.kaleidoscope_segments", {}, "tolerant")
+
+    def test_fxp_lensblur_blur(self):
+        self._probe("fxp.lensblur_blur", {}, "tolerant")
+
+    def test_fxp_lensblur_center(self):
+        self._probe("fxp.lensblur_center", {}, "tolerant")
+
+    def test_fxp_lensblur_feather(self):
+        self._probe("fxp.lensblur_feather", {}, "tolerant")
+
+    def test_fxp_lensblur_radius(self):
+        self._probe("fxp.lensblur_radius", {}, "tolerant")
+
+    def test_fxp_lensblur_sweep(self):
+        self._probe("fxp.lensblur_sweep", {}, "tolerant")
+
+    def test_fxp_lensflare_brightness(self):
+        self._probe("fxp.lensflare_brightness", {}, "tolerant")
+
+    def test_fxp_lensflare_center(self):
+        self._probe("fxp.lensflare_center", {}, "tolerant")
+
+    def test_fxp_lensflare_color(self):
+        self._probe("fxp.lensflare_color", {}, "tolerant")
+
+    def test_fxp_lensflare_importprofile(self):
+        self._probe("fxp.lensflare_importprofile", {}, "tolerant")
+
+    def test_fxp_lensflare_points(self):
+        self._probe("fxp.lensflare_points", {}, "tolerant")
+
+    def test_fxp_lensflare_radius(self):
+        self._probe("fxp.lensflare_radius", {}, "tolerant")
+
+    def test_fxp_lensflare_shine(self):
+        self._probe("fxp.lensflare_shine", {}, "tolerant")
+
+    def test_fxp_levels_gamma(self):
+        self._probe("fxp.levels_gamma", {}, "tolerant")
+
+    def test_fxp_levels_inblack(self):
+        self._probe("fxp.levels_inblack", {}, "tolerant")
+
+    def test_fxp_levels_inwhite(self):
+        self._probe("fxp.levels_inwhite", {}, "tolerant")
+
+    def test_fxp_levels_outblack(self):
+        self._probe("fxp.levels_outblack", {}, "tolerant")
+
+    def test_fxp_lightglow_blur(self):
+        self._probe("fxp.lightglow_blur", {}, "tolerant")
+
+    def test_fxp_lightglow_color(self):
+        self._probe("fxp.lightglow_color", {}, "tolerant")
+
+    def test_fxp_lightglow_intensity(self):
+        self._probe("fxp.lightglow_intensity", {}, "tolerant")
+
+    def test_fxp_lightglow_mask(self):
+        self._probe("fxp.lightglow_mask", {}, "tolerant")
+
+    def test_fxp_lightglow_soften(self):
+        self._probe("fxp.lightglow_soften", {}, "tolerant")
+
+    def test_fxp_lightglow_threshold(self):
+        self._probe("fxp.lightglow_threshold", {}, "tolerant")
+
+    def test_fxp_lightning_color(self):
+        self._probe("fxp.lightning_color", {}, "tolerant")
+
+    def test_fxp_lightning_evolution(self):
+        self._probe("fxp.lightning_evolution", {}, "tolerant")
+
+    def test_fxp_lightning_from(self):
+        self._probe("fxp.lightning_from", {}, "tolerant")
+
+    def test_fxp_lightning_glow(self):
+        self._probe("fxp.lightning_glow", {}, "tolerant")
+
+    def test_fxp_lightning_jag(self):
+        self._probe("fxp.lightning_jag", {}, "tolerant")
+
+    def test_fxp_lightning_seed(self):
+        self._probe("fxp.lightning_seed", {}, "tolerant")
+
+    def test_fxp_lightning_to(self):
+        self._probe("fxp.lightning_to", {}, "tolerant")
+
+    def test_fxp_lightning_width(self):
+        self._probe("fxp.lightning_width", {}, "tolerant")
+
+    def test_fxp_lightshadow_behind(self):
+        self._probe("fxp.lightshadow_behind", {}, "tolerant")
+
+    def test_fxp_lightshadow_brightness(self):
+        self._probe("fxp.lightshadow_brightness", {}, "tolerant")
+
+    def test_fxp_lightshadow_color(self):
+        self._probe("fxp.lightshadow_color", {}, "tolerant")
+
+    def test_fxp_lightshadow_distance(self):
+        self._probe("fxp.lightshadow_distance", {}, "tolerant")
+
+    def test_fxp_lightshadow_fade(self):
+        self._probe("fxp.lightshadow_fade", {}, "tolerant")
+
+    def test_fxp_lightshadow_flicker(self):
+        self._probe("fxp.lightshadow_flicker", {}, "tolerant")
+
+    def test_fxp_lightshadow_flickeramount(self):
+        self._probe("fxp.lightshadow_flickeramount", {}, "tolerant")
+
+    def test_fxp_lightshadow_flickerspeed(self):
+        self._probe("fxp.lightshadow_flickerspeed", {}, "tolerant")
+
+    def test_fxp_lightshadow_floor(self):
+        self._probe("fxp.lightshadow_floor", {}, "tolerant")
+
+    def test_fxp_lightshadow_floorat(self):
+        self._probe("fxp.lightshadow_floorat", {}, "tolerant")
+
+    def test_fxp_lightshadow_glow(self):
+        self._probe("fxp.lightshadow_glow", {}, "tolerant")
+
+    def test_fxp_lightshadow_light(self):
+        self._probe("fxp.lightshadow_light", {}, "tolerant")
+
+    def test_fxp_lightshadow_opacity(self):
+        self._probe("fxp.lightshadow_opacity", {}, "tolerant")
+
+    def test_fxp_lightshadow_seed(self):
+        self._probe("fxp.lightshadow_seed", {}, "tolerant")
+
+    def test_fxp_lightshadow_shadow(self):
+        self._probe("fxp.lightshadow_shadow", {}, "tolerant")
+
+    def test_fxp_lightshadow_softness(self):
+        self._probe("fxp.lightshadow_softness", {}, "tolerant")
+
+    def test_fxp_lightshadow_subject(self):
+        self._probe("fxp.lightshadow_subject", {}, "tolerant")
+
+    def test_fxp_lightshadow_tilt(self):
+        self._probe("fxp.lightshadow_tilt", {}, "tolerant")
+
+    def test_fxp_lightshadow_wall(self):
+        self._probe("fxp.lightshadow_wall", {}, "tolerant")
+
+    def test_fxp_lightsweep_angle(self):
+        self._probe("fxp.lightsweep_angle", {}, "tolerant")
+
+    def test_fxp_lightsweep_intensity(self):
+        self._probe("fxp.lightsweep_intensity", {}, "tolerant")
+
+    def test_fxp_lightsweep_position(self):
+        self._probe("fxp.lightsweep_position", {}, "tolerant")
+
+    def test_fxp_lightsweep_softness(self):
+        self._probe("fxp.lightsweep_softness", {}, "tolerant")
+
+    def test_fxp_lightsweep_speed(self):
+        self._probe("fxp.lightsweep_speed", {}, "tolerant")
+
+    def test_fxp_lightsweep_width(self):
+        self._probe("fxp.lightsweep_width", {}, "tolerant")
+
+    def test_fxp_linearrepeat_alight(self):
+        self._probe("fxp.linearrepeat_alight", {}, "tolerant")
+
+    def test_fxp_linearrepeat_copydelay(self):
+        self._probe("fxp.linearrepeat_copydelay", {}, "tolerant")
+
+    def test_fxp_linearrepeat_count(self):
+        self._probe("fxp.linearrepeat_count", {}, "tolerant")
+
+    def test_fxp_linearrepeat_easing(self):
+        self._probe("fxp.linearrepeat_easing", {}, "tolerant")
+
+    def test_fxp_linearrepeat_fillamount(self):
+        self._probe("fxp.linearrepeat_fillamount", {}, "tolerant")
+
+    def test_fxp_linearrepeat_fillcolor(self):
+        self._probe("fxp.linearrepeat_fillcolor", {}, "tolerant")
+
+    def test_fxp_linearrepeat_position(self):
+        self._probe("fxp.linearrepeat_position", {}, "tolerant")
+
+    def test_fxp_linearrepeat_randomopacity(self):
+        self._probe("fxp.linearrepeat_randomopacity", {}, "tolerant")
+
+    def test_fxp_linearrepeat_randomorder(self):
+        self._probe("fxp.linearrepeat_randomorder", {}, "tolerant")
+
+    def test_fxp_linearrepeat_randomposition(self):
+        self._probe("fxp.linearrepeat_randomposition", {}, "tolerant")
+
+    def test_fxp_linearrepeat_randomrotation(self):
+        self._probe("fxp.linearrepeat_randomrotation", {}, "tolerant")
+
+    def test_fxp_linearrepeat_randomscale(self):
+        self._probe("fxp.linearrepeat_randomscale", {}, "tolerant")
+
+    def test_fxp_linearrepeat_rangeoffset(self):
+        self._probe("fxp.linearrepeat_rangeoffset", {}, "tolerant")
+
+    def test_fxp_linearrepeat_rangeposition(self):
+        self._probe("fxp.linearrepeat_rangeposition", {}, "tolerant")
+
+    def test_fxp_linearrepeat_rangerotation(self):
+        self._probe("fxp.linearrepeat_rangerotation", {}, "tolerant")
+
+    def test_fxp_linearrepeat_rangescale(self):
+        self._probe("fxp.linearrepeat_rangescale", {}, "tolerant")
+
+    def test_fxp_linearrepeat_rangestart(self):
+        self._probe("fxp.linearrepeat_rangestart", {}, "tolerant")
+
+    def test_fxp_linearrepeat_seed(self):
+        self._probe("fxp.linearrepeat_seed", {}, "tolerant")
+
+    def test_fxp_linearstreaks_angle(self):
+        self._probe("fxp.linearstreaks_angle", {}, "tolerant")
+
+    def test_fxp_linearstreaks_bias(self):
+        self._probe("fxp.linearstreaks_bias", {}, "tolerant")
+
+    def test_fxp_linearstreaks_copies(self):
+        self._probe("fxp.linearstreaks_copies", {}, "tolerant")
+
+    def test_fxp_linearstreaks_mode(self):
+        self._probe("fxp.linearstreaks_mode", {}, "tolerant")
+
+    def test_fxp_linearstreaks_reach(self):
+        self._probe("fxp.linearstreaks_reach", {}, "tolerant")
+
+    def test_fxp_liquidglass_angle(self):
+        self._probe("fxp.liquidglass_angle", {}, "tolerant")
+
+    def test_fxp_liquidglass_blur(self):
+        self._probe("fxp.liquidglass_blur", {}, "tolerant")
+
+    def test_fxp_liquidglass_color(self):
+        self._probe("fxp.liquidglass_color", {}, "tolerant")
+
+    def test_fxp_liquidglass_dispersion(self):
+        self._probe("fxp.liquidglass_dispersion", {}, "tolerant")
+
+    def test_fxp_liquidglass_frost(self):
+        self._probe("fxp.liquidglass_frost", {}, "tolerant")
+
+    def test_fxp_liquidglass_highlight(self):
+        self._probe("fxp.liquidglass_highlight", {}, "tolerant")
+
+    def test_fxp_liquidglass_refraction(self):
+        self._probe("fxp.liquidglass_refraction", {}, "tolerant")
+
+    def test_fxp_liquidglass_tint(self):
+        self._probe("fxp.liquidglass_tint", {}, "tolerant")
+
+    def test_fxp_longshadow_alpha(self):
+        self._probe("fxp.longshadow_alpha", {}, "tolerant")
+
+    def test_fxp_longshadow_angle(self):
+        self._probe("fxp.longshadow_angle", {}, "tolerant")
+
+    def test_fxp_longshadow_color(self):
+        self._probe("fxp.longshadow_color", {}, "tolerant")
+
+    def test_fxp_longshadow_fade(self):
+        self._probe("fxp.longshadow_fade", {}, "tolerant")
+
+    def test_fxp_longshadow_reach(self):
+        self._probe("fxp.longshadow_reach", {}, "tolerant")
+
+    def test_fxp_longshadow_samples(self):
+        self._probe("fxp.longshadow_samples", {}, "tolerant")
+
+    def test_fxp_lumakey_alight(self):
+        self._probe("fxp.lumakey_alight", {}, "tolerant")
+
+    def test_fxp_lumakey_invert(self):
+        self._probe("fxp.lumakey_invert", {}, "tolerant")
+
+    def test_fxp_lumakey_softness(self):
+        self._probe("fxp.lumakey_softness", {}, "tolerant")
+
+    def test_fxp_lumakey_style(self):
+        self._probe("fxp.lumakey_style", {}, "tolerant")
+
+    def test_fxp_lumakey_threshold(self):
+        self._probe("fxp.lumakey_threshold", {}, "tolerant")
+
+    def test_fxp_lumakey_weighting(self):
+        self._probe("fxp.lumakey_weighting", {}, "tolerant")
+
+    def test_fxp_lumastamp_color(self):
+        self._probe("fxp.lumastamp_color", {}, "tolerant")
+
+    def test_fxp_lumastamp_compositing(self):
+        self._probe("fxp.lumastamp_compositing", {}, "tolerant")
+
+    def test_fxp_lumastamp_gamma(self):
+        self._probe("fxp.lumastamp_gamma", {}, "tolerant")
+
+    def test_fxp_lumastamp_high(self):
+        self._probe("fxp.lumastamp_high", {}, "tolerant")
+
+    def test_fxp_lumastamp_invert(self):
+        self._probe("fxp.lumastamp_invert", {}, "tolerant")
+
+    def test_fxp_lumastamp_low(self):
+        self._probe("fxp.lumastamp_low", {}, "tolerant")
+
+    def test_fxp_magnifybackground_magnify(self):
+        self._probe("fxp.magnifybackground_magnify", {}, "tolerant")
+
+    def test_fxp_magnifybackground_scale(self):
+        self._probe("fxp.magnifybackground_scale", {}, "tolerant")
+
+    def test_fxp_maskblur_invert(self):
+        self._probe("fxp.maskblur_invert", {}, "tolerant")
+
+    def test_fxp_maskblur_strength(self):
+        self._probe("fxp.maskblur_strength", {}, "tolerant")
+
+    def test_fxp_mattechoker_amount(self):
+        self._probe("fxp.mattechoker_amount", {}, "tolerant")
+
+    def test_fxp_mattechoker_blur(self):
+        self._probe("fxp.mattechoker_blur", {}, "tolerant")
+
+    def test_fxp_mattechoker_invert(self):
+        self._probe("fxp.mattechoker_invert", {}, "tolerant")
+
+    def test_fxp_mattechoker_method(self):
+        self._probe("fxp.mattechoker_method", {}, "tolerant")
+
+    def test_fxp_mattechoker_softness(self):
+        self._probe("fxp.mattechoker_softness", {}, "tolerant")
+
+    def test_fxp_metaballs_color1(self):
+        self._probe("fxp.metaballs_color1", {}, "tolerant")
+
+    def test_fxp_metaballs_color2(self):
+        self._probe("fxp.metaballs_color2", {}, "tolerant")
+
+    def test_fxp_metaballs_count(self):
+        self._probe("fxp.metaballs_count", {}, "tolerant")
+
+    def test_fxp_metaballs_goo(self):
+        self._probe("fxp.metaballs_goo", {}, "tolerant")
+
+    def test_fxp_metaballs_light(self):
+        self._probe("fxp.metaballs_light", {}, "tolerant")
+
+    def test_fxp_metaballs_radius(self):
+        self._probe("fxp.metaballs_radius", {}, "tolerant")
+
+    def test_fxp_metaballs_speed(self):
+        self._probe("fxp.metaballs_speed", {}, "tolerant")
+
+    def test_fxp_metaballs_uselayer(self):
+        self._probe("fxp.metaballs_uselayer", {}, "tolerant")
+
+    def test_fxp_mirror_angle(self):
+        self._probe("fxp.mirror_angle", {}, "tolerant")
+
+    def test_fxp_mirror_blend(self):
+        self._probe("fxp.mirror_blend", {}, "tolerant")
+
+    def test_fxp_mirror_center(self):
+        self._probe("fxp.mirror_center", {}, "tolerant")
+
+    def test_fxp_mirror_cover(self):
+        self._probe("fxp.mirror_cover", {}, "tolerant")
+
+    def test_fxp_mirror_offset(self):
+        self._probe("fxp.mirror_offset", {}, "tolerant")
+
+    def test_fxp_mirror_style(self):
+        self._probe("fxp.mirror_style", {}, "tolerant")
+
+    def test_fxp_monitor3d_border(self):
+        self._probe("fxp.monitor3d_border", {}, "tolerant")
+
+    def test_fxp_monitor3d_brightness(self):
+        self._probe("fxp.monitor3d_brightness", {}, "tolerant")
+
+    def test_fxp_monitor3d_color(self):
+        self._probe("fxp.monitor3d_color", {}, "tolerant")
+
+    def test_fxp_monitor3d_direction(self):
+        self._probe("fxp.monitor3d_direction", {}, "tolerant")
+
+    def test_fxp_monitor3d_fit(self):
+        self._probe("fxp.monitor3d_fit", {}, "tolerant")
+
+    def test_fxp_monitor3d_lean(self):
+        self._probe("fxp.monitor3d_lean", {}, "tolerant")
+
+    def test_fxp_monitor3d_light(self):
+        self._probe("fxp.monitor3d_light", {}, "tolerant")
+
+    def test_fxp_monitor3d_perspective(self):
+        self._probe("fxp.monitor3d_perspective", {}, "tolerant")
+
+    def test_fxp_monitor3d_position(self):
+        self._probe("fxp.monitor3d_position", {}, "tolerant")
+
+    def test_fxp_monitor3d_ratio(self):
+        self._probe("fxp.monitor3d_ratio", {}, "tolerant")
+
+    def test_fxp_monitor3d_reflection(self):
+        self._probe("fxp.monitor3d_reflection", {}, "tolerant")
+
+    def test_fxp_monitor3d_rotx(self):
+        self._probe("fxp.monitor3d_rotx", {}, "tolerant")
+
+    def test_fxp_monitor3d_roty(self):
+        self._probe("fxp.monitor3d_roty", {}, "tolerant")
+
+    def test_fxp_monitor3d_rotz(self):
+        self._probe("fxp.monitor3d_rotz", {}, "tolerant")
+
+    def test_fxp_monitor3d_scale(self):
+        self._probe("fxp.monitor3d_scale", {}, "tolerant")
+
+    def test_fxp_monitor3d_screencolor(self):
+        self._probe("fxp.monitor3d_screencolor", {}, "tolerant")
+
+    def test_fxp_monitor3d_shadow(self):
+        self._probe("fxp.monitor3d_shadow", {}, "tolerant")
+
+    def test_fxp_monitor3d_softness(self):
+        self._probe("fxp.monitor3d_softness", {}, "tolerant")
+
+    def test_fxp_mosaic_average(self):
+        self._probe("fxp.mosaic_average", {}, "tolerant")
+
+    def test_fxp_mosaic_cellsize(self):
+        self._probe("fxp.mosaic_cellsize", {}, "tolerant")
+
+    def test_fxp_mosaic_count(self):
+        self._probe("fxp.mosaic_count", {}, "tolerant")
+
+    def test_fxp_mosaic_offset(self):
+        self._probe("fxp.mosaic_offset", {}, "tolerant")
+
+    def test_fxp_mosaic_stretch(self):
+        self._probe("fxp.mosaic_stretch", {}, "tolerant")
+
+    def test_fxp_motionblur_tune(self):
+        self._probe("fxp.motionblur_tune", {}, "tolerant")
+
+    def test_fxp_movealongpath_inset(self):
+        self._probe("fxp.movealongpath_inset", {}, "tolerant")
+
+    def test_fxp_movealongpath_legacycoordinates(self):
+        self._probe("fxp.movealongpath_legacycoordinates", {}, "tolerant")
+
+    def test_fxp_movealongpath_offset(self):
+        self._probe("fxp.movealongpath_offset", {}, "tolerant")
+
+    def test_fxp_movealongpath_orientation(self):
+        self._probe("fxp.movealongpath_orientation", {}, "tolerant")
+
+    def test_fxp_movealongpath_progress(self):
+        self._probe("fxp.movealongpath_progress", {}, "tolerant")
+
+    def test_fxp_newsprint_angle(self):
+        self._probe("fxp.newsprint_angle", {}, "tolerant")
+
+    def test_fxp_newsprint_bleed(self):
+        self._probe("fxp.newsprint_bleed", {}, "tolerant")
+
+    def test_fxp_newsprint_cell(self):
+        self._probe("fxp.newsprint_cell", {}, "tolerant")
+
+    def test_fxp_newsprint_contrast(self):
+        self._probe("fxp.newsprint_contrast", {}, "tolerant")
+
+    def test_fxp_newsprint_grain(self):
+        self._probe("fxp.newsprint_grain", {}, "tolerant")
+
+    def test_fxp_newsprint_mode(self):
+        self._probe("fxp.newsprint_mode", {}, "tolerant")
+
+    def test_fxp_newsprint_paper(self):
+        self._probe("fxp.newsprint_paper", {}, "tolerant")
+
+    def test_fxp_noise_amount(self):
+        self._probe("fxp.noise_amount", {}, "tolerant")
+
+    def test_fxp_noise_extremes(self):
+        self._probe("fxp.noise_extremes", {}, "tolerant")
+
+    def test_fxp_noise_freeze(self):
+        self._probe("fxp.noise_freeze", {}, "tolerant")
+
+    def test_fxp_noise_mono(self):
+        self._probe("fxp.noise_mono", {}, "tolerant")
+
+    def test_fxp_noise_offset(self):
+        self._probe("fxp.noise_offset", {}, "tolerant")
+
+    def test_fxp_noisedisplace_amount(self):
+        self._probe("fxp.noisedisplace_amount", {}, "tolerant")
+
+    def test_fxp_noisedisplace_scale(self):
+        self._probe("fxp.noisedisplace_scale", {}, "tolerant")
+
+    def test_fxp_noisedisplace_speed(self):
+        self._probe("fxp.noisedisplace_speed", {}, "tolerant")
+
+    def test_fxp_objecttrack_position(self):
+        self._probe("fxp.objecttrack_position", {}, "tolerant")
+
+    def test_fxp_objecttrack_smoothing(self):
+        self._probe("fxp.objecttrack_smoothing", {}, "tolerant")
+
+    def test_fxp_objecttrack_zoom(self):
+        self._probe("fxp.objecttrack_zoom", {}, "tolerant")
+
+    def test_fxp_octahedron_alelev(self):
+        self._probe("fxp.octahedron_alelev", {}, "tolerant")
+
+    def test_fxp_octahedron_alheight(self):
+        self._probe("fxp.octahedron_alheight", {}, "tolerant")
+
+    def test_fxp_octahedron_alight(self):
+        self._probe("fxp.octahedron_alight", {}, "tolerant")
+
+    def test_fxp_octahedron_allight(self):
+        self._probe("fxp.octahedron_allight", {}, "tolerant")
+
+    def test_fxp_octahedron_alz(self):
+        self._probe("fxp.octahedron_alz", {}, "tolerant")
+
+    def test_fxp_octahedron_ambient(self):
+        self._probe("fxp.octahedron_ambient", {}, "tolerant")
+
+    def test_fxp_octahedron_glossiness(self):
+        self._probe("fxp.octahedron_glossiness", {}, "tolerant")
+
+    def test_fxp_octahedron_light(self):
+        self._probe("fxp.octahedron_light", {}, "tolerant")
+
+    def test_fxp_octahedron_lightcolor(self):
+        self._probe("fxp.octahedron_lightcolor", {}, "tolerant")
+
+    def test_fxp_octahedron_lightheight(self):
+        self._probe("fxp.octahedron_lightheight", {}, "tolerant")
+
+    def test_fxp_octahedron_lighting(self):
+        self._probe("fxp.octahedron_lighting", {}, "tolerant")
+
+    def test_fxp_octahedron_orienta(self):
+        self._probe("fxp.octahedron_orienta", {}, "tolerant")
+
+    def test_fxp_octahedron_orientb(self):
+        self._probe("fxp.octahedron_orientb", {}, "tolerant")
+
+    def test_fxp_octahedron_orientg(self):
+        self._probe("fxp.octahedron_orientg", {}, "tolerant")
+
+    def test_fxp_octahedron_perspective(self):
+        self._probe("fxp.octahedron_perspective", {}, "tolerant")
+
+    def test_fxp_octahedron_position(self):
+        self._probe("fxp.octahedron_position", {}, "tolerant")
+
+    def test_fxp_octahedron_radius(self):
+        self._probe("fxp.octahedron_radius", {}, "tolerant")
+
+    def test_fxp_octahedron_rotx(self):
+        self._probe("fxp.octahedron_rotx", {}, "tolerant")
+
+    def test_fxp_octahedron_roty(self):
+        self._probe("fxp.octahedron_roty", {}, "tolerant")
+
+    def test_fxp_octahedron_rotz(self):
+        self._probe("fxp.octahedron_rotz", {}, "tolerant")
+
+    def test_fxp_octahedron_scale(self):
+        self._probe("fxp.octahedron_scale", {}, "tolerant")
+
+    def test_fxp_octahedron_shading(self):
+        self._probe("fxp.octahedron_shading", {}, "tolerant")
+
+    def test_fxp_octahedron_shine(self):
+        self._probe("fxp.octahedron_shine", {}, "tolerant")
+
+    def test_fxp_octahedron_texanchor(self):
+        self._probe("fxp.octahedron_texanchor", {}, "tolerant")
+
+    def test_fxp_octahedron_texangle(self):
+        self._probe("fxp.octahedron_texangle", {}, "tolerant")
+
+    def test_fxp_octahedron_texcrop(self):
+        self._probe("fxp.octahedron_texcrop", {}, "tolerant")
+
+    def test_fxp_octahedron_texmirror(self):
+        self._probe("fxp.octahedron_texmirror", {}, "tolerant")
+
+    def test_fxp_octahedron_texmode(self):
+        self._probe("fxp.octahedron_texmode", {}, "tolerant")
+
+    def test_fxp_octahedron_texoffset(self):
+        self._probe("fxp.octahedron_texoffset", {}, "tolerant")
+
+    def test_fxp_octahedron_texrepeatx(self):
+        self._probe("fxp.octahedron_texrepeatx", {}, "tolerant")
+
+    def test_fxp_octahedron_texrepeaty(self):
+        self._probe("fxp.octahedron_texrepeaty", {}, "tolerant")
+
+    def test_fxp_octahedron_textwirl(self):
+        self._probe("fxp.octahedron_textwirl", {}, "tolerant")
+
+    def test_fxp_offset_mask(self):
+        self._probe("fxp.offset_mask", {}, "tolerant")
+
+    def test_fxp_offset_offset(self):
+        self._probe("fxp.offset_offset", {}, "tolerant")
+
+    def test_fxp_offset_seamfeather(self):
+        self._probe("fxp.offset_seamfeather", {}, "tolerant")
+
+    def test_fxp_ominodiffusion_angle(self):
+        self._probe("fxp.ominodiffusion_angle", {}, "tolerant")
+
+    def test_fxp_ominodiffusion_blend(self):
+        self._probe("fxp.ominodiffusion_blend", {}, "tolerant")
+
+    def test_fxp_ominodiffusion_color1(self):
+        self._probe("fxp.ominodiffusion_color1", {}, "tolerant")
+
+    def test_fxp_ominodiffusion_color2(self):
+        self._probe("fxp.ominodiffusion_color2", {}, "tolerant")
+
+    def test_fxp_ominodiffusion_color3(self):
+        self._probe("fxp.ominodiffusion_color3", {}, "tolerant")
+
+    def test_fxp_ominodiffusion_color4(self):
+        self._probe("fxp.ominodiffusion_color4", {}, "tolerant")
+
+    def test_fxp_ominodiffusion_color5(self):
+        self._probe("fxp.ominodiffusion_color5", {}, "tolerant")
+
+    def test_fxp_ominodiffusion_color6(self):
+        self._probe("fxp.ominodiffusion_color6", {}, "tolerant")
+
+    def test_fxp_ominodiffusion_falloff(self):
+        self._probe("fxp.ominodiffusion_falloff", {}, "tolerant")
+
+    def test_fxp_ominodiffusion_palette(self):
+        self._probe("fxp.ominodiffusion_palette", {}, "tolerant")
+
+    def test_fxp_ominodiffusion_steps(self):
+        self._probe("fxp.ominodiffusion_steps", {}, "tolerant")
+
+    def test_fxp_ominodiffusion_weight(self):
+        self._probe("fxp.ominodiffusion_weight", {}, "tolerant")
+
+    def test_fxp_ominoglass_aberration(self):
+        self._probe("fxp.ominoglass_aberration", {}, "tolerant")
+
+    def test_fxp_ominoglass_ambient(self):
+        self._probe("fxp.ominoglass_ambient", {}, "tolerant")
+
+    def test_fxp_ominoglass_amount(self):
+        self._probe("fxp.ominoglass_amount", {}, "tolerant")
+
+    def test_fxp_ominoglass_bevel(self):
+        self._probe("fxp.ominoglass_bevel", {}, "tolerant")
+
+    def test_fxp_ominoglass_blend(self):
+        self._probe("fxp.ominoglass_blend", {}, "tolerant")
+
+    def test_fxp_ominoglass_color(self):
+        self._probe("fxp.ominoglass_color", {}, "tolerant")
+
+    def test_fxp_ominoglass_direction(self):
+        self._probe("fxp.ominoglass_direction", {}, "tolerant")
+
+    def test_fxp_ominoglass_elevation(self):
+        self._probe("fxp.ominoglass_elevation", {}, "tolerant")
+
+    def test_fxp_ominoglass_evolution(self):
+        self._probe("fxp.ominoglass_evolution", {}, "tolerant")
+
+    def test_fxp_ominoglass_feature(self):
+        self._probe("fxp.ominoglass_feature", {}, "tolerant")
+
+    def test_fxp_ominoglass_intensity(self):
+        self._probe("fxp.ominoglass_intensity", {}, "tolerant")
+
+    def test_fxp_ominoglass_light(self):
+        self._probe("fxp.ominoglass_light", {}, "tolerant")
+
+    def test_fxp_ominoglass_refraction(self):
+        self._probe("fxp.ominoglass_refraction", {}, "tolerant")
+
+    def test_fxp_ominoglass_samples(self):
+        self._probe("fxp.ominoglass_samples", {}, "tolerant")
+
+    def test_fxp_ominoglass_scale(self):
+        self._probe("fxp.ominoglass_scale", {}, "tolerant")
+
+    def test_fxp_ominoglass_seed(self):
+        self._probe("fxp.ominoglass_seed", {}, "tolerant")
+
+    def test_fxp_ominoglass_shading(self):
+        self._probe("fxp.ominoglass_shading", {}, "tolerant")
+
+    def test_fxp_ominoglass_shine(self):
+        self._probe("fxp.ominoglass_shine", {}, "tolerant")
+
+    def test_fxp_ominoglass_specularity(self):
+        self._probe("fxp.ominoglass_specularity", {}, "tolerant")
+
+    def test_fxp_ominoglass_style(self):
+        self._probe("fxp.ominoglass_style", {}, "tolerant")
+
+    def test_fxp_oscillate_alight(self):
+        self._probe("fxp.oscillate_alight", {}, "tolerant")
+
+    def test_fxp_oscillate_angle(self):
+        self._probe("fxp.oscillate_angle", {}, "tolerant")
+
+    def test_fxp_oscillate_direction(self):
+        self._probe("fxp.oscillate_direction", {}, "tolerant")
+
+    def test_fxp_oscillate_frequency(self):
+        self._probe("fxp.oscillate_frequency", {}, "tolerant")
+
+    def test_fxp_oscillate_magnitude(self):
+        self._probe("fxp.oscillate_magnitude", {}, "tolerant")
+
+    def test_fxp_oscillate_phase(self):
+        self._probe("fxp.oscillate_phase", {}, "tolerant")
+
+    def test_fxp_oscillate_style(self):
+        self._probe("fxp.oscillate_style", {}, "tolerant")
+
+    def test_fxp_oscillate_wave(self):
+        self._probe("fxp.oscillate_wave", {}, "tolerant")
+
+    def test_fxp_outline_color(self):
+        self._probe("fxp.outline_color", {}, "tolerant")
+
+    def test_fxp_outline_radius(self):
+        self._probe("fxp.outline_radius", {}, "tolerant")
+
+    def test_fxp_outline_rawradius(self):
+        self._probe("fxp.outline_rawradius", {}, "tolerant")
+
+    def test_fxp_outline_style(self):
+        self._probe("fxp.outline_style", {}, "tolerant")
+
+    def test_fxp_pagecurl_angle(self):
+        self._probe("fxp.pagecurl_angle", {}, "tolerant")
+
+    def test_fxp_pagecurl_backcolor(self):
+        self._probe("fxp.pagecurl_backcolor", {}, "tolerant")
+
+    def test_fxp_pagecurl_progress(self):
+        self._probe("fxp.pagecurl_progress", {}, "tolerant")
+
+    def test_fxp_pagecurl_radius(self):
+        self._probe("fxp.pagecurl_radius", {}, "tolerant")
+
+    def test_fxp_pagecurl_roll(self):
+        self._probe("fxp.pagecurl_roll", {}, "tolerant")
+
+    def test_fxp_pagecurl_shadow(self):
+        self._probe("fxp.pagecurl_shadow", {}, "tolerant")
+
+    def test_fxp_pagecurl_space(self):
+        self._probe("fxp.pagecurl_space", {}, "tolerant")
+
+    def test_fxp_pagecurl_style(self):
+        self._probe("fxp.pagecurl_style", {}, "tolerant")
+
+    def test_fxp_palettemap_color1(self):
+        self._probe("fxp.palettemap_color1", {}, "tolerant")
+
+    def test_fxp_palettemap_color2(self):
+        self._probe("fxp.palettemap_color2", {}, "tolerant")
+
+    def test_fxp_palettemap_color3(self):
+        self._probe("fxp.palettemap_color3", {}, "tolerant")
+
+    def test_fxp_palettemap_color4(self):
+        self._probe("fxp.palettemap_color4", {}, "tolerant")
+
+    def test_fxp_palettemap_color5(self):
+        self._probe("fxp.palettemap_color5", {}, "tolerant")
+
+    def test_fxp_palettemap_color6(self):
+        self._probe("fxp.palettemap_color6", {}, "tolerant")
+
+    def test_fxp_palettemap_color7(self):
+        self._probe("fxp.palettemap_color7", {}, "tolerant")
+
+    def test_fxp_palettemap_color8(self):
+        self._probe("fxp.palettemap_color8", {}, "tolerant")
+
+    def test_fxp_palettemap_colors(self):
+        self._probe("fxp.palettemap_colors", {}, "tolerant")
+
+    def test_fxp_palettemap_pattern(self):
+        self._probe("fxp.palettemap_pattern", {}, "tolerant")
+
+    def test_fxp_palettemap_source(self):
+        self._probe("fxp.palettemap_source", {}, "tolerant")
+
+    def test_fxp_parenthelper_autorotate(self):
+        self._probe("fxp.parenthelper_autorotate", {}, "tolerant")
+
+    def test_fxp_parenthelper_radiusadjust(self):
+        self._probe("fxp.parenthelper_radiusadjust", {}, "tolerant")
+
+    def test_fxp_parenthelper_rotatemode(self):
+        self._probe("fxp.parenthelper_rotatemode", {}, "tolerant")
+
+    def test_fxp_parenthelper_rotateweight(self):
+        self._probe("fxp.parenthelper_rotateweight", {}, "tolerant")
+
+    def test_fxp_parenthelper_scalemode(self):
+        self._probe("fxp.parenthelper_scalemode", {}, "tolerant")
+
+    def test_fxp_parenthelper_scaleweight(self):
+        self._probe("fxp.parenthelper_scaleweight", {}, "tolerant")
+
+    def test_fxp_particles_beats(self):
+        self._probe("fxp.particles_beats", {}, "tolerant")
+
+    def test_fxp_particles_blend(self):
+        self._probe("fxp.particles_blend", {}, "tolerant")
+
+    def test_fxp_particles_bpm(self):
+        self._probe("fxp.particles_bpm", {}, "tolerant")
+
+    def test_fxp_particles_color(self):
+        self._probe("fxp.particles_color", {}, "tolerant")
+
+    def test_fxp_particles_color2(self):
+        self._probe("fxp.particles_color2", {}, "tolerant")
+
+    def test_fxp_particles_colormode(self):
+        self._probe("fxp.particles_colormode", {}, "tolerant")
+
+    def test_fxp_particles_colorvariation(self):
+        self._probe("fxp.particles_colorvariation", {}, "tolerant")
+
+    def test_fxp_particles_count(self):
+        self._probe("fxp.particles_count", {}, "tolerant")
+
+    def test_fxp_particles_depth(self):
+        self._probe("fxp.particles_depth", {}, "tolerant")
+
+    def test_fxp_particles_direction(self):
+        self._probe("fxp.particles_direction", {}, "tolerant")
+
+    def test_fxp_particles_drag(self):
+        self._probe("fxp.particles_drag", {}, "tolerant")
+
+    def test_fxp_particles_emission(self):
+        self._probe("fxp.particles_emission", {}, "tolerant")
+
+    def test_fxp_particles_emitter(self):
+        self._probe("fxp.particles_emitter", {}, "tolerant")
+
+    def test_fxp_particles_emittersize(self):
+        self._probe("fxp.particles_emittersize", {}, "tolerant")
+
+    def test_fxp_particles_endsize(self):
+        self._probe("fxp.particles_endsize", {}, "tolerant")
+
+    def test_fxp_particles_every(self):
+        self._probe("fxp.particles_every", {}, "tolerant")
+
+    def test_fxp_particles_fadein(self):
+        self._probe("fxp.particles_fadein", {}, "tolerant")
+
+    def test_fxp_particles_fadeout(self):
+        self._probe("fxp.particles_fadeout", {}, "tolerant")
+
+    def test_fxp_particles_gravity(self):
+        self._probe("fxp.particles_gravity", {}, "tolerant")
+
+    def test_fxp_particles_kind(self):
+        self._probe("fxp.particles_kind", {}, "tolerant")
+
+    def test_fxp_particles_layer(self):
+        self._probe("fxp.particles_layer", {}, "tolerant")
+
+    def test_fxp_particles_lifetime(self):
+        self._probe("fxp.particles_lifetime", {}, "tolerant")
+
+    def test_fxp_particles_lifevariation(self):
+        self._probe("fxp.particles_lifevariation", {}, "tolerant")
+
+    def test_fxp_particles_more(self):
+        self._probe("fxp.particles_more", {}, "tolerant")
+
+    def test_fxp_particles_orientation(self):
+        self._probe("fxp.particles_orientation", {}, "tolerant")
+
+    def test_fxp_particles_perspective(self):
+        self._probe("fxp.particles_perspective", {}, "tolerant")
+
+    def test_fxp_particles_position(self):
+        self._probe("fxp.particles_position", {}, "tolerant")
+
+    def test_fxp_particles_rate(self):
+        self._probe("fxp.particles_rate", {}, "tolerant")
+
+    def test_fxp_particles_seed(self):
+        self._probe("fxp.particles_seed", {}, "tolerant")
+
+    def test_fxp_particles_size(self):
+        self._probe("fxp.particles_size", {}, "tolerant")
+
+    def test_fxp_particles_sizevariation(self):
+        self._probe("fxp.particles_sizevariation", {}, "tolerant")
+
+    def test_fxp_particles_speed(self):
+        self._probe("fxp.particles_speed", {}, "tolerant")
+
+    def test_fxp_particles_speedvariation(self):
+        self._probe("fxp.particles_speedvariation", {}, "tolerant")
+
+    def test_fxp_particles_spin(self):
+        self._probe("fxp.particles_spin", {}, "tolerant")
+
+    def test_fxp_particles_spinvariation(self):
+        self._probe("fxp.particles_spinvariation", {}, "tolerant")
+
+    def test_fxp_particles_spread(self):
+        self._probe("fxp.particles_spread", {}, "tolerant")
+
+    def test_fxp_particles_start(self):
+        self._probe("fxp.particles_start", {}, "tolerant")
+
+    def test_fxp_particles_swirl(self):
+        self._probe("fxp.particles_swirl", {}, "tolerant")
+
+    def test_fxp_particles_swirlspeed(self):
+        self._probe("fxp.particles_swirlspeed", {}, "tolerant")
+
+    def test_fxp_particles_tint(self):
+        self._probe("fxp.particles_tint", {}, "tolerant")
+
+    def test_fxp_particles_twinkle(self):
+        self._probe("fxp.particles_twinkle", {}, "tolerant")
+
+    def test_fxp_particles_wind(self):
+        self._probe("fxp.particles_wind", {}, "tolerant")
+
+    def test_fxp_particles_zspeed(self):
+        self._probe("fxp.particles_zspeed", {}, "tolerant")
+
+    def test_fxp_particles_zspread(self):
+        self._probe("fxp.particles_zspread", {}, "tolerant")
+
+    def test_fxp_phone3d_border(self):
+        self._probe("fxp.phone3d_border", {}, "tolerant")
+
+    def test_fxp_phone3d_brightness(self):
+        self._probe("fxp.phone3d_brightness", {}, "tolerant")
+
+    def test_fxp_phone3d_color(self):
+        self._probe("fxp.phone3d_color", {}, "tolerant")
+
+    def test_fxp_phone3d_direction(self):
+        self._probe("fxp.phone3d_direction", {}, "tolerant")
+
+    def test_fxp_phone3d_fit(self):
+        self._probe("fxp.phone3d_fit", {}, "tolerant")
+
+    def test_fxp_phone3d_lean(self):
+        self._probe("fxp.phone3d_lean", {}, "tolerant")
+
+    def test_fxp_phone3d_light(self):
+        self._probe("fxp.phone3d_light", {}, "tolerant")
+
+    def test_fxp_phone3d_perspective(self):
+        self._probe("fxp.phone3d_perspective", {}, "tolerant")
+
+    def test_fxp_phone3d_position(self):
+        self._probe("fxp.phone3d_position", {}, "tolerant")
+
+    def test_fxp_phone3d_ratio(self):
+        self._probe("fxp.phone3d_ratio", {}, "tolerant")
+
+    def test_fxp_phone3d_reflection(self):
+        self._probe("fxp.phone3d_reflection", {}, "tolerant")
+
+    def test_fxp_phone3d_rotx(self):
+        self._probe("fxp.phone3d_rotx", {}, "tolerant")
+
+    def test_fxp_phone3d_roty(self):
+        self._probe("fxp.phone3d_roty", {}, "tolerant")
+
+    def test_fxp_phone3d_rotz(self):
+        self._probe("fxp.phone3d_rotz", {}, "tolerant")
+
+    def test_fxp_phone3d_scale(self):
+        self._probe("fxp.phone3d_scale", {}, "tolerant")
+
+    def test_fxp_phone3d_screencolor(self):
+        self._probe("fxp.phone3d_screencolor", {}, "tolerant")
+
+    def test_fxp_phone3d_shadow(self):
+        self._probe("fxp.phone3d_shadow", {}, "tolerant")
+
+    def test_fxp_phone3d_softness(self):
+        self._probe("fxp.phone3d_softness", {}, "tolerant")
+
+    def test_fxp_pixelate_angle(self):
+        self._probe("fxp.pixelate_angle", {}, "tolerant")
+
+    def test_fxp_pixelate_blocksize(self):
+        self._probe("fxp.pixelate_blocksize", {}, "tolerant")
+
+    def test_fxp_pixelate_centercell(self):
+        self._probe("fxp.pixelate_centercell", {}, "tolerant")
+
+    def test_fxp_pixelate_edges(self):
+        self._probe("fxp.pixelate_edges", {}, "tolerant")
+
+    def test_fxp_pixelate_edgestyle(self):
+        self._probe("fxp.pixelate_edgestyle", {}, "tolerant")
+
+    def test_fxp_pixelate_offset(self):
+        self._probe("fxp.pixelate_offset", {}, "tolerant")
+
+    def test_fxp_pixelate_saturation(self):
+        self._probe("fxp.pixelate_saturation", {}, "tolerant")
+
+    def test_fxp_pixelate_screenspace(self):
+        self._probe("fxp.pixelate_screenspace", {}, "tolerant")
+
+    def test_fxp_pixelate_stretch(self):
+        self._probe("fxp.pixelate_stretch", {}, "tolerant")
+
+    def test_fxp_pixelate_style(self):
+        self._probe("fxp.pixelate_style", {}, "tolerant")
+
+    def test_fxp_pixelate_threshold(self):
+        self._probe("fxp.pixelate_threshold", {}, "tolerant")
+
+    def test_fxp_pixelate_vignette(self):
+        self._probe("fxp.pixelate_vignette", {}, "tolerant")
+
+    def test_fxp_pixelsort_angle(self):
+        self._probe("fxp.pixelsort_angle", {}, "tolerant")
+
+    def test_fxp_pixelsort_direction(self):
+        self._probe("fxp.pixelsort_direction", {}, "tolerant")
+
+    def test_fxp_pixelsort_jitter(self):
+        self._probe("fxp.pixelsort_jitter", {}, "tolerant")
+
+    def test_fxp_pixelsort_lower(self):
+        self._probe("fxp.pixelsort_lower", {}, "tolerant")
+
+    def test_fxp_pixelsort_maskmode(self):
+        self._probe("fxp.pixelsort_maskmode", {}, "tolerant")
+
+    def test_fxp_pixelsort_maxspan(self):
+        self._probe("fxp.pixelsort_maxspan", {}, "tolerant")
+
+    def test_fxp_pixelsort_order(self):
+        self._probe("fxp.pixelsort_order", {}, "tolerant")
+
+    def test_fxp_pixelsort_seed(self):
+        self._probe("fxp.pixelsort_seed", {}, "tolerant")
+
+    def test_fxp_pixelsort_showmask(self):
+        self._probe("fxp.pixelsort_showmask", {}, "tolerant")
+
+    def test_fxp_pixelsort_sortby(self):
+        self._probe("fxp.pixelsort_sortby", {}, "tolerant")
+
+    def test_fxp_pixelsort_upper(self):
+        self._probe("fxp.pixelsort_upper", {}, "tolerant")
+
+    def test_fxp_pixeltiles_background(self):
+        self._probe("fxp.pixeltiles_background", {}, "tolerant")
+
+    def test_fxp_pixeltiles_brightness(self):
+        self._probe("fxp.pixeltiles_brightness", {}, "tolerant")
+
+    def test_fxp_pixeltiles_chaos(self):
+        self._probe("fxp.pixeltiles_chaos", {}, "tolerant")
+
+    def test_fxp_pixeltiles_chaosamount(self):
+        self._probe("fxp.pixeltiles_chaosamount", {}, "tolerant")
+
+    def test_fxp_pixeltiles_chaosspeed(self):
+        self._probe("fxp.pixeltiles_chaosspeed", {}, "tolerant")
+
+    def test_fxp_pixeltiles_contrast(self):
+        self._probe("fxp.pixeltiles_contrast", {}, "tolerant")
+
+    def test_fxp_pixeltiles_detail(self):
+        self._probe("fxp.pixeltiles_detail", {}, "tolerant")
+
+    def test_fxp_pixeltiles_foreground(self):
+        self._probe("fxp.pixeltiles_foreground", {}, "tolerant")
+
+    def test_fxp_pixeltiles_levels(self):
+        self._probe("fxp.pixeltiles_levels", {}, "tolerant")
+
+    def test_fxp_pixeltiles_offset(self):
+        self._probe("fxp.pixeltiles_offset", {}, "tolerant")
+
+    def test_fxp_pixeltiles_original(self):
+        self._probe("fxp.pixeltiles_original", {}, "tolerant")
+
+    def test_fxp_pixeltiles_pattern(self):
+        self._probe("fxp.pixeltiles_pattern", {}, "tolerant")
+
+    def test_fxp_pixeltiles_scramble(self):
+        self._probe("fxp.pixeltiles_scramble", {}, "tolerant")
+
+    def test_fxp_pixeltiles_seed(self):
+        self._probe("fxp.pixeltiles_seed", {}, "tolerant")
+
+    def test_fxp_pixeltiles_tile(self):
+        self._probe("fxp.pixeltiles_tile", {}, "tolerant")
+
+    def test_fxp_pixeltiles_tone(self):
+        self._probe("fxp.pixeltiles_tone", {}, "tolerant")
+
+    def test_fxp_pixeltiles_transparent(self):
+        self._probe("fxp.pixeltiles_transparent", {}, "tolerant")
+
+    def test_fxp_polar_angle(self):
+        self._probe("fxp.polar_angle", {}, "tolerant")
+
+    def test_fxp_polar_direction(self):
+        self._probe("fxp.polar_direction", {}, "tolerant")
+
+    def test_fxp_polar_middle(self):
+        self._probe("fxp.polar_middle", {}, "tolerant")
+
+    def test_fxp_polar_mirror(self):
+        self._probe("fxp.polar_mirror", {}, "tolerant")
+
+    def test_fxp_polar_radius(self):
+        self._probe("fxp.polar_radius", {}, "tolerant")
+
+    def test_fxp_polar_repeat(self):
+        self._probe("fxp.polar_repeat", {}, "tolerant")
+
+    def test_fxp_polar_scale(self):
+        self._probe("fxp.polar_scale", {}, "tolerant")
+
+    def test_fxp_polar_style(self):
+        self._probe("fxp.polar_style", {}, "tolerant")
+
+    def test_fxp_polardisplacement_angle(self):
+        self._probe("fxp.polardisplacement_angle", {}, "tolerant")
+
+    def test_fxp_polardisplacement_center(self):
+        self._probe("fxp.polardisplacement_center", {}, "tolerant")
+
+    def test_fxp_polardisplacement_edges(self):
+        self._probe("fxp.polardisplacement_edges", {}, "tolerant")
+
+    def test_fxp_polardisplacement_fromcenter(self):
+        self._probe("fxp.polardisplacement_fromcenter", {}, "tolerant")
+
+    def test_fxp_polardisplacement_invert(self):
+        self._probe("fxp.polardisplacement_invert", {}, "tolerant")
+
+    def test_fxp_polardisplacement_phi(self):
+        self._probe("fxp.polardisplacement_phi", {}, "tolerant")
+
+    def test_fxp_polardisplacement_reach(self):
+        self._probe("fxp.polardisplacement_reach", {}, "tolerant")
+
+    def test_fxp_polardisplacement_rho(self):
+        self._probe("fxp.polardisplacement_rho", {}, "tolerant")
+
+    def test_fxp_popcorn_area(self):
+        self._probe("fxp.popcorn_area", {}, "tolerant")
+
+    def test_fxp_popcorn_bounce(self):
+        self._probe("fxp.popcorn_bounce", {}, "tolerant")
+
+    def test_fxp_popcorn_count(self):
+        self._probe("fxp.popcorn_count", {}, "tolerant")
+
+    def test_fxp_popcorn_hold(self):
+        self._probe("fxp.popcorn_hold", {}, "tolerant")
+
+    def test_fxp_popcorn_interval(self):
+        self._probe("fxp.popcorn_interval", {}, "tolerant")
+
+    def test_fxp_popcorn_poptime(self):
+        self._probe("fxp.popcorn_poptime", {}, "tolerant")
+
+    def test_fxp_popcorn_seed(self):
+        self._probe("fxp.popcorn_seed", {}, "tolerant")
+
+    def test_fxp_popcorn_sizevariance(self):
+        self._probe("fxp.popcorn_sizevariance", {}, "tolerant")
+
+    def test_fxp_popcorn_spin(self):
+        self._probe("fxp.popcorn_spin", {}, "tolerant")
+
+    def test_fxp_popcorn_tilt(self):
+        self._probe("fxp.popcorn_tilt", {}, "tolerant")
+
+    def test_fxp_posterize_levels(self):
+        self._probe("fxp.posterize_levels", {}, "tolerant")
+
+    def test_fxp_posterize_offset(self):
+        self._probe("fxp.posterize_offset", {}, "tolerant")
+
+    def test_fxp_posterize_style(self):
+        self._probe("fxp.posterize_style", {}, "tolerant")
+
+    def test_fxp_pulseopacity_frequency(self):
+        self._probe("fxp.pulseopacity_frequency", {}, "tolerant")
+
+    def test_fxp_pulseopacity_phase(self):
+        self._probe("fxp.pulseopacity_phase", {}, "tolerant")
+
+    def test_fxp_pulseopacity_wave(self):
+        self._probe("fxp.pulseopacity_wave", {}, "tolerant")
+
+    def test_fxp_pulsesize_frequency(self):
+        self._probe("fxp.pulsesize_frequency", {}, "tolerant")
+
+    def test_fxp_pulsesize_grow(self):
+        self._probe("fxp.pulsesize_grow", {}, "tolerant")
+
+    def test_fxp_pulsesize_phase(self):
+        self._probe("fxp.pulsesize_phase", {}, "tolerant")
+
+    def test_fxp_pulsesize_shrink(self):
+        self._probe("fxp.pulsesize_shrink", {}, "tolerant")
+
+    def test_fxp_pulsesize_style(self):
+        self._probe("fxp.pulsesize_style", {}, "tolerant")
+
+    def test_fxp_pulsesize_wave(self):
+        self._probe("fxp.pulsesize_wave", {}, "tolerant")
+
+    def test_fxp_puppet_density(self):
+        self._probe("fxp.puppet_density", {}, "tolerant")
+
+    def test_fxp_puppet_expansion(self):
+        self._probe("fxp.puppet_expansion", {}, "tolerant")
+
+    def test_fxp_puppet_falloff(self):
+        self._probe("fxp.puppet_falloff", {}, "tolerant")
+
+    def test_fxp_puppet_sway(self):
+        self._probe("fxp.puppet_sway", {}, "tolerant")
+
+    def test_fxp_puppet_swayamount(self):
+        self._probe("fxp.puppet_swayamount", {}, "tolerant")
+
+    def test_fxp_puppet_swayangle(self):
+        self._probe("fxp.puppet_swayangle", {}, "tolerant")
+
+    def test_fxp_puppet_swaydirection(self):
+        self._probe("fxp.puppet_swaydirection", {}, "tolerant")
+
+    def test_fxp_puppet_swaypins(self):
+        self._probe("fxp.puppet_swaypins", {}, "tolerant")
+
+    def test_fxp_puppet_swayseed(self):
+        self._probe("fxp.puppet_swayseed", {}, "tolerant")
+
+    def test_fxp_puppet_swayspeed(self):
+        self._probe("fxp.puppet_swayspeed", {}, "tolerant")
+
+    def test_fxp_pyramid_alelev(self):
+        self._probe("fxp.pyramid_alelev", {}, "tolerant")
+
+    def test_fxp_pyramid_alight(self):
+        self._probe("fxp.pyramid_alight", {}, "tolerant")
+
+    def test_fxp_pyramid_allight(self):
+        self._probe("fxp.pyramid_allight", {}, "tolerant")
+
+    def test_fxp_pyramid_alz(self):
+        self._probe("fxp.pyramid_alz", {}, "tolerant")
+
+    def test_fxp_pyramid_ambient(self):
+        self._probe("fxp.pyramid_ambient", {}, "tolerant")
+
+    def test_fxp_pyramid_base(self):
+        self._probe("fxp.pyramid_base", {}, "tolerant")
+
+    def test_fxp_pyramid_glossiness(self):
+        self._probe("fxp.pyramid_glossiness", {}, "tolerant")
+
+    def test_fxp_pyramid_height(self):
+        self._probe("fxp.pyramid_height", {}, "tolerant")
+
+    def test_fxp_pyramid_light(self):
+        self._probe("fxp.pyramid_light", {}, "tolerant")
+
+    def test_fxp_pyramid_lightcolor(self):
+        self._probe("fxp.pyramid_lightcolor", {}, "tolerant")
+
+    def test_fxp_pyramid_lightheight(self):
+        self._probe("fxp.pyramid_lightheight", {}, "tolerant")
+
+    def test_fxp_pyramid_lighting(self):
+        self._probe("fxp.pyramid_lighting", {}, "tolerant")
+
+    def test_fxp_pyramid_orienta(self):
+        self._probe("fxp.pyramid_orienta", {}, "tolerant")
+
+    def test_fxp_pyramid_orientb(self):
+        self._probe("fxp.pyramid_orientb", {}, "tolerant")
+
+    def test_fxp_pyramid_orientg(self):
+        self._probe("fxp.pyramid_orientg", {}, "tolerant")
+
+    def test_fxp_pyramid_perspective(self):
+        self._probe("fxp.pyramid_perspective", {}, "tolerant")
+
+    def test_fxp_pyramid_position(self):
+        self._probe("fxp.pyramid_position", {}, "tolerant")
+
+    def test_fxp_pyramid_rotx(self):
+        self._probe("fxp.pyramid_rotx", {}, "tolerant")
+
+    def test_fxp_pyramid_roty(self):
+        self._probe("fxp.pyramid_roty", {}, "tolerant")
+
+    def test_fxp_pyramid_rotz(self):
+        self._probe("fxp.pyramid_rotz", {}, "tolerant")
+
+    def test_fxp_pyramid_scale(self):
+        self._probe("fxp.pyramid_scale", {}, "tolerant")
+
+    def test_fxp_pyramid_shading(self):
+        self._probe("fxp.pyramid_shading", {}, "tolerant")
+
+    def test_fxp_pyramid_shine(self):
+        self._probe("fxp.pyramid_shine", {}, "tolerant")
+
+    def test_fxp_pyramid_texanchor(self):
+        self._probe("fxp.pyramid_texanchor", {}, "tolerant")
+
+    def test_fxp_pyramid_texangle(self):
+        self._probe("fxp.pyramid_texangle", {}, "tolerant")
+
+    def test_fxp_pyramid_texcrop(self):
+        self._probe("fxp.pyramid_texcrop", {}, "tolerant")
+
+    def test_fxp_pyramid_texmirror(self):
+        self._probe("fxp.pyramid_texmirror", {}, "tolerant")
+
+    def test_fxp_pyramid_texmode(self):
+        self._probe("fxp.pyramid_texmode", {}, "tolerant")
+
+    def test_fxp_pyramid_texoffset(self):
+        self._probe("fxp.pyramid_texoffset", {}, "tolerant")
+
+    def test_fxp_pyramid_texrepeatx(self):
+        self._probe("fxp.pyramid_texrepeatx", {}, "tolerant")
+
+    def test_fxp_pyramid_texrepeaty(self):
+        self._probe("fxp.pyramid_texrepeaty", {}, "tolerant")
+
+    def test_fxp_pyramid_textwirl(self):
+        self._probe("fxp.pyramid_textwirl", {}, "tolerant")
+
+    def test_fxp_quickshake_intensity(self):
+        self._probe("fxp.quickshake_intensity", {}, "tolerant")
+
+    def test_fxp_quickshake_speed(self):
+        self._probe("fxp.quickshake_speed", {}, "tolerant")
+
+    def test_fxp_radialblur_center(self):
+        self._probe("fxp.radialblur_center", {}, "tolerant")
+
+    def test_fxp_radialblur_zoom(self):
+        self._probe("fxp.radialblur_zoom", {}, "tolerant")
+
+    def test_fxp_radialrays_alight(self):
+        self._probe("fxp.radialrays_alight", {}, "tolerant")
+
+    def test_fxp_radialrays_angle(self):
+        self._probe("fxp.radialrays_angle", {}, "tolerant")
+
+    def test_fxp_radialrays_center(self):
+        self._probe("fxp.radialrays_center", {}, "tolerant")
+
+    def test_fxp_radialrays_color(self):
+        self._probe("fxp.radialrays_color", {}, "tolerant")
+
+    def test_fxp_radialrays_count(self):
+        self._probe("fxp.radialrays_count", {}, "tolerant")
+
+    def test_fxp_radialrays_width(self):
+        self._probe("fxp.radialrays_width", {}, "tolerant")
+
+    def test_fxp_radialrepeat_alight(self):
+        self._probe("fxp.radialrepeat_alight", {}, "tolerant")
+
+    def test_fxp_radialrepeat_angle(self):
+        self._probe("fxp.radialrepeat_angle", {}, "tolerant")
+
+    def test_fxp_radialrepeat_copydelay(self):
+        self._probe("fxp.radialrepeat_copydelay", {}, "tolerant")
+
+    def test_fxp_radialrepeat_count(self):
+        self._probe("fxp.radialrepeat_count", {}, "tolerant")
+
+    def test_fxp_radialrepeat_easing(self):
+        self._probe("fxp.radialrepeat_easing", {}, "tolerant")
+
+    def test_fxp_radialrepeat_fillamount(self):
+        self._probe("fxp.radialrepeat_fillamount", {}, "tolerant")
+
+    def test_fxp_radialrepeat_fillcolor(self):
+        self._probe("fxp.radialrepeat_fillcolor", {}, "tolerant")
+
+    def test_fxp_radialrepeat_orientation(self):
+        self._probe("fxp.radialrepeat_orientation", {}, "tolerant")
+
+    def test_fxp_radialrepeat_radius(self):
+        self._probe("fxp.radialrepeat_radius", {}, "tolerant")
+
+    def test_fxp_radialrepeat_randomopacity(self):
+        self._probe("fxp.radialrepeat_randomopacity", {}, "tolerant")
+
+    def test_fxp_radialrepeat_randomorder(self):
+        self._probe("fxp.radialrepeat_randomorder", {}, "tolerant")
+
+    def test_fxp_radialrepeat_randomposition(self):
+        self._probe("fxp.radialrepeat_randomposition", {}, "tolerant")
+
+    def test_fxp_radialrepeat_randomrotation(self):
+        self._probe("fxp.radialrepeat_randomrotation", {}, "tolerant")
+
+    def test_fxp_radialrepeat_randomscale(self):
+        self._probe("fxp.radialrepeat_randomscale", {}, "tolerant")
+
+    def test_fxp_radialrepeat_rangeoffset(self):
+        self._probe("fxp.radialrepeat_rangeoffset", {}, "tolerant")
+
+    def test_fxp_radialrepeat_rangeposition(self):
+        self._probe("fxp.radialrepeat_rangeposition", {}, "tolerant")
+
+    def test_fxp_radialrepeat_rangerotation(self):
+        self._probe("fxp.radialrepeat_rangerotation", {}, "tolerant")
+
+    def test_fxp_radialrepeat_rangescale(self):
+        self._probe("fxp.radialrepeat_rangescale", {}, "tolerant")
+
+    def test_fxp_radialrepeat_rangestart(self):
+        self._probe("fxp.radialrepeat_rangestart", {}, "tolerant")
+
+    def test_fxp_radialrepeat_scale(self):
+        self._probe("fxp.radialrepeat_scale", {}, "tolerant")
+
+    def test_fxp_radialrepeat_seed(self):
+        self._probe("fxp.radialrepeat_seed", {}, "tolerant")
+
+    def test_fxp_radialrepeat_sweep(self):
+        self._probe("fxp.radialrepeat_sweep", {}, "tolerant")
+
+    def test_fxp_radialshadow_alpha(self):
+        self._probe("fxp.radialshadow_alpha", {}, "tolerant")
+
+    def test_fxp_radialshadow_color(self):
+        self._probe("fxp.radialshadow_color", {}, "tolerant")
+
+    def test_fxp_radialshadow_fade(self):
+        self._probe("fxp.radialshadow_fade", {}, "tolerant")
+
+    def test_fxp_radialshadow_light(self):
+        self._probe("fxp.radialshadow_light", {}, "tolerant")
+
+    def test_fxp_radialshadow_reach(self):
+        self._probe("fxp.radialshadow_reach", {}, "tolerant")
+
+    def test_fxp_radialshadow_style(self):
+        self._probe("fxp.radialshadow_style", {}, "tolerant")
+
+    def test_fxp_radialwipe_center(self):
+        self._probe("fxp.radialwipe_center", {}, "tolerant")
+
+    def test_fxp_radialwipe_count(self):
+        self._probe("fxp.radialwipe_count", {}, "tolerant")
+
+    def test_fxp_radialwipe_direction(self):
+        self._probe("fxp.radialwipe_direction", {}, "tolerant")
+
+    def test_fxp_radialwipe_feather(self):
+        self._probe("fxp.radialwipe_feather", {}, "tolerant")
+
+    def test_fxp_radialwipe_progress(self):
+        self._probe("fxp.radialwipe_progress", {}, "tolerant")
+
+    def test_fxp_radialwipe_start(self):
+        self._probe("fxp.radialwipe_start", {}, "tolerant")
+
+    def test_fxp_radialwipe_symmetricfeather(self):
+        self._probe("fxp.radialwipe_symmetricfeather", {}, "tolerant")
+
+    def test_fxp_radialwipe_wedges(self):
+        self._probe("fxp.radialwipe_wedges", {}, "tolerant")
+
+    def test_fxp_randomdisplace_evolution(self):
+        self._probe("fxp.randomdisplace_evolution", {}, "tolerant")
+
+    def test_fxp_randomdisplace_magnitude(self):
+        self._probe("fxp.randomdisplace_magnitude", {}, "tolerant")
+
+    def test_fxp_randomdisplace_scatter(self):
+        self._probe("fxp.randomdisplace_scatter", {}, "tolerant")
+
+    def test_fxp_randomdisplace_seed(self):
+        self._probe("fxp.randomdisplace_seed", {}, "tolerant")
+
+    def test_fxp_randomdisplace_speed(self):
+        self._probe("fxp.randomdisplace_speed", {}, "tolerant")
+
+    def test_fxp_randomjitter_angle(self):
+        self._probe("fxp.randomjitter_angle", {}, "tolerant")
+
+    def test_fxp_randomjitter_frequency(self):
+        self._probe("fxp.randomjitter_frequency", {}, "tolerant")
+
+    def test_fxp_randomjitter_magnitude(self):
+        self._probe("fxp.randomjitter_magnitude", {}, "tolerant")
+
+    def test_fxp_randomjitter_seed(self):
+        self._probe("fxp.randomjitter_seed", {}, "tolerant")
+
+    def test_fxp_randomjitter_slack(self):
+        self._probe("fxp.randomjitter_slack", {}, "tolerant")
+
+    def test_fxp_randomjitter_zjitter(self):
+        self._probe("fxp.randomjitter_zjitter", {}, "tolerant")
+
+    def test_fxp_rasterextrude_alelev(self):
+        self._probe("fxp.rasterextrude_alelev", {}, "tolerant")
+
+    def test_fxp_rasterextrude_allight(self):
+        self._probe("fxp.rasterextrude_allight", {}, "tolerant")
+
+    def test_fxp_rasterextrude_alz(self):
+        self._probe("fxp.rasterextrude_alz", {}, "tolerant")
+
+    def test_fxp_rasterextrude_ambient(self):
+        self._probe("fxp.rasterextrude_ambient", {}, "tolerant")
+
+    def test_fxp_rasterextrude_depth(self):
+        self._probe("fxp.rasterextrude_depth", {}, "tolerant")
+
+    def test_fxp_rasterextrude_fade(self):
+        self._probe("fxp.rasterextrude_fade", {}, "tolerant")
+
+    def test_fxp_rasterextrude_fadecolor(self):
+        self._probe("fxp.rasterextrude_fadecolor", {}, "tolerant")
+
+    def test_fxp_rasterextrude_glossiness(self):
+        self._probe("fxp.rasterextrude_glossiness", {}, "tolerant")
+
+    def test_fxp_rasterextrude_heightratio(self):
+        self._probe("fxp.rasterextrude_heightratio", {}, "tolerant")
+
+    def test_fxp_rasterextrude_interior(self):
+        self._probe("fxp.rasterextrude_interior", {}, "tolerant")
+
+    def test_fxp_rasterextrude_light(self):
+        self._probe("fxp.rasterextrude_light", {}, "tolerant")
+
+    def test_fxp_rasterextrude_lightcolor(self):
+        self._probe("fxp.rasterextrude_lightcolor", {}, "tolerant")
+
+    def test_fxp_rasterextrude_lightheight(self):
+        self._probe("fxp.rasterextrude_lightheight", {}, "tolerant")
+
+    def test_fxp_rasterextrude_lighting(self):
+        self._probe("fxp.rasterextrude_lighting", {}, "tolerant")
+
+    def test_fxp_rasterextrude_mixstyle(self):
+        self._probe("fxp.rasterextrude_mixstyle", {}, "tolerant")
+
+    def test_fxp_rasterextrude_perspective(self):
+        self._probe("fxp.rasterextrude_perspective", {}, "tolerant")
+
+    def test_fxp_rasterextrude_position(self):
+        self._probe("fxp.rasterextrude_position", {}, "tolerant")
+
+    def test_fxp_rasterextrude_rotx(self):
+        self._probe("fxp.rasterextrude_rotx", {}, "tolerant")
+
+    def test_fxp_rasterextrude_roty(self):
+        self._probe("fxp.rasterextrude_roty", {}, "tolerant")
+
+    def test_fxp_rasterextrude_rotz(self):
+        self._probe("fxp.rasterextrude_rotz", {}, "tolerant")
+
+    def test_fxp_rasterextrude_rounded(self):
+        self._probe("fxp.rasterextrude_rounded", {}, "tolerant")
+
+    def test_fxp_rasterextrude_scale(self):
+        self._probe("fxp.rasterextrude_scale", {}, "tolerant")
+
+    def test_fxp_rasterextrude_shading(self):
+        self._probe("fxp.rasterextrude_shading", {}, "tolerant")
+
+    def test_fxp_rasterextrude_shine(self):
+        self._probe("fxp.rasterextrude_shine", {}, "tolerant")
+
+    def test_fxp_rasterextrude_style(self):
+        self._probe("fxp.rasterextrude_style", {}, "tolerant")
+
+    def test_fxp_rasterextrude_widthratio(self):
+        self._probe("fxp.rasterextrude_widthratio", {}, "tolerant")
+
+    def test_fxp_rastertransform_angle(self):
+        self._probe("fxp.rastertransform_angle", {}, "tolerant")
+
+    def test_fxp_rastertransform_fill(self):
+        self._probe("fxp.rastertransform_fill", {}, "tolerant")
+
+    def test_fxp_rastertransform_mask(self):
+        self._probe("fxp.rastertransform_mask", {}, "tolerant")
+
+    def test_fxp_rastertransform_offset(self):
+        self._probe("fxp.rastertransform_offset", {}, "tolerant")
+
+    def test_fxp_rastertransform_scale(self):
+        self._probe("fxp.rastertransform_scale", {}, "tolerant")
+
+    def test_fxp_rastertransform_style(self):
+        self._probe("fxp.rastertransform_style", {}, "tolerant")
+
+    def test_fxp_rays_blend(self):
+        self._probe("fxp.rays_blend", {}, "tolerant")
+
+    def test_fxp_rays_center(self):
+        self._probe("fxp.rays_center", {}, "tolerant")
+
+    def test_fxp_rays_color(self):
+        self._probe("fxp.rays_color", {}, "tolerant")
+
+    def test_fxp_rays_grown(self):
+        self._probe("fxp.rays_grown", {}, "tolerant")
+
+    def test_fxp_rays_intensity(self):
+        self._probe("fxp.rays_intensity", {}, "tolerant")
+
+    def test_fxp_rays_look(self):
+        self._probe("fxp.rays_look", {}, "tolerant")
+
+    def test_fxp_rays_reach(self):
+        self._probe("fxp.rays_reach", {}, "tolerant")
+
+    def test_fxp_rays_threshold(self):
+        self._probe("fxp.rays_threshold", {}, "tolerant")
+
+    def test_fxp_rays_thresholdadd(self):
+        self._probe("fxp.rays_thresholdadd", {}, "tolerant")
+
+    def test_fxp_reorient360_pitch(self):
+        self._probe("fxp.reorient360_pitch", {}, "tolerant")
+
+    def test_fxp_reorient360_roll(self):
+        self._probe("fxp.reorient360_roll", {}, "tolerant")
+
+    def test_fxp_reorient360_style(self):
+        self._probe("fxp.reorient360_style", {}, "tolerant")
+
+    def test_fxp_reorient360_yaw(self):
+        self._probe("fxp.reorient360_yaw", {}, "tolerant")
+
+    def test_fxp_repeat_angle(self):
+        self._probe("fxp.repeat_angle", {}, "tolerant")
+
+    def test_fxp_repeat_count(self):
+        self._probe("fxp.repeat_count", {}, "tolerant")
+
+    def test_fxp_repeat_offset(self):
+        self._probe("fxp.repeat_offset", {}, "tolerant")
+
+    def test_fxp_repeat_scale(self):
+        self._probe("fxp.repeat_scale", {}, "tolerant")
+
+    def test_fxp_repeat_time(self):
+        self._probe("fxp.repeat_time", {}, "tolerant")
+
+    def test_fxp_repeatalongpath_copydelay(self):
+        self._probe("fxp.repeatalongpath_copydelay", {}, "tolerant")
+
+    def test_fxp_repeatalongpath_count(self):
+        self._probe("fxp.repeatalongpath_count", {}, "tolerant")
+
+    def test_fxp_repeatalongpath_easing(self):
+        self._probe("fxp.repeatalongpath_easing", {}, "tolerant")
+
+    def test_fxp_repeatalongpath_fillamount(self):
+        self._probe("fxp.repeatalongpath_fillamount", {}, "tolerant")
+
+    def test_fxp_repeatalongpath_fillcolor(self):
+        self._probe("fxp.repeatalongpath_fillcolor", {}, "tolerant")
+
+    def test_fxp_repeatalongpath_phase(self):
+        self._probe("fxp.repeatalongpath_phase", {}, "tolerant")
+
+    def test_fxp_repeatalongpath_randomopacity(self):
+        self._probe("fxp.repeatalongpath_randomopacity", {}, "tolerant")
+
+    def test_fxp_repeatalongpath_randomorder(self):
+        self._probe("fxp.repeatalongpath_randomorder", {}, "tolerant")
+
+    def test_fxp_repeatalongpath_randomposition(self):
+        self._probe("fxp.repeatalongpath_randomposition", {}, "tolerant")
+
+    def test_fxp_repeatalongpath_randomrotation(self):
+        self._probe("fxp.repeatalongpath_randomrotation", {}, "tolerant")
+
+    def test_fxp_repeatalongpath_randomscale(self):
+        self._probe("fxp.repeatalongpath_randomscale", {}, "tolerant")
+
+    def test_fxp_repeatalongpath_rangeoffset(self):
+        self._probe("fxp.repeatalongpath_rangeoffset", {}, "tolerant")
+
+    def test_fxp_repeatalongpath_rangeposition(self):
+        self._probe("fxp.repeatalongpath_rangeposition", {}, "tolerant")
+
+    def test_fxp_repeatalongpath_rangerotation(self):
+        self._probe("fxp.repeatalongpath_rangerotation", {}, "tolerant")
+
+    def test_fxp_repeatalongpath_rangescale(self):
+        self._probe("fxp.repeatalongpath_rangescale", {}, "tolerant")
+
+    def test_fxp_repeatalongpath_rangestart(self):
+        self._probe("fxp.repeatalongpath_rangestart", {}, "tolerant")
+
+    def test_fxp_repeatalongpath_seed(self):
+        self._probe("fxp.repeatalongpath_seed", {}, "tolerant")
+
+    def test_fxp_repeatalongpath_start(self):
+        self._probe("fxp.repeatalongpath_start", {}, "tolerant")
+
+    def test_fxp_repeatalongpath_tangent(self):
+        self._probe("fxp.repeatalongpath_tangent", {}, "tolerant")
+
+    def test_fxp_replacecolor_alight(self):
+        self._probe("fxp.replacecolor_alight", {}, "tolerant")
+
+    def test_fxp_replacecolor_choke(self):
+        self._probe("fxp.replacecolor_choke", {}, "tolerant")
+
+    def test_fxp_replacecolor_lockluminance(self):
+        self._probe("fxp.replacecolor_lockluminance", {}, "tolerant")
+
+    def test_fxp_replacecolor_match(self):
+        self._probe("fxp.replacecolor_match", {}, "tolerant")
+
+    def test_fxp_replacecolor_softness(self):
+        self._probe("fxp.replacecolor_softness", {}, "tolerant")
+
+    def test_fxp_replacecolor_source(self):
+        self._probe("fxp.replacecolor_source", {}, "tolerant")
+
+    def test_fxp_replacecolor_target(self):
+        self._probe("fxp.replacecolor_target", {}, "tolerant")
+
+    def test_fxp_replacecolor_tolerance(self):
+        self._probe("fxp.replacecolor_tolerance", {}, "tolerant")
+
+    def test_fxp_retrodither_dither(self):
+        self._probe("fxp.retrodither_dither", {}, "tolerant")
+
+    def test_fxp_retrodither_pattern(self):
+        self._probe("fxp.retrodither_pattern", {}, "tolerant")
+
+    def test_fxp_retrodither_pixel(self):
+        self._probe("fxp.retrodither_pixel", {}, "tolerant")
+
+    def test_fxp_rgbsplit_angle(self):
+        self._probe("fxp.rgbsplit_angle", {}, "tolerant")
+
+    def test_fxp_rgbsplit_center(self):
+        self._probe("fxp.rgbsplit_center", {}, "tolerant")
+
+    def test_fxp_rgbsplit_split(self):
+        self._probe("fxp.rgbsplit_split", {}, "tolerant")
+
+    def test_fxp_rgbsplit_strength(self):
+        self._probe("fxp.rgbsplit_strength", {}, "tolerant")
+
+    def test_fxp_ribbon_amplitude(self):
+        self._probe("fxp.ribbon_amplitude", {}, "tolerant")
+
+    def test_fxp_ribbon_color(self):
+        self._probe("fxp.ribbon_color", {}, "tolerant")
+
+    def test_fxp_ribbon_legacy(self):
+        self._probe("fxp.ribbon_legacy", {}, "tolerant")
+
+    def test_fxp_ribbon_phase(self):
+        self._probe("fxp.ribbon_phase", {}, "tolerant")
+
+    def test_fxp_ribbon_punch(self):
+        self._probe("fxp.ribbon_punch", {}, "tolerant")
+
+    def test_fxp_ribbon_shift(self):
+        self._probe("fxp.ribbon_shift", {}, "tolerant")
+
+    def test_fxp_ribbon_soften(self):
+        self._probe("fxp.ribbon_soften", {}, "tolerant")
+
+    def test_fxp_ribbon_tilt(self):
+        self._probe("fxp.ribbon_tilt", {}, "tolerant")
+
+    def test_fxp_ribbon_tint(self):
+        self._probe("fxp.ribbon_tint", {}, "tolerant")
+
+    def test_fxp_ribbon_tintamount(self):
+        self._probe("fxp.ribbon_tintamount", {}, "tolerant")
+
+    def test_fxp_ribbon_waves(self):
+        self._probe("fxp.ribbon_waves", {}, "tolerant")
+
+    def test_fxp_ribbon_width(self):
+        self._probe("fxp.ribbon_width", {}, "tolerant")
+
+    def test_fxp_ring_alz(self):
+        self._probe("fxp.ring_alz", {}, "tolerant")
+
+    def test_fxp_ring_ambient(self):
+        self._probe("fxp.ring_ambient", {}, "tolerant")
+
+    def test_fxp_ring_height(self):
+        self._probe("fxp.ring_height", {}, "tolerant")
+
+    def test_fxp_ring_intensity(self):
+        self._probe("fxp.ring_intensity", {}, "tolerant")
+
+    def test_fxp_ring_lightcolor(self):
+        self._probe("fxp.ring_lightcolor", {}, "tolerant")
+
+    def test_fxp_ring_lightdepth(self):
+        self._probe("fxp.ring_lightdepth", {}, "tolerant")
+
+    def test_fxp_ring_lightdir(self):
+        self._probe("fxp.ring_lightdir", {}, "tolerant")
+
+    def test_fxp_ring_orienta(self):
+        self._probe("fxp.ring_orienta", {}, "tolerant")
+
+    def test_fxp_ring_orientb(self):
+        self._probe("fxp.ring_orientb", {}, "tolerant")
+
+    def test_fxp_ring_orientg(self):
+        self._probe("fxp.ring_orientg", {}, "tolerant")
+
+    def test_fxp_ring_position(self):
+        self._probe("fxp.ring_position", {}, "tolerant")
+
+    def test_fxp_ring_radius(self):
+        self._probe("fxp.ring_radius", {}, "tolerant")
+
+    def test_fxp_ring_rotx(self):
+        self._probe("fxp.ring_rotx", {}, "tolerant")
+
+    def test_fxp_ring_roty(self):
+        self._probe("fxp.ring_roty", {}, "tolerant")
+
+    def test_fxp_ring_rotz(self):
+        self._probe("fxp.ring_rotz", {}, "tolerant")
+
+    def test_fxp_ring_scale(self):
+        self._probe("fxp.ring_scale", {}, "tolerant")
+
+    def test_fxp_ring_shine(self):
+        self._probe("fxp.ring_shine", {}, "tolerant")
+
+    def test_fxp_ring_smoothing(self):
+        self._probe("fxp.ring_smoothing", {}, "tolerant")
+
+    def test_fxp_ring_spec(self):
+        self._probe("fxp.ring_spec", {}, "tolerant")
+
+    def test_fxp_ring_texangle(self):
+        self._probe("fxp.ring_texangle", {}, "tolerant")
+
+    def test_fxp_ring_texcrop(self):
+        self._probe("fxp.ring_texcrop", {}, "tolerant")
+
+    def test_fxp_ring_texmirror(self):
+        self._probe("fxp.ring_texmirror", {}, "tolerant")
+
+    def test_fxp_ring_texrepeatx(self):
+        self._probe("fxp.ring_texrepeatx", {}, "tolerant")
+
+    def test_fxp_ring_texrepeaty(self):
+        self._probe("fxp.ring_texrepeaty", {}, "tolerant")
+
+    def test_fxp_ring_thickness(self):
+        self._probe("fxp.ring_thickness", {}, "tolerant")
+
+    def test_fxp_ripple_amplitude(self):
+        self._probe("fxp.ripple_amplitude", {}, "tolerant")
+
+    def test_fxp_ripple_center(self):
+        self._probe("fxp.ripple_center", {}, "tolerant")
+
+    def test_fxp_ripple_speed(self):
+        self._probe("fxp.ripple_speed", {}, "tolerant")
+
+    def test_fxp_ripple_wavelength(self):
+        self._probe("fxp.ripple_wavelength", {}, "tolerant")
+
+    def test_fxp_roughenedges_blur(self):
+        self._probe("fxp.roughenedges_blur", {}, "tolerant")
+
+    def test_fxp_roughenedges_detail(self):
+        self._probe("fxp.roughenedges_detail", {}, "tolerant")
+
+    def test_fxp_roughenedges_evolution(self):
+        self._probe("fxp.roughenedges_evolution", {}, "tolerant")
+
+    def test_fxp_roughenedges_octaves(self):
+        self._probe("fxp.roughenedges_octaves", {}, "tolerant")
+
+    def test_fxp_roughenedges_seed(self):
+        self._probe("fxp.roughenedges_seed", {}, "tolerant")
+
+    def test_fxp_roughenedges_strength(self):
+        self._probe("fxp.roughenedges_strength", {}, "tolerant")
+
+    def test_fxp_saturationvibrance_saturation(self):
+        self._probe("fxp.saturationvibrance_saturation", {}, "tolerant")
+
+    def test_fxp_saturationvibrance_vibrance(self):
+        self._probe("fxp.saturationvibrance_vibrance", {}, "tolerant")
+
+    def test_fxp_scaleassist_damp(self):
+        self._probe("fxp.scaleassist_damp", {}, "tolerant")
+
+    def test_fxp_scaleassist_scale(self):
+        self._probe("fxp.scaleassist_scale", {}, "tolerant")
+
+    def test_fxp_scanlines_darkness(self):
+        self._probe("fxp.scanlines_darkness", {}, "tolerant")
+
+    def test_fxp_scanlines_roll_speed(self):
+        self._probe("fxp.scanlines_roll_speed", {}, "tolerant")
+
+    def test_fxp_scanlines_spacing(self):
+        self._probe("fxp.scanlines_spacing", {}, "tolerant")
+
+    def test_fxp_scatter3d_axis(self):
+        self._probe("fxp.scatter3d_axis", {}, "tolerant")
+
+    def test_fxp_scatter3d_depth(self):
+        self._probe("fxp.scatter3d_depth", {}, "tolerant")
+
+    def test_fxp_scatter3d_depthspacing(self):
+        self._probe("fxp.scatter3d_depthspacing", {}, "tolerant")
+
+    def test_fxp_scatter3d_intensity(self):
+        self._probe("fxp.scatter3d_intensity", {}, "tolerant")
+
+    def test_fxp_scatter3d_light(self):
+        self._probe("fxp.scatter3d_light", {}, "tolerant")
+
+    def test_fxp_scatter3d_lightheight(self):
+        self._probe("fxp.scatter3d_lightheight", {}, "tolerant")
+
+    def test_fxp_scatter3d_perspective(self):
+        self._probe("fxp.scatter3d_perspective", {}, "tolerant")
+
+    def test_fxp_scatter3d_rotx(self):
+        self._probe("fxp.scatter3d_rotx", {}, "tolerant")
+
+    def test_fxp_scatter3d_roty(self):
+        self._probe("fxp.scatter3d_roty", {}, "tolerant")
+
+    def test_fxp_scatter3d_rotz(self):
+        self._probe("fxp.scatter3d_rotz", {}, "tolerant")
+
+    def test_fxp_scatter3d_scatter(self):
+        self._probe("fxp.scatter3d_scatter", {}, "tolerant")
+
+    def test_fxp_scatter3d_seed(self):
+        self._probe("fxp.scatter3d_seed", {}, "tolerant")
+
+    def test_fxp_scatter3d_shading(self):
+        self._probe("fxp.scatter3d_shading", {}, "tolerant")
+
+    def test_fxp_scatter3d_shape(self):
+        self._probe("fxp.scatter3d_shape", {}, "tolerant")
+
+    def test_fxp_scatter3d_size(self):
+        self._probe("fxp.scatter3d_size", {}, "tolerant")
+
+    def test_fxp_scatter3d_spacing(self):
+        self._probe("fxp.scatter3d_spacing", {}, "tolerant")
+
+    def test_fxp_scatter3d_spin(self):
+        self._probe("fxp.scatter3d_spin", {}, "tolerant")
+
+    def test_fxp_scatter3d_twist(self):
+        self._probe("fxp.scatter3d_twist", {}, "tolerant")
+
+    def test_fxp_scatterfield_amount(self):
+        self._probe("fxp.scatterfield_amount", {}, "tolerant")
+
+    def test_fxp_scatterfield_angle(self):
+        self._probe("fxp.scatterfield_angle", {}, "tolerant")
+
+    def test_fxp_scatterfield_anglevariance(self):
+        self._probe("fxp.scatterfield_anglevariance", {}, "tolerant")
+
+    def test_fxp_scatterfield_blending(self):
+        self._probe("fxp.scatterfield_blending", {}, "tolerant")
+
+    def test_fxp_scatterfield_color1(self):
+        self._probe("fxp.scatterfield_color1", {}, "tolerant")
+
+    def test_fxp_scatterfield_color2(self):
+        self._probe("fxp.scatterfield_color2", {}, "tolerant")
+
+    def test_fxp_scatterfield_color3(self):
+        self._probe("fxp.scatterfield_color3", {}, "tolerant")
+
+    def test_fxp_scatterfield_coloring(self):
+        self._probe("fxp.scatterfield_coloring", {}, "tolerant")
+
+    def test_fxp_scatterfield_density(self):
+        self._probe("fxp.scatterfield_density", {}, "tolerant")
+
+    def test_fxp_scatterfield_evolution(self):
+        self._probe("fxp.scatterfield_evolution", {}, "tolerant")
+
+    def test_fxp_scatterfield_interpolatehue(self):
+        self._probe("fxp.scatterfield_interpolatehue", {}, "tolerant")
+
+    def test_fxp_scatterfield_locksaturation(self):
+        self._probe("fxp.scatterfield_locksaturation", {}, "tolerant")
+
+    def test_fxp_scatterfield_position(self):
+        self._probe("fxp.scatterfield_position", {}, "tolerant")
+
+    def test_fxp_scatterfield_scale(self):
+        self._probe("fxp.scatterfield_scale", {}, "tolerant")
+
+    def test_fxp_scatterfield_seed(self):
+        self._probe("fxp.scatterfield_seed", {}, "tolerant")
+
+    def test_fxp_scatterfield_size(self):
+        self._probe("fxp.scatterfield_size", {}, "tolerant")
+
+    def test_fxp_scatterfield_sizevariance(self):
+        self._probe("fxp.scatterfield_sizevariance", {}, "tolerant")
+
+    def test_fxp_scatterfield_z(self):
+        self._probe("fxp.scatterfield_z", {}, "tolerant")
+
+    def test_fxp_scatterrepeat_copydelay(self):
+        self._probe("fxp.scatterrepeat_copydelay", {}, "tolerant")
+
+    def test_fxp_scatterrepeat_count(self):
+        self._probe("fxp.scatterrepeat_count", {}, "tolerant")
+
+    def test_fxp_scatterrepeat_easing(self):
+        self._probe("fxp.scatterrepeat_easing", {}, "tolerant")
+
+    def test_fxp_scatterrepeat_evolution(self):
+        self._probe("fxp.scatterrepeat_evolution", {}, "tolerant")
+
+    def test_fxp_scatterrepeat_fillamount(self):
+        self._probe("fxp.scatterrepeat_fillamount", {}, "tolerant")
+
+    def test_fxp_scatterrepeat_fillcolor(self):
+        self._probe("fxp.scatterrepeat_fillcolor", {}, "tolerant")
+
+    def test_fxp_scatterrepeat_radius(self):
+        self._probe("fxp.scatterrepeat_radius", {}, "tolerant")
+
+    def test_fxp_scatterrepeat_randomopacity(self):
+        self._probe("fxp.scatterrepeat_randomopacity", {}, "tolerant")
+
+    def test_fxp_scatterrepeat_randomorder(self):
+        self._probe("fxp.scatterrepeat_randomorder", {}, "tolerant")
+
+    def test_fxp_scatterrepeat_randomposition(self):
+        self._probe("fxp.scatterrepeat_randomposition", {}, "tolerant")
+
+    def test_fxp_scatterrepeat_randomrotation(self):
+        self._probe("fxp.scatterrepeat_randomrotation", {}, "tolerant")
+
+    def test_fxp_scatterrepeat_randomscale(self):
+        self._probe("fxp.scatterrepeat_randomscale", {}, "tolerant")
+
+    def test_fxp_scatterrepeat_rangeoffset(self):
+        self._probe("fxp.scatterrepeat_rangeoffset", {}, "tolerant")
+
+    def test_fxp_scatterrepeat_rangeposition(self):
+        self._probe("fxp.scatterrepeat_rangeposition", {}, "tolerant")
+
+    def test_fxp_scatterrepeat_rangerotation(self):
+        self._probe("fxp.scatterrepeat_rangerotation", {}, "tolerant")
+
+    def test_fxp_scatterrepeat_rangescale(self):
+        self._probe("fxp.scatterrepeat_rangescale", {}, "tolerant")
+
+    def test_fxp_scatterrepeat_rangestart(self):
+        self._probe("fxp.scatterrepeat_rangestart", {}, "tolerant")
+
+    def test_fxp_scatterrepeat_scatterseed(self):
+        self._probe("fxp.scatterrepeat_scatterseed", {}, "tolerant")
+
+    def test_fxp_scatterrepeat_seed(self):
+        self._probe("fxp.scatterrepeat_seed", {}, "tolerant")
+
+    def test_fxp_sharpen_radius(self):
+        self._probe("fxp.sharpen_radius", {}, "tolerant")
+
+    def test_fxp_sharpen_sharpness(self):
+        self._probe("fxp.sharpen_sharpness", {}, "tolerant")
+
+    def test_fxp_shutterblur_samples(self):
+        self._probe("fxp.shutterblur_samples", {}, "tolerant")
+
+    def test_fxp_shutterblur_shutter(self):
+        self._probe("fxp.shutterblur_shutter", {}, "tolerant")
+
+    def test_fxp_simplestarfield_amount(self):
+        self._probe("fxp.simplestarfield_amount", {}, "tolerant")
+
+    def test_fxp_simplestarfield_blend(self):
+        self._probe("fxp.simplestarfield_blend", {}, "tolerant")
+
+    def test_fxp_simplestarfield_brightness(self):
+        self._probe("fxp.simplestarfield_brightness", {}, "tolerant")
+
+    def test_fxp_simplestarfield_color(self):
+        self._probe("fxp.simplestarfield_color", {}, "tolerant")
+
+    def test_fxp_simplestarfield_depth(self):
+        self._probe("fxp.simplestarfield_depth", {}, "tolerant")
+
+    def test_fxp_simplestarfield_feather(self):
+        self._probe("fxp.simplestarfield_feather", {}, "tolerant")
+
+    def test_fxp_simplestarfield_position(self):
+        self._probe("fxp.simplestarfield_position", {}, "tolerant")
+
+    def test_fxp_simplestarfield_scale(self):
+        self._probe("fxp.simplestarfield_scale", {}, "tolerant")
+
+    def test_fxp_simplestarfield_starsize(self):
+        self._probe("fxp.simplestarfield_starsize", {}, "tolerant")
+
+    def test_fxp_simplestarfield_style(self):
+        self._probe("fxp.simplestarfield_style", {}, "tolerant")
+
+    def test_fxp_smear_angle(self):
+        self._probe("fxp.smear_angle", {}, "tolerant")
+
+    def test_fxp_smear_length(self):
+        self._probe("fxp.smear_length", {}, "tolerant")
+
+    def test_fxp_smoothbevel_angle(self):
+        self._probe("fxp.smoothbevel_angle", {}, "tolerant")
+
+    def test_fxp_smoothbevel_angle_d(self):
+        self._probe("fxp.smoothbevel_angle_d", {}, "tolerant")
+
+    def test_fxp_smoothbevel_angle_s(self):
+        self._probe("fxp.smoothbevel_angle_s", {}, "tolerant")
+
+    def test_fxp_smoothbevel_blur(self):
+        self._probe("fxp.smoothbevel_blur", {}, "tolerant")
+
+    def test_fxp_smoothbevel_color_d(self):
+        self._probe("fxp.smoothbevel_color_d", {}, "tolerant")
+
+    def test_fxp_smoothbevel_color_s(self):
+        self._probe("fxp.smoothbevel_color_s", {}, "tolerant")
+
+    def test_fxp_smoothbevel_depth(self):
+        self._probe("fxp.smoothbevel_depth", {}, "tolerant")
+
+    def test_fxp_smoothbevel_elevation_d(self):
+        self._probe("fxp.smoothbevel_elevation_d", {}, "tolerant")
+
+    def test_fxp_smoothbevel_elevation_s(self):
+        self._probe("fxp.smoothbevel_elevation_s", {}, "tolerant")
+
+    def test_fxp_smoothbevel_highlight(self):
+        self._probe("fxp.smoothbevel_highlight", {}, "tolerant")
+
+    def test_fxp_smoothbevel_intensity(self):
+        self._probe("fxp.smoothbevel_intensity", {}, "tolerant")
+
+    def test_fxp_smoothbevel_intensity_d(self):
+        self._probe("fxp.smoothbevel_intensity_d", {}, "tolerant")
+
+    def test_fxp_smoothbevel_shadow(self):
+        self._probe("fxp.smoothbevel_shadow", {}, "tolerant")
+
+    def test_fxp_smoothbevel_spec(self):
+        self._probe("fxp.smoothbevel_spec", {}, "tolerant")
+
+    def test_fxp_smoothedges_blur(self):
+        self._probe("fxp.smoothedges_blur", {}, "tolerant")
+
+    def test_fxp_smoothedges_mask(self):
+        self._probe("fxp.smoothedges_mask", {}, "tolerant")
+
+    def test_fxp_softglow_blend(self):
+        self._probe("fxp.softglow_blend", {}, "tolerant")
+
+    def test_fxp_softglow_brightness(self):
+        self._probe("fxp.softglow_brightness", {}, "tolerant")
+
+    def test_fxp_softglow_color(self):
+        self._probe("fxp.softglow_color", {}, "tolerant")
+
+    def test_fxp_softglow_contrast(self):
+        self._probe("fxp.softglow_contrast", {}, "tolerant")
+
+    def test_fxp_softglow_diffusion(self):
+        self._probe("fxp.softglow_diffusion", {}, "tolerant")
+
+    def test_fxp_softglow_falloff(self):
+        self._probe("fxp.softglow_falloff", {}, "tolerant")
+
+    def test_fxp_softglow_highlightrolloff(self):
+        self._probe("fxp.softglow_highlightrolloff", {}, "tolerant")
+
+    def test_fxp_softglow_highlights(self):
+        self._probe("fxp.softglow_highlights", {}, "tolerant")
+
+    def test_fxp_softglow_outside(self):
+        self._probe("fxp.softglow_outside", {}, "tolerant")
+
+    def test_fxp_softglow_style(self):
+        self._probe("fxp.softglow_style", {}, "tolerant")
+
+    def test_fxp_solid_blend(self):
+        self._probe("fxp.solid_blend", {}, "tolerant")
+
+    def test_fxp_solid_color(self):
+        self._probe("fxp.solid_color", {}, "tolerant")
+
+    def test_fxp_solidmatte_color(self):
+        self._probe("fxp.solidmatte_color", {}, "tolerant")
+
+    def test_fxp_solidmatte_punch(self):
+        self._probe("fxp.solidmatte_punch", {}, "tolerant")
+
+    def test_fxp_solidmatte_screenspace(self):
+        self._probe("fxp.solidmatte_screenspace", {}, "tolerant")
+
+    def test_fxp_spectralmap_bluecolor(self):
+        self._probe("fxp.spectralmap_bluecolor", {}, "tolerant")
+
+    def test_fxp_spectralmap_greencolor(self):
+        self._probe("fxp.spectralmap_greencolor", {}, "tolerant")
+
+    def test_fxp_spectralmap_phase(self):
+        self._probe("fxp.spectralmap_phase", {}, "tolerant")
+
+    def test_fxp_spectralmap_redcolor(self):
+        self._probe("fxp.spectralmap_redcolor", {}, "tolerant")
+
+    def test_fxp_spectralmap_repeat(self):
+        self._probe("fxp.spectralmap_repeat", {}, "tolerant")
+
+    def test_fxp_spectralmap_reverse(self):
+        self._probe("fxp.spectralmap_reverse", {}, "tolerant")
+
+    def test_fxp_spectralmap_saturation(self):
+        self._probe("fxp.spectralmap_saturation", {}, "tolerant")
+
+    def test_fxp_spectralmap_scalebrightness(self):
+        self._probe("fxp.spectralmap_scalebrightness", {}, "tolerant")
+
+    def test_fxp_spectralmap_squeeze(self):
+        self._probe("fxp.spectralmap_squeeze", {}, "tolerant")
+
+    def test_fxp_spherize_alelev(self):
+        self._probe("fxp.spherize_alelev", {}, "tolerant")
+
+    def test_fxp_spherize_alight(self):
+        self._probe("fxp.spherize_alight", {}, "tolerant")
+
+    def test_fxp_spherize_allight(self):
+        self._probe("fxp.spherize_allight", {}, "tolerant")
+
+    def test_fxp_spherize_alz(self):
+        self._probe("fxp.spherize_alz", {}, "tolerant")
+
+    def test_fxp_spherize_ambient(self):
+        self._probe("fxp.spherize_ambient", {}, "tolerant")
+
+    def test_fxp_spherize_coverage(self):
+        self._probe("fxp.spherize_coverage", {}, "tolerant")
+
+    def test_fxp_spherize_glossiness(self):
+        self._probe("fxp.spherize_glossiness", {}, "tolerant")
+
+    def test_fxp_spherize_light(self):
+        self._probe("fxp.spherize_light", {}, "tolerant")
+
+    def test_fxp_spherize_lightcolor(self):
+        self._probe("fxp.spherize_lightcolor", {}, "tolerant")
+
+    def test_fxp_spherize_lightheight(self):
+        self._probe("fxp.spherize_lightheight", {}, "tolerant")
+
+    def test_fxp_spherize_lighting(self):
+        self._probe("fxp.spherize_lighting", {}, "tolerant")
+
+    def test_fxp_spherize_orienta(self):
+        self._probe("fxp.spherize_orienta", {}, "tolerant")
+
+    def test_fxp_spherize_orientb(self):
+        self._probe("fxp.spherize_orientb", {}, "tolerant")
+
+    def test_fxp_spherize_orientg(self):
+        self._probe("fxp.spherize_orientg", {}, "tolerant")
+
+    def test_fxp_spherize_perspective(self):
+        self._probe("fxp.spherize_perspective", {}, "tolerant")
+
+    def test_fxp_spherize_position(self):
+        self._probe("fxp.spherize_position", {}, "tolerant")
+
+    def test_fxp_spherize_projection(self):
+        self._probe("fxp.spherize_projection", {}, "tolerant")
+
+    def test_fxp_spherize_radius(self):
+        self._probe("fxp.spherize_radius", {}, "tolerant")
+
+    def test_fxp_spherize_rotx(self):
+        self._probe("fxp.spherize_rotx", {}, "tolerant")
+
+    def test_fxp_spherize_roty(self):
+        self._probe("fxp.spherize_roty", {}, "tolerant")
+
+    def test_fxp_spherize_rotz(self):
+        self._probe("fxp.spherize_rotz", {}, "tolerant")
+
+    def test_fxp_spherize_scale(self):
+        self._probe("fxp.spherize_scale", {}, "tolerant")
+
+    def test_fxp_spherize_shading(self):
+        self._probe("fxp.spherize_shading", {}, "tolerant")
+
+    def test_fxp_spherize_shine(self):
+        self._probe("fxp.spherize_shine", {}, "tolerant")
+
+    def test_fxp_spherize_texanchor(self):
+        self._probe("fxp.spherize_texanchor", {}, "tolerant")
+
+    def test_fxp_spherize_texangle(self):
+        self._probe("fxp.spherize_texangle", {}, "tolerant")
+
+    def test_fxp_spherize_texcrop(self):
+        self._probe("fxp.spherize_texcrop", {}, "tolerant")
+
+    def test_fxp_spherize_texmirror(self):
+        self._probe("fxp.spherize_texmirror", {}, "tolerant")
+
+    def test_fxp_spherize_texmode(self):
+        self._probe("fxp.spherize_texmode", {}, "tolerant")
+
+    def test_fxp_spherize_texoffset(self):
+        self._probe("fxp.spherize_texoffset", {}, "tolerant")
+
+    def test_fxp_spherize_texrepeatx(self):
+        self._probe("fxp.spherize_texrepeatx", {}, "tolerant")
+
+    def test_fxp_spherize_texrepeaty(self):
+        self._probe("fxp.spherize_texrepeaty", {}, "tolerant")
+
+    def test_fxp_spherize_textwirl(self):
+        self._probe("fxp.spherize_textwirl", {}, "tolerant")
+
+    def test_fxp_spillclean_blur(self):
+        self._probe("fxp.spillclean_blur", {}, "tolerant")
+
+    def test_fxp_spillclean_channel(self):
+        self._probe("fxp.spillclean_channel", {}, "tolerant")
+
+    def test_fxp_spillclean_strength(self):
+        self._probe("fxp.spillclean_strength", {}, "tolerant")
+
+    def test_fxp_spin_rpm(self):
+        self._probe("fxp.spin_rpm", {}, "tolerant")
+
+    def test_fxp_spin_style(self):
+        self._probe("fxp.spin_style", {}, "tolerant")
+
+    def test_fxp_spinblur_center(self):
+        self._probe("fxp.spinblur_center", {}, "tolerant")
+
+    def test_fxp_spinblur_sweep(self):
+        self._probe("fxp.spinblur_sweep", {}, "tolerant")
+
+    def test_fxp_spinstreaks_a(self):
+        self._probe("fxp.spinstreaks_a", {}, "tolerant")
+
+    def test_fxp_spinstreaks_b(self):
+        self._probe("fxp.spinstreaks_b", {}, "tolerant")
+
+    def test_fxp_spinstreaks_bias(self):
+        self._probe("fxp.spinstreaks_bias", {}, "tolerant")
+
+    def test_fxp_spinstreaks_center(self):
+        self._probe("fxp.spinstreaks_center", {}, "tolerant")
+
+    def test_fxp_spinstreaks_g(self):
+        self._probe("fxp.spinstreaks_g", {}, "tolerant")
+
+    def test_fxp_spinstreaks_r(self):
+        self._probe("fxp.spinstreaks_r", {}, "tolerant")
+
+    def test_fxp_spinstreaks_sweep(self):
+        self._probe("fxp.spinstreaks_sweep", {}, "tolerant")
+
+    def test_fxp_splittone_highlightamount(self):
+        self._probe("fxp.splittone_highlightamount", {}, "tolerant")
+
+    def test_fxp_splittone_highlighthue(self):
+        self._probe("fxp.splittone_highlighthue", {}, "tolerant")
+
+    def test_fxp_splittone_highlightlevel(self):
+        self._probe("fxp.splittone_highlightlevel", {}, "tolerant")
+
+    def test_fxp_splittone_shadowamount(self):
+        self._probe("fxp.splittone_shadowamount", {}, "tolerant")
+
+    def test_fxp_splittone_shadowhue(self):
+        self._probe("fxp.splittone_shadowhue", {}, "tolerant")
+
+    def test_fxp_splittone_shadowlevel(self):
+        self._probe("fxp.splittone_shadowlevel", {}, "tolerant")
+
+    def test_fxp_splittone_style(self):
+        self._probe("fxp.splittone_style", {}, "tolerant")
+
+    def test_fxp_spotcolor_choke(self):
+        self._probe("fxp.spotcolor_choke", {}, "tolerant")
+
+    def test_fxp_spotcolor_color(self):
+        self._probe("fxp.spotcolor_color", {}, "tolerant")
+
+    def test_fxp_spotcolor_feather(self):
+        self._probe("fxp.spotcolor_feather", {}, "tolerant")
+
+    def test_fxp_spotcolor_grey(self):
+        self._probe("fxp.spotcolor_grey", {}, "tolerant")
+
+    def test_fxp_spotcolor_sat(self):
+        self._probe("fxp.spotcolor_sat", {}, "tolerant")
+
+    def test_fxp_spotcolor_threshold(self):
+        self._probe("fxp.spotcolor_threshold", {}, "tolerant")
+
+    def test_fxp_spritecontroller_directions(self):
+        self._probe("fxp.spritecontroller_directions", {}, "tolerant")
+
+    def test_fxp_spritecontroller_hitsize(self):
+        self._probe("fxp.spritecontroller_hitsize", {}, "tolerant")
+
+    def test_fxp_spritecontroller_movefrom(self):
+        self._probe("fxp.spritecontroller_movefrom", {}, "tolerant")
+
+    def test_fxp_spritecontroller_run(self):
+        self._probe("fxp.spritecontroller_run", {}, "tolerant")
+
+    def test_fxp_spritecontroller_runspeed(self):
+        self._probe("fxp.spritecontroller_runspeed", {}, "tolerant")
+
+    def test_fxp_spritecontroller_sprint(self):
+        self._probe("fxp.spritecontroller_sprint", {}, "tolerant")
+
+    def test_fxp_spritecontroller_sprintspeed(self):
+        self._probe("fxp.spritecontroller_sprintspeed", {}, "tolerant")
+
+    def test_fxp_spritecontroller_stopped(self):
+        self._probe("fxp.spritecontroller_stopped", {}, "tolerant")
+
+    def test_fxp_spritecontroller_walkspeed(self):
+        self._probe("fxp.spritecontroller_walkspeed", {}, "tolerant")
+
+    def test_fxp_spritecorruption_blocks(self):
+        self._probe("fxp.spritecorruption_blocks", {}, "tolerant")
+
+    def test_fxp_spritecorruption_blocksize(self):
+        self._probe("fxp.spritecorruption_blocksize", {}, "tolerant")
+
+    def test_fxp_spritecorruption_burst(self):
+        self._probe("fxp.spritecorruption_burst", {}, "tolerant")
+
+    def test_fxp_spritecorruption_channelsplit(self):
+        self._probe("fxp.spritecorruption_channelsplit", {}, "tolerant")
+
+    def test_fxp_spritecorruption_density(self):
+        self._probe("fxp.spritecorruption_density", {}, "tolerant")
+
+    def test_fxp_spritecorruption_offsetmax(self):
+        self._probe("fxp.spritecorruption_offsetmax", {}, "tolerant")
+
+    def test_fxp_spritecorruption_offsetmin(self):
+        self._probe("fxp.spritecorruption_offsetmin", {}, "tolerant")
+
+    def test_fxp_spritecorruption_pixelsnap(self):
+        self._probe("fxp.spritecorruption_pixelsnap", {}, "tolerant")
+
+    def test_fxp_spritecorruption_rate(self):
+        self._probe("fxp.spritecorruption_rate", {}, "tolerant")
+
+    def test_fxp_spritecorruption_seed(self):
+        self._probe("fxp.spritecorruption_seed", {}, "tolerant")
+
+    def test_fxp_spritecorruption_slices(self):
+        self._probe("fxp.spritecorruption_slices", {}, "tolerant")
+
+    def test_fxp_spritecorruption_staticamount(self):
+        self._probe("fxp.spritecorruption_staticamount", {}, "tolerant")
+
+    def test_fxp_squeeze_amount(self):
+        self._probe("fxp.squeeze_amount", {}, "tolerant")
+
+    def test_fxp_stabilizer_stabilization(self):
+        self._probe("fxp.stabilizer_stabilization", {}, "tolerant")
+
+    def test_fxp_star_blend(self):
+        self._probe("fxp.star_blend", {}, "tolerant")
+
+    def test_fxp_star_brightness(self):
+        self._probe("fxp.star_brightness", {}, "tolerant")
+
+    def test_fxp_star_color(self):
+        self._probe("fxp.star_color", {}, "tolerant")
+
+    def test_fxp_star_edgestyle(self):
+        self._probe("fxp.star_edgestyle", {}, "tolerant")
+
+    def test_fxp_star_points(self):
+        self._probe("fxp.star_points", {}, "tolerant")
+
+    def test_fxp_star_position(self):
+        self._probe("fxp.star_position", {}, "tolerant")
+
+    def test_fxp_star_radius(self):
+        self._probe("fxp.star_radius", {}, "tolerant")
+
+    def test_fxp_star_shine(self):
+        self._probe("fxp.star_shine", {}, "tolerant")
+
+    def test_fxp_starfield_brightness(self):
+        self._probe("fxp.starfield_brightness", {}, "tolerant")
+
+    def test_fxp_starfield_darkmatter(self):
+        self._probe("fxp.starfield_darkmatter", {}, "tolerant")
+
+    def test_fxp_starfield_offset(self):
+        self._probe("fxp.starfield_offset", {}, "tolerant")
+
+    def test_fxp_starfield_scale(self):
+        self._probe("fxp.starfield_scale", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_alambient(self):
+        self._probe("fxp.starpolyhedron_alambient", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_alcolor(self):
+        self._probe("fxp.starpolyhedron_alcolor", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_alcrop(self):
+        self._probe("fxp.starpolyhedron_alcrop", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_almirror(self):
+        self._probe("fxp.starpolyhedron_almirror", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_alpos(self):
+        self._probe("fxp.starpolyhedron_alpos", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_alrepeatx(self):
+        self._probe("fxp.starpolyhedron_alrepeatx", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_alrepeaty(self):
+        self._probe("fxp.starpolyhedron_alrepeaty", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_alscale(self):
+        self._probe("fxp.starpolyhedron_alscale", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_alshine(self):
+        self._probe("fxp.starpolyhedron_alshine", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_altexangle(self):
+        self._probe("fxp.starpolyhedron_altexangle", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_alz(self):
+        self._probe("fxp.starpolyhedron_alz", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_ambient(self):
+        self._probe("fxp.starpolyhedron_ambient", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_glossiness(self):
+        self._probe("fxp.starpolyhedron_glossiness", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_intensity(self):
+        self._probe("fxp.starpolyhedron_intensity", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_light(self):
+        self._probe("fxp.starpolyhedron_light", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_lightcolor(self):
+        self._probe("fxp.starpolyhedron_lightcolor", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_lightdepth(self):
+        self._probe("fxp.starpolyhedron_lightdepth", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_lightdir(self):
+        self._probe("fxp.starpolyhedron_lightdir", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_lightheight(self):
+        self._probe("fxp.starpolyhedron_lightheight", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_lighting(self):
+        self._probe("fxp.starpolyhedron_lighting", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_orienta(self):
+        self._probe("fxp.starpolyhedron_orienta", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_orientb(self):
+        self._probe("fxp.starpolyhedron_orientb", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_orientg(self):
+        self._probe("fxp.starpolyhedron_orientg", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_perspective(self):
+        self._probe("fxp.starpolyhedron_perspective", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_pointlength(self):
+        self._probe("fxp.starpolyhedron_pointlength", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_points(self):
+        self._probe("fxp.starpolyhedron_points", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_position(self):
+        self._probe("fxp.starpolyhedron_position", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_radius(self):
+        self._probe("fxp.starpolyhedron_radius", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_rotx(self):
+        self._probe("fxp.starpolyhedron_rotx", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_roty(self):
+        self._probe("fxp.starpolyhedron_roty", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_rotz(self):
+        self._probe("fxp.starpolyhedron_rotz", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_scale(self):
+        self._probe("fxp.starpolyhedron_scale", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_shading(self):
+        self._probe("fxp.starpolyhedron_shading", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_shine(self):
+        self._probe("fxp.starpolyhedron_shine", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_smoothing(self):
+        self._probe("fxp.starpolyhedron_smoothing", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_spec(self):
+        self._probe("fxp.starpolyhedron_spec", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_stardepth(self):
+        self._probe("fxp.starpolyhedron_stardepth", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_starsize(self):
+        self._probe("fxp.starpolyhedron_starsize", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_texanchor(self):
+        self._probe("fxp.starpolyhedron_texanchor", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_texangle(self):
+        self._probe("fxp.starpolyhedron_texangle", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_texcrop(self):
+        self._probe("fxp.starpolyhedron_texcrop", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_texmirror(self):
+        self._probe("fxp.starpolyhedron_texmirror", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_texmode(self):
+        self._probe("fxp.starpolyhedron_texmode", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_texoffset(self):
+        self._probe("fxp.starpolyhedron_texoffset", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_texrepeatx(self):
+        self._probe("fxp.starpolyhedron_texrepeatx", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_texrepeaty(self):
+        self._probe("fxp.starpolyhedron_texrepeaty", {}, "tolerant")
+
+    def test_fxp_starpolyhedron_textwirl(self):
+        self._probe("fxp.starpolyhedron_textwirl", {}, "tolerant")
+
+    def test_fxp_starprism_alelev(self):
+        self._probe("fxp.starprism_alelev", {}, "tolerant")
+
+    def test_fxp_starprism_alight(self):
+        self._probe("fxp.starprism_alight", {}, "tolerant")
+
+    def test_fxp_starprism_allight(self):
+        self._probe("fxp.starprism_allight", {}, "tolerant")
+
+    def test_fxp_starprism_alz(self):
+        self._probe("fxp.starprism_alz", {}, "tolerant")
+
+    def test_fxp_starprism_ambient(self):
+        self._probe("fxp.starprism_ambient", {}, "tolerant")
+
+    def test_fxp_starprism_depth(self):
+        self._probe("fxp.starprism_depth", {}, "tolerant")
+
+    def test_fxp_starprism_glossiness(self):
+        self._probe("fxp.starprism_glossiness", {}, "tolerant")
+
+    def test_fxp_starprism_inner(self):
+        self._probe("fxp.starprism_inner", {}, "tolerant")
+
+    def test_fxp_starprism_light(self):
+        self._probe("fxp.starprism_light", {}, "tolerant")
+
+    def test_fxp_starprism_lightcolor(self):
+        self._probe("fxp.starprism_lightcolor", {}, "tolerant")
+
+    def test_fxp_starprism_lightheight(self):
+        self._probe("fxp.starprism_lightheight", {}, "tolerant")
+
+    def test_fxp_starprism_lighting(self):
+        self._probe("fxp.starprism_lighting", {}, "tolerant")
+
+    def test_fxp_starprism_orienta(self):
+        self._probe("fxp.starprism_orienta", {}, "tolerant")
+
+    def test_fxp_starprism_orientb(self):
+        self._probe("fxp.starprism_orientb", {}, "tolerant")
+
+    def test_fxp_starprism_orientg(self):
+        self._probe("fxp.starprism_orientg", {}, "tolerant")
+
+    def test_fxp_starprism_perspective(self):
+        self._probe("fxp.starprism_perspective", {}, "tolerant")
+
+    def test_fxp_starprism_points(self):
+        self._probe("fxp.starprism_points", {}, "tolerant")
+
+    def test_fxp_starprism_position(self):
+        self._probe("fxp.starprism_position", {}, "tolerant")
+
+    def test_fxp_starprism_radius(self):
+        self._probe("fxp.starprism_radius", {}, "tolerant")
+
+    def test_fxp_starprism_rotx(self):
+        self._probe("fxp.starprism_rotx", {}, "tolerant")
+
+    def test_fxp_starprism_roty(self):
+        self._probe("fxp.starprism_roty", {}, "tolerant")
+
+    def test_fxp_starprism_rotz(self):
+        self._probe("fxp.starprism_rotz", {}, "tolerant")
+
+    def test_fxp_starprism_rounded(self):
+        self._probe("fxp.starprism_rounded", {}, "tolerant")
+
+    def test_fxp_starprism_scale(self):
+        self._probe("fxp.starprism_scale", {}, "tolerant")
+
+    def test_fxp_starprism_shading(self):
+        self._probe("fxp.starprism_shading", {}, "tolerant")
+
+    def test_fxp_starprism_shine(self):
+        self._probe("fxp.starprism_shine", {}, "tolerant")
+
+    def test_fxp_starprism_smoothing(self):
+        self._probe("fxp.starprism_smoothing", {}, "tolerant")
+
+    def test_fxp_starprism_starstyle(self):
+        self._probe("fxp.starprism_starstyle", {}, "tolerant")
+
+    def test_fxp_starprism_style(self):
+        self._probe("fxp.starprism_style", {}, "tolerant")
+
+    def test_fxp_starprism_texanchor(self):
+        self._probe("fxp.starprism_texanchor", {}, "tolerant")
+
+    def test_fxp_starprism_texangle(self):
+        self._probe("fxp.starprism_texangle", {}, "tolerant")
+
+    def test_fxp_starprism_texcrop(self):
+        self._probe("fxp.starprism_texcrop", {}, "tolerant")
+
+    def test_fxp_starprism_texmirror(self):
+        self._probe("fxp.starprism_texmirror", {}, "tolerant")
+
+    def test_fxp_starprism_texmode(self):
+        self._probe("fxp.starprism_texmode", {}, "tolerant")
+
+    def test_fxp_starprism_texoffset(self):
+        self._probe("fxp.starprism_texoffset", {}, "tolerant")
+
+    def test_fxp_starprism_texrepeatx(self):
+        self._probe("fxp.starprism_texrepeatx", {}, "tolerant")
+
+    def test_fxp_starprism_texrepeaty(self):
+        self._probe("fxp.starprism_texrepeaty", {}, "tolerant")
+
+    def test_fxp_starprism_textwirl(self):
+        self._probe("fxp.starprism_textwirl", {}, "tolerant")
+
+    def test_fxp_static_amount(self):
+        self._probe("fxp.static_amount", {}, "tolerant")
+
+    def test_fxp_static_grain(self):
+        self._probe("fxp.static_grain", {}, "tolerant")
+
+    def test_fxp_streakstrips_angle(self):
+        self._probe("fxp.streakstrips_angle", {}, "tolerant")
+
+    def test_fxp_streakstrips_count(self):
+        self._probe("fxp.streakstrips_count", {}, "tolerant")
+
+    def test_fxp_streakstrips_masktolayer(self):
+        self._probe("fxp.streakstrips_masktolayer", {}, "tolerant")
+
+    def test_fxp_streakstrips_phase(self):
+        self._probe("fxp.streakstrips_phase", {}, "tolerant")
+
+    def test_fxp_stretch_cutangle(self):
+        self._probe("fxp.stretch_cutangle", {}, "tolerant")
+
+    def test_fxp_stretch_relative(self):
+        self._probe("fxp.stretch_relative", {}, "tolerant")
+
+    def test_fxp_stretch_shift(self):
+        self._probe("fxp.stretch_shift", {}, "tolerant")
+
+    def test_fxp_stretch_soften(self):
+        self._probe("fxp.stretch_soften", {}, "tolerant")
+
+    def test_fxp_stretch_span(self):
+        self._probe("fxp.stretch_span", {}, "tolerant")
+
+    def test_fxp_stretch_spread(self):
+        self._probe("fxp.stretch_spread", {}, "tolerant")
+
+    def test_fxp_stretch_style(self):
+        self._probe("fxp.stretch_style", {}, "tolerant")
+
+    def test_fxp_stretchaxis_angle(self):
+        self._probe("fxp.stretchaxis_angle", {}, "tolerant")
+
+    def test_fxp_stretchaxis_mask(self):
+        self._probe("fxp.stretchaxis_mask", {}, "tolerant")
+
+    def test_fxp_stretchaxis_scale(self):
+        self._probe("fxp.stretchaxis_scale", {}, "tolerant")
+
+    def test_fxp_stretchaxis_style(self):
+        self._probe("fxp.stretchaxis_style", {}, "tolerant")
+
+    def test_fxp_stripes_angle(self):
+        self._probe("fxp.stripes_angle", {}, "tolerant")
+
+    def test_fxp_stripes_color(self):
+        self._probe("fxp.stripes_color", {}, "tolerant")
+
+    def test_fxp_stripes_count(self):
+        self._probe("fxp.stripes_count", {}, "tolerant")
+
+    def test_fxp_stripes_phase(self):
+        self._probe("fxp.stripes_phase", {}, "tolerant")
+
+    def test_fxp_stripes_punch(self):
+        self._probe("fxp.stripes_punch", {}, "tolerant")
+
+    def test_fxp_stripes_screenspace(self):
+        self._probe("fxp.stripes_screenspace", {}, "tolerant")
+
+    def test_fxp_stripes_smoothing(self):
+        self._probe("fxp.stripes_smoothing", {}, "tolerant")
+
+    def test_fxp_stripes_width(self):
+        self._probe("fxp.stripes_width", {}, "tolerant")
+
+    def test_fxp_strokecolor_color(self):
+        self._probe("fxp.strokecolor_color", {}, "tolerant")
+
+    def test_fxp_stroketaper_squeeze(self):
+        self._probe("fxp.stroketaper_squeeze", {}, "tolerant")
+
+    def test_fxp_stroketaper_start(self):
+        self._probe("fxp.stroketaper_start", {}, "tolerant")
+
+    def test_fxp_stroketaper_style(self):
+        self._probe("fxp.stroketaper_style", {}, "tolerant")
+
+    def test_fxp_swing_angle1(self):
+        self._probe("fxp.swing_angle1", {}, "tolerant")
+
+    def test_fxp_swing_angle2(self):
+        self._probe("fxp.swing_angle2", {}, "tolerant")
+
+    def test_fxp_swing_freq(self):
+        self._probe("fxp.swing_freq", {}, "tolerant")
+
+    def test_fxp_swing_phase(self):
+        self._probe("fxp.swing_phase", {}, "tolerant")
+
+    def test_fxp_swing_style(self):
+        self._probe("fxp.swing_style", {}, "tolerant")
+
+    def test_fxp_swing_wave(self):
+        self._probe("fxp.swing_wave", {}, "tolerant")
+
+    def test_fxp_tablet3d_border(self):
+        self._probe("fxp.tablet3d_border", {}, "tolerant")
+
+    def test_fxp_tablet3d_brightness(self):
+        self._probe("fxp.tablet3d_brightness", {}, "tolerant")
+
+    def test_fxp_tablet3d_color(self):
+        self._probe("fxp.tablet3d_color", {}, "tolerant")
+
+    def test_fxp_tablet3d_direction(self):
+        self._probe("fxp.tablet3d_direction", {}, "tolerant")
+
+    def test_fxp_tablet3d_fit(self):
+        self._probe("fxp.tablet3d_fit", {}, "tolerant")
+
+    def test_fxp_tablet3d_lean(self):
+        self._probe("fxp.tablet3d_lean", {}, "tolerant")
+
+    def test_fxp_tablet3d_light(self):
+        self._probe("fxp.tablet3d_light", {}, "tolerant")
+
+    def test_fxp_tablet3d_perspective(self):
+        self._probe("fxp.tablet3d_perspective", {}, "tolerant")
+
+    def test_fxp_tablet3d_position(self):
+        self._probe("fxp.tablet3d_position", {}, "tolerant")
+
+    def test_fxp_tablet3d_ratio(self):
+        self._probe("fxp.tablet3d_ratio", {}, "tolerant")
+
+    def test_fxp_tablet3d_reflection(self):
+        self._probe("fxp.tablet3d_reflection", {}, "tolerant")
+
+    def test_fxp_tablet3d_rotx(self):
+        self._probe("fxp.tablet3d_rotx", {}, "tolerant")
+
+    def test_fxp_tablet3d_roty(self):
+        self._probe("fxp.tablet3d_roty", {}, "tolerant")
+
+    def test_fxp_tablet3d_rotz(self):
+        self._probe("fxp.tablet3d_rotz", {}, "tolerant")
+
+    def test_fxp_tablet3d_scale(self):
+        self._probe("fxp.tablet3d_scale", {}, "tolerant")
+
+    def test_fxp_tablet3d_screencolor(self):
+        self._probe("fxp.tablet3d_screencolor", {}, "tolerant")
+
+    def test_fxp_tablet3d_shadow(self):
+        self._probe("fxp.tablet3d_shadow", {}, "tolerant")
+
+    def test_fxp_tablet3d_softness(self):
+        self._probe("fxp.tablet3d_softness", {}, "tolerant")
+
+    def test_fxp_temperature_kelvin(self):
+        self._probe("fxp.temperature_kelvin", {}, "tolerant")
+
+    def test_fxp_textblips_delay(self):
+        self._probe("fxp.textblips_delay", {}, "tolerant")
+
+    def test_fxp_textblips_every(self):
+        self._probe("fxp.textblips_every", {}, "tolerant")
+
+    def test_fxp_textblips_pause(self):
+        self._probe("fxp.textblips_pause", {}, "tolerant")
+
+    def test_fxp_textblips_pitch(self):
+        self._probe("fxp.textblips_pitch", {}, "tolerant")
+
+    def test_fxp_textblips_seed(self):
+        self._probe("fxp.textblips_seed", {}, "tolerant")
+
+    def test_fxp_textblips_speed(self):
+        self._probe("fxp.textblips_speed", {}, "tolerant")
+
+    def test_fxp_textblips_variation(self):
+        self._probe("fxp.textblips_variation", {}, "tolerant")
+
+    def test_fxp_textblips_voice(self):
+        self._probe("fxp.textblips_voice", {}, "tolerant")
+
+    def test_fxp_textblips_volume(self):
+        self._probe("fxp.textblips_volume", {}, "tolerant")
+
+    def test_fxp_textpath_align(self):
+        self._probe("fxp.textpath_align", {}, "tolerant")
+
+    def test_fxp_textpath_baseline(self):
+        self._probe("fxp.textpath_baseline", {}, "tolerant")
+
+    def test_fxp_textpath_center(self):
+        self._probe("fxp.textpath_center", {}, "tolerant")
+
+    def test_fxp_textpath_control1(self):
+        self._probe("fxp.textpath_control1", {}, "tolerant")
+
+    def test_fxp_textpath_control2(self):
+        self._probe("fxp.textpath_control2", {}, "tolerant")
+
+    def test_fxp_textpath_end(self):
+        self._probe("fxp.textpath_end", {}, "tolerant")
+
+    def test_fxp_textpath_position(self):
+        self._probe("fxp.textpath_position", {}, "tolerant")
+
+    def test_fxp_textpath_radius(self):
+        self._probe("fxp.textpath_radius", {}, "tolerant")
+
+    def test_fxp_textpath_reverse(self):
+        self._probe("fxp.textpath_reverse", {}, "tolerant")
+
+    def test_fxp_textpath_shape(self):
+        self._probe("fxp.textpath_shape", {}, "tolerant")
+
+    def test_fxp_textpath_start(self):
+        self._probe("fxp.textpath_start", {}, "tolerant")
+
+    def test_fxp_textphysics_bounce(self):
+        self._probe("fxp.textphysics_bounce", {}, "tolerant")
+
+    def test_fxp_textphysics_fadeafterimpact(self):
+        self._probe("fxp.textphysics_fadeafterimpact", {}, "tolerant")
+
+    def test_fxp_textphysics_fadedelay(self):
+        self._probe("fxp.textphysics_fadedelay", {}, "tolerant")
+
+    def test_fxp_textphysics_fadeduration(self):
+        self._probe("fxp.textphysics_fadeduration", {}, "tolerant")
+
+    def test_fxp_textphysics_floory(self):
+        self._probe("fxp.textphysics_floory", {}, "tolerant")
+
+    def test_fxp_textphysics_friction(self):
+        self._probe("fxp.textphysics_friction", {}, "tolerant")
+
+    def test_fxp_textphysics_gravity(self):
+        self._probe("fxp.textphysics_gravity", {}, "tolerant")
+
+    def test_fxp_textphysics_gravityangle(self):
+        self._probe("fxp.textphysics_gravityangle", {}, "tolerant")
+
+    def test_fxp_textphysics_seed(self):
+        self._probe("fxp.textphysics_seed", {}, "tolerant")
+
+    def test_fxp_textphysics_shatterforce(self):
+        self._probe("fxp.textphysics_shatterforce", {}, "tolerant")
+
+    def test_fxp_textphysics_spin(self):
+        self._probe("fxp.textphysics_spin", {}, "tolerant")
+
+    def test_fxp_textphysics_starttime(self):
+        self._probe("fxp.textphysics_starttime", {}, "tolerant")
+
+    def test_fxp_textprogress_appearance(self):
+        self._probe("fxp.textprogress_appearance", {}, "tolerant")
+
+    def test_fxp_textprogress_direction(self):
+        self._probe("fxp.textprogress_direction", {}, "tolerant")
+
+    def test_fxp_textprogress_distance(self):
+        self._probe("fxp.textprogress_distance", {}, "tolerant")
+
+    def test_fxp_textprogress_seed(self):
+        self._probe("fxp.textprogress_seed", {}, "tolerant")
+
+    def test_fxp_textprogress_softness(self):
+        self._probe("fxp.textprogress_softness", {}, "tolerant")
+
+    def test_fxp_textprogress_start(self):
+        self._probe("fxp.textprogress_start", {}, "tolerant")
+
+    def test_fxp_textprogress_style(self):
+        self._probe("fxp.textprogress_style", {}, "tolerant")
+
+    def test_fxp_textprogress_unit(self):
+        self._probe("fxp.textprogress_unit", {}, "tolerant")
+
+    def test_fxp_textrandomizer_amount(self):
+        self._probe("fxp.textrandomizer_amount", {}, "tolerant")
+
+    def test_fxp_textrandomizer_charset(self):
+        self._probe("fxp.textrandomizer_charset", {}, "tolerant")
+
+    def test_fxp_textrandomizer_direction(self):
+        self._probe("fxp.textrandomizer_direction", {}, "tolerant")
+
+    def test_fxp_textrandomizer_evolution(self):
+        self._probe("fxp.textrandomizer_evolution", {}, "tolerant")
+
+    def test_fxp_textrandomizer_progress(self):
+        self._probe("fxp.textrandomizer_progress", {}, "tolerant")
+
+    def test_fxp_textrandomizer_seed(self):
+        self._probe("fxp.textrandomizer_seed", {}, "tolerant")
+
+    def test_fxp_textrandomizer_speed(self):
+        self._probe("fxp.textrandomizer_speed", {}, "tolerant")
+
+    def test_fxp_textrandomizer_start(self):
+        self._probe("fxp.textrandomizer_start", {}, "tolerant")
+
+    def test_fxp_textshake_amount(self):
+        self._probe("fxp.textshake_amount", {}, "tolerant")
+
+    def test_fxp_textshake_cycles(self):
+        self._probe("fxp.textshake_cycles", {}, "tolerant")
+
+    def test_fxp_textshake_every(self):
+        self._probe("fxp.textshake_every", {}, "tolerant")
+
+    def test_fxp_textshake_rotation(self):
+        self._probe("fxp.textshake_rotation", {}, "tolerant")
+
+    def test_fxp_textshake_seed(self):
+        self._probe("fxp.textshake_seed", {}, "tolerant")
+
+    def test_fxp_textshake_speed(self):
+        self._probe("fxp.textshake_speed", {}, "tolerant")
+
+    def test_fxp_textshake_spread(self):
+        self._probe("fxp.textshake_spread", {}, "tolerant")
+
+    def test_fxp_textshake_start(self):
+        self._probe("fxp.textshake_start", {}, "tolerant")
+
+    def test_fxp_textshake_style(self):
+        self._probe("fxp.textshake_style", {}, "tolerant")
+
+    def test_fxp_textshake_tilt(self):
+        self._probe("fxp.textshake_tilt", {}, "tolerant")
+
+    def test_fxp_textshake_unit(self):
+        self._probe("fxp.textshake_unit", {}, "tolerant")
+
+    def test_fxp_textspacing_letterspacing(self):
+        self._probe("fxp.textspacing_letterspacing", {}, "tolerant")
+
+    def test_fxp_textspacing_linespacing(self):
+        self._probe("fxp.textspacing_linespacing", {}, "tolerant")
+
+    def test_fxp_texttransform_alpha(self):
+        self._probe("fxp.texttransform_alpha", {}, "tolerant")
+
+    def test_fxp_texttransform_curve(self):
+        self._probe("fxp.texttransform_curve", {}, "tolerant")
+
+    def test_fxp_texttransform_easein(self):
+        self._probe("fxp.texttransform_easein", {}, "tolerant")
+
+    def test_fxp_texttransform_easeout(self):
+        self._probe("fxp.texttransform_easeout", {}, "tolerant")
+
+    def test_fxp_texttransform_offset(self):
+        self._probe("fxp.texttransform_offset", {}, "tolerant")
+
+    def test_fxp_texttransform_overlap(self):
+        self._probe("fxp.texttransform_overlap", {}, "tolerant")
+
+    def test_fxp_texttransform_position(self):
+        self._probe("fxp.texttransform_position", {}, "tolerant")
+
+    def test_fxp_texttransform_randomorder(self):
+        self._probe("fxp.texttransform_randomorder", {}, "tolerant")
+
+    def test_fxp_texttransform_rotation(self):
+        self._probe("fxp.texttransform_rotation", {}, "tolerant")
+
+    def test_fxp_texttransform_scaleby(self):
+        self._probe("fxp.texttransform_scaleby", {}, "tolerant")
+
+    def test_fxp_texttransform_seed(self):
+        self._probe("fxp.texttransform_seed", {}, "tolerant")
+
+    def test_fxp_texttransform_smoothness(self):
+        self._probe("fxp.texttransform_smoothness", {}, "tolerant")
+
+    def test_fxp_texttransform_start(self):
+        self._probe("fxp.texttransform_start", {}, "tolerant")
+
+    def test_fxp_texttransform_stretch(self):
+        self._probe("fxp.texttransform_stretch", {}, "tolerant")
+
+    def test_fxp_texttransform_tint(self):
+        self._probe("fxp.texttransform_tint", {}, "tolerant")
+
+    def test_fxp_texttransform_unit(self):
+        self._probe("fxp.texttransform_unit", {}, "tolerant")
+
+    def test_fxp_threshold_blend(self):
+        self._probe("fxp.threshold_blend", {}, "tolerant")
+
+    def test_fxp_threshold_feather(self):
+        self._probe("fxp.threshold_feather", {}, "tolerant")
+
+    def test_fxp_threshold_invert(self):
+        self._probe("fxp.threshold_invert", {}, "tolerant")
+
+    def test_fxp_threshold_level(self):
+        self._probe("fxp.threshold_level", {}, "tolerant")
+
+    def test_fxp_tile_mirror(self):
+        self._probe("fxp.tile_mirror", {}, "tolerant")
+
+    def test_fxp_tile_offset(self):
+        self._probe("fxp.tile_offset", {}, "tolerant")
+
+    def test_fxp_tile_scale(self):
+        self._probe("fxp.tile_scale", {}, "tolerant")
+
+    def test_fxp_tilerotate_angle(self):
+        self._probe("fxp.tilerotate_angle", {}, "tolerant")
+
+    def test_fxp_tilerotate_count(self):
+        self._probe("fxp.tilerotate_count", {}, "tolerant")
+
+    def test_fxp_tilerotate_edges(self):
+        self._probe("fxp.tilerotate_edges", {}, "tolerant")
+
+    def test_fxp_tilerotate_edgestyle(self):
+        self._probe("fxp.tilerotate_edgestyle", {}, "tolerant")
+
+    def test_fxp_tilerotate_offset(self):
+        self._probe("fxp.tilerotate_offset", {}, "tolerant")
+
+    def test_fxp_tilerotate_random(self):
+        self._probe("fxp.tilerotate_random", {}, "tolerant")
+
+    def test_fxp_tilerotate_rotation(self):
+        self._probe("fxp.tilerotate_rotation", {}, "tolerant")
+
+    def test_fxp_tilerotate_screenspace(self):
+        self._probe("fxp.tilerotate_screenspace", {}, "tolerant")
+
+    def test_fxp_tilerotate_seed(self):
+        self._probe("fxp.tilerotate_seed", {}, "tolerant")
+
+    def test_fxp_tilerotate_stretch(self):
+        self._probe("fxp.tilerotate_stretch", {}, "tolerant")
+
+    def test_fxp_tiles_angle(self):
+        self._probe("fxp.tiles_angle", {}, "tolerant")
+
+    def test_fxp_tiles_growth(self):
+        self._probe("fxp.tiles_growth", {}, "tolerant")
+
+    def test_fxp_tiles_mirror(self):
+        self._probe("fxp.tiles_mirror", {}, "tolerant")
+
+    def test_fxp_tiles_offset(self):
+        self._probe("fxp.tiles_offset", {}, "tolerant")
+
+    def test_fxp_tiles_sampleinset(self):
+        self._probe("fxp.tiles_sampleinset", {}, "tolerant")
+
+    def test_fxp_tiles_sizing(self):
+        self._probe("fxp.tiles_sizing", {}, "tolerant")
+
+    def test_fxp_tiles_vertical(self):
+        self._probe("fxp.tiles_vertical", {}, "tolerant")
+
+    def test_fxp_tiles_zoom(self):
+        self._probe("fxp.tiles_zoom", {}, "tolerant")
+
+    def test_fxp_tileshift_angle(self):
+        self._probe("fxp.tileshift_angle", {}, "tolerant")
+
+    def test_fxp_tileshift_count(self):
+        self._probe("fxp.tileshift_count", {}, "tolerant")
+
+    def test_fxp_tileshift_edges(self):
+        self._probe("fxp.tileshift_edges", {}, "tolerant")
+
+    def test_fxp_tileshift_edgestyle(self):
+        self._probe("fxp.tileshift_edgestyle", {}, "tolerant")
+
+    def test_fxp_tileshift_offset(self):
+        self._probe("fxp.tileshift_offset", {}, "tolerant")
+
+    def test_fxp_tileshift_screenspace(self):
+        self._probe("fxp.tileshift_screenspace", {}, "tolerant")
+
+    def test_fxp_tileshift_seed(self):
+        self._probe("fxp.tileshift_seed", {}, "tolerant")
+
+    def test_fxp_tileshift_strength(self):
+        self._probe("fxp.tileshift_strength", {}, "tolerant")
+
+    def test_fxp_tileshift_stretch(self):
+        self._probe("fxp.tileshift_stretch", {}, "tolerant")
+
+    def test_fxp_timecode_format(self):
+        self._probe("fxp.timecode_format", {}, "tolerant")
+
+    def test_fxp_timecode_offset(self):
+        self._probe("fxp.timecode_offset", {}, "tolerant")
+
+    def test_fxp_timecode_source(self):
+        self._probe("fxp.timecode_source", {}, "tolerant")
+
+    def test_fxp_timecode_speed(self):
+        self._probe("fxp.timecode_speed", {}, "tolerant")
+
+    def test_fxp_timequant_fps(self):
+        self._probe("fxp.timequant_fps", {}, "tolerant")
+
+    def test_fxp_timeslice_angle(self):
+        self._probe("fxp.timeslice_angle", {}, "tolerant")
+
+    def test_fxp_timeslice_direction(self):
+        self._probe("fxp.timeslice_direction", {}, "tolerant")
+
+    def test_fxp_timeslice_feather(self):
+        self._probe("fxp.timeslice_feather", {}, "tolerant")
+
+    def test_fxp_timeslice_frames(self):
+        self._probe("fxp.timeslice_frames", {}, "tolerant")
+
+    def test_fxp_timeslice_offset(self):
+        self._probe("fxp.timeslice_offset", {}, "tolerant")
+
+    def test_fxp_timeslice_slices(self):
+        self._probe("fxp.timeslice_slices", {}, "tolerant")
+
+    def test_fxp_tint_highlightcolor(self):
+        self._probe("fxp.tint_highlightcolor", {}, "tolerant")
+
+    def test_fxp_tint_shadowcolor(self):
+        self._probe("fxp.tint_shadowcolor", {}, "tolerant")
+
+    def test_fxp_torus_alelev(self):
+        self._probe("fxp.torus_alelev", {}, "tolerant")
+
+    def test_fxp_torus_alight(self):
+        self._probe("fxp.torus_alight", {}, "tolerant")
+
+    def test_fxp_torus_allight(self):
+        self._probe("fxp.torus_allight", {}, "tolerant")
+
+    def test_fxp_torus_alz(self):
+        self._probe("fxp.torus_alz", {}, "tolerant")
+
+    def test_fxp_torus_ambient(self):
+        self._probe("fxp.torus_ambient", {}, "tolerant")
+
+    def test_fxp_torus_glossiness(self):
+        self._probe("fxp.torus_glossiness", {}, "tolerant")
+
+    def test_fxp_torus_light(self):
+        self._probe("fxp.torus_light", {}, "tolerant")
+
+    def test_fxp_torus_lightcolor(self):
+        self._probe("fxp.torus_lightcolor", {}, "tolerant")
+
+    def test_fxp_torus_lightheight(self):
+        self._probe("fxp.torus_lightheight", {}, "tolerant")
+
+    def test_fxp_torus_lighting(self):
+        self._probe("fxp.torus_lighting", {}, "tolerant")
+
+    def test_fxp_torus_orienta(self):
+        self._probe("fxp.torus_orienta", {}, "tolerant")
+
+    def test_fxp_torus_orientb(self):
+        self._probe("fxp.torus_orientb", {}, "tolerant")
+
+    def test_fxp_torus_orientg(self):
+        self._probe("fxp.torus_orientg", {}, "tolerant")
+
+    def test_fxp_torus_perspective(self):
+        self._probe("fxp.torus_perspective", {}, "tolerant")
+
+    def test_fxp_torus_position(self):
+        self._probe("fxp.torus_position", {}, "tolerant")
+
+    def test_fxp_torus_radius(self):
+        self._probe("fxp.torus_radius", {}, "tolerant")
+
+    def test_fxp_torus_rotx(self):
+        self._probe("fxp.torus_rotx", {}, "tolerant")
+
+    def test_fxp_torus_roty(self):
+        self._probe("fxp.torus_roty", {}, "tolerant")
+
+    def test_fxp_torus_rotz(self):
+        self._probe("fxp.torus_rotz", {}, "tolerant")
+
+    def test_fxp_torus_scale(self):
+        self._probe("fxp.torus_scale", {}, "tolerant")
+
+    def test_fxp_torus_shading(self):
+        self._probe("fxp.torus_shading", {}, "tolerant")
+
+    def test_fxp_torus_shine(self):
+        self._probe("fxp.torus_shine", {}, "tolerant")
+
+    def test_fxp_torus_texanchor(self):
+        self._probe("fxp.torus_texanchor", {}, "tolerant")
+
+    def test_fxp_torus_texangle(self):
+        self._probe("fxp.torus_texangle", {}, "tolerant")
+
+    def test_fxp_torus_texcrop(self):
+        self._probe("fxp.torus_texcrop", {}, "tolerant")
+
+    def test_fxp_torus_texmirror(self):
+        self._probe("fxp.torus_texmirror", {}, "tolerant")
+
+    def test_fxp_torus_texmode(self):
+        self._probe("fxp.torus_texmode", {}, "tolerant")
+
+    def test_fxp_torus_texoffset(self):
+        self._probe("fxp.torus_texoffset", {}, "tolerant")
+
+    def test_fxp_torus_texrepeatx(self):
+        self._probe("fxp.torus_texrepeatx", {}, "tolerant")
+
+    def test_fxp_torus_texrepeaty(self):
+        self._probe("fxp.torus_texrepeaty", {}, "tolerant")
+
+    def test_fxp_torus_textwirl(self):
+        self._probe("fxp.torus_textwirl", {}, "tolerant")
+
+    def test_fxp_torus_thickness(self):
+        self._probe("fxp.torus_thickness", {}, "tolerant")
+
+    def test_fxp_tunnel_depth(self):
+        self._probe("fxp.tunnel_depth", {}, "tolerant")
+
+    def test_fxp_tunnel_fog(self):
+        self._probe("fxp.tunnel_fog", {}, "tolerant")
+
+    def test_fxp_tunnel_fogcolor(self):
+        self._probe("fxp.tunnel_fogcolor", {}, "tolerant")
+
+    def test_fxp_tunnel_phase(self):
+        self._probe("fxp.tunnel_phase", {}, "tolerant")
+
+    def test_fxp_tunnel_position(self):
+        self._probe("fxp.tunnel_position", {}, "tolerant")
+
+    def test_fxp_tunnel_repeat(self):
+        self._probe("fxp.tunnel_repeat", {}, "tolerant")
+
+    def test_fxp_tunnel_rotx(self):
+        self._probe("fxp.tunnel_rotx", {}, "tolerant")
+
+    def test_fxp_tunnel_roty(self):
+        self._probe("fxp.tunnel_roty", {}, "tolerant")
+
+    def test_fxp_tunnel_rotz(self):
+        self._probe("fxp.tunnel_rotz", {}, "tolerant")
+
+    def test_fxp_tunnel_scale(self):
+        self._probe("fxp.tunnel_scale", {}, "tolerant")
+
+    def test_fxp_tunnel_speed(self):
+        self._probe("fxp.tunnel_speed", {}, "tolerant")
+
+    def test_fxp_tunnel_style(self):
+        self._probe("fxp.tunnel_style", {}, "tolerant")
+
+    def test_fxp_tunnel_twist(self):
+        self._probe("fxp.tunnel_twist", {}, "tolerant")
+
+    def test_fxp_tunnel_wrapstyle(self):
+        self._probe("fxp.tunnel_wrapstyle", {}, "tolerant")
+
+    def test_fxp_turbulence_alight(self):
+        self._probe("fxp.turbulence_alight", {}, "tolerant")
+
+    def test_fxp_turbulence_bias(self):
+        self._probe("fxp.turbulence_bias", {}, "tolerant")
+
+    def test_fxp_turbulence_blend(self):
+        self._probe("fxp.turbulence_blend", {}, "tolerant")
+
+    def test_fxp_turbulence_color1(self):
+        self._probe("fxp.turbulence_color1", {}, "tolerant")
+
+    def test_fxp_turbulence_color2(self):
+        self._probe("fxp.turbulence_color2", {}, "tolerant")
+
+    def test_fxp_turbulence_evolution(self):
+        self._probe("fxp.turbulence_evolution", {}, "tolerant")
+
+    def test_fxp_turbulence_intensity(self):
+        self._probe("fxp.turbulence_intensity", {}, "tolerant")
+
+    def test_fxp_turbulence_octaves(self):
+        self._probe("fxp.turbulence_octaves", {}, "tolerant")
+
+    def test_fxp_turbulence_offset(self):
+        self._probe("fxp.turbulence_offset", {}, "tolerant")
+
+    def test_fxp_turbulence_parallax(self):
+        self._probe("fxp.turbulence_parallax", {}, "tolerant")
+
+    def test_fxp_turbulence_scale(self):
+        self._probe("fxp.turbulence_scale", {}, "tolerant")
+
+    def test_fxp_turbulence_seed(self):
+        self._probe("fxp.turbulence_seed", {}, "tolerant")
+
+    def test_fxp_turbulence_stretch(self):
+        self._probe("fxp.turbulence_stretch", {}, "tolerant")
+
+    def test_fxp_turbulentdisplace_axes(self):
+        self._probe("fxp.turbulentdisplace_axes", {}, "tolerant")
+
+    def test_fxp_turbulentdisplace_bias(self):
+        self._probe("fxp.turbulentdisplace_bias", {}, "tolerant")
+
+    def test_fxp_turbulentdisplace_direction(self):
+        self._probe("fxp.turbulentdisplace_direction", {}, "tolerant")
+
+    def test_fxp_turbulentdisplace_evolution(self):
+        self._probe("fxp.turbulentdisplace_evolution", {}, "tolerant")
+
+    def test_fxp_turbulentdisplace_legacy(self):
+        self._probe("fxp.turbulentdisplace_legacy", {}, "tolerant")
+
+    def test_fxp_turbulentdisplace_octaves(self):
+        self._probe("fxp.turbulentdisplace_octaves", {}, "tolerant")
+
+    def test_fxp_turbulentdisplace_offset(self):
+        self._probe("fxp.turbulentdisplace_offset", {}, "tolerant")
+
+    def test_fxp_turbulentdisplace_parallax(self):
+        self._probe("fxp.turbulentdisplace_parallax", {}, "tolerant")
+
+    def test_fxp_turbulentdisplace_scale(self):
+        self._probe("fxp.turbulentdisplace_scale", {}, "tolerant")
+
+    def test_fxp_turbulentdisplace_screenspace(self):
+        self._probe("fxp.turbulentdisplace_screenspace", {}, "tolerant")
+
+    def test_fxp_turbulentdisplace_seed(self):
+        self._probe("fxp.turbulentdisplace_seed", {}, "tolerant")
+
+    def test_fxp_turbulentdisplace_strength(self):
+        self._probe("fxp.turbulentdisplace_strength", {}, "tolerant")
+
+    def test_fxp_turbulentdisplace_stretch(self):
+        self._probe("fxp.turbulentdisplace_stretch", {}, "tolerant")
+
+    def test_fxp_twirl_center(self):
+        self._probe("fxp.twirl_center", {}, "tolerant")
+
+    def test_fxp_twirl_edgestyle(self):
+        self._probe("fxp.twirl_edgestyle", {}, "tolerant")
+
+    def test_fxp_twirl_radius(self):
+        self._probe("fxp.twirl_radius", {}, "tolerant")
+
+    def test_fxp_twirl_reach(self):
+        self._probe("fxp.twirl_reach", {}, "tolerant")
+
+    def test_fxp_twirl_strength(self):
+        self._probe("fxp.twirl_strength", {}, "tolerant")
+
+    def test_fxp_unsharpmask_amount(self):
+        self._probe("fxp.unsharpmask_amount", {}, "tolerant")
+
+    def test_fxp_unsharpmask_blurradius(self):
+        self._probe("fxp.unsharpmask_blurradius", {}, "tolerant")
+
+    def test_fxp_unsharpmask_maskcolor(self):
+        self._probe("fxp.unsharpmask_maskcolor", {}, "tolerant")
+
+    def test_fxp_unsharpmask_showmask(self):
+        self._probe("fxp.unsharpmask_showmask", {}, "tolerant")
+
+    def test_fxp_unsharpmask_style(self):
+        self._probe("fxp.unsharpmask_style", {}, "tolerant")
+
+    def test_fxp_unsharpmask_threshold(self):
+        self._probe("fxp.unsharpmask_threshold", {}, "tolerant")
+
+    def test_fxp_vaporize_colormode(self):
+        self._probe("fxp.vaporize_colormode", {}, "tolerant")
+
+    def test_fxp_vaporize_density(self):
+        self._probe("fxp.vaporize_density", {}, "tolerant")
+
+    def test_fxp_vaporize_driftangle(self):
+        self._probe("fxp.vaporize_driftangle", {}, "tolerant")
+
+    def test_fxp_vaporize_driftdistance(self):
+        self._probe("fxp.vaporize_driftdistance", {}, "tolerant")
+
+    def test_fxp_vaporize_dustcolor(self):
+        self._probe("fxp.vaporize_dustcolor", {}, "tolerant")
+
+    def test_fxp_vaporize_edgesoftness(self):
+        self._probe("fxp.vaporize_edgesoftness", {}, "tolerant")
+
+    def test_fxp_vaporize_linesperstep(self):
+        self._probe("fxp.vaporize_linesperstep", {}, "tolerant")
+
+    def test_fxp_vaporize_pixelsize(self):
+        self._probe("fxp.vaporize_pixelsize", {}, "tolerant")
+
+    def test_fxp_vaporize_progress(self):
+        self._probe("fxp.vaporize_progress", {}, "tolerant")
+
+    def test_fxp_vaporize_seed(self):
+        self._probe("fxp.vaporize_seed", {}, "tolerant")
+
+    def test_fxp_vaporize_specklife(self):
+        self._probe("fxp.vaporize_specklife", {}, "tolerant")
+
+    def test_fxp_vaporize_specksize(self):
+        self._probe("fxp.vaporize_specksize", {}, "tolerant")
+
+    def test_fxp_vaporize_style(self):
+        self._probe("fxp.vaporize_style", {}, "tolerant")
+
+    def test_fxp_vhs_chroma(self):
+        self._probe("fxp.vhs_chroma", {}, "tolerant")
+
+    def test_fxp_vhs_noise(self):
+        self._probe("fxp.vhs_noise", {}, "tolerant")
+
+    def test_fxp_vhs_saturation(self):
+        self._probe("fxp.vhs_saturation", {}, "tolerant")
+
+    def test_fxp_vhs_scanlines(self):
+        self._probe("fxp.vhs_scanlines", {}, "tolerant")
+
+    def test_fxp_vhs_seed(self):
+        self._probe("fxp.vhs_seed", {}, "tolerant")
+
+    def test_fxp_vhs_smear(self):
+        self._probe("fxp.vhs_smear", {}, "tolerant")
+
+    def test_fxp_vhs_tracking(self):
+        self._probe("fxp.vhs_tracking", {}, "tolerant")
+
+    def test_fxp_vhs_wobble(self):
+        self._probe("fxp.vhs_wobble", {}, "tolerant")
+
+    def test_fxp_videofeedback_blend(self):
+        self._probe("fxp.videofeedback_blend", {}, "tolerant")
+
+    def test_fxp_videofeedback_center(self):
+        self._probe("fxp.videofeedback_center", {}, "tolerant")
+
+    def test_fxp_videofeedback_copies(self):
+        self._probe("fxp.videofeedback_copies", {}, "tolerant")
+
+    def test_fxp_videofeedback_delay(self):
+        self._probe("fxp.videofeedback_delay", {}, "tolerant")
+
+    def test_fxp_videofeedback_fade(self):
+        self._probe("fxp.videofeedback_fade", {}, "tolerant")
+
+    def test_fxp_videofeedback_hueshift(self):
+        self._probe("fxp.videofeedback_hueshift", {}, "tolerant")
+
+    def test_fxp_videofeedback_offset(self):
+        self._probe("fxp.videofeedback_offset", {}, "tolerant")
+
+    def test_fxp_videofeedback_rotation(self):
+        self._probe("fxp.videofeedback_rotation", {}, "tolerant")
+
+    def test_fxp_videofeedback_zoom(self):
+        self._probe("fxp.videofeedback_zoom", {}, "tolerant")
+
+    def test_fxp_viewer360_alight(self):
+        self._probe("fxp.viewer360_alight", {}, "tolerant")
+
+    def test_fxp_viewer360_eyedistance(self):
+        self._probe("fxp.viewer360_eyedistance", {}, "tolerant")
+
+    def test_fxp_viewer360_fov(self):
+        self._probe("fxp.viewer360_fov", {}, "tolerant")
+
+    def test_fxp_viewer360_frame(self):
+        self._probe("fxp.viewer360_frame", {}, "tolerant")
+
+    def test_fxp_viewer360_mirror(self):
+        self._probe("fxp.viewer360_mirror", {}, "tolerant")
+
+    def test_fxp_viewer360_pitch(self):
+        self._probe("fxp.viewer360_pitch", {}, "tolerant")
+
+    def test_fxp_viewer360_projection(self):
+        self._probe("fxp.viewer360_projection", {}, "tolerant")
+
+    def test_fxp_viewer360_roll(self):
+        self._probe("fxp.viewer360_roll", {}, "tolerant")
+
+    def test_fxp_viewer360_scale(self):
+        self._probe("fxp.viewer360_scale", {}, "tolerant")
+
+    def test_fxp_viewer360_yaw(self):
+        self._probe("fxp.viewer360_yaw", {}, "tolerant")
+
+    def test_fxp_vignette_alight(self):
+        self._probe("fxp.vignette_alight", {}, "tolerant")
+
+    def test_fxp_vignette_color(self):
+        self._probe("fxp.vignette_color", {}, "tolerant")
+
+    def test_fxp_vignette_extent(self):
+        self._probe("fxp.vignette_extent", {}, "tolerant")
+
+    def test_fxp_vignette_feather(self):
+        self._probe("fxp.vignette_feather", {}, "tolerant")
+
+    def test_fxp_vignette_punch(self):
+        self._probe("fxp.vignette_punch", {}, "tolerant")
+
+    def test_fxp_vignette_rounding(self):
+        self._probe("fxp.vignette_rounding", {}, "tolerant")
+
+    def test_fxp_vignette_strength(self):
+        self._probe("fxp.vignette_strength", {}, "tolerant")
+
+    def test_fxp_vignette_style(self):
+        self._probe("fxp.vignette_style", {}, "tolerant")
+
+    def test_fxp_vignette_tint(self):
+        self._probe("fxp.vignette_tint", {}, "tolerant")
+
+    def test_fxp_volumetricclouds_camera(self):
+        self._probe("fxp.volumetricclouds_camera", {}, "tolerant")
+
+    def test_fxp_volumetricclouds_cameratilt(self):
+        self._probe("fxp.volumetricclouds_cameratilt", {}, "tolerant")
+
+    def test_fxp_volumetricclouds_camerayaw(self):
+        self._probe("fxp.volumetricclouds_camerayaw", {}, "tolerant")
+
+    def test_fxp_volumetricclouds_cameraz(self):
+        self._probe("fxp.volumetricclouds_cameraz", {}, "tolerant")
+
+    def test_fxp_volumetricclouds_coverage(self):
+        self._probe("fxp.volumetricclouds_coverage", {}, "tolerant")
+
+    def test_fxp_volumetricclouds_density(self):
+        self._probe("fxp.volumetricclouds_density", {}, "tolerant")
+
+    def test_fxp_volumetricclouds_evolution(self):
+        self._probe("fxp.volumetricclouds_evolution", {}, "tolerant")
+
+    def test_fxp_volumetricclouds_height(self):
+        self._probe("fxp.volumetricclouds_height", {}, "tolerant")
+
+    def test_fxp_volumetricclouds_lightcolor(self):
+        self._probe("fxp.volumetricclouds_lightcolor", {}, "tolerant")
+
+    def test_fxp_volumetricclouds_quality(self):
+        self._probe("fxp.volumetricclouds_quality", {}, "tolerant")
+
+    def test_fxp_volumetricclouds_resolution(self):
+        self._probe("fxp.volumetricclouds_resolution", {}, "tolerant")
+
+    def test_fxp_volumetricclouds_scale(self):
+        self._probe("fxp.volumetricclouds_scale", {}, "tolerant")
+
+    def test_fxp_volumetricclouds_seed(self):
+        self._probe("fxp.volumetricclouds_seed", {}, "tolerant")
+
+    def test_fxp_volumetricclouds_shadowcolor(self):
+        self._probe("fxp.volumetricclouds_shadowcolor", {}, "tolerant")
+
+    def test_fxp_volumetricclouds_skyhorizon(self):
+        self._probe("fxp.volumetricclouds_skyhorizon", {}, "tolerant")
+
+    def test_fxp_volumetricclouds_skytop(self):
+        self._probe("fxp.volumetricclouds_skytop", {}, "tolerant")
+
+    def test_fxp_volumetricclouds_sunangle(self):
+        self._probe("fxp.volumetricclouds_sunangle", {}, "tolerant")
+
+    def test_fxp_volumetricclouds_suncolor(self):
+        self._probe("fxp.volumetricclouds_suncolor", {}, "tolerant")
+
+    def test_fxp_volumetricclouds_sunelevation(self):
+        self._probe("fxp.volumetricclouds_sunelevation", {}, "tolerant")
+
+    def test_fxp_volumetricclouds_thickness(self):
+        self._probe("fxp.volumetricclouds_thickness", {}, "tolerant")
+
+    def test_fxp_volumetricclouds_wind(self):
+        self._probe("fxp.volumetricclouds_wind", {}, "tolerant")
+
+    def test_fxp_voronoicells_cellscale(self):
+        self._probe("fxp.voronoicells_cellscale", {}, "tolerant")
+
+    def test_fxp_voronoicells_color1(self):
+        self._probe("fxp.voronoicells_color1", {}, "tolerant")
+
+    def test_fxp_voronoicells_color2(self):
+        self._probe("fxp.voronoicells_color2", {}, "tolerant")
+
+    def test_fxp_voronoicells_linecolor(self):
+        self._probe("fxp.voronoicells_linecolor", {}, "tolerant")
+
+    def test_fxp_voronoicells_linewidth(self):
+        self._probe("fxp.voronoicells_linewidth", {}, "tolerant")
+
+    def test_fxp_voronoicells_phase(self):
+        self._probe("fxp.voronoicells_phase", {}, "tolerant")
+
+    def test_fxp_voronoicells_seed(self):
+        self._probe("fxp.voronoicells_seed", {}, "tolerant")
+
+    def test_fxp_vortexblur_aberration(self):
+        self._probe("fxp.vortexblur_aberration", {}, "tolerant")
+
+    def test_fxp_vortexblur_center(self):
+        self._probe("fxp.vortexblur_center", {}, "tolerant")
+
+    def test_fxp_vortexblur_centerchannel(self):
+        self._probe("fxp.vortexblur_centerchannel", {}, "tolerant")
+
+    def test_fxp_vortexblur_radius(self):
+        self._probe("fxp.vortexblur_radius", {}, "tolerant")
+
+    def test_fxp_vortexblur_strength(self):
+        self._probe("fxp.vortexblur_strength", {}, "tolerant")
+
+    def test_fxp_warmglow_blur(self):
+        self._probe("fxp.warmglow_blur", {}, "tolerant")
+
+    def test_fxp_warmglow_feather(self):
+        self._probe("fxp.warmglow_feather", {}, "tolerant")
+
+    def test_fxp_warmglow_mask(self):
+        self._probe("fxp.warmglow_mask", {}, "tolerant")
+
+    def test_fxp_warmglow_maskcenter(self):
+        self._probe("fxp.warmglow_maskcenter", {}, "tolerant")
+
+    def test_fxp_warmglow_maskheight(self):
+        self._probe("fxp.warmglow_maskheight", {}, "tolerant")
+
+    def test_fxp_warmglow_maskwidth(self):
+        self._probe("fxp.warmglow_maskwidth", {}, "tolerant")
+
+    def test_fxp_warmglow_sides(self):
+        self._probe("fxp.warmglow_sides", {}, "tolerant")
+
+    def test_fxp_warpblur_bias(self):
+        self._probe("fxp.warpblur_bias", {}, "tolerant")
+
+    def test_fxp_warpblur_direction(self):
+        self._probe("fxp.warpblur_direction", {}, "tolerant")
+
+    def test_fxp_warpblur_evolution(self):
+        self._probe("fxp.warpblur_evolution", {}, "tolerant")
+
+    def test_fxp_warpblur_octaves(self):
+        self._probe("fxp.warpblur_octaves", {}, "tolerant")
+
+    def test_fxp_warpblur_offset(self):
+        self._probe("fxp.warpblur_offset", {}, "tolerant")
+
+    def test_fxp_warpblur_parallax(self):
+        self._probe("fxp.warpblur_parallax", {}, "tolerant")
+
+    def test_fxp_warpblur_scale(self):
+        self._probe("fxp.warpblur_scale", {}, "tolerant")
+
+    def test_fxp_warpblur_screenspace(self):
+        self._probe("fxp.warpblur_screenspace", {}, "tolerant")
+
+    def test_fxp_warpblur_seed(self):
+        self._probe("fxp.warpblur_seed", {}, "tolerant")
+
+    def test_fxp_warpblur_strength(self):
+        self._probe("fxp.warpblur_strength", {}, "tolerant")
+
+    def test_fxp_warpblur_stretch(self):
+        self._probe("fxp.warpblur_stretch", {}, "tolerant")
+
+    def test_fxp_wavewarp_angle(self):
+        self._probe("fxp.wavewarp_angle", {}, "tolerant")
+
+    def test_fxp_wavewarp_axes(self):
+        self._probe("fxp.wavewarp_axes", {}, "tolerant")
+
+    def test_fxp_wavewarp_crossmagnitude(self):
+        self._probe("fxp.wavewarp_crossmagnitude", {}, "tolerant")
+
+    def test_fxp_wavewarp_crossspacing(self):
+        self._probe("fxp.wavewarp_crossspacing", {}, "tolerant")
+
+    def test_fxp_wavewarp_damping(self):
+        self._probe("fxp.wavewarp_damping", {}, "tolerant")
+
+    def test_fxp_wavewarp_dampingorigin(self):
+        self._probe("fxp.wavewarp_dampingorigin", {}, "tolerant")
+
+    def test_fxp_wavewarp_dampingspace(self):
+        self._probe("fxp.wavewarp_dampingspace", {}, "tolerant")
+
+    def test_fxp_wavewarp_magnitude(self):
+        self._probe("fxp.wavewarp_magnitude", {}, "tolerant")
+
+    def test_fxp_wavewarp_origin(self):
+        self._probe("fxp.wavewarp_origin", {}, "tolerant")
+
+    def test_fxp_wavewarp_phase(self):
+        self._probe("fxp.wavewarp_phase", {}, "tolerant")
+
+    def test_fxp_wavewarp_screenspace(self):
+        self._probe("fxp.wavewarp_screenspace", {}, "tolerant")
+
+    def test_fxp_wavewarp_spacing(self):
+        self._probe("fxp.wavewarp_spacing", {}, "tolerant")
+
+    def test_fxp_wavewarp_speed(self):
+        self._probe("fxp.wavewarp_speed", {}, "tolerant")
+
+    def test_fxp_wavewarp_style(self):
+        self._probe("fxp.wavewarp_style", {}, "tolerant")
+
+    def test_fxp_wavewarp_warp(self):
+        self._probe("fxp.wavewarp_warp", {}, "tolerant")
+
+    def test_fxp_wipe_angle(self):
+        self._probe("fxp.wipe_angle", {}, "tolerant")
+
+    def test_fxp_wipe_end(self):
+        self._probe("fxp.wipe_end", {}, "tolerant")
+
+    def test_fxp_wipe_feather(self):
+        self._probe("fxp.wipe_feather", {}, "tolerant")
+
+    def test_fxp_wipe_softness(self):
+        self._probe("fxp.wipe_softness", {}, "tolerant")
+
+    def test_fxp_wipe_start(self):
+        self._probe("fxp.wipe_start", {}, "tolerant")
+
+    def test_fxp_zoomstreaks_a(self):
+        self._probe("fxp.zoomstreaks_a", {}, "tolerant")
+
+    def test_fxp_zoomstreaks_alight(self):
+        self._probe("fxp.zoomstreaks_alight", {}, "tolerant")
+
+    def test_fxp_zoomstreaks_b(self):
+        self._probe("fxp.zoomstreaks_b", {}, "tolerant")
+
+    def test_fxp_zoomstreaks_bias(self):
+        self._probe("fxp.zoomstreaks_bias", {}, "tolerant")
+
+    def test_fxp_zoomstreaks_center(self):
+        self._probe("fxp.zoomstreaks_center", {}, "tolerant")
+
+    def test_fxp_zoomstreaks_g(self):
+        self._probe("fxp.zoomstreaks_g", {}, "tolerant")
+
+    def test_fxp_zoomstreaks_r(self):
+        self._probe("fxp.zoomstreaks_r", {}, "tolerant")
+
+    def test_fxp_zoomstreaks_zoom(self):
+        self._probe("fxp.zoomstreaks_zoom", {}, "tolerant")
+
+    def test_img_crop_bottom_center_50(self):
+        self._probe("img.crop_bottom_center_50", {}, "tolerant")
+
+    def test_img_crop_bottom_center_75(self):
+        self._probe("img.crop_bottom_center_75", {}, "tolerant")
+
+    def test_img_crop_bottom_left_50(self):
+        self._probe("img.crop_bottom_left_50", {}, "tolerant")
+
+    def test_img_crop_bottom_left_75(self):
+        self._probe("img.crop_bottom_left_75", {}, "tolerant")
+
+    def test_img_crop_bottom_right_50(self):
+        self._probe("img.crop_bottom_right_50", {}, "tolerant")
+
+    def test_img_crop_bottom_right_75(self):
+        self._probe("img.crop_bottom_right_75", {}, "tolerant")
+
+    def test_img_crop_center_50(self):
+        self._probe("img.crop_center_50", {}, "tolerant")
+
+    def test_img_crop_center_75(self):
+        self._probe("img.crop_center_75", {}, "tolerant")
+
+    def test_img_crop_left_center_50(self):
+        self._probe("img.crop_left_center_50", {}, "tolerant")
+
+    def test_img_crop_left_center_75(self):
+        self._probe("img.crop_left_center_75", {}, "tolerant")
+
+    def test_img_crop_right_center_50(self):
+        self._probe("img.crop_right_center_50", {}, "tolerant")
+
+    def test_img_crop_right_center_75(self):
+        self._probe("img.crop_right_center_75", {}, "tolerant")
+
+    def test_img_crop_top_center_50(self):
+        self._probe("img.crop_top_center_50", {}, "tolerant")
+
+    def test_img_crop_top_center_75(self):
+        self._probe("img.crop_top_center_75", {}, "tolerant")
+
+    def test_img_crop_top_left_50(self):
+        self._probe("img.crop_top_left_50", {}, "tolerant")
+
+    def test_img_crop_top_left_75(self):
+        self._probe("img.crop_top_left_75", {}, "tolerant")
+
+    def test_img_crop_top_right_50(self):
+        self._probe("img.crop_top_right_50", {}, "tolerant")
+
+    def test_img_crop_top_right_75(self):
+        self._probe("img.crop_top_right_75", {}, "tolerant")
+
+    def test_img_resizeexact_1080x1920(self):
+        self._probe("img.resizeexact_1080x1920", {}, "tolerant")
+
+    def test_img_resizeexact_1200x1200(self):
+        self._probe("img.resizeexact_1200x1200", {}, "tolerant")
+
+    def test_img_resizeexact_1280x720(self):
+        self._probe("img.resizeexact_1280x720", {}, "tolerant")
+
+    def test_img_resizeexact_135x240(self):
+        self._probe("img.resizeexact_135x240", {}, "tolerant")
+
+    def test_img_resizeexact_160x90(self):
+        self._probe("img.resizeexact_160x90", {}, "tolerant")
+
+    def test_img_resizeexact_180x320(self):
+        self._probe("img.resizeexact_180x320", {}, "tolerant")
+
+    def test_img_resizeexact_1920x1080(self):
+        self._probe("img.resizeexact_1920x1080", {}, "tolerant")
+
+    def test_img_resizeexact_240x135(self):
+        self._probe("img.resizeexact_240x135", {}, "tolerant")
+
+    def test_img_resizeexact_270x480(self):
+        self._probe("img.resizeexact_270x480", {}, "tolerant")
+
+    def test_img_resizeexact_300x300(self):
+        self._probe("img.resizeexact_300x300", {}, "tolerant")
+
+    def test_img_resizeexact_300x400(self):
+        self._probe("img.resizeexact_300x400", {}, "tolerant")
+
+    def test_img_resizeexact_320x180(self):
+        self._probe("img.resizeexact_320x180", {}, "tolerant")
+
+    def test_img_resizeexact_360x640(self):
+        self._probe("img.resizeexact_360x640", {}, "tolerant")
+
+    def test_img_resizeexact_400x300(self):
+        self._probe("img.resizeexact_400x300", {}, "tolerant")
+
+    def test_img_resizeexact_480x270(self):
+        self._probe("img.resizeexact_480x270", {}, "tolerant")
+
+    def test_img_resizeexact_540x960(self):
+        self._probe("img.resizeexact_540x960", {}, "tolerant")
+
+    def test_img_resizeexact_600x600(self):
+        self._probe("img.resizeexact_600x600", {}, "tolerant")
+
+    def test_img_resizeexact_600x800(self):
+        self._probe("img.resizeexact_600x800", {}, "tolerant")
+
+    def test_img_resizeexact_640x360(self):
+        self._probe("img.resizeexact_640x360", {}, "tolerant")
+
+    def test_img_resizeexact_720x1280(self):
+        self._probe("img.resizeexact_720x1280", {}, "tolerant")
+
+    def test_img_resizeexact_800x600(self):
+        self._probe("img.resizeexact_800x600", {}, "tolerant")
+
+    def test_img_resizeexact_90x160(self):
+        self._probe("img.resizeexact_90x160", {}, "tolerant")
+
+    def test_img_resizeexact_960x540(self):
+        self._probe("img.resizeexact_960x540", {}, "tolerant")
+
+    def test_media_thumb_0(self):
+        self._probe("media.thumb_0", {}, "tolerant")
+
+    def test_media_thumb_100(self):
+        self._probe("media.thumb_100", {}, "tolerant")
+
+    def test_media_thumb_25(self):
+        self._probe("media.thumb_25", {}, "tolerant")
+
+    def test_media_thumb_50(self):
+        self._probe("media.thumb_50", {}, "tolerant")
+
+    def test_media_thumb_75(self):
+        self._probe("media.thumb_75", {}, "tolerant")
+
+    def test_scene_bg_black(self):
+        self._probe("scene.bg_black", {}, "tolerant")
+
+    def test_scene_bg_brand(self):
+        self._probe("scene.bg_brand", {}, "tolerant")
+
+    def test_scene_bg_cream(self):
+        self._probe("scene.bg_cream", {}, "tolerant")
+
+    def test_scene_bg_dark_blue(self):
+        self._probe("scene.bg_dark_blue", {}, "tolerant")
+
+    def test_scene_bg_forest(self):
+        self._probe("scene.bg_forest", {}, "tolerant")
+
+    def test_scene_bg_gray(self):
+        self._probe("scene.bg_gray", {}, "tolerant")
+
+    def test_scene_bg_navy(self):
+        self._probe("scene.bg_navy", {}, "tolerant")
+
+    def test_scene_bg_pink(self):
+        self._probe("scene.bg_pink", {}, "tolerant")
+
+    def test_scene_bg_purple(self):
+        self._probe("scene.bg_purple", {}, "tolerant")
+
+    def test_scene_bg_sunset(self):
+        self._probe("scene.bg_sunset", {}, "tolerant")
+
+    def test_scene_bg_transparent(self):
+        self._probe("scene.bg_transparent", {}, "tolerant")
+
+    def test_scene_bg_white(self):
+        self._probe("scene.bg_white", {}, "tolerant")
+
     def _probe(self, tool, args, expect):
         if expect == "tolerant":
             try:

@@ -26,8 +26,22 @@ def cv2():
     return require("cv2", "opencv-python")
 
 
+_HEX_CACHE = {}
+
+
 def hex_color(value):
-    if isinstance(value, str) and value.startswith("#"):
+    if isinstance(value, str):
+        cached = _HEX_CACHE.get(value)
+        if cached is not None:
+            return cached
+        result = _parse_hex_color(value)
+        _HEX_CACHE[value] = result
+        return result
+    return 255, 255, 255, 255
+
+
+def _parse_hex_color(value):
+    if value.startswith("#"):
         text = value.lstrip("#")
         if len(text) == 8:
             a, r, g, b = (int(text[i:i + 2], 16) for i in (0, 2, 4, 6))

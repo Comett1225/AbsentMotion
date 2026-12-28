@@ -47,3 +47,4 @@ from . import ops_more3
 from . import ops_more4
 from . import export_ops
 from . import matrix_ops
+from . import matrix_ops2
