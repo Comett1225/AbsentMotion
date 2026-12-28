@@ -403,12 +403,12 @@ class AddedEffectsTest {
         val good = read(effect().put("author", "A Painter"))
         store.put(good, byteArrayOf(1))
         val dir = File(temp.root, "effects-added")
-        File(dir, "half.json").writeText("{\"id\":\"half\",\"name\":")
-        File(dir, "huge.json").writeBytes(ByteArray(AddedEffectStoredBytes + 64) { '{'.code.toByte() })
+        File(dir, "a-painter.half.json").writeText("{\"id\":\"half\",\"name\":")
+        File(dir, "a-painter.huge.json").writeBytes(ByteArray(AddedEffectStoredBytes + 64) { '{'.code.toByte() })
         assertEquals(listOf(good.definition.id), store.definitions().map { it.id })
-        assertTrue(File(dir, "half.json.quarantined").isFile)
-        assertTrue(File(dir, "huge.json.quarantined").isFile)
-        assertFalse(File(dir, "half.json").exists())
+        assertTrue(File(dir, "a-painter.half.json.quarantined").isFile)
+        assertTrue(File(dir, "a-painter.huge.json.quarantined").isFile)
+        assertFalse(File(dir, "a-painter.half.json").exists())
         assertEquals(listOf(good.definition.id), store.definitions().map { it.id })
     }
 
