@@ -31,6 +31,8 @@ val Layer.orbits: Boolean get() = lookAt != null && node.child("orbit")?.let { i
 
 val Layer.orbitTurns: Boolean get() = node.child("orbit")?.get("turn") == "true"
 
+val Layer.oscillates: Boolean get() = node.child("orbit")?.get("oscillate") == "true"
+
 val Layer.orbitPlace: FloatArray get() = floats(element(CameraOrbit)?.valueAt(t), floatArrayOf(0f, 0f, 1000f)).also { it[2] = max(it[2], 1f) }
 
 val Layer.spotRef: PropRef get() = if (orbits) CameraOrbit else PropRef.Location

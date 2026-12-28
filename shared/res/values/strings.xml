@@ -3903,7 +3903,8 @@
     <string name="camera_orbit_angle">Angle</string>
     <string name="camera_orbit_height">Height</string>
     <string name="camera_orbit_distance">Distance</string>
-    <string name="camera_orbit_turn">Turn with the layer</string>
+    <string name="camera_orbit_oscillate">Oscillate orbit</string>
+  <string name="camera_orbit_turn">Turn with the layer</string>
     <string name="split_sound_title">Split Voice and Music</string>
     <string name="split_sound_about">Makes two new audio layers, one with the voice and one with everything else, and mutes this layer.</string>
     <string name="split_sound_voice">Voice</string>

@@ -95,7 +95,7 @@ object DeskWindow {
         set(value) { prefs.edit().putBoolean("systemTitleBar", value).apply() }
 
     internal fun mode(mac: Boolean, chosen: Boolean, decorations: Boolean): Mode = when {
-        !chosen && decorations -> Mode.Custom
+        !chosen && (decorations || DeskOs.linux) -> Mode.Custom
         mac && !chosen -> Mode.MacStrip
         else -> Mode.System
     }
@@ -135,6 +135,7 @@ object DeskWindow {
             Mode.Custom -> {
                 bar = runCatching { JBR.getWindowDecorations().createCustomTitleBar() }.getOrNull()
                 if (DeskOs.mac) window.rootPane.putClientProperty("apple.awt.windowTitleVisible", false)
+                if (DeskOs.linux && bar == null) runCatching { window.isUndecorated = true }
                 if (DeskOs.linux) thread(isDaemon = true) {
                     buttons = DeskOs.windowButtons
                     javax.swing.SwingUtilities.invokeLater { apply() }
@@ -155,7 +156,13 @@ object DeskWindow {
     fun apply(height: Float = this.height, dark: Boolean = this.dark) {
         this.height = height
         this.dark = dark
-        val bar = bar ?: return
+        val bar = bar ?: run {
+            if (DeskOs.linux && window != null) {
+                val (buttons, left) = DeskOs.windowButtons
+                chrome = Chrome(strip = BAR.toFloat(), drawn = buttons, drawnLeft = left)
+            }
+            return
+        }
         val window = window ?: return
         runCatching {
             bar.height = height

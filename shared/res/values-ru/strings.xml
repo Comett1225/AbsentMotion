@@ -3961,7 +3961,8 @@
     <string name="camera_orbit_angle">Угол</string>
     <string name="camera_orbit_height">Высота</string>
     <string name="camera_orbit_distance">Дистанция</string>
-    <string name="camera_orbit_turn">Поворачиваться со слоем</string>
+    <string name="camera_orbit_oscillate">Качание орбиты</string>
+  <string name="camera_orbit_turn">Поворачиваться со слоем</string>
     <string name="split_sound_title">Разделить голос и музыку</string>
     <string name="split_sound_about">Создаёт два новых аудиослоя, один с голосом и один со всем остальным, а звук этого слоя выключает.</string>
     <string name="split_sound_voice">Голос</string>

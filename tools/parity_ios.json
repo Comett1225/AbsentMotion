@@ -366,7 +366,7 @@
     },
     "ui/editor/panels/CameraPanel.kt": {
       "swift": ["Panels/CameraPanel.swift"],
-      "hash": "bdc8664b9b61"
+      "hash": "ee9e79a56af3"
     },
     "ui/editor/panels/CardSwap.kt": {
       "swift": ["Panels/AudioEffectsPanel.swift"],
@@ -458,7 +458,7 @@
     },
     "ui/editor/panels/SpeedPanel.kt": {
       "swift": ["Panels/SpeedPanel.swift"],
-      "hash": "dcd05240bf6a"
+      "hash": "8d1387b1e3e0"
     },
     "ui/editor/panels/SpriteControllerPanel.kt": {
       "swift": ["Panels/SpritePanel.swift"],

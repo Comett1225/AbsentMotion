@@ -244,6 +244,7 @@ private fun LookAtRows(state: EditorState, layer: Layer, active: Boolean, choose
             { choose(true); state.askNumber(name, at[part], unit, if (part == 2) 1f else -36000f, if (part == 2) 100000f else 36000f) { v -> write(false, part) { v } } })
     }
     SwitchRow(stringResource(R.string.camera_orbit_turn), layer.orbitTurns) { on -> state.edit { scene -> scene.withOrbitTurning(layer.id, on, state.sampleMs) } }
+                    SwitchRow(stringResource(R.string.camera_orbit_oscillate), layer.oscillates) { on -> state.edit { scene -> scene.update(layer.id) { it.withOscillate(on) } } }
 }
 
 @Composable

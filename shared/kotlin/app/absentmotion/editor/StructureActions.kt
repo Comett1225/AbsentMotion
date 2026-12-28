@@ -395,7 +395,8 @@ private fun Scene.aimedPose(camera: Layer, timeMs: Int, depth: Int): Pose? {
     val (at, aim) = if (here.orbits) {
         val turn = if (here.orbitTurns) summedTurn(target, timeMs) else FloatArray(3)
         val (angle, height, far) = here.orbitPlace
-        val side = Math.toRadians((angle + turn[1]).toDouble())
+        val sway = if (here.oscillates) Math.sin(timeMs / 1000.0 * Math.PI).toFloat() * 30f else turn[1]
+        val side = Math.toRadians((angle + sway).toDouble())
         val up = Math.toRadians((height + turn[0]).toDouble())
         own.copy(
             x = (to.x + far * cos(up) * sin(side)).toFloat(), y = (to.y - far * sin(up)).toFloat(), z = (to.z - far * cos(up) * cos(side)).toFloat(),
