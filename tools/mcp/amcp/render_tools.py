@@ -1,5 +1,6 @@
 import math
 import os
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from .core import (REGISTRY, ToolError, read_json, rel, resolve, s_array, s_bool, s_int, s_number, s_object, s_string)
@@ -414,7 +415,7 @@ def render_scene_frame(root, args):
                    raw={"path": s_string("Scene XML file"), "out": s_string("Output directory"),
                         "count": s_int("Frame count", minimum=2, maximum=120, default=8),
                         "max_side": s_int("Maximum side", minimum=32, maximum=2048, default=360),
-                        "sheet": s_string("Optional contact sheet output path", default="")},
+                        "sheet": s_string("Optional contact sheet output path", default=""), "workers": s_int("Parallel render workers (0 = auto)", minimum=0, maximum=16, default=0)},
                    required=["path", "out"], tags=["render", "scene"], idempotent=True)
 def render_scene_frames(root, args):
     Image, _, _, _, _ = pil()
@@ -423,13 +424,21 @@ def render_scene_frames(root, args):
     count = int(args.get("count", 8))
     target_dir = resolve(root, args["out"])
     target_dir.mkdir(parents=True, exist_ok=True)
-    files = []
-    for i in range(count):
-        t_ms = int(round((total - 1) * i / max(1, count - 1))) if count > 1 else 0
+    workers = int(args.get("workers", 0)) or min(4, os.cpu_count() or 1)
+
+    def paint(item):
+        index, t_ms = item
         image = render_scene(root, scene, t_ms, max_side=args.get("max_side", 360))
-        path = target_dir / f"scene_{i:03d}.png"
-        image.save(path)
-        files.append({"path": rel(root, path), "time_ms": t_ms})
+        path = target_dir / f"scene_{index:03d}.png"
+        image.save(path, compress_level=1)
+        return {"path": rel(root, path), "time_ms": t_ms}
+
+    items = [(i, int(round((total - 1) * i / max(1, count - 1))) if count > 1 else 0) for i in range(count)]
+    if workers > 1 and count > 1:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            files = list(pool.map(paint, items))
+    else:
+        files = [paint(item) for item in items]
     result = {"frames": files, "count": len(files)}
     if args.get("sheet"):
         tile = 180

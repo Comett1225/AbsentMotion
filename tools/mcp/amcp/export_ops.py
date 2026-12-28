@@ -183,26 +183,52 @@ def export_scene_video(root, args):
     def paint(when):
         return render_scene(root, scene, when, max_side=max_side)
 
-    if workers > 1 and count > 1:
-        with ThreadPoolExecutor(max_workers=workers) as pool:
-            frames = list(pool.map(paint, times))
-    else:
-        frames = [paint(when) for when in times]
     target = resolve(root, args["out"])
     target.parent.mkdir(parents=True, exist_ok=True)
-    width, height = frames[0].width, frames[0].height
     if fmt == "gif":
+        if workers > 1 and count > 1:
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                frames = list(pool.map(paint, times))
+        else:
+            frames = [paint(when) for when in times]
+        width, height = frames[0].width, frames[0].height
         duration = max(10, int(round(1000.0 / fps)))
         frames[0].save(target, save_all=True, append_images=frames[1:], duration=duration, loop=0)
+        frame_count = len(frames)
     else:
         engine = cv2()
+        first = paint(times[0])
+        width, height = first.width, first.height
         writer = engine.VideoWriter(str(target), engine.VideoWriter_fourcc(*"mp4v"), float(fps), (width, height))
         if not writer.isOpened():
             raise ToolError("cannot open mp4 encoder")
+        written = 0
         try:
-            for image in frames:
+            def emit(image):
                 writer.write(engine.cvtColor(np().asarray(image), engine.COLOR_RGB2BGR))
-        finally:
+
+            emit(first)
+            written = 1
+            if workers > 1 and count > 1:
+                with ThreadPoolExecutor(max_workers=workers) as pool:
+                    pending = {}
+                    for index in range(1, count):
+                        if index - written >= workers * 2:
+                            emit(pending.pop(written).result())
+                            written += 1
+                        pending[index] = pool.submit(paint, times[index])
+                    while written < count:
+                        emit(pending.pop(written).result())
+                        written += 1
+            else:
+                for when in times[1:]:
+                    emit(paint(when))
+                    written += 1
+        except BaseException:
             writer.release()
-    return {"path": rel(root, target), "format": fmt, "frames": len(frames), "fps": fps, "width": width, "height": height,
+            target.unlink(missing_ok=True)
+            raise
+        writer.release()
+        frame_count = written
+    return {"path": rel(root, target), "format": fmt, "frames": frame_count, "fps": fps, "width": width, "height": height,
             "start_ms": start, "end_ms": end, "workers": workers, "bytes": target.stat().st_size}
