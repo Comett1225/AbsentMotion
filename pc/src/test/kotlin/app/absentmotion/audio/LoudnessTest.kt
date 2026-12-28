@@ -76,7 +76,7 @@ class LoudnessTest {
 
     @Test fun anExportedMixReachesTheTarget() {
         val scene = Scene.parse("""<scene width="100" height="100" fps="30"><audio id="1" src="tone" startTime="0" endTime="4000"/></scene>""")
-        OfflineMix({ QuietTone() }, AudioClip.of(scene), Resampler.ULTRA, { _, _ -> null }, FullScale, 48_000).use { mix ->
+        OfflineMix({ QuietTone() }, AudioClip.of(scene), Resampler.ULTRA, { _, _ -> null }, FullScale(48_000), 48_000).use { mix ->
             runBlocking { mix.evenLoudness(4_000_000) }
             val meter = Loudness(48_000)
             meter.add(mix.floats(0, 4_000_000))

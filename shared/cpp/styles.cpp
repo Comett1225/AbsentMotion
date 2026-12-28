@@ -53,6 +53,7 @@ static float DrawnOutset(const Layer& l, float t);
 thread_local const std::function<void()>* gBreak = nullptr;
 thread_local const std::function<void()>* gSettle = nullptr;
 thread_local bool gBreakEvery = false;
+thread_local int64_t gAlone = INT64_MIN;
 static std::atomic<int64_t> gWork{0};
 static std::atomic<bool> gStopPreview{false};
 static thread_local int64_t gTilted = 0;
@@ -754,7 +755,7 @@ bool EffectsApply(const std::vector<Layer>& siblings, const Layer& l) {
 }
 
 bool SeesPrevious(const std::vector<Layer>& siblings, const Layer& l) {
-    return EffectsApply(siblings, l) && (gEffects->lifted(l) || gEffects->behind(l));
+    return gAlone != l.id && EffectsApply(siblings, l) && (gEffects->lifted(l) || gEffects->behind(l));
 }
 
 bool EdgedByPixels(const std::vector<Layer>& siblings, const Layer& l, const MediaPictures& pictures) {
@@ -2298,6 +2299,26 @@ static bool Costly(const std::vector<Layer>& siblings, const Layer& l) {
 
 static bool HasMediaPicture(const std::vector<Layer>& siblings, const Layer& l, double timeMs, const MediaPictures& pictures);
 
+static bool GlowsAlone(const Layer& l, const Override& ov) {
+    return !ov.blend && IsNormal(l.blending) && gEffects && gEffects->onlyGlows && gEffects->onlyGlows(l);
+}
+
+static bool GlowSplits(const std::vector<Layer>& siblings, const Layer& l, double timeMs, const Override& ov) {
+    return !ov.blend && IsNormal(l.blending) && !l.projected && !ShadowOn(l) && std::none_of(l.borders.begin(), l.borders.end(), [](const Edge& e) { return e.enabled; }) &&
+           SeesPrevious(siblings, l) && gEffects->glow && gEffects->glow(l, timeMs);
+}
+
+void DrawShuttered(SkCanvas* canvas, const std::vector<Layer>& siblings, const Layer& l, double timeMs,
+                   const MediaPictures& pictures, const Override& ov, const ShutterBlur& shutter);
+
+static void DrawGlowParts(SkCanvas* canvas, const std::vector<Layer>& siblings, const Layer& l, double timeMs, const MediaPictures& pictures, const Override& ov, const ShutterBlur& shutter) {
+    for (const bool cover : {true, false}) {
+        const GlowPart outer = SetGlowPart({l.id, cover});
+        DrawShuttered(canvas, siblings, l, timeMs, pictures, ov, shutter);
+        SetGlowPart(outer);
+    }
+}
+
 void DrawShuttered(SkCanvas* canvas, const std::vector<Layer>& siblings, const Layer& l, double timeMs,
                    const MediaPictures& pictures, const Override& ov, const ShutterBlur& shutter) {
     const double frame = 1000.0 / std::max(gScene ? gScene->fps : 30, 1), open = frame * shutter.angle / 360;
@@ -2335,6 +2356,12 @@ void DrawShuttered(SkCanvas* canvas, const std::vector<Layer>& siblings, const L
         sk_sp<SkImageFilter> smear = sweep ? nullptr : SmearFilter(moved, seen);
         composite.setImageFilter(sweep ? sweep : smear && shutter.trailing ? SkImageFilters::Offset(-moved.fX / 2, -moved.fY / 2, smear) : smear);
         if (!composite.getImageFilter()) return DrawOne(canvas, siblings, l, timeMs, pictures, sample);
+        if (DrawnGlow().layer != l.id && SeesPrevious(siblings, l)) {
+            const int64_t outer = std::exchange(gAlone, l.id);
+            DrawShuttered(canvas, siblings, l, timeMs, pictures, ov, shutter);
+            gAlone = outer;
+            return;
+        }
     }
     const bool parted = DrawnGlow().layer == l.id;
     if (parted) {
@@ -2407,15 +2434,7 @@ void DrawShuttered(SkCanvas* canvas, const std::vector<Layer>& siblings, const L
             }
             if (!region.intersect(toDevice.mapRect(swept).roundOut())) return;
         }
-        const bool plain = !ov.blend && IsNormal(l.blending) && !l.projected && !ShadowOn(l) && std::none_of(l.borders.begin(), l.borders.end(), [](const Edge& e) { return e.enabled; });
-        if (plain && gEffects->glow && gEffects->glow(l, timeMs)) {
-            for (const bool cover : {true, false}) {
-                const GlowPart outer = SetGlowPart({l.id, cover});
-                DrawShuttered(canvas, siblings, l, timeMs, pictures, ov, shutter);
-                SetGlowPart(outer);
-            }
-            return;
-        }
+        if (GlowSplits(siblings, l, timeMs, ov)) return DrawGlowParts(canvas, siblings, l, timeMs, pictures, ov, shutter);
         const sk_sp<SkSpecialImage> snap = device->snapSpecial(region, true);
         if (!snap) return DrawOne(canvas, siblings, l, timeMs, pictures, own);
         const sk_sp<SkImage> back = snap->asImage();
@@ -2655,7 +2674,8 @@ void DrawOne(SkCanvas* canvas, const std::vector<Layer>& siblings, const Layer& 
     if (!ov.sliced && TimeSliceOf(l, timeMs, &slice)) {
         Override plain = ov;
         plain.sliced = true;
-        const bool grouped = !ov.blend && !IsNormal(l.blending) && (slice.feather > 0 || !SeesPrevious(siblings, l));
+        const bool sees = SeesPrevious(siblings, l);
+        const bool grouped = !ov.blend && !IsNormal(l.blending) && !sees;
         if (grouped) {
             SkPaint composite;
             SetBlend(&composite, l, ShownOpacity(l, timeMs));
@@ -2676,15 +2696,36 @@ void DrawOne(SkCanvas* canvas, const std::vector<Layer>& siblings, const Layer& 
         const float rad = turn * 3.14159265f / 180.0f, ax = std::cos(rad), ay = std::sin(rad);
         const float span = radial ? radius : std::abs(w * ax) + std::abs(h * ay);
         const bool rotated = !radial && slice.angle != 0;
-        const bool soft = slice.feather > 0 && n > 1;
-        SkPaint plus;
+        bool soft = slice.feather > 0 && n > 1;
+        sk_sp<SkImage> below;
+        SkRect taken;
+        SkMatrix fromDevice;
+        if (soft && sees) {
+            SkDevice* device = SkCanvasPriv::TopDevice(canvas);
+            const sk_sp<SkSpecialImage> snap = device && device->localToDevice().invert(&fromDevice)
+                ? device->snapSpecial(SkIRect::MakeWH(device->width(), device->height()), true) : nullptr;
+            if (snap) {
+                below = snap->asImage();
+                taken = SkRect::Make(snap->subset());
+            }
+            soft = below != nullptr;
+        }
+        SkPaint plus, replace;
         plus.setBlendMode(SkBlendMode::kPlus);
-        if (soft) canvas->saveLayer(nullptr, nullptr);
+        replace.setBlendMode(SkBlendMode::kSrc);
+        const SkCanvas::SaveLayerFlags fine = sees ? SkCanvas::kF16ColorType : 0;
+        if (soft) canvas->saveLayer(SkCanvas::SaveLayerRec(nullptr, sees ? &replace : nullptr, fine));
         for (int k = 0; k < n; k++) {
             const int i = slice.direction % 2 ? n - 1 - k : k;
             canvas->save();
             if (soft) {
-                canvas->saveLayer(nullptr, &plus);
+                canvas->saveLayer(SkCanvas::SaveLayerRec(nullptr, &plus, fine));
+                if (below) {
+                    canvas->save();
+                    canvas->concat(fromDevice);
+                    canvas->drawImageRect(below, taken, SkRect::MakeWH(taken.width(), taken.height()), SkSamplingOptions(), &replace, SkCanvas::kStrict_SrcRectConstraint);
+                    canvas->restore();
+                }
             } else if (rotated) {
                 const float lo = i <= 0 ? -far : -span / 2 + span * i / n, hi = i >= n - 1 ? far : -span / 2 + span * (i + 1) / n;
                 canvas->rotate(turn, w / 2, h / 2);
@@ -2874,7 +2915,7 @@ void DrawOne(SkCanvas* canvas, const std::vector<Layer>& siblings, const Layer& 
         return;
     }
     ShutterBlur shutter;
-    if (!ov.shuttered && ShutterBlurOf(l, timeMs, &shutter) && !(shutter.fast && SeesPrevious(siblings, l))) {
+    if (!ov.shuttered && ShutterBlurOf(l, timeMs, &shutter) && !(shutter.fast && SeesPrevious(siblings, l) && !GlowsAlone(l, ov))) {
         DrawShuttered(canvas, siblings, l, timeMs, pictures, ov, shutter);
         return;
     }

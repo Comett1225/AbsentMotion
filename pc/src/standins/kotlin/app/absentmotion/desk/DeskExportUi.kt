@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.sp
 import app.absentmotion.R
 import app.absentmotion.export.DeskExports
 import app.absentmotion.export.ExportRun
+import app.absentmotion.ui.export.DeskFileDragOut
 import app.absentmotion.ui.home.DeskButton
 import app.absentmotion.ui.theme.Am
 
@@ -65,23 +66,27 @@ internal fun DeskExportMini(app: DeskAppState) {
     val percent = (DeskExports.fraction * 100).toInt().coerceIn(0, 100)
     LaunchedEffect(running) { if (!running) DeskTaskbar.attention() }
     Column(Modifier.fillMaxSize().background(Am.HomeBg).padding(24.dp), verticalArrangement = Arrangement.Center) {
-        Text(
-            when {
-                running -> stringResource(DeskExports.title)
-                finish?.ok == true -> stringResource(R.string.export_notify_done)
-                finish != null && finish.ok == null -> stringResource(R.string.ai_cancelled)
-                finish?.ok == false && finish.title == R.string.export_running_ai_smooth -> stringResource(R.string.ai_smooth_download_failed)
-                else -> stringResource(R.string.export_notify_failed)
-            },
-            color = Am.Navy, fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 1,
-        )
-        if (running) {
-            Box(Modifier.padding(top = 14.dp).fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)).background(Am.HomeLine)) {
-                Box(Modifier.fillMaxHeight().fillMaxWidth(percent / 100f).background(Am.Accent))
+        DeskFileDragOut(finish?.takeIf { !running && it.ok == true }?.files.orEmpty()) {
+            Column(Modifier.fillMaxWidth()) {
+                Text(
+                    when {
+                        running -> stringResource(DeskExports.title)
+                        finish?.ok == true -> stringResource(R.string.export_notify_done)
+                        finish != null && finish.ok == null -> stringResource(R.string.ai_cancelled)
+                        finish?.ok == false && finish.title == R.string.export_running_ai_smooth -> stringResource(R.string.ai_smooth_download_failed)
+                        else -> stringResource(R.string.export_notify_failed)
+                    },
+                    color = Am.Navy, fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 1,
+                )
+                if (running) {
+                    Box(Modifier.padding(top = 14.dp).fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)).background(Am.HomeLine)) {
+                        Box(Modifier.fillMaxHeight().fillMaxWidth(percent / 100f).background(Am.Accent))
+                    }
+                    Text("$percent%", Modifier.padding(top = 8.dp), color = Am.HomeMid, fontSize = 13.sp)
+                } else if (finish?.where?.isNotBlank() == true) {
+                    Text(finish.where, Modifier.padding(top = 10.dp), color = Am.HomeMid, fontSize = 13.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                }
             }
-            Text("$percent%", Modifier.padding(top = 8.dp), color = Am.HomeMid, fontSize = 13.sp)
-        } else if (finish?.where?.isNotBlank() == true) {
-            Text(finish.where, Modifier.padding(top = 10.dp), color = Am.HomeMid, fontSize = 13.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         Spacer(Modifier.weight(1f))
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp, Alignment.End)) {

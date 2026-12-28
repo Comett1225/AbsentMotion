@@ -93,6 +93,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
     @Volatile var lastStillMs = 0.0
     @Volatile private var closed = false
     @Volatile private var playing = false
+    @Volatile var backwards = false
     private val effectCatalog = MutableStateFlow(EffectCatalog(message = AppText.get(R.string.engine_loading_effects)))
     private val effectsFlow = effectCatalog.asStateFlow()
     val effects: StateFlow<EffectCatalog> get() { ensureEffects(); return effectsFlow }
@@ -708,6 +709,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
                     mediaScope.launch { delay(SHARP_AFTER_MS + 5); requestRender() }
                 }
                 engine().setPlaying(playing)
+                app.absentmotion.pc.engine.DesktopNative.ffampBackwards(playing && backwards)
                 val fed = System.nanoTime()
                 val onTime = syncVideo(mediaScene, v.timeMs, exact = false, preview = !sharp)
                 VideoProxies.showed(onTime)

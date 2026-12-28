@@ -101,15 +101,17 @@ internal fun FrameGrabScreen(state: EditorState, onClose: () -> Unit) {
         Spacer(Modifier.height(20.dp))
         val ratio = (width.toFloat() / height.coerceAtLeast(1)).coerceIn(0.4f, 3f)
         Box(Modifier.fillMaxWidth().heightIn(max = 460.dp), contentAlignment = Alignment.Center) {
-            Box(
-                Modifier.aspectRatio(ratio, matchHeightConstraintsFirst = ratio < 1f).clip(RoundedCornerShape(12.dp)).background(Am.Scrim),
-                contentAlignment = Alignment.Center,
-            ) {
-                val shown = picture
-                when {
-                    shown != null -> Image(shown, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
-                    failed -> Text(stringResource(R.string.frame_grab_failed), Modifier.padding(16.dp), color = Am.OnScrim, fontSize = 15.sp)
-                    else -> CircularProgressIndicator(color = Am.OnScrim)
+            app.absentmotion.platform.FileDragOut(if (picture != null) listOf(android.net.Uri.fromFile(file)) else emptyList()) {
+                Box(
+                    Modifier.aspectRatio(ratio, matchHeightConstraintsFirst = ratio < 1f).clip(RoundedCornerShape(12.dp)).background(Am.Scrim),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    val shown = picture
+                    when {
+                        shown != null -> Image(shown, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+                        failed -> Text(stringResource(R.string.frame_grab_failed), Modifier.padding(16.dp), color = Am.OnScrim, fontSize = 15.sp)
+                        else -> CircularProgressIndicator(color = Am.OnScrim)
+                    }
                 }
             }
         }

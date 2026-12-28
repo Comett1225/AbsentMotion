@@ -130,7 +130,8 @@ internal fun EnhanceImageScreen(onClose: () -> Unit) {
         RiskDialog(risk, Am.Navy, Am.Warning, Am.Card) { risk = null; it?.proceed?.invoke() }
         if (done != null && picked != null) {
             SectionTitle(stringResource(R.string.ai_compare))
-            EnhanceCompare(CompareImages(picked!!.uri.toString(), android.net.Uri.fromFile(done.result.file).toString(), picked!!.rotation, 0))
+            val enhanced = android.net.Uri.fromFile(done.result.file)
+            app.absentmotion.platform.FileDragOut(listOf(enhanced)) { EnhanceCompare(CompareImages(picked!!.uri.toString(), enhanced.toString(), picked!!.rotation, 0)) }
         }
     }
 }

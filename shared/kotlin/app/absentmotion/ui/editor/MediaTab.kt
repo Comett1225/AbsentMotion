@@ -11,6 +11,8 @@ import app.absentmotion.audio.gain
 import app.absentmotion.audio.soundUri
 import app.absentmotion.editor.EditorPanel
 import app.absentmotion.editor.addAudio
+import app.absentmotion.editor.addsInRow
+import app.absentmotion.editor.chooseOrder
 import app.absentmotion.editor.audioLayer
 import app.absentmotion.editor.focused
 import app.absentmotion.editor.isEditableGroup
@@ -45,6 +47,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
@@ -584,7 +587,7 @@ internal fun MediaTile(file: DeviceMedia, order: Int, library: AddLibrary, modif
 
 internal fun EditorState.addDeviceMedia(context: Context, scope: kotlinx.coroutines.CoroutineScope, files: List<DeviceMedia>, cuts: Map<Uri, IntRange> = emptyMap()) {
     scope.launch {
-        addEach(files) { file -> addPicked(context, file.uri, video = file.video, svg = file.svg, alwaysCopy = store.inMediaFolder(file.uri.toString()), cut = cuts[file.uri]) }
+        addEach(files, offer = false) { file -> addPicked(context, file.uri, video = file.video, svg = file.svg, alwaysCopy = store.inMediaFolder(file.uri.toString()), cut = cuts[file.uri]) }
     }
 }
 
@@ -599,9 +602,44 @@ internal fun BoxScope.MediaPickBar(state: EditorState, library: AddLibrary) {
             Box(Modifier.size(40.dp).clickable { picks.clear() }, Alignment.Center) {
                 Icon(ChromeIcons.CloseThick, stringResource(R.string.structure_cancel_selection), Modifier.size(18.dp), tint = Am.OnDark)
             }
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.weight(1f).padding(end = 6.dp), Alignment.CenterStart) {
+                if (count > 1 && maxWidth >= 28.dp) AddOrderIcons(state.addsInRow(), maxWidth, state::chooseOrder)
+            }
             Box(Modifier.height(36.dp).background(Am.Accent, CircleShape).clickable(enabled = !state.addingMedia) { state.addDeviceMedia(context, scope, picks.toList()); picks.clear() }
                 .padding(horizontal = 20.dp), Alignment.Center) {
                 Text(stringResource(R.string.mediatab_add_picked, count), color = Am.OnAccent, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+            }
+        }
+    }
+}
+
+@Composable
+private fun AddOrderIcons(row: Boolean, room: androidx.compose.ui.unit.Dp, onPick: (Boolean) -> Unit) {
+    val both = room >= 80.dp
+    Row(Modifier.clip(CircleShape).background(Am.Field)) {
+        for (entry in if (both) listOf(false, true) else listOf(row)) {
+            val active = both && entry == row
+            val name = stringResource(if (entry) R.string.structure_in_a_row else R.string.structure_same_time)
+            Box(Modifier.size(width = if (both) 40.dp else minOf(room, 36.dp), height = 36.dp).background(if (active) Am.Accent else Color.Transparent, CircleShape)
+                .semantics { selected = entry == row }.clickable(role = androidx.compose.ui.semantics.Role.Button) { onPick(if (both) entry else !row) }, Alignment.Center) {
+                Icon(if (entry) SelectionIcons.InARow else SelectionIcons.SameTime, name, Modifier.size(20.dp), tint = if (active) Am.OnAccent else Am.OnDark)
+                HoldName(name)
+            }
+        }
+    }
+}
+
+@Composable
+internal fun AddOrderNames(row: Boolean, modifier: Modifier = Modifier, onPick: (Boolean) -> Unit) {
+    Row(modifier.clip(CircleShape).background(Color(0xE6222222)).padding(3.dp)) {
+        for (entry in listOf(false, true)) {
+            val active = entry == row
+            val tint = if (active) Am.OnAccent else Color.White
+            Row(Modifier.weight(1f, fill = false).height(36.dp).background(if (active) Am.Accent else Color.Transparent, CircleShape)
+                .semantics { selected = active }.clickable(role = androidx.compose.ui.semantics.Role.Button) { onPick(entry) }.padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(if (entry) SelectionIcons.InARow else SelectionIcons.SameTime, null, Modifier.size(18.dp), tint = tint)
+                Text(stringResource(if (entry) R.string.structure_in_a_row else R.string.structure_same_time), Modifier.padding(start = 6.dp), color = tint,
+                    fontSize = 13.sp, lineHeight = 15.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
     }

@@ -1710,6 +1710,8 @@
     <string name="structure_align_starts">Clip-Anfänge ausrichten</string>
     <string name="structure_distribute_starts">Clip-Anfänge verteilen</string>
     <string name="structure_align_ends">Clip-Enden ausrichten</string>
+    <string name="structure_in_a_row">Nacheinander</string>
+    <string name="structure_same_time">Gleichzeitig</string>
     <string name="structure_cancel_selection">Auswahl aufheben</string>
     <plurals name="structure_layers_selected">
         <item quantity="one">%1$s Ebene ausgewählt</item>
@@ -2980,6 +2982,7 @@
     <string name="desk_export_hide_note">Der Export läuft im Hintergrund weiter. Wenn du das Fenster schließt, fragt AbsentMotion, ob der Export fortgesetzt werden soll.</string>
     <string name="desk_export_progress">%1$s %2$d%%</string>
     <string name="desk_export_show_file">Datei anzeigen</string>
+    <string name="desk_export_drag">Diese Datei gedrückt halten und in eine andere App ziehen</string>
     <string name="desk_quit_title">Ein Export läuft</string>
     <string name="desk_quit_body">Wenn du AbsentMotion jetzt schließt, wird der Export abgebrochen. Du kannst ihn auch in einem kleinen Fenster fortsetzen und die App danach beenden.</string>
     <string name="desk_quit_keep">Export fortsetzen</string>
@@ -3576,6 +3579,8 @@
     <string name="ctool_write_failed">Das Werkzeug konnte nicht gespeichert werden.</string>
     <string name="timing_length_frames">%1$s (%2$d B.)</string>
     <string name="settings_length_in_frames">Cliplänge in Bildern anzeigen</string>
+    <string name="settings_center_position">Position von der Mitte aus</string>
+    <string name="settings_center_position_note">X 0, Y 0 ist die Mitte der Leinwand und nach oben ist positiv</string>
     <string name="settings_audio_names">Namen auf Audioclips</string>
     <string name="timing_start">Start</string>
     <string name="timing_end">Ende</string>
@@ -3853,6 +3858,12 @@
     <string name="frame_labels_hint">Benenne Marker in dieser Gruppe, um ihre Teile von hier abzuspielen</string>
     <string name="frame_label_loop">Schleife</string>
     <string name="frame_label_once">Einmal abspielen</string>
+    <string name="frame_all">Alle Frames</string>
+    <string name="frame_named">Benannte Teile</string>
+    <string name="frame_changes">Nur Änderungen</string>
+    <string name="frame_single">Einzelframe</string>
+    <string name="frame_create_key">Keyframe erstellen</string>
+    <string name="frame_number">Frame %1$s</string>
     <string name="structure_group_frames">Als Einzelbilder gruppieren</string>
     <string name="preview_3d_space">3D-Ansicht</string>
     <string name="preview_3d_front">Vorne</string>

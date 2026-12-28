@@ -105,6 +105,7 @@ template <class Effects, class Runtime>
 void newer(Effects& fx, Runtime& runtime) {
     if constexpr (requires { fx.overhang; }) fx.overhang = [&](const am::Layer& l, double timeMs) { return runtime.overhang(l, timeMs); };
     if constexpr (requires { fx.glow; }) fx.glow = [&](const am::Layer& l, double timeMs) { return runtime.glow(l, timeMs); };
+    if constexpr (requires { fx.onlyGlows; }) fx.onlyGlows = [&](const am::Layer& l) { return runtime.onlyGlows(l); };
 }
 
 int main(int argc, char** argv) {

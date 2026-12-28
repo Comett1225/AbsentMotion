@@ -1688,6 +1688,8 @@
     <string name="structure_align_starts">Jajarkan permulaan klip</string>
     <string name="structure_distribute_starts">Agihkan permulaan klip</string>
     <string name="structure_align_ends">Jajarkan hujung klip</string>
+    <string name="structure_in_a_row">Satu demi satu</string>
+    <string name="structure_same_time">Serentak</string>
     <string name="structure_cancel_selection">Batal pilihan</string>
     <plurals name="structure_layers_selected">
         <item quantity="other">%1$s lapisan dipilih</item>
@@ -2941,6 +2943,7 @@
     <string name="desk_export_hide_note">Eksport terus berjalan di latar belakang. Jika anda menutup tetingkap, AbsentMotion akan bertanya sama ada hendak meneruskan eksport.</string>
     <string name="desk_export_progress">%1$s %2$d%%</string>
     <string name="desk_export_show_file">Tunjukkan fail</string>
+    <string name="desk_export_drag">Tahan dan seret fail ini ke aplikasi lain</string>
     <string name="desk_quit_title">Eksport sedang berjalan</string>
     <string name="desk_quit_body">Menutup AbsentMotion sekarang akan menghentikan eksport. Anda juga boleh meneruskan eksport dalam tetingkap kecil dan keluar apabila selesai.</string>
     <string name="desk_quit_keep">Teruskan eksport</string>
@@ -3530,6 +3533,8 @@
     <string name="ctool_write_failed">Alat tidak dapat disimpan.</string>
     <string name="timing_length_frames">%1$s (%2$d bkai)</string>
     <string name="settings_length_in_frames">Tunjuk panjang klip dalam bingkai</string>
+    <string name="settings_center_position">Kedudukan dari tengah</string>
+    <string name="settings_center_position_note">X 0, Y 0 ialah tengah kanvas dan arah ke atas adalah positif</string>
     <string name="settings_audio_names">Nama pada klip audio</string>
     <string name="timing_start">Mula</string>
     <string name="timing_end">Tamat</string>
@@ -3806,6 +3811,12 @@
     <string name="frame_labels_hint">Namakan penanda dalam kumpulan ini untuk memainkan bahagiannya dari sini</string>
     <string name="frame_label_loop">Gelung</string>
     <string name="frame_label_once">Main sekali</string>
+    <string name="frame_all">Semua bingkai</string>
+    <string name="frame_named">Bahagian bernama</string>
+    <string name="frame_changes">Perubahan sahaja</string>
+    <string name="frame_single">Satu bingkai</string>
+    <string name="frame_create_key">Cipta bingkai kunci</string>
+    <string name="frame_number">Bingkai %1$s</string>
     <string name="structure_group_frames">Kumpulkan sebagai bingkai</string>
     <string name="preview_3d_space">Paparan 3D</string>
     <string name="preview_3d_front">Depan</string>

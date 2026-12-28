@@ -14,7 +14,10 @@ private class NestedClock(private val layer: Layer, private val hostFps: Int) {
     private val scene = layer.nested!!
     private val method = scene.node["retime"] ?: "off"
     private val picks = layer.node.child("frame") != null
+    private val owns = layer.node.child("frame")?.ownsTime == true
+    @Volatile private var picked: Pair<Double, Int?>? = null
     val linear: Boolean get() = method == "off" && !picks
+    val heardLinear: Boolean get() = method == "off" && (!picks || owns)
     private val speed = (layer.node.child("speedMap")?.valueAt(0f)?.toDoubleOrNull() ?: layer.node["speed"]?.toDoubleOrNull() ?: 1.0).let { if (it > 0 && it.isFinite()) it else 1.0 }
     private fun middle(length: Int, fps: Int) = floor((2 * floor(length.toDouble() * fps / 1000 + 1e-9) + 1) * 500 / fps)
     private val origin = layer.startTime - layer.nestedCut
@@ -28,7 +31,7 @@ private class NestedClock(private val layer: Layer, private val hostFps: Int) {
 
     fun hostTime(inner: Double): Double {
         if (method == "off") return origin + inner / speed
-        if (picks || method == "blank" || inner < intro) return origin + inner
+        if (picks && !owns || method == "blank" || inner < intro) return origin + inner
         if (inner >= outro && outro < sceneEnd) return origin + outroStart + (inner - outro)
         val into = inner - intro
         return origin + intro + when {
@@ -38,8 +41,14 @@ private class NestedClock(private val layer: Layer, private val hostFps: Int) {
         }
     }
 
+    private fun pickedFrame(at: Double): Int? {
+        val read = layer.pickTime(at, hostFps)
+        picked?.let { if (it.first == read) return it.second }
+        return layer.pickedAt(read).also { picked = read to it }
+    }
+
     fun at(at: Double, quantize: Boolean, ahead: Boolean = false): SceneTime {
-        if (picks) layer.pickedFrame(at, hostFps)?.let { return SceneTime(floor((2 * it + 1) * 500.0 / scene.fps), 0.0) }
+        if (picks) pickedFrame(at)?.let { return SceneTime(floor((2 * it + 1) * 500.0 / scene.fps), 0.0) }
         val stepped = if (quantize) layer.steppedMs(at) else at
         val local = (if (ahead) maxOf(stepped, minOf(stepped + 500.0 / hostFps - 1, layer.endTime - 1.0)) else stepped) - origin
         if (method == "off") return SceneTime(local * speed, speed)
@@ -75,11 +84,17 @@ internal fun Layer.shownFrame(at: Double, hostFps: Int): Int {
 
 internal val Scene.frameCount: Int get() = (floor(totalTime.coerceAtLeast(0).toDouble() * fps / 1000 + 1e-9) + 1).toInt()
 
-internal fun Layer.pickedFrame(at: Double, hostFps: Int): Int? {
+internal fun Layer.pickedFrame(at: Double, hostFps: Int): Int? = if (node.child("frame") == null) null else pickedAt(pickTime(at, hostFps))
+
+private fun Layer.pickTime(at: Double, hostFps: Int): Double {
+    val fps = hostFps.coerceAtLeast(1)
+    return (4.0 * frameOfMs(floor(steppedMs(at)).toLong(), fps) + 3) * 250 / fps
+}
+
+private fun Layer.pickedAt(read: Double): Int? {
     val picks = node.child("frame") ?: return null
     val scene = nested ?: return null
-    val fps = hostFps.coerceAtLeast(1)
-    val read = (4.0 * frameOfMs(floor(steppedMs(at)).toLong(), fps) + 3) * 250 / fps
+    if ((picks.keyHeldAt(this, read)?.v ?: picks["value"])?.ownTime == true) return null
     val t = if (endTime > startTime) ((read - startTime) / (endTime - startTime)).toFloat() else 0f
     picks.playedLabel(this, scene, read)?.let { return it }
     val frame = floor((picks.valueAt(t)?.substringBefore(',')?.finiteFloat() ?: 0f) + 1e-4).toInt()
@@ -97,13 +112,26 @@ internal val Scene.frameLabels: List<FrameLabel>
 
 internal fun Scene.labelEnd(from: Int): Int = minOf(frameCount, bookmarks.map { frameAt(it) }.filter { it > from }.minOrNull() ?: frameCount)
 
-private fun XmlNode.labelAt(host: Layer, at: Double): PickedLabel? {
+private const val OWN_TIME = 3f
+
+internal val String.ownTime: Boolean get() = (split(',').getOrNull(1)?.finiteFloat() ?: 0f) > OWN_TIME - 0.5f
+
+internal val XmlNode.ownsTime: Boolean get() = keyframes.any { it.v.ownTime } || this["value"]?.ownTime == true
+
+internal fun ownTimeFrom(frame: Int): String = formatFloats(floatArrayOf(frame.toFloat(), OWN_TIME))
+
+private fun XmlNode.keyHeldAt(host: Layer, at: Double): Keyframe? {
     val length = (host.endTime - host.startTime).coerceAtLeast(1)
     val keys = keyframes
-    val key = keys.lastOrNull { host.startTime + it.t.toDouble() * length <= at } ?: keys.firstOrNull()
+    return keys.lastOrNull { host.startTime + it.t.toDouble() * length <= at } ?: keys.firstOrNull()
+}
+
+private fun XmlNode.labelAt(host: Layer, at: Double): PickedLabel? {
+    val length = (host.endTime - host.startTime).coerceAtLeast(1)
+    val key = keyHeldAt(host, at)
     val parts = (key?.v ?: this["value"] ?: return null).split(',')
     val mode = parts.getOrNull(1)?.finiteFloat() ?: return null
-    if (mode <= 0.5f) return null
+    if (mode <= 0.5f || mode > OWN_TIME - 0.5f) return null
     val from = floor((parts[0].finiteFloat() ?: return null) + 1e-4).toInt()
     return PickedLabel(from, if (mode < 1.5f) LabelPlay.Loop else LabelPlay.Once, key?.let { host.startTime + it.t.toDouble() * length } ?: host.startTime.toDouble())
 }
@@ -132,8 +160,8 @@ internal class LayerTrack(val layer: Layer, val scene: Scene, val parents: List<
     val startMs: Int get() = parents.firstOrNull()?.first?.startTime ?: layer.startTime
     val endMs: Int get() = (parents.firstOrNull()?.first?.endTime ?: layer.endTime) + 1
 
-    fun linearAudioWindow(): Pair<Double, Double>? {
-        if (!clocks.all { it.linear }) return null
+    fun linearAudioWindow(heard: Boolean = false): Pair<Double, Double>? {
+        if (!clocks.all { if (heard) it.heardLinear else it.linear }) return null
         var from = starts.last()
         var until = ends.last()
         for (i in clocks.indices.reversed()) {

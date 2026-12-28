@@ -64,6 +64,7 @@ A second bar at the bottom of the screen works on the selected clips:
   - **Remove audio from all** sets the volume of every selected video to zero.
   - **Mute** sets the volume of every selected layer that has sound (videos and audio layers) to zero. When they are all muted the entry reads **Unmute** and sets them back to 100%. Locked layers are skipped.
   - **Stretch Timing** makes every selected clip longer or shorter together: pick a percentage (150% makes them one and a half times as long) and tap **Apply**. Their animations stretch with them and videos play slower or faster to fit; the earliest selected clip keeps its start.
+- **One after another**, in **More actions**, lines up the selected clips so that each one starts when the one before it ends. Clips keep their order in time.
 - **Move clip starts to playhead** or **Move clip ends to playhead**
 - **Trim start**, **Split at playhead** and **Trim end** work on every selected clip the playhead is on. If some selected clips end before the playhead, **Trim end** becomes **Extend the end to the playhead** and stretches them to it, so every selected clip ends at the playhead. Videos stop at the end of their footage.
 - **Add a transition between the two clips** (two visual clips that overlap or touch). With more than two clips selected, the transition you pick goes on every cut between them, which is handy for auto captions that sit back to back. See [Transitions and animations](@animations).

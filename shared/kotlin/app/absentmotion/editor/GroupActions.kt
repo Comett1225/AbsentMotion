@@ -4,7 +4,12 @@ import app.absentmotion.R
 import app.absentmotion.ai.cutoutMatte
 import app.absentmotion.model.FrameRef
 import app.absentmotion.model.HoldEasing
+import app.absentmotion.model.Keyframe
+import app.absentmotion.model.LabelPlay
 import app.absentmotion.model.formatFloats
+import app.absentmotion.model.frameCount
+import app.absentmotion.model.frameLabels
+import app.absentmotion.model.frameOfMs
 import app.absentmotion.model.isKeyframed
 import app.absentmotion.model.isMask
 import app.absentmotion.model.keyframeAt
@@ -16,7 +21,11 @@ import app.absentmotion.model.Layer
 import app.absentmotion.model.Scene
 import app.absentmotion.model.XmlNode
 import app.absentmotion.model.nestedCut
+import app.absentmotion.model.ownTime
+import app.absentmotion.model.ownTimeFrom
+import app.absentmotion.model.ownsTime
 import app.absentmotion.model.retimedVideo
+import app.absentmotion.model.shownFrame
 import app.absentmotion.model.trimmedTo
 import app.absentmotion.model.valueAt
 import app.absentmotion.model.withoutValueLinks
@@ -37,8 +46,51 @@ internal fun Layer.withFrameHold(): Layer {
     val element = element(FrameRef) ?: return this
     val here = element.keyframeAt(snap)
     val keys = element.keyframes
+    if (element.ownsTime && keys.all { it.v.ownTime }) return copy(node = node.withChild("frame", null))
     if (here < 0 || keys[here].e != null) return this
     return withElement(FrameRef, element.withKeyframes(keys.toMutableList().also { it[here] = it[here].copy(e = HoldEasing) }))
+}
+
+internal enum class FramePlay(val text: Int, val label: LabelPlay?) {
+    Single(R.string.frame_single, null), Once(R.string.frame_label_once, LabelPlay.Once), Loop(R.string.frame_label_loop, LabelPlay.Loop)
+}
+
+internal enum class FrameFilter(val text: Int) { All(R.string.frame_all), Named(R.string.frame_named), Changes(R.string.frame_changes) }
+
+internal fun Scene.framesShown(filter: FrameFilter): List<Int> = when (filter) {
+    FrameFilter.All -> List(frameCount) { it }
+    FrameFilter.Named -> frameLabels.map { it.from }.sorted()
+    FrameFilter.Changes -> {
+        val last = frameCount - 1
+        layers.filter { !it.hidden && it.kind != "audio" }
+            .flatMapTo(sortedSetOf(0)) { layer -> listOf(frameAt(layer.startTime), frameAt(layer.endTime) + 1) + layer.keyframeTimes().map(::frameAt) }
+            .filter { it in 0..last }
+    }
+}
+
+internal fun Layer.withGridPick(frame: Int, play: FramePlay, key: Boolean, timeMs: Int, hostFps: Int): Layer = when {
+    key -> withFrameKey(formatFloats(if (play.label == null) floatArrayOf(frame.toFloat()) else floatArrayOf(frame.toFloat(), play.label.ordinal + 1f)), timeMs, hostFps)
+    play.label == null -> withPickedFrame(frame)
+    else -> withPickedLabel(frame, play.label)
+}
+
+private fun Layer.withFrameKey(value: String, timeMs: Int, hostFps: Int): Layer {
+    val fps = hostFps.coerceAtLeast(1)
+    val picks = element(FrameRef)
+    val keys = picks?.keyframes.orEmpty()
+    val earlier = keys.filter { it.t < snap.start }
+    val later = keys.filter { it.t > snap.endInclusive }.mapIndexed { i, next -> if (i == 0) next.copy(e = HoldEasing) else next }
+    fun with(before: List<Keyframe>) = withElement(FrameRef, (picks ?: XmlNode("frame")).withKeyframes(before + Keyframe(t, value, HoldEasing) + later))
+    fun Layer.shown(frame: Int) = shownFrame(((2 * frame + 1) * 500L / fps).toDouble(), fps)
+    val from = frameOfMs(startTime.toLong(), fps).toInt()
+    val until = minOf(frameOfMs(timeMs.toLong(), fps), frameOfMs(endTime.toLong(), fps) + 1).toInt()
+    if (from >= until) return with(earlier)
+    val held = keys.firstOrNull()?.v?.let { if (it.ownTime) it else it.substringBefore(',') } ?: picks?.get("value") ?: ownTimeFrom(shown(from))
+    val picked = with(earlier.ifEmpty { listOf(Keyframe(0f, held, HoldEasing)) })
+    val last = earlier.lastOrNull()?.let { frameOfMs(timeOf(it.t).toLong(), fps).toInt() }?.coerceAtLeast(from) ?: return picked
+    if ((last until until).all { picked.shown(it) == shown(it) }) return picked
+    fun at(frame: Int) = (kotlin.math.floor(((4.0 * frame + 3) * 250 / fps - startTime) / (endTime - startTime).coerceAtLeast(1) * 1e6) / 1e6).toFloat()
+    return with(earlier + (last + 1 until until).filter { shown(it) != shown(it - 1) }.map { Keyframe(at(it), formatFloats(floatArrayOf(shown(it).toFloat())), HoldEasing) })
 }
 
 private fun Scene.groupNode(id: Long): XmlNode? = node.children.firstOrNull { it.name in Scene.LAYER_TAGS && Layer(it).id == id }

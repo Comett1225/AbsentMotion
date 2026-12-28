@@ -6844,7 +6844,7 @@
    }
   },
   "oscillate": {
-   "description": "Déplace le calque en va-et-vient selon un angle, en profondeur ou en orbite.",
+   "description": "Déplace le calque en va-et-vient selon un angle, en profondeur, en orbite ou tout autour en 3D.",
    "name": "Oscillation",
    "params": {
     "alight": {
@@ -6862,7 +6862,8 @@
      "options": [
       "Angle",
       "Profondeur",
-      "Orbite"
+      "Orbite",
+      "Orbite 3D"
      ]
     },
     "frequency": {

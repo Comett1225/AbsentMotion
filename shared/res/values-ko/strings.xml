@@ -1688,6 +1688,8 @@
     <string name="structure_align_starts">클립 시작 정렬</string>
     <string name="structure_distribute_starts">클립 시작 간격 균등 배치</string>
     <string name="structure_align_ends">클립 끝 정렬</string>
+    <string name="structure_in_a_row">차례대로</string>
+    <string name="structure_same_time">동시에</string>
     <string name="structure_cancel_selection">선택 취소</string>
     <plurals name="structure_layers_selected">
         <item quantity="other">레이어 %1$s개 선택됨</item>
@@ -2941,6 +2943,7 @@
     <string name="desk_export_hide_note">백그라운드에서 내보내기가 계속됩니다. 창을 닫으면 AbsentMotion에서 내보내기를 계속할지 묻습니다.</string>
     <string name="desk_export_progress">%1$s %2$d%%</string>
     <string name="desk_export_show_file">파일 표시</string>
+    <string name="desk_export_drag">이 파일을 길게 눌러 다른 앱으로 끌어다 놓으세요</string>
     <string name="desk_quit_title">내보내는 중</string>
     <string name="desk_quit_body">지금 AbsentMotion을 닫으면 내보내기가 중단됩니다. 작은 창에서 내보내기를 계속하고 완료 후 종료할 수도 있습니다.</string>
     <string name="desk_quit_keep">내보내기 계속</string>
@@ -3530,6 +3533,8 @@
     <string name="ctool_write_failed">도구를 저장할 수 없습니다.</string>
     <string name="timing_length_frames">%1$s (%2$d프레임)</string>
     <string name="settings_length_in_frames">클립 길이를 프레임으로 표시</string>
+    <string name="settings_center_position">중앙 기준 위치</string>
+    <string name="settings_center_position_note">X 0, Y 0은 캔버스의 가운데이며 위쪽이 양수입니다</string>
     <string name="settings_audio_names">오디오 클립에 이름 표시</string>
     <string name="timing_start">시작</string>
     <string name="timing_end">끝</string>
@@ -3806,6 +3811,12 @@
     <string name="frame_labels_hint">그룹 안의 마커에 이름을 붙이면 여기에서 해당 부분을 재생할 수 있습니다</string>
     <string name="frame_label_loop">반복</string>
     <string name="frame_label_once">한 번 재생</string>
+    <string name="frame_all">모든 프레임</string>
+    <string name="frame_named">이름 있는 구간</string>
+    <string name="frame_changes">변화만</string>
+    <string name="frame_single">한 프레임</string>
+    <string name="frame_create_key">키프레임 만들기</string>
+    <string name="frame_number">프레임 %1$s</string>
     <string name="structure_group_frames">프레임으로 그룹화</string>
     <string name="preview_3d_space">3D 보기</string>
     <string name="preview_3d_front">정면</string>

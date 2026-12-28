@@ -16,8 +16,12 @@ import app.absentmotion.model.copyLayers
 import app.absentmotion.model.isMask
 import app.absentmotion.model.CameraFov
 import app.absentmotion.model.withSplit
+import app.absentmotion.model.canSplitAt
 import app.absentmotion.model.pinnedPath
 import app.absentmotion.model.withPinnedClock
+import app.absentmotion.model.MotionRecord
+import app.absentmotion.model.MotionSlot
+import app.absentmotion.model.motion
 import app.absentmotion.model.trimEndAt
 import app.absentmotion.model.trimStartAt
 import app.absentmotion.model.SpeedRef
@@ -82,6 +86,7 @@ fun EditorState.stepBack(): Boolean {
         selectedId == null -> if (inGroup) exitGroup() else return false
         panel == EditorPanel.Effects && effectIndex >= 0 -> effectIndex = -1
         panel == EditorPanel.SpriteController -> panel = EditorPanel.Effects
+        frameGridShown -> frameGrid = false
         panel != EditorPanel.Tools -> {
             if (panel == EditorPanel.Crop && cropPage == 1) discardUntouchedAddedCrop()
             panel = EditorPanel.Tools
@@ -111,6 +116,7 @@ fun EditorState.deselectLayer() {
     quickEffectsOpen = false
     volumeOpen = false
     easingOpen = false
+    frameGrid = false
     beatMarkersOpen = false
     beatLinkOpen = false
     reframeOpen = false
@@ -237,6 +243,74 @@ internal fun Scene.withSplits(ids: List<Long>, frame: Int, sampleMs: Int): Scene
     return next.takeIf { split }
 }
 
+fun EditorState.splitAll(): Boolean {
+    val before = scene
+    val next = before.withAllSplit(frame) ?: return false
+    edit { next }
+    return scene.node !== before.node
+}
+
+internal fun Scene.withAllSplit(frame: Int): Scene? {
+    val cut = frameStart(frame)
+    val list = layers
+    val spanning = list.filter { canSplitAt(it, frame) }.mapTo(HashSet()) { it.id }
+    val held = list.indices.filter { !list.isMask(it) }.filter { base ->
+        (base + 1 until list.size).asSequence().takeWhile(list::isMask).any { list[it].timingLocked && list[it].id in spanning }
+    }.mapTo(HashSet()) { list[it].id }
+    val fresh = list.filter { it.id in spanning && !it.timingLocked && it.id !in held }.associate { it.id to Layer.newId() }
+    if (fresh.isEmpty()) return null
+    var next = withLayers(list.mapIndexed { index, layer ->
+        val pinned = if (!layer.locked && (layer.id in fresh || list.getOrNull(index - 1)?.id in fresh)) pinnedPath(layer) else layer
+        if (layer.id in fresh) pinned.withPinnedClock().keepingMotions(cut) else pinned
+    })
+    for ((id, second) in fresh) {
+        if (next.layer(second) != null) continue
+        var mask = next.layers.indexOfFirst { it.id == id }
+        val now = next.layers
+        next = next.withSplit(now[mask], frame, second) { fresh[now[++mask].id] ?: Layer.newId() } ?: next
+    }
+    val originals = fresh.entries.associate { (first, second) -> second to layer(first)!!.node }
+    return next.withLayers(next.layers.map { layer ->
+        if (layer.locked || layer.startTime < cut) return@map layer
+        val node = originals[layer.id]?.let { layer.node.seededLike(it) } ?: layer.node
+        layer.copy(node = node.repointed(fresh))
+    })
+}
+
+private fun Layer.keepingMotions(cut: Int): Layer = listOf(MotionSlot.In, MotionSlot.Out).fold(this) { layer, slot ->
+    val record = layer.motion(slot) ?: return@fold layer
+    val inside = if (slot == MotionSlot.In) cut < layer.startTime + record.ms else cut > layer.endTime - record.ms
+    val mixed = layer.node.child("transform")?.children?.any { p -> p.keyframes.any { it.gen == slot.xml } && p.keyframes.any { it.gen != slot.xml } } == true
+    if (!inside && !mixed) layer else layer.copy(node = layer.node.withoutTag(slot.xml).with(slot.attr, null))
+}
+
+private fun XmlNode.withoutTag(gen: String): XmlNode =
+    (if (this["gen"] == gen) with("gen", null) else this).let { n -> n.copy(children = n.children.map { if (it.name == "scene") it else it.withoutTag(gen) }) }
+
+private fun XmlNode.seededLike(original: XmlNode): XmlNode {
+    val olds = original.children.filter { it.name in Scene.LAYER_TAGS || it.name == "scene" }.iterator()
+    val seeded = if (name in Scene.LAYER_TAGS) with("noiseId", original["noiseId"] ?: original["id"]) else this
+    return seeded.copy(children = seeded.children.map { if (it.name in Scene.LAYER_TAGS || it.name == "scene") it.seededLike(olds.next()) else it })
+}
+
+private fun XmlNode.repointed(ids: Map<Long, Long>): XmlNode {
+    var node = this
+    fun point(attr: String) { node[attr]?.toLongOrNull()?.let(ids::get)?.let { node = node.with(attr, "$it") } }
+    if (name in Scene.LAYER_TAGS) {
+        point("parent"); point("pathLayer"); point("lookAt")
+        for (slot in MotionSlot.entries) MotionRecord.parse(node[slot.attr])?.takeIf { it.transition }?.let { record ->
+            ids[record.partner]?.let { node = node.with(slot.attr, record.copy(partner = it).toString()) }
+        }
+    }
+    if (name == "valueLink") point("layer")
+    if (name == "beatLink") point("target")
+    if (name == "property" && this["name"] == "colliderLayer") point("value")
+    if (name == "kf") this["gen"]?.split(':')?.takeIf { it.size == 4 && it[0] == "beatlink" }?.let { parts ->
+        parts[3].toLongOrNull()?.let(ids::get)?.let { node = node.with("gen", (parts.take(3) + "$it").joinToString(":")) }
+    }
+    return node.copy(children = node.children.map { it.repointed(ids) })
+}
+
 internal fun Scene.navigationStops(layer: Layer?, scope: KeyScope? = null, marks: Boolean = true): List<Int> {
     val times = if (layer == null) listOf(0, totalTime) else listOf(layer.startTime, layer.endTime) + layer.keyframeTimes(scope).filter { it in layer.startTime..layer.endTime }
     return (times + if (marks) bookmarks else emptyList()).map { frameAt(it).coerceIn(0, maxOf(lastFrame, 0)) }.distinct().sorted()
@@ -319,7 +393,7 @@ val EditorState.hasKeyframes: Boolean get() = keyTarget?.let { target -> keyLaye
 
 fun EditorState.deleteAllKeyframes() {
     val target = keyTarget ?: return
-    editKeyValue { it.withoutKeyframes(target.ref) }
+    editKeyValue { layer -> layer.withoutKeyframes(target.ref).let { if (target.ref == FrameRef) it.withFrameHold() else it } }
 }
 
 val EditorState.easing: Easing? get() = keyTarget?.let { keyLayer?.easing(it.ref) }

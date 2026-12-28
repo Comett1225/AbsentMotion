@@ -476,6 +476,26 @@ class DeskTimelineTest {
         app.engine.close()
     }
 
+    @Test fun aVeryLongClipAtTheStrongestZoomDoesNotCloseTheApp() {
+        System.setProperty("am.data", File("build/timeline-long-clip-data").absolutePath)
+        val app = DeskAppState()
+        val id = app.store.create(Scene.parse(File("../testdata/scenes/styles.xml").readText().replace("\"2999\"", "\"600000\"")).withTracksTimeline(true))
+        val state = runBlocking { app.openNow(id)!! }
+        runSkikoComposeUiTest(size = Size(1280f, 400f)) {
+            setContent {
+                CompositionLocalProvider(LocalWide provides true) {
+                    Box(Modifier.fillMaxSize().background(Am.TimelineBg)) { Timeline(state, Modifier.fillMaxSize()) }
+                }
+            }
+            runOnIdle { state.timelineZoom = state.scene.fps * 40f }
+            waitForIdle()
+            runOnIdle { state.frame = state.scene.lastFrame }
+            waitForIdle()
+            assertTrue(onAllNodesWithContentDescription("Track", substring = true).fetchSemanticsNodes().isNotEmpty())
+        }
+        app.engine.close()
+    }
+
     @Test fun dragAndMenuScreenshots() {
         System.setProperty("am.data", File("build/timeline-drag-data").absolutePath)
         val app = DeskAppState()

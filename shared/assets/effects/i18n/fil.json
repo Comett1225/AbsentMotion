@@ -6844,7 +6844,7 @@
    }
   },
   "oscillate": {
-   "description": "Ginagalaw ang layer pabalik-balik sa isang anggulo, sa lalim o paikot sa isang orbit.",
+   "description": "Ginagalaw ang layer pabalik-balik sa isang anggulo, sa lalim, paikot sa isang orbit o paikot sa 3D.",
    "name": "Oscillate",
    "params": {
     "alight": {
@@ -6862,7 +6862,8 @@
      "options": [
       "Anggulo",
       "Lalim",
-      "Orbit"
+      "Orbit",
+      "Orbit 3D"
      ]
     },
     "frequency": {

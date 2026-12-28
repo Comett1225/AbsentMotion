@@ -1710,6 +1710,8 @@
     <string name="structure_align_starts">Klip başlangıçlarını hizala</string>
     <string name="structure_distribute_starts">Klip başlangıçlarını dağıt</string>
     <string name="structure_align_ends">Klip bitişlerini hizala</string>
+    <string name="structure_in_a_row">Art arda</string>
+    <string name="structure_same_time">Aynı anda</string>
     <string name="structure_cancel_selection">Seçimi iptal et</string>
     <plurals name="structure_layers_selected">
         <item quantity="one">%1$s katman seçildi</item>
@@ -2980,6 +2982,7 @@
     <string name="desk_export_hide_note">Dışa aktarma arka planda sürer. Pencereyi kapatırsanız AbsentMotion dışa aktarmaya devam edilip edilmeyeceğini sorar.</string>
     <string name="desk_export_progress">%1$s %%%2$d</string>
     <string name="desk_export_show_file">Dosyayı göster</string>
+    <string name="desk_export_drag">Bu dosyayı basılı tutup başka bir uygulamaya sürükleyin</string>
     <string name="desk_quit_title">Bir dışa aktarma sürüyor</string>
     <string name="desk_quit_body">AbsentMotion şimdi kapatılırsa dışa aktarma durur. Küçük bir pencerede dışa aktarmaya devam edip bitince çıkabilirsiniz.</string>
     <string name="desk_quit_keep">Dışa aktarmaya devam et</string>
@@ -3576,6 +3579,8 @@
     <string name="ctool_write_failed">Araç kaydedilemedi.</string>
     <string name="timing_length_frames">%1$s (%2$d kare)</string>
     <string name="settings_length_in_frames">Klip uzunluğunu kare olarak göster</string>
+    <string name="settings_center_position">Merkeze göre konum</string>
+    <string name="settings_center_position_note">X 0, Y 0 tuvalin ortasıdır ve yukarı yön pozitiftir</string>
     <string name="settings_audio_names">Ses kliplerinde adlar</string>
     <string name="timing_start">Başlangıç</string>
     <string name="timing_end">Bitiş</string>
@@ -3853,6 +3858,12 @@
     <string name="frame_labels_hint">Parçalarını buradan oynatmak için bu grubun içindeki işaretçilere ad verin</string>
     <string name="frame_label_loop">Döngü</string>
     <string name="frame_label_once">Bir kez oynat</string>
+    <string name="frame_all">Tüm kareler</string>
+    <string name="frame_named">Adlı bölümler</string>
+    <string name="frame_changes">Yalnız değişenler</string>
+    <string name="frame_single">Tek kare</string>
+    <string name="frame_create_key">Anahtar kare oluştur</string>
+    <string name="frame_number">Kare %1$s</string>
     <string name="structure_group_frames">Kare olarak grupla</string>
     <string name="preview_3d_space">3D görünüm</string>
     <string name="preview_3d_front">Ön</string>

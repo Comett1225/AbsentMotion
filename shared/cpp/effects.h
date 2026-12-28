@@ -39,6 +39,7 @@ public:
     bool wraps(const Layer& layer) const;
     bool behind(const Layer& layer) const;
     int glow(const Layer& layer, double timeMs) const;
+    bool onlyGlows(const Layer& layer) const;
     float reach(const Layer& layer, double timeMs) const;
     float overhang(const Layer& layer, double timeMs) const;
     bool steady(const Layer& layer, float from, float to) const;

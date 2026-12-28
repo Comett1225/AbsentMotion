@@ -58,10 +58,10 @@ internal fun ShapeDef.iconNode(): XmlNode {
 internal fun frameNode(inner: XmlNode, frame: Int) = XmlNode("embedScene", emptyMap(), listOf(XmlNode("frame", mapOf("value" to "$frame")), inner))
 
 @Composable
-internal fun FrameThumbnail(group: Layer, frame: Int, engine: EngineThread, modifier: Modifier = Modifier) {
+internal fun FrameThumbnail(group: Layer, frame: Int, engine: EngineThread, modifier: Modifier = Modifier, px: Int = 96) {
     val inner = group.nested?.node ?: return
     val shape = remember(inner, frame) { frameNode(inner, frame) }
-    ShapeIcon(shape, 0xFF000000.toInt(), "${frame + 1}", engine, modifier)
+    ShapeIcon(shape, 0xFF000000.toInt(), "${frame + 1}", engine, modifier, px)
 }
 
 private val UnseenInIcons = setOf("transform", "fillColor", "effect", "gain", "speedMap", "timeRemap", app.absentmotion.ai.AI_TAG)
@@ -76,15 +76,18 @@ private fun iconShape(layer: Layer): XmlNode {
 }
 
 @Composable
-private fun ShapeIcon(shape: XmlNode, color: Int, description: String, engine: EngineThread, modifier: Modifier) {
-    val picture = rememberShapePicture(shape, color, engine)
+private fun ShapeIcon(shape: XmlNode, color: Int, description: String, engine: EngineThread, modifier: Modifier, px: Int = 96) {
+    val picture = rememberShapePicture(shape, color, engine, px)
     picture?.let { Image(it, contentDescription = description, modifier = modifier) } ?: Box(modifier)
 }
 
 internal data class IconKey(val shape: XmlNode, val color: Int, val sources: String?, val text: String)
 
+internal const val GRID_FRAME_PX = 256
+
 @Composable
-internal fun rememberShapePicture(shape: XmlNode, color: Int, engine: EngineThread): ImageBitmap? {
+internal fun rememberShapePicture(shape: XmlNode, color: Int, engine: EngineThread, px: Int = 96): ImageBitmap? {
+    val icons = if (px > 96) largeIcons else icons
     val installed by engine.sources.collectAsState()
     val fonts by remember(engine) { engine.fonts?.revision ?: MutableStateFlow(0L) }.collectAsState()
     val uris = remember(shape) { shape.imageUris() }
@@ -96,7 +99,7 @@ internal fun rememberShapePicture(shape: XmlNode, color: Int, engine: EngineThre
         if (value != null) kotlinx.coroutines.delay(120)
         val bitmap = withContext(Dispatchers.Default) {
             val scene = XmlNode("scene", mapOf("width" to "1", "height" to "1"), listOf(shape))
-            engine.shapeIcon(scene, 96, color)
+            engine.shapeIcon(scene, px, color)
         }?.asImageBitmap()
         val after = key.copy(sources = sourceIdentity(uris, engine.sources.value),
             text = if (text) engine.textIdentity(engine.fonts?.revision?.value ?: 0L) else "")
@@ -130,8 +133,10 @@ internal fun mediaStripPicture(layer: Layer, scene: Scene, engine: EngineThread,
 }
 
 private val icons = BoundedCache<IconKey, ImageBitmap>(256)
+private val largeIcons = BoundedCache<IconKey, ImageBitmap>(64)
 
 internal fun dropShapeIcons() {
     icons.clear()
+    largeIcons.clear()
     synchronized(iconShapes) { iconShapes.clear() }
 }

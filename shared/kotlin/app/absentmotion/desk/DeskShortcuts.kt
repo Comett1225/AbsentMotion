@@ -48,6 +48,7 @@ import app.absentmotion.editor.pasteStyleOnChosen
 import app.absentmotion.editor.canPaste
 import app.absentmotion.editor.resetTransform
 import app.absentmotion.editor.split
+import app.absentmotion.editor.splitAll
 import app.absentmotion.editor.toggleClippingMask
 import app.absentmotion.editor.trimStart
 import app.absentmotion.editor.trimEnd
@@ -110,7 +111,7 @@ enum class Shortcut(val group: Int, val label: Int, val defaults: List<MenuKey>,
     Copy(R.string.history_edit, R.string.desk_menu_copy_layer, listOf(cmd(Key.C))),
     Paste(R.string.history_edit, R.string.desk_menu_paste_layer, listOf(cmd(Key.V))),
     Duplicate(R.string.history_edit, R.string.home_duplicate, listOf(cmd(Key.D))),
-    Split(R.string.history_edit, R.string.timeline_split, listOf(cmd(Key.B), cmd(Key.D, shift = true))),
+    Split(R.string.history_edit, R.string.timeline_split, listOf(cmd(Key.B), cmd(Key.D, shift = true), plain(Key.B))),
     TrimStart(R.string.history_edit, R.string.a11y_trim_start, listOf(plain(Key.Q))),
     TrimEnd(R.string.history_edit, R.string.a11y_trim_end, listOf(plain(Key.W))),
     Delete(R.string.history_edit, R.string.delete, listOf(plain(Key.Delete), plain(Key.Backspace), plain(Key.Delete, shift = true), plain(Key.Backspace, shift = true))),
@@ -208,7 +209,7 @@ object DeskShortcuts {
 
     fun reload() { custom = decode(prefs?.getString(PREF, null)); publish() }
 
-    fun keys(action: Shortcut): List<MenuKey> = custom[action] ?: action.defaults
+    fun keys(action: Shortcut): List<MenuKey> = custom[action] ?: action.defaults.filterNot { chord -> custom.values.any { chord in it } }
 
     fun chord(event: KeyEvent): MenuKey = MenuKey(event.key, command = ShortcutPlatform.isCommand(event), alt = event.isAltPressed, shift = event.isShiftPressed, ctrl = ShortcutPlatform.mac && event.isCtrlPressed)
 
@@ -232,8 +233,8 @@ object DeskShortcuts {
         wheelLast = action
         wheelSum += amount
         val now = System.nanoTime()
-        if (wheelSum < 1f || (!action.repeats && now - wheelAt < 400_000_000L)) return true
-        val times = if (action.repeats) wheelSum.toInt().coerceAtMost(5) else 1
+        if (wheelSum < 1f || (!repeats(state, action) && now - wheelAt < 400_000_000L)) return true
+        val times = if (repeats(state, action)) wheelSum.toInt().coerceAtMost(5) else 1
         wheelSum -= wheelSum.toInt()
         wheelAt = now
         repeat(times) { run(state, action, close) }
@@ -245,6 +246,9 @@ object DeskShortcuts {
         Shortcut.TimelineFit, Shortcut.TimelineZoomIn, Shortcut.TimelineZoomOut, Shortcut.Undo, Shortcut.Redo)
 
     fun bindable(event: KeyEvent): Boolean = ShortcutPlatform.bindable(event)
+
+    fun repeats(state: EditorState, action: Shortcut): Boolean =
+        action.repeats && (MultiSelect.active || state.selectedId != null || action != Shortcut.NudgeEarlier && action != Shortcut.NudgeLater)
 
     fun find(chord: MenuKey, among: (Shortcut) -> Boolean = { true }): Shortcut? = Shortcut.entries.firstOrNull { among(it) && chord in keys(it) }
 
@@ -303,8 +307,8 @@ object DeskShortcuts {
             Shortcut.NextBookmark -> DeskJump.next(state)
             Shortcut.PreviousKeyframe -> DeskJump.previousKey(state)
             Shortcut.NextKeyframe -> DeskJump.nextKey(state)
-            Shortcut.NudgeEarlier -> nudge(-1)
-            Shortcut.NudgeLater -> nudge(1)
+            Shortcut.NudgeEarlier -> if (picked) nudge(-1) else state.shuttle(-1)
+            Shortcut.NudgeLater -> if (picked) nudge(1) else state.shuttle(1)
             Shortcut.NudgeEarlier10 -> nudge(-10)
             Shortcut.NudgeLater10 -> nudge(10)
             Shortcut.SelectAll -> state.selectAll()
@@ -318,7 +322,7 @@ object DeskShortcuts {
             Shortcut.Copy -> if (state.chosenLayers.isNotEmpty()) state.copySelected() else return false
             Shortcut.Cut -> if (state.chosenLayers.isNotEmpty()) { state.copySelected(); delete() } else return false
             Shortcut.Paste -> if (state.canPaste && app.absentmotion.platform.layerCopyOnClipboard(null)) state.pasteLayer() else app.absentmotion.ui.editor.MediaPicks.paste(state.projectId)
-            Shortcut.Split -> if (picked) state.split() else return false
+            Shortcut.Split -> if (picked) state.split() else return state.splitAll()
             Shortcut.TrimStart -> when {
                 MultiSelect.active -> state.trimChosen(true)
                 state.selected?.let { state.timeMs < it.startTime } == true -> state.moveClipEdges(false, true)
@@ -519,8 +523,7 @@ object DeskShortcuts {
             }
         }
         if (Shortcut.QuickEffects !in saved && saved[Shortcut.PlayPause] == listOf(plain(Key.Spacebar), plain(Key.Spacebar, shift = true))) saved[Shortcut.PlayPause] = listOf(plain(Key.Spacebar))
-        val claimed = saved.values.flatten().toSet()
-        saved + Shortcut.entries.filter { it !in saved && it.defaults.any(claimed::contains) }.associateWith { it.defaults - claimed }
+        saved
     }.getOrDefault(emptyMap())
 }
 

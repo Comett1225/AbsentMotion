@@ -1754,6 +1754,8 @@
     <string name="structure_align_starts">Вирівняти початки кліпів</string>
     <string name="structure_distribute_starts">Розподілити початки кліпів</string>
     <string name="structure_align_ends">Вирівняти кінці кліпів</string>
+    <string name="structure_in_a_row">Один за одним</string>
+    <string name="structure_same_time">Одночасно</string>
     <string name="structure_cancel_selection">Скасувати вибір</string>
     <plurals name="structure_layers_selected">
         <item quantity="one">Вибрано %1$s шар</item>
@@ -3058,6 +3060,7 @@
     <string name="desk_export_hide_note">Експорт триває у фоні. Якщо закрити вікно, AbsentMotion запитає, чи продовжувати експорт.</string>
     <string name="desk_export_progress">%1$s %2$d%%</string>
     <string name="desk_export_show_file">Показати файл</string>
+    <string name="desk_export_drag">Натисніть, утримуйте та перетягніть цей файл в інший застосунок</string>
     <string name="desk_quit_title">Триває експорт</string>
     <string name="desk_quit_body">Якщо закрити AbsentMotion зараз, експорт зупиниться. Також можна продовжити експорт у маленькому вікні й вийти після його завершення.</string>
     <string name="desk_quit_keep">Продовжити експорт</string>
@@ -3668,6 +3671,8 @@
     <string name="ctool_write_failed">Не вдалося зберегти інструмент.</string>
     <string name="timing_length_frames">%1$s (%2$d кадр.)</string>
     <string name="settings_length_in_frames">Показувати довжину кліпу в кадрах</string>
+    <string name="settings_center_position">Позиція від центру</string>
+    <string name="settings_center_position_note">X 0, Y 0 — це середина полотна, а вгору — додатний напрямок</string>
     <string name="settings_audio_names">Назви на аудіокліпах</string>
     <string name="timing_start">Початок</string>
     <string name="timing_end">Кінець</string>
@@ -3947,6 +3952,12 @@
     <string name="frame_labels_hint">Назвіть маркери всередині цієї групи, щоб відтворювати її частини звідси</string>
     <string name="frame_label_loop">Повтор</string>
     <string name="frame_label_once">Відтворити раз</string>
+    <string name="frame_all">Усі кадри</string>
+    <string name="frame_named">Іменовані частини</string>
+    <string name="frame_changes">Лише зміни</string>
+    <string name="frame_single">Один кадр</string>
+    <string name="frame_create_key">Створити ключовий кадр</string>
+    <string name="frame_number">Кадр %1$s</string>
     <string name="structure_group_frames">Згрупувати як кадри</string>
     <string name="preview_3d_space">3D-вигляд</string>
     <string name="preview_3d_front">Спереду</string>

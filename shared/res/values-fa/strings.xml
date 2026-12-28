@@ -1710,6 +1710,8 @@
     <string name="structure_align_starts">هم‌ترازکردن ابتدای کلیپ‌ها</string>
     <string name="structure_distribute_starts">توزیع ابتدای کلیپ‌ها</string>
     <string name="structure_align_ends">هم‌ترازکردن انتهای کلیپ‌ها</string>
+    <string name="structure_in_a_row">پشت سر هم</string>
+    <string name="structure_same_time">هم‌زمان</string>
     <string name="structure_cancel_selection">لغو انتخاب</string>
     <plurals name="structure_layers_selected">
         <item quantity="one">‏%1$s لایه انتخاب شد</item>
@@ -2980,6 +2982,7 @@
     <string name="desk_export_hide_note">خروجی در پس‌زمینه ادامه پیدا می‌کند. اگر پنجره را ببندید، AbsentMotion می‌پرسد که خروجی ادامه پیدا کند یا نه.</string>
     <string name="desk_export_progress">%1$s %2$d%%</string>
     <string name="desk_export_show_file">نمایش فایل</string>
+    <string name="desk_export_drag">این فایل را نگه دارید و به برنامهٔ دیگری بکشید</string>
     <string name="desk_quit_title">یک خروجی در حال انجام است</string>
     <string name="desk_quit_body">اگر همین حالا AbsentMotion را ببندید، خروجی متوقف می‌شود. می‌توانید خروجی را در یک پنجرهٔ کوچک ادامه دهید و بعد از پایان خارج شوید.</string>
     <string name="desk_quit_keep">ادامه خروجی</string>
@@ -3576,6 +3579,8 @@
     <string name="ctool_write_failed">ابزار ذخیره نشد.</string>
     <string name="timing_length_frames">‏%1$s (%2$d فریم)</string>
     <string name="settings_length_in_frames">نمایش طول کلیپ به فریم</string>
+    <string name="settings_center_position">موقعیت از مرکز</string>
+    <string name="settings_center_position_note">‏X 0، Y 0 وسط بوم است و جهت بالا مثبت است</string>
     <string name="settings_audio_names">نام روی کلیپ‌های صدا</string>
     <string name="timing_start">شروع</string>
     <string name="timing_end">پایان</string>
@@ -3853,6 +3858,12 @@
     <string name="frame_labels_hint">نشانگرهای داخل این گروه را نام‌گذاری کنید تا بخش‌هایش را از اینجا پخش کنید</string>
     <string name="frame_label_loop">حلقه</string>
     <string name="frame_label_once">یک بار پخش</string>
+    <string name="frame_all">همهٔ فریم‌ها</string>
+    <string name="frame_named">بخش‌های نام‌دار</string>
+    <string name="frame_changes">فقط تغییرات</string>
+    <string name="frame_single">تک‌فریم</string>
+    <string name="frame_create_key">ساخت کی‌فریم</string>
+    <string name="frame_number">فریم %1$s</string>
     <string name="structure_group_frames">گروه به‌صورت فریم‌ها</string>
     <string name="preview_3d_space">نمای 3D</string>
     <string name="preview_3d_front">جلو</string>

@@ -67,6 +67,17 @@ internal object Updater {
 
     fun inApp(context: Context, source: UpdateSource): Boolean = true
 
+    fun signedLatest(source: UpdateSource, http: TrustedHttp, latest: String): Release? {
+        val url = "$latest/download/$MANIFEST_NAME"
+        val raw = fetchBytes(http, url, MAX_MANIFEST_BYTES) ?: return null
+        val signature = fetchBytes(http, "$url.sig", 256) ?: return null
+        val manifest = verifiedManifest(raw, signature, trustedKeys()) ?: return null
+        val tag = "v${manifest.version}"
+        val file = installerName(manifest.files.map { it.name }, manifest.version)?.let(manifest::file)?.takeIf { manifest.minUpdater <= UPDATER_VERSION }
+        val asset = file?.let { ApkAsset(it.name, source.asset(tag, it.name), it.size, it.sha256, null, source.asset(tag, MANIFEST_NAME)) }
+        return Release(manifest.version, latest.removeSuffix("latest") + "tag/" + tag, asset)
+    }
+
     fun reveal(): Boolean {
         if (step == DeskStep.Idle) return false
         hidden = false

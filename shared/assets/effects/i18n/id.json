@@ -6844,7 +6844,7 @@
    }
   },
   "oscillate": {
-   "description": "Menggerakkan lapisan maju-mundur sepanjang sudut, ke arah kedalaman, atau berputar dalam orbit.",
+   "description": "Menggerakkan lapisan maju-mundur sepanjang sudut, ke arah kedalaman, berputar dalam orbit, atau berkeliling dalam 3D.",
    "name": "Osilasi",
    "params": {
     "alight": {
@@ -6862,7 +6862,8 @@
      "options": [
       "Sudut",
       "Kedalaman",
-      "Orbit"
+      "Orbit",
+      "Orbit 3D"
      ]
     },
     "frequency": {

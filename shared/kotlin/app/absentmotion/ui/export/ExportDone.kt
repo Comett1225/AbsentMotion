@@ -52,7 +52,7 @@ fun DoneScreen(kind: ExportKind, result: ExportResult, onClose: () -> Unit, stag
             }
         }
         Box(Modifier.weight(1f).fillMaxWidth().background(Am.Scrim)) {
-            app.absentmotion.platform.ExportMediaPreview(kind, result.uris)
+            app.absentmotion.platform.FileDragOut(result.uris) { app.absentmotion.platform.ExportMediaPreview(kind, result.uris) }
         }
         Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(15.dp)) {
             val pills = !app.absentmotion.platform.PlatformFeatures.desktop && app.absentmotion.ui.editor.isTablet(androidx.compose.ui.platform.LocalConfiguration.current.smallestScreenWidthDp)

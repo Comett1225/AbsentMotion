@@ -218,7 +218,10 @@ object FfmpegJudge : MediaEngine {
         return FfmpegSink(listOf("-f", if (floats) "f32le" else "s16le", "-ar", "$rate", "-ac", "2", "-i", "-", "-ar", "$rate", "-ac", "${s.audio.channels}") + encode + listOf("-y", result.path), log)
     }
 
-    override fun frameTimes(file: File, decoded: Boolean, from: String): List<Long> {
+    override fun frameTimes(file: File, decoded: Boolean, from: String): List<Long> =
+        (1..4).firstNotNullOfOrNull { readTimes(file, decoded, from).ifEmpty { null } }.orEmpty()
+
+    private fun readTimes(file: File, decoded: Boolean, from: String): List<Long> {
         val process = start(listOf(ffprobe, "-v", "error", "-select_streams", "v:0", "-read_intervals", from, "-show_entries", "${if (decoded) "frame" else "packet"}=pts_time", "-of", "csv=p=0", file.path))
         return process.inputStream.bufferedReader().readText().also { process.waitFor() }.lines().mapNotNull { it.trim().trimEnd(',').toDoubleOrNull()?.let { t -> (t * 1e6).toLong() } }
     }

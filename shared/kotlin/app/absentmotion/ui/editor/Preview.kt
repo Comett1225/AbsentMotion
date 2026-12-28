@@ -257,7 +257,7 @@ internal class ScrubPace {
 internal class PreviewFacts(val divisor: Int, val cacheUsable: Boolean, val cachedPlaying: State<Boolean>, val live: LiveHandoff)
 
 @Composable
-internal fun previewFacts(model: PreviewModel, refPx: Float): PreviewFacts = with(model) {
+internal fun previewFacts(model: PreviewModel, refPx: Float, covered: Boolean = false): PreviewFacts = with(model) {
     val scene = state.scene
     val editingText = state.livePanel == EditorPanel.EditText
     val mediaRevision by state.engine.mediaRevision.collectAsState()
@@ -358,8 +358,8 @@ internal fun previewFacts(model: PreviewModel, refPx: Float): PreviewFacts = wit
         PreviewCache.fit = scale / viewZoom
         PreviewCache.checkerCell = 25f * (if (refPx > 0f) refPx * quality else size.width * quality / 1080f)
     }
-    LaunchedEffect(baseView) {
-        if (baseView != null) {
+    LaunchedEffect(baseView, covered) {
+        if (baseView != null && !covered) {
             snapshotFlow { Triple(state.timeMs, state.frame, cachedPlaying.value) }.collect { (timeMs, frame, cached) ->
                 if (state.presetsOpen) state.previewView = baseView.copy(timeMs = timeMs)
                 else if (cached) live.onCached(frame)
@@ -421,11 +421,11 @@ internal fun previewFacts(model: PreviewModel, refPx: Float): PreviewFacts = wit
 }
 
 @Composable
-fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 0.dp) {
+fun Preview(state: EditorState, modifier: Modifier = Modifier, reserveEnd: Dp = 0.dp, covered: Boolean = false) {
     val model = remember(state) { PreviewModel(state) }
     model.reserve = with(LocalDensity.current) { reserveEnd.toPx() }
     val refPx = if (LocalWide.current) LocalDensity.current.density * PhoneWidth.value / 1080f else 0f
-    val facts = previewFacts(model, refPx)
+    val facts = previewFacts(model, refPx, covered)
     val scene = state.scene
     val editingText = state.livePanel == EditorPanel.EditText
     val size = model.size

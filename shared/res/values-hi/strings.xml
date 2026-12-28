@@ -1710,6 +1710,8 @@
     <string name="structure_align_starts">क्लिप की शुरुआतें अलाइन करें</string>
     <string name="structure_distribute_starts">क्लिप की शुरुआतें डिस्ट्रीब्यूट करें</string>
     <string name="structure_align_ends">क्लिप के अंत अलाइन करें</string>
+    <string name="structure_in_a_row">एक के बाद एक</string>
+    <string name="structure_same_time">एक ही समय पर</string>
     <string name="structure_cancel_selection">चयन रद्द करें</string>
     <plurals name="structure_layers_selected">
         <item quantity="one">%1$s लेयर चुनी गई</item>
@@ -2980,6 +2982,7 @@
     <string name="desk_export_hide_note">एक्सपोर्ट बैकग्राउंड में चलता रहता है। विंडो बंद करने पर AbsentMotion पूछेगा कि एक्सपोर्ट जारी रखना है या नहीं।</string>
     <string name="desk_export_progress">%1$s %2$d%%</string>
     <string name="desk_export_show_file">फ़ाइल दिखाएँ</string>
+    <string name="desk_export_drag">इस फ़ाइल को दबाकर रखें और किसी दूसरे ऐप में खींचें</string>
     <string name="desk_quit_title">एक्सपोर्ट चल रहा है</string>
     <string name="desk_quit_body">अभी AbsentMotion बंद करने पर एक्सपोर्ट रुक जाएगा। आप छोटी विंडो में एक्सपोर्ट जारी रख सकते हैं और पूरा होने पर बाहर निकल सकते हैं।</string>
     <string name="desk_quit_keep">एक्सपोर्ट जारी रखें</string>
@@ -3576,6 +3579,8 @@
     <string name="ctool_write_failed">टूल सहेजा नहीं जा सका।</string>
     <string name="timing_length_frames">%1$s (%2$d फ़्रेम)</string>
     <string name="settings_length_in_frames">क्लिप की लंबाई फ़्रेम में दिखाएँ</string>
+    <string name="settings_center_position">केंद्र से पोज़िशन</string>
+    <string name="settings_center_position_note">X 0, Y 0 कैनवास का बीच है और ऊपर की दिशा धनात्मक है</string>
     <string name="settings_audio_names">ऑडियो क्लिप पर नाम</string>
     <string name="timing_start">शुरू</string>
     <string name="timing_end">अंत</string>
@@ -3853,6 +3858,12 @@
     <string name="frame_labels_hint">इस ग्रुप के अंदर के मार्करों को नाम दें, ताकि यहाँ से उसके हिस्से चला सकें</string>
     <string name="frame_label_loop">लूप</string>
     <string name="frame_label_once">एक बार चलाएँ</string>
+    <string name="frame_all">सभी फ़्रेम</string>
+    <string name="frame_named">नाम वाले हिस्से</string>
+    <string name="frame_changes">सिर्फ़ बदलाव</string>
+    <string name="frame_single">एक ही फ़्रेम</string>
+    <string name="frame_create_key">कीफ़्रेम बनाएँ</string>
+    <string name="frame_number">फ़्रेम %1$s</string>
     <string name="structure_group_frames">फ़्रेम की तरह ग्रुप करें</string>
     <string name="preview_3d_space">3D व्यू</string>
     <string name="preview_3d_front">सामने</string>

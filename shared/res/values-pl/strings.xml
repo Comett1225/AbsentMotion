@@ -1754,6 +1754,8 @@
     <string name="structure_align_starts">Wyrównaj początki klipów</string>
     <string name="structure_distribute_starts">Rozmieść początki klipów</string>
     <string name="structure_align_ends">Wyrównaj końce klipów</string>
+    <string name="structure_in_a_row">Jeden po drugim</string>
+    <string name="structure_same_time">W tym samym czasie</string>
     <string name="structure_cancel_selection">Anuluj zaznaczenie</string>
     <plurals name="structure_layers_selected">
         <item quantity="one">Zaznaczono %1$s warstwę</item>
@@ -3058,6 +3060,7 @@
     <string name="desk_export_hide_note">Eksport trwa w tle. Jeśli zamkniesz okno, AbsentMotion zapyta, czy kontynuować eksport.</string>
     <string name="desk_export_progress">%1$s %2$d%%</string>
     <string name="desk_export_show_file">Pokaż plik</string>
+    <string name="desk_export_drag">Przytrzymaj i przeciągnij ten plik do innej aplikacji</string>
     <string name="desk_quit_title">Trwa eksport</string>
     <string name="desk_quit_body">Zamknięcie AbsentMotion teraz przerwie eksport. Możesz też kontynuować eksport w małym oknie i zamknąć program po jego zakończeniu.</string>
     <string name="desk_quit_keep">Kontynuuj eksport</string>
@@ -3668,6 +3671,8 @@
     <string name="ctool_write_failed">Nie udało się zapisać narzędzia.</string>
     <string name="timing_length_frames">%1$s (%2$d kl.)</string>
     <string name="settings_length_in_frames">Pokazuj długość klipów w klatkach</string>
+    <string name="settings_center_position">Pozycja od środka</string>
+    <string name="settings_center_position_note">X 0, Y 0 to środek płótna, a w górę wartości są dodatnie</string>
     <string name="settings_audio_names">Nazwy na klipach dźwięku</string>
     <string name="timing_start">Start</string>
     <string name="timing_end">Koniec</string>
@@ -3947,6 +3952,12 @@
     <string name="frame_labels_hint">Nazwij znaczniki w tej grupie, aby stąd odtwarzać jej części</string>
     <string name="frame_label_loop">Pętla</string>
     <string name="frame_label_once">Odtwórz raz</string>
+    <string name="frame_all">Wszystkie klatki</string>
+    <string name="frame_named">Nazwane części</string>
+    <string name="frame_changes">Tylko zmiany</string>
+    <string name="frame_single">Jedna klatka</string>
+    <string name="frame_create_key">Utwórz klatkę kluczową</string>
+    <string name="frame_number">Klatka %1$s</string>
     <string name="structure_group_frames">Grupuj jako klatki</string>
     <string name="preview_3d_space">Widok 3D</string>
     <string name="preview_3d_front">Przód</string>

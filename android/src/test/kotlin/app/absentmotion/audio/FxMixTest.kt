@@ -100,7 +100,7 @@ class FxMixTest {
         val half = { layer: String -> layer.replace("</audio>", """<gain value="0.5"/></audio>""") }
         val sc = sceneXml(half(audio(1, 0, 2999, false, """speed="1.5"""")), half(audio(2, 0, 1999, false)), half(audio(3, 0, 2499, false, """loop="true" outTime="700"""")))
         val clips = AudioClip.of(sc)
-        val now = OfflineMix({ uri -> ToneSource(if (uri == "tone1") 440.0 else 660.0) }, clips, Resampler.ULTRA, { _, _ -> null }, FullScale).use { it(0, 3_000_000) }
+        val now = OfflineMix({ uri -> ToneSource(if (uri == "tone1") 440.0 else 660.0) }, clips, Resampler.ULTRA, { _, _ -> null }, FullScale(44_100)).use { it(0, 3_000_000) }
         val rate = 44_100
         val block = FloatArray(2048)
         val sources = HashMap<Long, OfflineSource>()
@@ -190,13 +190,13 @@ class FxMixTest {
         var size = 1
         repeat(400) {
             val buf = FloatArray(2 * size) { seed = seed * 1103515245 + 12345; ((seed ushr 8) and 0xffff) / 2048f - 16f }
-            FullScale.process(buf, size)
+            FullScale(48_000).process(buf, size)
             assertTrue(buf.all { abs(it) <= 1f })
             size = size * 3 % 1021 + 1
         }
         val quiet = FloatArray(2 * 4800) { 0.99f * sin(it * 0.01f) }
         val copy = quiet.copyOf()
-        FullScale.process(quiet, 4800)
+        FullScale(48_000).process(quiet, 4800)
         assertArrayEquals(copy, quiet, 0f)
     }
 

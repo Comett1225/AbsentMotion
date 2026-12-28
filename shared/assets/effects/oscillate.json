@@ -4,7 +4,7 @@
  "category": "move",
  "since": "3.0.0",
  "native": true,
- "description": "Moves the layer back and forth along an angle, in depth or round in an orbit.",
+ "description": "Moves the layer back and forth along an angle, in depth, round in an orbit or around in 3D.",
  "params": [
   {
    "id": "direction",
@@ -14,7 +14,8 @@
    "options": [
     "Angle",
     "Depth",
-    "Orbit"
+    "Orbit",
+    "Orbit 3D"
    ]
   },
   {

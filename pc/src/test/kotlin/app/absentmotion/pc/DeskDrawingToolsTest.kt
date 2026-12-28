@@ -1,5 +1,6 @@
 package app.absentmotion.pc
 
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
@@ -29,6 +30,7 @@ import app.absentmotion.editor.PointMode
 import app.absentmotion.editor.Pressure
 import app.absentmotion.editor.pointContours
 import app.absentmotion.editor.startFreehand
+import app.absentmotion.editor.leaveDrawing
 import app.absentmotion.editor.startVectorDrawing
 import app.absentmotion.model.Contour
 import app.absentmotion.model.DrawTool
@@ -187,6 +189,35 @@ class DeskDrawingToolsTest {
         pick(DrawTool.Brush); pressure = Pressure.Stylus
         pick(DrawTool.Pen); resize(10f); settings.hardness = 1f; settings.smoothing = 0f; pressure = Pressure.Off
         recolour(0xFFE53935.toInt())
+    }
+
+    @Test fun zoomingTheDrawingCanvasIsNotFoughtByTheEditorBehindIt() {
+        runSkikoComposeUiTest(size = Size(1280f, 800f)) {
+            val app = DeskAppState()
+            setContent { DeskApp(app) }
+            open(app)
+            val editor = app.editor!!
+            val behind = runOnIdle { editor.previewView!!.surfaceWidth }
+            runOnIdle { editor.startFreehand() }
+            mainClock.advanceTimeBy(2000)
+            mainClock.autoAdvance = false
+            repeat(3) {
+                val before = runOnIdle { editor.engine.setView(editor.previewView!!) }
+                runOnIdle { editor.zoomStep(true) }
+                mainClock.advanceTimeBy(48)
+                runOnIdle {
+                    val last = editor.previewView!!
+                    val views = editor.engine.setView(last) - before - 1
+                    assertEquals("one view for each zoom step", 1L, views)
+                    assertTrue(last.surfaceWidth != behind)
+                }
+            }
+            mainClock.autoAdvance = true
+            ImageIO.write(onAllNodes(isRoot()).onLast().captureToImage().toAwtImage(), "png", shots.resolve("zoom-after.png"))
+            runOnIdle { editor.leaveDrawing() }
+            mainClock.advanceTimeBy(1000)
+            runOnIdle { assertEquals("the editor takes its view back", behind, editor.previewView!!.surfaceWidth) }
+        }
     }
 
     @Test fun freehandKeysChangeTheBrushAndZoomTheCanvas() {

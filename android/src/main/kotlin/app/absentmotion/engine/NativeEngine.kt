@@ -175,13 +175,7 @@ class NativeEngine(internal val backend: Backend) : AutoCloseable {
         fun effectPicture(name: String, png: ByteArray) = nativeEffectPicture(name.toByteArray(), png)
 
         fun usePipelineCache(cacheDir: java.io.File, version: Int) {
-            val dir = java.io.File(cacheDir, "gpu-$version")
-            cacheDir.listFiles { f -> f.isDirectory && f.name.startsWith("gpu-") && f != dir }?.forEach { it.deleteRecursively() }
-            val files = dir.listFiles().orEmpty()
-            files.filter { ".tmp" in it.name }.forEach { it.delete() }
-            val programs = files.filter { it.name.startsWith("p") && ".tmp" !in it.name }.sortedByDescending { it.lastModified() }
-            var kept = 0L
-            for (file in programs) { kept += file.length(); if (kept > 32L shl 20) file.delete() }
+            val dir = pipelineCacheDir(cacheDir, version, android.os.Build.FINGERPRINT.orEmpty())
             if (dir.isDirectory || dir.mkdirs()) nativeSetPipelineDir(dir.absolutePath)
         }
 
@@ -257,4 +251,15 @@ class NativeEngine(internal val backend: Backend) : AutoCloseable {
                                                       parts: IntArray?, skinInts: IntArray?, skinFloats: FloatArray?, surfaces: FloatArray?): Boolean
         @JvmStatic private external fun nativeModelJoints(engine: Long, layerId: Long, timeMs: Double): FloatArray?
     }
+}
+
+internal fun pipelineCacheDir(cacheDir: java.io.File, version: Int, system: String): java.io.File {
+    val dir = java.io.File(cacheDir, "gpu-$version-${Integer.toHexString(system.hashCode())}")
+    cacheDir.listFiles { f -> f.isDirectory && f.name.startsWith("gpu-") && f != dir }?.forEach { it.deleteRecursively() }
+    val files = dir.listFiles().orEmpty()
+    files.filter { ".tmp" in it.name }.forEach { it.delete() }
+    val programs = files.filter { it.name.startsWith("p") && ".tmp" !in it.name }.sortedByDescending { it.lastModified() }
+    var kept = 0L
+    for (file in programs) { kept += file.length(); if (kept > 32L shl 20) file.delete() }
+    return dir
 }

@@ -23,6 +23,8 @@
 #include "text.h"
 #include "drawing.h"
 #include "numbers.h"
+#include "src/core/SkCanvasPriv.h"
+#include "src/core/SkDevice.h"
 
 namespace am {
 
@@ -948,17 +950,21 @@ static double PickedTime(const Retiming& r, float frame) {
     return std::floor((2 * (f - count * std::floor(f / count)) + 1) * 500 / fps);
 }
 
-static double LabelFrame(const Layer& group, double at) {
-    const Retiming& r = group.retiming;
+static const std::vector<float>* HeldFrame(const Layer& group, double at, double* since) {
     const double length = std::max(1, group.endTime - group.startTime);
     const std::vector<float>* held = &group.frame.value;
-    double since = group.startTime;
+    *since = group.startTime;
     for (const Keyframe& key : group.frame.keys) {
         const double ms = group.startTime + key.t * length;
         if (held != &group.frame.value && ms > at) break;
         held = &key.v;
-        since = ms;
+        *since = ms;
     }
+    return held;
+}
+
+static double LabelFrame(const Layer& group, const std::vector<float>* held, double since, double at) {
+    const Retiming& r = group.retiming;
     if (held->size() < 2 || !((*held)[1] > 0.5f) || !std::isfinite((*held)[0])) return -1;
     const double fps = r.fps > 0 ? r.fps : 30;
     const int count = (int)std::floor(std::max(0, r.length) * fps / 1000 + 1e-9) + 1;
@@ -975,9 +981,13 @@ double NestedTime(const Layer& group, double timeMs) {
         const int fps = std::max(1, group.retiming.hostFps);
         const long long ms = (long long)std::floor(group.steppedMs(timeMs));
         const double at = (4.0 * (((ms + 1) * fps + 999) / 1000 - 1) + 3) * 250 / fps;
-        if (const double label = LabelFrame(group, at); label >= 0) return PickedTime(group.retiming, (float)label);
-        const float t = group.endTime > group.startTime ? (float)((at - group.startTime) / (group.endTime - group.startTime)) : 0.0f;
-        return PickedTime(group.retiming, group.frame.get(0, t, 0));
+        double since;
+        const std::vector<float>* held = HeldFrame(group, at, &since);
+        if (held->size() < 2 || !((*held)[1] > 2.5f)) {
+            if (const double label = LabelFrame(group, held, since, at); label >= 0) return PickedTime(group.retiming, (float)label);
+            const float t = group.endTime > group.startTime ? (float)((at - group.startTime) / (group.endTime - group.startTime)) : 0.0f;
+            return PickedTime(group.retiming, group.frame.get(0, t, 0));
+        }
     }
     double at = group.steppedMs(timeMs);
     if (group.leads) at = std::max(at, std::min(at + 500.0 / std::max(1, group.retiming.hostFps) - 1, group.endTime - 1.0));
@@ -1283,6 +1293,13 @@ ShownScale::ShownScale(const SkMatrix& canvas) : before(gShownScale) {
     gShownScale *= canvas.hasPerspective() ? (float)INFINITY : std::max(1.0f, canvas.getMaxScale());
 }
 ShownScale::~ShownScale() { gShownScale = before; }
+
+SkRect ShownHere(SkCanvas* canvas) {
+    const SkDevice* device = SkCanvasPriv::TopDevice(canvas);
+    SkMatrix back;
+    if (!device || !canvas->getTotalMatrix().hasPerspective() || device->localToDevice().hasPerspective() || !device->localToDevice().invert(&back)) return canvas->getLocalClipBounds();
+    return back.mapRect(SkRect::Make(device->devClipBounds()).makeOutset(1, 1));
+}
 
 float LargestPicture(SkCanvas* canvas) {
     static thread_local float largest = 16384;

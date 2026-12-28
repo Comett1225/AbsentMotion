@@ -59,7 +59,10 @@ import app.absentmotion.ai.withoutAiMark
 import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.HistoryNote
 import app.absentmotion.editor.goTo
+import app.absentmotion.editor.orderAdded
+import app.absentmotion.editor.startsTogether
 import app.absentmotion.i18n.text
+import app.absentmotion.ui.adaptive.deskLayout
 import app.absentmotion.ui.editor.effects.AiProgressDialog
 import app.absentmotion.ui.editor.effects.AiSmoothDialog
 import app.absentmotion.ui.theme.Am
@@ -120,10 +123,13 @@ private fun HistoryNoteRow(state: EditorState, note: HistoryNote) {
     val fling = with(density) { FLING_DP.dp.toPx() }
     val close = { state.historyNotes.remove(note); Unit }
     val go = { note.back?.let(state::stepTo) ?: note.spot?.let(state::goTo); close() }
+    val added = note.added.isNotEmpty()
+    val gone = added && note.added.count { state.scene.layer(it) != null } < 2
+    LaunchedEffect(gone) { if (gone) close() }
     LaunchedEffect(held) {
         shown = true
         if (held) return@LaunchedEffect
-        delay(if (note.back != null) BACK_SHOWN_MS else SHOWN_MS)
+        delay(if (note.back != null || added) BACK_SHOWN_MS else SHOWN_MS)
         shown = false
         delay(FADE_MS)
         close()
@@ -131,12 +137,12 @@ private fun HistoryNoteRow(state: EditorState, note: HistoryNote) {
     val goLabel = stringResource(R.string.history_go_to_change)
     val closeLabel = stringResource(R.string.action_close)
     AnimatedVisibility(shown, enter = fadeIn() + slideInVertically { it }, exit = fadeOut() + slideOutVertically { it / 2 }) {
-        Row(Modifier.widthIn(max = 280.dp)
+        Row(Modifier.widthIn(max = if (added) 340.dp else 280.dp)
             .pointerInput(note.faint) {
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false)
                     held = true
-                    var tap = !note.faint
+                    var tap = !note.faint && !added
                     while (true) {
                         val event = awaitPointerEvent(PointerEventPass.Initial)
                         val change = event.changes.firstOrNull { it.id == down.id }
@@ -156,11 +162,15 @@ private fun HistoryNoteRow(state: EditorState, note: HistoryNote) {
             .semantics(mergeDescendants = true) {
                 liveRegion = LiveRegionMode.Polite
                 customActions = listOf(CustomAccessibilityAction(closeLabel) { close(); true })
-                if (!note.faint) onClick(goLabel) { go(); true }
+                if (!note.faint && !added) onClick(goLabel) { go(); true }
             }
             .graphicsLayer { translationY = pull; alpha = 1f - (pull / (away * 3)).coerceIn(0f, 1f) }
-            .clip(RoundedCornerShape(18.dp)).background(Color(if (note.faint) 0x99222222 else 0xE6222222))
-            .padding(horizontal = 14.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            .then(if (added) Modifier.padding(bottom = if (deskLayout) 0.dp else 54.dp) else Modifier.clip(RoundedCornerShape(18.dp)).background(Color(if (note.faint) 0x99222222 else 0xE6222222))
+            .padding(horizontal = 14.dp, vertical = 8.dp)), verticalAlignment = Alignment.CenterVertically) {
+            if (added) {
+                AddOrderNames(!state.scene.startsTogether(note.added)) { state.orderAdded(note.added, it) }
+                return@Row
+            }
             if (!note.faint) Icon(if (note.back != null || note.text.id == app.absentmotion.R.string.history_undid) ChromeIcons.Undo else ChromeIcons.Redo, null, Modifier.size(16.dp), tint = Am.OnDark)
             Text(note.text.text(), Modifier.padding(start = if (note.faint) 0.dp else 8.dp), color = if (note.faint) Am.OnDarkDim else Am.OnDark, fontSize = 13.sp, maxLines = if (note.faint) 2 else 1, overflow = TextOverflow.Ellipsis)
         }

@@ -379,7 +379,7 @@ private fun Page(
                 SettingsSection.Editor -> {
                     Appear(1) { SettingsBubble { Column(Modifier.padding(vertical = 4.dp)) { EditorBehaviorRows(settings) } } }
                     Appear(2) { SettingsBubble { Column(Modifier.padding(vertical = 6.dp)) { EditorEmojiRow(settings) } } }
-                    Appear(3) { SettingsBubble { Column(Modifier.padding(vertical = 4.dp)) { EditorNewRows(settings) } } }
+                    Appear(3) { SettingsBubble { Column(Modifier.padding(vertical = 4.dp)) { EditorNewRows(settings); Divider(16.dp); CenterPositionRow(settings) } } }
                 }
                 SettingsSection.Playback -> {
                     Appear(1) { SettingsBubble { Column(Modifier.padding(vertical = 6.dp)) { PreviewRows(settings) } } }

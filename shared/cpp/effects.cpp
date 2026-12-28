@@ -2592,6 +2592,17 @@ bool EffectRuntime::behind(const Layer& layer) const {
     });
 }
 
+bool EffectRuntime::onlyGlows(const Layer& layer) const {
+    bool glows = false;
+    for (const LayerEffect& e : layer.effects) {
+        if (e.hidden) continue;
+        if (e.id == "absent.glow") glows = true;
+        else if (e.id == bones::kId || scenes3d::IsEffect(e.id) || pieces3d::IsEffect(e.id) || e.id == kLift) return false;
+        else if (const Definition* d = find(e.id); d && d->backdrop) return false;
+    }
+    return glows;
+}
+
 int EffectRuntime::glow(const Layer& layer, double timeMs) const {
     int mode = 0;
     for (const LayerEffect& e : layer.effects) {
@@ -3589,11 +3600,11 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
     const bool deep = layer.projected || canvas->getTotalMatrix().hasPerspective();
     const float largest = std::min(LargestPicture(canvas), 16384.0f);
     if (lit ? deep : layer.projected && wrapAt != layer.effects.end()) {
-        SkRect plane = canvas->getLocalClipBounds();
+        SkRect plane = ShownHere(canvas);
         if (plane.intersect(frame.makeOutset(frame.width() / 2, frame.height() / 2))) frame.join(plane);
     } else if (layer.projected && layer.kind == "embedScene") {
         SkRect content = DrawnBounds(layer, timeMs, placed);
-        if (content.isFinite() && content.intersect(canvas->getLocalClipBounds()) && content.intersect(frame.makeOutset(frame.width(), frame.height()))) {
+        if (content.isFinite() && content.intersect(ShownHere(canvas)) && content.intersect(frame.makeOutset(frame.width(), frame.height()))) {
             const auto fit = [&](float from, float to, float* low, float* high) {
                 const float before = std::max(from - *low, 0.0f), after = std::max(*high - to, 0.0f), room = std::max(largest - 8 - (to - from), 0.0f);
                 const float part = before + after > room ? room / (before + after) : 1;
@@ -3610,7 +3621,7 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
     const bool close = vast && zooms(true);
     bool plain = true;
     if (vast || (!sharp && even && ds > 1.001f && tZoom == 1 && !FastShutterBlur() && !InsideGroup() && !layer.projected && zooms(false))) {
-        SkRect need = vast ? frame : area, shown = canvas->getLocalClipBounds(), wanted = shown, all = shown;
+        SkRect need = vast ? frame : area, shown = ShownHere(canvas), wanted = shown, all = shown;
         if (vast && !shown.intersect(WorldView() ? shown : frame)) return true;
         bool known = true, inPlace = !layer.passed;
         for (auto it = layer.effects.rbegin(); known && it != layer.effects.rend(); ++it) {
@@ -3661,7 +3672,7 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
         canvas->restore();
         return done;
     }
-    tVisible = canvas->getLocalClipBounds();
+    tVisible = ShownHere(canvas);
     tNearFrame = false;
     tDeep = deep;
     const bool wide = layer.id == tWideLayer && !(wrapAt != layer.effects.end() && Bent(layer, when, timeMs));
@@ -3695,7 +3706,7 @@ bool EffectRuntime::draw(SkCanvas* canvas, const Scene& scene, const Layer& laye
         tDeep = deep;
         return this->chain(std::forward<decltype(args)>(args)...);
     };
-    SkRect bounds = WorldView() ? canvas->getLocalClipBounds() : frame;
+    SkRect bounds = WorldView() ? ShownHere(canvas) : frame;
     if (WorldView() && deep && !bounds.intersect(frame.makeOutset(frame.width() / 2, frame.height() / 2))) bounds = frame;
     std::vector<int> lifts;
     for (size_t i = 0; i < layer.effects.size(); i++) {

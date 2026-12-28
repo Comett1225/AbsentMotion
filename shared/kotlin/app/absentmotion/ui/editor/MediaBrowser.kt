@@ -9,6 +9,7 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -65,6 +66,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.absentmotion.R
 import app.absentmotion.editor.EditorState
+import app.absentmotion.editor.addsInRow
+import app.absentmotion.editor.chooseOrder
 import app.absentmotion.export.ExportKind
 import app.absentmotion.i18n.Ltr
 import app.absentmotion.media.DeviceMedia
@@ -72,6 +75,7 @@ import app.absentmotion.platform.BackHandler
 import app.absentmotion.ui.HoldName
 import app.absentmotion.ui.theme.Am
 import app.absentmotion.ui.theme.Presence
+import app.absentmotion.ui.theme.presence
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -149,7 +153,7 @@ internal fun MediaBrowser(state: EditorState, library: AddLibrary) {
             if (wide || at < 0) return@LaunchedEffect
             withFrameNanos { }
             val layout = grid.layoutInfo
-            if (layout.visibleItemsInfo.none { it.index == at && it.offset.y >= 0 && it.offset.y + it.size.height <= layout.viewportEndOffset }) grid.animateScrollToItem(at)
+            if (layout.visibleItemsInfo.none { it.index == at && it.offset.y >= 0 && it.offset.y + it.size.height <= layout.viewportEndOffset - layout.afterContentPadding }) grid.animateScrollToItem(at)
         }
         Column(Modifier.fillMaxSize()) {
             Header(
@@ -170,10 +174,13 @@ internal fun MediaBrowser(state: EditorState, library: AddLibrary) {
                         }
                     }
                     SearchField(search, { search = it }, Modifier.padding(horizontal = 10.dp).fillMaxWidth().height(38.dp), hint = stringResource(R.string.mediatab_search_hint))
-                    LazyVerticalGrid(GridCells.Adaptive(96.dp), Modifier.fillMaxWidth().weight(1f).padding(top = 6.dp), grid) {
-                        items(files, key = { it.uri.toString() }) { file ->
-                            MediaTile(file, chosen.indexOfFirst { it.uri == file.uri } + 1, library, Modifier.fillMaxWidth(), !state.addingMedia, state.settings.vibration) { tap(file) }
+                    Box(Modifier.fillMaxWidth().weight(1f).padding(top = 6.dp)) {
+                        LazyVerticalGrid(GridCells.Adaptive(96.dp), Modifier.fillMaxSize(), grid, PaddingValues(bottom = if (chosen.size > 1) 58.dp else 0.dp)) {
+                            items(files, key = { it.uri.toString() }) { file ->
+                                MediaTile(file, chosen.indexOfFirst { it.uri == file.uri } + 1, library, Modifier.fillMaxWidth(), !state.addingMedia, state.settings.vibration) { tap(file) }
+                            }
                         }
+                        Presence(chosen.size > 1) { AddOrderNames(state.addsInRow(), Modifier.align(Alignment.BottomCenter).presence().padding(8.dp), state::chooseOrder) }
                     }
                     if (files.isEmpty() && query.isNotBlank()) NoMatches(query, R.string.search_no_photos_or_videos, Modifier.fillMaxWidth().height(96.dp))
                     if (!wide) stage(Modifier.fillMaxWidth().height(tall * 0.4f))

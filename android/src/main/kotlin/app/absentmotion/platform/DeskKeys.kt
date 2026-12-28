@@ -27,7 +27,7 @@ object DeskKeys {
         if (DeskTyping.active > 0 || modal(state)) return false
         val action = DeskShortcuts.find(DeskShortcuts.chord(event)) { !it.global } ?: return false
         if (state.drawing is app.absentmotion.editor.PointMode && action !in DeskShortcuts.pointModeKeys) return false
-        if (event.nativeKeyEvent.repeatCount > 0 && !action.repeats) return true
+        if (event.nativeKeyEvent.repeatCount > 0 && !DeskShortcuts.repeats(state, action)) return true
         return DeskShortcuts.run(state, action, close)
     }
 

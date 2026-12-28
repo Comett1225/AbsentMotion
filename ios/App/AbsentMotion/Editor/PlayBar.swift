@@ -41,7 +41,10 @@ struct PlayButton: View {
     var body: some View {
         let settings = state.settings, active = state.playing || state.countInRemaining > 0
         return Press(tr(active ? R.play_pause : R.play_play), long: { options = true }, action: { state.togglePlayback() }) { Icon(active ? ChromeIcons.shared.Pause : settings.loopingPlay && loops ? ChromeIcons.shared.PlayRepeat : ChromeIcons.shared.Play, 24).fill() }
-            .overlay(alignment: .topTrailing) { if settings.countIn != 0 || settings.playbackSpeed != 4 { Circle().fill(Am.Accent).box(6).padding(3) } }
+            .overlay(alignment: .topTrailing) {
+                if let speed = state.shuttleLabel { label(speed, 10, Am.Accent, .bold).fixedSize() }
+                else if settings.countIn != 0 || settings.playbackSpeed != 4 { Circle().fill(Am.Accent).box(6).padding(3) }
+            }
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame = $0 }
             .layer(options) {
                 Popup(at: frame) { options = false } content: {

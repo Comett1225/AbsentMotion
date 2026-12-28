@@ -13,8 +13,8 @@ import app.absentmotion.model.withEffect
 import app.absentmotion.model.withEffectProperty
 import app.absentmotion.editor.EditorState
 import app.absentmotion.editor.addAudio
+import app.absentmotion.editor.addsInRow
 import app.absentmotion.editor.inARow
-import app.absentmotion.model.tracksTimeline
 import app.absentmotion.editor.keepCopy
 import app.absentmotion.editor.copyLater
 import app.absentmotion.i18n.AppText
@@ -129,7 +129,7 @@ internal suspend fun EditorState.addPictures(context: Context, uris: List<Uri>) 
     addEach(uris) { addPicked(context, it) }
 }
 
-internal suspend fun <T> EditorState.addEach(items: List<T>, add: suspend (T) -> Unit) {
+internal suspend fun <T> EditorState.addEach(items: List<T>, sounds: Boolean = false, offer: Boolean = true, add: suspend (T) -> Unit) {
     val fresh = ArrayList<Long>()
     addingMedia = true
     try {
@@ -139,21 +139,20 @@ internal suspend fun <T> EditorState.addEach(items: List<T>, add: suspend (T) ->
             scene.layers.mapNotNullTo(fresh) { layer -> layer.id.takeIf { it !in before } }
         }
     } finally { addingMedia = false }
-    if (items.size > 1 && project.tracksTimeline) edit { it.inARow(fresh) }
+    if (items.size < 2 || fresh.size < 2) return
+    if (addsInRow(sounds)) edit { it.inARow(fresh) }
+    if (offer) offerOrder(fresh)
 }
 
 internal suspend fun EditorState.addSounds(context: Context, uris: List<Uri>) {
     keepAccess(context, uris)
-    addingMedia = true
-    try {
-        for (uri in uris) {
-            val declared = audioDeclaration(context, uri)
-            val media = if (declared == null) null else keepCopy(context, declared)
-            if (media != null && app.absentmotion.editor.inCache(context, media.uri)) continue
-            if (media == null || media.duration <= 0) Toast.makeText(context, mediaTroubleOf(context, uri) ?: AppText.get(R.string.library_err_unsupported_type), Toast.LENGTH_LONG).show()
-            else addAudio(media)
-        }
-    } finally { addingMedia = false }
+    addEach(uris, sounds = true) { uri ->
+        val declared = audioDeclaration(context, uri)
+        val media = if (declared == null) null else keepCopy(context, declared)
+        if (media != null && app.absentmotion.editor.inCache(context, media.uri)) return@addEach
+        if (media == null || media.duration <= 0) Toast.makeText(context, mediaTroubleOf(context, uri) ?: AppText.get(R.string.library_err_unsupported_type), Toast.LENGTH_LONG).show()
+        else addAudio(media)
+    }
 }
 
 internal suspend fun EditorState.keepPickedCopy(context: Context, media: MediaDeclaration, alwaysCopy: Boolean): MediaDeclaration? =

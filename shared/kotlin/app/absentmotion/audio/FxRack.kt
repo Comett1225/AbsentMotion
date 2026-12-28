@@ -1,5 +1,7 @@
 package app.absentmotion.audio
 
+import kotlin.math.max
+import kotlin.math.exp
 import java.io.Closeable
 import kotlin.math.abs
 
@@ -47,11 +49,33 @@ private class NativeChain(private val kinds: IntArray, private var handle: Long)
     }
 }
 
-internal object FullScale : ClipFx {
+internal class FullScale(rate: Int) : ClipFx {
+    private val release = exp(-10.0 / rate)
+    private val hold = rate / 40
+    private var held = 0
+    private var gain = 1.0
     override fun fits(spec: FxSpec) = false
     override fun set(values: FloatArray) {}
-    override fun process(buf: FloatArray, frames: Int) { for (i in 0 until 2 * frames) buf[i] = buf[i].coerceIn(-1f, 1f) }
-    override fun reset() {}
+    override fun process(buf: FloatArray, frames: Int) {
+        for (i in 0 until frames) {
+            if (held > 0) held-- else if (gain < 1.0) {
+                gain = 1.0 - (1.0 - gain) * release
+                if (gain > 0.999) gain = 1.0
+            }
+            val left = buf[2 * i]
+            val right = buf[2 * i + 1]
+            val peak = max(abs(left), abs(right))
+            if (peak * gain >= 0.999 && peak > 1f) {
+                gain = minOf(gain, 1.0 / peak)
+                held = hold
+            }
+            if (gain < 1.0) {
+                buf[2 * i] = (left * gain).toFloat().coerceIn(-1f, 1f)
+                buf[2 * i + 1] = (right * gain).toFloat().coerceIn(-1f, 1f)
+            }
+        }
+    }
+    override fun reset() { gain = 1.0; held = 0 }
     override fun close() {}
 }
 

@@ -132,7 +132,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
     private val holds = VideoHolds()
     private data class Request(
         val scene: Scene, val timeMs: Int, val playing: Boolean,
-        val smoothing: Smoothing = Smoothing(), val fps: Int = 0, val warm: Boolean = false,
+        val smoothing: Smoothing = Smoothing(), val fps: Int = 0, val warm: Boolean = false, val backwards: Boolean = false,
     ) { val born = System.nanoTime(); var alone = false }
 
     init {
@@ -155,9 +155,9 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
     private var proxiesFor: Any? = null
     private var proxySettings = -1
 
-    fun update(scene: Scene, timeMs: Int, playing: Boolean = false) {
+    fun update(scene: Scene, timeMs: Int, playing: Boolean = false, backwards: Boolean = false) {
         if (closed) return
-        val next = Request(scene, timeMs, playing, warm = app.absentmotion.engine.NativeEngine.nativeMemoryState() < 2)
+        val next = Request(scene, timeMs, playing, warm = !(playing && backwards) && app.absentmotion.engine.NativeEngine.nativeMemoryState() < 2, backwards = playing && backwards)
         if (latest == next) return
         latest = next
         if (!paused) requests.trySend(next)
@@ -464,7 +464,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
                 return
             }
             trailing = true
-            val ahead = if (request.playing) (leadMs * (sample.track.timeAt(request.timeMs.toDouble(), false)?.rate ?: 1.0)).toInt() else 0
+            val ahead = if (request.playing && !request.backwards) (leadMs * (sample.track.timeAt(request.timeMs.toDouble(), false)?.rate ?: 1.0)).toInt() else 0
             fun stamp(ms: Int) = source.wantedPts(layer.videoTimeUs(ms, sample.scene))
             val shown = publishedPts ?: stamp(sample.timeMs.toInt())
             val missing = engine.videoTrail(uri, id, shown, LongArray(times.size) { stamp(times[it] + ahead) }, layer.feedbackStep(sample.timeMs, sample.scene), exact)
@@ -515,7 +515,7 @@ class VideoLibrary(context: Context, private val engine: EngineThread) {
                 return source
             }
             if (exact && request.smoothing.active && mixed(source, request, sample)) return source
-            val ahead = if (request.playing) leadMs * (sample.track.timeAt(request.timeMs.toDouble(), false)?.rate ?: 1.0) else 0.0
+            val ahead = if (request.playing && !request.backwards) leadMs * (sample.track.timeAt(request.timeMs.toDouble(), false)?.rate ?: 1.0) else 0.0
             val time = layer.videoTimeUs(minOf(sample.timeMs + ahead, maxOf(sample.timeMs, layer.endTime - 1.0)).toInt(), sample.scene)
             val pts = source.wantedPts(time)
             val largeEnough = !publishedSmall || request.playing && System.nanoTime() - publishedAt < SMALL_KEEP_NS

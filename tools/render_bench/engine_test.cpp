@@ -596,6 +596,23 @@ void GlassInAGroup() {
 }
 #endif
 
+void OrbitInDepth() {
+    const auto red = [](const std::string& phase) {
+        const std::string circle = "<shape id=\"2\" startTime=\"0\" endTime=\"4000\" fillType=\"color\" s=\".circle\"><transform><location value=\"100,100,0\"/></transform><fillColor value=\"#ffff0000\"/>"
+            "<property name=\"size\" type=\"vec2\" value=\"40,40\"/><effect id=\"absent.oscillate\"><property name=\"direction\" type=\"float\" value=\"3\"/><property name=\"angle\" type=\"float\" value=\"0\"/>"
+            "<property name=\"frequency\" type=\"float\" value=\"0\"/><property name=\"phase\" type=\"float\" value=\"" + phase + "\"/><property name=\"magnitude\" type=\"float\" value=\"60\"/></effect></shape>";
+        const std::string box = "<shape id=\"1\" startTime=\"0\" endTime=\"4000\" fillType=\"color\" s=\".rect\"><transform><location value=\"100,100,0\"/></transform><fillColor value=\"#ff0000ff\"/>"
+            "<property name=\"size\" type=\"vec2\" value=\"80,80\"/></shape>";
+        const std::vector<uint8_t> px = Part("<scene width=\"200\" height=\"200\" fps=\"30\" totalTime=\"4000\">" + box + circle + "</scene>", 0, 0, 200, 200);
+        int n = 0;
+        for (size_t i = 0; i + 3 < px.size(); i += 4) n += px[i] > 200 && px[i + 2] < 60;
+        return n;
+    };
+    const int side = red("0"), back = red("0.5"), front = red("1.5");
+    std::printf("orbit in depth: beside %d, behind %d, in front %d\n", side, back, front);
+    Expect(side > 1000 && back == 0 && front > side * 1.05, "Oscillate, Orbit 3D: hidden behind the layer below, larger in front of it");
+}
+
 void ShakesOnTheProcessor() {
     const auto steps = [](const std::string& keys) {
         int drawn = 0;
@@ -935,6 +952,7 @@ int main() {
     TilesOfAMovingLayer();
     RasterTransformOfAMovingLayer();
 #endif
+    OrbitInDepth();
     ShakesOnTheProcessor();
     HugeNumbers();
     ShadowsOfLights();

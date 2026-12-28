@@ -204,7 +204,12 @@ struct MediaPickBar: View {
             if !picks.isEmpty {
                 HStack {
                     Press(tr(R.structure_cancel_selection), action: { MediaPerms.shared.clear(library: library) }) { Icon(ChromeIcons.shared.CloseThick, 18, Am.OnDark).box(40) }
-                    Spacer()
+                    GeometryReader { space in
+                        if picks.count > 1 && space.size.width >= 28 {
+                            AddOrderIcons(row: state.addsInRow(sounds: false), room: space.size.width) { state.chooseOrder(row: $0) }
+                        }
+                    }
+                    .frame(height: 36).padding(.trailing, 6)
                     Press(enabled: !state.addingMedia, action: {
                         if let scope { state.addDeviceMedia(context: Droid.context, scope: scope, files: picks, cuts: [:]) }
                         MediaPerms.shared.clear(library: library)
@@ -218,5 +223,48 @@ struct MediaPickBar: View {
             }
         }
         .animation(.fast, value: picks.isEmpty)
+    }
+}
+
+private struct AddOrderIcons: View {
+    let row: Bool
+    let room: CGFloat
+    let pick: (Bool) -> Void
+
+    var body: some View {
+        let both = room >= 80
+        HStack(spacing: 0) {
+            ForEach(both ? [false, true] : [row], id: \.self) { entry in
+                let active = both && entry == row
+                Press(tr(entry ? R.structure_in_a_row : R.structure_same_time), action: { pick(both ? entry : !row) }) {
+                    Icon(entry ? SelectionIcons.shared.InARow : SelectionIcons.shared.SameTime, 20, active ? Am.OnAccent : Am.OnDark).box(both ? 40 : min(room, 36), 36)
+                        .background(active ? Am.Accent : .clear, in: Capsule())
+                }
+                .accessibilityAddTraits(entry == row ? .isSelected : [])
+            }
+        }
+        .background(Am.Field, in: Capsule())
+    }
+}
+
+struct AddOrderNames: View {
+    let row: Bool
+    let pick: (Bool) -> Void
+
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach([false, true], id: \.self) { entry in
+                let active = entry == row, tint = active ? Am.OnAccent : .white
+                Press(scale: 0.96, action: { pick(entry) }) {
+                    HStack(spacing: 6) {
+                        Icon(entry ? SelectionIcons.shared.InARow : SelectionIcons.shared.SameTime, 18, tint)
+                        label(tr(entry ? R.structure_in_a_row : R.structure_same_time), 13, tint).lineLimit(2)
+                    }
+                    .padding(.horizontal, 10).frame(height: 36).background(active ? Am.Accent : .clear, in: Capsule())
+                }
+                .accessibilityLabel(tr(entry ? R.structure_in_a_row : R.structure_same_time)).accessibilityAddTraits(active ? .isSelected : [])
+            }
+        }
+        .padding(3).background(Color(argb: Int32(bitPattern: 0xE6222222)), in: Capsule())
     }
 }

@@ -36,6 +36,8 @@ Your photos and videos, newest first, in a grid. Tap one to add it, sized to fit
 - **Search** looks through the grid ("Search photos and videos").
 - SVG files from your gallery also show up here.
 
+To add several files, press and hold one, then tap the others. Before you tap **Add**, choose **At the same time** or **One after another**. **Browse** shows the same choice. Files picked with **From Files** get it in a note after they are added. The app remembers what you chose.
+
 ![The Media tab: View All (1), the album list (2), Camera (3) and Search (4).](img/add-media.webp)
 
 The first time, Android asks for permission to see your photos and videos. On Android 14 and newer you can allow only the ones you pick. By default the app keeps a copy of added media inside the project, so the project still works if you delete the original later.

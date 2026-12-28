@@ -264,6 +264,8 @@ internal object Updater {
 
     fun files(context: Context) = updateFiles(context.cacheDir, context.noBackupFilesDir)
 
+    fun signedLatest(source: UpdateSource, http: TrustedHttp, latest: String): Release? = null
+
     private fun tries(context: Context) = File(context.noBackupFilesDir, "update-tries.txt")
 
     fun reveal(): Boolean {

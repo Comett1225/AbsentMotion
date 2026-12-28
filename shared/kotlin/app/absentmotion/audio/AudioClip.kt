@@ -57,7 +57,7 @@ internal class AudioClip(layer: Layer, val uri: String, private val track: Layer
 
     val startMs = track?.startMs ?: layer.startTime
     val endMs = track?.endMs ?: (layer.endTime + 1)
-    private val nestedWindow = track?.linearAudioWindow()
+    private val nestedWindow = track?.linearAudioWindow(heard = true)
     private val audioStart = nestedWindow?.first ?: startMs.toDouble()
     val audioEnd = nestedWindow?.second ?: endMs.toDouble()
 

@@ -194,12 +194,12 @@ class SpriteTimePad(val state: EditorState, layer: Layer, recording: Boolean, la
     override fun draw(scope: DrawScope) = scope.drawSpriteTime(state, layer, recording)
 }
 
-class FrameThumb(val layer: Layer, val frame: Int, val engine: EngineThread) {
+class FrameThumb(val layer: Layer, val frame: Int, val engine: EngineThread, private val px: Int) {
     var picture by mutableStateOf<UIImage?>(null)
         private set
     private val logic = Logic {
         val inner = layer.nested?.node
-        picture = if (inner == null) null else rememberShapePicture(frameNode(inner, frame), 0xFF000000.toInt(), engine)?.picture()
+        picture = if (inner == null) null else rememberShapePicture(frameNode(inner, frame), 0xFF000000.toInt(), engine, px)?.picture()
     }
 
     fun start() { logic.start() }

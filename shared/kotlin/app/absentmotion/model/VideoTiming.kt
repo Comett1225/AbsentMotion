@@ -275,7 +275,8 @@ private fun Layer.extendedNested(oldStart: Int, oldEnd: Int, oldCut: Int, childM
     val inner = nested ?: return this
     if (kind != "embedScene" || link != null || startTime >= oldStart && endTime <= oldEnd) return this
     if (node.children.any { it.name == "ai" && it["type"] == "video" }) return this
-    if (node.child("frame") != null || remapped) return this
+    val picks = node.child("frame")
+    if (picks != null && !picks.ownsTime || remapped) return this
     val method = inner.retime
     if (method != "off" && !(method == "freeze" && inner.retimeIn == 0 && inner.retimeOut == 0)) return this
     val speed = if (method == "off") (node.child("speedMap")?.valueAt(0f)?.toDoubleOrNull() ?: node["speed"]?.toDoubleOrNull())?.takeIf { it > 0 && it.isFinite() } ?: 1.0 else 1.0
@@ -288,7 +289,8 @@ private fun Layer.extendedNested(oldStart: Int, oldEnd: Int, oldCut: Int, childM
         if (shift > 0) {
             total += shift
             children = children.map { child ->
-                if (child.name !in Scene.LAYER_TAGS) child
+                if (picks != null && child.name == "bookmark") child.with("t", "${(child["t"]?.toIntOrNull() ?: 0) + shift}")
+                else if (child.name !in Scene.LAYER_TAGS) child
                 else {
                     val item = Layer(child)
                     val shifted = item.movedTo(item.startTime + shift)
@@ -302,7 +304,7 @@ private fun Layer.extendedNested(oldStart: Int, oldEnd: Int, oldCut: Int, childM
     val innerScene = Scene(inner.node.with("totalTime", "$total").copy(children = children))
     val neededEnd = ((nestedCut + endTime - startTime) * speed).roundToInt()
     val oldInnerEnd = maxOf(innerScene.totalTime, innerScene.layers.maxOfOrNull { it.endTime } ?: 0)
-    if (neededEnd > oldInnerEnd) {
+    if (picks == null && neededEnd > oldInnerEnd) {
         children = children.map { child ->
             if (child.name !in Scene.LAYER_TAGS) child
             else {
@@ -318,9 +320,15 @@ private fun Layer.extendedNested(oldStart: Int, oldEnd: Int, oldCut: Int, childM
     var nextNode = if (children !== inner.node.children || total != inner.totalTime) {
         node.withChild("scene", inner.node.with("totalTime", "$total").copy(children = children))
     } else node
+    if (picks != null && total != inner.totalTime) nextNode = nextNode.withChild("frame", picks.withPicksMoved(((total - inner.totalTime) * inner.fps / 1000.0).roundToInt()))
     val pinned = nextNode["retimeLength"]?.toIntOrNull()
     if (pinned != null && pinned < nestedCut + endTime - startTime) nextNode = nextNode.with("retimeLength", null)
     return if (nextNode === node) this else copy(node = nextNode)
+}
+
+private fun XmlNode.withPicksMoved(frames: Int): XmlNode {
+    fun moved(v: String) = formatFloats(v.split(',').mapIndexed { i, part -> (part.finiteFloat() ?: 0f) + if (i == 0) frames else 0 }.toFloatArray())
+    return if (isKeyframed) withKeyframes(keyframes.map { it.copy(v = moved(it.v)) }) else with("value", this["value"]?.let(::moved))
 }
 
 fun Layer.trimHitsSourceLimit(start: Boolean, wanted: Int, mediaMs: Int = Int.MAX_VALUE): Boolean =

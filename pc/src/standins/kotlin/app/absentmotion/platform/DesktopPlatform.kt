@@ -250,6 +250,9 @@ fun stagedExportDir(context: Context): java.io.File? = null
 
 fun stagedExportUri(context: Context, file: java.io.File): Uri = Uri.fromFile(file)
 
+@androidx.compose.runtime.Composable
+fun FileDragOut(uris: List<Uri>, content: @androidx.compose.runtime.Composable () -> Unit) = app.absentmotion.ui.export.DeskFileDragOut(uris, content)
+
 @Composable
 fun ExportMediaPreview(kind: app.absentmotion.export.ExportKind, uris: List<Uri>, large: Boolean = false, onTap: (() -> Unit)? = null, window: IntRange? = null) = app.absentmotion.ui.export.DeskExportPreview(kind, uris, large, onTap, window)
 

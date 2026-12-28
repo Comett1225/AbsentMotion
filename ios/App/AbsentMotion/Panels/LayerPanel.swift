@@ -32,7 +32,7 @@ struct LayerPanel: View {
             else if rail { inside(layer, plan).background(Am.Panel).tutorialGuard() }
             else {
                 HStack(spacing: 0) {
-                    VStack(spacing: 0) { buttons(layer, plan) }.frame(width: px(168)).tutorialGuard()
+                    VStack(spacing: 0) { buttons(layer, plan) }.frame(maxHeight: state.frameGridShown ? LowerPanels.height : .infinity).tall(.top).frame(width: px(168)).tutorialGuard()
                     inside(layer, plan).fill().background(move ? Am.PanelInset : Am.Panel).tutorialGuard()
                     if move { VStack(spacing: 0) { tabs(layer, plan) }.frame(width: px(168)).tutorialGuard() }
                     if state.panel == .bordershadow { BorderShadowTabs().frame(width: px(168)).background(Am.Panel).tutorialGuard() }
@@ -117,7 +117,9 @@ struct LayerPanel: View {
             PanelButton(PanelIcons.shared.Keyframe, R.a11y_add_keyframe, enabled: false) {}
             PanelButton(PanelIcons.shared.Easing, R.a11y_easing, enabled: false) {}
         }
-        if state.panel == .movetransform { more(layer, plan) } else { Color.clear.accessibilityHidden(true) }
+        if state.panel == .movetransform { more(layer, plan) }
+        else if state.panel == .frame { PanelButton(HomeIcons.shared.Squares, R.frame_all, tint: state.frameGrid ? Am.Accent : Am.OnDark) { animate { state.frameGrid.toggle() } }.accessibilityAddTraits(state.frameGrid ? .isSelected : []) }
+        else { Color.clear.accessibilityHidden(true) }
     }
 
     private func elsewhere(_ layer: Layer, _ target: KeyTarget) -> KotlinInt? {
@@ -183,7 +185,8 @@ private struct TransformSummary: View {
 
     var body: some View {
         Hosted(make: { LayerBoxHost(state: state) }, start: { $0.start() }, stop: { $0.stop() }) { host in
-            let rows = MoveTransformPanelKt.transformSummary(layer: layer, sides: host.measured?.sides, width: host.width, height: host.height)
+            let rows = MoveTransformPanelKt.transformSummary(layer: layer, sides: host.measured?.sides, width: host.width, height: host.height,
+                frame: MoveTransformPanelKt.positionFrame(scene: state.scene, layer: layer, centred: state.settings.centerPosition))
             VStack(spacing: 0) {
                 ForEach(rows.indices, id: \.self) { i in
                     HStack(spacing: 8) {
@@ -203,16 +206,18 @@ struct PanelButton: View {
     let icon: ImageVector
     let name: Int32
     var enabled = true
+    var tint = Am.OnDark
     let action: () -> Void
 
-    init(_ icon: ImageVector, _ name: Int32, enabled: Bool = true, action: @escaping () -> Void) {
+    init(_ icon: ImageVector, _ name: Int32, enabled: Bool = true, tint: Color = Am.OnDark, action: @escaping () -> Void) {
         self.icon = icon
         self.name = name
         self.enabled = enabled
+        self.tint = tint
         self.action = action
     }
 
-    var body: some View { Press(tr(name), enabled: enabled, action: action) { Icon(icon, 24).fill() }.tutorialGuard() }
+    var body: some View { Press(tr(name), enabled: enabled, action: action) { Icon(icon, 24, tint).fill() }.tutorialGuard() }
 }
 
 struct RecordingKeyframeButton: View {

@@ -90,6 +90,7 @@ struct MultiBar: View {
                 state.playing = false
                 stretch = Set(layers.map(\.id))
             }
+            MenuRow(tr(R.structure_in_a_row), enabled: layers.count > 1, icon: SelectionIcons.shared.InARow, sub: spread && layers.count < 2 ? tr(R.desk_needs_two_layers) : nil) { closeMore(); state.putInARow() }
         }
     }
 }

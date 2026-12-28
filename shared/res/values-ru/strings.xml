@@ -1754,6 +1754,8 @@
     <string name="structure_align_starts">Выровнять начала клипов</string>
     <string name="structure_distribute_starts">Распределить начала клипов</string>
     <string name="structure_align_ends">Выровнять концы клипов</string>
+    <string name="structure_in_a_row">Друг за другом</string>
+    <string name="structure_same_time">Одновременно</string>
     <string name="structure_cancel_selection">Отменить выделение</string>
     <plurals name="structure_layers_selected">
         <item quantity="one">Выбран %1$s слой</item>
@@ -3058,6 +3060,7 @@
     <string name="desk_export_hide_note">Экспорт продолжится в фоне. Если закрыть окно, AbsentMotion спросит, продолжать ли экспорт.</string>
     <string name="desk_export_progress">%1$s %2$d%%</string>
     <string name="desk_export_show_file">Показать файл</string>
+    <string name="desk_export_drag">Нажмите, удерживайте и перетащите этот файл в другое приложение</string>
     <string name="desk_quit_title">Идёт экспорт</string>
     <string name="desk_quit_body">Если закрыть AbsentMotion сейчас, экспорт остановится. Можно также продолжить экспорт в небольшом окне и выйти, когда он завершится.</string>
     <string name="desk_quit_keep">Продолжить экспорт</string>
@@ -3668,6 +3671,8 @@
     <string name="ctool_write_failed">Не удалось сохранить инструмент.</string>
     <string name="timing_length_frames">%1$s (кадров: %2$d)</string>
     <string name="settings_length_in_frames">Показывать длину клипа в кадрах</string>
+    <string name="settings_center_position">Позиция от центра</string>
+    <string name="settings_center_position_note">X 0, Y 0 — это середина холста, а вверх — положительное направление</string>
     <string name="settings_audio_names">Названия на аудиоклипах</string>
     <string name="timing_start">Начало</string>
     <string name="timing_end">Конец</string>
@@ -3947,6 +3952,12 @@
     <string name="frame_labels_hint">Дайте названия маркерам внутри этой группы, чтобы проигрывать её части отсюда</string>
     <string name="frame_label_loop">Зациклить</string>
     <string name="frame_label_once">Проиграть один раз</string>
+    <string name="frame_all">Все кадры</string>
+    <string name="frame_named">Именованные части</string>
+    <string name="frame_changes">Только изменения</string>
+    <string name="frame_single">Один кадр</string>
+    <string name="frame_create_key">Создать ключевой кадр</string>
+    <string name="frame_number">Кадр %1$s</string>
     <string name="structure_group_frames">Сгруппировать как кадры</string>
     <string name="preview_3d_space">3D-вид</string>
     <string name="preview_3d_front">Спереди</string>

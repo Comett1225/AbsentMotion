@@ -38,6 +38,7 @@ You can make your own theme in the app with **Create theme...**, or load a theme
 - **Drag past the screen edge.** Computers (Mac and Windows), off by default. While you drag a value, such as an effect slider or the Move pad, the pointer comes back on the other side of the screen when it reaches an edge, so the value keeps changing.
 - **Transition button in preview.** Off by default. The round button that adds a transition normally sits at the bottom right of the timeline area. Turn this on to have it at the bottom left of the preview instead. See [Transitions and animations](@animations).
 - **Emoji Style.** **SYSTEM** (your phone's emoji, the default) or **ANDROID** (the emoji font that comes with the app, the same on every phone). **CUSTOM** uses an emoji font file of your own.
+- **Position from the center.** Off by default. Position numbers are shown and typed with X 0, Y 0 in the middle of the canvas, and up is positive. Your projects and exports stay the same.
 - **Show clip length in frames.** Off by default. While you trim a clip, the Duration also shows the number of frames in brackets.
 - **Names on audio clips.** On by default. Turn it off to hide the name on audio clips in the timeline, so the whole waveform can be seen.
 - **Classic bottom bar.** iPhone and iPad, off by default. Shows the bar at the bottom of the home screen across the full width instead of floating.

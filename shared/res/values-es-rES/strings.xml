@@ -1732,6 +1732,8 @@
     <string name="structure_align_starts">Alinear los inicios de los clips</string>
     <string name="structure_distribute_starts">Distribuir los inicios de los clips</string>
     <string name="structure_align_ends">Alinear los finales de los clips</string>
+    <string name="structure_in_a_row">Uno tras otro</string>
+    <string name="structure_same_time">A la vez</string>
     <string name="structure_cancel_selection">Cancelar selección</string>
     <plurals name="structure_layers_selected">
         <item quantity="one">%1$s capa seleccionada</item>
@@ -3019,6 +3021,7 @@
     <string name="desk_export_hide_note">La exportación continúa en segundo plano. Si cierras la ventana, AbsentMotion te preguntará si quieres seguir exportando.</string>
     <string name="desk_export_progress">%1$s %2$d%%</string>
     <string name="desk_export_show_file">Mostrar el archivo</string>
+    <string name="desk_export_drag">Mantén pulsado y arrastra este archivo a otra app</string>
     <string name="desk_quit_title">Hay una exportación en curso</string>
     <string name="desk_quit_body">Si cierras AbsentMotion ahora, se detendrá la exportación. También puedes seguir exportando en una ventana pequeña y salir cuando termine.</string>
     <string name="desk_quit_keep">Seguir exportando</string>
@@ -3622,6 +3625,8 @@
     <string name="ctool_write_failed">No se ha podido guardar la herramienta.</string>
     <string name="timing_length_frames">%1$s (%2$d fot.)</string>
     <string name="settings_length_in_frames">Mostrar duración de los clips en fotogramas</string>
+    <string name="settings_center_position">Posición desde el centro</string>
+    <string name="settings_center_position_note">X 0, Y 0 es el centro del lienzo y hacia arriba es positivo</string>
     <string name="settings_audio_names">Nombres en clips de audio</string>
     <string name="timing_start">Inicio</string>
     <string name="timing_end">Fin</string>
@@ -3900,6 +3905,12 @@
     <string name="frame_labels_hint">Pon nombre a marcadores dentro de este grupo para reproducir sus partes desde aquí</string>
     <string name="frame_label_loop">Bucle</string>
     <string name="frame_label_once">Reproducir una vez</string>
+    <string name="frame_all">Todos los fotogramas</string>
+    <string name="frame_named">Partes con nombre</string>
+    <string name="frame_changes">Solo cambios</string>
+    <string name="frame_single">Un solo fotograma</string>
+    <string name="frame_create_key">Crear fotograma clave</string>
+    <string name="frame_number">Fotograma %1$s</string>
     <string name="structure_group_frames">Agrupar como fotogramas</string>
     <string name="preview_3d_space">Vista 3D</string>
     <string name="preview_3d_front">Frente</string>

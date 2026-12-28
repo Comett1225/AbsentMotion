@@ -6844,7 +6844,7 @@
    }
   },
   "oscillate": {
-   "description": "Mueve la capa de un lado a otro en un ángulo, en profundidad o en órbita.",
+   "description": "Mueve la capa de un lado a otro en un ángulo, en profundidad, en órbita o alrededor en 3D.",
    "name": "Oscilar",
    "params": {
     "alight": {
@@ -6862,7 +6862,8 @@
      "options": [
       "Ángulo",
       "Profundidad",
-      "Órbita"
+      "Órbita",
+      "Órbita 3D"
      ]
     },
     "frequency": {

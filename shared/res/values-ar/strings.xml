@@ -1798,6 +1798,8 @@
     <string name="structure_align_starts">محاذاة بدايات المقاطع</string>
     <string name="structure_distribute_starts">توزيع بدايات المقاطع</string>
     <string name="structure_align_ends">محاذاة نهايات المقاطع</string>
+    <string name="structure_in_a_row">واحدًا تلو الآخر</string>
+    <string name="structure_same_time">في الوقت نفسه</string>
     <string name="structure_cancel_selection">إلغاء التحديد</string>
     <plurals name="structure_layers_selected">
         <item quantity="zero">تم تحديد %1$s طبقة</item>
@@ -3136,6 +3138,7 @@
     <string name="desk_export_hide_note">يستمر التصدير في الخلفية. إذا أغلقت النافذة، يسألك AbsentMotion هل تريد متابعة التصدير.</string>
     <string name="desk_export_progress">%1$s %2$d%%</string>
     <string name="desk_export_show_file">إظهار الملف</string>
+    <string name="desk_export_drag">اضغط مطولًا واسحب هذا الملف إلى تطبيق آخر</string>
     <string name="desk_quit_title">هناك تصدير قيد التنفيذ</string>
     <string name="desk_quit_body">يؤدي إغلاق AbsentMotion الآن إلى إيقاف التصدير. يمكنك أيضًا متابعة التصدير في نافذة صغيرة ثم الإنهاء بعد اكتماله.</string>
     <string name="desk_quit_keep">متابعة التصدير</string>
@@ -3760,6 +3763,8 @@
     <string name="ctool_write_failed">تعذر حفظ الأداة.</string>
     <string name="timing_length_frames">‏%1$s (%2$d إطار)</string>
     <string name="settings_length_in_frames">عرض طول المقطع بالإطارات</string>
+    <string name="settings_center_position">الموضع من المركز</string>
+    <string name="settings_center_position_note">النقطة X 0، Y 0 هي منتصف اللوحة، والاتجاه إلى الأعلى موجب</string>
     <string name="settings_audio_names">أسماء على مقاطع الصوت</string>
     <string name="timing_start">بداية</string>
     <string name="timing_end">نهاية</string>
@@ -4041,6 +4046,12 @@
     <string name="frame_labels_hint">سمِّ العلامات داخل هذه المجموعة لتشغيل أجزائها من هنا</string>
     <string name="frame_label_loop">تكرار</string>
     <string name="frame_label_once">تشغيل مرة</string>
+    <string name="frame_all">كل الإطارات</string>
+    <string name="frame_named">الأجزاء المسماة</string>
+    <string name="frame_changes">التغييرات فقط</string>
+    <string name="frame_single">إطار واحد</string>
+    <string name="frame_create_key">إنشاء إطار مفتاحي</string>
+    <string name="frame_number">الإطار %1$s</string>
     <string name="structure_group_frames">تجميع كإطارات</string>
     <string name="preview_3d_space">عرض 3D</string>
     <string name="preview_3d_front">أمام</string>

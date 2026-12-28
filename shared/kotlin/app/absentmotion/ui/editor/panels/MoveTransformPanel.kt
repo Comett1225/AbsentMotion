@@ -162,15 +162,39 @@ internal fun MoveTransformPanel(
     }
 }
 
+internal class PositionFrame(private val x: Float, private val y: Float, private val up: Boolean) {
+    fun shown(at: FloatArray) = floatArrayOf(at[0] - x, if (up) y - at[1] else at[1], at[2])
+
+    fun stored(typedX: Float, typedY: Float, typedZ: Float, was: FloatArray): FloatArray {
+        val seen = shown(was)
+        return floatArrayOf(
+            if (typedX == seen[0]) was[0] else typedX + x,
+            if (typedY == seen[1]) was[1] else if (up) y - typedY else typedY,
+            typedZ,
+        )
+    }
+}
+
+internal fun positionFrame(scene: Scene, layer: Layer, centred: Boolean): PositionFrame {
+    if (!centred || layer.orbits) return PositionFrame(0f, 0f, false)
+    val parented = layer.node["parent"]?.toLongOrNull()?.takeIf { it != layer.id }?.let(scene::layer) != null
+    return if (parented) PositionFrame(0f, 0f, true) else PositionFrame(scene.width / 2f, scene.height / 2f, true)
+}
+
 @Composable
 private fun PositionTab(state: EditorState, layer: Layer, onFlip: (() -> Unit)?, moveTurn: Turn? = null, movePad: MovePadState = MovePadState(), onMovePad: (MovePadState) -> Unit = {}) {
     val at = layer.spot
+    val frame = positionFrame(state.scene, layer, state.settings.centerPosition)
+    val seen = frame.shown(at)
     val sign = if (layer.orbits) "\u00BA" else ""
     var depth by remember(layer.id) { mutableStateOf(false) }
     val canTilt = layer.kind != "camera" || state.scene.depthOrder
     fun openKeypad(active: Int) {
-        val fields = listOf(KeypadField("X", at[0], sign), KeypadField("Y", at[1], sign), KeypadField("Z", at[2]))
-        state.keypad = KeypadRequest(fields, active) { v -> state.editSelected { it.withSpot(v[0], v[1], v[2]) } }
+        val fields = listOf(KeypadField("X", seen[0], sign), KeypadField("Y", seen[1], sign), KeypadField("Z", seen[2]))
+        state.keypad = KeypadRequest(fields, active) { v ->
+            val to = frame.stored(v[0], v[1], v[2], at)
+            state.editSelected { it.withSpot(to[0], to[1], to[2]) }
+        }
     }
     fun openRotKeypad(active: Int) {
         val t = moveTurn ?: return
@@ -228,8 +252,8 @@ private fun PositionTab(state: EditorState, layer: Layer, onFlip: (() -> Unit)?,
             Column(Modifier.align(Alignment.TopCenter).padding(top = 17.px)) {
                 Row {
                     Row(Modifier.width(354.px).height(70.px).clip(PanelShape).background(Am.Field)) {
-                        ValueCell(formatFixed(at[0], 2) + sign, if (depth) Am.OnDark else Am.Accent, Modifier.weight(1f), "X", { depth = false }) { depth = false; openKeypad(0) }
-                        ValueCell(formatFixed(at[1], 2) + sign, if (depth) Am.OnDark else Am.Accent, Modifier.weight(1f), "Y", { depth = false }) { depth = false; openKeypad(1) }
+                        ValueCell(formatFixed(seen[0], 2) + sign, if (depth) Am.OnDark else Am.Accent, Modifier.weight(1f), "X", { depth = false }) { depth = false; openKeypad(0) }
+                        ValueCell(formatFixed(seen[1], 2) + sign, if (depth) Am.OnDark else Am.Accent, Modifier.weight(1f), "Y", { depth = false }) { depth = false; openKeypad(1) }
                     }
                     Spacer(Modifier.width(20.px))
                     NumberBox(formatFixed(at[2], 2), if (depth) Am.Accent else Am.OnDark, Modifier.width(177.px).height(70.px), fontSize = 10.5f, onSelect = { depth = true }) { depth = true; openKeypad(2) }
@@ -249,8 +273,8 @@ private fun PositionTab(state: EditorState, layer: Layer, onFlip: (() -> Unit)?,
             Column(Modifier.align(Alignment.TopCenter).padding(top = 14.px)) {
                 Row {
                     Row(Modifier.width(354.px).height(64.px).clip(PanelShape).background(Am.Field)) {
-                        ValueCell(formatFixed(at[0], 2) + sign, if (movePad.group == MovePadGroup.Position && movePad.x) Am.Accent else Am.OnDark, Modifier.weight(1f), "X", { onMovePad(toggleMovePadAxis(movePad, MovePadGroup.Position, 0)) }) { onMovePad(MovePadState(MovePadGroup.Position, true, false, false)); openKeypad(0) }
-                        ValueCell(formatFixed(at[1], 2) + sign, if (movePad.group == MovePadGroup.Position && movePad.y) Am.Accent else Am.OnDark, Modifier.weight(1f), "Y", { onMovePad(toggleMovePadAxis(movePad, MovePadGroup.Position, 1)) }) { onMovePad(MovePadState(MovePadGroup.Position, false, true, false)); openKeypad(1) }
+                        ValueCell(formatFixed(seen[0], 2) + sign, if (movePad.group == MovePadGroup.Position && movePad.x) Am.Accent else Am.OnDark, Modifier.weight(1f), "X", { onMovePad(toggleMovePadAxis(movePad, MovePadGroup.Position, 0)) }) { onMovePad(MovePadState(MovePadGroup.Position, true, false, false)); openKeypad(0) }
+                        ValueCell(formatFixed(seen[1], 2) + sign, if (movePad.group == MovePadGroup.Position && movePad.y) Am.Accent else Am.OnDark, Modifier.weight(1f), "Y", { onMovePad(toggleMovePadAxis(movePad, MovePadGroup.Position, 1)) }) { onMovePad(MovePadState(MovePadGroup.Position, false, true, false)); openKeypad(1) }
                     }
                     Spacer(Modifier.width(20.px))
                     NumberBox(formatFixed(at[2], 2), if (movePad.group == MovePadGroup.Position && movePad.z) Am.Accent else Am.OnDark, Modifier.width(177.px).height(64.px), fontSize = 10.5f, onSelect = { onMovePad(toggleMovePadAxis(movePad, MovePadGroup.Position, 2)) }) { onMovePad(MovePadState(MovePadGroup.Position, false, false, true)); openKeypad(2) }
@@ -546,7 +570,7 @@ internal fun layerBox(state: EditorState, layer: Layer): Pair<BoxAt?, Pair<Float
 @Composable
 internal fun TransformSummary(state: EditorState, layer: Layer, modifier: Modifier) {
     val (measured, box) = if (layer.kind == "camera") null to null else layerBox(state, layer)
-    val rows = transformSummary(layer, measured?.sides, box?.first, box?.second)
+    val rows = transformSummary(layer, measured?.sides, box?.first, box?.second, positionFrame(state.scene, layer, state.settings.centerPosition))
     Column(modifier.clipToBounds().padding(horizontal = 16.dp, vertical = 10.dp)) {
         for ((label, value) in rows) Row(Modifier.fillMaxWidth().height(26.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(label), color = Am.OnDarkDim, fontSize = 13.sp, maxLines = 1)
@@ -555,8 +579,8 @@ internal fun TransformSummary(state: EditorState, layer: Layer, modifier: Modifi
     }
 }
 
-internal fun transformSummary(layer: Layer, sides: Sides?, width: Float?, height: Float?): List<Pair<Int, String>> {
-    val at = layer.location
+internal fun transformSummary(layer: Layer, sides: Sides?, width: Float?, height: Float?, frame: PositionFrame = PositionFrame(0f, 0f, false)): List<Pair<Int, String>> {
+    val at = frame.shown(layer.location)
     val size = when {
         layer.kind == "camera" -> null
         boxless(layer.kind, sides) -> "X ${percentText(layer.scale[0])}   Y ${percentText(layer.scale[1])}"

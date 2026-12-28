@@ -54,6 +54,15 @@ internal class GpuCheck(private val context: Context) {
         edit.commit()
     }
 
+    fun forgive() {
+        val closed = listOf(true, false).filter { state(it) == CRASHED }
+        if (closed.isEmpty()) return
+        val edit = prefs.edit().remove(TRYING).remove(STRIKE)
+        closed.forEach { edit.remove(key(it)) }
+        edit.commit()
+        Log.w("AMEngine", "nothing could start, so the skipped graphics are tried again next time")
+    }
+
     @Synchronized fun trying(gl: Boolean) {
         backend = name(gl)
         write()

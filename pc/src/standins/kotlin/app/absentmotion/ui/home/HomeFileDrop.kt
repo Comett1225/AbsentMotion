@@ -17,6 +17,7 @@ import androidx.compose.ui.draganddrop.awtTransferable
 import androidx.compose.ui.draganddrop.positionInRoot
 import androidx.compose.ui.geometry.Offset
 import app.absentmotion.desk.DeskLibrary
+import app.absentmotion.ui.export.DeskFileDrag
 import kotlinx.coroutines.launch
 import java.awt.datatransfer.DataFlavor
 import java.awt.datatransfer.Transferable
@@ -54,7 +55,7 @@ internal fun homeFileDropTarget(enabled: Boolean, onHover: (Boolean) -> Unit, on
                 hover(false)
                 if (!accept) return false
                 val files = event.droppedFiles()
-                if (files.isEmpty()) return false
+                if (files.isEmpty() || DeskFileDrag.own(files)) return false
                 DeskLibrary.remember(files)
                 val import = receive
                 scope.launch { import(files.map(Uri::fromFile)) }

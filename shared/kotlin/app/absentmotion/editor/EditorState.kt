@@ -275,7 +275,7 @@ class EditorState(
     var playing: Boolean
         get() = playingState
         set(value) {
-            if (!value) { if (liveRecording != null) endGesture(); playingState = false; countInRemaining = 0 }
+            if (!value) { if (liveRecording != null) endGesture(); playingState = false; countInRemaining = 0; shuttle = 0 }
             else if (!playingState && countInRemaining == 0) {
                 snapGuides = emptyList()
                 if (settings.countIn > 0) countInRemaining = settings.countIn else playingState = true
@@ -288,6 +288,22 @@ class EditorState(
     }
 
     fun togglePlayback() { playing = !(playing || countInRemaining > 0) }
+
+    var shuttle by mutableIntStateOf(0)
+        private set
+    val playQuarters: Int get() = if (shuttle != 0) shuttle else settings.playbackSpeed
+    val shuttleLabel: String?
+        get() = if (shuttle == 0 || shuttle == 4) null else (if (shuttle < 0) "-" else "") + when (kotlin.math.abs(shuttle)) { 4 -> "1×"; 6 -> "1.5×"; else -> "2×" }
+
+    fun shuttle(direction: Int) {
+        val now = if (playing) playQuarters * direction else 0
+        if (direction < 0 && liveRecording != null) endGesture()
+        shuttle = direction * if (now < 4) 4 else if (now < 6) 6 else 8
+        if (playing) return
+        snapGuides = emptyList()
+        countInRemaining = 0
+        playingState = true
+    }
 
     var panel by mutableStateOf(EditorPanel.Tools)
 
@@ -553,6 +569,11 @@ class EditorState(
 
     var easingOpen by mutableStateOf(false)
 
+    internal var frameGrid by mutableStateOf(false)
+    internal var framePlay by mutableStateOf(FramePlay.Single)
+    internal var frameFilter by mutableStateOf(FrameFilter.All)
+    internal val frameGridShown: Boolean get() = frameGrid && panel == EditorPanel.Frame && selected?.picksFrames == true
+
     var loopOpen by mutableStateOf(false)
 
     var beatMarkersOpen by mutableStateOf(false)
@@ -606,7 +627,7 @@ class EditorState(
             }
         }
         if (direct.node !== before.node) lockRefusal(before, direct, groupPath.indices.any { root.focused(groupPath.take(it))?.layer(groupPath[it])?.locked == true })?.let { return hint(it) }
-        if (playing) {
+        if (playing && shuttle >= 0) {
             val recording = liveRecording ?: LiveRecording(before, step, settings.overwriteRecording, pivot, ::normalizedPoint)
             if (recording.capture(before, changed, frame)) {
                 liveRecording = recording
@@ -768,6 +789,11 @@ class EditorState(
         if (app.absentmotion.ui.adaptive.deskLayout || kotlin.math.abs(playheadFrame - from) < scene.fps * 3) return
         historyNotes.removeAll { it.back != null }
         showNote(HistoryNote(++historyNoteCount, txt(R.string.play_jump_back, app.absentmotion.ui.editor.TimelineMath.timecode(from, scene.fps)), back = from))
+    }
+
+    fun offerOrder(added: List<Long>) {
+        historyNotes.removeAll { it.added.isNotEmpty() }
+        showNote(HistoryNote(++historyNoteCount, txt(R.string.structure_in_a_row), added = added))
     }
 
     private fun showNote(note: HistoryNote) {

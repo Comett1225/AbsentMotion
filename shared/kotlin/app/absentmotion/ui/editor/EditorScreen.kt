@@ -393,7 +393,8 @@ private fun PhoneEditorBody(state: EditorState, onExit: () -> Unit, addLibrary: 
             SideEffect { state.bodyShown = true }
             val screen = LocalConfiguration.current
             val beside = besidePreview(maxWidth, available)
-            val wanted = if (isTablet(screen.smallestScreenWidthDp)) maxOf(280, screen.screenHeightDp * 2 / 5).dp else if (beside) maxOf(280.dp, available) else 280.dp
+            val base = if (isTablet(screen.smallestScreenWidthDp)) maxOf(280, screen.screenHeightDp * 2 / 5).dp else if (beside) maxOf(280.dp, available) else 280.dp
+            val wanted = if (state.frameGridShown && !state.easingOpen) maxOf(base, minOf(available / 2, available - EditorBars - MinPreview)) else base
             val lower = when {
                 beside -> available
                 lifts && keyboard > 0.dp -> minOf(lowerPanelHeight(available, wanted), if (state.addOpen) AddPopupHeight else (available - EditorBars - TypingPreview).coerceIn(TypingLower, PanelHeight))
@@ -455,6 +456,7 @@ private val MinPreview = 120.dp
 private val MinLower = 140.dp
 private val TypingPreview = 200.dp
 private val TypingLower = 110.dp
+internal val GridTimeline = 80.dp
 
 private val ListPanels = setOf(EditorPanel.Camera, EditorPanel.Light, EditorPanel.Model, EditorPanel.Pose, EditorPanel.Textures, EditorPanel.AdjustText, EditorPanel.Edge)
 
@@ -472,7 +474,7 @@ internal fun LowerPanels(state: EditorState, addLibrary: AddLibrary, top: Boolea
             MultiSelect.active -> "multi"
             state.selectedId == null -> "button"
             tools -> if (state.volumeOpen) "volume" to state.easingOpen else "tools"
-            else -> state.panel to state.easingOpen
+            else -> Triple(state.panel, state.easingOpen, state.frameGridShown)
         },
         if (top) Modifier.fillMaxSize() else Modifier.fillMaxSize().stillLayer(state),
     ) {
@@ -480,6 +482,7 @@ internal fun LowerPanels(state: EditorState, addLibrary: AddLibrary, top: Boolea
         val lower = Modifier.align(if (top) Alignment.TopCenter else Alignment.BottomCenter).fillMaxWidth().pointerInput(Unit) {}.tutorialGuard(any = true)
         val tall = (top && (rail || !state.easingOpen) && (state.panel == EditorPanel.Blending || state.panel == EditorPanel.Effects || state.panel == EditorPanel.MoveTransform || (rail && (state.panel == EditorPanel.BorderShadow || state.panel in ListPanels)))) ||
             (state.panel == EditorPanel.SpriteController && !state.easingOpen)
+        val grid = state.frameGridShown && (rail || !state.easingOpen)
         val nativeScale = rail && (state.panel == EditorPanel.Effects || state.panel == EditorPanel.BorderShadow || state.panel == EditorPanel.Blending)
         when {
             state.sourcePick != null -> SourcePickBar(state, lower)
@@ -499,7 +502,10 @@ internal fun LowerPanels(state: EditorState, addLibrary: AddLibrary, top: Boolea
             state.volumeOpen && tools -> key(state.selectedId) { app.absentmotion.ui.editor.panels.PhoneFit(lower.height(PanelHeight).tutorialTarget("panel")) { VolumePanel(state, Modifier.fillMaxSize()) } }
             tools -> LayerTools(state, (if (top) lower else lower.height(PanelHeight)).tutorialTarget("tools"), side = top)
             nativeScale -> LayerPanel(state, lower.fillMaxHeight().tutorialTarget("panel"))
-            else -> app.absentmotion.ui.editor.panels.PhoneFit((if (tall) lower.fillMaxHeight() else lower.height(PanelHeight)).tutorialTarget("panel")) { LayerPanel(state, Modifier.fillMaxSize()) }
+            else -> {
+                app.absentmotion.ui.editor.panels.PhoneFit((if (grid && !top) Modifier.padding(top = GridTimeline).then(lower).fillMaxHeight() else if (tall || grid) lower.fillMaxHeight() else lower.height(PanelHeight)).tutorialTarget("panel")) { LayerPanel(state, Modifier.fillMaxSize()) }
+                if (rail && !grid && state.panel == EditorPanel.Frame) app.absentmotion.ui.editor.panels.FrameGridButton(state, Modifier.align(Alignment.TopCenter).padding(top = PanelHeight))
+            }
         }
     }
     Swap(state.keypad, Modifier.fillMaxSize(), rise = 0.dp) {
@@ -524,14 +530,15 @@ internal fun PlaybackLoop(state: EditorState) {
     }
     LaunchedEffect(state.playing) {
         if (!state.playing) return@LaunchedEffect
-        if (state.frame >= state.scene.lastFrame) state.frame = 0
+        if (state.playQuarters > 0 && state.frame >= state.scene.lastFrame) state.frame = 0
         val audio = state.engine.audio
         audio?.quality = state.settings.audioResampling
         try {
             var startFrame = state.frame
             var startMs = state.scene.frameStart(startFrame)
-            var speed = state.settings.playbackSpeed
-            var audible = audio?.play(startMs.toDouble(), speed / 4.0) == true
+            var speed = state.playQuarters
+            state.engine.backwards = speed < 0
+            var audible = speed > 0 && audio?.play(startMs.toDouble(), speed / 4.0) == true
             var startNanos = withFrameNanos { it }
             var shown = startFrame
             var stepped = false
@@ -542,11 +549,8 @@ internal fun PlaybackLoop(state: EditorState) {
                 tick = steadyTick(tick, (now - last).toDouble())
                 last = now
                 if (audible && audio?.interrupted == true) { state.playing = false; break }
-                if (state.settings.playbackSpeed != speed) {
-                    speed = state.settings.playbackSpeed
-                    if (audible) audio?.changeSpeed(speed / 4.0) else { startFrame = state.frame; startNanos = now }
-                }
                 if (state.frame != shown) {
+                    if (state.shuttle != 0) { state.playing = false; break }
                     startFrame = state.frame
                     startMs = state.scene.frameStart(startFrame)
                     startNanos = now
@@ -554,33 +558,63 @@ internal fun PlaybackLoop(state: EditorState) {
                     shown = startFrame
                     stepped = false
                 }
-                val fps = state.scene.fps
-                val position = startFrame + if (audible) {
-                    val ms = audio?.positionMs() ?: startMs.toDouble()
-                    (ms - startMs).coerceAtLeast(0.0) * fps / 1000.0 + 0.25
-                } else {
-                    previewFrameOffset(now - startNanos, fps, speed)
-                }
-                val frame = steadyFrame(position, shown, stepped, tick * fps * speed / 4e9)
-                if (frame > state.scene.lastFrame) {
-                    if (state.settings.loopingPlay && state.scene.lastFrame > 0) {
-                        startFrame = 0
-                        startMs = state.scene.frameStart(0)
+                if (state.playQuarters != speed) {
+                    val turned = state.playQuarters < 0 != speed < 0
+                    speed = state.playQuarters
+                    state.engine.backwards = speed < 0
+                    if (audible && !turned) audio?.changeSpeed(speed / 4.0) else {
+                        startFrame = state.frame
                         startNanos = now
-                        audible = audio?.play(startMs.toDouble(), speed / 4.0) == true
-                        state.frame = 0
+                        if (turned) {
+                            startMs = state.scene.frameStart(startFrame)
+                            stepped = false
+                            if (speed < 0) audio?.stop()
+                            audible = speed > 0 && audio?.play(startMs.toDouble(), speed / 4.0) == true
+                        }
+                    }
+                }
+                val fps = state.scene.fps
+                if (speed < 0) {
+                    val back = steadyFrame(previewFrameOffset(now - startNanos, fps, -speed), startFrame - shown, stepped, tick * fps * -speed / 4e9)
+                    if (back <= startFrame) {
+                        state.frame = startFrame - maxOf(back, 0)
+                    } else if (state.settings.loopingPlay && state.scene.lastFrame > 0) {
+                        startFrame = state.scene.lastFrame
+                        startNanos = now
+                        state.frame = startFrame
                     } else {
-                        state.parkAtEnd()
+                        state.frame = 0
                         state.playing = false
                     }
                 } else {
-                    state.frame = maxOf(frame, startFrame)
+                    val position = startFrame + if (audible) {
+                        val ms = audio?.positionMs() ?: startMs.toDouble()
+                        (ms - startMs).coerceAtLeast(0.0) * fps / 1000.0 + 0.25
+                    } else {
+                        previewFrameOffset(now - startNanos, fps, speed)
+                    }
+                    val frame = steadyFrame(position, shown, stepped, tick * fps * speed / 4e9)
+                    if (frame > state.scene.lastFrame) {
+                        if (state.settings.loopingPlay && state.scene.lastFrame > 0) {
+                            startFrame = 0
+                            startMs = state.scene.frameStart(0)
+                            startNanos = now
+                            audible = audio?.play(startMs.toDouble(), speed / 4.0) == true
+                            state.frame = 0
+                        } else {
+                            state.parkAtEnd()
+                            state.playing = false
+                        }
+                    } else {
+                        state.frame = maxOf(frame, startFrame)
+                    }
                 }
-                stepped = state.frame > shown
+                stepped = if (speed < 0) state.frame < shown else state.frame > shown
                 shown = state.frame
                 audio?.frameShown(shown, state.scene.frameStart(shown))
             }
         } finally {
+            state.engine.backwards = false
             audio?.stop()
             withContext(NonCancellable) { state.engine.timing().takeUnless { "\"samples\":0," in it || it == "{}" }?.let { Log.i("AMPlay", it) } }
         }

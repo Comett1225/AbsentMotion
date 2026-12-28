@@ -6844,7 +6844,7 @@
    }
   },
   "oscillate": {
-   "description": "Move a camada para a frente e para trás segundo um ângulo, em profundidade ou em volta numa órbita.",
+   "description": "Move a camada para a frente e para trás segundo um ângulo, em profundidade, numa órbita ou em redor em 3D.",
    "name": "Oscilar",
    "params": {
     "alight": {
@@ -6862,7 +6862,8 @@
      "options": [
       "Ângulo",
       "Profundidade",
-      "Órbita"
+      "Órbita",
+      "Órbita 3D"
      ]
     },
     "frequency": {

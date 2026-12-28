@@ -124,6 +124,7 @@ object DesktopNative {
     external fun ffampVideoRest(video: Long): Int
     external fun ffampVideoFlat(video: Long, layer: Long): Boolean
     external fun ffampFewerFrames(on: Boolean)
+    external fun ffampBackwards(on: Boolean)
     external fun ffampFullFrames(on: Boolean)
     external fun blipTimes(text: String, speed: Float, pause: Float, every: Int): FloatArray
     external fun pickFiles(owner: Long, mode: Int, multiple: Boolean, title: String, name: String, filters: Array<String>): Array<String>?

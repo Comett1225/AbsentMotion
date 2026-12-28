@@ -107,9 +107,9 @@ internal fun DeskMediaViewer(kind: ExportKind, uris: List<Uri>, onClose: () -> U
             val file = uris.getOrNull(index)?.toFile()
             if (file != null) {
                 when {
-                    video -> VideoStage(file, playing, { playing = it }, toggle)
-                    gif -> GifPreview(file, true, ViewerSide, Modifier.fillMaxSize().padding(24.dp))
-                    else -> PictureStage(file)
+                    video -> VideoStage(file, playing, { playing = it }, toggle, Modifier.dragFilesOut(uris))
+                    gif -> GifPreview(file, true, ViewerSide, Modifier.dragFilesOut(uris).fillMaxSize().padding(24.dp))
+                    else -> PictureStage(file, Modifier.dragFilesOut(uris))
                 }
             }
             Box(Modifier.align(Alignment.TopEnd).padding(16.dp)) {
@@ -128,21 +128,21 @@ internal fun DeskMediaViewer(kind: ExportKind, uris: List<Uri>, onClose: () -> U
 }
 
 @Composable
-private fun PictureStage(file: File) {
+private fun PictureStage(file: File, drag: Modifier) {
     val picture by produceState<ImageBitmap?>(null, file) {
         value = withContext(Dispatchers.IO) { runCatching { org.jetbrains.skia.Image.makeFromEncoded(file.readBytes()).toComposeImageBitmap() }.getOrNull() }
     }
-    picture?.let { Image(it, null, Modifier.fillMaxSize().padding(24.dp), contentScale = ContentScale.Fit) }
+    picture?.let { Image(it, null, drag.fillMaxSize().padding(24.dp), contentScale = ContentScale.Fit) }
 }
 
 @Composable
-private fun VideoStage(file: File, playing: Boolean, setPlaying: (Boolean) -> Unit, toggle: () -> Unit) {
+private fun VideoStage(file: File, playing: Boolean, setPlaying: (Boolean) -> Unit, toggle: () -> Unit, drag: Modifier) {
     val facts by produceState<Map<String, String>?>(null, file) { value = withContext(Dispatchers.IO) { DeskMedia.probe(file) } }
-    facts?.let { VideoStage(file, it, playing, setPlaying, toggle) }
+    facts?.let { VideoStage(file, it, playing, setPlaying, toggle, drag) }
 }
 
 @Composable
-private fun VideoStage(file: File, facts: Map<String, String>, playing: Boolean, setPlaying: (Boolean) -> Unit, toggle: () -> Unit) {
+private fun VideoStage(file: File, facts: Map<String, String>, playing: Boolean, setPlaying: (Boolean) -> Unit, toggle: () -> Unit, drag: Modifier) {
     val duration = facts["duration"]?.toLongOrNull()?.coerceAtLeast(1) ?: 1L
     var frame by remember { mutableStateOf<ImageBitmap?>(null) }
     var position by remember { mutableLongStateOf(0L) }
@@ -169,7 +169,7 @@ private fun VideoStage(file: File, facts: Map<String, String>, playing: Boolean,
         }
     }
     Column(Modifier.fillMaxSize()) {
-        Box(Modifier.weight(1f).fillMaxWidth().clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = toggle), Alignment.Center) {
+        Box(Modifier.weight(1f).fillMaxWidth().then(drag).clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = toggle), Alignment.Center) {
             frame?.let { Image(it, null, Modifier.fillMaxSize().padding(24.dp), contentScale = ContentScale.Fit) }
         }
         Ltr { Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {

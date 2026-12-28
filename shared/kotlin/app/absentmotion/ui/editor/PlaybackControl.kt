@@ -3,6 +3,8 @@ package app.absentmotion.ui.editor
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -22,6 +24,7 @@ import androidx.compose.ui.input.pointer.isCtrlPressed
 import androidx.compose.ui.input.pointer.isSecondaryPressed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.absentmotion.R
@@ -50,7 +53,9 @@ internal fun PlaybackControl(state: EditorState, modifier: Modifier = Modifier, 
             stringResource(if (active) R.string.play_pause else R.string.play_play), Modifier.fillMaxSize(),
             onLongClick = { open = true },
         ) { state.togglePlayback() }
-        if (settings.countIn != 0 || settings.playbackSpeed != 4) Box(Modifier.align(Alignment.TopEnd).padding(3.dp).size(6.dp).background(Am.Accent, CircleShape))
+        val shuttle = state.shuttleLabel
+        if (shuttle != null) Text(shuttle, Modifier.align(Alignment.Center).size(0.dp).wrapContentSize(Alignment.CenterStart, unbounded = true).offset(x = if (desktop) 9.dp else 12.dp, y = (-9).dp), color = Am.Accent, fontSize = 10.sp, lineHeight = 10.sp, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false)
+        else if (settings.countIn != 0 || settings.playbackSpeed != 4) Box(Modifier.align(Alignment.TopEnd).padding(3.dp).size(6.dp).background(Am.Accent, CircleShape))
         val colors = MenuDefaults.itemColors(textColor = Am.OnDark)
         DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = Am.Field) {
             DropdownMenuItem(text = { Text(stringResource(R.string.play_count_in), color = Am.OnDarkDim, fontSize = 12.sp) }, onClick = {}, enabled = false)

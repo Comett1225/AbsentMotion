@@ -34,6 +34,7 @@ import app.absentmotion.editor.selectedCuts
 import app.absentmotion.editor.chosenLayers
 import app.absentmotion.editor.deleteChosen
 import app.absentmotion.editor.alignClipTimes
+import app.absentmotion.editor.putInARow
 import app.absentmotion.editor.moveClipEdges
 import app.absentmotion.editor.split
 import app.absentmotion.model.canSplitAt
@@ -445,6 +446,10 @@ internal fun MultiBar(state: EditorState, modifier: Modifier) {
                             closeMore()
                             state.playing = false
                             stretch = layers.map { it.id }.toSet()
+                        }
+                        MenuRow(stringResource(R.string.structure_in_a_row), enabled = layers.size > 1, icon = SelectionIcons.InARow) {
+                            closeMore()
+                            state.putInARow()
                         }
                     }
                 }

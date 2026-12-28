@@ -431,6 +431,7 @@ private:
         fx.wraps = [this](const Layer& layer) { return fEffects.wraps(layer); };
         fx.overhang = [this](const Layer& layer, double timeMs) { return fEffects.overhang(layer, timeMs); };
         fx.glow = [this](const Layer& layer, double timeMs) { return fEffects.glow(layer, timeMs); };
+        fx.onlyGlows = [this](const Layer& layer) { return fEffects.onlyGlows(layer); };
         fx.steady = [this](const Layer& layer, float from, float to) { return fEffects.steady(layer, from, to); };
         fx.clocked = [this](const Layer& layer, float t) { return fEffects.clocked(layer, t); };
         fx.turn = [this](const Layer& layer, double time, SkPoint* corners) { return fEffects.turnCorners(layer, time, corners); };
@@ -833,6 +834,7 @@ EngineImpl::~EngineImpl() {
         vkDeviceWaitIdle(fDevice);
         if (fCopies) fCopies->end();
         if (fReleasePool) vkDestroyCommandPool(fDevice, fReleasePool, nullptr);
+        fMemory.reset();
         vkDestroyDevice(fDevice, nullptr);
     }
     if (fInstance) vkDestroyInstance(fInstance, nullptr);

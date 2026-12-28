@@ -238,7 +238,7 @@ private fun ResultPreview(result: Compressed, original: android.net.Uri) {
     Box(Modifier.fillMaxWidth().height(320.dp).clip(RoundedCornerShape(12.dp)).background(Am.Scrim)) {
         if (!full) androidx.compose.runtime.key(before) {
             Box(Modifier.fillMaxSize().then(if (result.video) Modifier else Modifier.clickable { full = true })) {
-                app.absentmotion.platform.ExportMediaPreview(kind, listOf(shown), onTap = { full = true })
+                app.absentmotion.platform.FileDragOut(if (before) emptyList() else listOf(shown)) { app.absentmotion.platform.ExportMediaPreview(kind, listOf(shown), onTap = { full = true }) }
             }
         }
         Box(
@@ -268,7 +268,9 @@ private fun ResultPreview(result: Compressed, original: android.net.Uri) {
                 }
             }
             Box(Modifier.weight(1f).fillMaxWidth()) {
-                androidx.compose.runtime.key(before) { app.absentmotion.platform.ExportMediaPreview(kind, listOf(shown), large = true) }
+                androidx.compose.runtime.key(before) {
+                    app.absentmotion.platform.FileDragOut(if (before) emptyList() else listOf(shown)) { app.absentmotion.platform.ExportMediaPreview(kind, listOf(shown), large = true) }
+                }
             }
         }
     }

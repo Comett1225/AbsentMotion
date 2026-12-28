@@ -6844,7 +6844,7 @@
    }
   },
   "oscillate": {
-   "description": "Beweegt de laag heen en weer langs een hoek, in de diepte of rond in een baan.",
+   "description": "Beweegt de laag heen en weer langs een hoek, in de diepte, rond in een baan of rondom in 3D.",
    "name": "Oscilleren",
    "params": {
     "alight": {
@@ -6862,7 +6862,8 @@
      "options": [
       "Hoek",
       "Diepte",
-      "Baan"
+      "Baan",
+      "Baan 3D"
      ]
     },
     "frequency": {

@@ -20,6 +20,13 @@ Most shortcuts work while a project is open. These also work on the home screen:
 |---|---|
 :::
 
+## With nothing selected
+
+| Action | Keys |
+|---|---|
+| Play backwards or forwards. Press again for 1.5× and 2× speed; {{keys:Space}} stops | {{keys:Comma}} {{keys:Period}} |
+| Split every layer at the playhead | {{keys:B}} or {{keys:cmd B}} |
+
 ## With the mouse
 
 | Action | Keys |
