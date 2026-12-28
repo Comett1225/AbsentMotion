@@ -179,10 +179,8 @@ fun EditorState.addAdjustmentBlock(startMs: Int = sampleMs, lengthMs: Int = 1000
     val to = minOf(scene.totalTime.coerceAtLeast(from + 1), from + lengthMs.coerceAtLeast(1))
     attrs["startTime"] = "$from"
     attrs["endTime"] = "$to"
-    addAndSelect(XmlNode("nullobj", attrs, listOf(
-        XmlNode("transform", children = listOf(XmlNode("location", mapOf("value" to formatFloats(floatArrayOf(scene.width / 2f, scene.height / 2f, 0f))))))),
-        definition.instance(),
-    )))
+    val transform = XmlNode("transform", children = listOf(XmlNode("location", mapOf("value" to formatFloats(floatArrayOf(scene.width / 2f, scene.height / 2f, 0f))))))
+    addAndSelect(XmlNode("nullobj", attrs, listOf(transform, definition.instance())))
 }
 
 fun EditorState.groupLayers(ids: Set<Long>, blend: String? = null, anchor: Pair<Float, Float>? = null) {
