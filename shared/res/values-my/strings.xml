@@ -1009,7 +1009,6 @@
     <string name="newproject_save_size_title">အရွယ်အစား သိမ်းရန်</string>
     <string name="newproject_save_size_hint">အမည်တစ်ခု ရွေးပါ၊ သို့မဟုတ် %1$s ကို သုံးရန် ဗလာထားပါ</string>
     <string name="newproject_saved_sizes">သိမ်းထားသော အရွယ်အစားများ</string>
-    <string name="library_text_value">%1$s</string>
     <plurals name="backup_projects">
         <item quantity="other">ပရောဂျက် %1$s ခု</item>
     </plurals>
@@ -1642,8 +1641,6 @@
     <string name="beat_auto_generate">အလိုအလျောက် ဖန်တီးရန်</string>
     <string name="beat_intensity_light">အလင်း</string>
     <string name="beat_intensity_intense">ပြင်းထန်</string>
-    <string name="beat_tempo_half">½×</string>
-    <string name="beat_tempo_double">2×</string>
     <string name="beat_shift">ရွှေ့ရန်</string>
     <string name="a11y_move_to_playhead">ကလစ်ကို ပလေးဟက်ဒ်သို့ ရွှေ့ရန်</string>
     <string name="a11y_add_keyframe">ကီးဖရိမ် ထည့်ရန်</string>
@@ -2070,8 +2067,6 @@
     <string name="timing_ramp_jump_cut">Jump Cut</string>
     <string name="timing_ramp_flash_in">Flash In</string>
     <string name="timing_ramp_flash_out">Flash Out</string>
-    <string name="audio_slope_12">12 dB/oct</string>
-    <string name="audio_slope_24">24 dB/oct</string>
     <string name="ai_remove_background">နောက်ခံ ဖယ်ရှားရန်</string>
     <string name="ai_reduce_noise">ဆူညံသံ လျှော့ရန်</string>
     <string name="history_undid">Undo- %1$s</string>
@@ -2607,15 +2602,7 @@
     <string name="settings_background_preview">အနားယူနေစဉ် အစမ်းကြည့်မှုကို ကြိုတင်ရေးဆွဲထားရန်</string>
     <string name="settings_lighter_preview">ဤကွန်ပျူတာအတွက် ပေါ့ပါးသော အစမ်းကြည့်မှု</string>
     <string name="settings_proxy_size">Proxy အရွယ်အစား</string>
-    <string name="settings_proxy_360">360p</string>
-    <string name="settings_proxy_540">540p</string>
-    <string name="settings_proxy_720">720p</string>
     <string name="settings_proxy_limit">Proxy သိုလှောင်မှု ကန့်သတ်ချက်</string>
-    <string name="settings_proxy_1gb">1 GB</string>
-    <string name="settings_proxy_2gb">2 GB</string>
-    <string name="settings_proxy_5gb">5 GB</string>
-    <string name="settings_proxy_10gb">10 GB</string>
-    <string name="settings_proxy_20gb">20 GB</string>
     <string name="settings_delete_proxies">Proxy များ ဖျက်ရန်</string>
     <string name="settings_delete_proxies_title">Proxy များ ဖျက်မလား။</string>
     <string name="menu_create_proxy">Proxy ဖန်တီးရန်</string>
