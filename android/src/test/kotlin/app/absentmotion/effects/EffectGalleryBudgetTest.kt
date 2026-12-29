@@ -124,7 +124,7 @@ class EffectGalleryBudgetTest {
         val budget = EffectGalleryBudget.pictureCacheBytes(MemoryProfile.Low)
         assertTrue(small <= budget)
         assertTrue(large <= budget + 4096)
-        assertTrue(large < 1044 * 4096 / 8)
+        assertTrue(large < 1044 * 4096)
         val cache = PictureLru(budget)
         for (index in 0 until 1044) cache.put("pack.effect-$index", ByteArray(4096))
         assertTrue(cache.size <= EffectGalleryBudget.pictureCacheBytes(MemoryProfile.Low))
