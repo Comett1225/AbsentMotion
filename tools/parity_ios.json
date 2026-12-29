@@ -231,7 +231,7 @@
     },
     "ui/editor/StructureUi.kt": {
       "swift": ["Editor/StructureUi.swift"],
-      "hash": "6bae4e298136"
+      "hash": "403bd9162af1"
     },
     "ui/editor/TextEditor.kt": {
       "swift": ["Editor/TextEditor.swift"],
@@ -239,7 +239,7 @@
     },
     "ui/editor/Timeline.kt": {
       "swift": ["Editor/Timeline.swift", "Editor/TimelineMenu.swift"],
-      "hash": "c242b773abc4"
+      "hash": "d1d2c6e123da"
     },
     "ui/editor/ToolEditor.kt": {
       "swift": ["Editor/ToolBadges.swift"],
@@ -277,7 +277,7 @@
     },
     "ui/editor/desk/DeskLibrary.kt": {
       "swift": ["Editor/DeskEditor.swift"],
-      "hash": "ac6c3a4b026c"
+      "hash": "e9c854f7927f"
     },
     "ui/editor/desk/DeskMedia.kt": {
       "swift": ["Editor/MediaTab.swift", "Editor/AudioTab.swift"],
@@ -306,7 +306,7 @@
     },
     "ui/editor/effects/AddedEffectDialogs.kt": {
       "swift": ["Effects/AddedEffects.swift"],
-      "hash": "a88e04b06434"
+      "hash": "8442063cd6f8"
     },
     "ui/editor/effects/AiBrowser.kt": {
       "swift": ["Effects/AiBrowser.swift", "Effects/AiSetupDialogs.swift"],

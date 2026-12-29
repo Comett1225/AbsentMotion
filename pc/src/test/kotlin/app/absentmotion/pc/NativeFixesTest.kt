@@ -1,5 +1,6 @@
 package app.absentmotion.pc
 
+import app.absentmotion.model.XmlNode
 import app.absentmotion.desk.DeskMedia
 import app.absentmotion.model.Scene
 import app.absentmotion.pc.engine.DesktopEngine
@@ -241,9 +242,17 @@ class NativeFixesTest {
         assertEquals(0xff00ff00.toInt(), pixels[20 * 200 + 170])
     }
 
-    @Test fun anAdjustmentBlockInvertsWhatIsBeneathIt() {
-        val pixels = shot("""<scene width="200" height="200" totalTime="999" fps="30" bgcolor="#ff000000"><shape id="1" startTime="0" endTime="999" fillType="color" s=".rect"><transform><location value="100,100,0" /></transform><fillColor value="#ffff0000" /><property name="size" type="vec2" value="200,200" /></shape><nullobj id="2" startTime="0" endTime="999"><transform><location value="100,100,0" /></transform><effect id="absent.backdrop"><property name="mask" type="bool" value="true" /><property name="spill" type="bool" value="false" /></effect><effect id="absent.invert" /></nullobj></scene>""", 200)
-        assertEquals(0xff00ffff.toInt(), pixels[100 * 200 + 100])
+    @Test fun anAdjustmentBlockChangesWhatIsBeneathIt() {
+        val look = XmlNode("effect", mapOf("id" to "absent.backdrop"), listOf(XmlNode("property", mapOf("name" to "mask", "type" to "bool", "value" to "true"))))
+        val block = app.absentmotion.editor.adjustmentBlock(mapOf("id" to "2", "startTime" to "0", "endTime" to "999"), 200, 200, look)
+        fun scene(effect: String) = """<scene width="200" height="200" totalTime="999" fps="30" bgcolor="#ff000000"><shape id="1" startTime="0" endTime="999" fillType="color" s=".rect"><transform><location value="100,100,0" /></transform><fillColor value="#ffff0000" /><property name="size" type="vec2" value="50,50" /></shape>""" +
+            block.copy(children = block.children + listOfNotNull(effect.takeIf { it.isNotEmpty() }?.let { XmlNode("effect", mapOf("id" to it)) })).toXml().substringAfter("?>") + "</scene>"
+        val plain = shot(scene(""), 200)
+        assertEquals(0xffff0000.toInt(), plain[100 * 200 + 100])
+        assertEquals(0xff000000.toInt(), plain[10 * 200 + 10])
+        val inverted = shot(scene("absent.invert"), 200)
+        assertEquals(0xff00ffff.toInt(), inverted[100 * 200 + 100])
+        assertEquals(0xffffffff.toInt(), inverted[10 * 200 + 10])
     }
 
     @Test fun aLayerThatIgnoresTheCameraStaysPutWhileTheCameraMoves() {

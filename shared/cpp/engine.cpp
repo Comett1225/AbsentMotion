@@ -820,9 +820,8 @@ EngineImpl::~EngineImpl() {
         auto cleanup = fGraphite->makeRecorder();
         fRecorder.reset();
         this->syncGpu();
-        this->deleteDeadTextures(cleanup.get());
-        cleanup.reset();
         fGraphite.reset();
+        this->deleteDeadTextures(cleanup.get());
     }
     for (VkSemaphore sem : fFailedSemaphores) vkDestroySemaphore(fDevice, sem, nullptr);
     for (VkSemaphore sem : fSpareSemaphores) vkDestroySemaphore(fDevice, sem, nullptr);

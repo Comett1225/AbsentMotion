@@ -128,8 +128,8 @@ data class EffectCatalog(
 
     fun givePictures(take: (String, ByteArray) -> Unit) = definitions.flatMap { it.pictureFiles }.distinct().forEach { name -> bytes(name)?.let { take(name, it) } }
 
-    fun loadInto(load: (String) -> String): EffectCatalog {
-        val status = definitions.associate { it.id to load(it.runtimeXml()).substringBefore('\n') }
+    fun loadInto(load: (String, String) -> String): EffectCatalog {
+        val status = definitions.associate { it.id to load(it.id, it.runtimeXml()).substringBefore('\n') }
         return copy(definitions = definitions.map { it.copy(status = status.getValue(it.id)) })
     }
 
@@ -161,8 +161,7 @@ data class EffectCatalog(
         }
 
         fun read(context: Context): EffectCatalog {
-            val store = AddedEffectStore(context)
-            store.quarantinePending()
+            val store = AddedEffectStore(context).checkedAtStart()
             return own(context.applicationContext, currentLanguage(context).tag)
                 .let { if (it.message != null) it.copy(message = context.getString(R.string.effects_not_loaded)) else it }
                 .withAdded(store)

@@ -769,7 +769,7 @@ private fun TrackSemantics(view: TimelineView) {
     val locked = stringResource(R.string.a11y_layer_locked)
     val timingLocked = stringResource(R.string.a11y_layer_timing_locked)
     val still = app.absentmotion.ui.tutorial.Tutorial.running || view.state.lookOnly
-    fun place(bounds: () -> Rect) = Modifier.layout { measurable, constraints ->
+    fun place(bounds: () -> Rect) = Modifier.layout { measurable, _ ->
         val at = if (view.state.playing) Snapshot.withoutReadObservation(bounds) else bounds()
         val left = at.left.coerceIn(-MaxClipBox, MaxClipBox)
         val placeable = measurable.measure(Constraints.fixed((at.right.coerceIn(-MaxClipBox, MaxClipBox) - left).roundToInt().coerceAtLeast(0), at.height.roundToInt()))

@@ -210,7 +210,6 @@ private fun ObjectTiles(state: EditorState, reading: Boolean, pick: () -> Unit, 
             ObjectTile(stringResource(R.string.light_layer), PanelIcons.Brightness, tile) { state.addLight() }
             ObjectTile(stringResource(R.string.structure_null), ChromeIcons.NullObject, tile) { state.addNull(); app.absentmotion.ui.editor.panels.nullTip(context) }
             ObjectTile(stringResource(R.string.structure_empty_group), SelectionIcons.Group, tile) { state.addEmptyGroup() }
-            ObjectTile(stringResource(R.string.adjustment_block), SelectionIcons.Group, tile) { state.addAdjustmentBlock() }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             ObjectTile(stringResource(R.string.structure_asset_project), ChromeIcons.AssetProject, tile, onClick = pick)
@@ -218,6 +217,7 @@ private fun ObjectTiles(state: EditorState, reading: Boolean, pick: () -> Unit, 
             ObjectTile(stringResource(R.string.structure_3d_model), ChromeIcons.Model3d, tile, enabled = !reading, onClick = importModel)
             ObjectTile(stringResource(R.string.text_to_speech), ChromeIcons.Captions, tile, onClick = speak)
         }
+        ObjectTile(stringResource(R.string.adjustment_block), PanelIcons.Effects, tile) { state.addAdjustmentBlock() }
     }
 }
 

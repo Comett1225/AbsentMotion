@@ -282,6 +282,7 @@ private struct ObjectTiles: View {
                     tile(tr(R.structure_3d_model), ChromeIcons.shared.Model3d, side, enabled: !host.reading) { host.model() }
                     tile(tr(R.text_to_speech), ChromeIcons.shared.Captions, side, action: speak)
                 }
+                tile(tr(R.adjustment_block), PanelIcons.shared.Effects, side, drags: true) { state.addAdjustmentBlock(startMs: state.sampleMs, lengthMs: 1000) }
             }
             .padding(10).fill(.topLeading)
         }

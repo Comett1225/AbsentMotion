@@ -6,6 +6,20 @@ All notable changes to AbsentMotion are listed here, newest first. The format fo
 Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stands for the feature set as it stood on
 2026-10-12.
 
+## [Unreleased]
+
+### Added
+- Burmese (မြန်မာ) as a language. Names and descriptions of effects are still in English. Contributed by [kaleedbg-cloud](https://github.com/kaleedbg-cloud) (#221).
+- Objects: Adjustment block, a layer over the whole frame whose effects change everything beneath it, for example across a cut. It is a new tile after the others (#199). Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#226).
+- AI control on computers: export only a time range, export a GIF, any frame rate up to 240, a chosen file path (an existing file is never replaced), draw a frame by its number, show or hide a layer (#226).
+- Command line: `--export-video` writes a video without the window (#226).
+
+### Fixed
+- An added effect that closes the app twice while it loads is set aside, so the app opens again. An effect with a broken shader no longer stops the rest of its pack (#225).
+- A group with a mask shows the layers beneath it through its transparent parts (#198, #226).
+- Enhance: no visible seams between the strips of a picture (#226).
+- The effects library keeps smaller pictures in memory on phones with little memory (#225).
+
 ## [6.1.1]
 
 ### Added

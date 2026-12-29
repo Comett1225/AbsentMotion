@@ -128,8 +128,8 @@ class McpTools(private val p: McpProjects) {
                 "index" to int("The effect number on the layer, starting at 0.", 0, 10_000), "values" to field("object", "Setting values by setting id.").put("additionalProperties", true),
                 "order" to int("The new effect number.", 0, 10_000), "hidden" to flag("Hide or show the effect.")), false, false) { a, _ -> setEffect(a) },
             Tool("remove_effect", "Take an effect off a layer.", schema(listOf("project", "layer", "index"), "project" to project(), "layer" to layerId(), "index" to int("The effect number on the layer, starting at 0.", 0, 10_000)), false, true) { a, _ -> detachEffect(a) },
-            Tool("render_frame", "Draw one frame with the real engine and return it as a picture, or save it to path. Give time in milliseconds or a frame number.", schema(listOf("project"), "project" to project(), "time" to ms("The time in milliseconds."),
-                "frame" to int("The frame number, counting from 0. Alternative to time.", 0, 10_000_000), "path" to str("Save the PNG to this file path instead of returning the picture inline.", max = 1000),
+            Tool("render_frame", "Draw one frame with the real engine and return it as a picture. Give time in milliseconds or a frame number.", schema(listOf("project"), "project" to project(), "time" to ms("The time in milliseconds."),
+                "frame" to int("The frame number, counting from 0. Alternative to time.", 0, 10_000_000),
                 "max_side" to int("The longest side in pixels. Default 960.", 16, 1280)), true, false) { a, _ -> render(a) },
             Tool("undo", "Undo the last change this server made to a project. Up to 50 steps are kept while the server runs.", schema(listOf("project"), "project" to project()), false, true) { a, _ -> undo(a) },
             Tool("add_marker", "Add a marker to the timeline.", schema(listOf("project", "time"), "project" to project(), "time" to ms("The time in milliseconds."), "beat" to flag("Make it a beat marker.")), false, false) { a, _ -> marker(a) },
@@ -138,7 +138,7 @@ class McpTools(private val p: McpProjects) {
                 "fps" to int("Frames per second, from 1 to 240 (custom values allowed).", 1, 240), "format" to str("The file type.", listOf("mp4", "mov", "webm", "gif")),
                 "start_ms" to ms("Export only from this time in milliseconds. Default the project start."), "end_ms" to ms("Export only up to this time in milliseconds. Default the project end."),
                 "quality" to num("Encoding quality from 0 to 1. Default is the app default.", 0.01, 1.0),
-                "path" to str("The full path of the output file. Default: the AbsentMotion export folder.", max = 1000)), false, false, slow = true) { a, c -> export(a, c) },
+                "path" to str("The full path of the output file, with the ending of its format. The folder must exist, an existing file is never replaced. Default: the AbsentMotion export folder.", max = 1000)), false, false, slow = true) { a, c -> export(a, c) },
         )
     }
 
@@ -541,16 +541,17 @@ class McpTools(private val p: McpProjects) {
         val file = File.createTempFile("mcp-frame", ".png", p.context.cacheDir)
         try {
             if (!runBlocking { p.engine.stillPng(scene, time, w, h, file) }) throw ToolError("The frame could not be drawn.")
-            val requested = a.string("path")
-            if (requested != null) {
-                val target = File(requested)
-                target.parentFile?.mkdirs()
-                file.copyTo(target, overwrite = true)
-                return text(JSONObject().put("path", target.absolutePath).put("time", time).put("width", w).put("height", h))
-            }
             return JSONArray().put(JSONObject().put("type", "image").put("data", Base64.getEncoder().encodeToString(file.readBytes())).put("mimeType", "image/png"))
                 .put(JSONObject().put("type", "text").put("text", "Frame at $time ms, ${w}x$h."))
         } finally { file.delete() }
+    }
+
+    private fun newFile(path: String, ending: String): File {
+        val file = File(path)
+        if (!file.isAbsolute || file.extension.lowercase() != ending) throw ToolError("path must be a full path that ends in .$ending.")
+        if (file.parentFile?.isDirectory != true) throw ToolError("The folder of path does not exist.")
+        if (file.exists()) throw ToolError("There is already a file at path. Choose another name.")
+        return file
     }
 
     private fun setVisible(a: JSONObject): JSONArray {
@@ -590,6 +591,7 @@ class McpTools(private val p: McpProjects) {
         val gif = a.string("format") == "gif"
         val (codec, container) = when (a.string("format")) { "mov" -> Codec.H264 to Container.Mov; "webm" -> Codec.Vp9 to Container.WebM; else -> Codec.H264 to Container.Mp4 }
         val kind = if (gif) ExportKind.Gif else ExportKind.Video
+        val target = a.string("path")?.let { newFile(it, if (gif) "gif" else container.ext) }
         val ranged = if (startMs > 0 || endMs != 0) scene.exportRange(startMs, if (endMs == 0) scene.totalTime else endMs) else scene
         val base = defaultSettings(kind, ranged)
         val quality = a.double("quality")?.toFloat()
@@ -604,11 +606,8 @@ class McpTools(private val p: McpProjects) {
             throw ToolError("The export failed: ${e.message}")
         }
         val produced = result.uris.firstOrNull()?.toFile()
-        val requested = a.string("path")
-        if (requested != null && produced != null) {
-            val target = File(requested)
-            target.parentFile?.mkdirs()
-            produced.copyTo(target, overwrite = true)
+        if (target != null && produced != null) {
+            produced.copyTo(target)
             return text(JSONObject().put("path", target.absolutePath).put("bytes", target.length()))
         }
         return text(JSONObject().put("path", produced?.absolutePath ?: result.where))

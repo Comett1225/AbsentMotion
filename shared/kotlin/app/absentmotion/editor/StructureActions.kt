@@ -173,15 +173,18 @@ fun EditorState.addEmptyGroup() {
     addAndSelect(scene.groupNode(attrs, emptyList(), attrs.getValue("endTime").toInt() - attrs.getValue("startTime").toInt()))
 }
 
+internal fun adjustmentBlock(attrs: Map<String, String>, width: Int, height: Int, look: XmlNode) = XmlNode("shape", attrs + mapOf("fillType" to "color", "s" to ".rect"), listOf(
+    XmlNode("transform", children = listOf(XmlNode("location", mapOf("value" to formatFloats(floatArrayOf(width / 2f, height / 2f, 0f)))))),
+    XmlNode("fillColor", mapOf("value" to "#ffffffff")),
+    XmlNode("property", mapOf("name" to "size", "type" to "vec2", "value" to formatFloats(floatArrayOf(width / 2f, height / 2f)))),
+    look,
+))
+
 fun EditorState.addAdjustmentBlock(startMs: Int = sampleMs, lengthMs: Int = 1000) {
-    val definition = EffectCatalog.read(settings.context).find("absent.backdrop") ?: return
-    val attrs = newLayerAttrs(numbered(AppText.get(R.string.adjustment_block)))
+    val look = EffectCatalog.read(settings.context).find("absent.backdrop") ?: return
     val from = startMs.coerceIn(0, scene.totalTime.coerceAtLeast(0))
     val to = minOf(scene.totalTime.coerceAtLeast(from + 1), from + lengthMs.coerceAtLeast(1))
-    attrs["startTime"] = "$from"
-    attrs["endTime"] = "$to"
-    val transform = XmlNode("transform", children = listOf(XmlNode("location", mapOf("value" to formatFloats(floatArrayOf(scene.width / 2f, scene.height / 2f, 0f))))))
-    addAndSelect(XmlNode("nullobj", attrs, listOf(transform, definition.instance())))
+    addAndSelect(adjustmentBlock(newLayerAttrs(numbered(AppText.get(R.string.adjustment_block))) + mapOf("startTime" to "$from", "endTime" to "$to"), scene.width, scene.height, look.instance()))
 }
 
 fun EditorState.groupLayers(ids: Set<Long>, blend: String? = null, anchor: Pair<Float, Float>? = null) {
