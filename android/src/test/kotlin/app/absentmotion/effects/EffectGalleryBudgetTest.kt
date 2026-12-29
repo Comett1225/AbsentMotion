@@ -44,7 +44,7 @@ class EffectGalleryBudgetTest {
     }
 
     @Test fun theProfileIsSavedRestoredAndCleared() {
-        val saved = mutableMapOf<String, String?>()
+        val saved = mutableMapOf<String, String?>("lighterPreview" to "false", "previewQuality" to "Auto")
         val editor = Proxy.newProxyInstance(javaClass.classLoader, arrayOf(SharedPreferences.Editor::class.java)) { proxy, method, args ->
             when (method.name) {
                 "putString" -> { saved[args[0] as String] = args[1] as String?; proxy }
