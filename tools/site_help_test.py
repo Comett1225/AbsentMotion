@@ -203,7 +203,7 @@ class HelpLocaleTest(unittest.TestCase):
     def test_supported_tags_match_the_app(self):
         tags = sb.supported_tags()
         self.assertEqual(tags[0], "en")
-        self.assertEqual(len(tags), 31)
+        self.assertEqual(len(tags), 32)
         self.assertIn("nl", tags)
         self.assertTrue({"ar", "fa"} <= set(tags))
         self.assertEqual(sb.RTL, {"ar", "fa", "ur"})

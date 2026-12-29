@@ -947,7 +947,7 @@ private fun DeskEffectsHome(
                     }
                 }
             }
-            lazyItems(listed.chunked(columns), key = { "category-row-${it.first.first}" }) { row ->
+            lazyItems(listed.chunked(columns), key = { "category-row-${it[0].first}" }) { row ->
                 Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
                     row.forEach { (key, name) ->
                         EffectsCategoryTile(catalog, key, name, creators, Modifier.weight(1f).height(72.dp)) { open(key) }

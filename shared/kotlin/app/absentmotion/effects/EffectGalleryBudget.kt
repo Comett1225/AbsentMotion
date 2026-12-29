@@ -105,10 +105,14 @@ private val effectPreviewSlots = kotlinx.coroutines.sync.Semaphore(EffectGallery
 internal suspend fun <T> withEffectPreviewSlot(profile: MemoryProfile, block: suspend () -> T): T {
     val permits = (EffectGalleryBudget.NormalPreviewEngines - EffectGalleryBudget.previewEngines(profile) + 1)
         .coerceIn(1, EffectGalleryBudget.NormalPreviewEngines)
-    effectPreviewSlots.acquire(permits)
+    var taken = 0
     try {
+        while (taken < permits) {
+            effectPreviewSlots.acquire()
+            taken++
+        }
         return block()
     } finally {
-        effectPreviewSlots.release(permits)
+        repeat(taken) { effectPreviewSlots.release() }
     }
 }
