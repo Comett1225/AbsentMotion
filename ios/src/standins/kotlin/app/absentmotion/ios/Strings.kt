@@ -73,7 +73,7 @@ object Strings {
             "es", "it", "pt-PT" -> when { n == 1 -> "one"; millions -> "many"; else -> "other" }
             "fa", "hi", "bn" -> if (n <= 1) "one" else "other"
             "fil" -> if (tens != 4 && tens != 6 && tens != 9) "one" else "other"
-            "in", "ms", "th", "vi", "ja", "ko", "zh" -> "other"
+            "in", "ms", "th", "vi", "ja", "ko", "zh", "my" -> "other"
             else -> if (n == 1) "one" else "other"
         }
     }

@@ -20,13 +20,13 @@ LANGUAGES = {'id': 'Indonesian', 'hi': 'Hindi', 'pt-BR': 'Brazilian Portuguese',
              'vi': 'Vietnamese', 'th': 'Thai', 'ms': 'Malay (Malaysia)', 'ar': 'Arabic (Modern Standard)', 'fa': 'Persian (Farsi, Iran)', 'tr': 'Turkish', 'ru': 'Russian', 'bn': 'Bengali (Bangla)',
              'es-ES': 'Spanish (Spain)', 'ur': 'Urdu (Pakistan)', 'ja': 'Japanese', 'ko': 'Korean', 'zh-TW': 'Traditional Chinese (Taiwan)',
              'zh-CN': 'Simplified Chinese (China)', 'fr': 'French', 'de': 'German', 'it': 'Italian', 'pl': 'Polish', 'nl': 'Dutch', 'uk': 'Ukrainian',
-             'en-GB': 'British English', 'pt-PT': 'European Portuguese (Portugal)', 'ta': 'Tamil', 'ro': 'Romanian', 'te': 'Telugu'}
+             'en-GB': 'British English', 'pt-PT': 'European Portuguese (Portugal)', 'ta': 'Tamil', 'ro': 'Romanian', 'te': 'Telugu', 'my': 'Burmese (Myanmar)'}
 QUANTITIES = {'id': ['other'], 'vi': ['other'], 'th': ['other'], 'ms': ['other'], 'hi': ['one', 'other'], 'pt-BR': ['one', 'many', 'other'],
               'es': ['one', 'many', 'other'], 'fil': ['one', 'other'], 'tr': ['one', 'other'], 'ru': ['one', 'few', 'many', 'other'],
               'ar': ['zero', 'one', 'two', 'few', 'many', 'other'], 'fa': ['one', 'other'], 'bn': ['one', 'other'],
               'es-ES': ['one', 'many', 'other'], 'ur': ['one', 'other'], 'ja': ['other'], 'ko': ['other'], 'zh-TW': ['other'],
               'zh-CN': ['other'], 'fr': ['one', 'many', 'other'], 'de': ['one', 'other'], 'it': ['one', 'many', 'other'], 'pl': ['one', 'few', 'many', 'other'], 'nl': ['one', 'other'], 'uk': ['one', 'few', 'many', 'other'],
-              'en-GB': ['one', 'other'], 'pt-PT': ['one', 'many', 'other'], 'ta': ['one', 'other'], 'ro': ['one', 'few', 'other'], 'te': ['one', 'other']}
+              'en-GB': ['one', 'other'], 'pt-PT': ['one', 'many', 'other'], 'ta': ['one', 'other'], 'ro': ['one', 'few', 'other'], 'te': ['one', 'other'], 'my': ['other']}
 STATE = ROOT / 'tools/i18n_source.json'
 GLOSSARY = ROOT / 'tools/i18n_glossary.json'
 NOTES = ROOT / 'tools/i18n_notes.json'

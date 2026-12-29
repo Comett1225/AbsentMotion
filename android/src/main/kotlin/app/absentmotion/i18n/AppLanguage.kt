@@ -48,7 +48,8 @@ enum class AppLanguage(val tag: String, val nativeName: String) {
     Ukrainian("uk", "Українська"),
     Tamil("ta", "தமிழ்"),
     Romanian("ro", "Română"),
-    Telugu("te", "తెలుగు");
+    Telugu("te", "తెలుగు"),
+    Burmese("my", "မြန်မာ");
 
     val language: String get() = tag.substringBefore('-')
     val region: String? get() = tag.substringAfter('-', "").ifEmpty { null }
