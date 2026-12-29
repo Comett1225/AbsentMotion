@@ -11,7 +11,7 @@ internal object EffectGalleryBudget {
     const val LowDecodeSide = 160
 
     fun lowProfile(totalRamMb: Long, memoryClassMb: Int, lowRam: Boolean): Boolean =
-        lowRam || memoryClassMb in 1 until 192 || totalRamMb in 1..3500
+        lowRam || memoryClassMb in 1 until 192 || totalRamMb in 1..4000
 
     fun previewPictures(low: Boolean): Int = if (low) LowPictures else NormalPictures
 
