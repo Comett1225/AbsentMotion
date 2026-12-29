@@ -41,7 +41,7 @@ class HeavyProjectStressTest {
         assertTrue("parsed $layers layers with ${layers * effects.size} effects in ${elapsedMs}ms", elapsedMs < 20_000)
     }
 
-    @Test fun categoryListingsAreComputedOnceAndStayO(1)UnderHeavyBrowsing() {
+    @Test fun categoryListingsAreComputedOnceAndStayConstantTimeUnderHeavyBrowsing() {
         val first = catalog.listed("move")
         assertSame(first, catalog.listed("move"))
         assertSame(catalog.listed(null), catalog.listed(null))
