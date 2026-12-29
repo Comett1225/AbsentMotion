@@ -293,7 +293,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
 
     private fun engine(): NativeEngine {
         check(!closed) { "engine closed" }
-        if (engine?.failed == true || simulateGpuLoss && !capturing) {
+        if (engineRebuildNeeded(engine?.failed == true, simulateGpuLoss, capturing)) {
             exportCheck(!capturing) { txt(R.string.engine_error_gpu_capture) }
             simulateGpuLoss = false
             target = 0L
@@ -914,8 +914,8 @@ class EngineThread(private val background: Int, context: Context? = null, privat
         }
         if (!closed && (lost || engine?.failed == true)) {
             handler.removeCallbacks(retryRender)
-            handler.postDelayed(retryRender, GPU_RETRY_MS shl gpuRetries)
-            if (gpuRetries < 5) gpuRetries++
+            handler.postDelayed(retryRender, gpuRetryDelayMs(gpuRetries))
+            if (gpuRetries < MAX_GPU_RETRIES) gpuRetries++
         }
     }
 
@@ -1220,6 +1220,12 @@ private val instances = java.util.concurrent.atomic.AtomicLong()
 internal fun drawingWait(since: Long, fps: Int, ready: Boolean): Long = if (ready) 0 else 700_000_000L / fps.coerceIn(15, 240) - since
 
 private const val GPU_RETRY_MS = 1000L
+private const val MAX_GPU_RETRIES = 5
+
+internal fun engineRebuildNeeded(failed: Boolean, simulatedLoss: Boolean, capturing: Boolean): Boolean =
+    failed || (simulatedLoss && !capturing)
+
+internal fun gpuRetryDelayMs(retries: Int): Long = GPU_RETRY_MS shl retries.coerceIn(0, MAX_GPU_RETRIES)
 private const val SURVIVE_MS = 8000L
 private const val MEMORY_AGAIN_MS = 30_000L
 
