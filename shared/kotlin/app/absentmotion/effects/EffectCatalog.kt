@@ -31,12 +31,16 @@ data class EffectCatalog(
 
     internal val tiles: List<EffectDefinition> by lazy(LazyThreadSafetyMode.PUBLICATION) { definitions + definitions.flatMap { it.shortcutTiles() } }
 
-    fun listed(category: String? = null): List<EffectDefinition> = tiles.filter {
-        when {
-            category == null -> true
-            category == AddedEffectCategory -> it.isAdded
-            it.isAdded -> category == it.category && isShownInCategory(it)
-            else -> it.category == category || category in it.alsoIn || (category == "new" && isNew(it))
+    private val listedCache = java.util.concurrent.ConcurrentHashMap<String, List<EffectDefinition>>()
+
+    fun listed(category: String? = null): List<EffectDefinition> = listedCache.computeIfAbsent(category ?: "") {
+        tiles.filter { effect ->
+            when {
+                category == null -> true
+                category == AddedEffectCategory -> effect.isAdded
+                effect.isAdded -> category == effect.category && isShownInCategory(effect)
+                else -> effect.category == category || category in effect.alsoIn || (category == "new" && isNew(effect))
+            }
         }
     }
 
@@ -104,10 +108,21 @@ data class EffectCatalog(
 
     fun bytes(path: String?): ByteArray? = path?.let { p -> runCatching { (addedPictures[p]?.inputStream() ?: open?.invoke(p))?.use { it.readBytes() } }.getOrNull() }
 
-    fun drawable(path: String?): Drawable? = bytes(path)?.let { bytes ->
+    fun drawable(path: String?, maxSide: Int = 0): Drawable? = bytes(path)?.let { bytes ->
         runCatching {
-            if (android.os.Build.VERSION.SDK_INT >= 28) ImageDecoder.decodeDrawable(ImageDecoder.createSource(java.nio.ByteBuffer.wrap(bytes)))
-            else android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.let { android.graphics.drawable.BitmapDrawable(null, it) }
+            if (android.os.Build.VERSION.SDK_INT >= 28) {
+                ImageDecoder.decodeDrawable(ImageDecoder.createSource(java.nio.ByteBuffer.wrap(bytes))) { decoder, info, _ ->
+                    if (maxSide > 0) {
+                        val width = info.size.width
+                        val height = info.size.height
+                        val side = maxOf(width, height)
+                        if (side > maxSide) {
+                            val scale = maxSide.toFloat() / side
+                            decoder.setTargetSize(maxOf(1, kotlin.math.round(width * scale).toInt()), maxOf(1, kotlin.math.round(height * scale).toInt()))
+                        }
+                    }
+                }
+            } else android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.let { android.graphics.drawable.BitmapDrawable(null, it) }
         }.getOrNull()
     }
 
@@ -145,10 +160,13 @@ data class EffectCatalog(
             }
         }
 
-        fun read(context: Context): EffectCatalog =
-            own(context.applicationContext, currentLanguage(context).tag)
+        fun read(context: Context): EffectCatalog {
+            val store = AddedEffectStore(context)
+            store.quarantinePending()
+            return own(context.applicationContext, currentLanguage(context).tag)
                 .let { if (it.message != null) it.copy(message = context.getString(R.string.effects_not_loaded)) else it }
-                .withAdded(AddedEffectStore(context))
+                .withAdded(store)
+        }
 
         fun parse(language: String = "en", open: (String) -> InputStream): EffectCatalog = runCatching {
             fun text(path: String) = open(path).bufferedReader().use { it.readText() }

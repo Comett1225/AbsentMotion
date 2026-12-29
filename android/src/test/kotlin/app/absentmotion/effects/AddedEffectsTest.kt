@@ -319,4 +319,164 @@ class AddedEffectsTest {
         val wheel = JSONObject().put("id", "tone").put("label", "Tone").put("type", "wheel").put("default", JSONArray().put(10).put(0.5))
         assertTrue(runCatching { read(effect().put("params", JSONArray().put(wheel))) }.isFailure)
     }
+
+    private class FakePrefs {
+        val values = HashMap<String, Any>()
+        private val editor = Proxy.newProxyInstance(javaClass.classLoader, arrayOf(SharedPreferences.Editor::class.java)) { proxy, method, args ->
+            when (method.name) {
+                "putString" -> { values[args[0] as String] = args[1] as String; proxy }
+                "remove" -> { values.remove(args[0] as String); proxy }
+                "putStringSet" -> { values[args[0] as String] = (args[1] as Set<*>).filterIsInstance<String>().toSet(); proxy }
+                "commit" -> true
+                "apply" -> null
+                else -> error(method.name)
+            }
+        }
+        val prefs = Proxy.newProxyInstance(javaClass.classLoader, arrayOf(SharedPreferences::class.java)) { _, method, args ->
+            when (method.name) {
+                "getString" -> values[args[0] as String] as? String ?: args[1]
+                "getStringSet" -> (values[args[0] as String] as? Set<*>)?.filterIsInstance<String>()?.toSet() ?: args[1]
+                "edit" -> editor
+                else -> error(method.name)
+            }
+        } as SharedPreferences
+    }
+
+    @Test fun aPendingEffectFromACrashIsQuarantinedOnNextStart() {
+        val fake = FakePrefs()
+        val store = AddedEffectStore(temp.root, fake.prefs)
+        val effect = read(effect().put("author", "A Painter"))
+        store.put(effect, byteArrayOf(1))
+        store.markPending(effect.definition.key)
+        val next = AddedEffectStore(temp.root, fake.prefs)
+        assertEquals(effect.definition.key, next.quarantinePending())
+        assertTrue(next.definitions().isEmpty())
+        assertFalse(File(temp.root, "effects-added/a-painter.colour.json").exists())
+        assertTrue(File(temp.root, "effects-added/a-painter.colour.json.quarantined").isFile)
+        assertFalse(next.picture(effect.definition.key).exists())
+        assertNull(next.pendingEffect())
+    }
+
+    @Test fun markGoodClearsPendingSoTheEffectStaysAfterRestart() {
+        val fake = FakePrefs()
+        val store = AddedEffectStore(temp.root, fake.prefs)
+        val effect = read(effect().put("author", "A Painter"))
+        store.put(effect, byteArrayOf(1))
+        store.markPending(effect.definition.key)
+        store.markGood(effect.definition.key)
+        assertNull(store.pendingEffect())
+        assertTrue(effect.definition.key in store.goodEffects())
+        val next = AddedEffectStore(temp.root, fake.prefs)
+        assertNull(next.quarantinePending())
+        assertEquals(listOf(effect.definition.id), next.definitions().map { it.id })
+    }
+
+    @Test fun definitionsCacheReflectsAddedAndRemovedEffects() {
+        val store = AddedEffectStore(temp.root)
+        val first = read(effect().put("author", "A Painter"))
+        val second = read(effect("other").put("author", "A Painter"))
+        store.put(first, null)
+        assertSame(store.definitions().first(), store.definitions().first())
+        store.put(second, null)
+        assertEquals(2, store.definitions().size)
+        store.remove(first.definition.key)
+        assertEquals(listOf(second.definition.id), store.definitions().map { it.id })
+    }
+
+    @Test fun aPendingEffectThatWasGoodBeforeIsQuarantinedAfterACrash() {
+        val fake = FakePrefs()
+        val store = AddedEffectStore(temp.root, fake.prefs)
+        val effect = read(effect().put("author", "A Painter"))
+        store.put(effect, byteArrayOf(1))
+        store.markGood(effect.definition.key)
+        store.markPending(effect.definition.key)
+        val next = AddedEffectStore(temp.root, fake.prefs)
+        assertEquals(effect.definition.key, next.quarantinePending())
+        assertTrue(next.definitions().isEmpty())
+        assertFalse(effect.definition.key in next.goodEffects())
+        assertTrue(File(temp.root, "effects-added/a-painter.colour.json.quarantined").isFile)
+        assertNull(next.pendingEffect())
+    }
+
+    @Test fun corruptedAndOversizedStoredEffectsAreSetAsideWhileTheRestStillLoad() {
+        val store = AddedEffectStore(temp.root)
+        val good = read(effect().put("author", "A Painter"))
+        store.put(good, byteArrayOf(1))
+        val dir = File(temp.root, "effects-added")
+        File(dir, "a-painter.half.json").writeText("{\"id\":\"half\",\"name\":")
+        File(dir, "a-painter.huge.json").writeBytes(ByteArray(AddedEffectStoredBytes + 64) { '{'.code.toByte() })
+        assertEquals(listOf(good.definition.id), store.definitions().map { it.id })
+        assertTrue(File(dir, "a-painter.half.json.quarantined").isFile)
+        assertTrue(File(dir, "a-painter.huge.json.quarantined").isFile)
+        assertFalse(File(dir, "a-painter.half.json").exists())
+        assertEquals(listOf(good.definition.id), store.definitions().map { it.id })
+    }
+
+    @Test fun aBrokenEntryInsideAPackIsReportedWhileTheOthersRead() {
+        val pack = pack("good.json" to effect().put("author", "A Painter").toString(), "broken.json" to "{\"id\":")
+        val entries = readAddedEffectEntries("pack.abmfx", pack.inputStream(), temp.root, official = true)
+        assertEquals(2, entries.size)
+        assertEquals(listOf(true, false), entries.map { it.second.isSuccess })
+        assertEquals("Test Colour", entries[0].first)
+    }
+
+    @Test fun anOfficialPackOverItsEntryLimitIsRefused() {
+        val many = pack(*Array(501) { "$it.json" to effect("e$it").toString() })
+        assertThrows(IllegalArgumentException::class.java) {
+            readAddedEffectEntries("pack.abmfx", many.inputStream(), temp.root, official = true)
+        }
+    }
+
+    @Test fun aBrokenShaderInTheMiddleDoesNotStopTheRestOfThePack() {
+        val store = AddedEffectStore(temp.root)
+        val first = read(effect("first").put("author", "A Painter"))
+        val bad = read(effect("bad").put("author", "A Painter"))
+        val last = read(effect("last").put("author", "A Painter"))
+        val (result, saved) = EffectCatalog().changeAddedEffects(store, listOf(
+            AddedEffectPreview(first, true, null),
+            AddedEffectPreview(bad, true, null),
+            AddedEffectPreview(last, true, null),
+        ), null, load = { xml -> if ("user.a-painter.bad" in xml) "shader error: bad" else "ok" })
+        assertTrue(saved)
+        assertEquals(setOf(first.definition.id, last.definition.id), result.definitions.map { it.id }.toSet())
+        assertEquals(setOf(first.definition.id, last.definition.id), store.definitions().map { it.id }.toSet())
+        assertNull(store.pendingEffect())
+    }
+
+    @Test fun aPackWithACrashingEffectStillOpensAfterRestart() {
+        val fake = FakePrefs()
+        val store = AddedEffectStore(temp.root, fake.prefs)
+        val effects = List(24) { i -> read(effect("e$i").put("author", "A Painter")) }
+        store.putAll(effects.map { AddedEffectPreview(it, true, null) })
+        effects.forEach { store.markGood(it.definition.key) }
+        val crashAt = effects[7].definition.key
+        store.markPending(crashAt)
+        val next = AddedEffectStore(temp.root, fake.prefs)
+        assertEquals(crashAt, next.quarantinePending())
+        val remaining = next.definitions().map { it.id }
+        assertEquals(23, remaining.size)
+        assertFalse(effects[7].definition.id in remaining)
+        assertFalse(crashAt in next.goodEffects())
+        assertNull(next.pendingEffect())
+        remaining.forEachIndexed { i, id ->
+            val key = id.removePrefix(AddedEffectPrefix)
+            next.markPending(key)
+            next.markGood(key)
+        }
+        assertNull(next.pendingEffect())
+        assertEquals(remaining, next.definitions().map { it.id })
+    }
+
+    @Test fun previewPictureFilesAreCopiedIntoTheStoreWithoutHoldingBytes() {
+        val store = AddedEffectStore(temp.root)
+        val effect = read(effect().put("author", "A Painter"))
+        val small = temp.newFile("small.webp").apply { writeBytes(byteArrayOf(2)) }
+        val large = temp.newFile("large.webp").apply { writeBytes(byteArrayOf(3)) }
+        store.putAll(listOf(AddedEffectPreview(effect, true, null, pictureFile = small, heroFile = large)))
+        val catalog = EffectCatalog().withAdded(store)
+        val added = checkNotNull(catalog.find(effect.definition.id))
+        assertArrayEquals(byteArrayOf(2), catalog.bytes(added.thumbnail))
+        assertArrayEquals(byteArrayOf(3), catalog.bytes(added.hero))
+        assertEquals(listOf(effect.definition.id), catalog.definitions.map { it.id })
+    }
 }

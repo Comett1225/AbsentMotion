@@ -306,7 +306,7 @@
     },
     "ui/editor/effects/AddedEffectDialogs.kt": {
       "swift": ["Effects/AddedEffects.swift"],
-      "hash": "8442063cd6f8"
+      "hash": "a88e04b06434"
     },
     "ui/editor/effects/AiBrowser.kt": {
       "swift": ["Effects/AiBrowser.swift", "Effects/AiSetupDialogs.swift"],
@@ -322,11 +322,11 @@
     },
     "ui/editor/effects/EffectPage.kt": {
       "swift": ["Effects/EffectDetail.swift"],
-      "hash": "885dd0b46af0"
+      "hash": "0d2ca9d78319"
     },
     "ui/editor/effects/EffectBrowser.kt": {
       "swift": ["Effects/EffectBrowser.swift", "Effects/EffectCards.swift", "Effects/EffectDetail.swift", "Effects/EffectResults.swift"],
-      "hash": "d48f4183a024"
+      "hash": "09fdb74a4bdd"
     },
     "ui/editor/effects/EffectPages.kt": {
       "swift": ["Effects/EffectCards.swift"],

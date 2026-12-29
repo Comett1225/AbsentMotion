@@ -11,6 +11,7 @@ import app.absentmotion.R
 import app.absentmotion.audio.AudioEngine
 import app.absentmotion.effects.AddedEffect
 import app.absentmotion.effects.AddedEffectPreview
+import app.absentmotion.effects.AddedEffectPrefix
 import app.absentmotion.effects.AddedEffectStore
 import app.absentmotion.effects.addedEffectSample
 import app.absentmotion.effects.changeAddedEffects
@@ -124,6 +125,8 @@ class EngineThread(private val background: Int, private val context: Context? = 
     private val videos = HashMap<String, AutoCloseable>()
     private val proxies = HashMap<String, Pair<File, NativeVideoSource>>()
     private val proxyLock = Mutex()
+    private val previewLock = Mutex()
+    private var previewEngine: NativeEngine? = null
     private val mosh = context?.let { DeskMosh(it) }
     private val trailed = HashSet<Pair<String, Long>>()
     private var liveFrames: List<Pair<Long, Long?>> = emptyList()
@@ -154,10 +157,17 @@ class EngineThread(private val background: Int, private val context: Context? = 
         effectJob = mediaScope.launch {
             try {
                 val catalog = EffectCatalog.read(app).also { it.givePictures(NativeEngine::effectPicture) }
+                val store = AddedEffectStore(app)
                 val used = (synchronized(this@EngineThread) { pendingScene } ?: mediaScene)?.node?.let(::usedEffectIds).orEmpty()
                 val (first, rest) = catalog.definitions.partition { it.id in used }
                 val status = java.util.concurrent.ConcurrentHashMap<String, String>()
-                suspend fun load(effect: EffectDefinition) = withContext(dispatcher) { if (!closed) status[effect.id] = runCatching { engine().loadEffect(effect.runtimeXml()) }.getOrElse { e -> "shader error: ${e.message}" } }
+                suspend fun load(effect: EffectDefinition) = withContext(dispatcher) {
+                    if (closed) return@withContext
+                    val key = if (effect.id.startsWith(AddedEffectPrefix)) effect.id.removePrefix(AddedEffectPrefix) else null
+                    if (key != null) store.markPending(key)
+                    status[effect.id] = runCatching { engine().loadEffect(effect.runtimeXml()) }.getOrElse { e -> "shader error: ${e.message}" }
+                    if (key != null) if (status[effect.id].orEmpty().startsWith("ok")) store.markGood(key) else store.clearPendingIf(key)
+                }
                 first.forEach { load(it) }
                 effectsReady = true
                 withContext(dispatcher) { renderNow() }
@@ -176,13 +186,20 @@ class EngineThread(private val background: Int, private val context: Context? = 
     internal suspend fun previewAddedEffects(context: Context, added: List<AddedEffect>, pictured: Set<String> = emptySet()): List<AddedEffectPreview> {
         if (added.isEmpty()) return emptyList()
         val sample = withContext(Dispatchers.IO) { runCatching { addedEffectSample(context) }.getOrNull() }
+        val limit = app.absentmotion.effects.EffectGalleryBudget.previewPictures(app.absentmotion.effects.effectGalleryLow(context))
         return try {
-            withContext(dispatcher) {
-                check(!closed)
-                NativeEngine().use { preview ->
-                    added.map {
+            previewLock.withLock {
+                withContext(dispatcher) {
+                    check(!closed)
+                    val preview = previewEngine?.takeIf { !it.failed } ?: run {
+                        previewEngine?.close()
+                        previewEngine = null
+                        NativeEngine().also { previewEngine = it }
+                    }
+                    added.mapIndexed { index, effect ->
                         coroutineContext.ensureActive()
-                        previewAddedEffect(preview, it, sample.takeIf { _ -> it.definition.key !in pictured })
+                        val withPicture = index < limit && effect.definition.key !in pictured
+                        previewAddedEffect(preview, effect, sample.takeIf { _ -> withPicture })
                     }
                 }
             }
@@ -258,7 +275,13 @@ class EngineThread(private val background: Int, private val context: Context? = 
         }
         return engine ?: NativeEngine(processor = processor).also { next ->
             engine = next
-            effectCatalog.value.loadInto(next::loadEffect)
+            val store = context?.let { AddedEffectStore(it) }
+            for (definition in effectCatalog.value.definitions) {
+                val key = if (definition.id.startsWith(AddedEffectPrefix)) definition.id.removePrefix(AddedEffectPrefix) else null
+                if (key != null) store?.markPending(key)
+                val result = runCatching { next.loadEffect(definition.runtimeXml()) }.getOrElse { "engine error" }
+                if (key != null) if (result.startsWith("ok")) store?.markGood(key) else store?.clearPendingIf(key)
+            }
         }
     }
 
@@ -1067,7 +1090,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
         mediaScope.cancel()
         executor.execute {
             try { closeVideos(); mosh?.close() }
-            finally { engine?.close(); engine = null; executor.shutdown() }
+            finally { engine?.close(); previewEngine?.close(); engine = null; previewEngine = null; executor.shutdown() }
         }
     }
 }

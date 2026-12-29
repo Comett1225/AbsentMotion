@@ -36,6 +36,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import app.absentmotion.effects.AddedEffect
 import app.absentmotion.effects.AddedEffectPreview
+import app.absentmotion.effects.AddedEffectPrefix
 import app.absentmotion.effects.AddedEffectStore
 import app.absentmotion.effects.addedEffectSample
 import app.absentmotion.effects.changeAddedEffects
@@ -84,6 +85,8 @@ class EngineThread(private val background: Int, context: Context? = null, privat
     private val videos = context?.let { VideoLibrary(it, this) }
     val audio = context?.let { AudioEngine(it) }
     private val captureLock = Mutex()
+    private val previewLock = Mutex()
+    private var previewEngine: NativeEngine? = null
     private var capturing = false
     @Volatile private var droppedVideoWhileCapturing = false
     @Volatile var lastStillMs = 0.0
@@ -102,13 +105,20 @@ class EngineThread(private val background: Int, context: Context? = null, privat
     internal suspend fun previewAddedEffects(context: Context, added: List<AddedEffect>, pictured: Set<String> = emptySet()): List<AddedEffectPreview> {
         if (added.isEmpty()) return emptyList()
         val sample = withContext(Dispatchers.IO) { runCatching { addedEffectSample(context) }.getOrNull() }
+        val limit = app.absentmotion.effects.EffectGalleryBudget.previewPictures(app.absentmotion.effects.effectGalleryLow(context))
         return try {
-            withContext(dispatcher) {
-                check(!closed)
-                NativeEngine(engine().backend).use { preview ->
-                    added.map {
+            previewLock.withLock {
+                withContext(dispatcher) {
+                    check(!closed)
+                    val preview = previewEngine?.takeIf { !it.failed } ?: run {
+                        previewEngine?.close()
+                        previewEngine = null
+                        NativeEngine(engine().backend).also { previewEngine = it }
+                    }
+                    added.mapIndexed { index, effect ->
                         coroutineContext.ensureActive()
-                        previewAddedEffect(preview, it, sample.takeIf { _ -> it.definition.key !in pictured })
+                        val withPicture = index < limit && effect.definition.key !in pictured
+                        previewAddedEffect(preview, effect, sample.takeIf { _ -> withPicture })
                     }
                 }
             }
@@ -239,6 +249,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
         val app = appContext ?: return
         effectJob = mediaScope.launch {
             val catalog = EffectCatalog.read(app).also { it.givePictures(NativeEngine::effectPicture) }
+            val store = AddedEffectStore(app)
             val used = (mediaScene ?: scene)?.node?.let(::usedEffectIds).orEmpty()
             val ordered = catalog.definitions.sortedBy { if (it.id in used) 0 else 1 }
             val sources = ordered.map { it.runtimeXml() }
@@ -259,12 +270,16 @@ class EngineThread(private val background: Int, context: Context? = null, privat
                 }
                 withContext(dispatcher) {
                     if (closed) return@withContext
+                    val native = engine()
+                    if (made != generation) { made = generation; at = 0 }
+                    val effectId = ids[at]
+                    val key = if (effectId.startsWith(AddedEffectPrefix)) effectId.removePrefix(AddedEffectPrefix) else null
+                    if (key != null) store.markPending(key)
                     val result = runCatching {
-                        val native = engine()
-                        if (made != generation) { made = generation; at = 0 }
                         if (mediaJob?.isActive == true) pauseWatch() else gpuCheck?.keep(native.openGl)
                         native.loadEffect(sources[at])
                     }.getOrElse { e -> "shader error: ${e.message}" }
+                    if (key != null) if (result.startsWith("ok")) store.markGood(key) else store.clearPendingIf(key)
                     status[sources[at]] = result
                     at++
                 }
@@ -278,7 +293,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
 
     private fun engine(): NativeEngine {
         check(!closed) { "engine closed" }
-        if (engine?.failed == true || simulateGpuLoss && !capturing) {
+        if (engineRebuildNeeded(engine?.failed == true, simulateGpuLoss, capturing)) {
             exportCheck(!capturing) { txt(R.string.engine_error_gpu_capture) }
             simulateGpuLoss = false
             target = 0L
@@ -303,7 +318,13 @@ class EngineThread(private val background: Int, context: Context? = null, privat
                 installed = prepared
                 if (physicsTextActive) next.applyTextPhysics(physicsText, document, textTime)
             }
-            effectCatalog.value.loadInto(next::loadEffect)
+            val store = appContext?.let { AddedEffectStore(it) }
+            for (definition in effectCatalog.value.definitions) {
+                val key = if (definition.id.startsWith(AddedEffectPrefix)) definition.id.removePrefix(AddedEffectPrefix) else null
+                if (key != null) store?.markPending(key)
+                val result = runCatching { next.loadEffect(definition.runtimeXml()) }.getOrElse { "engine error" }
+                if (key != null) if (result.startsWith("ok")) store?.markGood(key) else store?.clearPendingIf(key)
+            }
         }
     }
 
@@ -893,8 +914,8 @@ class EngineThread(private val background: Int, context: Context? = null, privat
         }
         if (!closed && (lost || engine?.failed == true)) {
             handler.removeCallbacks(retryRender)
-            handler.postDelayed(retryRender, GPU_RETRY_MS shl gpuRetries)
-            if (gpuRetries < 5) gpuRetries++
+            handler.postDelayed(retryRender, gpuRetryDelayMs(gpuRetries))
+            if (gpuRetries < MAX_GPU_RETRIES) gpuRetries++
         }
     }
 
@@ -1184,8 +1205,8 @@ class EngineThread(private val background: Int, context: Context? = null, privat
                         target = 0L
                         if (previous != 0L) engine?.detach(previous)
                     } finally {
-                        try { engine?.close() }
-                        finally { engine = null; gpuCheck?.close(); thread.quitSafely() }
+                        try { engine?.close(); previewEngine?.close() }
+                        finally { engine = null; previewEngine = null; gpuCheck?.close(); thread.quitSafely() }
                     }
                 }
                 mediaScope.cancel()
@@ -1199,6 +1220,12 @@ private val instances = java.util.concurrent.atomic.AtomicLong()
 internal fun drawingWait(since: Long, fps: Int, ready: Boolean): Long = if (ready) 0 else 700_000_000L / fps.coerceIn(15, 240) - since
 
 private const val GPU_RETRY_MS = 1000L
+private const val MAX_GPU_RETRIES = 5
+
+internal fun engineRebuildNeeded(failed: Boolean, simulatedLoss: Boolean, capturing: Boolean): Boolean =
+    failed || (simulatedLoss && !capturing)
+
+internal fun gpuRetryDelayMs(retries: Int): Long = GPU_RETRY_MS shl retries.coerceIn(0, MAX_GPU_RETRIES)
 private const val SURVIVE_MS = 8000L
 private const val MEMORY_AGAIN_MS = 30_000L
 

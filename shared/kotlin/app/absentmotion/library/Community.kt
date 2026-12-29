@@ -435,12 +435,12 @@ internal class CommunityClient(
     fun effectPicture(item: CommunityItem, rel: String?, hero: Boolean): File? =
         rel?.let { picture(item, it, EFFECT_PICTURE_MAX_BYTES) { bytes -> communityEffectPicture(bytes, hero) } }
 
-    fun effectPictures(item: CommunityItem, done: (Int) -> Unit = {}): Map<String, Pair<ByteArray?, ByteArray?>> {
+    fun effectPictures(item: CommunityItem, downloads: Int = PICTURE_DOWNLOADS, done: (Int) -> Unit = {}): Map<String, Pair<ByteArray?, ByteArray?>> {
         fun read(rel: String?, hero: Boolean) = rel?.let { runCatching { pictureBytes(item, it, EFFECT_PICTURE_MAX_BYTES) { bytes -> communityEffectPicture(bytes, hero) } }.getOrNull() }
         val count = java.util.concurrent.atomic.AtomicInteger()
         var open = true
         try {
-            return inParallel(item.contents.size, PICTURE_DOWNLOADS) { i ->
+            return inParallel(item.contents.size, downloads) { i ->
                 val content = item.contents[i]
                 (content.id to (read(content.thumbnail, false) to read(content.hero, true))).also { synchronized(count) { if (open) done(count.incrementAndGet()) } }
             }.toMap()
