@@ -4,7 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 
-internal enum class MemoryProfile(val stored: String) {
+enum class MemoryProfile(val stored: String) {
     Auto("auto"), Low("low"), Normal("normal");
 
     companion object {
