@@ -86,6 +86,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
     val audio = context?.let { AudioEngine(it) }
     private val captureLock = Mutex()
     private val previewLock = Mutex()
+    private var previewEngine: NativeEngine? = null
     private var capturing = false
     @Volatile private var droppedVideoWhileCapturing = false
     @Volatile var lastStillMs = 0.0
@@ -109,12 +110,15 @@ class EngineThread(private val background: Int, context: Context? = null, privat
             previewLock.withLock {
                 withContext(dispatcher) {
                     check(!closed)
-                    NativeEngine(engine().backend).use { preview ->
-                        added.mapIndexed { index, effect ->
-                            coroutineContext.ensureActive()
-                            val withPicture = index < limit && effect.definition.key !in pictured
-                            previewAddedEffect(preview, effect, sample.takeIf { _ -> withPicture })
-                        }
+                    val preview = previewEngine?.takeIf { !it.failed } ?: run {
+                        previewEngine?.close()
+                        previewEngine = null
+                        NativeEngine(engine().backend).also { previewEngine = it }
+                    }
+                    added.mapIndexed { index, effect ->
+                        coroutineContext.ensureActive()
+                        val withPicture = index < limit && effect.definition.key !in pictured
+                        previewAddedEffect(preview, effect, sample.takeIf { _ -> withPicture })
                     }
                 }
             }
@@ -1201,8 +1205,8 @@ class EngineThread(private val background: Int, context: Context? = null, privat
                         target = 0L
                         if (previous != 0L) engine?.detach(previous)
                     } finally {
-                        try { engine?.close() }
-                        finally { engine = null; gpuCheck?.close(); thread.quitSafely() }
+                        try { engine?.close(); previewEngine?.close() }
+                        finally { engine = null; previewEngine = null; gpuCheck?.close(); thread.quitSafely() }
                     }
                 }
                 mediaScope.cancel()
