@@ -1696,6 +1696,7 @@
     <string name="a11y_backspace">ব্যাকস্পেস</string>
     <string name="structure_null">নাল</string>
     <string name="structure_empty_group">খালি গ্রুপ</string>
+  <string name="adjustment_block">সমন্বয় ব্লক</string>
     <string name="structure_asset_project">অ্যাসেট / প্রজেক্ট</string>
     <string name="structure_import_svg">SVG ইমপোর্ট করুন</string>
     <string name="structure_svg_unreadable">এই SVG ফাইলটি পড়া যায়নি।</string>

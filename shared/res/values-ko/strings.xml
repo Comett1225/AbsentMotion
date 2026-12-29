@@ -1675,6 +1675,7 @@
     <string name="a11y_backspace">백스페이스</string>
     <string name="structure_null">널 오브젝트</string>
     <string name="structure_empty_group">빈 그룹</string>
+  <string name="adjustment_block">조정 블록</string>
     <string name="structure_asset_project">에셋 / 프로젝트</string>
     <string name="structure_import_svg">SVG 가져오기</string>
     <string name="structure_svg_unreadable">이 SVG 파일을 읽을 수 없습니다.</string>

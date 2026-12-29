@@ -234,6 +234,18 @@ class NativeFixesTest {
         assertEquals(255, pixels[100 * 200 + 100] shr 16 and 255)
     }
 
+    @Test fun aMaskedGroupShowsTheLayersBelowThroughItsTransparentParts() {
+        val pixels = shot("""<scene width="200" height="200" totalTime="999" fps="30" bgcolor="#ff000000"><shape id="1" startTime="0" endTime="999" fillType="color" s=".rect"><transform><location value="100,100,0" /></transform><fillColor value="#ff00ff00" /><property name="size" type="vec2" value="200,200" /></shape><embedScene id="10" startTime="0" endTime="999"><transform><location value="100,100,0" /></transform><scene width="200" height="200" totalTime="999" fps="30" retime="off" bgcolor="#ff000000"><shape id="11" startTime="0" endTime="999" fillType="color" s=".rect"><transform><location value="50,100,0" /></transform><fillColor value="#ffff0000" /><property name="size" type="vec2" value="100,200" /></shape><shape id="12" startTime="0" endTime="999" fillType="color" s=".rect" blending="mask"><transform><location value="100,100,0" /></transform><fillColor value="#ffffffff" /><property name="size" type="vec2" value="200,200" /></shape></scene></embedScene></scene>""", 200)
+        assertEquals(0xffff0000.toInt(), pixels[100 * 200 + 30])
+        assertEquals(0xff00ff00.toInt(), pixels[100 * 200 + 170])
+        assertEquals(0xff00ff00.toInt(), pixels[20 * 200 + 170])
+    }
+
+    @Test fun anAdjustmentBlockInvertsWhatIsBeneathIt() {
+        val pixels = shot("""<scene width="200" height="200" totalTime="999" fps="30" bgcolor="#ff000000"><shape id="1" startTime="0" endTime="999" fillType="color" s=".rect"><transform><location value="100,100,0" /></transform><fillColor value="#ffff0000" /><property name="size" type="vec2" value="200,200" /></shape><nullobj id="2" startTime="0" endTime="999"><transform><location value="100,100,0" /></transform><effect id="absent.backdrop"><property name="mask" type="bool" value="true" /><property name="spill" type="bool" value="false" /></effect><effect id="absent.invert" /></nullobj></scene>""", 200)
+        assertEquals(0xff00ffff.toInt(), pixels[100 * 200 + 100])
+    }
+
     @Test fun aLayerThatIgnoresTheCameraStaysPutWhileTheCameraMoves() {
         fun scene(camera: Boolean) = """<scene width="400" height="400" totalTime="999" fps="30" bgcolor="#ff000000">""" +
             (if (camera) """<camera id="1" startTime="0" endTime="999" type="perspective"><transform><location><kf t="0" v="200,200,-346" /><kf t="1" v="150,170,-346" /></location><rotation><kf t="0" v="0" /><kf t="1" v="8" /></rotation></transform><fov value="60" /></camera>""" else "") +

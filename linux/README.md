@@ -41,6 +41,9 @@ the app folder is built (`createDistributable`, `pc/build.gradle.kts`).
 Video export tries each encoder FFamp has on a short test clip first, so one that does not work is skipped. `AM_SOFTWARE_RENDER=1` makes the engine draw on the CPU
 even when a Vulkan driver is present; `AM_SKIP_VULKAN=1` skips Vulkan (OpenGL, else the CPU).
 
+For the glibc baseline, why it is 2.35 today, and what moving the AppImage to onelf/AnyLinux-AppImages
+involves, see `docs/APPIMAGE.md`.
+
 `distro_check.sh [AbsentMotion-<version>-linux-<arch>.tar.gz] [distro ...]` unpacks the `.tar.gz` in Docker containers
 of Ubuntu 22.04 and 24.04, Debian 12, Linux Mint 22 (its Ubuntu 24.04 base on arm64), Fedora, Arch (x86_64 only) and
 openSUSE Tumbleweed, installs only the libraries the main README lists (plus Xvfb and a font for the check), runs

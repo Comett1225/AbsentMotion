@@ -812,12 +812,14 @@ void DrawGroup(SkCanvas* canvas, const Layer& l, double timeMs, const MediaPictu
         }
         ~Context() { gScene = previous; gGroupDepth--; SetGlowPart(part); }
     } context(l);
+    const bool cutsBelow = std::any_of(l.inner().begin(), l.inner().end(), [](const Layer& c) { return CutsBelow(c); });
+    const bool fillBg = !(cutsBelow && context.previous && context.previous->bgColor == l.innerBackground);
     if (l.fixedPrecompose && l.innerWidth > 0 && l.innerHeight > 0) {
         const float fit = std::min(1.0f, 4096.0f / std::max(l.innerWidth, l.innerHeight));
         const SkISize size = {std::max(1, (int)std::lround(l.innerWidth * fit)), std::max(1, (int)std::lround(l.innerHeight * fit))};
         const auto paint = [&](SkCanvas* c) {
             if (fit < 1) c->scale((float)size.width() / l.innerWidth, (float)size.height() / l.innerHeight);
-            c->drawColor((SkColor)l.innerBackground);
+            if (fillBg) c->drawColor((SkColor)l.innerBackground);
             DrawList(c, l.inner(), l.innerWidth, l.innerHeight, false, inner, pictures, only);
         };
         sk_sp<SkImage> image;
@@ -841,7 +843,7 @@ void DrawGroup(SkCanvas* canvas, const Layer& l, double timeMs, const MediaPictu
         canvas->save();
         canvas->clipRect(SkRect::MakeIWH(l.innerWidth, l.innerHeight));
     }
-    if (l.innerBackground >> 24) {
+    if (fillBg && l.innerBackground >> 24) {
         SkPaint background;
         background.setColor((SkColor)l.innerBackground);
         canvas->drawRect(SkRect::MakeWH((float)l.innerWidth, (float)l.innerHeight), background);

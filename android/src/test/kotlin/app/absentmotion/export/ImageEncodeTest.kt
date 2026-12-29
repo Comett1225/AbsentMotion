@@ -84,7 +84,7 @@ class ImageEncodeTest {
         assertEquals(1, workLanes(3840L * 2160 * 8, cores = 8, memory = 512L shl 20))
         assertEquals(1, workLanes(100, cores = 1, memory = 512L shl 20))
         assertEquals(3, workLanes(100, cores = 4, memory = 512L shl 20))
-        assertEquals(8, workLanes(100, cores = 32, memory = 4096L shl 20))
+        assertEquals(16, workLanes(100, cores = 32, memory = 4096L shl 20))
     }
 
     @Test

@@ -66,7 +66,7 @@ class McpServerTest {
         val c = client()
         val list = c.request("tools/list").getJSONObject("result").getJSONArray("tools")
         val names = List(list.length()) { list.getJSONObject(it).getString("name") }
-        assertEquals(listOf("list_projects", "get_project", "create_project", "get_layer", "add_layer", "set_layer", "delete_layer", "duplicate_layer", "split_layer", "set_keyframe", "delete_keyframes",
+        assertEquals(listOf("list_projects", "get_project", "create_project", "get_layer", "add_layer", "set_layer", "set_layer_visible", "delete_layer", "duplicate_layer", "split_layer", "set_keyframe", "delete_keyframes",
             "list_effects", "describe_effect", "add_effect", "set_effect", "remove_effect", "render_frame", "undo", "add_marker", "export_video"), names)
         for (i in 0 until list.length()) {
             val tool = list.getJSONObject(i)
@@ -164,6 +164,15 @@ class McpServerTest {
         assertEquals(nul, info.getLong("parent"))
         assertEquals("Dot", info.getString("name"))
         assertTrue(info.getBoolean("hidden"))
+        val shownAgain = c.data("set_layer_visible", JSONObject().put("project", id).put("layer", shape))
+        assertFalse(shownAgain.getBoolean("hidden"))
+        assertTrue(shownAgain.getBoolean("visible"))
+        val hiddenAgain = c.data("set_layer_visible", JSONObject().put("project", id).put("layer", shape).put("visible", false))
+        assertTrue(hiddenAgain.getBoolean("hidden"))
+        val framePath = data.resolve("mcp-frame-test.png")
+        val saved = c.data("render_frame", JSONObject().put("project", id).put("frame", 1).put("max_side", 64).put("path", framePath.absolutePath))
+        assertEquals(framePath.absolutePath, saved.getString("path"))
+        assertTrue(framePath.isFile && framePath.length() > 0)
         assertTrue(c.failure("set_layer", JSONObject().put("project", id).put("layer", nul).put("parent", shape)).isNotEmpty())
         val second = c.data("split_layer", JSONObject().put("project", id).put("layer", nul).put("time", 2000)).getLong("layer")
         assertNotEquals(0L, second)
@@ -235,7 +244,7 @@ class McpServerTest {
         assertEquals(0, process.exitValue())
         assertEquals(3, out.size)
         out.forEach { assertEquals("2.0", JSONObject(it).getString("jsonrpc")) }
-        assertEquals(20, JSONObject(out[1]).getJSONObject("result").getJSONArray("tools").length())
+        assertEquals(21, JSONObject(out[1]).getJSONObject("result").getJSONArray("tools").length())
         assertFalse(folder.resolve("err.txt").readText().contains("HeadlessException"))
     }
 

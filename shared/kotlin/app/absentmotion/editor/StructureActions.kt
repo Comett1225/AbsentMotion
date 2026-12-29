@@ -4,6 +4,7 @@ import app.absentmotion.i18n.UiText
 import app.absentmotion.globalState
 
 import app.absentmotion.R
+import app.absentmotion.effects.EffectCatalog
 import app.absentmotion.i18n.AppText
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -170,6 +171,17 @@ private fun Scene.groupNode(attrs: Map<String, String>, children: List<XmlNode>,
 fun EditorState.addEmptyGroup() {
     val attrs = newLayerAttrs(numbered(AppText.get(R.string.model_layer_group)))
     addAndSelect(scene.groupNode(attrs, emptyList(), attrs.getValue("endTime").toInt() - attrs.getValue("startTime").toInt()))
+}
+
+fun EditorState.addAdjustmentBlock(startMs: Int = sampleMs, lengthMs: Int = 1000) {
+    val definition = EffectCatalog.read(settings.context).find("absent.backdrop") ?: return
+    val attrs = newLayerAttrs(numbered(AppText.get(R.string.adjustment_block)))
+    val from = startMs.coerceIn(0, scene.totalTime.coerceAtLeast(0))
+    val to = minOf(scene.totalTime.coerceAtLeast(from + 1), from + lengthMs.coerceAtLeast(1))
+    attrs["startTime"] = "$from"
+    attrs["endTime"] = "$to"
+    val transform = XmlNode("transform", children = listOf(XmlNode("location", mapOf("value" to formatFloats(floatArrayOf(scene.width / 2f, scene.height / 2f, 0f))))))
+    addAndSelect(XmlNode("nullobj", attrs, listOf(transform, definition.instance())))
 }
 
 fun EditorState.groupLayers(ids: Set<Long>, blend: String? = null, anchor: Pair<Float, Float>? = null) {

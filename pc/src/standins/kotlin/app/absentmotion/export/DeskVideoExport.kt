@@ -16,6 +16,8 @@ import app.absentmotion.pc.engine.DesktopNative
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
@@ -65,11 +67,11 @@ object ExportAudio {
 
 internal const val PrimingKey = "absentmotion-priming-frames"
 
-private const val FrameBuffers = 4
+private const val FrameBuffers = 8
 private const val WriterGraceMs = 5_000L
 
 internal fun frameBufferCount(width: Int, height: Int): Int {
-    val cap = if (app.absentmotion.platform.PlatformFeatures.desktop) 192L shl 20 else 48L shl 20
+    val cap = if (app.absentmotion.platform.PlatformFeatures.desktop) 256L shl 20 else 48L shl 20
     val minBuffers = if (app.absentmotion.platform.PlatformFeatures.desktop) 2 else 1
     return (cap / (width.toLong() * height * 4)).toInt().coerceIn(minBuffers, FrameBuffers)
 }
@@ -192,8 +194,22 @@ internal object DeskEncoders {
         return ok
     }
 
-    suspend fun pick(names: List<String>, s: ExportSettings, width: Int, height: Int): String? =
-        pickEncoder(names, ::hardware, { name, fresh -> works(name, s, width, height, fresh) }) { kotlinx.coroutines.delay(HardwareRetryMs) }
+    suspend fun pick(names: List<String>, s: ExportSettings, width: Int, height: Int): String? {
+        val gates = java.util.concurrent.Semaphore(3)
+        val probed = coroutineScope {
+            names.map { name ->
+                async(Dispatchers.IO) {
+                    gates.acquire()
+                    try {
+                        name to runCatching { works(name, s, width, height, false) }.getOrDefault(false)
+                    } finally {
+                        gates.release()
+                    }
+                }
+            }.awaitAll().toMap()
+        }
+        return pickEncoder(names, ::hardware, { name, fresh -> if (!fresh && name in probed) probed.getValue(name) else works(name, s, width, height, fresh) }) { kotlinx.coroutines.delay(HardwareRetryMs) }
+    }
 
     private val seeded = AtomicBoolean()
 
@@ -247,19 +263,35 @@ internal suspend fun writePcm(mix: AudioMix, totalUs: Long, rate: Int, file: Fil
     val totalFrames = totalUs * rate / 1_000_000
     val space = tempExportSpace(file)
     if (space.availableBytes?.let { it < totalFrames * 4 + MinFreeBytes } == true) throw StorageFullException(space)
-    file.outputStream().buffered(1 shl 16).use { out ->
+    val chunks = kotlinx.coroutines.channels.Channel<ByteArray>(3)
+    val producing = async {
         var frame = 0L
-        while (frame < totalFrames) {
-            currentCoroutineContext().ensureActive()
-            val next = minOf(totalFrames, frame + rate / 2)
-            val pcm = mix(frame * 1_000_000 / rate, next * 1_000_000 / rate)
-            val wanted = ((next - frame) * 2).toInt()
-            val bytes = ByteBuffer.allocate(wanted * 2).order(ByteOrder.LITTLE_ENDIAN)
-            bytes.asShortBuffer().put(pcm, 0, minOf(pcm.size, wanted))
-            out.write(bytes.array())
-            frame = next
-            progress(frame.toFloat() / totalFrames)
+        try {
+            while (frame < totalFrames) {
+                currentCoroutineContext().ensureActive()
+                val next = minOf(totalFrames, frame + rate / 2)
+                val pcm = mix(frame * 1_000_000 / rate, next * 1_000_000 / rate)
+                val wanted = ((next - frame) * 2).toInt()
+                val bytes = ByteBuffer.allocate(wanted * 2).order(ByteOrder.LITTLE_ENDIAN)
+                bytes.asShortBuffer().put(pcm, 0, minOf(pcm.size, wanted))
+                chunks.send(bytes.array())
+                frame = next
+                progress(frame.toFloat() / totalFrames)
+            }
+            chunks.close()
+        } catch (t: Throwable) {
+            chunks.close(t)
+            throw t
         }
+    }
+    try {
+        file.outputStream().buffered(1 shl 16).use { out ->
+            for (bytes in chunks) out.write(bytes)
+        }
+        producing.await()
+    } catch (t: Throwable) {
+        producing.cancel()
+        throw t
     }
 }
 
@@ -278,10 +310,16 @@ internal suspend fun exportVideo(
     var sink: MediaSink? = null
     ExportPriority.enter()
     try {
-        var firstEncoder: String? = withContext(Dispatchers.IO) { DeskEncoders.pick(names, s, width, height) }
-            ?: throw ExportError(txt(R.string.desk_export_no_encoder, s.codec.label, "${width}x$height"))
         val mixed = if (pcm != null) 0.05f else 0f
-        if (audio != null && pcm != null) writePcm(audio, scene.exportMs * 1000L, s.audio.effectiveRate, pcm) { progress(it * mixed) }
+        var firstEncoder: String? = null
+        coroutineScope {
+            val mixing = async(Dispatchers.IO) {
+                if (audio != null && pcm != null) writePcm(audio, scene.exportMs * 1000L, s.audio.effectiveRate, pcm) { progress(it * mixed) }
+            }
+            firstEncoder = withContext(Dispatchers.IO) { DeskEncoders.pick(names, s, width, height) }
+                ?: throw ExportError(txt(R.string.desk_export_no_encoder, s.codec.label, "${width}x$height"))
+            mixing.await()
+        }
         var trouble: Throwable? = null
         var readBack = true
         while (true) {

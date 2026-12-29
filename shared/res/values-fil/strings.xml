@@ -1696,6 +1696,7 @@
     <string name="a11y_backspace">Backspace</string>
     <string name="structure_null">Null</string>
     <string name="structure_empty_group">Walang laman na grupo</string>
+  <string name="adjustment_block">Adjustment block</string>
     <string name="structure_asset_project">Asset / Proyekto</string>
     <string name="structure_import_svg">I-import ang SVG</string>
     <string name="structure_svg_unreadable">Hindi mabasa ang SVG file na ito.</string>
