@@ -126,6 +126,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
     private val proxies = HashMap<String, Pair<File, NativeVideoSource>>()
     private val proxyLock = Mutex()
     private val previewLock = Mutex()
+    private var previewEngine: NativeEngine? = null
     private val mosh = context?.let { DeskMosh(it) }
     private val trailed = HashSet<Pair<String, Long>>()
     private var liveFrames: List<Pair<Long, Long?>> = emptyList()
@@ -190,12 +191,15 @@ class EngineThread(private val background: Int, private val context: Context? = 
             previewLock.withLock {
                 withContext(dispatcher) {
                     check(!closed)
-                    NativeEngine().use { preview ->
-                        added.mapIndexed { index, effect ->
-                            coroutineContext.ensureActive()
-                            val withPicture = index < limit && effect.definition.key !in pictured
-                            previewAddedEffect(preview, effect, sample.takeIf { _ -> withPicture })
-                        }
+                    val preview = previewEngine?.takeIf { !it.failed } ?: run {
+                        previewEngine?.close()
+                        previewEngine = null
+                        NativeEngine().also { previewEngine = it }
+                    }
+                    added.mapIndexed { index, effect ->
+                        coroutineContext.ensureActive()
+                        val withPicture = index < limit && effect.definition.key !in pictured
+                        previewAddedEffect(preview, effect, sample.takeIf { _ -> withPicture })
                     }
                 }
             }
@@ -1086,7 +1090,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
         mediaScope.cancel()
         executor.execute {
             try { closeVideos(); mosh?.close() }
-            finally { engine?.close(); engine = null; executor.shutdown() }
+            finally { engine?.close(); previewEngine?.close(); engine = null; previewEngine = null; executor.shutdown() }
         }
     }
 }
