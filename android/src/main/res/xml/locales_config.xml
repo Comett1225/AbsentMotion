@@ -31,4 +31,5 @@
     <locale android:name="ta" />
     <locale android:name="ro" />
     <locale android:name="te" />
+    <locale android:name="my" />
 </locale-config>
