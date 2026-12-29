@@ -125,6 +125,7 @@ class EngineThread(private val background: Int, private val context: Context? = 
     private val videos = HashMap<String, AutoCloseable>()
     private val proxies = HashMap<String, Pair<File, NativeVideoSource>>()
     private val proxyLock = Mutex()
+    private val previewLock = Mutex()
     private val mosh = context?.let { DeskMosh(it) }
     private val trailed = HashSet<Pair<String, Long>>()
     private var liveFrames: List<Pair<Long, Long?>> = emptyList()
@@ -184,14 +185,17 @@ class EngineThread(private val background: Int, private val context: Context? = 
     internal suspend fun previewAddedEffects(context: Context, added: List<AddedEffect>, pictured: Set<String> = emptySet()): List<AddedEffectPreview> {
         if (added.isEmpty()) return emptyList()
         val sample = withContext(Dispatchers.IO) { runCatching { addedEffectSample(context) }.getOrNull() }
+        val limit = app.absentmotion.effects.EffectGalleryBudget.previewPictures(app.absentmotion.effects.effectGalleryLow(context))
         return try {
-            withContext(dispatcher) {
-                check(!closed)
-                NativeEngine().use { preview ->
-                    added.mapIndexed { index, effect ->
-                        coroutineContext.ensureActive()
-                        val withPicture = index < MAX_PREVIEW_PICTURES && effect.definition.key !in pictured
-                        previewAddedEffect(preview, effect, sample.takeIf { _ -> withPicture })
+            previewLock.withLock {
+                withContext(dispatcher) {
+                    check(!closed)
+                    NativeEngine().use { preview ->
+                        added.mapIndexed { index, effect ->
+                            coroutineContext.ensureActive()
+                            val withPicture = index < limit && effect.definition.key !in pictured
+                            previewAddedEffect(preview, effect, sample.takeIf { _ -> withPicture })
+                        }
                     }
                 }
             }
@@ -1100,4 +1104,3 @@ private const val WARM_VIDEO = -1
 private const val UNSHOWN_HOLD_MS = 1000
 private const val TRAIL_BATCH = 6
 private const val SHARP_AFTER_MS = 350L
-private const val MAX_PREVIEW_PICTURES = 16

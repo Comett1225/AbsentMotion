@@ -444,7 +444,7 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
     val categoryCreator = category?.takeIf { it.startsWith(CreatorCategoryPrefix) }?.removePrefix(CreatorCategoryPrefix)
     val creatorPage = categoryCreator ?: creator
     LaunchedEffect(creatorPage) { packCategory = null }
-    val folderCategories = folderCategoriesOf(creators, creatorPage)
+    val folderCategories = remember(creators, creatorPage) { folderCategoriesOf(creators, creatorPage) }
     LaunchedEffect(creators, creatorPage) {
         if (creatorPage != null && creatorPage !in creators) {
             if (categoryCreator != null) category = null else creator = null
@@ -505,7 +505,7 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
     val voiceName = stringResource(R.string.layer_tool_voice_filters)
     val addedName = stringResource(R.string.added_effect_category)
     val stepping = (category != null && !audio) || detail != null || searching || fromAudio
-    val categoryNames = catalog.categories.toMap()
+    val categoryNames = remember(catalog) { catalog.categories.toMap() }
     val heading = when {
         detail != null -> detail!!.let { categoryNames[it.category] ?: it.name }
         creatorPage != null && packCategory != null -> categoryNames[packCategory] ?: creatorName(creatorPage, creators[creatorPage].orEmpty())
@@ -515,8 +515,10 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
         category == AddedEffectCategory -> addedName
         else -> categoryNames[category] ?: stringResource(R.string.effectbrowser_title)
     }
-    val creatorTiles = creators.entries.sortedBy { creatorName(it.key, it.value).lowercase() }
-    val listed = browserCategories(catalog, hasSound, creatorCategories(catalog, creators, ::creatorName), audioName, addedName)
+    val creatorTiles = remember(creators, officialGroups, officialPacks) { creators.entries.sortedBy { creatorName(it.key, it.value).lowercase() } }
+    val listed = remember(catalog, hasSound, creators, audioName, addedName, officialGroups, officialPacks, otherCreators) {
+        browserCategories(catalog, hasSound, creatorCategories(catalog, creators, ::creatorName), audioName, addedName)
+    }
     val page = listOf(searching, category, creator, packCategory)
     var shownDetail by remember { mutableStateOf<EffectDefinition?>(null) }
     if (detail != null) shownDetail = detail
@@ -677,7 +679,9 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
             val packSections = if (categoryPage != null) remember(catalog, creators, categoryPage, allPacks) {
                 catalog.packSections(categoryPage, creators, { creatorName(it, creators[it].orEmpty()) }, allPacks)
             } else emptyList()
-            val results = browserResults(catalog, creators, category, creatorPage, packCategory, folderCategories, searching, audio, hits)
+            val results = remember(catalog, creators, category, creatorPage, packCategory, folderCategories, searching, audio, hits) {
+                browserResults(catalog, creators, category, creatorPage, packCategory, folderCategories, searching, audio, hits)
+            }
             val actions = if (app.absentmotion.platform.PlatformFeatures.ai && (searching || category == "ai")) AiAction.entries.filter { it.offered && (!audio || it.sound) && matchesSearch(query, stringResource(it.title), *it.aliases.toTypedArray()) } else emptyList()
             val resultGrid = grids.getOrPut(if (searching) "search:$query" else creatorPage?.let { CreatorCategoryPrefix + it } ?: category.orEmpty()) { androidx.compose.foundation.lazy.grid.LazyGridState() }
             LazyVerticalGrid(if (deskLayout || twoPane) GridCells.Adaptive(120.dp) else GridCells.Fixed(3), Modifier.fillMaxSize().then(slide).deskScrollbar(resultGrid), resultGrid, contentPadding = PaddingValues(if (deskLayout) 16.dp else 10.dp)) {
@@ -691,7 +695,7 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
                     }
                 }
                 if (addedPage && creator == null) {
-                    val groupFolders = officialGroups.associate { group -> group.name to groupFolder(group, definitions) }
+                    val groupFolders = remember(officialGroups, definitions) { officialGroups.associate { group -> group.name to groupFolder(group, definitions) } }
                     val packTile: @Composable (OfficialPackGroup) -> Unit = { group ->
                         val (folder, slugs) = groupFolders[group.name] ?: (null to emptyList())
                         val shown = slugs.any { it in catalog.shownAddedCreators }

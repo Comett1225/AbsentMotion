@@ -85,6 +85,7 @@ class EngineThread(private val background: Int, context: Context? = null, privat
     private val videos = context?.let { VideoLibrary(it, this) }
     val audio = context?.let { AudioEngine(it) }
     private val captureLock = Mutex()
+    private val previewLock = Mutex()
     private var capturing = false
     @Volatile private var droppedVideoWhileCapturing = false
     @Volatile var lastStillMs = 0.0
@@ -103,14 +104,17 @@ class EngineThread(private val background: Int, context: Context? = null, privat
     internal suspend fun previewAddedEffects(context: Context, added: List<AddedEffect>, pictured: Set<String> = emptySet()): List<AddedEffectPreview> {
         if (added.isEmpty()) return emptyList()
         val sample = withContext(Dispatchers.IO) { runCatching { addedEffectSample(context) }.getOrNull() }
+        val limit = app.absentmotion.effects.EffectGalleryBudget.previewPictures(app.absentmotion.effects.effectGalleryLow(context))
         return try {
-            withContext(dispatcher) {
-                check(!closed)
-                NativeEngine(engine().backend).use { preview ->
-                    added.mapIndexed { index, effect ->
-                        coroutineContext.ensureActive()
-                        val withPicture = index < MaxPreviewPictures && effect.definition.key !in pictured
-                        previewAddedEffect(preview, effect, sample.takeIf { _ -> withPicture })
+            previewLock.withLock {
+                withContext(dispatcher) {
+                    check(!closed)
+                    NativeEngine(engine().backend).use { preview ->
+                        added.mapIndexed { index, effect ->
+                            coroutineContext.ensureActive()
+                            val withPicture = index < limit && effect.definition.key !in pictured
+                            previewAddedEffect(preview, effect, sample.takeIf { _ -> withPicture })
+                        }
                     }
                 }
             }
@@ -1222,7 +1226,6 @@ internal fun memoryStep(step: Int, state: Int, sinceMs: Long): Int = when {
 }
 private const val GOOD_FRAMES = 3
 private const val SAME_PICTURE = 100
-private const val MaxPreviewPictures = 16
 
 internal class PendingScene<T> {
     private val next = AtomicReference<T?>(null)

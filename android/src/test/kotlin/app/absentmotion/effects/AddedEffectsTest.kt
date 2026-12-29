@@ -466,4 +466,17 @@ class AddedEffectsTest {
         assertNull(next.pendingEffect())
         assertEquals(remaining, next.definitions().map { it.id })
     }
+
+    @Test fun previewPictureFilesAreCopiedIntoTheStoreWithoutHoldingBytes() {
+        val store = AddedEffectStore(temp.root)
+        val effect = read(effect().put("author", "A Painter"))
+        val small = temp.newFile("small.webp").apply { writeBytes(byteArrayOf(2)) }
+        val large = temp.newFile("large.webp").apply { writeBytes(byteArrayOf(3)) }
+        store.putAll(listOf(AddedEffectPreview(effect, true, null, pictureFile = small, heroFile = large)))
+        val catalog = EffectCatalog().withAdded(store)
+        val added = checkNotNull(catalog.find(effect.definition.id))
+        assertArrayEquals(byteArrayOf(2), catalog.bytes(added.thumbnail))
+        assertArrayEquals(byteArrayOf(3), catalog.bytes(added.hero))
+        assertEquals(listOf(effect.definition.id), catalog.definitions.map { it.id })
+    }
 }
