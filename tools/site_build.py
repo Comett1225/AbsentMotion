@@ -139,7 +139,7 @@ def load_shortcuts(tag=None):
 
 
 def latest_changes(text):
-    entry = re.split(r"^## ", text, flags=re.M)[1]
+    entry = next(e for e in re.split(r"^## ", text, flags=re.M)[1:] if not e.startswith("[Unreleased]"))
     head, _, body = entry.partition("\n")
     out = ["## Version " + head.split("]")[0].strip("[ ")]
     for part in re.split(r"^### ", body, flags=re.M)[1:]:
