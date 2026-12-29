@@ -3899,4 +3899,11 @@
         <item quantity="one">%1$s epekto ang idadagdag</item>
         <item quantity="other">%1$s epekto ang idadagdag</item>
     </plurals>
+    <string name="settings_memory_profile">Profile ng memory</string>
+    <string name="settings_memory_profile_auto">Auto</string>
+    <string name="settings_memory_profile_low">Mababang memory</string>
+    <string name="settings_memory_profile_normal">Normal</string>
+    <string name="settings_memory_profile_auto_now">Auto (ngayon: %1$s)</string>
+    <string name="settings_memory_profile_now">Ngayon: %1$s</string>
+    <string name="settings_memory_profile_warning">Kakaunti ang memory ng device na ito. Maaaring magdulot ng lag o pag-crash ang Normal na profile. Mas ligtas ang Mababang memory o Auto.</string>
 </resources>

@@ -3899,4 +3899,11 @@
         <item quantity="one">%1$s எஃபெக்ட் சேரும்</item>
         <item quantity="other">%1$s எஃபெக்ட்கள் சேரும்</item>
     </plurals>
+    <string name="settings_memory_profile">நினைவக சுயவிவரம்</string>
+    <string name="settings_memory_profile_auto">தானியங்கு</string>
+    <string name="settings_memory_profile_low">குறைந்த நினைவகம்</string>
+    <string name="settings_memory_profile_normal">சாதாரண</string>
+    <string name="settings_memory_profile_auto_now">தானியங்கு (இப்போது: %1$s)</string>
+    <string name="settings_memory_profile_now">இப்போது: %1$s</string>
+    <string name="settings_memory_profile_warning">இந்தச் சாதனத்தில் நினைவகம் குறைவு. சாதாரண சுயவிவரம் தாமதம் அல்லது செயலிழப்பை ஏற்படுத்தலாம். குறைந்த நினைவகம் அல்லது தானியங்கு பாதுகாப்பானது.</string>
 </resources>

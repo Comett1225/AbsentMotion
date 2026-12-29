@@ -4091,4 +4091,11 @@
         <item quantity="many">سيُضاف %1$s تأثيرًا</item>
         <item quantity="other">سيُضاف %1$s تأثير</item>
     </plurals>
+    <string name="settings_memory_profile">ملف تعريف الذاكرة</string>
+    <string name="settings_memory_profile_auto">تلقائي</string>
+    <string name="settings_memory_profile_low">ذاكرة منخفضة</string>
+    <string name="settings_memory_profile_normal">عادي</string>
+    <string name="settings_memory_profile_auto_now">تلقائي (الآن: %1$s)</string>
+    <string name="settings_memory_profile_now">الآن: %1$s</string>
+    <string name="settings_memory_profile_warning">ذاكرة هذا الجهاز قليلة. قد يسبب الملف العادي التقطيع أو الإغلاق. الذاكرة المنخفضة أو التلقائي أكثر أمانًا.</string>
 </resources>

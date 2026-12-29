@@ -3899,4 +3899,11 @@
         <item quantity="one">‏%1$s افکت اضافه می‌شود</item>
         <item quantity="other">‏%1$s افکت اضافه می‌شود</item>
     </plurals>
+    <string name="settings_memory_profile">نمایه حافظه</string>
+    <string name="settings_memory_profile_auto">خودکار</string>
+    <string name="settings_memory_profile_low">حافظه کم</string>
+    <string name="settings_memory_profile_normal">عادی</string>
+    <string name="settings_memory_profile_auto_now">خودکار (اکنون: %1$s)</string>
+    <string name="settings_memory_profile_now">اکنون: %1$s</string>
+    <string name="settings_memory_profile_warning">این دستگاه حافظه کمی دارد. نمایه عادی می‌تواند باعث کندی یا بسته‌شدن برنامه شود. حافظه کم یا خودکار امن‌تر است.</string>
 </resources>

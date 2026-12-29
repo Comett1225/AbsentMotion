@@ -77,4 +77,11 @@
     <string name="style_color_fill">Colour &amp; Fill</string>
     <string name="depth_heat_hint">The same, in colours you can change</string>
     <string name="settings_center_position">Position from the centre</string>
+    <string name="settings_memory_profile">Memory profile</string>
+    <string name="settings_memory_profile_auto">Auto</string>
+    <string name="settings_memory_profile_low">Low memory</string>
+    <string name="settings_memory_profile_normal">Normal</string>
+    <string name="settings_memory_profile_auto_now">Auto (now: %1$s)</string>
+    <string name="settings_memory_profile_now">Now: %1$s</string>
+    <string name="settings_memory_profile_warning">This device has little memory. The Normal profile can cause lag or crashes. Low memory or Auto is safer.</string>
 </resources>

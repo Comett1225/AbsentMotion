@@ -3899,4 +3899,11 @@
         <item quantity="one">%1$s effect komt erbij</item>
         <item quantity="other">%1$s effecten komen erbij</item>
     </plurals>
+    <string name="settings_memory_profile">Geheugenprofiel</string>
+    <string name="settings_memory_profile_auto">Automatisch</string>
+    <string name="settings_memory_profile_low">Weinig geheugen</string>
+    <string name="settings_memory_profile_normal">Normaal</string>
+    <string name="settings_memory_profile_auto_now">Automatisch (nu: %1$s)</string>
+    <string name="settings_memory_profile_now">Nu: %1$s</string>
+    <string name="settings_memory_profile_warning">Dit apparaat heeft weinig geheugen. Het profiel Normaal kan haperingen of crashes veroorzaken. Weinig geheugen of Automatisch is veiliger.</string>
 </resources>

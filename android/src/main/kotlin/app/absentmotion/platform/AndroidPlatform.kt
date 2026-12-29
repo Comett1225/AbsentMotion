@@ -633,18 +633,28 @@ private val effectStills = object : android.util.LruCache<String, android.graphi
     override fun sizeOf(key: String, value: android.graphics.drawable.BitmapDrawable) = value.bitmap.allocationByteCount
 }
 
+private var effectStillsProfile: app.absentmotion.effects.MemoryProfile? = null
+
 @androidx.compose.runtime.Composable
 fun EffectPicture(catalog: app.absentmotion.effects.EffectCatalog, path: String?, scale: androidx.compose.ui.layout.ContentScale) {
     val context = androidx.compose.ui.platform.LocalContext.current
-    val low = androidx.compose.runtime.remember(context) { app.absentmotion.effects.effectGalleryLow(context) }
-    androidx.compose.runtime.LaunchedEffect(low) {
-        runCatching { effectStills.resize(app.absentmotion.effects.EffectGalleryBudget.stillCacheBytes(low)) }
+    val revision = app.absentmotion.effects.EffectGalleryProfileSignal.revision
+    val profile = androidx.compose.runtime.remember(context, revision) { app.absentmotion.effects.effectGalleryActiveProfile(context) }
+    val cached = androidx.compose.runtime.remember(path, profile) {
+        runCatching {
+            if (effectStillsProfile != profile) {
+                if (effectStillsProfile != null) effectStills.evictAll()
+                effectStillsProfile = profile
+                app.absentmotion.effects.EffectPictureCache.applyProfile(profile)
+                effectStills.resize(app.absentmotion.effects.EffectGalleryBudget.stillCacheBytes(profile))
+            }
+        }
+        path?.let(effectStills::get)
     }
-    val cached = androidx.compose.runtime.remember(path, low) { path?.let(effectStills::get) }
-    val drawable by key(path, low) {
+    val drawable by key(path, profile) {
         androidx.compose.runtime.produceState<android.graphics.drawable.Drawable?>(null, catalog) {
             if (cached == null) value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                catalog.drawable(path, app.absentmotion.effects.EffectGalleryBudget.decodeSide(low))
+                catalog.drawable(path, app.absentmotion.effects.EffectGalleryBudget.decodeSide(profile))
             }?.also { if (path != null && it is android.graphics.drawable.BitmapDrawable) effectStills.put(path, it) }
         }
     }

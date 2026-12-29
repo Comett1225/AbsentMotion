@@ -3851,4 +3851,11 @@
     <plurals name="effects_will_be_added">
         <item quantity="other">%1$s個のエフェクトを追加します</item>
     </plurals>
+    <string name="settings_memory_profile">メモリプロファイル</string>
+    <string name="settings_memory_profile_auto">自動</string>
+    <string name="settings_memory_profile_low">低メモリ</string>
+    <string name="settings_memory_profile_normal">通常</string>
+    <string name="settings_memory_profile_auto_now">自動（現在: %1$s）</string>
+    <string name="settings_memory_profile_now">現在: %1$s</string>
+    <string name="settings_memory_profile_warning">この端末のメモリは少なめです。通常プロファイルはラグやクラッシュの原因になることがあります。低メモリか自動のほうが安全です。</string>
 </resources>

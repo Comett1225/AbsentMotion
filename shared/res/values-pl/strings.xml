@@ -3995,4 +3995,11 @@
         <item quantity="many">Dodanych będzie %1$s efektów</item>
         <item quantity="other">Dodanych będzie %1$s efektów</item>
     </plurals>
+    <string name="settings_memory_profile">Profil pamięci</string>
+    <string name="settings_memory_profile_auto">Automatyczny</string>
+    <string name="settings_memory_profile_low">Mało pamięci</string>
+    <string name="settings_memory_profile_normal">Normalny</string>
+    <string name="settings_memory_profile_auto_now">Automatyczny (teraz: %1$s)</string>
+    <string name="settings_memory_profile_now">Teraz: %1$s</string>
+    <string name="settings_memory_profile_warning">To urządzenie ma mało pamięci. Profil Normalny może powodować zacięcia lub awarie. Mało pamięci lub Automatyczny jest bezpieczniejsze.</string>
 </resources>

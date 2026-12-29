@@ -3851,4 +3851,11 @@
     <plurals name="effects_will_be_added">
         <item quantity="other">%1$s efek akan ditambahkan</item>
     </plurals>
+    <string name="settings_memory_profile">Profil memori</string>
+    <string name="settings_memory_profile_auto">Otomatis</string>
+    <string name="settings_memory_profile_low">Memori rendah</string>
+    <string name="settings_memory_profile_normal">Normal</string>
+    <string name="settings_memory_profile_auto_now">Otomatis (sekarang: %1$s)</string>
+    <string name="settings_memory_profile_now">Sekarang: %1$s</string>
+    <string name="settings_memory_profile_warning">Perangkat ini memiliki memori kecil. Profil Normal dapat menyebabkan lag atau crash. Memori rendah atau Otomatis lebih aman.</string>
 </resources>

@@ -306,7 +306,7 @@
     },
     "ui/editor/effects/AddedEffectDialogs.kt": {
       "swift": ["Effects/AddedEffects.swift"],
-      "hash": "8442063cd6f8"
+      "hash": "c9d87dbf9b28"
     },
     "ui/editor/effects/AiBrowser.kt": {
       "swift": ["Effects/AiBrowser.swift", "Effects/AiSetupDialogs.swift"],
@@ -326,7 +326,7 @@
     },
     "ui/editor/effects/EffectBrowser.kt": {
       "swift": ["Effects/EffectBrowser.swift", "Effects/EffectCards.swift", "Effects/EffectDetail.swift", "Effects/EffectResults.swift"],
-      "hash": "09fdb74a4bdd"
+      "hash": "5e4d344eb024"
     },
     "ui/editor/effects/EffectPages.kt": {
       "swift": ["Effects/EffectCards.swift"],
@@ -617,7 +617,7 @@
     },
     "ui/home/SettingsDrawer.kt": {
       "swift": ["Home/SettingsDrawer.swift", "Home/SettingsRows.swift"],
-      "hash": "cdb93bf8342e"
+      "hash": "9baa9458eab2"
     },
     "ui/home/SettingsPage.kt": {
       "swift": ["Home/SettingsPage.swift"],
@@ -717,7 +717,7 @@
     "the iPhone always offers the version history here, so it uses the text that mentions it": ["the_project_file_is_missing_or"],
     "the graphics-chip interpolation switch, behind PlatformFeatures.opticalFlow, is for computers only": ["export_hardware_interpolation", "export_hardware_interpolation_hint"],
     "an iPhone app cannot read the name of the Wi-Fi without asking for the location, and cannot open the Wi-Fi settings": ["send_wifi", "send_wifi_settings"],
-    "texts of the computer app that Android never shows either: they sit behind PlatformFeatures.desktop, userFiles or a computer-only dialog": ["desk_export_hide", "desk_export_hide_note", "desk_folder_back", "desk_pin_folder", "desk_remove_media", "desk_remove_media_note", "desk_remove_media_used", "desk_reveal_file", "desk_unlink_folder_plain", "desk_unpin_folder", "live_active", "live_or_type", "live_pair_time", "live_paired_with", "live_scan_with", "live_turn_off", "project_link_import_from_phone", "project_link_scan_image", "send_help", "send_receive_from_phone", "send_to_phone", "settings_discord_status", "settings_lighter_preview"],
+    "texts of the computer app that Android never shows either: they sit behind PlatformFeatures.desktop, userFiles or a computer-only dialog": ["desk_export_hide", "desk_export_hide_note", "desk_folder_back", "desk_pin_folder", "desk_remove_media", "desk_remove_media_note", "desk_remove_media_used", "desk_reveal_file", "desk_unlink_folder_plain", "desk_unpin_folder", "live_active", "live_or_type", "live_pair_time", "live_paired_with", "live_scan_with", "live_turn_off", "project_link_import_from_phone", "project_link_scan_image", "send_help", "send_receive_from_phone", "send_to_phone", "settings_discord_status", "settings_lighter_preview", "settings_memory_profile", "settings_memory_profile_auto", "settings_memory_profile_auto_now", "settings_memory_profile_low", "settings_memory_profile_normal", "settings_memory_profile_now", "settings_memory_profile_warning"],
     "iPad has the editable list in Menu > Help > Keyboard shortcuts instead of a right click on one tool": ["desk_shortcut_change", "desk_shortcut_reset"],
     "the iPad computer layout uses the same new-project sheet as the phone, with the same choices": ["desk_aspect_ratio", "desk_create_asset", "desk_create_project", "desk_custom", "desk_new_asset"],
     "the unsupported-phone screen checks the Android graphics driver; every iPhone that runs iOS 17 has Metal": ["unsupported_copied", "unsupported_copy", "unsupported_driver_features", "unsupported_fact_android", "unsupported_fact_gpu", "unsupported_fact_none", "unsupported_fact_unknown", "unsupported_fact_vulkan", "unsupported_no_opengl", "unsupported_no_vulkan", "unsupported_old_vulkan", "unsupported_requirements", "unsupported_skia", "unsupported_still_usable", "unsupported_title", "unsupported_unknown"],

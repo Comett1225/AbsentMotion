@@ -3947,4 +3947,11 @@
         <item quantity="many">Se agregarán %1$s efectos</item>
         <item quantity="other">Se agregarán %1$s efectos</item>
     </plurals>
+    <string name="settings_memory_profile">Perfil de memoria</string>
+    <string name="settings_memory_profile_auto">Automático</string>
+    <string name="settings_memory_profile_low">Poca memoria</string>
+    <string name="settings_memory_profile_normal">Normal</string>
+    <string name="settings_memory_profile_auto_now">Automático (ahora: %1$s)</string>
+    <string name="settings_memory_profile_now">Ahora: %1$s</string>
+    <string name="settings_memory_profile_warning">Este dispositivo tiene poca memoria. El perfil Normal puede causar lentitud o cierres. Poca memoria o Automático es más seguro.</string>
 </resources>

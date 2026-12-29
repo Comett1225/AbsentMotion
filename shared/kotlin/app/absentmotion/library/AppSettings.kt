@@ -28,6 +28,7 @@ class AppSettings(internal val context: Context) {
     private var pinnedState by mutableStateOf(prefs.getString("pinnedProjects", "")!!.split(',').filter { it.isNotEmpty() }.toSet())
     private var audioResamplingState by mutableStateOf(if (prefs.contains("audioResampling")) prefs.getInt("audioResampling", 2) else null)
     private var lighterPreviewState by mutableStateOf(if (prefs.contains(LIGHTER_PREVIEW)) prefs.getBoolean(LIGHTER_PREVIEW, false) else null)
+    private var memoryProfileState by mutableStateOf(app.absentmotion.effects.EffectGalleryBudget.savedProfile(prefs))
     private var demoModeState by mutableStateOf(prefs.getBoolean("demoMode", false))
     private var loopingPlayState by mutableStateOf(prefs.getBoolean("loopingPlay", false))
     private var timelineAutoScrollState by mutableStateOf(prefs.getBoolean("timelineAutoScroll", true))
@@ -150,6 +151,24 @@ class AppSettings(internal val context: Context) {
     )
 
     val weakComputer: Boolean get() = app.absentmotion.platform.weakComputer()
+
+    var memoryProfile: app.absentmotion.effects.MemoryProfile
+        get() = memoryProfileState
+        set(value) {
+            memoryProfileState = value
+            app.absentmotion.effects.EffectGalleryBudget.saveProfile(prefs, value)
+            app.absentmotion.effects.EffectGalleryProfileSignal.changed()
+        }
+
+    val activeMemoryProfile: app.absentmotion.effects.MemoryProfile
+        get() {
+            val device = app.absentmotion.effects.effectGalleryDevice(context)
+            return app.absentmotion.effects.EffectGalleryBudget.resolveProfile(
+                memoryProfileState, device.totalRamMb, device.memoryClassMb, device.lowRam, weakComputer, lighterPreview,
+            )
+        }
+
+    val weakDevice: Boolean get() = app.absentmotion.effects.effectGalleryWeakDevice(context)
 
     var lighterPreview: Boolean
         get() = lighterPreviewState ?: weakComputer
@@ -825,6 +844,8 @@ class AppSettings(internal val context: Context) {
         fun lighterPreview(context: Context): Boolean = context.getSharedPreferences("settings", Context.MODE_PRIVATE).let { prefs ->
             if (prefs.contains(LIGHTER_PREVIEW)) prefs.getBoolean(LIGHTER_PREVIEW, false) else app.absentmotion.platform.weakComputer()
         }
+        fun memoryProfile(context: Context): app.absentmotion.effects.MemoryProfile =
+            app.absentmotion.effects.EffectGalleryBudget.savedProfile(context.getSharedPreferences("settings", Context.MODE_PRIVATE))
         private const val MENU_THEMES = 6
         val LAYER_DURATIONS = listOf(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 25, 30, 45, 60)
         fun vibrates(context: Context) = context.getSharedPreferences("settings", Context.MODE_PRIVATE).getBoolean("trimLimitVibration", true)

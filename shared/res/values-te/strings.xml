@@ -3899,4 +3899,11 @@
         <item quantity="one">%1$s ఎఫెక్ట్ చేరుతుంది</item>
         <item quantity="other">%1$s ఎఫెక్ట్‌లు చేరతాయి</item>
     </plurals>
+    <string name="settings_memory_profile">మెమరీ ప్రొఫైల్</string>
+    <string name="settings_memory_profile_auto">ఆటో</string>
+    <string name="settings_memory_profile_low">తక్కువ మెమరీ</string>
+    <string name="settings_memory_profile_normal">సాధారణ</string>
+    <string name="settings_memory_profile_auto_now">ఆటో (ఇప్పుడు: %1$s)</string>
+    <string name="settings_memory_profile_now">ఇప్పుడు: %1$s</string>
+    <string name="settings_memory_profile_warning">ఈ పరికరంలో మెమరీ తక్కువ. సాధారణ ప్రొఫైల్ ఆలస్యం లేదా క్రాష్‌కు కారణం కావచ్చు. తక్కువ మెమరీ లేదా ఆటో సురక్షితం.</string>
 </resources>

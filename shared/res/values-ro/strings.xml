@@ -3947,4 +3947,11 @@
         <item quantity="few">Se vor adăuga %1$s efecte</item>
         <item quantity="other">Se vor adăuga %1$s de efecte</item>
     </plurals>
+    <string name="settings_memory_profile">Profil de memorie</string>
+    <string name="settings_memory_profile_auto">Automat</string>
+    <string name="settings_memory_profile_low">Memorie redusă</string>
+    <string name="settings_memory_profile_normal">Normal</string>
+    <string name="settings_memory_profile_auto_now">Automat (acum: %1$s)</string>
+    <string name="settings_memory_profile_now">Acum: %1$s</string>
+    <string name="settings_memory_profile_warning">Acest dispozitiv are puțină memorie. Profilul Normal poate cauza întârzieri sau blocări. Memorie redusă sau Automat este mai sigur.</string>
 </resources>
