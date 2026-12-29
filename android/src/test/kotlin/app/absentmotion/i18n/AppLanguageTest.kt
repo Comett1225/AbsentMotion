@@ -98,8 +98,8 @@ class AppLanguageTest {
     }
 
     @Test fun fourteenLanguagesEachKnowTheirOwnName() {
-        assertEquals(31, AppLanguage.entries.size)
-        assertEquals(31, AppLanguage.entries.map { it.nativeName }.toSet().size)
+        assertEquals(32, AppLanguage.entries.size)
+        assertEquals(32, AppLanguage.entries.map { it.nativeName }.toSet().size)
         assertEquals("বাংলা", AppLanguage.Bengali.nativeName)
         assertEquals("العربية", AppLanguage.Arabic.nativeName)
         assertEquals("فارسی", AppLanguage.Persian.nativeName)
