@@ -152,7 +152,7 @@ private fun PageTitle(text: String) = Text(text, Modifier.padding(start = 16.dp,
 @Composable
 private fun EffectShow(catalog: EffectCatalog, effect: EffectDefinition, modifier: Modifier) {
     val still by produceState<ImageBitmap?>(null, catalog, effect.hero) {
-        value = withContext(Dispatchers.IO) { catalog.bytes(effect.hero)?.let { runCatching { BitmapFactory.decodeByteArray(it, 0, it.size)?.asImageBitmap() }.getOrNull() } }
+        value = withContext(Dispatchers.IO) { app.absentmotion.ui.home.decodeCommunityThumb(catalog.bytes(effect.hero), 768) }
     }
     var moving by remember(effect.loop) { mutableStateOf(false) }
     Box(modifier) {

@@ -629,17 +629,23 @@ internal fun webpFormat(lossless: Boolean) = when {
     else -> android.graphics.Bitmap.CompressFormat.WEBP_LOSSY
 }
 
-private val effectStills = object : android.util.LruCache<String, android.graphics.drawable.BitmapDrawable>(8 shl 20) {
+private val effectStills = object : android.util.LruCache<String, android.graphics.drawable.BitmapDrawable>(app.absentmotion.effects.EffectGalleryBudget.NormalStillBytes) {
     override fun sizeOf(key: String, value: android.graphics.drawable.BitmapDrawable) = value.bitmap.allocationByteCount
 }
 
 @androidx.compose.runtime.Composable
 fun EffectPicture(catalog: app.absentmotion.effects.EffectCatalog, path: String?, scale: androidx.compose.ui.layout.ContentScale) {
-    val cached = androidx.compose.runtime.remember(path) { path?.let(effectStills::get) }
-    val drawable by key(path) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val low = androidx.compose.runtime.remember(context) { app.absentmotion.effects.effectGalleryLow(context) }
+    androidx.compose.runtime.LaunchedEffect(low) {
+        runCatching { effectStills.resize(app.absentmotion.effects.EffectGalleryBudget.stillCacheBytes(low)) }
+    }
+    val cached = androidx.compose.runtime.remember(path, low) { path?.let(effectStills::get) }
+    val drawable by key(path, low) {
         androidx.compose.runtime.produceState<android.graphics.drawable.Drawable?>(null, catalog) {
-            if (cached == null) value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { catalog.drawable(path) }
-                ?.also { if (path != null && it is android.graphics.drawable.BitmapDrawable) effectStills.put(path, it) }
+            if (cached == null) value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                catalog.drawable(path, app.absentmotion.effects.EffectGalleryBudget.decodeSide(low))
+            }?.also { if (path != null && it is android.graphics.drawable.BitmapDrawable) effectStills.put(path, it) }
         }
     }
     val d = cached ?: drawable

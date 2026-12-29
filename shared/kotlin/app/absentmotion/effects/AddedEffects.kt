@@ -111,7 +111,14 @@ internal data class AddedEffect(val definition: EffectDefinition, val json: JSON
     )
 }
 
-internal data class AddedEffectPreview(val effect: AddedEffect, val works: Boolean, val picture: ByteArray?, val hero: ByteArray? = null)
+internal data class AddedEffectPreview(
+    val effect: AddedEffect,
+    val works: Boolean,
+    val picture: ByteArray?,
+    val hero: ByteArray? = null,
+    val pictureFile: java.io.File? = null,
+    val heroFile: java.io.File? = null,
+)
 
 internal fun List<AddedEffectPreview>.withPictures(pictures: Map<String, Pair<ByteArray?, ByteArray?>>) = map { preview ->
     val (small, large) = pictures[preview.effect.definition.key] ?: return@map preview
@@ -369,8 +376,8 @@ internal class AddedEffectStore(private val filesDir: File, private val preferen
                 val json = effect.json.toString().toByteArray()
                 require(json.size <= AddedEffectStoredBytes)
                 changes[definition(key)] = File(staging, "$key.json").apply { writeBytes(json) }
-                changes[picture(key)] = preview.picture?.let { bytes -> File(staging, "$key.webp").apply { writeBytes(bytes) } }
-                changes[hero(key)] = preview.hero?.let { bytes -> File(staging, "$key.hero.webp").apply { writeBytes(bytes) } }
+                changes[picture(key)] = staged(staging, "$key.webp", preview.picture, preview.pictureFile)
+                changes[hero(key)] = staged(staging, "$key.hero.webp", preview.hero, preview.heroFile)
             }
             for (file in changes.keys) if (file.exists()) {
                 check(file.isFile)
@@ -405,6 +412,12 @@ internal class AddedEffectStore(private val filesDir: File, private val preferen
 
     private fun move(source: File, target: File) {
         Files.move(source.toPath(), target.toPath(), REPLACE_EXISTING, ATOMIC_MOVE)
+    }
+
+    private fun staged(staging: File, name: String, bytes: ByteArray?, source: File?): File? = when {
+        bytes != null -> File(staging, name).apply { writeBytes(bytes) }
+        source != null && source.isFile -> File(staging, name).apply { Files.copy(source.toPath(), toPath(), REPLACE_EXISTING) }
+        else -> null
     }
 
     private companion object {
