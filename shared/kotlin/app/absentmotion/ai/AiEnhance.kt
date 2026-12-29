@@ -254,8 +254,6 @@ internal suspend fun upscaleInStrips(net: AiNet, input: IntArray, width: Int, he
     val output = IntArray(width * scale * height * scale)
     val line = width * scale
     var top = 0
-    var prevStrip: IntArray? = null
-    var prevFrom = 0
     while (top < height) {
         coroutineContext.ensureActive()
         val bottom = min(height, top + rows)
@@ -263,39 +261,10 @@ internal suspend fun upscaleInStrips(net: AiNet, input: IntArray, width: Int, he
         val to = min(height, bottom + AiNet.OVERLAP)
         val strip = net.upscale(input.copyOfRange(from * width, to * width), width, to - from, scale)
         System.arraycopy(strip, (top - from) * scale * line, output, top * scale * line, (bottom - top) * scale * line)
-        prevStrip?.let { blendStripOverlap(output, it, prevFrom, strip, from, top, scale, line) }
-        prevStrip = strip
-        prevFrom = from
         top = bottom
         done(top.toFloat() / height)
     }
     return output
-}
-
-internal fun blendStripOverlap(output: IntArray, prev: IntArray, prevFrom: Int, strip: IntArray, from: Int, top: Int, scale: Int, line: Int) {
-    val overlapRows = min(top - from, AiNet.OVERLAP)
-    if (overlapRows <= 0) return
-    val blendRows = overlapRows * scale
-    val startRow = top * scale - blendRows
-    for (r in 0 until blendRows) {
-        val y = startRow + r
-        val w = (r + 1f) / (blendRows + 1f)
-        val base = y * line
-        val prevBase = y - prevFrom * scale
-        val curBase = y - from * scale
-        for (x in 0 until line) {
-            output[base + x] = blendStripPixel(prev[prevBase + x].toLong(), strip[curBase + x].toLong(), w)
-        }
-    }
-}
-
-private fun blendStripPixel(a: Long, b: Long, w: Float): Int {
-    fun channel(shift: Int): Int {
-        val av = (a shr shift and 255).toFloat()
-        val bv = (b shr shift and 255).toFloat()
-        return (av + (bv - av) * w).roundToInt().coerceIn(0, 255)
-    }
-    return channel(24) shl 24 or (channel(16) shl 16) or (channel(8) shl 8) or channel(0)
 }
 
 internal object AiEnhance {

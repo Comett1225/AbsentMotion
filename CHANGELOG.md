@@ -17,7 +17,6 @@ Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stan
 ### Fixed
 - An added effect that closes the app twice while it loads is set aside, so the app opens again. An effect with a broken shader no longer stops the rest of its pack (#225).
 - A group with a mask shows the layers beneath it through its transparent parts (#198, #226).
-- Enhance: no visible seams between the strips of a picture (#226).
 - The effects library keeps smaller pictures in memory on phones with little memory (#225).
 
 ## [6.1.1]

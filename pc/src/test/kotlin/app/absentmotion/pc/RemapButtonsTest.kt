@@ -33,7 +33,7 @@ class RemapButtonsTest {
     @Test fun theButtonsUnderTheRemapGraphShowTheirWholeTextOnAPhoneInEveryLanguage() = runSkikoComposeUiTest(Size(300f, 200f), Density(3f)) {
         val roboto = FontFamily(Font(File("../shared/assets/fonts/Roboto/Roboto-Variable.ttf")))
         val languages = File("../shared/res").listFiles { f -> f.name.startsWith("values") && f.name != "values-en-rGB" && File(f, "strings.xml").exists() }!!.sorted()
-        assertEquals(30, languages.size)
+        assertEquals(31, languages.size)
         var shown by mutableStateOf("")
         setContent {
             CompositionLocalProvider(LocalTextStyle provides LocalTextStyle.current.copy(fontFamily = roboto)) {
