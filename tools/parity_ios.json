@@ -326,7 +326,7 @@
     },
     "ui/editor/effects/EffectBrowser.kt": {
       "swift": ["Effects/EffectBrowser.swift", "Effects/EffectCards.swift", "Effects/EffectDetail.swift", "Effects/EffectResults.swift"],
-      "hash": "f83f02c4ac20"
+      "hash": "09fdb74a4bdd"
     },
     "ui/editor/effects/EffectPages.kt": {
       "swift": ["Effects/EffectCards.swift"],

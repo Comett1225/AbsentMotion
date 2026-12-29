@@ -682,6 +682,7 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
             val results = remember(catalog, creators, category, creatorPage, packCategory, folderCategories, searching, audio, hits) {
                 browserResults(catalog, creators, category, creatorPage, packCategory, folderCategories, searching, audio, hits)
             }
+            val groupFolders = remember(officialGroups, definitions) { officialGroups.associate { group -> group.name to groupFolder(group, definitions) } }
             val actions = if (app.absentmotion.platform.PlatformFeatures.ai && (searching || category == "ai")) AiAction.entries.filter { it.offered && (!audio || it.sound) && matchesSearch(query, stringResource(it.title), *it.aliases.toTypedArray()) } else emptyList()
             val resultGrid = grids.getOrPut(if (searching) "search:$query" else creatorPage?.let { CreatorCategoryPrefix + it } ?: category.orEmpty()) { androidx.compose.foundation.lazy.grid.LazyGridState() }
             LazyVerticalGrid(if (deskLayout || twoPane) GridCells.Adaptive(120.dp) else GridCells.Fixed(3), Modifier.fillMaxSize().then(slide).deskScrollbar(resultGrid), resultGrid, contentPadding = PaddingValues(if (deskLayout) 16.dp else 10.dp)) {
@@ -695,7 +696,6 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
                     }
                 }
                 if (addedPage && creator == null) {
-                    val groupFolders = remember(officialGroups, definitions) { officialGroups.associate { group -> group.name to groupFolder(group, definitions) } }
                     val packTile: @Composable (OfficialPackGroup) -> Unit = { group ->
                         val (folder, slugs) = groupFolders[group.name] ?: (null to emptyList())
                         val shown = slugs.any { it in catalog.shownAddedCreators }
