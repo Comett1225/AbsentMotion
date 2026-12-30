@@ -2684,6 +2684,7 @@
     <string name="caption_model">Sprachmodell</string>
     <string name="caption_model_standard">Standard · 264 MB</string>
     <string name="caption_model_precision">Höhere Genauigkeit · 874 MB</string>
+    <string name="caption_model_myanmar">မြန်မာ · 75 MB</string>
     <string name="model_err_no_triangles">Das Modell hat keine Dreiecke</string>
     <string name="model_err_too_complex">Das Modell ist zu komplex</string>
     <string name="model_err_missing_vertex">Eine Fläche verwendet einen nicht vorhandenen Eckpunkt</string>

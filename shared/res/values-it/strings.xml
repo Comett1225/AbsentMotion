@@ -2717,6 +2717,7 @@
     <string name="caption_model">Modello vocale</string>
     <string name="caption_model_standard">Standard · 264 MB</string>
     <string name="caption_model_precision">Maggiore precisione · 874 MB</string>
+    <string name="caption_model_myanmar">မြန်မာ · 75 MB</string>
     <string name="model_err_no_triangles">Il modello non contiene triangoli</string>
     <string name="model_err_too_complex">Il modello è troppo complesso</string>
     <string name="model_err_missing_vertex">Una faccia usa un vertice inesistente</string>

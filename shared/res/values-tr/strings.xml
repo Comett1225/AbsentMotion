@@ -2684,6 +2684,7 @@
     <string name="caption_model">Konuşma modeli</string>
     <string name="caption_model_standard">Standart · 264 MB</string>
     <string name="caption_model_precision">Daha yüksek doğruluk · 874 MB</string>
+    <string name="caption_model_myanmar">မြန်မာ · 75 MB</string>
     <string name="model_err_no_triangles">Modelde üçgen yok</string>
     <string name="model_err_too_complex">Model çok karmaşık</string>
     <string name="model_err_missing_vertex">Bir yüz, var olmayan bir köşe noktası kullanıyor</string>

@@ -2651,6 +2651,7 @@
     <string name="caption_model">語音模型</string>
     <string name="caption_model_standard">標準 · 264 MB</string>
     <string name="caption_model_precision">高精確度 · 874 MB</string>
+    <string name="caption_model_myanmar">မြန်မာ · 75 MB</string>
     <string name="model_err_no_triangles">模型沒有三角形</string>
     <string name="model_err_too_complex">模型過於複雜</string>
     <string name="model_err_missing_vertex">某個面使用了不存在的頂點</string>

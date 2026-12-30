@@ -2750,6 +2750,7 @@
     <string name="caption_model">Model rozpoznawania mowy</string>
     <string name="caption_model_standard">Standardowy · 264 MB</string>
     <string name="caption_model_precision">Większa dokładność · 874 MB</string>
+    <string name="caption_model_myanmar">မြန်မာ · 75 MB</string>
     <string name="model_err_no_triangles">Model nie zawiera trójkątów</string>
     <string name="model_err_too_complex">Model jest zbyt złożony</string>
     <string name="model_err_missing_vertex">Ściana korzysta z nieistniejącego wierzchołka</string>

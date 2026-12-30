@@ -2651,6 +2651,7 @@
     <string name="caption_model">Model ucapan</string>
     <string name="caption_model_standard">Standar · 264 MB</string>
     <string name="caption_model_precision">Presisi lebih tinggi · 874 MB</string>
+    <string name="caption_model_myanmar">မြန်မာ · 75 MB</string>
     <string name="model_err_no_triangles">Model tidak memiliki segitiga</string>
     <string name="model_err_too_complex">Model terlalu kompleks</string>
     <string name="model_err_missing_vertex">Ada permukaan yang memakai vertex yang tidak ada</string>

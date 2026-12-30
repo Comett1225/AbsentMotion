@@ -2684,6 +2684,7 @@
     <string name="caption_model">اسپیچ ماڈل</string>
     <string name="caption_model_standard">اسٹینڈرڈ · 264 MB</string>
     <string name="caption_model_precision">زیادہ درستگی · 874 MB</string>
+    <string name="caption_model_myanmar">မြန်မာ · 75 MB</string>
     <string name="model_err_no_triangles">ماڈل میں کوئی مثلث نہیں ہے</string>
     <string name="model_err_too_complex">ماڈل بہت پیچیدہ ہے</string>
     <string name="model_err_missing_vertex">ایک فیس ایسا ورٹیکس استعمال کر رہی ہے جو موجود نہیں ہے</string>

@@ -2684,6 +2684,7 @@
     <string name="caption_model">स्पीच मॉडल</string>
     <string name="caption_model_standard">स्टैंडर्ड · 264 MB</string>
     <string name="caption_model_precision">अधिक सटीक · 874 MB</string>
+    <string name="caption_model_myanmar">မြန်မာ · 75 MB</string>
     <string name="model_err_no_triangles">मॉडल में कोई त्रिकोण नहीं है</string>
     <string name="model_err_too_complex">मॉडल बहुत जटिल है</string>
     <string name="model_err_missing_vertex">कोई फ़ेस ऐसे वर्टेक्स का उपयोग करता है जो मौजूद नहीं है</string>

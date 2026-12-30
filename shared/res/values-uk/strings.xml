@@ -2750,6 +2750,7 @@
     <string name="caption_model">Модель мовлення</string>
     <string name="caption_model_standard">Стандартна · 264 МБ</string>
     <string name="caption_model_precision">Вища точність · 874 МБ</string>
+    <string name="caption_model_myanmar">မြန်မာ · 75 MB</string>
     <string name="model_err_no_triangles">У моделі немає трикутників</string>
     <string name="model_err_too_complex">Модель надто складна</string>
     <string name="model_err_missing_vertex">Грань використовує вершину, якої не існує</string>

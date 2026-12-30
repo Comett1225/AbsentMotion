@@ -171,11 +171,11 @@ internal fun CaptionsSheet(state: EditorState, clipId: Long? = null, onClose: ()
     var chosen by remember { mutableStateOf(listOfNotNull(clipId)) }
     val preciseFits = remember { CaptionModel.preciseFits(context) }
     var style by remember {
-        val have = listOf(false, true).filter { CaptionModel.installed(context, it) }
-        mutableStateOf(lastStyle.let { if (have.size == 1) it.copy(highPrecision = have[0]) else it }.let { if (preciseFits) it else it.copy(highPrecision = false) })
+        val have = listOf(0, 1, 2).filter { CaptionModel.installed(context, it == 1, it == 2) }
+        mutableStateOf(lastStyle.let { if (have.size == 1) it.copy(highPrecision = have[0] == 1, myanmar = have[0] == 2) else it }.let { if (preciseFits) it else it.copy(highPrecision = false) })
     }
     var phase by remember { mutableStateOf(Phase.Choose) }
-    val installed = remember(phase) { listOf(false, true).map { CaptionModel.installed(context, it) } }
+    val installed = remember(phase) { listOf(0, 1, 2).map { CaptionModel.installed(context, it == 1, it == 2) } }
     DisposableEffect(state) { onDispose { if (state.sourcePick != null) state.sourcePick = null } }
     fun pick() {
         state.playing = false
@@ -225,7 +225,7 @@ internal fun CaptionsSheet(state: EditorState, clipId: Long? = null, onClose: ()
     }
     fun generate() {
         if (chosen.any { id -> sources.none { it.id == id } }) { message = context.getString(R.string.ai_no_sound_to_caption); return }
-        if (CaptionModel.installed(context, style.highPrecision)) start { captions() } else { message = ""; phase = Phase.Confirm }
+        if (CaptionModel.installed(context, style.highPrecision, style.myanmar)) start { captions() } else { message = ""; phase = Phase.Confirm }
     }
     val srt = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) start {
@@ -240,7 +240,7 @@ internal fun CaptionsSheet(state: EditorState, clipId: Long? = null, onClose: ()
         phase = Phase.Download
         progress = 0f
         phaseStart = System.nanoTime()
-        try { CaptionModel.download(context, style.highPrecision) { fraction -> scope.launch { if (phase == Phase.Download && job?.isActive == true) progress = fraction } } }
+        try { CaptionModel.download(context, style.highPrecision, style.myanmar) { fraction -> scope.launch { if (phase == Phase.Download && job?.isActive == true) progress = fraction } } }
         catch (_: IOException) { error(context.getString(R.string.caption_download_failed)) }
         captions()
     }
@@ -275,6 +275,7 @@ internal fun CaptionsSheet(state: EditorState, clipId: Long? = null, onClose: ()
                     choosingLanguage -> LanguageBrowser(style.effectiveLanguage, onSelect = { code -> update(style.copy(language = code, english = code == "en")); choosingLanguage = false }, onClose = { choosingLanguage = false })
                     phase == Phase.Confirm -> ConfirmScreen(
                         highPrecision = style.highPrecision,
+                        myanmar = style.myanmar,
                         minHeight = minOf(sheetMax, 300.dp),
                         onCancel = { phase = Phase.Choose },
                         onDownload = { download() },
@@ -365,12 +366,18 @@ private fun SetupScreen(
                         Text(if (style.effectiveLanguage == "auto") stringResource(R.string.caption_language_auto) else langLabel, color = Am.Accent, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
                         Icon(ChromeIcons.ChevronRight, null, Modifier.padding(start = 4.dp).size(22.dp), tint = Am.OnDarkDim)
                     }
-                    if (preciseFits) Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+                    Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
                         Text(stringResource(R.string.caption_model), color = Am.OnDark, fontSize = 14.sp)
                         Spacer(Modifier.height(8.dp))
                         Row(Modifier.horizontalScroll(rememberScrollState())) {
-                            Choices(listOf(stringResource(R.string.caption_model_standard), stringResource(R.string.caption_model_precision)).mapIndexed { i, text -> if (installed[i]) modelName(text) else text },
-                                if (style.highPrecision) 1 else 0) { onStyle(style.copy(highPrecision = it == 1)) }
+                            val kinds = if (preciseFits) listOf(0, 1, 2) else listOf(0, 2)
+                            val labels = kinds.map { kind ->
+                                stringResource(when (kind) { 0 -> R.string.caption_model_standard; 1 -> R.string.caption_model_precision; else -> R.string.caption_model_myanmar })
+                            }
+                            val selected = kinds.indexOf(if (style.myanmar) 2 else if (style.highPrecision) 1 else 0).coerceAtLeast(0)
+                            Choices(labels.mapIndexed { n, text -> if (installed[kinds[n]]) modelName(text) else text }, selected) { n ->
+                                onStyle(style.copy(highPrecision = kinds[n] == 1, myanmar = kinds[n] == 2))
+                            }
                         }
                     }
                 }
@@ -518,7 +525,7 @@ private fun PreviewSample(style: CaptionStyle, library: FontLibrary?) {
 }
 
 @Composable
-private fun ColumnScope.ConfirmScreen(highPrecision: Boolean, minHeight: Dp, onCancel: () -> Unit, onDownload: () -> Unit) {
+private fun ColumnScope.ConfirmScreen(highPrecision: Boolean, myanmar: Boolean = false, minHeight: Dp, onCancel: () -> Unit, onDownload: () -> Unit) {
     val context = LocalContext.current
     CenteredPanel(minHeight, actions = {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -529,7 +536,7 @@ private fun ColumnScope.ConfirmScreen(highPrecision: Boolean, minHeight: Dp, onC
         Text(stringResource(R.string.auto_captions), color = Am.OnDark, fontSize = 20.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
         Spacer(Modifier.height(16.dp))
         Text(
-            app.absentmotion.platform.captionDownloadDescription(context, CaptionModel.name(highPrecision), CaptionModel.bytes(highPrecision)),
+            app.absentmotion.platform.captionDownloadDescription(context, CaptionModel.name(highPrecision, myanmar), CaptionModel.bytes(highPrecision, myanmar)),
             Modifier.fillMaxWidth(), color = Am.OnDark, fontSize = 14.sp, lineHeight = 20.sp, textAlign = TextAlign.Center,
         )
     }

@@ -2651,6 +2651,7 @@
     <string name="caption_model">Mô hình giọng nói</string>
     <string name="caption_model_standard">Tiêu chuẩn · 264 MB</string>
     <string name="caption_model_precision">Độ chính xác cao hơn · 874 MB</string>
+    <string name="caption_model_myanmar">မြန်မာ · 75 MB</string>
     <string name="model_err_no_triangles">Mô hình không có tam giác</string>
     <string name="model_err_too_complex">Mô hình quá phức tạp</string>
     <string name="model_err_missing_vertex">Một mặt dùng đỉnh không tồn tại</string>

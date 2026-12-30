@@ -2721,6 +2721,7 @@
     <string name="caption_model">Speech model</string>
     <string name="caption_model_standard">Standard · 264 MB</string>
     <string name="caption_model_precision">Higher precision · 874 MB</string>
+    <string name="caption_model_myanmar">Burmese · 75 MB</string>
     <string name="model_err_no_triangles">The model has no triangles</string>
     <string name="model_err_too_complex">The model is too complex</string>
     <string name="model_err_missing_vertex">A face uses a vertex that does not exist</string>

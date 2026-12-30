@@ -2684,6 +2684,7 @@
     <string name="caption_model">Spraakmodel</string>
     <string name="caption_model_standard">Standaard · 264 MB</string>
     <string name="caption_model_precision">Nauwkeuriger · 874 MB</string>
+    <string name="caption_model_myanmar">မြန်မာ · 75 MB</string>
     <string name="model_err_no_triangles">Het model heeft geen driehoeken</string>
     <string name="model_err_too_complex">Het model is te complex</string>
     <string name="model_err_missing_vertex">Een vlak gebruikt een hoekpunt dat niet bestaat</string>
