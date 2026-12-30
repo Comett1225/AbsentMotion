@@ -85,6 +85,7 @@ internal val CAPTION_LANGUAGES: List<Pair<String, String>> = listOf(
     "tl" to "Tagalog",
     "fa" to "فارسی",
     "bn" to "বাংলা",
+    "my" to "မြန်မာ",
     "ur" to "اردو",
     "he" to "עברית",
     "el" to "Ελληνικά",
