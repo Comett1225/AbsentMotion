@@ -2652,6 +2652,7 @@
     <string name="caption_model">โมเดลเสียงพูด</string>
     <string name="caption_model_standard">มาตรฐาน · 264 MB</string>
     <string name="caption_model_precision">แม่นยำสูงกว่า · 874 MB</string>
+    <string name="caption_model_myanmar">မြန်မာ · 75 MB</string>
     <string name="model_err_no_triangles">โมเดลไม่มีสามเหลี่ยม</string>
     <string name="model_err_too_complex">โมเดลซับซ้อนเกินไป</string>
     <string name="model_err_missing_vertex">มีหน้าที่ใช้จุดยอดที่ไม่มีอยู่</string>

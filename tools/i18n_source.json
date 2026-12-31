@@ -678,6 +678,7 @@
  "caption_language_search": "Search languages",
  "caption_layer_name": "Caption %1$s",
  "caption_model": "Speech model",
+ "caption_model_myanmar": "Burmese · 75 MB",
  "caption_model_precision": "Higher precision · 874 MB",
  "caption_model_standard": "Standard · 264 MB",
  "caption_not_now": "Not now",

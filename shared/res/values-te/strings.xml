@@ -2685,6 +2685,7 @@
     <string name="caption_model">స్పీచ్ మోడల్</string>
     <string name="caption_model_standard">స్టాండర్డ్ · 264 MB</string>
     <string name="caption_model_precision">మరింత ఖచ్చితం · 874 MB</string>
+    <string name="caption_model_myanmar">မြန်မာ · 75 MB</string>
     <string name="model_err_no_triangles">మోడల్‌లో త్రిభుజాలు లేవు</string>
     <string name="model_err_too_complex">మోడల్ చాలా క్లిష్టం</string>
     <string name="model_err_missing_vertex">ఒక ఫేస్ లేని వెర్టెక్స్‌ను వాడుతోంది</string>

@@ -52,7 +52,7 @@ enum class CaptionPosition { Top, Middle, Bottom }
 data class CaptionStyle(
     val font: String = FontName.Default.xml, val sizePercent: Int = 100, val color: Int = StyleColors.White,
     val outline: Boolean = true, val position: CaptionPosition = CaptionPosition.Bottom, val maxWords: Int = 4,
-    val english: Boolean = false, val highPrecision: Boolean = false,
+    val english: Boolean = false, val highPrecision: Boolean = false, val myanmar: Boolean = false,
     val outlineColor: Int = StyleColors.Black, val outlineThickness: Int = 6,
     val language: String = "auto",
 ) {
@@ -85,6 +85,7 @@ internal val CAPTION_LANGUAGES: List<Pair<String, String>> = listOf(
     "tl" to "Tagalog",
     "fa" to "فارسی",
     "bn" to "বাংলা",
+    "my" to "မြန်မာ",
     "ur" to "اردو",
     "he" to "עברית",
     "el" to "Ελληνικά",
@@ -284,12 +285,12 @@ internal suspend fun recogniseCaptions(
     val windows = captionWindows(startMs, endMs)
     val words = ArrayList<Word>()
     try {
-        withContext(Dispatchers.IO) { CaptionModel.verify(context, style.highPrecision) }
+        withContext(Dispatchers.IO) { CaptionModel.verify(context, style.highPrecision, style.myanmar) }
         windows.forEachIndexed { k, (keepFrom, keepTo) ->
             fun step(local: Float, label: Int) = progress((k + local) / windows.size, AppText.get(label))
             val from = maxOf(startMs, keepFrom - CAPTION_OVERLAP_MS)
             val pcm = withContext(Dispatchers.IO) { speechPcm(mix, from, keepTo) { step(0.15f * it, R.string.ai_reading_audio) } }
-            words += Whisper.transcribe(CaptionModel.file(context, style.highPrecision), CaptionModel.heads(style.highPrecision), pcm, style.effectiveLanguage) { step(0.15f + 0.85f * it / 100f, R.string.ai_recognising_speech) }
+            words += Whisper.transcribe(CaptionModel.file(context, style.highPrecision, style.myanmar), CaptionModel.heads(style.highPrecision, style.myanmar), pcm, style.effectiveLanguage) { step(0.15f + 0.85f * it / 100f, R.string.ai_recognising_speech) }
                 .filter { it.startMs + from >= keepFrom && it.startMs + from < keepTo }
                 .map { it.copy(startMs = it.startMs + from, endMs = min(it.endMs + from, endMs)) }
         }
@@ -595,39 +596,43 @@ internal object CaptionModel {
     private const val PRECISE_BYTES = 874_188_075L
     private const val PRECISE_SHA256 = "317eb69c11673c9de1e1f0d459b253999804ec71ac4c23c17ecf5fbe24e259a1"
     private const val PRECISE_RAM = 5L shl 30
+    private const val MYANMAR_NAME = "ggml-tiny-my.bin"
+    private const val MYANMAR_BYTES = 77_691_730L
+    private const val MYANMAR_SHA256 = "d56f024dec3567dafe0d9bcbde60092665e50b28b3486585d2c3a480aff4b4bb"
+    private const val MYANMAR_URL = "https://github.com/kaleedbg-cloud/AbsentMotion/releases/download/whisper-my-v1/ggml-tiny-my.bin"
     private val OLD_NAMES = listOf("ggml-base-q5_1.bin", "ggml-base-q8_0.bin")
 
-    fun name(highPrecision: Boolean) = if (highPrecision) PRECISE_NAME else NAME
-    fun bytes(highPrecision: Boolean) = if (highPrecision) PRECISE_BYTES else BYTES
-    fun heads(highPrecision: Boolean) = if (highPrecision) 2 else 1
+    fun name(highPrecision: Boolean, myanmar: Boolean = false) = if (myanmar) MYANMAR_NAME else if (highPrecision) PRECISE_NAME else NAME
+    fun bytes(highPrecision: Boolean, myanmar: Boolean = false) = if (myanmar) MYANMAR_BYTES else if (highPrecision) PRECISE_BYTES else BYTES
+    fun heads(highPrecision: Boolean, myanmar: Boolean = false) = if (myanmar) 3 else if (highPrecision) 2 else 1
     fun preciseFits(context: Context) = aiRam(context).let { it <= 0L || it >= PRECISE_RAM }
-    private fun hash(highPrecision: Boolean) = if (highPrecision) PRECISE_SHA256 else SHA256
+    private fun hash(highPrecision: Boolean, myanmar: Boolean = false) = if (myanmar) MYANMAR_SHA256 else if (highPrecision) PRECISE_SHA256 else SHA256
 
-    fun file(context: Context, highPrecision: Boolean = false) = File(context.filesDir, "models/${name(highPrecision)}")
+    fun file(context: Context, highPrecision: Boolean = false, myanmar: Boolean = false) = File(context.filesDir, "models/${name(highPrecision, myanmar)}")
     private fun oldFiles(context: Context) = OLD_NAMES.map { File(context.filesDir, "models/$it") }
-    fun installed(context: Context, highPrecision: Boolean = false) = file(context, highPrecision).length() == bytes(highPrecision)
-    private fun parts(context: Context) = listOf(false, true).map { File(file(context, it).path + ".part") }
-    fun storedBytes(context: Context) = file(context).length() + file(context, true).length() + (oldFiles(context) + parts(context)).sumOf { it.length() }
-    fun remove(context: Context) { file(context).delete(); file(context, true).delete(); parts(context).forEach { it.delete() }; removeOld(context) }
+    fun installed(context: Context, highPrecision: Boolean = false, myanmar: Boolean = false) = file(context, highPrecision, myanmar).length() == bytes(highPrecision, myanmar)
+    private fun parts(context: Context) = listOf(file(context), file(context, true), file(context, false, true)).map { File(it.path + ".part") }
+    fun storedBytes(context: Context) = file(context).length() + file(context, true).length() + file(context, false, true).length() + (oldFiles(context) + parts(context)).sumOf { it.length() }
+    fun remove(context: Context) { file(context).delete(); file(context, true).delete(); file(context, false, true).delete(); parts(context).forEach { it.delete() }; removeOld(context) }
     fun removeOld(context: Context) = oldFiles(context).forEach { it.delete() }
 
-    fun verify(context: Context, highPrecision: Boolean = false) {
-        val file = file(context, highPrecision)
+    fun verify(context: Context, highPrecision: Boolean = false, myanmar: Boolean = false) {
+        val file = file(context, highPrecision, myanmar)
         val known = context.getSharedPreferences("ai_models", Context.MODE_PRIVATE)
         val stamp = "${file.length()}:${file.lastModified()}"
         if (known.getString(file.path, null) == stamp) return
-        val intact = file.length() == bytes(highPrecision) && file.inputStream().use(::sha256) == hash(highPrecision)
+        val intact = file.length() == bytes(highPrecision, myanmar) && file.inputStream().use(::sha256) == hash(highPrecision, myanmar)
         if (!intact) file.delete()
         check(intact) { AppText.get(R.string.ai_caption_model_load_failed) }
         known.edit().putString(file.path, stamp).apply()
     }
 
-    internal fun modelFile(highPrecision: Boolean) = ModelFile(name(highPrecision), "$RELEASE/${name(highPrecision)}", bytes(highPrecision), hash(highPrecision), R.string.ai_download_not_model)
+    internal fun modelFile(highPrecision: Boolean, myanmar: Boolean = false) = ModelFile(name(highPrecision, myanmar), if (myanmar) MYANMAR_URL else "$RELEASE/${name(highPrecision, myanmar)}", bytes(highPrecision, myanmar), hash(highPrecision, myanmar), R.string.ai_download_not_model)
 
-    suspend fun download(context: Context, highPrecision: Boolean = false, progress: (Float) -> Unit) = withContext(Dispatchers.IO) {
-        val target = file(context, highPrecision)
+    suspend fun download(context: Context, highPrecision: Boolean = false, myanmar: Boolean = false, progress: (Float) -> Unit) = withContext(Dispatchers.IO) {
+        val target = file(context, highPrecision, myanmar)
         check(target.parentFile!!.let { it.isDirectory || it.mkdirs() }) { AppText.get(R.string.ai_cannot_create_model_storage) }
-        fetch(modelFile(highPrecision), target, { ensureActive() }, progress)
+        fetch(modelFile(highPrecision, myanmar), target, { ensureActive() }, progress)
     }
 
     internal fun receive(input: InputStream, part: File, target: File, bytes: Long, sha256: String, active: () -> Unit, progress: (Float) -> Unit,

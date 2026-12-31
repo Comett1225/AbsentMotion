@@ -2685,6 +2685,7 @@
     <string name="caption_model">Speech model</string>
     <string name="caption_model_standard">Standard · 264 MB</string>
     <string name="caption_model_precision">Mas mataas na precision · 874 MB</string>
+    <string name="caption_model_myanmar">မြန်မာ · 75 MB</string>
     <string name="model_err_no_triangles">Walang triangle ang model</string>
     <string name="model_err_too_complex">Masyadong kumplikado ang model</string>
     <string name="model_err_missing_vertex">May face na gumagamit ng vertex na wala</string>

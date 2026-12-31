@@ -2652,6 +2652,7 @@
     <string name="caption_model">음성 인식 모델</string>
     <string name="caption_model_standard">표준 · 264 MB</string>
     <string name="caption_model_precision">높은 정확도 · 874 MB</string>
+    <string name="caption_model_myanmar">မြန်မာ · 75 MB</string>
     <string name="model_err_no_triangles">모델에 삼각형이 없습니다</string>
     <string name="model_err_too_complex">모델이 너무 복잡합니다</string>
     <string name="model_err_missing_vertex">면이 존재하지 않는 정점을 사용합니다</string>

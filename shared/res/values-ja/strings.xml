@@ -2652,6 +2652,7 @@
     <string name="caption_model">音声モデル</string>
     <string name="caption_model_standard">標準・264 MB</string>
     <string name="caption_model_precision">高精度・874 MB</string>
+    <string name="caption_model_myanmar">မြန်မာ · 75 MB</string>
     <string name="model_err_no_triangles">モデルに三角形がありません</string>
     <string name="model_err_too_complex">モデルが複雑すぎます</string>
     <string name="model_err_missing_vertex">面が存在しない頂点を使用しています</string>

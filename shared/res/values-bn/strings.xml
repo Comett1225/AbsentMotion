@@ -2685,6 +2685,7 @@
     <string name="caption_model">স্পিচ মডেল</string>
     <string name="caption_model_standard">স্ট্যান্ডার্ড · 264 MB</string>
     <string name="caption_model_precision">বেশি নিখুঁত · 874 MB</string>
+    <string name="caption_model_myanmar">မြန်မာ · 75 MB</string>
     <string name="model_err_no_triangles">মডেলে কোনো ট্রায়াঙ্গল নেই</string>
     <string name="model_err_too_complex">মডেলটি খুব জটিল</string>
     <string name="model_err_missing_vertex">একটি ফেস এমন ভার্টেক্স ব্যবহার করছে যা নেই</string>

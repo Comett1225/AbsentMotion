@@ -2685,6 +2685,7 @@
     <string name="caption_model">பேச்சு மாடல்</string>
     <string name="caption_model_standard">ஸ்டாண்டர்ட் · 264 MB</string>
     <string name="caption_model_precision">அதிகத் துல்லியம் · 874 MB</string>
+    <string name="caption_model_myanmar">မြန်မာ · 75 MB</string>
     <string name="model_err_no_triangles">மாடலில் முக்கோணங்கள் இல்லை</string>
     <string name="model_err_too_complex">மாடல் மிகச் சிக்கலானது</string>
     <string name="model_err_missing_vertex">ஒரு முகம் இல்லாத வெர்டெக்ஸைப் பயன்படுத்துகிறது</string>

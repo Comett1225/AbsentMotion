@@ -2685,6 +2685,7 @@
     <string name="caption_model">مدل گفتار</string>
     <string name="caption_model_standard">استاندارد · 264 MB</string>
     <string name="caption_model_precision">دقت بالاتر · 874 MB</string>
+    <string name="caption_model_myanmar">မြန်မာ · 75 MB</string>
     <string name="model_err_no_triangles">مدل هیچ مثلثی ندارد</string>
     <string name="model_err_too_complex">مدل بیش از حد پیچیده است</string>
     <string name="model_err_missing_vertex">یک وجه از رأسی استفاده می‌کند که وجود ندارد</string>

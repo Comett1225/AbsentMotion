@@ -2751,6 +2751,7 @@
     <string name="caption_model">Модель распознавания речи</string>
     <string name="caption_model_standard">Стандартная · 264 MB</string>
     <string name="caption_model_precision">Повышенная точность · 874 MB</string>
+    <string name="caption_model_myanmar">မြန်မာ · 75 MB</string>
     <string name="model_err_no_triangles">В модели нет треугольников</string>
     <string name="model_err_too_complex">Модель слишком сложная</string>
     <string name="model_err_missing_vertex">Грань использует несуществующую вершину</string>

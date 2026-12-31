@@ -2652,6 +2652,7 @@
     <string name="caption_model">Model pertuturan</string>
     <string name="caption_model_standard">Standard · 264 MB</string>
     <string name="caption_model_precision">Ketepatan lebih tinggi · 874 MB</string>
+    <string name="caption_model_myanmar">မြန်မာ · 75 MB</string>
     <string name="model_err_no_triangles">Model tiada segi tiga</string>
     <string name="model_err_too_complex">Model terlalu kompleks</string>
     <string name="model_err_missing_vertex">Satu muka menggunakan bucu yang tidak wujud</string>

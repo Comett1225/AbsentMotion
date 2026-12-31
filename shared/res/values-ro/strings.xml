@@ -2718,6 +2718,7 @@
     <string name="caption_model">Model de voce</string>
     <string name="caption_model_standard">Standard · 264 MB</string>
     <string name="caption_model_precision">Precizie mai mare · 874 MB</string>
+    <string name="caption_model_myanmar">မြန်မာ · 75 MB</string>
     <string name="model_err_no_triangles">Modelul nu are triunghiuri</string>
     <string name="model_err_too_complex">Modelul e prea complex</string>
     <string name="model_err_missing_vertex">O față folosește un vârf care nu există</string>
