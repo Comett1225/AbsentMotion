@@ -1,6 +1,6 @@
 # AbsentMotion MCP Server
 
-One agent-agnostic Model Context Protocol server for the AbsentMotion repository. It exposes 551 typed tools across 31 groups over stdio and Streamable HTTP so any coding agent can inspect, edit, build, render and release the project from a reference alone.
+One agent-agnostic Model Context Protocol server for the AbsentMotion repository. It exposes 4447 typed tools across 57 groups over stdio and Streamable HTTP so any coding agent can inspect, edit, build, render and release the project from a reference alone.
 
 ## Install
 
@@ -66,37 +66,63 @@ Python 3.11+. Optional packages unlock extra tools: `Pillow`, `numpy`, `opencv-p
 | Group | Tools | Scope |
 | --- | --- | --- |
 | benchmark | 3 | synthetic matting and temporal benchmark run, compare, markdown report |
-| ai_rt | 7 | local AI runtime model registry (SHA-256) and subprocess-isolated cutout/enhance/denoise/interpolate/inpaint/captions |
-| audio | 3 | stdlib WAV peak/RMS/clipping stats, silence detection, waveform buckets |
+| ai_rt | 12 | local AI runtime model registry (SHA-256) and subprocess-isolated cutout/enhance/denoise/interpolate/inpaint/captions |
+| audio | 16 | stdlib WAV peak/RMS/clipping stats, silence detection, waveform buckets |
 | build | 43 | gradle/CMake plans, log parsing, host checks, manifest and plist config, LOC stats |
-| capabilities | 3 |  |
+| capabilities | 10 |  |
 | ci | 4 | GitHub Actions workflow_dispatch, run status, PR checks, artifacts via gh CLI |
-| codegen | 32 | effect/amtool/Kotlin/C++/i18n/vector scaffold and generators |
-| discord | 6 | Discord clips config, channel scan, search, MediaFire resolve, local index, download |
-| discovery | 15 | capabilities search, recipes, runtime info and audit |
+| codegen | 36 | effect/amtool/Kotlin/C++/i18n/vector scaffold and generators |
+| discord | 8 | Discord clips config, channel scan, search, MediaFire resolve, local index, download |
 | docs | 19 | outline, toc, links, checklists, numbered counters, front matter, split/concat |
-| effects | 48 | registry, params, validation, shader stats and scans, CSV export/import, scene usage, SkSL lint |
+| effects | 52 | registry, params, validation, shader stats and scans, CSV export/import, scene usage, SkSL lint |
 | image | 17 | resize/crop/rotate, filters, composite, dominant colors, grid split, ssim |
-| json | 16 | dotted get/set, deep merge/diff, yaml/csv conversion, schema inference |
+| json | 20 | dotted get/set, deep merge/diff, yaml/csv conversion, schema inference |
 | kotlin | 1 |  |
-| locale | 3 | placeholder parity, missing keys, and coverage across values-* locales |
-| model | 2 | model file size/SHA-256 probe and AiModels.kt pin parser |
-| project | 22 | kotlin inventory, compose screens, packages, strings usage, cpp and assets |
-| recipe | 1 |  |
+| locale | 5 | placeholder parity, missing keys, and coverage across values-* locales |
+| model | 4 | model file size/SHA-256 probe and AiModels.kt pin parser |
+| project | 29 | kotlin inventory, compose screens, packages, strings usage, cpp and assets |
+| recipe | 5 |  |
 | reference | 33 | video info, stills, palettes, offsets, shot boundaries, similarity scores |
-| release | 32 | version bump, changelog, manifests, checksums, packaging, rollout plans |
-| render | 34 | effect frames, scene frames, charts, GIF assembly, batch convert, vignette |
-| repo | 76 | file/symbol index, call graph, xrefs, git ops, JSONL notes, file ops |
-| runtime | 11 | tool help, schema dump, self test, markdown reports, cache cleanup, repo checks |
-| scene | 83 | Alight scene XML parse/emit, layers, keyframes, easing, camera, audio, batching |
+| release | 37 | version bump, changelog, manifests, checksums, packaging, rollout plans |
+| render | 39 | effect frames, scene frames, charts, GIF assembly, batch convert, vignette |
+| repo | 79 | file/symbol index, call graph, xrefs, git ops, JSONL notes, file ops |
+| runtime | 18 | tool help, schema dump, self test, markdown reports, cache cleanup, repo checks |
+| scene | 109 | Alight scene XML parse/emit, layers, keyframes, easing, camera, audio, batching |
 | search | 3 | unified search across repo/docs/effects, xml/yaml/toml/json parse checks |
-| srt | 5 | parse, validate, shift, merge, and diff SRT subtitle cues |
+| srt | 8 | parse, validate, shift, merge, and diff SRT subtitle cues |
 | stress | 4 | synthetic extreme scene generation (8192 layers, 1000 SVG), bench, report, degenerate fuzz |
-| text | 22 | regex replace, diff, line edits, case, hash, base64, csv columns |
+| text | 70 | regex replace, diff, line edits, case, hash, base64, csv columns |
 | toml | 1 |  |
-| xml | 1 |  |
+| xml | 5 |  |
 | yaml | 1 |  |
-| **total** | **551** | 31 groups |
+| anim | 24 |  |
+| asset | 1 |  |
+| batch | 20 |  |
+| bench | 2 |  |
+| changelog | 1 |  |
+| content | 3 |  |
+| convert | 7 |  |
+| crash | 1 |  |
+| device | 12 |  |
+| director | 7 |  |
+| export | 54 |  |
+| fx | 791 |  |
+| fxp | 2499 |  |
+| git | 3 |  |
+| github | 13 |  |
+| grade | 72 |  |
+| img | 112 |  |
+| import | 2 |  |
+| live | 13 |  |
+| media | 19 |  |
+| net | 6 |  |
+| perf | 1 |  |
+| qa | 29 |  |
+| security | 2 |  |
+| settings | 1 |  |
+| store | 1 |  |
+| template | 60 |  |
+| **total** | **4447** | 57 groups |
 
 ## Discovery
 
