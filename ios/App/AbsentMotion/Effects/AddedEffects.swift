@@ -15,7 +15,7 @@ struct AddedEffectDialogs: View {
         let prompt = importer.projectPrompt
         let showFiles = showImport || prompt is ProjectEffectPromptMissing
         ZStack {
-            if showFiles && !previews.isEmpty { PreviewDialog(importer: importer, previews: previews, error: error) }
+            if showFiles && !previews.isEmpty && loading?.adding != true { PreviewDialog(importer: importer, previews: previews, error: error) }
             else if showFiles, let loading { LoadingDialog(importer: importer, loading: loading) }
             else if showFiles, let error {
                 AppDialog(cancel: { importer.dismissError() }, title: { EmptyView() }, content: { label(error.resolve(context: nil), 15, Am.Navy) }, buttons: {

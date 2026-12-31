@@ -83,11 +83,15 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.supervisorScope
 import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -189,7 +193,7 @@ internal class AddedEffectImport(private val context: Context, private val getEn
             loading = PackLoading(title, totalPictures, totalPictures)
             val refs = HashMap<String, AddedEffectPictureRef>()
             for (pack in picturedPacks) {
-                for (content in pack.contents) refs[content.id] = AddedEffectPictureRef(pack, content.thumbnail, content.hero)
+                for (content in pack.contents) refs[content.id] = AddedEffectPictureRef(pack, content.thumbnail, content.hero, title)
             }
             val tagged = loaded.flatMap { (item, entries) ->
                 val source = AddedEffectSource(item.name, item.sha256)
@@ -237,7 +241,8 @@ internal class AddedEffectImport(private val context: Context, private val getEn
         busy = true
         error = null
         try {
-            if (installPictured(working)) {
+            val saved = installPictured(working, showProgress = true) ?: return@withLock
+            if (saved) {
                 for (preview in working) preview.effect.json.optJSONObject("source")?.let { source ->
                     val pack = source.optString("pack")
                     val sha = source.optString("sha256")
@@ -453,7 +458,7 @@ internal class AddedEffectImport(private val context: Context, private val getEn
             val rejected = entries.filter { it.second.isFailure }.map { it.first }.distinct()
             val working = tested.filter { it.works }.groupBy { it.effect.definition.id }
                 .values.map { versions -> versions.maxBy { it.effect.definition.addedVersion } }
-            val saved = installPictured(working, newerOnly = true)
+            val saved = installPictured(working, newerOnly = true) == true
             buildList {
                 skipped(rejected)?.let(::add)
                 if (broken.isNotEmpty()) add(packMessage(broken.joinToString(", "), R.string.added_effect_does_not_work))
@@ -475,25 +480,61 @@ internal class AddedEffectImport(private val context: Context, private val getEn
         }
     }
 
-    private suspend fun installPictured(working: List<AddedEffectPreview>, newerOnly: Boolean = false): Boolean {
+    private suspend fun installPictured(working: List<AddedEffectPreview>, newerOnly: Boolean = false, showProgress: Boolean = false): Boolean? {
         val folder = File(context.cacheDir, "added-effect-pictures-" + System.nanoTime())
         try {
-            val fetched = withContext(Dispatchers.IO) { fetchPictures(working, folder) }
+            val fetched = fetchPictures(working, folder, showProgress) ?: return null
             return installWorking(fetched.withMissingPictures { preview(it) }, newerOnly)
         } finally {
             folder.deleteRecursively()
         }
     }
 
-    private fun fetchPictures(working: List<AddedEffectPreview>, folder: File): List<AddedEffectPreview> {
-        folder.mkdirs()
-        val client = CommunityClient(context.cacheDir)
-        val downloads = EffectGalleryBudget.pictureDownloads(effectGalleryActiveProfile(context))
-        return app.absentmotion.library.inParallel(working.size, downloads) { index ->
-            val shown = working[index]
-            val ref = shown.pictureRef ?: return@inParallel shown
-            fun keep(rel: String?, hero: Boolean) = runCatching { client.effectPicture(ref.item, rel, hero)?.copyTo(File(folder, "$index-$hero"), true) }.getOrNull()
-            shown.copy(pictureFile = keep(ref.thumbnail, false), heroFile = keep(ref.hero, true))
+    private suspend fun fetchPictures(working: List<AddedEffectPreview>, folder: File, showProgress: Boolean): List<AddedEffectPreview>? = coroutineScope {
+        val connections = List(working.size) { TrustedHttp(CommunityFeed.source) }
+        val clients = connections.map { http -> CommunityClient(context.cacheDir) { http } }
+        val title = working.firstNotNullOfOrNull { it.pictureRef }?.title.orEmpty()
+        val shows = showProgress && withContext(Dispatchers.IO) {
+            working.indices.any { index ->
+                working[index].pictureRef?.let { ref ->
+                    listOfNotNull(ref.thumbnail, ref.hero).any { !clients[index].cachedEffectPicture(ref.item, it).isFile }
+                } == true
+            }
+        }
+        val stop = kotlinx.coroutines.Job()
+        var done = 0
+        if (shows) {
+            loadingJob = stop
+            loading = PackLoading(title, working.size, 0, adding = true)
+        }
+        val gate = Semaphore(EffectGalleryBudget.pictureDownloads(effectGalleryActiveProfile(context)))
+        val work = async {
+            working.mapIndexed { index, shown ->
+                async {
+                    gate.withPermit {
+                        val fetched = runInterruptible(Dispatchers.IO) {
+                            val ref = shown.pictureRef ?: return@runInterruptible shown
+                            fun keep(rel: String?, hero: Boolean) = runCatching { clients[index].effectPicture(ref.item, rel, hero)?.copyTo(File(folder, "$index-$hero"), true) }.getOrNull()
+                            shown.copy(pictureFile = keep(ref.thumbnail, false), heroFile = keep(ref.hero, true))
+                        }
+                        if (shows) loading = PackLoading(title, working.size, ++done, adding = true)
+                        fetched
+                    }
+                }
+            }.awaitAll()
+        }
+        try {
+            select<List<AddedEffectPreview>?> {
+                stop.onJoin { null }
+                work.onAwait { it }
+            }
+        } finally {
+            connections.forEach { it.abort() }
+            work.cancel()
+            if (shows) {
+                loading = null
+                loadingJob = null
+            }
         }
     }
 
@@ -561,7 +602,7 @@ internal fun AddedEffectDialogs(importer: AddedEffectImport, showImport: Boolean
     val error = importer.error
     val loading = importer.loading
     val showFiles = showImport || importer.projectPrompt is ProjectEffectPrompt.Missing
-    if (showFiles && previews.isNotEmpty()) {
+    if (showFiles && previews.isNotEmpty() && loading?.adding != true) {
         val catalog by importer.engine.effects.collectAsState()
         val working = previews.filter { it.works }
         val actions = working.map { catalog.action(it.effect) }.distinct()
@@ -636,7 +677,7 @@ internal fun AddedEffectDialogs(importer: AddedEffectImport, showImport: Boolean
 private fun EffectTotal(count: Int, adding: Boolean) =
     Text(pluralStringResource(if (adding) R.plurals.effects_will_be_added else R.plurals.effects_count, count, count.toString()), color = Am.Navy)
 
-internal data class PackLoading(val title: String, val count: Int, val done: Int)
+internal data class PackLoading(val title: String, val count: Int, val done: Int, val adding: Boolean = false)
 
 internal fun addedEffectQuestion(count: Int) = if (count > 1) R.string.added_effect_pack_question else R.string.added_effect_question
 

@@ -435,6 +435,8 @@ internal class CommunityClient(
     fun effectPicture(item: CommunityItem, rel: String?, hero: Boolean): File? =
         rel?.let { picture(item, it, EFFECT_PICTURE_MAX_BYTES) { bytes -> communityEffectPicture(bytes, hero) } }
 
+    fun cachedEffectPicture(item: CommunityItem, rel: String) = File(cacheDir, "community/thumbs/" + sha256String(rel + item.sha256))
+
     fun effectPictures(item: CommunityItem, done: (Int) -> Unit = {}): Map<String, Pair<ByteArray?, ByteArray?>> {
         fun read(rel: String?, hero: Boolean) = rel?.let { runCatching { pictureBytes(item, it, EFFECT_PICTURE_MAX_BYTES) { bytes -> communityEffectPicture(bytes, hero) } }.getOrNull() }
         val count = java.util.concurrent.atomic.AtomicInteger()

@@ -306,7 +306,7 @@
     },
     "ui/editor/effects/AddedEffectDialogs.kt": {
       "swift": ["Effects/AddedEffects.swift"],
-      "hash": "186ddfddfe6c"
+      "hash": "7d83885fd48d"
     },
     "ui/editor/effects/AiBrowser.kt": {
       "swift": ["Effects/AiBrowser.swift", "Effects/AiSetupDialogs.swift"],

@@ -115,7 +115,7 @@ internal data class AddedEffect(val definition: EffectDefinition, val json: JSON
 internal data class AddedEffectPreview(val effect: AddedEffect, val works: Boolean, val picture: ByteArray?, val hero: ByteArray? = null,
                                        val pictureRef: AddedEffectPictureRef? = null, val pictureFile: File? = null, val heroFile: File? = null)
 
-internal data class AddedEffectPictureRef(val item: CommunityItem, val thumbnail: String?, val hero: String?)
+internal data class AddedEffectPictureRef(val item: CommunityItem, val thumbnail: String?, val hero: String?, val title: String = item.title.ifBlank { item.name })
 
 internal fun List<AddedEffectPreview>.withPictures(pictures: Map<String, Pair<ByteArray?, ByteArray?>>) = map { preview ->
     val (small, large) = pictures[preview.effect.definition.key] ?: return@map preview
