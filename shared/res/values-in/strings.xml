@@ -3859,5 +3859,5 @@
     <string name="settings_memory_profile_normal">Normal</string>
     <string name="settings_memory_profile_auto_now">Otomatis (sekarang: %1$s)</string>
     <string name="settings_memory_profile_now">Sekarang: %1$s</string>
-    <string name="settings_memory_profile_warning">Perangkat ini memiliki memori kecil. Profil Normal dapat menyebabkan lag atau crash. Memori rendah atau Otomatis lebih aman.</string>
+    <string name="settings_memory_profile_warning">Perangkat ini memiliki memori kecil. Pada profil Normal, gambar efek memakai lebih banyak memori. Memori rendah atau Otomatis lebih aman.</string>
 </resources>

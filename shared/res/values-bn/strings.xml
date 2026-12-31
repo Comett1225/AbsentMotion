@@ -3907,5 +3907,5 @@
     <string name="settings_memory_profile_normal">সাধারণ</string>
     <string name="settings_memory_profile_auto_now">অটো (এখন: %1$s)</string>
     <string name="settings_memory_profile_now">এখন: %1$s</string>
-    <string name="settings_memory_profile_warning">এই ডিভাইসে মেমরি কম। সাধারণ প্রোফাইলে ল্যাগ বা ক্র্যাশ হতে পারে। কম মেমরি বা অটো বেশি নিরাপদ।</string>
+    <string name="settings_memory_profile_warning">এই ডিভাইসে মেমরি কম। সাধারণ প্রোফাইলে ইফেক্টের ছবিগুলো বেশি মেমরি নেয়। কম মেমরি বা অটো বেশি নিরাপদ।</string>
 </resources>

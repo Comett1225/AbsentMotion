@@ -3859,5 +3859,5 @@
     <string name="settings_memory_profile_normal">一般</string>
     <string name="settings_memory_profile_auto_now">自動（目前：%1$s）</string>
     <string name="settings_memory_profile_now">目前：%1$s</string>
-    <string name="settings_memory_profile_warning">此裝置記憶體不足。一般設定檔可能造成卡頓或當機。低記憶體或自動較安全。</string>
+    <string name="settings_memory_profile_warning">此裝置記憶體不足。使用一般設定檔時，效果圖片會占用更多記憶體。低記憶體或自動較安全。</string>
 </resources>

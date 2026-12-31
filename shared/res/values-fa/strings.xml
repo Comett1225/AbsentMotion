@@ -3907,5 +3907,5 @@
     <string name="settings_memory_profile_normal">عادی</string>
     <string name="settings_memory_profile_auto_now">خودکار (اکنون: %1$s)</string>
     <string name="settings_memory_profile_now">اکنون: %1$s</string>
-    <string name="settings_memory_profile_warning">این دستگاه حافظه کمی دارد. نمایه عادی می‌تواند باعث کندی یا بسته‌شدن برنامه شود. حافظه کم یا خودکار امن‌تر است.</string>
+    <string name="settings_memory_profile_warning">این دستگاه حافظه کمی دارد. با نمایه عادی، تصویرهای جلوه‌ها حافظه بیشتری می‌گیرند. حافظه کم یا خودکار امن‌تر است.</string>
 </resources>

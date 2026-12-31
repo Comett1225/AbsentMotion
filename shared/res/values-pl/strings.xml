@@ -4003,5 +4003,5 @@
     <string name="settings_memory_profile_normal">Normalny</string>
     <string name="settings_memory_profile_auto_now">Automatyczny (teraz: %1$s)</string>
     <string name="settings_memory_profile_now">Teraz: %1$s</string>
-    <string name="settings_memory_profile_warning">To urządzenie ma mało pamięci. Profil Normalny może powodować zacięcia lub awarie. Mało pamięci lub Automatyczny jest bezpieczniejsze.</string>
+    <string name="settings_memory_profile_warning">To urządzenie ma mało pamięci. W profilu Normalnym obrazki efektów zajmują więcej pamięci. Mało pamięci lub Automatyczny jest bezpieczniejsze.</string>
 </resources>

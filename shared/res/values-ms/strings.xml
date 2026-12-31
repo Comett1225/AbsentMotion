@@ -3859,5 +3859,5 @@
     <string name="settings_memory_profile_normal">Biasa</string>
     <string name="settings_memory_profile_auto_now">Automatik (sekarang: %1$s)</string>
     <string name="settings_memory_profile_now">Sekarang: %1$s</string>
-    <string name="settings_memory_profile_warning">Peranti ini mempunyai memori yang sedikit. Profil Biasa boleh menyebabkan ketinggalan atau ranap. Memori rendah atau Automatik lebih selamat.</string>
+    <string name="settings_memory_profile_warning">Peranti ini mempunyai memori yang sedikit. Dengan profil Biasa, gambar kesan menggunakan lebih banyak memori. Memori rendah atau Automatik lebih selamat.</string>
 </resources>

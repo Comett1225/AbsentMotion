@@ -4099,5 +4099,5 @@
     <string name="settings_memory_profile_normal">عادي</string>
     <string name="settings_memory_profile_auto_now">تلقائي (الآن: %1$s)</string>
     <string name="settings_memory_profile_now">الآن: %1$s</string>
-    <string name="settings_memory_profile_warning">ذاكرة هذا الجهاز قليلة. قد يسبب الملف العادي التقطيع أو الإغلاق. الذاكرة المنخفضة أو التلقائي أكثر أمانًا.</string>
+    <string name="settings_memory_profile_warning">ذاكرة هذا الجهاز قليلة. مع الملف العادي، تستهلك صور التأثيرات ذاكرة أكبر. الذاكرة المنخفضة أو التلقائي أكثر أمانًا.</string>
 </resources>

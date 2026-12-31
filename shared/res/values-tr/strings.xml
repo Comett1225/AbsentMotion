@@ -3907,5 +3907,5 @@
     <string name="settings_memory_profile_normal">Normal</string>
     <string name="settings_memory_profile_auto_now">Otomatik (şu an: %1$s)</string>
     <string name="settings_memory_profile_now">Şu an: %1$s</string>
-    <string name="settings_memory_profile_warning">Bu cihazın belleği az. Normal profili takılmaya veya çökmeye neden olabilir. Düşük bellek veya Otomatik daha güvenlidir.</string>
+    <string name="settings_memory_profile_warning">Bu cihazın belleği az. Normal profilde efekt resimleri daha fazla bellek kullanır. Düşük bellek veya Otomatik daha güvenlidir.</string>
 </resources>

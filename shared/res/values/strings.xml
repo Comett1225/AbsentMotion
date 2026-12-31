@@ -3943,5 +3943,5 @@
     <string name="settings_memory_profile_normal">Normal</string>
     <string name="settings_memory_profile_auto_now">Auto (now: %1$s)</string>
     <string name="settings_memory_profile_now">Now: %1$s</string>
-    <string name="settings_memory_profile_warning">This device has little memory. The Normal profile can cause lag or crashes. Low memory or Auto is safer.</string>
+    <string name="settings_memory_profile_warning">This device has little memory. With the Normal profile, effect pictures use more memory. Low memory or Auto is safer.</string>
 </resources>

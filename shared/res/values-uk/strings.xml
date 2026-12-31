@@ -4003,5 +4003,5 @@
     <string name="settings_memory_profile_normal">Звичайний</string>
     <string name="settings_memory_profile_auto_now">Авто (зараз: %1$s)</string>
     <string name="settings_memory_profile_now">Зараз: %1$s</string>
-    <string name="settings_memory_profile_warning">На цьому пристрої мало пам\\\'яті. Звичайний профіль може спричиняти лаги або вильоти. Мало пам\\\'яті або Авто безпечніше.</string>
+    <string name="settings_memory_profile_warning">На цьому пристрої мало пам\'яті. У звичайному профілі зображення ефектів займають більше пам\'яті. Мало пам\'яті або Авто безпечніше.</string>
 </resources>

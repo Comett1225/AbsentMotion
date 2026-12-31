@@ -3907,5 +3907,5 @@
     <string name="settings_memory_profile_normal">نارمل</string>
     <string name="settings_memory_profile_auto_now">خودکار (ابھی: %1$s)</string>
     <string name="settings_memory_profile_now">ابھی: %1$s</string>
-    <string name="settings_memory_profile_warning">اس ڈیوائس میں میموری کم ہے۔ نارمل پروفائل رکاوٹ یا کریش کا سبب بن سکتا ہے۔ کم میموری یا خودکار زیادہ محفوظ ہے۔</string>
+    <string name="settings_memory_profile_warning">اس ڈیوائس میں میموری کم ہے۔ نارمل پروفائل میں ایفیکٹ کی تصویریں زیادہ میموری لیتی ہیں۔ کم میموری یا خودکار زیادہ محفوظ ہے۔</string>
 </resources>

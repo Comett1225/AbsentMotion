@@ -3955,5 +3955,5 @@
     <string name="settings_memory_profile_normal">Normal</string>
     <string name="settings_memory_profile_auto_now">Automático (agora: %1$s)</string>
     <string name="settings_memory_profile_now">Agora: %1$s</string>
-    <string name="settings_memory_profile_warning">Este dispositivo tem pouca memória. O perfil Normal pode causar lentidão ou falhas. Pouca memória ou Automático é mais seguro.</string>
+    <string name="settings_memory_profile_warning">Este dispositivo tem pouca memória. No perfil Normal, as imagens dos efeitos usam mais memória. Pouca memória ou Automático é mais seguro.</string>
 </resources>

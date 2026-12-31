@@ -4003,5 +4003,5 @@
     <string name="settings_memory_profile_normal">Обычный</string>
     <string name="settings_memory_profile_auto_now">Авто (сейчас: %1$s)</string>
     <string name="settings_memory_profile_now">Сейчас: %1$s</string>
-    <string name="settings_memory_profile_warning">На этом устройстве мало памяти. Обычный профиль может вызвать лаги или вылеты. Низкая память или Авто безопаснее.</string>
+    <string name="settings_memory_profile_warning">На этом устройстве мало памяти. В обычном профиле картинки эффектов занимают больше памяти. Низкая память или Авто безопаснее.</string>
 </resources>
