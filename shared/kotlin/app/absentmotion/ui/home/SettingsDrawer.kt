@@ -474,8 +474,6 @@ internal fun PreviewRows(settings: AppSettings) {
         SwitchRow(stringResource(R.string.settings_lighter_preview), settings.lighterPreview, enabled = true) { settings.lighterPreview = it }
         Divider(10.dp)
     }
-    MemoryProfileRow(settings)
-    Divider(10.dp)
     ChoicesBlock(R.string.preview_quality) {
         Choices(PreviewQuality.entries.map { it.label }, settings.previewQuality.ordinal) { settings.previewQuality = PreviewQuality.entries[it] }
     }
@@ -484,7 +482,7 @@ internal fun PreviewRows(settings: AppSettings) {
 }
 
 @Composable
-private fun MemoryProfileRow(settings: AppSettings) {
+internal fun MemoryProfileRow(settings: AppSettings) {
     val profiles = app.absentmotion.effects.MemoryProfile.entries
     val active = settings.activeMemoryProfile
     val activeLabel = when (active) {

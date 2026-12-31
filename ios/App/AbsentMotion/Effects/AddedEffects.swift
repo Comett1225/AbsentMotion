@@ -44,7 +44,7 @@ private struct PreviewDialog: View {
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 16) {
                         ForEach(previews.indices, id: \.self) { index in
-                            PreviewRow(preview: previews[index], categories: categories, installed: catalog.find(id: previews[index].effect.definition.id), mixed: actions.count > 1)
+                            PreviewRow(importer: importer, preview: previews[index], categories: categories, installed: catalog.find(id: previews[index].effect.definition.id), mixed: actions.count > 1)
                         }
                         if let error { label(error.resolve(context: nil), 15, Am.HomeMid) }
                     }
@@ -60,6 +60,7 @@ private struct PreviewDialog: View {
 }
 
 private struct PreviewRow: View {
+    let importer: AddedEffectImport
     let preview: AddedEffectPreview
     let categories: [String: String]
     let installed: EffectDefinition?
@@ -74,7 +75,7 @@ private struct PreviewRow: View {
         let installedAuthor = installed?.addedAuthor.trimmingCharacters(in: .whitespaces)
         let other = installedAuthor.flatMap { $0.caseInsensitiveCompare(author) == .orderedSame ? nil : $0 }
         HStack(alignment: .top, spacing: 12) {
-            if preview.picture != nil { ZStack { if let image { Image(uiImage: image).resizable().scaledToFit() } }.frame(width: 92, height: 92) }
+            if preview.picture != nil || preview.pictureRef?.thumbnail != nil { ZStack { if let image { Image(uiImage: image).resizable().scaledToFit() } }.frame(width: 92, height: 92) }
             VStack(alignment: .leading, spacing: 3) {
                 label(definition.name, 15, Am.Navy)
                 if !effect.author.isEmpty { label(tr(R.added_effect_author, effect.author), 15, Am.HomeMid) }
@@ -88,7 +89,7 @@ private struct PreviewRow: View {
             }
         }
         .accessibilityElement(children: .combine)
-        .task { image = preview.pictureData().flatMap { UIImage(data: $0) } }
+        .task { image = (try? await importer.pictureData(preview: preview)).flatMap { UIImage(data: $0) } }
     }
 
     @ViewBuilder private func outcome(_ definition: EffectDefinition, _ version: Int64?, _ other: String?) -> some View {

@@ -438,6 +438,7 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
     fun close() { hideKeyboard(); state.effectBrowserOpen = false }
     var fromAudio by remember { mutableStateOf(false) }
     val homeScroll = rememberScrollState()
+    val deskHomeScroll = rememberLazyListState()
     val definitions = catalog.definitions
     val bundleSlugMap = remember(officialGroups, definitions) { bundleSlugMap(officialGroups, definitions) }
     val creators = remember(definitions, bundleSlugMap) { creatorsOf(definitions, bundleSlugMap) }
@@ -725,7 +726,7 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
                 }
             }
         } else if (deskLayout) {
-            DeskEffectsHome(catalog, recommended, recent, favourites, presetFavourites, favPage, { favPage = it }, listed, creators, ::pick, { effect, preset -> if (effect.usable(blocked, layerKind)) add(effect, preset) else detail = effect }, { detail = it }, { category = it })
+            DeskEffectsHome(deskHomeScroll, catalog, recommended, recent, favourites, presetFavourites, favPage, { favPage = it }, listed, creators, ::pick, { effect, preset -> if (effect.usable(blocked, layerKind)) add(effect, preset) else detail = effect }, { detail = it }, { category = it })
         } else {
             Column(Modifier.fillMaxSize().verticalScroll(homeScroll)) {
                 RecommendedEffects(catalog, recommended, favourites, ::pick) { detail = it }
@@ -923,26 +924,27 @@ private fun RecommendedEffects(
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 private fun DeskEffectsHome(
-    catalog: EffectCatalog, recommended: List<EffectDefinition>, recent: List<String>, favourites: Set<String>, presetFavourites: app.absentmotion.effects.PresetFavourites, favPage: Boolean, onFavPage: (Boolean) -> Unit,
+    listState: androidx.compose.foundation.lazy.LazyListState, catalog: EffectCatalog, recommended: List<EffectDefinition>, recent: List<String>, favourites: Set<String>, presetFavourites: app.absentmotion.effects.PresetFavourites, favPage: Boolean, onFavPage: (Boolean) -> Unit,
     listed: List<Pair<String, String>>, creators: Map<String, List<EffectDefinition>>, pick: (EffectDefinition) -> Unit, addPreset: (EffectDefinition, EffectPreset) -> Unit, detail: (EffectDefinition) -> Unit, open: (String) -> Unit,
 ) {
-    val listState = rememberLazyListState()
     val shown: List<Pair<EffectDefinition, EffectPreset?>> = if (favPage) presetFavourites.resolve(catalog.definitions).map { it.first to it.second } + favourites.mapNotNull(catalog::find).map { it to null }
         else recent.mapNotNull(catalog::find).distinct().take(12).map { it to null }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val columns = (maxWidth / 220.dp).toInt().coerceIn(2, 6)
-        LazyColumn(state = listState, modifier = Modifier.fillMaxSize().deskScrollbar(listState).padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+        LazyColumn(state = listState, modifier = Modifier.fillMaxSize().deskScrollbar(listState), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             item {
-                RecommendedEffects(catalog, recommended, favourites, pick, detail)
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        DeskTab(stringResource(R.string.effectbrowser_recent), !favPage) { onFavPage(false) }
-                        DeskTab(stringResource(R.string.effectbrowser_favorite), favPage) { onFavPage(true) }
-                    }
-                    if (shown.isEmpty()) Text(stringResource(if (favPage) R.string.effectbrowser_favorite_empty else R.string.effectbrowser_recent_empty), Modifier.padding(vertical = 12.dp), color = Am.OnDarkDim, fontSize = 13.sp)
-                    else FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        shown.forEach { (effect, preset) ->
-                            EffectTile(catalog, effect, 96f, { if (preset == null) pick(effect) else addPreset(effect, preset) }, { detail(effect) }, preset != null || effect.id in favourites, preset)
+                Column(Modifier.padding(bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                    RecommendedEffects(catalog, recommended, favourites, pick, detail)
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            DeskTab(stringResource(R.string.effectbrowser_recent), !favPage) { onFavPage(false) }
+                            DeskTab(stringResource(R.string.effectbrowser_favorite), favPage) { onFavPage(true) }
+                        }
+                        if (shown.isEmpty()) Text(stringResource(if (favPage) R.string.effectbrowser_favorite_empty else R.string.effectbrowser_recent_empty), Modifier.padding(vertical = 12.dp), color = Am.OnDarkDim, fontSize = 13.sp)
+                        else FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            shown.forEach { (effect, preset) ->
+                                EffectTile(catalog, effect, 96f, { if (preset == null) pick(effect) else addPreset(effect, preset) }, { detail(effect) }, preset != null || effect.id in favourites, preset)
+                            }
                         }
                     }
                 }

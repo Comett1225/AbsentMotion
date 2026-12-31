@@ -101,19 +101,14 @@ class EngineThread(private val background: Int, context: Context? = null, privat
 
     internal suspend fun previewAddedEffects(context: Context, added: List<AddedEffect>, pictured: Set<String> = emptySet()): List<AddedEffectPreview> {
         if (added.isEmpty()) return emptyList()
-        val profile = app.absentmotion.effects.effectGalleryActiveProfile(context)
-        val limit = app.absentmotion.effects.EffectGalleryBudget.previewPictures(profile)
         val sample = withContext(Dispatchers.IO) { runCatching { addedEffectSample(context) }.getOrNull() }
         return try {
-            app.absentmotion.effects.withEffectPreviewSlot(profile) {
-                withContext(dispatcher) {
-                    check(!closed)
-                    NativeEngine(engine().backend).use { preview ->
-                        added.mapIndexed { index, effect ->
-                            coroutineContext.ensureActive()
-                            val withPicture = index < limit && effect.definition.key !in pictured
-                            previewAddedEffect(preview, effect, sample.takeIf { _ -> withPicture })
-                        }
+            withContext(dispatcher) {
+                check(!closed)
+                NativeEngine(engine().backend).use { preview ->
+                    added.map {
+                        coroutineContext.ensureActive()
+                        previewAddedEffect(preview, it, sample.takeIf { _ -> it.definition.key !in pictured })
                     }
                 }
             }

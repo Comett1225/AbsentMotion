@@ -150,7 +150,7 @@ class ComparePad(density: Float) : Pad(density) {
 fun dataOf(bytes: ByteArray?): NSData? =
     bytes?.takeIf { it.isNotEmpty() }?.let { found -> found.usePinned { NSData.create(bytes = it.addressOf(0), length = found.size.toULong()) } }
 
-fun app.absentmotion.effects.AddedEffectPreview.pictureData(): NSData? = dataOf(picture)
+suspend fun AddedEffectImport.pictureData(preview: app.absentmotion.effects.AddedEffectPreview): NSData? = fromSwift { dataOf(picture(preview)) }
 
 fun effectPictureData(catalog: EffectCatalog, path: String?): NSData? = dataOf(catalog.bytes(path))
 

@@ -384,6 +384,7 @@ private fun Page(
                 SettingsSection.Playback -> {
                     Appear(1) { SettingsBubble { Column(Modifier.padding(vertical = 6.dp)) { PreviewRows(settings) } } }
                     Appear(2) { SettingsBubble { Column(Modifier.padding(vertical = 6.dp)) { PreviewCopyRows(settings) } } }
+                    Appear(3) { SettingsBubble { Column(Modifier.padding(vertical = 6.dp)) { MemoryProfileRow(settings) } } }
                 }
                 SettingsSection.Projects -> {
                     Appear(1) { SettingsBubble { Column(Modifier.padding(vertical = 4.dp)) { ProjectFileRows(settings) } } }

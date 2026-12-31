@@ -5,9 +5,10 @@ This is the scenario for checking the lazy effect pictures, the memory profile b
 ## What changed
 
 - Community effect pictures (thumbnail and hero) are not downloaded into a `Map` for the whole pack anymore. A preview row loads only its own visible picture and the shared `PictureLru` cache is bounded by the active memory profile.
-- The memory profile is Auto by default and can be set manually in Settings -> Playback -> Memory profile (`Auto`, `Low memory`, `Normal`). The row shows the active profile, for example `Auto (now: Low memory)`.
+- The memory profile is Auto by default and can be set manually in Settings -> Playback and preview -> Memory profile (`Auto`, `Low memory`, `Normal`). The row shows the active profile, for example `Auto (now: Low memory)`.
 - A weak device (2 GB RAM, low-RAM or `memoryClass` below 192 MB) gets Low memory under Auto. Choosing `Normal` manually is allowed and shows a warning; the crash quarantine of added effects works in every profile.
-- Budgets that change live with the profile: preview sample count, picture download parallelism, still/picture LRU cache sizes, decode side and the limit of concurrent preview engines.
+- A thumbnail that cannot be fetched is replaced by a rendered sample picture, in the preview row and when the effect is installed.
+- Budgets that change live with the profile: picture download parallelism, still/picture LRU cache sizes and decode side.
 
 ## Thresholds
 
@@ -37,7 +38,7 @@ python tools/measure_effect_gallery.py --profile low --out build/effect-memory-l
 python tools/measure_effect_gallery.py --profile normal --out build/effect-memory-normal.json
 ```
 
-Pick the same profile in the app (Settings -> Playback -> Memory profile) before each run. The script prints one step at a time, waits for Enter, then samples `dumpsys meminfo` for RSS/PSS and reads `dumpsys gfxinfo framestats` for frame times. Repeat the `pack_preview` step once with the AE pack and once with all official packs; record both JSON reports in the PR.
+Pick the same profile in the app (Settings -> Playback and preview -> Memory profile) before each run. The script prints one step at a time, waits for Enter, then samples `dumpsys meminfo` for RSS/PSS and reads `dumpsys gfxinfo framestats` for frame times. Repeat the `pack_preview` step once with the AE pack and once with all official packs; record both JSON reports in the PR.
 
 What to check besides the script output:
 

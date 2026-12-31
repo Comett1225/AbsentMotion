@@ -21,10 +21,6 @@ internal object EffectGalleryBudget {
     const val LowPictureCacheBytes = 1 shl 20
     const val NormalPictureDownloads = 6
     const val LowPictureDownloads = 2
-    const val NormalPreviewPictures = 6
-    const val LowPreviewPictures = 2
-    const val NormalPreviewEngines = 2
-    const val LowPreviewEngines = 1
     const val Key = "memoryProfile"
 
     fun lowProfile(totalRamMb: Long, memoryClassMb: Int, lowRam: Boolean): Boolean =
@@ -39,14 +35,10 @@ internal object EffectGalleryBudget {
         MemoryProfile.Auto -> autoProfile(totalRamMb, memoryClassMb, lowRam, weakComputer, lighterPreview)
     }
 
-    fun active(choice: MemoryProfile): MemoryProfile = if (choice == MemoryProfile.Low) MemoryProfile.Low else MemoryProfile.Normal
-
     fun stillCacheBytes(profile: MemoryProfile): Int = if (profile == MemoryProfile.Low) LowStillBytes else NormalStillBytes
     fun decodeSide(profile: MemoryProfile): Int = if (profile == MemoryProfile.Low) LowDecodeSide else NormalDecodeSide
     fun pictureCacheBytes(profile: MemoryProfile): Int = if (profile == MemoryProfile.Low) LowPictureCacheBytes else NormalPictureCacheBytes
     fun pictureDownloads(profile: MemoryProfile): Int = if (profile == MemoryProfile.Low) LowPictureDownloads else NormalPictureDownloads
-    fun previewPictures(profile: MemoryProfile): Int = if (profile == MemoryProfile.Low) LowPreviewPictures else NormalPreviewPictures
-    fun previewEngines(profile: MemoryProfile): Int = if (profile == MemoryProfile.Low) LowPreviewEngines else NormalPreviewEngines
 
     fun savedProfile(prefs: android.content.SharedPreferences?): MemoryProfile = MemoryProfile.parse(prefs?.getString(Key, null))
 
@@ -92,27 +84,7 @@ internal fun effectGalleryActiveProfile(context: app.absentmotion.platform.Conte
     )
 }.getOrDefault(MemoryProfile.Normal)
 
-internal fun effectGalleryLow(context: app.absentmotion.platform.Context?): Boolean =
-    effectGalleryActiveProfile(context) == MemoryProfile.Low
-
 internal fun effectGalleryWeakDevice(context: app.absentmotion.platform.Context?): Boolean = runCatching {
     val device = effectGalleryDevice(context)
     EffectGalleryBudget.autoProfile(device.totalRamMb, device.memoryClassMb, device.lowRam, app.absentmotion.platform.weakComputer(), false) == MemoryProfile.Low
 }.getOrDefault(false)
-
-private val effectPreviewSlots = kotlinx.coroutines.sync.Semaphore(EffectGalleryBudget.NormalPreviewEngines)
-
-internal suspend fun <T> withEffectPreviewSlot(profile: MemoryProfile, block: suspend () -> T): T {
-    val permits = (EffectGalleryBudget.NormalPreviewEngines - EffectGalleryBudget.previewEngines(profile) + 1)
-        .coerceIn(1, EffectGalleryBudget.NormalPreviewEngines)
-    var taken = 0
-    try {
-        while (taken < permits) {
-            effectPreviewSlots.acquire()
-            taken++
-        }
-        return block()
-    } finally {
-        repeat(taken) { effectPreviewSlots.release() }
-    }
-}

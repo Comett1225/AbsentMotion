@@ -278,6 +278,7 @@ struct SettingsSectionPage: View {
         case .playback:
             bubble(1, 6) { PreviewRows(settings: settings) }
             bubble(2, 6) { ProxyRows(settings: settings, host: host) }
+            bubble(3, 6) { MemoryProfileRow(settings: settings) }
         case .projects:
             bubble(1, 4) { ProjectFileRows(settings: settings) }
             bubble(2, 4) { ExportFolderRows(settings: settings) }

@@ -1,7 +1,7 @@
 package app.absentmotion.effects
 
 internal class PictureLru(limitBytes: Int) {
-    private val entries = LinkedHashMap<String, ByteArray>(16, 0.75f, true)
+    private val entries = object : LinkedHashMap<String, ByteArray>(16, 0.75f, true) {}
     private var limit = limitBytes.coerceAtLeast(0)
     private var bytes = 0
 

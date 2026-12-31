@@ -82,10 +82,6 @@ class EffectGalleryBudgetTest {
         assertTrue(EffectGalleryBudget.stillCacheBytes(MemoryProfile.Low) < EffectGalleryBudget.stillCacheBytes(MemoryProfile.Normal))
         assertTrue(EffectGalleryBudget.pictureCacheBytes(MemoryProfile.Low) < EffectGalleryBudget.pictureCacheBytes(MemoryProfile.Normal))
         assertTrue(EffectGalleryBudget.pictureDownloads(MemoryProfile.Low) < EffectGalleryBudget.pictureDownloads(MemoryProfile.Normal))
-        assertTrue(EffectGalleryBudget.previewPictures(MemoryProfile.Low) < EffectGalleryBudget.previewPictures(MemoryProfile.Normal))
-        assertTrue(EffectGalleryBudget.previewEngines(MemoryProfile.Low) < EffectGalleryBudget.previewEngines(MemoryProfile.Normal))
-        assertEquals(MemoryProfile.Low, EffectGalleryBudget.active(MemoryProfile.Low))
-        assertEquals(MemoryProfile.Normal, EffectGalleryBudget.active(MemoryProfile.Normal))
     }
 
     @Test fun thePictureCacheStaysWithinItsBudgetAndEvictsTheOldest() {

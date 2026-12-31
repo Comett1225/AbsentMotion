@@ -47,6 +47,7 @@ import app.absentmotion.effects.effectGalleryActiveProfile
 import app.absentmotion.effects.EffectCatalog
 import app.absentmotion.effects.EffectDefinition
 import app.absentmotion.effects.readAddedEffectUri
+import app.absentmotion.effects.withMissingPictures
 import app.absentmotion.engine.EngineThread
 import app.absentmotion.export.formatBytes
 import app.absentmotion.i18n.UiText
@@ -236,11 +237,7 @@ internal class AddedEffectImport(private val context: Context, private val getEn
         busy = true
         error = null
         try {
-            val resolved = withContext(Dispatchers.IO) { resolvePreviewFiles(working) }
-            val attached = working.mapIndexed { index, preview ->
-                preview.copy(pictureFile = resolved[index].first, heroFile = resolved[index].second)
-            }
-            if (installWorking(attached)) {
+            if (installPictured(working)) {
                 for (preview in working) preview.effect.json.optJSONObject("source")?.let { source ->
                     val pack = source.optString("pack")
                     val sha = source.optString("sha256")
@@ -456,11 +453,7 @@ internal class AddedEffectImport(private val context: Context, private val getEn
             val rejected = entries.filter { it.second.isFailure }.map { it.first }.distinct()
             val working = tested.filter { it.works }.groupBy { it.effect.definition.id }
                 .values.map { versions -> versions.maxBy { it.effect.definition.addedVersion } }
-            val resolved = withContext(Dispatchers.IO) { resolvePreviewFiles(working) }
-            val attached = working.mapIndexed { index, preview ->
-                preview.copy(pictureFile = resolved[index].first, heroFile = resolved[index].second)
-            }
-            val saved = installWorking(attached, newerOnly = true)
+            val saved = installPictured(working, newerOnly = true)
             buildList {
                 skipped(rejected)?.let(::add)
                 if (broken.isNotEmpty()) add(packMessage(broken.joinToString(", "), R.string.added_effect_does_not_work))
@@ -471,12 +464,36 @@ internal class AddedEffectImport(private val context: Context, private val getEn
         }
     }
 
-    private suspend fun resolvePreviewFiles(working: List<AddedEffectPreview>): List<Pair<File?, File?>> = withContext(Dispatchers.IO) {
-        val downloads = EffectGalleryBudget.pictureDownloads(effectGalleryActiveProfile(context))
+    suspend fun picture(shown: AddedEffectPreview): ByteArray? = withContext(Dispatchers.IO) {
+        val ref = shown.pictureRef
+        if (shown.picture != null || ref?.thumbnail == null) return@withContext shown.picture
+        EffectPictureCache.applyProfile(effectGalleryActiveProfile(context))
+        val key = ref.item.name + ":" + ref.item.sha256 + ":" + ref.thumbnail + ":" + shown.effect.definition.key
+        EffectPictureCache.thumbs.get(key) ?: run {
+            val fetched = runCatching { CommunityClient(context.cacheDir).effectPicture(ref.item, ref.thumbnail, false)?.readBytes() }.getOrNull()
+            (fetched ?: preview(listOf(shown.effect)).firstOrNull()?.picture)?.also { EffectPictureCache.thumbs.put(key, it) }
+        }
+    }
+
+    private suspend fun installPictured(working: List<AddedEffectPreview>, newerOnly: Boolean = false): Boolean {
+        val folder = File(context.cacheDir, "added-effect-pictures-" + System.nanoTime())
+        try {
+            val fetched = withContext(Dispatchers.IO) { fetchPictures(working, folder) }
+            return installWorking(fetched.withMissingPictures { preview(it) }, newerOnly)
+        } finally {
+            folder.deleteRecursively()
+        }
+    }
+
+    private fun fetchPictures(working: List<AddedEffectPreview>, folder: File): List<AddedEffectPreview> {
+        folder.mkdirs()
         val client = CommunityClient(context.cacheDir)
-        app.absentmotion.library.inParallel(working.size, downloads) { index ->
-            val ref = working[index].pictureRef ?: return@inParallel Pair(null, null)
-            Pair(client.effectPicture(ref.item, ref.thumbnail, false), client.effectPicture(ref.item, ref.hero, true))
+        val downloads = EffectGalleryBudget.pictureDownloads(effectGalleryActiveProfile(context))
+        return app.absentmotion.library.inParallel(working.size, downloads) { index ->
+            val shown = working[index]
+            val ref = shown.pictureRef ?: return@inParallel shown
+            fun keep(rel: String?, hero: Boolean) = runCatching { client.effectPicture(ref.item, rel, hero)?.copyTo(File(folder, "$index-$hero"), true) }.getOrNull()
+            shown.copy(pictureFile = keep(ref.thumbnail, false), heroFile = keep(ref.hero, true))
         }
     }
 
@@ -560,7 +577,7 @@ internal fun AddedEffectDialogs(importer: AddedEffectImport, showImport: Boolean
                     if (previews.size > 1 && working.isNotEmpty()) EffectTotal(working.size, action == AddedEffectAction.Add)
                     LazyColumn(Modifier.heightIn(max = 420.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                         items(previews) { preview ->
-                            AddedEffectPreviewRow(preview, categories, catalog.find(preview.effect.definition.id), actions.size > 1)
+                            AddedEffectPreviewRow(preview, categories, catalog.find(preview.effect.definition.id), actions.size > 1, importer::picture)
                         }
                         error?.let { item { Text(it.text(), color = Am.HomeMid) } }
                     }
@@ -733,7 +750,7 @@ private fun ProjectEffectsDialog(prompt: ProjectEffectPrompt, answer: (ProjectEf
 private fun EffectDialogButton(label: Int, primary: Boolean = true, onClick: () -> Unit) = DialogPill(stringResource(label), primary = primary, onClick = onClick)
 
 @Composable
-private fun AddedEffectPreviewRow(preview: AddedEffectPreview, categories: Map<String, String>, installedEffect: EffectDefinition?, mixed: Boolean) {
+private fun AddedEffectPreviewRow(preview: AddedEffectPreview, categories: Map<String, String>, installedEffect: EffectDefinition?, mixed: Boolean, load: suspend (AddedEffectPreview) -> ByteArray?) {
     val installed = installedEffect?.addedVersion
     val otherAuthor = installedEffect?.addedAuthor?.trim()?.takeUnless { it.equals(preview.effect.definition.addedAuthor.trim(), ignoreCase = true) }
     val effect = preview.effect
@@ -741,21 +758,12 @@ private fun AddedEffectPreviewRow(preview: AddedEffectPreview, categories: Map<S
     val context = androidx.compose.ui.platform.LocalContext.current
     val revision = app.absentmotion.effects.EffectGalleryProfileSignal.revision
     val profile = remember(context, revision) { effectGalleryActiveProfile(context) }
-    androidx.compose.runtime.LaunchedEffect(profile) { EffectPictureCache.applyProfile(profile) }
-    val picture by produceState<ImageBitmap?>(null, preview.picture, preview.pictureRef, preview.pictureFile, profile) {
-        value = withContext(Dispatchers.IO) {
-            val existing = preview.picture ?: preview.pictureFile?.takeIf { it.isFile }?.let { runCatching { it.readBytes() }.getOrNull() }
-            val bytes = existing ?: preview.pictureRef?.let { ref ->
-                val key = ref.item.name + ":" + ref.item.sha256 + ":" + ref.thumbnail.orEmpty()
-                EffectPictureCache.thumbs.get(key) ?: runCatching {
-                    CommunityClient(context.cacheDir).effectPicture(ref.item, ref.thumbnail, false)?.readBytes()
-                }.getOrNull()?.also { EffectPictureCache.thumbs.put(key, it) }
-            }
-            app.absentmotion.ui.home.decodeCommunityThumb(bytes, EffectGalleryBudget.decodeSide(profile))
-        }
+    val picture by produceState<ImageBitmap?>(null, preview.picture, preview.pictureRef, profile) {
+        val bytes = load(preview)
+        value = withContext(Dispatchers.Default) { app.absentmotion.ui.home.decodeCommunityThumb(bytes, EffectGalleryBudget.decodeSide(profile)) }
     }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        if (picture != null) androidx.compose.foundation.layout.Box(Modifier.size(92.dp)) { Image(picture!!, null, Modifier.size(92.dp), contentScale = ContentScale.Fit) }
+        if (preview.picture != null || preview.pictureRef?.thumbnail != null) androidx.compose.foundation.layout.Box(Modifier.size(92.dp)) { picture?.let { Image(it, null, Modifier.size(92.dp), contentScale = ContentScale.Fit) } }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(definition.name, color = Am.Navy)
             if (effect.author.isNotBlank()) Text(stringResource(R.string.added_effect_author, effect.author), color = Am.HomeMid)

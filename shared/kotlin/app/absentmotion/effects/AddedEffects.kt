@@ -122,6 +122,13 @@ internal fun List<AddedEffectPreview>.withPictures(pictures: Map<String, Pair<By
     preview.copy(picture = small ?: preview.picture, hero = large)
 }
 
+internal suspend fun List<AddedEffectPreview>.withMissingPictures(render: suspend (List<AddedEffect>) -> List<AddedEffectPreview>): List<AddedEffectPreview> {
+    val bare = filter { it.works && it.picture == null && it.pictureFile?.isFile != true && it.pictureRef?.thumbnail != null }
+    if (bare.isEmpty()) return this
+    val made = render(bare.map { it.effect }).associateBy { it.effect.definition.key }
+    return map { if (it in bare) it.copy(picture = made[it.effect.definition.key]?.picture) else it }
+}
+
 internal fun isAddedEffectFile(name: String): Boolean = name.substringAfterLast('.', "").lowercase(Locale.ROOT) in setOf("json", "abmfx")
 
 private fun InputStream.effectBytes(limit: Int = AddedEffectMaxBytes): ByteArray = ByteArrayOutputStream().use { out ->

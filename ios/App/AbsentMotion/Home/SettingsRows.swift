@@ -287,6 +287,22 @@ struct PreviewRows: View {
     }
 }
 
+struct MemoryProfileRow: View {
+    let settings: AppSettings
+
+    var body: some View {
+        let profiles = MemoryProfile.entries
+        let labels = [tr(R.settings_memory_profile_auto), tr(R.settings_memory_profile_low), tr(R.settings_memory_profile_normal)]
+        let auto = settings.memoryProfile.ordinal == 0
+        let now = labels[Int(settings.activeMemoryProfile.ordinal)]
+        PrefBlock(title: tr(R.settings_memory_profile)) {
+            PrefChoices(labels: labels, chosen: Int(settings.memoryProfile.ordinal)) { settings.memoryProfile = profiles[$0] }
+        }
+        PrefNote(text: tr(auto ? R.settings_memory_profile_auto_now : R.settings_memory_profile_now, now))
+        if settings.memoryProfile.ordinal == 2 && settings.weakDevice { PrefNote(text: tr(R.settings_memory_profile_warning)) }
+    }
+}
+
 struct ProxyRows: View {
     let settings: AppSettings
     let host: SettingsHost
