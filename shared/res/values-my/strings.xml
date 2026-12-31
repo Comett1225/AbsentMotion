@@ -3853,11 +3853,11 @@
         <item quantity="other">အီဖက် %1$s ခု ထည့်မည်</item>
     </plurals>
     <string name="adjustment_block">ချိန်ညှိမှု ဘလောက်</string>
-    <string name="settings_memory_profile">Memory profile</string>
-    <string name="settings_memory_profile_auto">Auto</string>
-    <string name="settings_memory_profile_low">Low memory</string>
-    <string name="settings_memory_profile_normal">Normal</string>
-    <string name="settings_memory_profile_auto_now">Auto (now: %1$s)</string>
-    <string name="settings_memory_profile_now">Now: %1$s</string>
-    <string name="settings_memory_profile_warning">This device has little memory. With the Normal profile, effect pictures use more memory. Low memory or Auto is safer.</string>
+    <string name="settings_memory_profile">မန်မိုရီ ပရိုဖိုင်</string>
+    <string name="settings_memory_profile_auto">အလိုအလျောက်</string>
+    <string name="settings_memory_profile_low">မန်မိုရီ နည်း</string>
+    <string name="settings_memory_profile_normal">ပုံမှန်</string>
+    <string name="settings_memory_profile_auto_now">အလိုအလျောက် (ယခု- %1$s)</string>
+    <string name="settings_memory_profile_now">ယခုလက်ရှိ- %1$s</string>
+    <string name="settings_memory_profile_warning">ဤစက်ပစ္စည်းတွင် မန်မိုရီ နည်းသည်။ ပုံမှန် ပရိုဖိုင်တွင် အီဖက်ပုံများက မန်မိုရီ ပိုသုံးသည်။ မန်မိုရီ နည်း သို့မဟုတ် အလိုအလျောက်က ပိုဘေးကင်းသည်။</string>
 </resources>
