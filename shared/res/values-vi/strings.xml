@@ -3853,4 +3853,11 @@
     <plurals name="effects_will_be_added">
         <item quantity="other">%1$s hiệu ứng sẽ được thêm</item>
     </plurals>
+    <string name="settings_memory_profile">Hồ sơ bộ nhớ</string>
+    <string name="settings_memory_profile_auto">Tự động</string>
+    <string name="settings_memory_profile_low">Bộ nhớ thấp</string>
+    <string name="settings_memory_profile_normal">Bình thường</string>
+    <string name="settings_memory_profile_auto_now">Tự động (hiện tại: %1$s)</string>
+    <string name="settings_memory_profile_now">Hiện tại: %1$s</string>
+    <string name="settings_memory_profile_warning">Thiết bị này có ít bộ nhớ. Hồ sơ Bình thường có thể gây giật hoặc thoát ứng dụng. Bộ nhớ thấp hoặc Tự động an toàn hơn.</string>
 </resources>

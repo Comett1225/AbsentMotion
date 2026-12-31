@@ -38,12 +38,15 @@ import app.absentmotion.effects.addedEffectAction
 import app.absentmotion.effects.addedEffectUses
 import app.absentmotion.effects.readAddedEffectEntries
 import app.absentmotion.effects.readBundledAddedEffect
+import app.absentmotion.effects.AddedEffectPictureRef
 import app.absentmotion.effects.AddedEffectPreview
 import app.absentmotion.effects.AddedEffectStore
+import app.absentmotion.effects.EffectGalleryBudget
+import app.absentmotion.effects.EffectPictureCache
+import app.absentmotion.effects.effectGalleryActiveProfile
 import app.absentmotion.effects.EffectCatalog
 import app.absentmotion.effects.EffectDefinition
 import app.absentmotion.effects.readAddedEffectUri
-import app.absentmotion.effects.withPictures
 import app.absentmotion.engine.EngineThread
 import app.absentmotion.export.formatBytes
 import app.absentmotion.i18n.UiText
@@ -153,9 +156,9 @@ internal class AddedEffectImport(private val context: Context, private val getEn
             val rejected = entries.filter { it.second.isFailure }.map { it.first }
             val wanted = entries.mapNotNullTo(hashSetOf()) { it.second.getOrNull()?.definition?.key }
             val pictured = item.copy(contents = item.contents.filter { it.id in wanted })
-            loading = PackLoading(title, pictured.contents.size, 0)
-            val pictures = communityPictures(pictured) { done -> loading = PackLoading(title, pictured.contents.size, done) }
-            present(entries.map { (_, effect) -> effect.map { listOf(it.from(source)) } }, skipped(rejected), pictures)
+            val refs = pictured.contents.associate { it.id to AddedEffectPictureRef(item, it.thumbnail, it.hero) }
+            loading = PackLoading(title, pictured.contents.size, pictured.contents.size)
+            present(entries.map { (_, effect) -> effect.map { listOf(it.from(source)) } }, skipped(rejected), refs)
         } finally {
             loading = null
             loadingJob = null
@@ -182,18 +185,16 @@ internal class AddedEffectImport(private val context: Context, private val getEn
                 item.copy(contents = item.contents.filter { it.id in wanted })
             }
             val totalPictures = picturedPacks.sumOf { it.contents.size }
-            loading = PackLoading(title, totalPictures, 0)
-            val pictures = HashMap<String, Pair<ByteArray?, ByteArray?>>()
-            var baseDone = 0
+            loading = PackLoading(title, totalPictures, totalPictures)
+            val refs = HashMap<String, AddedEffectPictureRef>()
             for (pack in picturedPacks) {
-                pictures.putAll(communityPictures(pack) { done -> loading = PackLoading(title, totalPictures, baseDone + done) })
-                baseDone += pack.contents.size
+                for (content in pack.contents) refs[content.id] = AddedEffectPictureRef(pack, content.thumbnail, content.hero)
             }
             val tagged = loaded.flatMap { (item, entries) ->
                 val source = AddedEffectSource(item.name, item.sha256)
                 entries.map { (_, effect) -> effect.map { listOf(it.from(source)) } }
             }
-            present(tagged, skipped(rejected), pictures)
+            present(tagged, skipped(rejected), refs)
         } finally {
             loading = null
             loadingJob = null
@@ -204,22 +205,17 @@ internal class AddedEffectImport(private val context: Context, private val getEn
         loadingJob?.cancel()
     }
 
-    private suspend fun communityPictures(item: CommunityItem, done: (Int) -> Unit = {}) = try {
-        runInterruptible(Dispatchers.IO) { CommunityClient(context.cacheDir).effectPictures(item, done) }
-    } catch (e: CancellationException) {
-        throw e
-    } catch (_: Exception) {
-        emptyMap()
-    }
-
-    suspend fun present(files: List<Result<List<AddedEffect>>>, problem: UiText? = null, pictures: Map<String, Pair<ByteArray?, ByteArray?>> = emptyMap()) = imports.withLock {
+    suspend fun present(files: List<Result<List<AddedEffect>>>, problem: UiText? = null, refs: Map<String, AddedEffectPictureRef> = emptyMap()) = imports.withLock {
         if (files.isEmpty()) return@withLock
         val effects = files.flatMap { it.getOrNull().orEmpty() }
         busy = true
         try {
             if (effects.isNotEmpty()) {
                 engine.awaitEffects()
-                previews = previews + preview(effects, pictures.filterValues { it.first != null }.keys).withPictures(pictures)
+                val pictured = refs.filterValues { it.thumbnail != null }.keys
+                previews = previews + preview(effects, pictured).map { item ->
+                    item.copy(pictureRef = item.pictureRef ?: refs[item.effect.definition.key])
+                }
             }
             if (files.any { it.isFailure }) error = problem ?: txt(R.string.added_effect_bad_file)
         } finally {
@@ -240,7 +236,11 @@ internal class AddedEffectImport(private val context: Context, private val getEn
         busy = true
         error = null
         try {
-            if (installWorking(working)) {
+            val resolved = withContext(Dispatchers.IO) { resolvePreviewFiles(working) }
+            val attached = working.mapIndexed { index, preview ->
+                preview.copy(pictureFile = resolved[index].first, heroFile = resolved[index].second)
+            }
+            if (installWorking(attached)) {
                 for (preview in working) preview.effect.json.optJSONObject("source")?.let { source ->
                     val pack = source.optString("pack")
                     val sha = source.optString("sha256")
@@ -382,9 +382,10 @@ internal class AddedEffectImport(private val context: Context, private val getEn
                 ask(ProjectEffectPrompt.Notice(listOf(packMessage(label, R.string.added_effect_community_unavailable))))
                 continue
             }
-            val pictures = communityPictures(item)
+            val wanted = entries.mapNotNullTo(hashSetOf()) { (_, effect) -> effect.getOrNull()?.definition?.key }
+            val refs = item.contents.filter { it.id in wanted }.associate { it.id to AddedEffectPictureRef(item, it.thumbnail, it.hero) }
             while (true) {
-                val failures = saveEntries(entries, pictures)
+                val failures = saveEntries(entries, refs)
                 if (failures.isEmpty()) break
                 val retry = failures.any { it.id == R.string.added_effect_save_failed }
                 val answer = ask(ProjectEffectPrompt.Notice(failures, retry = retry, canOpen = retry))
@@ -443,16 +444,23 @@ internal class AddedEffectImport(private val context: Context, private val getEn
         }
     }
 
-    private suspend fun saveEntries(entries: List<Pair<String, Result<AddedEffect>>>, pictures: Map<String, Pair<ByteArray?, ByteArray?>> = emptyMap()): List<UiText> = imports.withLock {
+    private suspend fun saveEntries(entries: List<Pair<String, Result<AddedEffect>>>, refs: Map<String, AddedEffectPictureRef> = emptyMap()): List<UiText> = imports.withLock {
         projectPrompt = ProjectEffectPrompt.Progress(txt(R.string.community_adding), cancellable = false)
         try {
             val candidates = entries.mapNotNull { (_, entry) -> entry.getOrNull()?.takeIf(::isNewer) }
-            val tested = preview(candidates, pictures.filterValues { it.first != null }.keys).withPictures(pictures)
+            val pictured = refs.filterValues { it.thumbnail != null }.keys
+            val tested = preview(candidates, pictured).map { item ->
+                item.copy(pictureRef = item.pictureRef ?: refs[item.effect.definition.key])
+            }
             val broken = tested.filterNot { it.works }.map { it.effect.definition.name }.distinct()
             val rejected = entries.filter { it.second.isFailure }.map { it.first }.distinct()
             val working = tested.filter { it.works }.groupBy { it.effect.definition.id }
                 .values.map { versions -> versions.maxBy { it.effect.definition.addedVersion } }
-            val saved = installWorking(working, newerOnly = true)
+            val resolved = withContext(Dispatchers.IO) { resolvePreviewFiles(working) }
+            val attached = working.mapIndexed { index, preview ->
+                preview.copy(pictureFile = resolved[index].first, heroFile = resolved[index].second)
+            }
+            val saved = installWorking(attached, newerOnly = true)
             buildList {
                 skipped(rejected)?.let(::add)
                 if (broken.isNotEmpty()) add(packMessage(broken.joinToString(", "), R.string.added_effect_does_not_work))
@@ -460,6 +468,15 @@ internal class AddedEffectImport(private val context: Context, private val getEn
             }
         } finally {
             projectPrompt = null
+        }
+    }
+
+    private suspend fun resolvePreviewFiles(working: List<AddedEffectPreview>): List<Pair<File?, File?>> = withContext(Dispatchers.IO) {
+        val downloads = EffectGalleryBudget.pictureDownloads(effectGalleryActiveProfile(context))
+        val client = CommunityClient(context.cacheDir)
+        app.absentmotion.library.inParallel(working.size, downloads) { index ->
+            val ref = working[index].pictureRef ?: return@inParallel Pair(null, null)
+            Pair(client.effectPicture(ref.item, ref.thumbnail, false), client.effectPicture(ref.item, ref.hero, true))
         }
     }
 
@@ -721,9 +738,24 @@ private fun AddedEffectPreviewRow(preview: AddedEffectPreview, categories: Map<S
     val otherAuthor = installedEffect?.addedAuthor?.trim()?.takeUnless { it.equals(preview.effect.definition.addedAuthor.trim(), ignoreCase = true) }
     val effect = preview.effect
     val definition = effect.definition
-    val picture by produceState<ImageBitmap?>(null, preview.picture) { value = withContext(Dispatchers.Default) { app.absentmotion.ui.home.decodeCommunityThumb(preview.picture) } }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val revision = app.absentmotion.effects.EffectGalleryProfileSignal.revision
+    val profile = remember(context, revision) { effectGalleryActiveProfile(context) }
+    androidx.compose.runtime.LaunchedEffect(profile) { EffectPictureCache.applyProfile(profile) }
+    val picture by produceState<ImageBitmap?>(null, preview.picture, preview.pictureRef, preview.pictureFile, profile) {
+        value = withContext(Dispatchers.IO) {
+            val existing = preview.picture ?: preview.pictureFile?.takeIf { it.isFile }?.let { runCatching { it.readBytes() }.getOrNull() }
+            val bytes = existing ?: preview.pictureRef?.let { ref ->
+                val key = ref.item.name + ":" + ref.item.sha256 + ":" + ref.thumbnail.orEmpty()
+                EffectPictureCache.thumbs.get(key) ?: runCatching {
+                    CommunityClient(context.cacheDir).effectPicture(ref.item, ref.thumbnail, false)?.readBytes()
+                }.getOrNull()?.also { EffectPictureCache.thumbs.put(key, it) }
+            }
+            app.absentmotion.ui.home.decodeCommunityThumb(bytes, EffectGalleryBudget.decodeSide(profile))
+        }
+    }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        if (preview.picture != null) androidx.compose.foundation.layout.Box(Modifier.size(92.dp)) { picture?.let { Image(it, null, Modifier.size(92.dp), contentScale = ContentScale.Fit) } }
+        if (picture != null) androidx.compose.foundation.layout.Box(Modifier.size(92.dp)) { Image(picture!!, null, Modifier.size(92.dp), contentScale = ContentScale.Fit) }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(definition.name, color = Am.Navy)
             if (effect.author.isNotBlank()) Text(stringResource(R.string.added_effect_author, effect.author), color = Am.HomeMid)

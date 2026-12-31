@@ -3997,4 +3997,11 @@
         <item quantity="many">Буде додано %1$s ефектів</item>
         <item quantity="other">Буде додано %1$s ефекту</item>
     </plurals>
+    <string name="settings_memory_profile">Профіль пам\\\'яті</string>
+    <string name="settings_memory_profile_auto">Авто</string>
+    <string name="settings_memory_profile_low">Мало пам\\\'яті</string>
+    <string name="settings_memory_profile_normal">Звичайний</string>
+    <string name="settings_memory_profile_auto_now">Авто (зараз: %1$s)</string>
+    <string name="settings_memory_profile_now">Зараз: %1$s</string>
+    <string name="settings_memory_profile_warning">На цьому пристрої мало пам\\\'яті. Звичайний профіль може спричиняти лаги або вильоти. Мало пам\\\'яті або Авто безпечніше.</string>
 </resources>

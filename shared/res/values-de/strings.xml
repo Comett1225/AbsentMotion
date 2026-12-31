@@ -3901,4 +3901,11 @@
         <item quantity="one">%1$s Effekt wird hinzugefügt</item>
         <item quantity="other">%1$s Effekte werden hinzugefügt</item>
     </plurals>
+    <string name="settings_memory_profile">Speicherprofil</string>
+    <string name="settings_memory_profile_auto">Automatisch</string>
+    <string name="settings_memory_profile_low">Wenig Speicher</string>
+    <string name="settings_memory_profile_normal">Normal</string>
+    <string name="settings_memory_profile_auto_now">Automatisch (jetzt: %1$s)</string>
+    <string name="settings_memory_profile_now">Jetzt: %1$s</string>
+    <string name="settings_memory_profile_warning">Dieses Gerät hat wenig Speicher. Das Profil Normal kann Ruckler oder Abstürze verursachen. Wenig Speicher oder Automatisch ist sicherer.</string>
 </resources>

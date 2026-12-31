@@ -3853,4 +3853,11 @@
     <plurals name="effects_will_be_added">
         <item quantity="other">将添加%1$s个特效</item>
     </plurals>
+    <string name="settings_memory_profile">内存配置文件</string>
+    <string name="settings_memory_profile_auto">自动</string>
+    <string name="settings_memory_profile_low">低内存</string>
+    <string name="settings_memory_profile_normal">普通</string>
+    <string name="settings_memory_profile_auto_now">自动（当前：%1$s）</string>
+    <string name="settings_memory_profile_now">当前：%1$s</string>
+    <string name="settings_memory_profile_warning">此设备内存不足。普通配置文件可能导致卡顿或闪退。低内存或自动更安全。</string>
 </resources>

@@ -474,11 +474,44 @@ internal fun PreviewRows(settings: AppSettings) {
         SwitchRow(stringResource(R.string.settings_lighter_preview), settings.lighterPreview, enabled = true) { settings.lighterPreview = it }
         Divider(10.dp)
     }
+    MemoryProfileRow(settings)
+    Divider(10.dp)
     ChoicesBlock(R.string.preview_quality) {
         Choices(PreviewQuality.entries.map { it.label }, settings.previewQuality.ordinal) { settings.previewQuality = PreviewQuality.entries[it] }
     }
     Divider(10.dp)
     SwitchRow(stringResource(R.string.settings_background_preview), settings.backgroundPreview, enabled = true) { settings.backgroundPreview = it }
+}
+
+@Composable
+private fun MemoryProfileRow(settings: AppSettings) {
+    val profiles = app.absentmotion.effects.MemoryProfile.entries
+    val active = settings.activeMemoryProfile
+    val activeLabel = when (active) {
+        app.absentmotion.effects.MemoryProfile.Low -> R.string.settings_memory_profile_low
+        else -> R.string.settings_memory_profile_normal
+    }
+    val note = if (settings.memoryProfile == app.absentmotion.effects.MemoryProfile.Auto) {
+        stringResource(R.string.settings_memory_profile_auto_now, stringResource(activeLabel))
+    } else {
+        stringResource(R.string.settings_memory_profile_now, stringResource(activeLabel))
+    }
+    ChoicesBlock(R.string.settings_memory_profile, note = {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(note, Modifier.padding(horizontal = 10.dp), color = Am.HomeMid, fontSize = 12.sp, lineHeight = 16.sp)
+            if (settings.memoryProfile == app.absentmotion.effects.MemoryProfile.Normal && settings.weakDevice) {
+                Text(stringResource(R.string.settings_memory_profile_warning), Modifier.padding(horizontal = 10.dp), color = Am.HomeAccent, fontSize = 12.sp, lineHeight = 16.sp)
+            }
+        }
+    }) {
+        Choices(profiles.map { profile ->
+            when (profile) {
+                app.absentmotion.effects.MemoryProfile.Auto -> R.string.settings_memory_profile_auto
+                app.absentmotion.effects.MemoryProfile.Low -> R.string.settings_memory_profile_low
+                app.absentmotion.effects.MemoryProfile.Normal -> R.string.settings_memory_profile_normal
+            }
+        }, settings.memoryProfile.ordinal) { settings.memoryProfile = profiles[it] }
+    }
 }
 
 @Composable

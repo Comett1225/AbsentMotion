@@ -3853,4 +3853,11 @@
     <plurals name="effects_will_be_added">
         <item quantity="other">จะเพิ่ม %1$s เอฟเฟกต์</item>
     </plurals>
+    <string name="settings_memory_profile">โปรไฟล์หน่วยความจำ</string>
+    <string name="settings_memory_profile_auto">อัตโนมัติ</string>
+    <string name="settings_memory_profile_low">หน่วยความจำต่ำ</string>
+    <string name="settings_memory_profile_normal">ปกติ</string>
+    <string name="settings_memory_profile_auto_now">อัตโนมัติ (ตอนนี้: %1$s)</string>
+    <string name="settings_memory_profile_now">ตอนนี้: %1$s</string>
+    <string name="settings_memory_profile_warning">อุปกรณ์นี้มีหน่วยความจำน้อย โปรไฟล์ปกติอาจทำให้กระตุกหรือแอปปิดเอง หน่วยความจำต่ำหรืออัตโนมัติปลอดภัยกว่า</string>
 </resources>

@@ -8652,5 +8652,12 @@
  "xml_err_unexpected_end": "The file ends unexpectedly inside %1$s",
  "your_asset_collection_is_empty": "Your asset collection is empty",
  "your_video_ended_early_so_its": "Your video ended early, so its last frame is held.\nSwap in a longer clip for a cleaner result.",
- "adjustment_block": "Adjustment block"
+ "adjustment_block": "Adjustment block",
+ "settings_memory_profile": "Memory profile",
+ "settings_memory_profile_auto": "Auto",
+ "settings_memory_profile_low": "Low memory",
+ "settings_memory_profile_normal": "Normal",
+ "settings_memory_profile_auto_now": "Auto (now: %1$s)",
+ "settings_memory_profile_now": "Now: %1$s",
+ "settings_memory_profile_warning": "This device has little memory. The Normal profile can cause lag or crashes. Low memory or Auto is safer."
 }

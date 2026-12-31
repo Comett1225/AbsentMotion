@@ -3853,4 +3853,11 @@
     <plurals name="effects_will_be_added">
         <item quantity="other">%1$s kesan akan ditambah</item>
     </plurals>
+    <string name="settings_memory_profile">Profil memori</string>
+    <string name="settings_memory_profile_auto">Automatik</string>
+    <string name="settings_memory_profile_low">Memori rendah</string>
+    <string name="settings_memory_profile_normal">Biasa</string>
+    <string name="settings_memory_profile_auto_now">Automatik (sekarang: %1$s)</string>
+    <string name="settings_memory_profile_now">Sekarang: %1$s</string>
+    <string name="settings_memory_profile_warning">Peranti ini mempunyai memori yang sedikit. Profil Biasa boleh menyebabkan ketinggalan atau ranap. Memori rendah atau Automatik lebih selamat.</string>
 </resources>

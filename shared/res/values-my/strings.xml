@@ -3853,4 +3853,11 @@
         <item quantity="other">အီဖက် %1$s ခု ထည့်မည်</item>
     </plurals>
     <string name="adjustment_block">ချိန်ညှိမှု ဘလောက်</string>
+    <string name="settings_memory_profile">Memory profile</string>
+    <string name="settings_memory_profile_auto">Auto</string>
+    <string name="settings_memory_profile_low">Low memory</string>
+    <string name="settings_memory_profile_normal">Normal</string>
+    <string name="settings_memory_profile_auto_now">Auto (now: %1$s)</string>
+    <string name="settings_memory_profile_now">Now: %1$s</string>
+    <string name="settings_memory_profile_warning">This device has little memory. The Normal profile can cause lag or crashes. Low memory or Auto is safer.</string>
 </resources>

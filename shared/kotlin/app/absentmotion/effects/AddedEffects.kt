@@ -12,6 +12,7 @@ import app.absentmotion.model.XmlNode
 import app.absentmotion.model.addEffect
 import app.absentmotion.platform.Context
 import app.absentmotion.platform.Uri
+import app.absentmotion.library.CommunityItem
 import app.absentmotion.library.sha256String
 import app.absentmotion.ui.home.isSha256
 import org.json.JSONArray
@@ -111,7 +112,10 @@ internal data class AddedEffect(val definition: EffectDefinition, val json: JSON
     )
 }
 
-internal data class AddedEffectPreview(val effect: AddedEffect, val works: Boolean, val picture: ByteArray?, val hero: ByteArray? = null)
+internal data class AddedEffectPreview(val effect: AddedEffect, val works: Boolean, val picture: ByteArray?, val hero: ByteArray? = null,
+                                       val pictureRef: AddedEffectPictureRef? = null, val pictureFile: File? = null, val heroFile: File? = null)
+
+internal data class AddedEffectPictureRef(val item: CommunityItem, val thumbnail: String?, val hero: String?)
 
 internal fun List<AddedEffectPreview>.withPictures(pictures: Map<String, Pair<ByteArray?, ByteArray?>>) = map { preview ->
     val (small, large) = pictures[preview.effect.definition.key] ?: return@map preview
@@ -341,8 +345,8 @@ internal class AddedEffectStore(private val filesDir: File, private val preferen
                 val json = effect.json.toString().toByteArray()
                 require(json.size <= AddedEffectStoredBytes)
                 changes[definition(key)] = File(staging, "$key.json").apply { writeBytes(json) }
-                changes[picture(key)] = preview.picture?.let { bytes -> File(staging, "$key.webp").apply { writeBytes(bytes) } }
-                changes[hero(key)] = preview.hero?.let { bytes -> File(staging, "$key.hero.webp").apply { writeBytes(bytes) } }
+                changes[picture(key)] = stagePreviewFile(staging, "$key.webp", preview.picture, preview.pictureFile)
+                changes[hero(key)] = stagePreviewFile(staging, "$key.hero.webp", preview.hero, preview.heroFile)
             }
             for (file in changes.keys) if (file.exists()) {
                 check(file.isFile)
@@ -363,6 +367,12 @@ internal class AddedEffectStore(private val filesDir: File, private val preferen
         } finally {
             staging.deleteRecursively()
         }
+    }
+
+    private fun stagePreviewFile(staging: File, name: String, bytes: ByteArray?, source: File?): File? = when {
+        bytes != null -> File(staging, name).apply { writeBytes(bytes) }
+        source != null && source.isFile -> File(staging, name).also { Files.copy(source.toPath(), it.toPath(), REPLACE_EXISTING) }
+        else -> null
     }
 
     fun remove(key: String) = synchronized(lock) {
