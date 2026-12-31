@@ -1249,6 +1249,7 @@
     <string name="platform_error_tts_unavailable">Hindi available ang text to speech sa teleponong ito</string>
     <string name="platform_error_voice">Hindi nagawa ang boses</string>
     <string name="platform_caption_download">Nakikilala ang mga kapsyon sa device na ito gamit ang speech model na dina-download nang isang beses: %1$s, %2$s, mula sa Hugging Face.</string>
+    <string name="caption_download_github">Nakikilala ang mga kapsyon sa device na ito gamit ang speech model na dina-download nang isang beses: %1$s, %2$s, mula sa GitHub.</string>
     <string name="add_layer">Magdagdag ng layer</string>
     <string name="add_tab_shape">Hugis</string>
     <string name="add_tab_media">Media</string>

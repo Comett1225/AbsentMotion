@@ -1234,6 +1234,7 @@
     <string name="platform_error_tts_unavailable">Điện thoại này không hỗ trợ chuyển văn bản thành giọng nói</string>
     <string name="platform_error_voice">Không thể tạo giọng nói</string>
     <string name="platform_caption_download">Phụ đề được nhận dạng ngay trên thiết bị bằng một mô hình giọng nói, tải về một lần: %1$s, %2$s, từ Hugging Face.</string>
+    <string name="caption_download_github">Phụ đề được nhận dạng ngay trên thiết bị bằng một mô hình giọng nói, tải về một lần: %1$s, %2$s, từ GitHub.</string>
     <string name="add_layer">Thêm lớp</string>
     <string name="add_tab_shape">Hình dạng</string>
     <string name="add_tab_media">Phương tiện</string>

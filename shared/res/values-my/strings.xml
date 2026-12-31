@@ -1235,6 +1235,7 @@
     <string name="platform_error_tts_unavailable">ဤဖုန်းတွင် စာသားမှအသံ မရနိုင်ပါ</string>
     <string name="platform_error_voice">အသံကို ဖန်တီး၍မရပါ</string>
     <string name="platform_caption_download">စာတန်းထိုးများကို ဤစက်ပစ္စည်းပေါ်တွင် စကားပြောမော်ဒယ်ဖြင့် ဖော်ထုတ်ပြီး တစ်ကြိမ်သာ ဒေါင်းလုဒ်လုပ်သည်- %1$s၊ %2$s၊ Hugging Face မှ။</string>
+    <string name="caption_download_github">စာတန်းထိုးများကို ဤစက်ပစ္စည်းပေါ်တွင် စကားပြောမော်ဒယ်ဖြင့် ဖော်ထုတ်ပြီး တစ်ကြိမ်သာ ဒေါင်းလုဒ်လုပ်သည်- %1$s၊ %2$s၊ GitHub မှ။</string>
     <string name="add_layer">အလွှာ ထည့်ရန်</string>
     <string name="add_tab_shape">ပုံသဏ္ဌာန်</string>
     <string name="add_tab_media">မီဒီယာ</string>

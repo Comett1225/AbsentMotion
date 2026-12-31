@@ -1264,6 +1264,7 @@
     <string name="platform_error_tts_unavailable">O texto para voz não está disponível neste telemóvel</string>
     <string name="platform_error_voice">Não foi possível criar a voz</string>
     <string name="platform_caption_download">As legendas são reconhecidas neste dispositivo por um modelo de voz, transferido uma vez: %1$s, %2$s, do Hugging Face.</string>
+    <string name="caption_download_github">As legendas são reconhecidas neste dispositivo por um modelo de voz, transferido uma vez: %1$s, %2$s, do GitHub.</string>
     <string name="add_layer">Adicionar camada</string>
     <string name="add_tab_shape">Forma</string>
     <string name="add_tab_media">Multimédia</string>

@@ -1279,6 +1279,7 @@
     <string name="platform_error_tts_unavailable">Синтез речи недоступен на этом телефоне</string>
     <string name="platform_error_voice">Не удалось создать голос</string>
     <string name="platform_caption_download">Субтитры распознаются на этом устройстве речевой моделью, которая загружается один раз: %1$s, %2$s, с Hugging Face.</string>
+    <string name="caption_download_github">Субтитры распознаются на этом устройстве речевой моделью, которая загружается один раз: %1$s, %2$s, с GitHub.</string>
     <string name="add_layer">Добавить слой</string>
     <string name="add_tab_shape">Фигура</string>
     <string name="add_tab_media">Медиа</string>

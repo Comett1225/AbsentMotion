@@ -1264,6 +1264,7 @@
     <string name="platform_error_tts_unavailable">La conversión de texto a voz no está disponible en este móvil</string>
     <string name="platform_error_voice">No se ha podido crear la voz</string>
     <string name="platform_caption_download">Un modelo de voz reconoce los subtítulos en este dispositivo y se descarga una sola vez: %1$s, %2$s, desde Hugging Face.</string>
+    <string name="caption_download_github">Un modelo de voz reconoce los subtítulos en este dispositivo y se descarga una sola vez: %1$s, %2$s, desde GitHub.</string>
     <string name="add_layer">Añadir capa</string>
     <string name="add_tab_shape">Forma</string>
     <string name="add_tab_media">Medios</string>

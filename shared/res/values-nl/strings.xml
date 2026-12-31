@@ -1249,6 +1249,7 @@
     <string name="platform_error_tts_unavailable">Tekst naar spraak is niet beschikbaar op deze telefoon</string>
     <string name="platform_error_voice">De stem kon niet worden gemaakt</string>
     <string name="platform_caption_download">Ondertitels worden op dit apparaat herkend door een spraakmodel dat één keer wordt gedownload: %1$s, %2$s, van Hugging Face.</string>
+    <string name="caption_download_github">Ondertitels worden op dit apparaat herkend door een spraakmodel dat één keer wordt gedownload: %1$s, %2$s, van GitHub.</string>
     <string name="add_layer">Laag toevoegen</string>
     <string name="add_tab_shape">Vorm</string>
     <string name="add_tab_media">Media</string>

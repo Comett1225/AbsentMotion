@@ -1279,6 +1279,7 @@
     <string name="platform_error_tts_unavailable">Перетворення тексту на мовлення недоступне на цьому телефоні</string>
     <string name="platform_error_voice">Не вдалося створити голос</string>
     <string name="platform_caption_download">Субтитри розпізнаються на цьому пристрої мовною моделлю, яку завантажують один раз: %1$s, %2$s, з Hugging Face.</string>
+    <string name="caption_download_github">Субтитри розпізнаються на цьому пристрої мовною моделлю, яку завантажують один раз: %1$s, %2$s, з GitHub.</string>
     <string name="add_layer">Додати шар</string>
     <string name="add_tab_shape">Фігура</string>
     <string name="add_tab_media">Медіа</string>

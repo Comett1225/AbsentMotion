@@ -1249,6 +1249,7 @@
     <string name="platform_error_tts_unavailable">এই ফোনে টেক্সট টু স্পিচ উপলব্ধ নেই</string>
     <string name="platform_error_voice">ভয়েস তৈরি করা যায়নি</string>
     <string name="platform_caption_download">এই ডিভাইসে একটি স্পিচ মডেল দিয়ে ক্যাপশন শনাক্ত করা হয়, যা Hugging Face থেকে একবার ডাউনলোড হয়: %1$s, %2$s।</string>
+    <string name="caption_download_github">এই ডিভাইসে একটি স্পিচ মডেল দিয়ে ক্যাপশন শনাক্ত করা হয়, যা GitHub থেকে একবার ডাউনলোড হয়: %1$s, %2$s।</string>
     <string name="add_layer">লেয়ার যোগ করুন</string>
     <string name="add_tab_shape">শেপ</string>
     <string name="add_tab_media">মিডিয়া</string>

@@ -17,6 +17,7 @@
     <string name="about_licence_unreadable">The licence text could not be read.</string>
     <string name="newproject_bg_light_grey">Light Grey</string>
     <string name="platform_caption_download">Captions are recognised on this device by a speech model, downloaded once: %1$s, %2$s, from Hugging Face.</string>
+    <string name="caption_download_github">Captions are recognised on this device by a speech model, downloaded once: %1$s, %2$s, from GitHub.</string>
     <string name="caption_cancelled">Cancelled</string>
     <string name="menu_bg_light_grey">Light Grey</string>
     <string name="font_favorite">Favourite</string>

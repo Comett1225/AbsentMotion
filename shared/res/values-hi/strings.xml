@@ -1249,6 +1249,7 @@
     <string name="platform_error_tts_unavailable">इस फ़ोन पर टेक्स्ट टू स्पीच उपलब्ध नहीं है</string>
     <string name="platform_error_voice">वॉइस नहीं बनाई जा सकी</string>
     <string name="platform_caption_download">कैप्शन इस डिवाइस पर स्पीच मॉडल से पहचाने जाते हैं, जो Hugging Face से एक बार डाउनलोड होता है: %1$s, %2$s।</string>
+    <string name="caption_download_github">कैप्शन इस डिवाइस पर स्पीच मॉडल से पहचाने जाते हैं, जो GitHub से एक बार डाउनलोड होता है: %1$s, %2$s।</string>
     <string name="add_layer">लेयर जोड़ें</string>
     <string name="add_tab_shape">शेप</string>
     <string name="add_tab_media">मीडिया</string>

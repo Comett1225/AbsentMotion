@@ -1249,6 +1249,7 @@
     <string name="platform_error_tts_unavailable">இந்த ஃபோனில் டெக்ஸ்ட் டு ஸ்பீச் இல்லை</string>
     <string name="platform_error_voice">குரலை உருவாக்க முடியவில்லை</string>
     <string name="platform_caption_download">கேப்ஷன்கள் இந்தச் சாதனத்திலேயே ஒரு பேச்சு மாடலால் அடையாளம் காணப்படும், அது ஒருமுறை பதிவிறங்கும்: %1$s, %2$s, Hugging Face-லிருந்து.</string>
+    <string name="caption_download_github">கேப்ஷன்கள் இந்தச் சாதனத்திலேயே ஒரு பேச்சு மாடலால் அடையாளம் காணப்படும், அது ஒருமுறை பதிவிறங்கும்: %1$s, %2$s, GitHub-லிருந்து.</string>
     <string name="add_layer">லேயர் சேர்</string>
     <string name="add_tab_shape">ஷேப்</string>
     <string name="add_tab_media">மீடியா</string>

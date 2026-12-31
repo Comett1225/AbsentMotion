@@ -1264,6 +1264,7 @@
     <string name="platform_error_tts_unavailable">La synthèse vocale n’est pas disponible sur cet appareil</string>
     <string name="platform_error_voice">Impossible de générer la voix</string>
     <string name="platform_caption_download">Les sous-titres sont reconnus sur cet appareil par un modèle vocal téléchargé une seule fois : %1$s, %2$s, depuis Hugging Face.</string>
+    <string name="caption_download_github">Les sous-titres sont reconnus sur cet appareil par un modèle vocal téléchargé une seule fois : %1$s, %2$s, depuis GitHub.</string>
     <string name="add_layer">Ajouter un calque</string>
     <string name="add_tab_shape">Forme</string>
     <string name="add_tab_media">Médias</string>

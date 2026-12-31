@@ -59,7 +59,7 @@
     },
     "ui/editor/CaptionsSheet.kt": {
       "swift": ["Editor/CaptionsSheet.swift"],
-      "hash": "29fd7245ca50"
+      "hash": "eb7dc39d8541"
     },
     "ui/editor/ChromeIcons.kt": {
       "swift": ["Core/Icon.swift"],

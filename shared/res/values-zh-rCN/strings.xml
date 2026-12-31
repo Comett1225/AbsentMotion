@@ -1234,6 +1234,7 @@
     <string name="platform_error_tts_unavailable">此手机不支持文本转语音</string>
     <string name="platform_error_voice">无法生成语音</string>
     <string name="platform_caption_download">字幕由此设备上的语音模型识别，模型仅需从Hugging Face下载一次：%1$s，%2$s。</string>
+    <string name="caption_download_github">字幕由此设备上的语音模型识别，模型仅需从GitHub下载一次：%1$s，%2$s。</string>
     <string name="add_layer">添加图层</string>
     <string name="add_tab_shape">形状</string>
     <string name="add_tab_media">媒体</string>

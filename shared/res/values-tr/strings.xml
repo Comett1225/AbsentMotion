@@ -1249,6 +1249,7 @@
     <string name="platform_error_tts_unavailable">Bu telefonda metin okuma kullanılamıyor</string>
     <string name="platform_error_voice">Ses oluşturulamadı</string>
     <string name="platform_caption_download">Altyazılar bu cihazda, bir kez indirilen bir konuşma modeliyle tanınır: %1$s, %2$s, Hugging Face\'ten.</string>
+    <string name="caption_download_github">Altyazılar bu cihazda, bir kez indirilen bir konuşma modeliyle tanınır: %1$s, %2$s, GitHub\'ten.</string>
     <string name="add_layer">Katman ekle</string>
     <string name="add_tab_shape">Şekil</string>
     <string name="add_tab_media">Medya</string>

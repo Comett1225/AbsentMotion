@@ -28,7 +28,8 @@ The app asks for the internet permission for these things only:
   Searching fonts loads the list of Google Fonts families from `fonts.google.com` (kept for 7 days); the search runs on the device and nothing you type is sent.
   The list **Open fonts** and its fonts come from GitHub (`raw.githubusercontent.com`). If you search DaFont in the app, your search words go to `dafont.com`, and a font you add is downloaded from there.
 - **Auto captions.** The first time you generate captions, the app tells you the size of the speech model (about 264 MB, or about 874 MB for Higher precision) and
-  downloads it from Hugging Face (`huggingface.co`). Speech recognition itself runs on the device.
+  downloads it from Hugging Face (`huggingface.co`). The optional model for Burmese captions (about 75 MB) comes from GitHub (`github.com`)
+  instead. Speech recognition itself runs on the device.
 - **AI Enhance, AI Smooth, Reduce Noise, Split Voice and Music, Split into layers and Depth Map.** The first time you use one of them, the app tells you the size of the model it needs (about 1 to
   50 MB) and downloads it from GitHub (`github.com` and `raw.githubusercontent.com`). The AI work itself runs on the device.
 - **Background removal.** The first time you remove a background, the app tells you the size of the model (about 17 MB for Standard, about 62 MB for AI background removal 2.0) and downloads it once from GitHub. The cut-out itself runs on the device.

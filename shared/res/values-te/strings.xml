@@ -1249,6 +1249,7 @@
     <string name="platform_error_tts_unavailable">ఈ ఫోన్‌లో టెక్స్ట్ టు స్పీచ్ లేదు</string>
     <string name="platform_error_voice">వాయిస్ తయారు చేయలేకపోయాం</string>
     <string name="platform_caption_download">క్యాప్షన్‌లను ఈ పరికరంలోనే స్పీచ్ మోడల్ గుర్తిస్తుంది; అది ఒక్కసారి డౌన్‌లోడ్ అవుతుంది: %1$s, %2$s, Hugging Face నుండి.</string>
+    <string name="caption_download_github">క్యాప్షన్‌లను ఈ పరికరంలోనే స్పీచ్ మోడల్ గుర్తిస్తుంది; అది ఒక్కసారి డౌన్‌లోడ్ అవుతుంది: %1$s, %2$s, GitHub నుండి.</string>
     <string name="add_layer">లేయర్ జోడించు</string>
     <string name="add_tab_shape">షేప్</string>
     <string name="add_tab_media">మీడియా</string>

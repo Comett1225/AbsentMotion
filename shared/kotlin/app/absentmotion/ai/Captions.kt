@@ -57,6 +57,23 @@ data class CaptionStyle(
     val language: String = "auto",
 ) {
     val effectiveLanguage: String get() = if (language != "auto") language else if (english) "en" else "auto"
+    val burmeseModel: Boolean get() = myanmar && effectiveLanguage == "my"
+}
+
+internal val CaptionStyle.modelChoice: Int get() = if (burmeseModel) 2 else if (highPrecision) 1 else 0
+
+internal fun CaptionStyle.modelChoices(preciseFits: Boolean): List<Int> = listOfNotNull(0, 1.takeIf { preciseFits }, 2.takeIf { effectiveLanguage == "my" })
+
+internal fun CaptionStyle.withModel(choice: Int) = if (choice == 2) copy(myanmar = true) else copy(myanmar = false, highPrecision = choice == 1)
+
+internal fun CaptionStyle.inLanguage(code: String, burmeseInstalled: Boolean) =
+    copy(language = code, english = code == "en", myanmar = code == "my" && burmeseInstalled)
+
+internal fun captionDownloadText(context: Context, style: CaptionStyle): String {
+    val name = CaptionModel.name(style.highPrecision, style.burmeseModel)
+    val bytes = CaptionModel.bytes(style.highPrecision, style.burmeseModel)
+    return if (style.burmeseModel) context.getString(R.string.caption_download_github, name, app.absentmotion.export.formatBytes(bytes))
+    else app.absentmotion.platform.captionDownloadDescription(context, name, bytes)
 }
 
 internal val CAPTION_LANGUAGES: List<Pair<String, String>> = listOf(
@@ -285,12 +302,12 @@ internal suspend fun recogniseCaptions(
     val windows = captionWindows(startMs, endMs)
     val words = ArrayList<Word>()
     try {
-        withContext(Dispatchers.IO) { CaptionModel.verify(context, style.highPrecision, style.myanmar) }
+        withContext(Dispatchers.IO) { CaptionModel.verify(context, style.highPrecision, style.burmeseModel) }
         windows.forEachIndexed { k, (keepFrom, keepTo) ->
             fun step(local: Float, label: Int) = progress((k + local) / windows.size, AppText.get(label))
             val from = maxOf(startMs, keepFrom - CAPTION_OVERLAP_MS)
             val pcm = withContext(Dispatchers.IO) { speechPcm(mix, from, keepTo) { step(0.15f * it, R.string.ai_reading_audio) } }
-            words += Whisper.transcribe(CaptionModel.file(context, style.highPrecision, style.myanmar), CaptionModel.heads(style.highPrecision, style.myanmar), pcm, style.effectiveLanguage) { step(0.15f + 0.85f * it / 100f, R.string.ai_recognising_speech) }
+            words += Whisper.transcribe(CaptionModel.file(context, style.highPrecision, style.burmeseModel), CaptionModel.heads(style.highPrecision, style.burmeseModel), pcm, style.effectiveLanguage) { step(0.15f + 0.85f * it / 100f, R.string.ai_recognising_speech) }
                 .filter { it.startMs + from >= keepFrom && it.startMs + from < keepTo }
                 .map { it.copy(startMs = it.startMs + from, endMs = min(it.endMs + from, endMs)) }
         }

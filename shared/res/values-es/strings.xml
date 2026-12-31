@@ -1264,6 +1264,7 @@
     <string name="platform_error_tts_unavailable">La síntesis de voz no está disponible en este teléfono</string>
     <string name="platform_error_voice">No se pudo generar la voz</string>
     <string name="platform_caption_download">Los subtítulos se reconocen en este dispositivo con un modelo de voz, descargado una sola vez: %1$s, %2$s, de Hugging Face.</string>
+    <string name="caption_download_github">Los subtítulos se reconocen en este dispositivo con un modelo de voz, descargado una sola vez: %1$s, %2$s, de GitHub.</string>
     <string name="add_layer">Agregar capa</string>
     <string name="add_tab_shape">Forma</string>
     <string name="add_tab_media">Medios</string>

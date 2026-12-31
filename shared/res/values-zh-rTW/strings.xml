@@ -1234,6 +1234,7 @@
     <string name="platform_error_tts_unavailable">這支手機無法使用文字轉語音</string>
     <string name="platform_error_voice">無法產生語音</string>
     <string name="platform_caption_download">字幕由此裝置上的語音模型辨識，模型僅需從Hugging Face下載一次：%1$s、%2$s。</string>
+    <string name="caption_download_github">字幕由此裝置上的語音模型辨識，模型僅需從GitHub下載一次：%1$s、%2$s。</string>
     <string name="add_layer">新增圖層</string>
     <string name="add_tab_shape">形狀</string>
     <string name="add_tab_media">媒體</string>

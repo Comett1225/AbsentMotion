@@ -1234,6 +1234,7 @@
     <string name="platform_error_tts_unavailable">ระบบแปลงข้อความเป็นเสียงไม่พร้อมใช้งานบนโทรศัพท์นี้</string>
     <string name="platform_error_voice">ไม่สามารถสร้างเสียงได้</string>
     <string name="platform_caption_download">คำบรรยายจะถูกจดจำบนอุปกรณ์นี้ด้วยโมเดลเสียงพูด ซึ่งดาวน์โหลดเพียงครั้งเดียว: %1$s, %2$s จาก Hugging Face</string>
+    <string name="caption_download_github">คำบรรยายจะถูกจดจำบนอุปกรณ์นี้ด้วยโมเดลเสียงพูด ซึ่งดาวน์โหลดเพียงครั้งเดียว: %1$s, %2$s จาก GitHub</string>
     <string name="add_layer">เพิ่มเลเยอร์</string>
     <string name="add_tab_shape">รูปร่าง</string>
     <string name="add_tab_media">สื่อ</string>

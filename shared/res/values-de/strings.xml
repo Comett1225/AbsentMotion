@@ -1249,6 +1249,7 @@
     <string name="platform_error_tts_unavailable">Sprachausgabe ist auf diesem Handy nicht verfügbar</string>
     <string name="platform_error_voice">Die Stimme konnte nicht erstellt werden</string>
     <string name="platform_caption_download">Untertitel werden auf diesem Gerät von einem Sprachmodell erkannt, das einmalig heruntergeladen wird: %1$s, %2$s, von Hugging Face.</string>
+    <string name="caption_download_github">Untertitel werden auf diesem Gerät von einem Sprachmodell erkannt, das einmalig heruntergeladen wird: %1$s, %2$s, von GitHub.</string>
     <string name="add_layer">Ebene hinzufügen</string>
     <string name="add_tab_shape">Form</string>
     <string name="add_tab_media">Medien</string>

@@ -1234,6 +1234,7 @@
     <string name="platform_error_tts_unavailable">이 휴대전화에서 텍스트 음성 변환을 사용할 수 없습니다</string>
     <string name="platform_error_voice">음성을 생성할 수 없습니다</string>
     <string name="platform_caption_download">자막은 기기에서 음성 모델로 인식합니다. 모델은 Hugging Face에서 한 번 다운로드됩니다: %1$s, %2$s.</string>
+    <string name="caption_download_github">자막은 기기에서 음성 모델로 인식합니다. 모델은 GitHub에서 한 번 다운로드됩니다: %1$s, %2$s.</string>
     <string name="add_layer">레이어 추가</string>
     <string name="add_tab_shape">도형</string>
     <string name="add_tab_media">미디어</string>

@@ -1234,6 +1234,7 @@
     <string name="platform_error_tts_unavailable">この端末では音声合成を利用できません</string>
     <string name="platform_error_voice">音声を作成できませんでした</string>
     <string name="platform_caption_download">キャプションは、このデバイス上で音声認識モデルによって認識されます。モデルはHugging Faceから一度だけダウンロードされます: %1$s、%2$s。</string>
+    <string name="caption_download_github">キャプションは、このデバイス上で音声認識モデルによって認識されます。モデルはGitHubから一度だけダウンロードされます: %1$s、%2$s。</string>
     <string name="add_layer">レイヤーを追加</string>
     <string name="add_tab_shape">図形</string>
     <string name="add_tab_media">メディア</string>

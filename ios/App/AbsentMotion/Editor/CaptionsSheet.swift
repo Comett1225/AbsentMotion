@@ -130,7 +130,7 @@ private struct SetupScreen: View {
                     Icon(ChromeIcons.shared.ChevronRight, 22, Am.OnDarkDim).padding(.leading, 4)
                 }
                 .contentShape(Rectangle()).onTapGesture { host.choosingLanguage = true }.spoken(tr(R.settings_language), host.languageLabel) { host.choosingLanguage = true }
-                if host.preciseFits { model }
+                if host.modelChoices.count > 1 { model }
             }
             .padding(.horizontal, 12).padding(.vertical, 4).background(Am.Field, in: cardShape)
             Color.clear.frame(height: 10)
@@ -139,11 +139,13 @@ private struct SetupScreen: View {
     }
 
     private var model: some View {
-        let labels = [tr(R.caption_model_standard), tr(R.caption_model_precision)].enumerated().map { host.installed[$0.offset].boolValue ? CaptionsSheetKt.modelName(label: $0.element) : $0.element }
+        let names = [tr(R.caption_model_standard), tr(R.caption_model_precision), tr(R.caption_model_myanmar)]
+        let choices = host.modelChoices.map { $0.intValue }
+        let labels = choices.map { host.installed[$0].boolValue ? CaptionsSheetKt.modelName(label: names[$0]) : names[$0] }
         return VStack(alignment: .leading, spacing: 0) {
             label(tr(R.caption_model), 14, Am.OnDark)
             Color.clear.frame(height: 8)
-            ScrollView(.horizontal, showsIndicators: false) { Choices(options: labels, chosen: host.style.highPrecision ? 1 : 0) { host.setPrecision(on: $0 == 1) } }
+            ScrollView(.horizontal, showsIndicators: false) { Choices(options: labels, chosen: choices.firstIndex(of: Int(host.modelChoice)) ?? 0) { host.setModel(choice: Int32(choices[$0])) } }
         }
         .wide(.leading).padding(.vertical, 8)
     }

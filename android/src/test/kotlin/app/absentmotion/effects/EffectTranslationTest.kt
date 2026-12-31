@@ -23,7 +23,7 @@ class EffectTranslationTest {
     }
 
     @Test fun everyLanguageTranslatesEveryEffectText() {
-        for (language in AppLanguage.entries - AppLanguage.English - AppLanguage.EnglishUk - AppLanguage.Burmese) {
+        for (language in AppLanguage.entries - AppLanguage.English - AppLanguage.EnglishUk) {
             val file = File(pack, "i18n/${language.tag}.json")
             val hint = "${language.tag}: run python3 tools/i18n_translate.py --only effects"
             assertTrue("$file is missing: $hint", file.isFile)

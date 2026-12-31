@@ -14,6 +14,11 @@ import androidx.compose.runtime.setValue
 import app.absentmotion.R
 import app.absentmotion.ai.CAPTION_LANGUAGES
 import app.absentmotion.ai.CaptionModel
+import app.absentmotion.ai.captionDownloadText
+import app.absentmotion.ai.inLanguage
+import app.absentmotion.ai.modelChoice
+import app.absentmotion.ai.modelChoices
+import app.absentmotion.ai.withModel
 import app.absentmotion.ai.CaptionPosition
 import app.absentmotion.ai.CaptionStyle
 import app.absentmotion.ai.addCaptions
@@ -54,7 +59,6 @@ import app.absentmotion.ios.Logic
 import app.absentmotion.model.Layer
 import app.absentmotion.model.shownName
 import app.absentmotion.platform.Toast
-import app.absentmotion.platform.captionDownloadDescription
 import app.absentmotion.platform.readAtMost
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -357,7 +361,9 @@ class CaptionsHost(private val state: EditorState, private val clipId: Long?, pr
     val confirming: Boolean get() = !browsing && !choosingLanguage && phase == 1
     val working: Boolean get() = phase == 2 || phase == 3
     val downloading: Boolean get() = phase == 2
-    val installed: List<Boolean> get() { phase; return listOf(false, true).map { CaptionModel.installed(context, it) } }
+    val installed: List<Boolean> get() { phase; return listOf(0, 1, 2).map { CaptionModel.installed(context, it == 1, it == 2) } }
+    val modelChoices: List<Int> get() = style.modelChoices(preciseFits)
+    val modelChoice: Int get() = style.modelChoice
     var progress by mutableFloatStateOf(0f)
         private set
     var status by mutableStateOf("")
@@ -380,7 +386,7 @@ class CaptionsHost(private val state: EditorState, private val clipId: Long?, pr
     val languageLabel: String get() = if (style.effectiveLanguage == "auto") context.getString(R.string.caption_language_auto) else CAPTION_LANGUAGES.firstOrNull { it.first == style.effectiveLanguage }?.second ?: context.getString(R.string.caption_language_auto)
     val fontLabel: String get() = FontName.parse(style.font).label
     val positionOrdinal: Int get() = style.position.ordinal
-    val downloadText: String get() = captionDownloadDescription(context, CaptionModel.name(style.highPrecision), CaptionModel.bytes(style.highPrecision))
+    val downloadText: String get() = captionDownloadText(context, style)
     val remaining: Long? get() = captionRemainingSeconds(elapsed, progress)
     val picking: Boolean get() = state.sourcePick != null
 
@@ -403,8 +409,8 @@ class CaptionsHost(private val state: EditorState, private val clipId: Long?, pr
 
     private fun update(next: CaptionStyle) { style = next; lastStyle = next }
 
-    fun setLanguage(code: String) { update(style.copy(language = code, english = code == "en")); choosingLanguage = false }
-    fun setPrecision(on: Boolean) = update(style.copy(highPrecision = on))
+    fun setLanguage(code: String) { update(style.inLanguage(code, installed[2])); choosingLanguage = false }
+    fun setModel(choice: Int) = update(style.withModel(choice))
     fun setMaxWords(value: Int) = update(style.copy(maxWords = value))
     fun setFont(name: String) { fonts.remember(name); update(style.copy(font = name)); browsing = false }
     fun setSize(value: Int) = update(style.copy(sizePercent = value))
@@ -457,7 +463,7 @@ class CaptionsHost(private val state: EditorState, private val clipId: Long?, pr
 
     fun generate() {
         if (chosen.any { id -> sources.none { it.id == id } }) { message = context.getString(R.string.ai_no_sound_to_caption); return }
-        if (CaptionModel.installed(context, style.highPrecision)) begin { captions() } else { message = ""; phase = 1 }
+        if (CaptionModel.installed(context, style.highPrecision, style.burmeseModel)) begin { captions() } else { message = ""; phase = 1 }
     }
 
     fun importSrt() {
@@ -477,7 +483,7 @@ class CaptionsHost(private val state: EditorState, private val clipId: Long?, pr
         phase = 2
         progress = 0f
         phaseStart = System.nanoTime()
-        try { CaptionModel.download(context, style.highPrecision) { fraction -> scope.launch { if (phase == 2 && job?.isActive == true) progress = fraction } } }
+        try { CaptionModel.download(context, style.highPrecision, style.burmeseModel) { fraction -> scope.launch { if (phase == 2 && job?.isActive == true) progress = fraction } } }
         catch (_: java.io.IOException) { error(context.getString(R.string.caption_download_failed)) }
         captions()
     }

@@ -1249,6 +1249,7 @@
     <string name="platform_error_tts_unavailable">تبدیل متن به گفتار روی این گوشی در دسترس نیست</string>
     <string name="platform_error_voice">صدای گفتار ساخته نشد</string>
     <string name="platform_caption_download">زیرنویس‌ها روی این دستگاه با یک مدل گفتار تشخیص داده می‌شوند که یک‌بار دانلود می‌شود: %1$s، %2$s، از Hugging Face.</string>
+    <string name="caption_download_github">زیرنویس‌ها روی این دستگاه با یک مدل گفتار تشخیص داده می‌شوند که یک‌بار دانلود می‌شود: %1$s، %2$s، از GitHub.</string>
     <string name="add_layer">افزودن لایه</string>
     <string name="add_tab_shape">شکل</string>
     <string name="add_tab_media">رسانه</string>

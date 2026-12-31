@@ -17,7 +17,7 @@ dependency is added, removed or upgraded, update this file in the same change.
 **Contents**
 
 1. Engine libraries (C and C++): Skia and the libraries it links, whisper.cpp and ggml, RNNoise, ncnn, glslang, the RIFE warp layer, LAME, FFamp with its codec libraries (macOS app: Opus, LAME, mpg123, libvorbis, libogg, OpenAPV, libvpx, dav1d, SVT-AV1; Windows and Linux apps: the same plus libde265, vo-aacenc and OpenCORE AMR, and on Linux libjpeg-turbo and the libva headers; 64-bit Android apps: none), the AppImage runtime (Linux AppImage only), and the video downloader add-on (CPython and yt-dlp, downloaded at run time)
-2. Machine learning models: OpenAI Whisper weights, RIFE and Real-ESRGAN weights, the AI background removal 2.0 model, the DPDFNet and DeepFilterNet3 noise reduction weights, the MI-GAN and LaMa object removal weights, the MobileSAM Split into layers weights, the Spleeter Split Voice and Music weights and the Depth Anything V2 Small depth weights (all downloaded at run time), the built-in background removal model, the built-in beat model
+2. Machine learning models: OpenAI Whisper weights, the Whisper Tiny Myanmar weights, RIFE and Real-ESRGAN weights, the AI background removal 2.0 model, the DPDFNet and DeepFilterNet3 noise reduction weights, the MI-GAN and LaMa object removal weights, the MobileSAM Split into layers weights, the Spleeter Split Voice and Music weights and the Depth Anything V2 Small depth weights (all downloaded at run time), the built-in background removal model, the built-in beat model
 3. Kotlin and Compose libraries, including those bundled in the desktop apps (OpenJDK, Compose Desktop, Skiko, kotlinx)
 4. Fonts, icons and effect thumbnails, and the effect packs downloaded from Community
 5. Appendix: licence texts
@@ -471,6 +471,17 @@ can remove the add-on.
 - URL: https://huggingface.co/ggerganov/whisper.cpp
 - Used in: Auto Captions. The model is **not** part of the app. It is downloaded the first time a user generates
   captions, after the app has shown its size and asked for confirmation, and it can be removed again in Settings.
+
+### Whisper Tiny Myanmar (Full Fine-Tune)
+
+- Version: `ggml-tiny-my.bin` (77,691,730 bytes, SHA-256
+  `d56f024dec3567dafe0d9bcbde60092665e50b28b3486585d2c3a480aff4b4bb`, pinned in the app), converted to the ggml format.
+  Published as an asset of the `whisper-my-v1` release of https://github.com/kaleedbg-cloud/AbsentMotion.
+- Licence: Apache-2.0 (text in appendix A.21), based on OpenAI whisper-tiny.
+- Copyright: thantzinphyo.
+- URL: https://huggingface.co/thantzinphyo/Whisper-Tiny-Myanmar-Full-Fine-Tune
+- Used in: Auto Captions, offered while the caption language is Burmese. The model is **not** part of the app. It is
+  downloaded once, after the app has shown its size and asked for confirmation, and it can be removed again in Settings.
 
 ### AI Smooth models (RIFE)
 

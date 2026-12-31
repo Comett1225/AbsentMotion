@@ -1249,6 +1249,7 @@
     <string name="platform_error_tts_unavailable">اس فون پر ٹیکسٹ ٹو اسپیچ دستیاب نہیں ہے</string>
     <string name="platform_error_voice">آواز نہیں بن سکی</string>
     <string name="platform_caption_download">کیپشنز اس ڈیوائس پر اسپیچ ماڈل سے پہچانے جاتے ہیں، جو ایک بار Hugging Face سے ڈاؤن لوڈ ہوتا ہے: %1$s، %2$s۔</string>
+    <string name="caption_download_github">کیپشنز اس ڈیوائس پر اسپیچ ماڈل سے پہچانے جاتے ہیں، جو ایک بار GitHub سے ڈاؤن لوڈ ہوتا ہے: %1$s، %2$s۔</string>
     <string name="add_layer">لیئر شامل کریں</string>
     <string name="add_tab_shape">شکل</string>
     <string name="add_tab_media">میڈیا</string>

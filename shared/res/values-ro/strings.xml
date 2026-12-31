@@ -1264,6 +1264,7 @@
     <string name="platform_error_tts_unavailable">Textul în voce nu e disponibil pe acest telefon</string>
     <string name="platform_error_voice">Vocea nu a putut fi creată</string>
     <string name="platform_caption_download">Subtitrările sunt recunoscute pe dispozitiv de un model de voce, descărcat o singură dată: %1$s, %2$s, de pe Hugging Face.</string>
+    <string name="caption_download_github">Subtitrările sunt recunoscute pe dispozitiv de un model de voce, descărcat o singură dată: %1$s, %2$s, de pe GitHub.</string>
     <string name="add_layer">Adaugă strat</string>
     <string name="add_tab_shape">Formă</string>
     <string name="add_tab_media">Media</string>

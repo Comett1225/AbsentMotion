@@ -7289,6 +7289,7 @@
  "pitch_method_music": "Music",
  "pitch_method_voice": "Voice",
  "platform_caption_download": "Captions are recognized on this device by a speech model, downloaded once: %1$s, %2$s, from Hugging Face.",
+ "caption_download_github": "Captions are recognized on this device by a speech model, downloaded once: %1$s, %2$s, from GitHub.",
  "platform_error_tts_unavailable": "Text to speech is unavailable on this phone",
  "platform_error_voice": "The voice could not be made",
  "platform_voice_name": "Voice %1$s",

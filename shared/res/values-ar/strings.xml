@@ -1309,6 +1309,7 @@
     <string name="platform_error_tts_unavailable">تحويل النص إلى كلام غير متاح على هذا الهاتف</string>
     <string name="platform_error_voice">تعذّر إنشاء الصوت</string>
     <string name="platform_caption_download">يتم التعرف على التسميات التوضيحية على هذا الجهاز بواسطة نموذج كلام يُنزَّل مرة واحدة: %1$s، %2$s، من Hugging Face.</string>
+    <string name="caption_download_github">يتم التعرف على التسميات التوضيحية على هذا الجهاز بواسطة نموذج كلام يُنزَّل مرة واحدة: %1$s، %2$s، من GitHub.</string>
     <string name="add_layer">إضافة طبقة</string>
     <string name="add_tab_shape">شكل</string>
     <string name="add_tab_media">وسائط</string>

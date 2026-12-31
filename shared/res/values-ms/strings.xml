@@ -1234,6 +1234,7 @@
     <string name="platform_error_tts_unavailable">Teks ke pertuturan tidak tersedia pada telefon ini</string>
     <string name="platform_error_voice">Suara tidak dapat dihasilkan</string>
     <string name="platform_caption_download">Kapsyen dikenali pada peranti ini oleh model pertuturan, dimuat turun sekali: %1$s, %2$s, daripada Hugging Face.</string>
+    <string name="caption_download_github">Kapsyen dikenali pada peranti ini oleh model pertuturan, dimuat turun sekali: %1$s, %2$s, daripada GitHub.</string>
     <string name="add_layer">Tambah lapisan</string>
     <string name="add_tab_shape">Bentuk</string>
     <string name="add_tab_media">Media</string>

@@ -11,6 +11,7 @@ import app.absentmotion.model.textAlign
 import app.absentmotion.model.textSize
 import app.absentmotion.model.wrapWidth
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import kotlinx.coroutines.runBlocking
 import org.junit.Test
@@ -165,6 +166,29 @@ class CaptionsTest {
         assertTrue(input.scene.layers.none { it.hidden || it.node.child("gain") != null })
         assertEquals(scene, scene.captionInput(emptyList()).scene)
         assertTrue(runCatching { scene.captionInput(listOf(1L, 4L)) }.isFailure)
+    }
+
+    @Test fun theBurmeseModelIsOfferedAndUsedOnlyForBurmese() {
+        val burmese = CaptionStyle(language = "my", myanmar = true, highPrecision = true)
+        assertTrue(burmese.burmeseModel)
+        assertEquals(listOf(0, 1, 2), burmese.modelChoices(true))
+        assertEquals(listOf(0, 2), burmese.modelChoices(false))
+        assertEquals(2, burmese.modelChoice)
+        for (code in listOf("auto", "en", "th")) {
+            val remembered = burmese.copy(language = code)
+            assertFalse(code, remembered.burmeseModel)
+            assertEquals(code, 1, remembered.modelChoice)
+            assertEquals(code, listOf(0, 1), remembered.modelChoices(true))
+            assertEquals(code, listOf(0), remembered.modelChoices(false))
+        }
+        assertTrue(CaptionStyle().inLanguage("my", true).burmeseModel)
+        assertFalse(CaptionStyle().inLanguage("my", false).burmeseModel)
+        val away = burmese.inLanguage("en", true)
+        assertFalse(away.myanmar)
+        assertTrue(away.highPrecision)
+        assertEquals(1, burmese.withModel(1).modelChoice)
+        assertEquals(0, burmese.withModel(0).modelChoice)
+        assertEquals(2, burmese.withModel(0).withModel(2).modelChoice)
     }
 
     @Test fun installedModelsShowTheirNameWithoutTheDownloadSize() {

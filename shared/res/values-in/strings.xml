@@ -1234,6 +1234,7 @@
     <string name="platform_error_tts_unavailable">Teks ke suara tidak tersedia di ponsel ini</string>
     <string name="platform_error_voice">Suara tidak dapat dibuat</string>
     <string name="platform_caption_download">Takarir dikenali di perangkat ini oleh model ucapan yang diunduh sekali: %1$s, %2$s, dari Hugging Face.</string>
+    <string name="caption_download_github">Takarir dikenali di perangkat ini oleh model ucapan yang diunduh sekali: %1$s, %2$s, dari GitHub.</string>
     <string name="add_layer">Tambah lapisan</string>
     <string name="add_tab_shape">Bentuk</string>
     <string name="add_tab_media">Media</string>

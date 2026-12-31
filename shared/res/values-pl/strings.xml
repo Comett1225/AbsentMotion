@@ -1279,6 +1279,7 @@
     <string name="platform_error_tts_unavailable">Synteza mowy jest niedostępna na tym telefonie</string>
     <string name="platform_error_voice">Nie udało się utworzyć nagrania głosowego</string>
     <string name="platform_caption_download">Napisy są rozpoznawane na tym urządzeniu przez model mowy pobierany jednorazowo z Hugging Face: %1$s, %2$s.</string>
+    <string name="caption_download_github">Napisy są rozpoznawane na tym urządzeniu przez model mowy pobierany jednorazowo z GitHub: %1$s, %2$s.</string>
     <string name="add_layer">Dodaj warstwę</string>
     <string name="add_tab_shape">Kształt</string>
     <string name="add_tab_media">Multimedia</string>
