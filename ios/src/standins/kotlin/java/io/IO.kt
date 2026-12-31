@@ -305,7 +305,7 @@ class File(path: String) : Comparable<File> {
         fun createTempFile(prefix: String, suffix: String? = null, directory: File? = null): File {
             val dir = directory?.path ?: System.getProperty("java.io.tmpdir")!!.trimEnd('/')
             val sfx = suffix ?: ".tmp"
-            val template = "$dir/${prefix}XXXXXX$sfx".encodeToByteArray() + 0
+            val template = "$dir/${prefix}XXXXXX$sfx".encodeToByteArray()
             val fd = template.usePinned { mkstemps(it.addressOf(0), sfx.encodeToByteArray().size) }
             if (fd < 0) throw IOException(posixError("createTempFile"))
             platform.posix.close(fd)
