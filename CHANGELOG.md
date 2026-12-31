@@ -12,7 +12,7 @@ Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stan
 - Burmese (မြန်မာ) as a language, with the names and descriptions of effects. Contributed by [kaleedbg-cloud](https://github.com/kaleedbg-cloud) (#221, #236).
 - Auto captions in Burmese, with an optional small speech model that is offered only for Burmese (about 75 MB). Contributed by [kaleedbg-cloud](https://github.com/kaleedbg-cloud) (#236).
 - Settings > Playback and preview: Memory profile (Auto, Low memory, Normal) as a new last row, for how much memory effect pictures use. Effect pictures from the community are loaded when they are shown. Contributed by [varenyasm](https://github.com/varenyasm) (#230).
-- Objects: Adjustment block, a layer over the whole frame whose effects change everything beneath it, for example across a cut. It is a new tile after the others (#199). Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#226).
+- Objects: Adjustment block, a layer over the whole frame whose effects change everything beneath it, for example across a cut. It is a new tile after the others (#199). Contributed by [varenyasm](https://github.com/varenyasm) (#226).
 - AI control on computers: export only a time range, export a GIF, any frame rate up to 240, a chosen file path (an existing file is never replaced), draw a frame by its number, show or hide a layer (#226).
 - Command line: `--export-video` writes a video without the window (#226).
 
